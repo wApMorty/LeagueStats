@@ -83,6 +83,17 @@ def test_accueil_sur_base_en_retard_sans_colonne_puuid(tmp_path, assets):
     assert response.status_code == 200 and "Base non migrée" in response.text
 
 
+def test_accueil_sur_base_stampee_en_retard_affiche_l_alerte(temp_db, assets):
+    """SPEC-57 §4.4 : une base lisible à une révision antérieure à celle du code, son statut d'accueil
+    porte l'alerte (même texte qu'au démarrage, sans le préfixe)."""
+    with sqlite3.connect(temp_db) as connection:
+        connection.execute("CREATE TABLE alembic_version (version_num TEXT NOT NULL)")
+        connection.execute("INSERT INTO alembic_version VALUES ('b52d1e7c9a40')")
+    page = client(temp_db, assets).get("/").text
+    assert "Base en retard sur le code (révision b52d1e7c9a40" in page
+    assert "python -m alembic upgrade head" in page
+
+
 def test_la_proposition_du_coach_est_affichee_sans_rien_ecrire(db, temp_db, assets):
     weak_history(db)
     page = client(temp_db, assets).get("/").text

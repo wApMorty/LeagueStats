@@ -82,7 +82,15 @@ class PredictionsRepository:
             return cursor.lastrowid
 
         except Exception as e:
-            print(f"[ERROR] Failed to insert prediction: {e}")
+            # Colonne absente : base en retard sur le code (SPEC-57 §4.4). SQLite écrit
+            # « has no column named » sur un INSERT, « no such column » ailleurs.
+            if "no such column" in str(e) or "has no column named" in str(e):
+                print(
+                    "[ALERTE] Base en retard sur le code (colonne absente : "
+                    f"{e}) : python -m alembic upgrade head"
+                )
+            else:
+                print(f"[ERROR] Failed to insert prediction: {e}")
             try:
                 self.db.connection.rollback()
             except Exception:

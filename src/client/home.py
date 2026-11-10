@@ -19,6 +19,7 @@ from ..coaching.progression import WindowGap, profile, window_gaps
 from ..config_client import client_config
 from ..config_constants import coaching_config
 from ..repositories.coaching import CoachingRepository
+from ..repositories.meta import db_revision, revision_alert
 from .charts import SparkLine, diverging, sparkline
 from .data import ago, default_role, finding_reference, parse_utc, plural, rank_view, scale_of
 from .draft_view import ROLE_LABELS, Champions, signed
@@ -269,14 +270,16 @@ def home_view(
     role = main_role(repo)
     count, latest = repo.capture_stats()
     history = repo.rank_history(repo.account or repo.rank_account())
+    alert = revision_alert(db_revision(repo.db))  # SPEC-57 §4.4 : même texte que le démarrage
+    status = (
+        f"{plural(count, 'partie')} capturée{'s' if count > 1 else ''} · dernière "
+        f"{ago(parse_utc(latest), now)}"
+        if count
+        else "Aucune partie capturée"
+    )
     return {
         "kicker": f"Coaching · rôle principal {ROLE_LABELS[role]}" if role else "Coaching",
-        "status": (
-            f"{plural(count, 'partie')} capturée{'s' if count > 1 else ''} · dernière "
-            f"{ago(parse_utc(latest), now)}"
-            if count
-            else "Aucune partie capturée"
-        ),
+        "status": f"{status} · {alert.removeprefix('[ALERTE] ')}" if alert else status,
         "fresh": bool(count),
         "axes": axes_view(repo, notice),
         "findings": _findings(repo, role),
