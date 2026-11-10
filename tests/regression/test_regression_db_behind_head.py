@@ -52,3 +52,22 @@ def test_check_database_silencieux_sur_base_a_jour(tmp_path, monkeypatch, capsys
 
     assert check_database() is True
     assert "[ALERTE]" not in capsys.readouterr().out
+
+
+def test_l_alerte_survit_au_clear_du_live_coach(tmp_path, monkeypatch, capsys):
+    """Le menu imprime l'alerte puis `run_draft_coach` efface la console : elle est réimprimée après."""
+    from unittest.mock import patch
+
+    from src.ui import draft_coach_ui
+
+    path = tmp_path / "en_retard.db"
+    _stamp(path, "b52d1e7c9a40")
+    monkeypatch.setattr(config, "DATABASE_PATH", str(path))
+    with (
+        patch.object(draft_coach_ui, "clear_console", lambda: print("<CLEAR>")),
+        patch.object(draft_coach_ui, "DraftMonitor", side_effect=KeyboardInterrupt),
+    ):
+        draft_coach_ui.run_draft_coach()
+
+    after_clear = capsys.readouterr().out.split("<CLEAR>")[-1]
+    assert "[ALERTE] Base en retard sur le code" in after_clear

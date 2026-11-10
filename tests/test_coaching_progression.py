@@ -241,6 +241,19 @@ class TestLiveCoachCommands:
 
         assert "Nouvel axe" in capsys.readouterr().out
 
+    def test_axe_command_reads_the_role_of_the_last_account_seen(self, db):
+        """SPEC-57 : trois parties en Top du principal, puis une en Jungle du smurf, la plus récente ;
+        l'axe se fixe sur le poste du dernier compte vu, pas sur celui du total des comptes."""
+        _store_history(db, "deaths_before_14", [2, 2, 2, 2], z=0.0)
+        db.connection.execute("UPDATE game_records SET puuid = 'main'")
+        db.connection.execute("UPDATE game_records SET puuid = 'smurf' WHERE game_id = 4")
+        db.connection.execute("UPDATE game_metrics SET role = 'jungle' WHERE game_id = 4")
+        db.connection.commit()
+
+        self._listener(db).handle_coaching_command("axe deaths_before_14")
+
+        assert [goal["role"] for goal in CoachingRepository(db).goals()] == ["jungle"]
+
 
 class TestObjectiveGoals:
     def _history(self, zs):

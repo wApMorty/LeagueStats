@@ -237,10 +237,11 @@ class CommandListener:
             if len(parts) != 2:
                 print("[AXE] Format attendu : axe <métrique>, ex. axe deaths_before_14")
                 return
-            roles = CoachingRepository(db).player_roles()
+            repo = CoachingRepository.played(db)  # SPEC-57 : le dernier compte vu, comme le bilan
+            roles = repo.player_roles()
             if not roles:
                 print("[AXE] Aucune partie analysée pour l'instant")
                 return
-            print(set_goal(CoachingRepository(db), parts[1], max(roles, key=roles.get)))
+            print(set_goal(repo, parts[1], max(roles, key=roles.get)))
         except Exception as e:
             print(f"[WARNING] Commande du coach de gameplay impossible : {e}")

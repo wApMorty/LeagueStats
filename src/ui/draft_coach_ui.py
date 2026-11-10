@@ -4,6 +4,7 @@ from dataclasses import replace
 from typing import Optional
 from ..draft_monitor import DraftMonitor
 from ..utils.console import clear_console
+from .checks import print_revision_alert
 from ..user_prefs import UserPrefs, load_user_prefs, save_user_prefs
 
 
@@ -34,6 +35,7 @@ def run_draft_coach(
     if auto_ban_hover:
         print("[AUTO-BAN-HOVER] Survol automatique des bans ACTIVÉ")
     print("Appuyez sur Ctrl+C pour arrêter le suivi.\n")
+    print_revision_alert()  # SPEC-57 : après le clear, sinon l'alerte de `check_database` s'efface
 
     monitor = None
     try:

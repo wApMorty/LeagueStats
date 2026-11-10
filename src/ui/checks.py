@@ -48,12 +48,17 @@ def check_database() -> bool:
         print("  - Lancez d'abord le parsing des données : python main.py")
         return False
 
+    print_revision_alert()
+    return True
+
+
+def print_revision_alert() -> None:
+    """Imprime `[ALERTE] Base en retard sur le code …` si la base n'est pas à la révision Alembic du
+    code (SPEC-57 §4.4). Best-effort : lecture en `mode=ro`, toute erreur avalée."""
     try:
-        with read_only(db_path) as db:
+        with read_only(config.DATABASE_PATH) as db:
             alert = revision_alert(db_revision(db))
         if alert:
             print(alert)
-    except Exception:  # best-effort : un démarrage ne tombe pas sur un contrôle de révision
+    except Exception:  # un démarrage ne tombe pas sur un contrôle de révision
         pass
-
-    return True
