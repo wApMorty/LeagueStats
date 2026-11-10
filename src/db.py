@@ -413,6 +413,10 @@ class Database:
         predicted_probability: float,
         model_version: str,
         strategy: Optional[str] = None,
+        puuid: Optional[str] = None,
+        recommended_champion_id: Optional[int] = None,
+        picked_champion_id: Optional[int] = None,
+        adherence_gap_pts: Optional[float] = None,
     ) -> Optional[int]:
         return self._predictions.insert_prediction(
             ally_champions,
@@ -421,6 +425,10 @@ class Database:
             predicted_probability,
             model_version,
             strategy,
+            puuid,
+            recommended_champion_id,
+            picked_champion_id,
+            adherence_gap_pts,
         )
 
     def update_prediction_outcome(

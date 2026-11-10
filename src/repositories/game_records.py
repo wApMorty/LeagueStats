@@ -44,15 +44,16 @@ class GameRecordsRepository:
         raw_game: str,
         raw_timeline: Optional[str],
         raw_eog: Optional[str],
+        puuid: Optional[str] = None,
     ) -> bool:
-        """Insère une partie capturée. False si elle l'était déjà."""
+        """Insère une partie capturée du compte `puuid` (SPEC-57). False si elle l'était déjà."""
         cursor = self.db.connection.cursor()
         cursor.execute(
             """
             INSERT OR IGNORE INTO game_records
             (game_id, queue_id, game_creation_utc, duration_s, player_participant_id,
-             raw_game, raw_timeline, raw_eog, captured_utc)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+             raw_game, raw_timeline, raw_eog, captured_utc, puuid)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), ?)
             """,
             (
                 game_id,
@@ -63,6 +64,7 @@ class GameRecordsRepository:
                 raw_game,
                 raw_timeline,
                 raw_eog,
+                puuid,
             ),
         )
         self.db.connection.commit()

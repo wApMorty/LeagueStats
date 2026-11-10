@@ -15,7 +15,7 @@ from unittest.mock import Mock
 import pytest
 
 from src.coaching import ranked
-from src.coaching.capture import GameCapture
+from src.coaching.capture import GameCapture, player_puuid
 
 FIXTURES = Path(__file__).parent / "fixtures" / "spike_gameplay"
 GAME_ID = 7998195590
@@ -79,6 +79,17 @@ class TestCaptureRecent:
         assert json.loads(raw_timeline) == TIMELINE
         assert raw_eog is None
         assert "1 partie(s) capturée(s)" in capsys.readouterr().out
+
+    def test_captured_game_carries_the_puuid_of_its_player(self, db, lcu):
+        """SPEC-57 : la partie porte le compte du participant joué (participant 1 : anon-4)."""
+        _capture(db, lcu).capture_recent()
+        assert _rows(db, "SELECT puuid FROM game_records") == [("anon-4",)]
+
+    def test_player_puuid_without_the_participant_is_none(self):
+        assert player_puuid(GAME, 3) == "anon-14"
+        assert player_puuid(GAME, 99) is None
+        assert player_puuid(GAME, None) is None
+        assert player_puuid({}, 1) is None
 
     def test_second_pass_captures_nothing_and_fetches_nothing(self, db, lcu):
         capture = _capture(db, lcu)

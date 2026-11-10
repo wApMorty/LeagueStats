@@ -188,3 +188,28 @@ def test_l_ordre_des_competences_va_de_la_page_onetricks_a_la_charge_utile(impor
 def test_page_sans_ordre_des_competences_donne_none_dans_la_charge_utile(importer, http):
     importer.on_tick(li.session(), li.state())
     assert importer.state(with_duel=True)["skills"] is None
+
+
+def _prediction_kwargs(monitor):
+    with patch("src.draft.final_analysis.clear_console"):
+        FinalDraftAnalyzer(monitor).analyze(fo.ALLY_IDS, fo.ENEMY_IDS, ally_lanes=fo.LANES_BY_ID)
+    return monitor.assistant.db.insert_prediction.call_args.kwargs
+
+
+def test_la_prediction_porte_le_compte_connecte():
+    """SPEC-57 tâche 284 : le puuid de `current-summoner` est écrit avec la prédiction."""
+    monitor = fo.make_monitor()
+    monitor.lcu._make_request.return_value = {"puuid": "main-puuid"}
+    assert _prediction_kwargs(monitor)["puuid"] == "main-puuid"
+
+
+@pytest.mark.parametrize("answer", [None, RuntimeError("LCU fermé")])
+def test_un_lcu_muet_ou_en_panne_ecrit_la_prediction_sans_compte(answer):
+    monitor = fo.make_monitor()
+    if isinstance(answer, Exception):
+        monitor.lcu._make_request.side_effect = answer
+    else:
+        monitor.lcu._make_request.return_value = answer
+    kwargs = _prediction_kwargs(monitor)
+    assert kwargs["puuid"] is None
+    assert monitor._last_prediction_id == 42

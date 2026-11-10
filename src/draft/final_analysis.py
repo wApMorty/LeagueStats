@@ -26,6 +26,7 @@ from ..analysis.mastery import term_of, with_term
 from ..analysis.probability import sigmoid
 from ..analysis.strategy import strategy_of
 from ..coaching.goals import draft_reminder
+from ..coaching.ranked import current_puuid
 from ..config_constants import analysis_config, draft_config, scraping_config
 from ..utils.console import clear_console
 
@@ -326,6 +327,10 @@ class FinalDraftAnalyzer:
         # SPEC-05 B7 §8: best-effort prediction logging for later calibration
         # (scripts/calibrate_model.py). Never blocks nor slows down the draft.
         try:
+            puuid = current_puuid(self.m.lcu)  # SPEC-57 : le compte joué
+        except Exception:  # pylint: disable=broad-exception-caught
+            puuid = None
+        try:
             self.m._last_prediction_id = self.m.assistant.db.insert_prediction(
                 ally_champions=ally_picks,
                 enemy_champions=enemy_picks,
@@ -342,6 +347,7 @@ class FinalDraftAnalyzer:
                 # l'utilisait déjà de son côté.
                 model_version=analysis_config.MODEL_VERSION,
                 strategy=strategy_of(self.m).name,  # SPEC-46
+                puuid=puuid,
             )
         except Exception as e:
             print(f"[WARNING] Échec de l'enregistrement de la prédiction: {e}")

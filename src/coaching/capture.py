@@ -37,6 +37,16 @@ from . import findings, goals, ranked, report
 EOG_SECRET_KEYS = ("mucJwtDto", "multiUserChatPassword")
 
 
+def player_puuid(game: dict, participant_id: Optional[int]) -> Optional[str]:
+    """Le puuid du participant `participant_id` dans le détail de la partie (SPEC-57), None s'il
+    n'y figure pas."""
+    for identity in game.get("participantIdentities") or []:
+        puuid = (identity.get("player") or {}).get("puuid")
+        if identity.get("participantId") == participant_id and puuid:
+            return puuid
+    return None
+
+
 class GameCapture:
     """Capture des parties et photos de classement pour le coach de gameplay."""
 
@@ -247,6 +257,7 @@ class GameCapture:
                 raw_game=json.dumps(game),
                 raw_timeline=json.dumps(timeline) if timeline else None,
                 raw_eog=eog_by_game.get(game_id),
+                puuid=player_puuid(game, match.get("participant_id")),
             )
             with self._lock:
                 self._eog_by_game.pop(game_id, None)

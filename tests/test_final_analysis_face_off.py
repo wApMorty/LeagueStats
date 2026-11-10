@@ -206,5 +206,6 @@ class TestCalibrationUnchanged:
             predicted_probability=0.55,
             model_version=analysis_config.MODEL_VERSION,
             strategy=draft_config.STRATEGY_DEFAULT,  # SPEC-46 : seul ajout, la probabilité ne bouge pas
+            puuid=None,  # SPEC-57 : compte du faux LCU, illisible
         )
         assert monitor._last_prediction_id == 42

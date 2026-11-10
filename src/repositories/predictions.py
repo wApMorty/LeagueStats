@@ -22,6 +22,10 @@ class PredictionsRepository:
         predicted_probability: float,
         model_version: str,
         strategy: Optional[str] = None,
+        puuid: Optional[str] = None,
+        recommended_champion_id: Optional[int] = None,
+        picked_champion_id: Optional[int] = None,
+        adherence_gap_pts: Optional[float] = None,
     ) -> Optional[int]:
         """Insert a prediction row (outcome NULL). Returns the new row id, or None on failure.
 
@@ -34,6 +38,10 @@ class PredictionsRepository:
             predicted_probability: Our team's predicted win probability, in [0, 1].
             model_version: analysis_config.MODEL_VERSION at prediction time.
             strategy: Nom de la stratégie active (SPEC-46) ; elle ne change pas la probabilité.
+            puuid: Compte connecté pendant la draft (SPEC-57), None s'il est inconnu.
+            recommended_champion_id: Conseil n° 1 du dernier classement avant mon lock (SPEC-57).
+            picked_champion_id: Mon pick (SPEC-57).
+            adherence_gap_pts: 100 × (p(n° 1) − p(mon pick)), None si mon pick n'est pas classé.
 
         Returns:
             The new row's id, or None if the insert failed (caller logs and
@@ -53,10 +61,22 @@ class PredictionsRepository:
                 """
                 INSERT INTO predictions
                 (created_utc, ally_champions, enemy_champions, ally_lanes,
-                 predicted_probability, model_version, outcome, strategy)
-                VALUES (datetime('now'), ?, ?, ?, ?, ?, NULL, ?)
+                 predicted_probability, model_version, outcome, strategy, puuid,
+                 recommended_champion_id, picked_champion_id, adherence_gap_pts)
+                VALUES (datetime('now'), ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)
                 """,
-                (ally_csv, enemy_csv, lanes_csv, predicted_probability, model_version, strategy),
+                (
+                    ally_csv,
+                    enemy_csv,
+                    lanes_csv,
+                    predicted_probability,
+                    model_version,
+                    strategy,
+                    puuid,
+                    recommended_champion_id,
+                    picked_champion_id,
+                    adherence_gap_pts,
+                ),
             )
             self.db.connection.commit()
             return cursor.lastrowid
