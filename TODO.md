@@ -16,8 +16,7 @@ horizons.
 ## Horizon 0 — Savoir si ça marche (≈ 1 semaine)
 
 [SPEC-57](docs/specs/SPEC-57-horizon-0-savoir-si-ca-marche.md) (🟡 rédigée le 2026-11-10) couvre 0.2 à 0.4.
-Arbitrages validés par @pj35 le 2026-11-10 ; à valider : SoloQ seule dans les tableaux, session coupée à
-90 min de pause.
+Tous les arbitrages validés par @pj35 le 2026-11-10.
 
 | # | Tâche | Chantier | Pts | Dépend de | État |
 |---|---|---|---:|---|---|

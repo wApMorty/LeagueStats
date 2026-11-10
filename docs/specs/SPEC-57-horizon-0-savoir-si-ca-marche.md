@@ -1,6 +1,6 @@
 # SPEC-57 — Horizon 0 : compte sur chaque partie, adhérence, écran Résultats
 
-**Statut** : 🟡 Rédigée le 2026-11-10, arbitrages validés par @pj35 le 2026-11-10 sauf deux « à valider » (§2).
+**Statut** : 🟡 Rédigée le 2026-11-10, tous les arbitrages validés par @pj35 le 2026-11-10 (§2).
 
 **Origine** : @pj35, 2026-11-10 — `/spec Horizon 0`, roadmap de `docs/AUDIT_2026_11.md` §9 (chantiers 0.2,
 0.3 et 0.4 ; 0.1, la recette groupée, est soldée).
@@ -57,8 +57,8 @@ compte joué ; chaque draft journalise le conseil n° 1 et mon pick ; l'accueil 
 | N° 1 comparé à mon pick | **Validé (@pj35, 2026-11-10)** : le dernier classement calculé avant que mon champion soit verrouillé. |
 | « Conseil suivi » | **Validé (@pj35, 2026-11-10)** : même champion que le n° 1. L'écart en points est stocké à part, pour un découpage ultérieur. |
 | Accueil | **Validé (@pj35, 2026-11-10)** : Résultats en tête, axes en dessous. Les constats et la revue du rôle quittent l'accueil (ils restent sur Progression). |
-| Files des tableaux de Résultats | **À valider** : SoloQ seule (`420`), comme les LP affichés. Flex ajoutable par la constante. |
-| Session | **À valider** : une pause de plus de 90 min ouvre une nouvelle session (découpage de l'audit §3.2). |
+| Files des tableaux de Résultats | **Validé (@pj35, 2026-11-10)** : SoloQ seule (`420`), comme les LP affichés. Flex ajoutable par la constante. |
+| Session | **Validé (@pj35, 2026-11-10)** : une pause de plus de 90 min ouvre une nouvelle session (découpage de l'audit §3.2). |
 
 ## 3. Approches considérées
 
@@ -191,7 +191,7 @@ Module pur `src/coaching/results.py` (aucun accès base, entrées = lignes lues 
 - `current_session(games, now, gap_min)` : parties, victoires et défaites de la session en cours (vide si la
   dernière partie date de plus de `gap_min`).
 
-Constantes dans `coaching_config` (`src/config_coaching.py`) : `RESULTS_QUEUE_IDS = (420,)` (à valider, §2),
+Constantes dans `coaching_config` (`src/config_coaching.py`) : `RESULTS_QUEUE_IDS = (420,)` (§2),
 `RESULTS_SESSION_GAP_MIN = 90` (audit §3.2), `RESULTS_LAST_GAMES = 20` (audit §9, 0.4),
 `RESULTS_GOLD_BAND = 500`, `RESULTS_DURATION_BOUNDS_MIN = (25, 32)`, `RESULTS_SESSION_RANKS = (4, 6)` (audit
 §3.2).
