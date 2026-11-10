@@ -4,6 +4,16 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+**Action requise : `python -m alembic upgrade head`** (migration `f3a8c2d61e57`, SPEC-57). Tant qu'elle manque, le Live Coach et le client le disent au démarrage, et l'accueil reste vide.
+
+### ✨ Feature
+
+- **Chaque partie et chaque prédiction portent leur compte** (SPEC-57) : la migration rattache l'historique (partie → compte du joueur dans la partie, prédiction → compte de sa partie, prédiction orpheline → compte principal). Sur la base du 2026-11-10 : 234 / 37 / 27 parties, aucune sans compte.
+- **Maîtrise, coaching et calibration lus pour le compte joué** (SPEC-57) : le compte connecté au client, à défaut le dernier vu. Les parties d'un smurf ne gonflent plus la maîtrise du principal, et un compte neuf part d'une maîtrise vide. Les axes restent partagés, jugés sur les parties du compte. La norme du lobby se lit sur les parties du même compte (`GRID_VERSION` 3 : l'analyse est recalculée au premier démarrage).
+- **Journal d'adhérence** (SPEC-57) : chaque prédiction garde le n° 1 du dernier classement avant mon lock, mon pick et l'écart en points (vide si le pick est hors du classement).
+- **Écran Résultats à l'accueil** (SPEC-57) : carte de rang, session en cours, 20 dernières parties SoloQ (champion, issue, durée), victoires par écart d'or à 15 min, par durée et par rang dans la session, et conseil suivi ou non. « n/10 » sous 10 parties. Les axes passent dessous ; les constats et le bilan du rôle restent sur Progression.
+- **Alerte de base en retard** (SPEC-57) : au démarrage (menu, Live Coach, client) et sur l'accueil, une base qui n'est pas à la révision Alembic du code le dit, avec la commande. Une prédiction qui échoue faute de colonne le dit aussi, au lieu d'un `[ERROR]` muet.
+
 ## [8.2.0] - 2026-11-10
 
 La build du duel est cohérente de bout en bout : l'ordre des compétences suit le duel (Malphite contre Nasus : W > E > Q), un core du duel demande 9 parties avant de remplacer la build générale, et les bottes prennent leur rang d'achat dans le bloc Core. La carte de draft rappelle aussi le vis-à-vis en counterpick.

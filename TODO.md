@@ -15,7 +15,7 @@ horizons.
 
 ## Horizon 0 — Savoir si ça marche (≈ 1 semaine)
 
-[SPEC-57](docs/specs/SPEC-57-horizon-0-savoir-si-ca-marche.md) (🟡 rédigée le 2026-11-10) couvre 0.2 à 0.4.
+[SPEC-57](docs/specs/SPEC-57-horizon-0-savoir-si-ca-marche.md) (✅ livrée le 2026-11-10) couvre 0.2 à 0.4.
 Tous les arbitrages validés par @pj35 le 2026-11-10.
 
 | # | Tâche | Chantier | Pts | Dépend de | État |
@@ -27,7 +27,7 @@ Tous les arbitrages validés par @pj35 le 2026-11-10.
 | 287 | Journal d'adhérence : n° 1 avant le lock, pick, écart | 0.3 | 3 | 284 | ✅ |
 | 288 | `src/coaching/results.py` : sessions, tableaux de l'audit §3.2, adhérence | 0.4 | 3 | 285, 287 | ✅ |
 | 289 | Écran Résultats à l'accueil, axes en dessous | 0.4 | 3 | 288 | ✅ |
-| 290 | Clôture : CHANGELOG, statuts ; `alembic upgrade head` et recette à @pj35 | — | 1 | 286, 289 | ⬜ |
+| 290 | Clôture : CHANGELOG, statuts ; `alembic upgrade head` et recette à @pj35 | — | 1 | 286, 289 | ✅ (migration et recette à faire) |
 
 ## Horizon 1 — Coach de résultats (≈ 3 semaines)
 

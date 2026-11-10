@@ -1,6 +1,6 @@
 # SPEC-57 — Horizon 0 : compte sur chaque partie, adhérence, écran Résultats
 
-**Statut** : 🟡 Rédigée le 2026-11-10, tous les arbitrages validés par @pj35 le 2026-11-10 (§2).
+**Statut** : ✅ Livrée le 2026-11-10 (tâches 283 à 289). `alembic upgrade head` sur `data/db.db` et recette @pj35 en partie réelle à faire (§6, vérification de bout en bout). Arbitrages validés par @pj35 le 2026-11-10 (§2).
 
 **Origine** : @pj35, 2026-11-10 — `/spec Horizon 0`, roadmap de `docs/AUDIT_2026_11.md` §9 (chantiers 0.2,
 0.3 et 0.4 ; 0.1, la recette groupée, est soldée).
