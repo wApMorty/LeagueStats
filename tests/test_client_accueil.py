@@ -61,7 +61,7 @@ def test_accueil_sur_base_vide(temp_db, assets):
     page = response.text
     assert response.status_code == 200
     assert "Aucune partie capturée" in page and "Aucune partie analysée : un axe se fixe" in page
-    assert "Pas de session en cours" in page and "Conseil suivi : 0 partie, 0/10" in page
+    assert "Pas de session en cours" in page and "Conseil n° 1" in page and "0/10" in page
     assert "0 axe actif sur 2" in page and page.count("Place libre") == 2
 
 
@@ -278,7 +278,8 @@ def test_la_session_en_cours_et_les_tableaux(db, assets):
         "Rang dans la session",
     ]
     first_rank = view["tables"][2]["rows"][0]
-    assert (first_rank["games"], first_rank["share"]) == ("1 partie", "1/10")
+    assert (first_rank["games"], first_rank["share"]) == (1, "1/10")
+    assert first_rank["games_title"] == "1 partie"
 
 
 def test_pas_de_session_si_la_derniere_partie_est_ancienne(db, assets):
@@ -291,13 +292,13 @@ def test_sous_dix_parties_une_case_affiche_n_sur_dix(db, assets):
     for i in range(10):
         capture(db, game_id=300 + i, pid=1, created=f"2026-10-05 08:{i:02d}:00")
     view = home_view(CoachingRepository(db), Champions(assets), NOW)
-    (duree,) = [r for r in view["tables"][1]["rows"] if r["games"] == "10 parties"]
+    (duree,) = [r for r in view["tables"][1]["rows"] if r["games"] == 10]
     assert duree["share"] in ("0 %", "100 %")  # dix parties identiques : 0 ou 10 victoires
     # une session de 10 parties : rangs 1 à 3 (3 parties), 4 et suivants (7), 6 et suivants (5)
     assert [r["share"] for r in view["tables"][2]["rows"]] == ["3/10", "7/10", "5/10"]
 
 
-def test_la_ligne_d_adherence_compte_les_parties_suivies(db, assets):
+def test_le_tableau_d_adherence_compte_les_parties_suivies(db, assets):
     for game_id, created in ((101, "2026-10-05 16:00:00"), (102, "2026-10-05 16:20:00")):
         capture(db, game_id=game_id, pid=1, created=created)
     capture(db, game_id=103, pid=1, created="2026-10-05 16:40:00")
@@ -305,7 +306,12 @@ def test_la_ligne_d_adherence_compte_les_parties_suivies(db, assets):
     predict(db, 102, 10, 10)
     predict(db, 103, 10, 20)  # un autre pick que le n° 1 recommandé
     view = home_view(CoachingRepository(db), Champions(assets), NOW)
-    assert view["adherence"] == "Conseil suivi : 2 parties, 2/10 · non suivi : 1 partie, 1/10"
+    table = view["adherence"]
+    assert table["title"] == "Conseil n° 1"
+    assert [(r["label"], r["games"], r["share"]) for r in table["rows"]] == [
+        ("Suivi", 2, "2/10"),
+        ("Non suivi", 1, "1/10"),
+    ]
 
 
 def test_seul_le_compte_connecte_ressort(db, temp_db, assets):

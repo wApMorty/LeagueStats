@@ -174,11 +174,17 @@ def _share(games: int, wins: int) -> str:
 
 
 def _table(title: str, rows: Sequence[Tuple[str, int, int]]) -> dict:
-    """Un tableau de l'écran Résultats : libellé, parties et taux de victoires de chaque case."""
+    """Un tableau de l'écran Résultats : libellé, nombre de parties et taux de victoires de chaque
+    case."""
     return {
         "title": title,
         "rows": [
-            {"label": label, "games": plural(games, "partie"), "share": _share(games, wins)}
+            {
+                "label": label,
+                "games": games,  # le nombre seul : la colonne reste étroite, le libellé tient
+                "games_title": plural(games, "partie"),
+                "share": _share(games, wins),
+            }
             for label, games, wins in rows
         ],
     }
@@ -195,12 +201,12 @@ def _session_text(games: List[dict], now: datetime) -> str:
     )
 
 
-def _adherence_text(games: List[dict]) -> str:
-    """Parties où le conseil (n° 1) a été suivi, et celles où il ne l'a pas été."""
+def _adherence_table(games: List[dict]) -> dict:
+    """Le quatrième tableau : parties où le conseil n° 1 a été suivi, et celles où il ne l'a pas
+    été (même forme que les trois autres, pour tenir sur la même rangée)."""
     (followed, followed_wins), (others, others_wins) = adherence(games)
-    return (
-        f"Conseil suivi : {plural(followed, 'partie')}, {_share(followed, followed_wins)} · "
-        f"non suivi : {plural(others, 'partie')}, {_share(others, others_wins)}"
+    return _table(
+        "Conseil n° 1", [("Suivi", followed, followed_wins), ("Non suivi", others, others_wins)]
     )
 
 
@@ -218,6 +224,7 @@ def _last_games(games: List[dict], champions: Champions) -> dict:
             {
                 "href": f"/parties/{g['game_id']}",
                 "champion": champions.name(g["champion_id"]),
+                "portrait": champions.image(g["champion_id"]),
                 "win": g["win"],
                 "outcome": "Victoire" if g["win"] else "Défaite",
                 "duration": clock(g["duration_s"] or 0),
@@ -237,7 +244,7 @@ def _results_view(games: List[dict], champions: Champions, now: datetime) -> dic
             _table("Durée de partie", by_duration(games)),
             _table("Rang dans la session", by_session_rank(games)),
         ],
-        "adherence": _adherence_text(games),
+        "adherence": _adherence_table(games),
     }
 
 
@@ -280,6 +287,6 @@ def empty_home() -> Dict[str, object]:
         "session": "Pas de session en cours",
         "last": {"games": [], "title": "Aucune partie"},
         "tables": [],
-        "adherence": "",
+        "adherence": None,
         "axes": None,
     }
