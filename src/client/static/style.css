@@ -1075,23 +1075,29 @@ h2 { margin: 0; font: 600 24px/1 var(--font-title); }
 .review-bad { --c: oklch(0.74 0.12 355); }
 .review-block .queue-name { color: var(--c); }
 .review-row b { color: var(--c); }
-/* SPEC-57 §4.7 : écran Résultats de l'accueil. Une fenêtre de 1280 × 800 le montre sans défiler :
-   Résultats à gauche, carte de rang compacte à droite, axes de travail dessous. */
-.home-results.results-block { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px;
+/* SPEC-57 §4.7 : écran Résultats de l'accueil. Résultats à gauche, carte de rang compacte à droite,
+   axes de travail dessous. Les tailles de base tiennent dans 1280 × 800 sans défiler ; `--g`, la place
+   en plus (0 à 1280 × 800, 172px à 1906 × 972, la fenêtre tuilée par Komorebi sur un 1080p), les fait
+   grandir pour remplir la fenêtre. */
+.page-accueil { --g: clamp(0px, min(100vh - 800px, (100vw - 1280px) * 0.275), 300px);
+  --p: calc(38px + var(--g) * 0.28); padding-bottom: 16px; }
+.home-results.results-block { position: relative; display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(340px + var(--g) * 0.35);
   grid-template-rows: auto 1fr; grid-template-areas: "head side" "games side" "tables tables";
-  gap: 10px 28px; align-items: start; margin-bottom: 10px; }
+  gap: calc(10px + var(--g) * 0.06) calc(28px + var(--g) * 0.1); align-items: start;
+  margin-bottom: calc(10px + var(--g) * 0.1); }
 .home-side { grid-area: side; }
 .results-head { grid-area: head; margin-bottom: 0; }
 .home-results .last-games { grid-area: games; }
 .results-tables { grid-area: tables; }
 /* Carte de rang compacte : toute la carte mène à /rang, l'emblème et le lien ne prennent pas de place. */
-.home-side .rank-card { padding: 18px 22px; }
+.home-side .rank-card { padding: calc(18px + var(--g) * 0.04) calc(22px + var(--g) * 0.04); }
 .home-side .queue-rank svg, .home-side .rank-link { display: none; }
 .home-side .rank-card .spark { margin-top: 10px; }
-/* Tout l'accueil tient dans 1280 × 800 : blocs et cartes d'axes resserrés sur cette page seulement. */
-.page-accueil { padding-bottom: 16px; }
-.home-results .last-games, .home-results .results-tables .results-block { gap: 5px; }
-.page-accueil .goal-card { min-height: 0; padding: 16px 22px; }
+.home-results .last-games, .home-results .results-tables .results-block {
+  gap: calc(5px + var(--g) * 0.03); }
+.page-accueil .goal-card { min-height: calc(var(--g) * 1.4);
+  padding: calc(16px + var(--g) * 0.05) 22px; }
 @media (max-width: 1100px) {
   .home-results.results-block { grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
     grid-template-areas: "side" "head" "games" "tables"; }
@@ -1099,13 +1105,18 @@ h2 { margin: 0; font: 600 24px/1 var(--font-title); }
 .results-block { display: flex; flex-direction: column; gap: 8px; }
 .results-block .queue-name { color: var(--muted); }
 .results-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.results-head span { font-size: 14px; }
-.results-games { display: flex; flex-wrap: wrap; gap: 8px 6px; }
-.results-game { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 40px;
-  font-size: 11px; color: var(--muted); text-decoration: none; }
+.results-head span { font-size: calc(14px + var(--g) * 0.02); }
+/* Deux rangées de dix parties sur toute la largeur de la colonne : la bulle grandit avec la place. */
+.results-games { display: grid; grid-template-columns: repeat(10, var(--p)); justify-content: space-between;
+  gap: calc(8px + var(--g) * 0.03) calc(6px + var(--g) * 0.04); }
+.results-game { display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: calc(11px + var(--g) * 0.012); color: var(--muted); text-decoration: none; }
+.results-game .portrait { width: var(--p); height: var(--p); }
 .results-game:hover { color: var(--ink); }
-.results-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 4px; }
-.results-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.6em; gap: 10px; font-size: 14px; }
+.results-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: calc(24px + var(--g) * 0.1); margin-top: 4px; }
+.results-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.6em; gap: 10px;
+  font-size: calc(14px + var(--g) * 0.02); }
 .results-row b { text-align: right; }
 
 /* ===== Écrans du client (SPEC-21 tâches 77 à 82) : profil, historique, collection, lobby, social ===== */
