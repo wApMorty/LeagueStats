@@ -10,6 +10,7 @@ rendent que ses parties (`(? IS NULL OR g.puuid = ?)`) ; `account=None` lit tous
 lectures d'une partie nommée et les écritures ne filtrent pas.
 """
 
+import json
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from ..config_winprob import winprob_config
@@ -261,6 +262,58 @@ class CoachingRepository:
             dict(zip(self._GAME_KEYS + ("has_timeline",), row[:6] + (bool(row[6]),)))
             for row in rows
         ]
+
+    def result_games(self, queue_ids: Sequence[int]) -> List[dict]:
+        """Parties du compte du dépôt des files `queue_ids` (SPEC-57 §4.6), de la plus ancienne à la
+        plus récente. `win` et le champion se lisent dans le brut comme `_last_games` ; une partie au
+        brut illisible est ignorée. `gold_diff_15` est None si la métrique manque ; les deux ids de
+        la prédiction liée (`game_id`) sont None si elle n'existe pas."""
+        wanted = set(queue_ids)
+        rows = self._rows(
+            """
+            SELECT g.game_id, g.queue_id, g.game_creation_utc, g.duration_s,
+                   g.player_participant_id, g.raw_game, m.value,
+                   p.recommended_champion_id, p.picked_champion_id
+            FROM game_records g
+            LEFT JOIN game_metrics m
+              ON m.game_id = g.game_id AND m.is_player = 1 AND m.metric = ?
+            LEFT JOIN predictions p ON p.game_id = g.game_id
+            WHERE (? IS NULL OR g.puuid = ?)
+            ORDER BY g.game_creation_utc, g.game_id
+            """,
+            ("gold_diff_15",) + self._who,
+        )
+        keys = (
+            "game_id",
+            "created",
+            "duration_s",
+            "win",
+            "gold_diff_15",
+            "champion_id",
+            "recommended_champion_id",
+            "picked_champion_id",
+        )
+        games = []
+        for game_id, queue_id, created, duration_s, pid, raw, gold, recommended, picked in rows:
+            if queue_id not in wanted:
+                continue
+            try:
+                game = json.loads(raw)
+                me = next(p for p in game["participants"] if p["participantId"] == pid)
+                values = (
+                    game_id,
+                    created,
+                    duration_s,
+                    bool(me["stats"]["win"]),
+                    gold,
+                    me["championId"],
+                    recommended,
+                    picked,
+                )
+            except (KeyError, TypeError, ValueError, StopIteration):
+                continue
+            games.append(dict(zip(keys, values)))
+        return games
 
     def game_record(self, game_id: int) -> Optional[dict]:
         """Une partie capturée avec son brut et sa timeline (None si absente), ou None si inconnue."""

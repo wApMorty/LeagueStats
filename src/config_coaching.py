@@ -113,5 +113,20 @@ class CoachingConfig:
         }
     )
 
+    # ---------- écran Résultats (SPEC-57 §4.6, tâche 288) ----------
+
+    # Files de l'écran Résultats : SoloQ seule (SPEC-57 §2).
+    RESULTS_QUEUE_IDS: tuple = (420,)
+    # Pause qui ouvre une session, en minutes (docs/AUDIT_2026_11.md §3.2 : 90 min de pause).
+    RESULTS_SESSION_GAP_MIN: int = 90
+    # Dernières parties affichées (audit §9, chantier 0.4).
+    RESULTS_LAST_GAMES: int = 20
+    # Écart d'or à 15 min, en points, au-delà duquel c'est une avance ou un retard (audit §3.2).
+    RESULTS_GOLD_BAND: int = 500
+    # Bornes de durée en minutes : moins de 25, de 25 à 32, 32 et plus (audit §3.2).
+    RESULTS_DURATION_BOUNDS_MIN: Tuple[int, int] = (25, 32)
+    # Rangs de session : 1 à 3, 4 et plus, 6 et plus (audit §3.2).
+    RESULTS_SESSION_RANKS: Tuple[int, int] = (4, 6)
+
 
 coaching_config = CoachingConfig()
