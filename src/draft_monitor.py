@@ -11,6 +11,7 @@ from .constants import TOP_SOLOQ_POOL
 from .config_constants import analysis_config, draft_config
 from .coaching.capture import GameCapture
 from .coaching.post_game_watcher import PostGameWatcher
+from .coaching.ranked import played_account
 from .winprob.crawl import Crawler
 from .winprob.scout import Scout
 from .draft.state import ChampionAction, DraftState
@@ -109,7 +110,11 @@ class DraftMonitor:
                 "depuis la racine du projet pour les calculer."
             )
         # SPEC-41 : ma maîtrise par champion, rechargée à chaque nouvelle draft (lifecycle).
-        self.mastery = MasteryTerm.load(self.assistant.db, verbose)
+        # SPEC-57 : le LCU n'est pas encore connecté ici (aucune requête), le dernier compte vu
+        # en base sert ; chaque nouvelle draft relit le compte connecté (lifecycle).
+        self.mastery = MasteryTerm.load(
+            self.assistant.db, verbose, played_account(None, self.assistant.db)
+        )
         self.search = DraftSearch(
             self.evaluator,
             CandidatePool(self.assistant.db, draft_config.SEARCH_TOP_N, verbose=verbose),

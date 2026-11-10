@@ -15,20 +15,19 @@ from typing import List, Optional, Sequence, Tuple
 Row = Tuple[float, int]  # (predicted_probability, outcome)
 
 
-def fetch_labeled_predictions(db, model_version: Optional[str] = None) -> List[Row]:
+def fetch_labeled_predictions(
+    db, model_version: Optional[str] = None, account: Optional[str] = None
+) -> List[Row]:
     """Rows with a known outcome, optionally restricted to one model_version
-    (SPEC-05 §7: mixing model versions makes calibration meaningless)."""
+    (SPEC-05 §7: mixing model versions makes calibration meaningless) and to one
+    account's puuid (SPEC-57; None: every account)."""
     cursor = db.connection.cursor()
-    if model_version:
-        cursor.execute(
-            "SELECT predicted_probability, outcome FROM predictions "
-            "WHERE outcome IS NOT NULL AND model_version = ?",
-            (model_version,),
-        )
-    else:
-        cursor.execute(
-            "SELECT predicted_probability, outcome FROM predictions WHERE outcome IS NOT NULL"
-        )
+    cursor.execute(
+        "SELECT predicted_probability, outcome FROM predictions "
+        "WHERE outcome IS NOT NULL AND (? IS NULL OR model_version = ?) "
+        "AND (? IS NULL OR puuid = ?)",
+        (model_version or None, model_version or None, account, account),
+    )
     return cursor.fetchall()
 
 

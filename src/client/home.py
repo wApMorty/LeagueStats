@@ -263,12 +263,12 @@ def home_view(
     champions: Champions,
     now: datetime,
     notice: Optional[str] = None,
-    puuid: Optional[str] = None,
 ) -> dict:
-    """L'accueil du coaching ; la carte Rang est celle du compte `puuid` (sinon du dernier vu)."""
+    """L'accueil du coaching du compte du dépôt ; la carte Rang est la sienne (sinon celle de la
+    dernière photo)."""
     role = main_role(repo)
     count, latest = repo.capture_stats()
-    history = repo.rank_history(puuid or repo.rank_account())
+    history = repo.rank_history(repo.account or repo.rank_account())
     return {
         "kicker": f"Coaching · rôle principal {ROLE_LABELS[role]}" if role else "Coaching",
         "status": (

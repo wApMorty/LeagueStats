@@ -71,6 +71,18 @@ def test_accueil_sur_base_non_migree(tmp_path, assets):
     assert response.status_code == 200 and "Base non migrée" in response.text
 
 
+def test_accueil_sur_base_en_retard_sans_colonne_puuid(tmp_path, assets):
+    """SPEC-57 : une base d'avant f3a8c2d61e57 (game_records sans puuid) donne l'état vide, pas une 500."""
+    path = tmp_path / "ancienne.db"
+    with sqlite3.connect(path) as connection:
+        connection.execute(
+            "CREATE TABLE game_records (game_id INTEGER PRIMARY KEY, queue_id INTEGER, "
+            "game_creation_utc TEXT, player_participant_id INTEGER, raw_game TEXT, captured_utc TEXT)"
+        )
+    response = client(path, assets).get("/")
+    assert response.status_code == 200 and "Base non migrée" in response.text
+
+
 def test_la_proposition_du_coach_est_affichee_sans_rien_ecrire(db, temp_db, assets):
     weak_history(db)
     page = client(temp_db, assets).get("/").text
@@ -247,9 +259,11 @@ def test_la_carte_rang_suit_le_compte_demande(db, assets):
             (f"2026-10-0{i + 2} 12:00:00", lp),
         )
     db.connection.commit()
-    repo = CoachingRepository(db)
-    assert home_view(repo, Champions(assets), NOW, puuid="smurf")["rank"]["tier"] == "Or I"
-    assert home_view(repo, Champions(assets), NOW)["rank"]["tier"] == "Émeraude II"
+    smurf = CoachingRepository(db, account="smurf")  # SPEC-57 : le compte vient du dépôt
+    assert home_view(smurf, Champions(assets), NOW)["rank"]["tier"] == "Or I"
+    assert (
+        home_view(CoachingRepository(db), Champions(assets), NOW)["rank"]["tier"] == "Émeraude II"
+    )
 
 
 def test_etat_de_la_base_frais_ou_vide(db, assets):

@@ -69,8 +69,8 @@ def game_report(
 
 
 def review(db) -> List[str]:
-    """Bilan : LP, progrès et reculs, schémas, profil, axes (§7.4)."""
-    repo = CoachingRepository(db)
+    """Bilan : LP, progrès et reculs, schémas, profil, axes (§7.4), du dernier compte vu (SPEC-57)."""
+    repo = CoachingRepository.played(db)
     roles = repo.player_roles()
     if not roles:
         return ["[INFO] Bilan : aucune partie analysée pour l'instant"]

@@ -4,6 +4,10 @@ game_metrics, game_findings, coaching_goals, goal_verdicts, et lectures de
 game_records et rank_snapshots. Hors de la façade `Database` (déjà longue) :
 les modules de src/coaching/ instancient ce repository sur la base ouverte.
 Sans try/except, comme game_records.py : les appelants sont best-effort.
+
+SPEC-57 : le dépôt porte un compte (`account`, puuid). Les lectures de l'historique du joueur ne
+rendent que ses parties (`(? IS NULL OR g.puuid = ?)`) ; `account=None` lit tous les comptes. Les
+lectures d'une partie nommée et les écritures ne filtrent pas.
 """
 
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -14,8 +18,22 @@ from ..config_winprob import winprob_config
 class CoachingRepository:
     """Lectures et écritures de l'analyse des parties capturées."""
 
-    def __init__(self, db) -> None:
+    def __init__(self, db, account: Optional[str] = None) -> None:
         self.db = db
+        self.account = account
+
+    @classmethod
+    def played(cls, db, connected: Optional[str] = None) -> "CoachingRepository":
+        """Le dépôt du compte joué (SPEC-57 §2) : `connected`, le compte connecté au client, à
+        défaut le dernier vu en base (`last_account`)."""
+        repo = cls(db)
+        repo.account = connected or repo.last_account()
+        return repo
+
+    @property
+    def _who(self) -> Tuple[Optional[str], Optional[str]]:
+        """Les deux paramètres du filtre `(? IS NULL OR g.puuid = ?)`."""
+        return (self.account, self.account)
 
     def _rows(self, sql: str, params: Sequence = ()) -> list:
         cursor = self.db.connection.cursor()
@@ -32,13 +50,13 @@ class CoachingRepository:
         """Parties capturées sans aucune ligne de métriques, de la plus ancienne à la plus récente."""
         rows = self._rows("""
             SELECT game_id, queue_id, game_creation_utc, duration_s, player_participant_id,
-                   raw_game, raw_timeline, raw_eog
+                   raw_game, raw_timeline, raw_eog, puuid
             FROM game_records
             WHERE game_id NOT IN (SELECT DISTINCT game_id FROM game_metrics)
             ORDER BY game_creation_utc
             """)
         keys = ("game_id", "queue_id", "created", "duration_s", "player_pid", "game", "timeline")
-        return [dict(zip(keys + ("eog",), row)) for row in rows]
+        return [dict(zip(keys + ("eog", "puuid"), row)) for row in rows]
 
     def has_stale_analysis(self, grid_version: int) -> bool:
         return bool(
@@ -57,17 +75,21 @@ class CoachingRepository:
 
     # ---------- références ----------
 
-    def norm_values(self, role: str, metric: str, before_utc: str, window: int) -> List[float]:
-        """Valeurs des autres joueurs du poste, sur les `window` parties précédentes."""
+    def norm_values(
+        self, role: str, metric: str, before_utc: str, window: int, puuid: Optional[str] = None
+    ) -> List[float]:
+        """Valeurs des autres joueurs du poste, sur les `window` parties précédentes du compte
+        `puuid` (SPEC-57 : une partie est comparée aux lobbys de son compte ; None : tous)."""
         rows = self._rows(
             """
             SELECT m.value FROM game_metrics m
             WHERE m.is_player = 0 AND m.role = ? AND m.metric = ?
               AND m.game_id IN (
-                  SELECT game_id FROM game_records WHERE game_creation_utc < ?
+                  SELECT game_id FROM game_records
+                  WHERE game_creation_utc < ? AND (? IS NULL OR puuid = ?)
                   ORDER BY game_creation_utc DESC LIMIT ?)
             """,
-            (role, metric, before_utc, window),
+            (role, metric, before_utc, puuid, puuid, window),
         )
         return [row[0] for row in rows]
 
@@ -120,20 +142,33 @@ class CoachingRepository:
                   SELECT DISTINCT m2.game_id FROM game_metrics m2
                   JOIN game_records g2 ON g2.game_id = m2.game_id
                   WHERE m2.is_player = 1 AND (? IS NULL OR m2.role = ?)
+                    AND (? IS NULL OR g2.puuid = ?)
                   ORDER BY g2.game_creation_utc DESC LIMIT ?)
             ORDER BY g.game_creation_utc DESC
             """,
-            (role, role, role, role, limit),
+            (role, role, role, role) + self._who + (limit,),
         )
         return [dict(zip(keys, row)) for row in rows]
 
     def player_roles(self) -> Dict[str, int]:
         """Nombre de parties analysées par poste du joueur."""
         rows = self._rows(
-            "SELECT role, COUNT(DISTINCT game_id) FROM game_metrics "
-            "WHERE is_player = 1 AND role IS NOT NULL GROUP BY role"
+            "SELECT m.role, COUNT(DISTINCT m.game_id) FROM game_metrics m "
+            "JOIN game_records g ON g.game_id = m.game_id "
+            "WHERE m.is_player = 1 AND m.role IS NOT NULL AND (? IS NULL OR g.puuid = ?) "
+            "GROUP BY m.role",
+            self._who,
         )
         return dict(rows)
+
+    def last_account(self) -> Optional[str]:
+        """Le compte de la partie capturée la plus récente, à défaut celui de la dernière photo de
+        rang (SPEC-57 : « à défaut le dernier vu »)."""
+        rows = self._rows(
+            "SELECT puuid FROM game_records WHERE puuid IS NOT NULL "
+            "ORDER BY game_creation_utc DESC LIMIT 1"
+        )
+        return rows[0][0] if rows else self.rank_account()
 
     def rank_account(self) -> Optional[str]:
         """Le puuid du compte de la photo la plus récente rattachée à un compte (SPEC-52)."""
@@ -178,7 +213,10 @@ class CoachingRepository:
 
     def capture_stats(self) -> Tuple[int, Optional[str]]:
         """(parties capturées, horodatage UTC de la dernière capture)."""
-        count, latest = self._rows("SELECT COUNT(*), MAX(captured_utc) FROM game_records")[0]
+        count, latest = self._rows(
+            "SELECT COUNT(*), MAX(captured_utc) FROM game_records WHERE (? IS NULL OR puuid = ?)",
+            self._who,
+        )[0]
         return count, latest
 
     def game_findings(self, game_id: int) -> List[dict]:
@@ -216,8 +254,8 @@ class CoachingRepository:
         rows = self._rows(
             "SELECT game_id, queue_id, game_creation_utc, duration_s, player_participant_id, "
             "raw_game, raw_timeline IS NOT NULL FROM game_records "
-            "ORDER BY game_creation_utc DESC LIMIT ?",
-            (limit,),
+            "WHERE (? IS NULL OR puuid = ?) ORDER BY game_creation_utc DESC LIMIT ?",
+            self._who + (limit,),
         )
         return [
             dict(zip(self._GAME_KEYS + ("has_timeline",), row[:6] + (bool(row[6]),)))
@@ -235,11 +273,18 @@ class CoachingRepository:
 
     def captured_game_ids(self) -> set:
         """Les identifiants de toutes les parties capturées (pour relier l'historique du LCU)."""
-        return {row[0] for row in self._rows("SELECT game_id FROM game_records")}
+        return {
+            row[0]
+            for row in self._rows(
+                "SELECT game_id FROM game_records WHERE (? IS NULL OR puuid = ?)", self._who
+            )
+        }
 
     def latest_game_id(self) -> Optional[int]:
         rows = self._rows(
-            "SELECT game_id FROM game_records ORDER BY game_creation_utc DESC LIMIT 1"
+            "SELECT game_id FROM game_records WHERE (? IS NULL OR puuid = ?) "
+            "ORDER BY game_creation_utc DESC LIMIT 1",
+            self._who,
         )
         return rows[0][0] if rows else None
 
@@ -283,7 +328,9 @@ class CoachingRepository:
         """(version du modèle, prédictions dont l'issue est connue), de la plus fournie à la moins fournie."""
         return self._rows(
             "SELECT model_version, COUNT(*) FROM predictions WHERE outcome IS NOT NULL "
-            "GROUP BY model_version ORDER BY COUNT(*) DESC, model_version"
+            "AND (? IS NULL OR puuid = ?) "
+            "GROUP BY model_version ORDER BY COUNT(*) DESC, model_version",
+            self._who,
         )
 
     # ---------- impact sur la win chance (SPEC-20) ----------
@@ -343,16 +390,20 @@ class CoachingRepository:
         ancienne à la plus récente (SPEC-41 : maîtrise personnelle par champion). Les files sont
         filtrées ici : quelques centaines de parties, et une requête sans liste `IN` à construire.
         """
-        rows = self._rows("""
+        rows = self._rows(
+            """
             SELECT g.queue_id, m.champion_id, 100 * SUM(i.delta_p)
             FROM game_records g
             JOIN game_impact i
               ON i.game_id = g.game_id AND i.participant_id = g.player_participant_id
             JOIN (SELECT DISTINCT game_id, champion_id FROM game_metrics WHERE is_player = 1) m
               ON m.game_id = g.game_id
+            WHERE (? IS NULL OR g.puuid = ?)
             GROUP BY g.game_id, m.champion_id
             ORDER BY g.game_creation_utc
-            """)
+            """,
+            self._who,
+        )
         wanted = set(queue_ids)
         return [(champion_id, points) for queue, champion_id, points in rows if queue in wanted]
 
@@ -367,10 +418,11 @@ class CoachingRepository:
             WHERE i.game_id IN (
                 SELECT DISTINCT i2.game_id FROM game_impact i2 JOIN game_records g2
                   ON g2.game_id = i2.game_id
+                WHERE (? IS NULL OR g2.puuid = ?)
                 ORDER BY g2.game_creation_utc DESC LIMIT ?)
             ORDER BY g.game_creation_utc DESC, i.event_time_ms
             """,
-            (limit,),
+            self._who + (limit,),
         )
         return [dict(zip(keys, row)) for row in rows]
 
@@ -422,8 +474,9 @@ class CoachingRepository:
         rows = self._rows(
             """
             SELECT v.held FROM goal_verdicts v JOIN game_records g ON g.game_id = v.game_id
-            WHERE v.goal_id = ? ORDER BY g.game_creation_utc DESC LIMIT ?
+            WHERE v.goal_id = ? AND (? IS NULL OR g.puuid = ?)
+            ORDER BY g.game_creation_utc DESC LIMIT ?
             """,
-            (goal_id, limit),
+            (goal_id,) + self._who + (limit,),
         )
         return [bool(row[0]) for row in rows]

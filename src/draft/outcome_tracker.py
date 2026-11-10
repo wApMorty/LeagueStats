@@ -32,6 +32,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from ..analysis.calibration import fetch_labeled_predictions
 from ..config_constants import analysis_config, draft_config
+from ..coaching.ranked import played_account
 from . import calibration_notice
 
 
@@ -100,7 +101,9 @@ class OutcomeTracker:
         # (qui compte toutes les résolutions, pas seulement celles de la
         # MODEL_VERSION courante).
         model_version = analysis_config.MODEL_VERSION
-        before_count = len(fetch_labeled_predictions(self.m.assistant.db, model_version))
+        # SPEC-57 : le rappel ne compte que les prédictions du compte joué.
+        account = played_account(self.m.lcu, self.m.assistant.db)
+        before_count = len(fetch_labeled_predictions(self.m.assistant.db, model_version, account))
 
         used_prediction_ids: Set[int] = set()
         used_game_ids: Set[int] = set()
@@ -136,7 +139,7 @@ class OutcomeTracker:
 
         if resolved_count:
             self._print_summary(resolved_count)
-            self._maybe_notify_calibration(before_count, model_version)
+            self._maybe_notify_calibration(before_count, model_version, account)
         return resolved_count
 
     def _temporal_candidates(
@@ -225,7 +228,9 @@ class OutcomeTracker:
             f"({analysis_config.MIN_ROWS_FOR_CALIBRATION} requises pour calibrer)"
         )
 
-    def _maybe_notify_calibration(self, before_count: int, model_version: str) -> None:
+    def _maybe_notify_calibration(
+        self, before_count: int, model_version: str, account: Optional[str] = None
+    ) -> None:
         """SPEC-12 : affiche le diagnostic de calibration quand ce lot de
         résolutions vient de franchir MIN_ROWS_FOR_CALIBRATION ou un
         multiple ultérieur d'AUTO_CALIBRATION_CHECK_INTERVAL.
@@ -235,13 +240,14 @@ class OutcomeTracker:
         en base à ce stade), ni interrompre l'appelant.
         """
         try:
-            after_count = len(fetch_labeled_predictions(self.m.assistant.db, model_version))
+            db = self.m.assistant.db
+            after_count = len(fetch_labeled_predictions(db, model_version, account))
             if not calibration_notice.should_trigger(before_count, after_count):
                 return
-            summary = calibration_notice.format_summary(self.m.assistant.db, model_version)
+            summary = calibration_notice.format_summary(db, model_version, account)
             if summary:
                 print("\n" + summary)
-            proposal = calibration_notice.build_proposal(self.m.assistant.db, model_version)
+            proposal = calibration_notice.build_proposal(db, model_version, account)
             if proposal:
                 self.m._pending_calibration = proposal
                 print(calibration_notice.format_proposal(proposal))

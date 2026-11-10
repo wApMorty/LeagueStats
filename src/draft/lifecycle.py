@@ -20,6 +20,7 @@ import time
 from typing import Callable, Optional, TypeVar
 
 from ..analysis.mastery import MasteryTerm
+from ..coaching.ranked import played_account
 from ..config_constants import draft_config
 from ..utils.console import clear_console
 from ..winprob.scout import TOPIC as SCOUT_TOPIC
@@ -172,7 +173,8 @@ class MonitorLifecycle:
         """Ma maîtrise avec la dernière partie capturée (SPEC-41). Best-effort : en cas d'erreur, le
         terme précédent reste en place et la draft continue."""
         try:
-            self.m.mastery = MasteryTerm.read(self.m.assistant.db)
+            db = self.m.assistant.db
+            self.m.mastery = MasteryTerm.read(db, played_account(self.m.lcu, db))  # SPEC-57
         except Exception as error:  # pylint: disable=broad-exception-caught
             if self.m.verbose:
                 print(f"[ALERTE] Maîtrise personnelle non rechargée ({error})")

@@ -49,10 +49,11 @@ def should_trigger(before_count: int, after_count: int) -> bool:
     return (before_count - threshold) // interval != (after_count - threshold) // interval
 
 
-def format_summary(db, model_version: str) -> Optional[str]:
+def format_summary(db, model_version: str, account: Optional[str] = None) -> Optional[str]:
     """French summary for the live console, or None if there isn't actually
-    enough data (defensive: should_trigger() already gates the call site)."""
-    rows = fetch_labeled_predictions(db, model_version)
+    enough data (defensive: should_trigger() already gates the call site).
+    `account`: the played account's puuid (SPEC-57), None for every account."""
+    rows = fetch_labeled_predictions(db, model_version, account)
     if len(rows) < analysis_config.MIN_ROWS_FOR_CALIBRATION:
         return None
 
@@ -166,9 +167,10 @@ def diagnose(rows: List[Row], model_version: str) -> Diagnostic:
     return Diagnostic(n=n, scale=scale, low=low, high=high, proposal=proposal, refusal=refusal)
 
 
-def build_proposal(db, model_version: str) -> Optional[Proposal]:
-    """Proposition de réglage, None si la règle de `diagnose` la refuse."""
-    return diagnose(fetch_labeled_predictions(db, model_version), model_version).proposal
+def build_proposal(db, model_version: str, account: Optional[str] = None) -> Optional[Proposal]:
+    """Proposition de réglage sur les prédictions du compte `account` (SPEC-57), None si la règle de
+    `diagnose` la refuse."""
+    return diagnose(fetch_labeled_predictions(db, model_version, account), model_version).proposal
 
 
 def format_proposal(proposal: Proposal) -> str:

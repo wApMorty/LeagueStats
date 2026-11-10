@@ -105,7 +105,11 @@ def analyze_game(
             norm = norm_reference(
                 row.metric,
                 repo.norm_values(
-                    role, row.metric, record["created"], coaching_config.NORM_WINDOW_GAMES
+                    role,
+                    row.metric,
+                    record["created"],
+                    coaching_config.NORM_WINDOW_GAMES,
+                    record.get("puuid"),
                 ),
             )
             objective = objectives.get(row.metric)

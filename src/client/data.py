@@ -559,7 +559,7 @@ def calibration_view(repo, version: Optional[str], phase_kind: str = "closed") -
     }
     if chosen is None:
         return view
-    rows = fetch_labeled_predictions(repo.db, chosen)
+    rows = fetch_labeled_predictions(repo.db, chosen, repo.account)  # SPEC-57
     view["n"] = len(rows)
     if len(rows) < analysis_config.MIN_ROWS_FOR_CALIBRATION:
         return view
@@ -618,6 +618,7 @@ class _NoPredictions:
     """Ce que lit `calibration_view` quand la base n'a pas (encore) de table de prédictions."""
 
     db = None
+    account = None
 
     @staticmethod
     def labelled_versions() -> list:

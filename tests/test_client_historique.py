@@ -161,6 +161,7 @@ def test_la_partie_capturee_renvoie_vers_son_analyse(db, temp_db, tmp_path):
         raw_game=json.dumps({"participants": []}),
         raw_timeline=None,
         raw_eog=None,
+        puuid=PUUID,  # SPEC-57 : la partie du compte connecté au faux client
     )
     assert CoachingRepository(db).captured_game_ids() == {GAME_ID}
     web = client(temp_db, tmp_path, FauxLcuNav())

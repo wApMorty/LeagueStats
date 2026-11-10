@@ -289,13 +289,18 @@ def create_app(
             detail=f"{type(exc).__name__} : {exc}",
         )
 
+    def repo_of(db) -> CoachingRepository:
+        """Le dépôt du compte connecté au client, à défaut du dernier vu (SPEC-57 §2)."""
+        return CoachingRepository.played(db, current_puuid(proxy))
+
     def coaching(reader: Callable[[CoachingRepository], Any], empty: Callable[[], Any]) -> Any:
-        """Lit la base en lecture seule ; tables absentes (base non migrée) : l'état vide, pas une 500."""
+        """Lit la base en lecture seule ; tables ou colonnes absentes (base non migrée, ou en retard
+        sur le code) : l'état vide, pas une 500."""
         try:
             with read_only(app.state.db_path) as db:
-                return reader(CoachingRepository(db))
+                return reader(repo_of(db))
         except sqlite3.OperationalError as error:
-            if "no such table" not in str(error):
+            if "no such table" not in str(error) and "no such column" not in str(error):
                 raise
             return empty()
 
@@ -321,8 +326,7 @@ def create_app(
     @app.get("/", response_class=HTMLResponse)
     def accueil(request: Request):
         champions, now = Champions(app.state.assets), datetime.now(timezone.utc)
-        puuid = current_puuid(proxy)
-        view = coaching(lambda repo: home_view(repo, champions, now, puuid=puuid), empty_home)
+        view = coaching(lambda repo: home_view(repo, champions, now), empty_home)
         return render(request, "accueil.html", v=view)
 
     def axes_fragment(request: Request, notice: Optional[str] = None) -> HTMLResponse:
@@ -347,14 +351,14 @@ def create_app(
         ):
             return JSONResponse({"detail": "axe invalide"}, status_code=400)
         with writable(app.state.db_path) as db:
-            message = set_goal(CoachingRepository(db), metric, role, origin, reference)
+            message = set_goal(repo_of(db), metric, role, origin, reference)
         return axes_fragment(request, message.removeprefix("[AXE] "))
 
     @app.post("/accueil/axe/{goal_id}/clore", response_class=HTMLResponse)
     def axe_clore(request: Request, goal_id: int):
         """Clôt un axe actif (statut `dropped`, comme quand le Live Coach en déplace un)."""
         with writable(app.state.db_path) as db:
-            repo = CoachingRepository(db)
+            repo = repo_of(db)
             if not any(goal["id"] == goal_id for goal in repo.goals()):
                 return JSONResponse({"detail": "axe inconnu ou déjà clos"}, status_code=404)
             repo.set_goal_status(goal_id, "dropped")
@@ -362,9 +366,8 @@ def create_app(
 
     @app.get("/rang", response_class=HTMLResponse)
     def rang(request: Request):
-        puuid = current_puuid(proxy)
         view = coaching(
-            lambda repo: rank_view(repo.rank_history(puuid or repo.rank_account())),
+            lambda repo: rank_view(repo.rank_history(repo.account or repo.rank_account())),
             lambda: rank_view([]),
         )
         return render(request, "rang.html", v=view)

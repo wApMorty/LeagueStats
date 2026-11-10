@@ -12,6 +12,7 @@ Deux sources LCU, relevées par le spike du 2026-09-28 :
 from typing import Optional
 
 from ..config_constants import coaching_config
+from ..repositories.coaching import CoachingRepository
 
 # L'événement WebSocket de cet URI porte la même notification que le GET, à l'instant où elle naît.
 LP_NOTIFICATION_URI = "/lol-ranked/v1/current-lp-change-notification"
@@ -23,6 +24,20 @@ def current_puuid(lcu) -> Optional[str]:
     summoner = lcu._make_request(CURRENT_SUMMONER)
     puuid = summoner.get("puuid") if isinstance(summoner, dict) else None
     return puuid if isinstance(puuid, str) and puuid else None
+
+
+def played_account(lcu, db) -> Optional[str]:
+    """Le compte lu par la maîtrise et la calibration (SPEC-57 §2) : celui connecté au client
+    (`lcu`, None pour ne pas l'interroger), à défaut le dernier vu en base. None si aucun n'est
+    connu ; ne lève jamais."""
+    try:
+        puuid = current_puuid(lcu) if lcu is not None else None
+    except Exception:  # pylint: disable=broad-exception-caught
+        puuid = None
+    try:
+        return CoachingRepository.played(db, puuid).account
+    except Exception:  # pylint: disable=broad-exception-caught
+        return puuid
 
 
 def snapshot_current(lcu, db) -> int:

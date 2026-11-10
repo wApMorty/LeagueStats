@@ -143,8 +143,9 @@ class MasteryTerm:
         self._table = {name.lower(): mastery for name, mastery in (table or {}).items()}
 
     @classmethod
-    def read(cls, db) -> "MasteryTerm":
-        """Maîtrise tirée des parties capturées (`MASTERY_QUEUE_IDS`), rétrécie à `MASTERY_K`.
+    def read(cls, db, account: Optional[str] = None) -> "MasteryTerm":
+        """Maîtrise tirée des parties capturées (`MASTERY_QUEUE_IDS`) du compte `account` (SPEC-57 ;
+        None : tous les comptes), rétrécie à `MASTERY_K`. Un compte neuf part d'un terme vide.
 
         Lève en cas d'erreur (tables absentes, base verrouillée) : à l'appelant de garder le terme
         qu'il a déjà, ou de partir d'un terme vide (`load`).
@@ -152,17 +153,17 @@ class MasteryTerm:
         names = db.get_all_champion_names() or {}
         games = [
             (names.get(champion_id, str(champion_id)), points)
-            for champion_id, points in CoachingRepository(db).player_champion_impacts(
+            for champion_id, points in CoachingRepository(db, account).player_champion_impacts(
                 analysis_config.MASTERY_QUEUE_IDS
             )
         ]
         return cls(masteries(games, analysis_config.MASTERY_K))
 
     @classmethod
-    def load(cls, db, verbose: bool = False) -> "MasteryTerm":
+    def load(cls, db, verbose: bool = False, account: Optional[str] = None) -> "MasteryTerm":
         """`read`, ou un terme vide en cas d'erreur (premier chargement, au démarrage)."""
         try:
-            return cls.read(db)
+            return cls.read(db, account)
         except Exception as error:  # pylint: disable=broad-exception-caught
             if verbose:
                 print(f"[ALERTE] Maîtrise personnelle non chargée ({error})")

@@ -201,7 +201,7 @@ class TestMasteryReload:
         with patch("src.draft.lifecycle.MasteryTerm.read", return_value=fresh) as read:
             self._new_episode(monitor)
 
-        read.assert_called_once_with(monitor.assistant.db)
+        read.assert_called_once_with(monitor.assistant.db, None)  # SPEC-57 : compte inconnu
         assert monitor.mastery is fresh
 
     def test_une_base_en_panne_garde_l_ancien_terme(self, monitor, capsys):

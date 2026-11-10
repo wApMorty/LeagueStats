@@ -217,6 +217,7 @@ class TestReview:
                 ("2026-10-03 12:00:00", "GOLD", "I", 65, "smurf"),
             ],
         )
+        db.connection.execute("UPDATE game_records SET puuid = 'smurf'")  # SPEC-57
         db.connection.commit()
 
         text = "\n".join(report.review(db))
