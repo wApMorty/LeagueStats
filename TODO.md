@@ -15,11 +15,20 @@ horizons.
 
 ## Horizon 0 — Savoir si ça marche (≈ 1 semaine)
 
-| # | Chantier | Pts | Sortie | État |
-|---|---|---:|---|---|
-| 0.2 | **Compte sur chaque partie** : `puuid` dans `game_records` et `predictions`, historique rattrapé depuis `raw_game` ; maîtrise, coaching et calibration filtrés par compte ; alerte au démarrage quand la base est en retard sur la tête Alembic (32 parties sans prédiction du 30 oct. au 7 nov.) | 8 | Olaf en Diamant et Olaf en Émeraude ne se mélangent plus | ⬜ |
-| 0.3 | **Journal d'adhérence** : n° 1 recommandé, pick réel, écart en points, dans `predictions` | 3 | Winrate « conseil suivi » contre « non suivi », lisible à 100 parties | ⬜ |
-| 0.4 | **Écran Résultats** à la place de l'accueil actuel : LP du compte, 20 dernières parties, tableaux de l'audit §3.2 (écart d'or à 15 min, durée, rang dans la session) tenus à jour | 5 | Les chiffres de l'audit sans requête à la main | ⬜ |
+[SPEC-57](docs/specs/SPEC-57-horizon-0-savoir-si-ca-marche.md) (🟡 rédigée le 2026-11-10) couvre 0.2 à 0.4.
+Arbitrages validés par @pj35 le 2026-11-10 ; à valider : SoloQ seule dans les tableaux, session coupée à
+90 min de pause.
+
+| # | Tâche | Chantier | Pts | Dépend de | État |
+|---|---|---|---:|---|---|
+| 283 | Migration : `puuid` dans `game_records` et `predictions`, colonnes d'adhérence, historique rattaché | 0.2 | 3 | — | ⬜ |
+| 284 | Écriture du compte : capture, prédiction | 0.2 | 2 | 283 | ⬜ |
+| 285 | Lecture par compte : coaching, norme (`GRID_VERSION` 3), maîtrise, calibration, client, régression | 0.2 | 5 | 283 | ⬜ |
+| 286 | Alerte de base en retard sur la tête Alembic, régression | 0.2 | 2 | 283 | ⬜ |
+| 287 | Journal d'adhérence : n° 1 avant le lock, pick, écart | 0.3 | 3 | 284 | ⬜ |
+| 288 | `src/coaching/results.py` : sessions, tableaux de l'audit §3.2, adhérence | 0.4 | 3 | 285, 287 | ⬜ |
+| 289 | Écran Résultats à l'accueil, axes en dessous | 0.4 | 3 | 288 | ⬜ |
+| 290 | Clôture : CHANGELOG, statuts ; `alembic upgrade head` et recette à @pj35 | — | 1 | 286, 289 | ⬜ |
 
 ## Horizon 1 — Coach de résultats (≈ 3 semaines)
 
