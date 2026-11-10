@@ -1,5 +1,6 @@
-"""Accueil du coaching du client (SPEC-21 tâche 71) : axes, constats, colonne latérale, et les deux
-écritures dans la base (fixer, clore un axe) derrière le jeton de session."""
+"""Accueil du coaching du client (SPEC-21 tâche 71, SPEC-57 §4.7) : axes, écran Résultats, rang,
+colonne latérale, et les deux écritures dans la base (fixer, clore un axe) derrière le jeton de session.
+"""
 
 import sqlite3
 from datetime import datetime, timezone
@@ -11,14 +12,14 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from src.client.app import create_app
 from src.client.assets import Assets
+from src.client.data import SUMMONER
 from src.client.draft_view import Champions
-from src.client.home import axes_view, home_view
-from src.coaching.metrics import METRICS
+from src.client.home import axes_view, empty_home, home_view
 from src.config_client import client_config
-from src.config_constants import coaching_config
 from src.repositories.coaching import CoachingRepository
+from tests.support_lcu_nav import FauxLcuNav
 from tests.test_client_parties import capture
-from tests.test_client_progression import NORM_N, store
+from tests.test_client_progression import store
 
 LOCAL = "http://127.0.0.1"
 NOW = datetime(2026, 10, 5, 18, 0, tzinfo=timezone.utc)
@@ -60,8 +61,8 @@ def test_accueil_sur_base_vide(temp_db, assets):
     page = response.text
     assert response.status_code == 200
     assert "Aucune partie capturée" in page and "Aucune partie analysée : un axe se fixe" in page
-    assert "Pas encore assez de parties" in page and "0 axe actif sur 2" in page
-    assert page.count("Place libre") == 2
+    assert "Pas de session en cours" in page and "Conseil suivi : 0 partie, 0/10" in page
+    assert "0 axe actif sur 2" in page and page.count("Place libre") == 2
 
 
 def test_accueil_sur_base_non_migree(tmp_path, assets):
@@ -168,74 +169,7 @@ def test_une_place_libre_apres_un_axe_et_ses_pastilles(db, temp_db, assets):
     assert page.count('class="goal-mark todo"') == 5 and "pas encore jugé" in page
 
 
-def store_window(db, games=11):
-    """`games` parties en Top, six métriques à z moyen différent (la partie 1 est la plus ancienne)."""
-    for metric, z in (
-        ("cs_10", 0.9),
-        ("gold_diff_15", 1.5),
-        ("xp_diff_15", -0.3),
-        ("deaths_before_14", -1.5),
-        ("solo_deaths", -0.6),
-        ("deaths_per_10", 0.2),
-    ):
-        store(db, "top", metric, [2.0] * games, z=z)
-
-
-def test_derniers_constats_sur_dix_parties(db, temp_db, assets):
-    store_window(db)
-    view = home_view(CoachingRepository(db), Champions(assets), NOW)["findings"]
-    rows = view["rows"]
-    # les trois plus faibles puis les deux plus fortes, pondérées par le rang de la grille
-    assert [r["label"] for r in rows] == [
-        METRICS[m].label
-        for m in ("deaths_before_14", "solo_deaths", "xp_diff_15", "gold_diff_15", "cs_10")
-    ]
-    assert view["title"] == "Sur tes 10 dernières parties · Top"
-    worst, best = rows[0], rows[3]
-    assert (worst["z"], worst["good"], worst["left"], worst["width"]) == (
-        "−1,5 σ",
-        False,
-        0.0,
-        50.0,
-    )
-    assert (best["z"], best["good"], best["left"], best["width"]) == ("+1,5 σ", True, 50.0, 50.0)
-    assert all(len(r["dots"]) == 10 for r in rows)
-    assert [d["tone"] for d in worst["dots"]] == ["bad"] * 10
-    assert [d["tone"] for d in best["dots"]] == ["good"] * 10
-    # la 11e partie la plus ancienne n'y est pas, chaque point renvoie à sa partie
-    assert [d["href"] for d in worst["dots"]] == [f"/parties/{i}" for i in range(2, 12)]
-
-
-def test_la_page_montre_cinq_lignes_de_dix_points(db, temp_db, assets):
-    store_window(db)
-    page = client(temp_db, assets).get("/").text
-    assert page.count('class="finding-grid"') == 5 and page.count('class="dot ') == 50
-    assert 'href="/parties/11"' in page and 'href="/parties/1"' not in page
-
-
-def test_une_norme_en_construction_donne_un_point_sans_couleur(db, assets):
-    store(db, "top", "cs_10", [70.0] * 10, z=1.5)
-    repo = CoachingRepository(db)
-    repo.insert_metrics(
-        [
-            (3, 1, "cs_10", 1, "top", 2, 70.0, 71.0, 6.0, NORM_N - 1, 1.5)
-            + (None, None, None, None, coaching_config.GRID_VERSION)
-        ]
-    )
-    (row,) = home_view(repo, Champions(assets), NOW)["findings"]["rows"]
-    assert [d["tone"] for d in row["dots"]] == ["good"] * 2 + ["none"] + ["good"] * 7
-    assert row["z"] == "+1,5 σ"  # moyenne des parties à norme fiable seulement
-
-
-def test_sous_le_minimum_de_parties_pas_de_tableau(db, temp_db, assets):
-    store(db, "top", "cs_10", [70.0] * (coaching_config.MIN_TREND_SAMPLE - 1), z=1.5)
-    assert home_view(CoachingRepository(db), Champions(assets), NOW)["findings"] is None
-    assert "Pas encore assez de parties" in client(temp_db, assets).get("/").text
-
-
-def test_colonne_laterale_rang_parties_et_bilan(db, temp_db, assets):
-    store(db, "top", "cs_10", [70.0, 72.0, 71.0, 73.0, 74.0, 75.0], z=0.8)
-    store(db, "top", "solo_deaths", [2.0] * 6, z=-0.9)
+def test_rang_et_dernieres_parties(db, temp_db, assets):
     capture(db, game_id=100, pid=1, created="2026-10-05 10:00:00")
     capture(db, game_id=101, pid=6, created="2026-10-05 12:00:00")
     for i, lp in enumerate((10, 40, 70)):
@@ -251,10 +185,6 @@ def test_colonne_laterale_rang_parties_et_bilan(db, temp_db, assets):
     games = view["last"]["games"]
     assert [g["win"] for g in games] == [False, True]  # la plus récente d'abord
     assert view["last"]["title"] == "2 dernières parties · 1 V · 1 D"
-    assert view["review"]["label"] == "Top" and view["review"]["known"]
-    assert [r["label"] for r in view["review"]["strong"]] == ["CS @10"]
-    assert [r["label"] for r in view["review"]["weak"]] == ["Morts en solo"]
-    assert view["review"]["strong"][0]["z"] == "+0,8 σ"
 
 
 def test_la_carte_rang_suit_le_compte_demande(db, assets):
@@ -292,6 +222,109 @@ def test_la_consultation_n_ecrit_pas_dans_la_base(db, temp_db, assets):
     web = client(temp_db, assets)
     assert web.get("/").status_code == 200 and web.get("/accueil/axes").status_code == 200
     assert (temp_db.stat().st_mtime_ns, temp_db.read_bytes()) == before
+
+
+# ---------- écran Résultats (SPEC-57 §4.7) ----------
+
+
+def predict(db, game_id, recommended, picked):
+    """Une prédiction liée à une partie : le conseil (n° 1) et le pick joué."""
+    db.connection.execute(
+        "INSERT INTO predictions (created_utc, ally_champions, enemy_champions, "
+        "predicted_probability, model_version, game_id, recommended_champion_id, picked_champion_id) "
+        "VALUES ('2026-10-05 12:00:00', '[]', '[]', 0.5, 'test', ?, ?, ?)",
+        (game_id, recommended, picked),
+    )
+    db.connection.commit()
+
+
+def rank_photos(db):
+    """Trois photos SoloQ du compte « main » : la carte de rang s'affiche."""
+    for i, lp in enumerate((10, 40, 70)):
+        db.connection.execute(
+            "INSERT INTO rank_snapshots (captured_utc, queue, tier, division, lp, wins, losses, "
+            "puuid) VALUES (?, 'RANKED_SOLO_5x5', 'EMERALD', 'II', ?, 5, 4, 'main')",
+            (f"2026-10-0{i + 1} 12:00:00", lp),
+        )
+    db.connection.commit()
+
+
+def test_les_sections_de_l_accueil_sont_dans_l_ordre(db, temp_db, assets):
+    rank_photos(db)
+    capture(db, game_id=101, pid=1, created="2026-10-05 16:00:00")
+    capture(db, game_id=102, pid=1, created="2026-10-05 16:40:00")
+    predict(db, 101, 10, 10)
+    predict(db, 102, 10, 20)
+    page = client(temp_db, assets).get("/").text
+    markers = [
+        'class="rank-card',
+        'id="results-session"',
+        'id="results-last"',
+        'id="results-tables"',
+        'id="results-adherence"',
+        'id="axes"',
+    ]
+    positions = [page.index(marker) for marker in markers]
+    assert positions == sorted(positions)
+
+
+def test_la_session_en_cours_et_les_tableaux(db, assets):
+    capture(db, game_id=101, pid=1, created="2026-10-05 17:00:00")  # 30 min avant NOW
+    view = home_view(CoachingRepository(db), Champions(assets), NOW)
+    assert view["session"].startswith("Session en cours : 1 partie · ")
+    assert [t["title"] for t in view["tables"]] == [
+        "Écart d'or à 15 min",
+        "Durée de partie",
+        "Rang dans la session",
+    ]
+    first_rank = view["tables"][2]["rows"][0]
+    assert (first_rank["games"], first_rank["share"]) == ("1 partie", "1/10")
+
+
+def test_pas_de_session_si_la_derniere_partie_est_ancienne(db, assets):
+    capture(db, game_id=101, pid=1, created="2026-10-05 10:00:00")
+    view = home_view(CoachingRepository(db), Champions(assets), NOW)
+    assert view["session"] == "Pas de session en cours"
+
+
+def test_sous_dix_parties_une_case_affiche_n_sur_dix(db, assets):
+    for i in range(10):
+        capture(db, game_id=300 + i, pid=1, created=f"2026-10-05 08:{i:02d}:00")
+    view = home_view(CoachingRepository(db), Champions(assets), NOW)
+    (duree,) = [r for r in view["tables"][1]["rows"] if r["games"] == "10 parties"]
+    assert duree["share"] in ("0 %", "100 %")  # dix parties identiques : 0 ou 10 victoires
+    # une session de 10 parties : rangs 1 à 3 (3 parties), 4 et suivants (7), 6 et suivants (5)
+    assert [r["share"] for r in view["tables"][2]["rows"]] == ["3/10", "7/10", "5/10"]
+
+
+def test_la_ligne_d_adherence_compte_les_parties_suivies(db, assets):
+    for game_id, created in ((101, "2026-10-05 16:00:00"), (102, "2026-10-05 16:20:00")):
+        capture(db, game_id=game_id, pid=1, created=created)
+    capture(db, game_id=103, pid=1, created="2026-10-05 16:40:00")
+    predict(db, 101, 10, 10)
+    predict(db, 102, 10, 10)
+    predict(db, 103, 10, 20)  # un autre pick que le n° 1 recommandé
+    view = home_view(CoachingRepository(db), Champions(assets), NOW)
+    assert view["adherence"] == "Conseil suivi : 2 parties, 2/10 · non suivi : 1 partie, 1/10"
+
+
+def test_seul_le_compte_connecte_ressort(db, temp_db, assets):
+    capture(db, game_id=101, pid=1, created="2026-10-05 16:00:00")
+    capture(db, game_id=202, pid=1, created="2026-10-05 16:40:00")
+    db.connection.execute("UPDATE game_records SET puuid = 'main' WHERE game_id = 101")
+    db.connection.execute("UPDATE game_records SET puuid = 'smurf' WHERE game_id = 202")
+    db.connection.commit()
+    lcu = FauxLcuNav({SUMMONER: {"puuid": "main"}})  # le client est connecté sur « main »
+    web = TestClient(
+        create_app(temp_db, lcu=lcu, assets=assets), base_url=LOCAL, raise_server_exceptions=False
+    )
+    page = web.get("/").text
+    assert 'href="/parties/101"' in page and 'href="/parties/202"' not in page
+    assert "1 partie capturée" in page
+
+
+def test_empty_home_a_les_memes_clefs_que_home_view(db, assets):
+    assert set(empty_home()) == set(home_view(CoachingRepository(db), Champions(assets), NOW))
 
 
 # ---------- écritures ----------

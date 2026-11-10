@@ -1075,6 +1075,11 @@ h2 { margin: 0; font: 600 24px/1 var(--font-title); }
 .review-bad { --c: oklch(0.74 0.12 355); }
 .review-block .queue-name { color: var(--c); }
 .review-row b { color: var(--c); }
+/* SPEC-57 §4.7 : écran Résultats de l'accueil (tableaux en colonnes, dernières parties cliquables) */
+.results-block { display: flex; flex-direction: column; gap: 8px; }
+.results-block .queue-name { color: var(--muted); }
+.results-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.game-line { color: var(--ink); text-decoration: none; }
 
 /* ===== Écrans du client (SPEC-21 tâches 77 à 82) : profil, historique, collection, lobby, social ===== */
 .page-client { --halo-1: 90% 10%; --halo-2: 5% 90%; --halo-3: 55% 50%; }

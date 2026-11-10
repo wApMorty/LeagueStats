@@ -1,28 +1,32 @@
-"""Accueil du coaching (SPEC-21 §4.4, §4.10, tâche 71) : axes de travail, derniers constats, rang,
-dernières parties et bilan du rôle.
+"""Accueil du coaching (SPEC-21 §4.4, §4.10, tâche 71 ; SPEC-57 §4.7, tâche 289) : le rang, l'écran
+Résultats (session, dernières parties, tableaux, adhérence au conseil), puis les axes de travail.
 
 Lecture de la base seulement ; fixer ou clore un axe passe par `goals.set_goal` et
 `CoachingRepository.set_goal_status` sur la connexion d'écriture de `db.writable()` (route de
 `app.py`). Les axes forment un fragment à part (`axes_view`) que le client recharge après chaque écriture.
 """
 
-import json
 from datetime import datetime
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from markupsafe import Markup
 
 from ..coaching.goals import Proposal, next_proposal
 from ..coaching.grid import GRID
 from ..coaching.metrics import METRICS, format_value
-from ..coaching.progression import WindowGap, profile, window_gaps
+from ..coaching.results import adherence, by_duration, by_gold, by_session_rank, current_session
 from ..config_client import client_config
 from ..config_constants import coaching_config
 from ..repositories.coaching import CoachingRepository
 from ..repositories.meta import db_revision, revision_alert
-from .charts import SparkLine, diverging, sparkline
-from .data import ago, default_role, finding_reference, parse_utc, plural, rank_view, scale_of
+from .charts import SparkLine, sparkline
+from .data import ago, default_role, parse_utc, plural, rank_view, scale_of
 from .draft_view import ROLE_LABELS, Champions, signed
+from .review import clock
+
+# « n/10 » sous ce nombre de parties dans une case : la convention de `trends()` (deux moitiés de
+# `MIN_TREND_SAMPLE` parties).
+RESULTS_MIN_SHARE = 2 * coaching_config.MIN_TREND_SAMPLE
 
 GOAL_HUES = (290, 230)  # violet puis bleu : un axe par couleur
 ORIGINS = ("proposed", "player")
@@ -132,85 +136,6 @@ def axes_view(repo: CoachingRepository, notice: Optional[str] = None) -> dict:
     }
 
 
-def _finding_row(gap: WindowGap, index: int) -> dict:
-    """Une ligne des constats : l'écart moyen, sa barre divergente et un point par partie."""
-    metric = gap.metric
-    left, width = diverging(gap.mean_z, client_config.HOME_FINDING_Z_FULL)
-    norm, objective = finding_reference(
-        {
-            "metric": metric,
-            "norm_mean": gap.mean_norm,
-            "norm_n": coaching_config.MIN_NORM_SAMPLE,
-            "objective_value": gap.objective,
-        }
-    )
-    threshold = coaching_config.MIN_ABS_Z
-    dots = [
-        {
-            "href": f"/parties/{game_id}",
-            "tone": (
-                "none"
-                if z is None
-                else "bad" if z <= -threshold else "good" if z >= threshold else "mid"
-            ),
-            "title": f"{METRICS[metric].label} : "
-            + ("norme en construction" if z is None else f"{signed(z, 1)} σ"),
-        }
-        for game_id, z in zip(gap.game_ids, gap.zs)
-    ]
-    return {
-        "label": METRICS[metric].label,
-        "value": format_value(metric, gap.mean_value),
-        "reference": (norm or "—") + (f" · obj. {objective}" if objective else ""),
-        "z": f"{signed(gap.mean_z, 1)} σ",
-        "good": gap.mean_z >= 0,
-        "left": round(left, 1),
-        "width": round(width, 1),
-        "dots": dots,
-        "delay": 480 + index * 70,
-    }
-
-
-def _findings(repo: CoachingRepository, role: Optional[str]) -> Optional[dict]:
-    """Les constats du poste sur ses dernières parties : les plus faibles puis les plus fortes."""
-    if role is None:
-        return None
-    history = repo.player_history(role, limit=client_config.HOME_FINDINGS_GAMES)
-    ranked = window_gaps(history, role, client_config.HOME_FINDINGS_GAMES)
-    if not ranked:
-        return None
-    weak = ranked[: client_config.HOME_FINDINGS_WEAK]
-    strong = [g for g in ranked[::-1] if g not in weak][: client_config.HOME_FINDINGS_STRONG]
-    games = max(len(g.game_ids) for g in ranked)
-    return {
-        "title": f"Sur tes {plural(games, 'dernière')} parties · {ROLE_LABELS[role]}",
-        "rows": [_finding_row(gap, i) for i, gap in enumerate(weak + strong)],
-    }
-
-
-def _last_games(repo: CoachingRepository, champions: Champions) -> dict:
-    results = []
-    for record in repo.recent_games(client_config.HOME_LAST_GAMES):
-        try:
-            game = json.loads(record["game"])
-            me = next(p for p in game["participants"] if p["participantId"] == record["pid"])
-            results.append(
-                {
-                    "href": f"/parties/{record['game_id']}",
-                    "win": bool(me["stats"]["win"]),
-                    "champion": champions.name(me["championId"]),
-                    "portrait": champions.image(me["championId"]),
-                }
-            )
-        except (KeyError, TypeError, ValueError, StopIteration):
-            continue
-    wins = sum(r["win"] for r in results)
-    return {
-        "games": results,
-        "title": f"{plural(len(results), 'dernière')} parties · {wins} V · {len(results) - wins} D",
-    }
-
-
 def _rank_card(history: List[dict]) -> Optional[dict]:
     """La carte de rang de la colonne : la file solo/duo, à défaut la flexible ; None sans photo."""
     view = rank_view(history)
@@ -241,21 +166,78 @@ def _rank_card(history: List[dict]) -> Optional[dict]:
     return {**card, "spark": spark}
 
 
-def _review(repo: CoachingRepository, role: Optional[str]) -> Optional[dict]:
-    """Bilan du rôle : les deux plus fortes et les deux plus faibles métriques face à la norme."""
-    if role is None:
-        return None
-    means = profile(repo.player_history(role), role)  # du plus faible au plus fort
+def _share(games: int, wins: int) -> str:
+    """Le taux de victoires d'une case, ou « n/10 » sous `RESULTS_MIN_SHARE` parties."""
+    if games < RESULTS_MIN_SHARE:
+        return f"{games}/{RESULTS_MIN_SHARE}"
+    return f"{round(100 * wins / games)} %"
 
-    def describe(rows: list) -> List[dict]:
-        return [{"label": METRICS[m].label, "z": f"{signed(z, 1)} σ"} for m, z, _ in rows]
 
+def _table(title: str, rows: Sequence[Tuple[str, int, int]]) -> dict:
+    """Un tableau de l'écran Résultats : libellé, parties et taux de victoires de chaque case."""
     return {
-        "role": role,
-        "label": ROLE_LABELS[role],
-        "strong": describe([r for r in means[::-1] if r[1] > 0][: client_config.HOME_STRENGTHS]),
-        "weak": describe([r for r in means if r[1] < 0][: client_config.HOME_STRENGTHS]),
-        "known": bool(means),
+        "title": title,
+        "rows": [
+            {"label": label, "games": plural(games, "partie"), "share": _share(games, wins)}
+            for label, games, wins in rows
+        ],
+    }
+
+
+def _session_text(games: List[dict], now: datetime) -> str:
+    """La session en cours : ses parties et ses V/D, ou l'absence de session."""
+    session = current_session(games, now, coaching_config.RESULTS_SESSION_GAP_MIN)
+    if not session["games"]:
+        return "Pas de session en cours"
+    return (
+        f"Session en cours : {plural(session['games'], 'partie')} · {session['wins']} V · "
+        f"{session['losses']} D"
+    )
+
+
+def _adherence_text(games: List[dict]) -> str:
+    """Parties où le conseil (n° 1) a été suivi, et celles où il ne l'a pas été."""
+    (followed, followed_wins), (others, others_wins) = adherence(games)
+    return (
+        f"Conseil suivi : {plural(followed, 'partie')}, {_share(followed, followed_wins)} · "
+        f"non suivi : {plural(others, 'partie')}, {_share(others, others_wins)}"
+    )
+
+
+def _last_games(games: List[dict], champions: Champions) -> dict:
+    """Les `RESULTS_LAST_GAMES` dernières parties, la plus récente d'abord : champion, issue, durée."""
+    recent = games[::-1][: coaching_config.RESULTS_LAST_GAMES]
+    wins = sum(1 for g in recent if g["win"])
+    return {
+        "title": (
+            f"{plural(len(recent), 'dernière')} parties · {wins} V · {len(recent) - wins} D"
+            if recent
+            else "Aucune partie"
+        ),
+        "games": [
+            {
+                "href": f"/parties/{g['game_id']}",
+                "champion": champions.name(g["champion_id"]),
+                "win": g["win"],
+                "outcome": "Victoire" if g["win"] else "Défaite",
+                "duration": clock(g["duration_s"] or 0),
+            }
+            for g in recent
+        ],
+    }
+
+
+def _results_view(games: List[dict], champions: Champions, now: datetime) -> dict:
+    """L'écran Résultats du compte : session, dernières parties, trois tableaux, adhérence."""
+    return {
+        "session": _session_text(games, now),
+        "last": _last_games(games, champions),
+        "tables": [
+            _table("Écart d'or à 15 min", by_gold(games)),
+            _table("Durée de partie", by_duration(games)),
+            _table("Rang dans la session", by_session_rank(games)),
+        ],
+        "adherence": _adherence_text(games),
     }
 
 
@@ -265,11 +247,12 @@ def home_view(
     now: datetime,
     notice: Optional[str] = None,
 ) -> dict:
-    """L'accueil du coaching du compte du dépôt ; la carte Rang est la sienne (sinon celle de la
-    dernière photo)."""
+    """L'accueil du coaching du compte du dépôt : rang, Résultats, puis axes. La carte Rang est la
+    sienne (sinon celle de la dernière photo)."""
     role = main_role(repo)
     count, latest = repo.capture_stats()
     history = repo.rank_history(repo.account or repo.rank_account())
+    games = repo.result_games(coaching_config.RESULTS_QUEUE_IDS)
     alert = revision_alert(db_revision(repo.db))  # SPEC-57 §4.4 : même texte que le démarrage
     status = (
         f"{plural(count, 'partie')} capturée{'s' if count > 1 else ''} · dernière "
@@ -281,25 +264,22 @@ def home_view(
         "kicker": f"Coaching · rôle principal {ROLE_LABELS[role]}" if role else "Coaching",
         "status": f"{status} · {alert.removeprefix('[ALERTE] ')}" if alert else status,
         "fresh": bool(count),
-        "axes": axes_view(repo, notice),
-        "findings": _findings(repo, role),
-        "findings_minimum": coaching_config.MIN_TREND_SAMPLE,
-        "last": _last_games(repo, champions),
         "rank": _rank_card(history),
-        "review": _review(repo, role),
+        **_results_view(games, champions, now),
+        "axes": axes_view(repo, notice),
     }
 
 
 def empty_home() -> Dict[str, object]:
-    """L'accueil d'une base non migrée : aucune table, rien à lire."""
+    """L'accueil d'une base non migrée : aucune table, rien à lire. Mêmes clés que `home_view`."""
     return {
         "kicker": "Coaching",
         "status": "Base non migrée : lance `python -m alembic upgrade head`",
         "fresh": False,
-        "axes": None,
-        "findings": None,
-        "findings_minimum": coaching_config.MIN_TREND_SAMPLE,
-        "last": {"games": [], "title": "Aucune partie"},
         "rank": None,
-        "review": None,
+        "session": "Pas de session en cours",
+        "last": {"games": [], "title": "Aucune partie"},
+        "tables": [],
+        "adherence": "",
+        "axes": None,
     }
