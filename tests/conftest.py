@@ -152,7 +152,8 @@ def temp_db(tmp_path):
     """)
 
     # Predictions table (SPEC-05 B7 — migration 2551bbcc9eb8; game_id added
-    # by SPEC-08 — migration 13cbeb46785a; strategy by SPEC-46 — migration a3f6c1d8b7e2)
+    # by SPEC-08 — migration 13cbeb46785a; strategy by SPEC-46 — migration a3f6c1d8b7e2;
+    # account and adherence by SPEC-57 — migration f3a8c2d61e57)
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS predictions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -164,13 +165,19 @@ def temp_db(tmp_path):
             model_version TEXT NOT NULL,
             outcome INTEGER,
             game_id INTEGER,
-            strategy TEXT
+            strategy TEXT,
+            puuid TEXT,
+            recommended_champion_id INTEGER,
+            picked_champion_id INTEGER,
+            adherence_gap_pts REAL
         )
     """)
     cursor.execute(
         "CREATE UNIQUE INDEX IF NOT EXISTS idx_predictions_game_id "
         "ON predictions(game_id) WHERE game_id IS NOT NULL"
     )
+    # SPEC-57 — migration f3a8c2d61e57 (compte et adhérence)
+    cursor.execute("CREATE INDEX IF NOT EXISTS idx_predictions_puuid ON predictions(puuid)")
 
     # SPEC-19 phase 1 — migration 5c19a7e2d4b1
     cursor.execute("""
@@ -183,9 +190,14 @@ def temp_db(tmp_path):
             raw_game TEXT NOT NULL,
             raw_timeline TEXT,
             raw_eog TEXT,
-            captured_utc TEXT NOT NULL
+            captured_utc TEXT NOT NULL,
+            puuid TEXT
         )
     """)
+    cursor.execute(
+        "CREATE INDEX IF NOT EXISTS idx_game_records_puuid "
+        "ON game_records(puuid, game_creation_utc)"
+    )
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS rank_snapshots (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
