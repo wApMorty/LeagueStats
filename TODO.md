@@ -24,7 +24,7 @@ Tous les arbitrages validés par @pj35 le 2026-11-10.
 | 284 | Écriture du compte : capture, prédiction | 0.2 | 2 | 283 | ✅ |
 | 285 | Lecture par compte : coaching, norme (`GRID_VERSION` 3), maîtrise, calibration, client, régression | 0.2 | 5 | 283 | ✅ |
 | 286 | Alerte de base en retard sur la tête Alembic, régression | 0.2 | 2 | 283 | ⬜ |
-| 287 | Journal d'adhérence : n° 1 avant le lock, pick, écart | 0.3 | 3 | 284 | ⬜ |
+| 287 | Journal d'adhérence : n° 1 avant le lock, pick, écart | 0.3 | 3 | 284 | ✅ |
 | 288 | `src/coaching/results.py` : sessions, tableaux de l'audit §3.2, adhérence | 0.4 | 3 | 285, 287 | ⬜ |
 | 289 | Écran Résultats à l'accueil, axes en dessous | 0.4 | 3 | 288 | ⬜ |
 | 290 | Clôture : CHANGELOG, statuts ; `alembic upgrade head` et recette à @pj35 | — | 1 | 286, 289 | ⬜ |

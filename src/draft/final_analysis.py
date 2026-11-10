@@ -348,6 +348,7 @@ class FinalDraftAnalyzer:
                 model_version=analysis_config.MODEL_VERSION,
                 strategy=strategy_of(self.m).name,  # SPEC-46
                 puuid=puuid,
+                **adherence_fields(self.m),  # SPEC-57
             )
         except Exception as e:
             print(f"[WARNING] Échec de l'enregistrement de la prédiction: {e}")
@@ -367,6 +368,38 @@ class FinalDraftAnalyzer:
                 print(line)
 
         print("\n" + "=" * 80)
+
+
+def adherence_fields(monitor) -> Dict[str, Any]:
+    """Colonnes d'adhérence de la prédiction (SPEC-57 §4.5) : conseil n° 1 du dernier classement
+    avant mon lock (`monitor.adherence`), mon pick (champion de ma cellule) et
+    `100 × (p(n° 1) − p(mon pick))`, None si mon pick n'est pas classé. Sans classement lisible, les
+    trois valent None. Ne lève jamais : la prédiction s'écrit quoi qu'il arrive."""
+    fields: Dict[str, Any] = {
+        "recommended_champion_id": None,
+        "picked_champion_id": None,
+        "adherence_gap_pts": None,
+    }
+    try:
+        ranking = monitor.adherence
+        if not isinstance(ranking, list) or not ranking:
+            return fields
+        probabilities = {int(cid): float(p) for cid, p in ranking}
+        top_id, top_p = int(ranking[0][0]), float(ranking[0][1])
+        state = monitor.last_draft_state
+        picked = next(
+            (c.champion_id for c in state.ally_cells if c.cell_id == state.local_player_cell_id),
+            0,
+        )
+        picked_p = probabilities.get(picked)
+        fields.update(
+            recommended_champion_id=top_id,
+            picked_champion_id=picked or None,
+            adherence_gap_pts=None if picked_p is None else 100.0 * (top_p - picked_p),
+        )
+    except Exception:  # pylint: disable=broad-exception-caught
+        fields = dict.fromkeys(fields)
+    return fields
 
 
 def build_final_analysis(

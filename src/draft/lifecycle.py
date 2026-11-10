@@ -373,6 +373,7 @@ class MonitorLifecycle:
         self.m.player_champion = None
         self.m.forced_roles = {}  # SPEC-04 B5: corrections don't carry to the next game
         self.m._last_prediction_id = None  # SPEC-05 B7: predictions don't carry to the next game
+        self.m.adherence = None  # SPEC-57 : le classement retenu ne survit pas à la draft
         self.m._last_outcome_trigger_phase = None  # SPEC-08: re-arm the transition detector
         self.m.loadout.reset()  # SPEC-15: a new draft imports again
         self.m.reality.reset()  # SPEC-27: la vérification de la partie précédente ne survit pas

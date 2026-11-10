@@ -3,7 +3,7 @@ import json
 import os
 import queue
 import threading
-from typing import Dict, List, Optional, Set
+from typing import Dict, List, Optional, Set, Tuple
 from .lcu_client import LCUClient
 from .assistant import Assistant
 from .utils.console import clear_console
@@ -160,6 +160,8 @@ class DraftMonitor:
         # outcome, set by _calculate_final_scores and consumed by the manual
         # "outcome win"/"outcome loss" command. None = nothing to update.
         self._last_prediction_id: Optional[int] = None
+        # SPEC-57 : dernier classement (championId, probabilité) calculé avant mon lock.
+        self.adherence: Optional[List[Tuple[int, float]]] = None
 
         # Réglage de calibration proposé, en attente d'un « o »/« n » (voir
         # calibration_notice.build_proposal et CommandListener).

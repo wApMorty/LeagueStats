@@ -446,6 +446,28 @@ class DraftRecommender:
 
         print(f"  [D] {champion} : connu {points(known)} · exposition {points(exposure)}")
 
+    def _remember_ranking(self, state: DraftState, results: List[SearchResult]) -> None:
+        """Journal d'adhérence (SPEC-57 §4.5) : `self.m.adherence` garde le classement tant que mon
+        pick reste à jouer, en (championId, probabilité), n° 1 d'abord. Après mon lock, ou sans
+        classement, la valeur précédente reste : c'est le dernier classement avant le lock.
+
+        « Pas encore joué » se lit dans les picks à venir (`remaining_picks`), pas dans le champion
+        de ma cellule, qui porte aussi un survol. Best-effort : aucune exception ne remonte.
+        """
+        try:
+            if not results or not any(turn.is_local_player for turn in state.remaining_picks):
+                return
+            ids = {name.lower(): cid for cid, name in self.m.champion_id_to_name.items()}
+            ranking = [
+                (ids[r.champion.lower()], r.win_probability)
+                for r in results
+                if r.champion.lower() in ids
+            ]
+            if ranking:
+                self.m.adherence = ranking
+        except Exception:  # pylint: disable=broad-exception-caught
+            pass
+
     def _base_probability(self, allies: List[Placed], enemies: List[Placed]) -> Optional[float]:
         """Probabilité de victoire de la position actuelle, référence des écarts du classement."""
         try:
@@ -516,6 +538,7 @@ class DraftRecommender:
             analysis.player_lane = player_lane
             analysis.direct_counter = direct_counter_name
             analysis.results = results
+            self._remember_ranking(state, results)  # SPEC-57
             analysis.games_by_champion = games_by_champion
             analysis.skipped = skipped
             analysis.base_probability = self._base_probability(allies, enemies)

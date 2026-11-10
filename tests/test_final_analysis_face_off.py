@@ -207,5 +207,8 @@ class TestCalibrationUnchanged:
             model_version=analysis_config.MODEL_VERSION,
             strategy=draft_config.STRATEGY_DEFAULT,  # SPEC-46 : seul ajout, la probabilité ne bouge pas
             puuid=None,  # SPEC-57 : compte du faux LCU, illisible
+            recommended_champion_id=None,  # SPEC-57 : aucun classement retenu
+            picked_champion_id=None,
+            adherence_gap_pts=None,
         )
         assert monitor._last_prediction_id == 42
