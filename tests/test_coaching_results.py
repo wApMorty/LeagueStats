@@ -100,7 +100,7 @@ def test_bornes_d_or_incluses_dans_l_equilibre_et_exclues_des_extremes():
         _game(4, gold=-501),
     ]
     labels = {label: count for label, count, _ in by_gold(games)}
-    assert labels == {"Avance > 500": 1, "Entre −500 et +500": 2, "Retard > 500": 1}
+    assert labels == {"Avance > 500": 1, "Égalité ±500": 2, "Retard > 500": 1}
 
 
 def test_bornes_de_duree_basse_incluse_haute_exclue():
@@ -111,9 +111,9 @@ def test_bornes_de_duree_basse_incluse_haute_exclue():
         _game(4, duration_s=32 * 60),  # 32 min : long
     ]
     assert by_duration(games) == [
-        ("Moins de 25 min", 1, 1),
+        ("< 25 min", 1, 1),
         ("25 à 32 min", 2, 2),
-        ("32 min et plus", 1, 1),
+        ("32 min et +", 1, 1),
     ]
 
 
@@ -132,8 +132,8 @@ def test_rang_de_session_1_a_3_4_et_suivantes_6_et_suivantes():
     ]
     assert by_session_rank(games) == [
         ("Parties 1 à 3", 3, 1),
-        ("Parties 4 et suivantes", 3, 2),
-        ("dont 6 et suivantes", 1, 1),
+        ("Parties 4+", 3, 2),
+        ("dont 6+", 1, 1),
     ]
 
 

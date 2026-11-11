@@ -60,7 +60,7 @@ def by_gold(games: Sequence[dict]) -> List[Row]:
     return [
         _row(f"Avance > {band}", [g for g in known if g["gold_diff_15"] > band]),
         _row(
-            f"Entre −{band} et +{band}",
+            f"Égalité ±{band}",
             [g for g in known if -band <= g["gold_diff_15"] <= band],
         ),
         _row(f"Retard > {band}", [g for g in known if g["gold_diff_15"] < -band]),
@@ -73,12 +73,12 @@ def by_duration(games: Sequence[dict]) -> List[Row]:
     low, high = (m * 60 for m in coaching_config.RESULTS_DURATION_BOUNDS_MIN)
     timed = [g for g in games if g["duration_s"] is not None]
     return [
-        _row(f"Moins de {low // 60} min", [g for g in timed if g["duration_s"] < low]),
+        _row(f"< {low // 60} min", [g for g in timed if g["duration_s"] < low]),
         _row(
             f"{low // 60} à {high // 60} min",
             [g for g in timed if low <= g["duration_s"] < high],
         ),
-        _row(f"{high // 60} min et plus", [g for g in timed if g["duration_s"] >= high]),
+        _row(f"{high // 60} min et +", [g for g in timed if g["duration_s"] >= high]),
     ]
 
 
@@ -94,8 +94,8 @@ def by_session_rank(games: Sequence[dict]) -> List[Row]:
     ]
     return [
         _row(f"Parties 1 à {first - 1}", [g for r, g in ranked if r < first]),
-        _row(f"Parties {first} et suivantes", [g for r, g in ranked if r >= first]),
-        _row(f"dont {late} et suivantes", [g for r, g in ranked if r >= late]),
+        _row(f"Parties {first}+", [g for r, g in ranked if r >= first]),
+        _row(f"dont {late}+", [g for r, g in ranked if r >= late]),
     ]
 
 

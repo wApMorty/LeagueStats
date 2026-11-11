@@ -61,7 +61,7 @@ def test_accueil_sur_base_vide(temp_db, assets):
     page = response.text
     assert response.status_code == 200
     assert "Aucune partie capturée" in page and "Aucune partie analysée : un axe se fixe" in page
-    assert "Pas de session en cours" in page and "Conseil n° 1" in page and "0/10" in page
+    assert "Pas de session en cours" in page and "Conseil n° 1" in page and "0–0" in page
     assert "0 axe actif sur 2" in page and page.count("Place libre") == 2
 
 
@@ -273,13 +273,13 @@ def test_la_session_en_cours_et_les_tableaux(db, assets):
     view = home_view(CoachingRepository(db), Champions(assets), NOW)
     assert view["session"].startswith("Session en cours : 1 partie · ")
     assert [t["title"] for t in view["tables"]] == [
-        "Écart d'or à 15 min",
-        "Durée de partie",
-        "Rang dans la session",
+        "Or à 15 min",
+        "Durée",
+        "Rang en session",
     ]
-    first_rank = view["tables"][2]["rows"][0]
-    assert (first_rank["games"], first_rank["share"]) == (1, "1/10")
-    assert first_rank["games_title"] == "1 partie"
+    first_rank = view["tables"][2]["rows"][0]  # la partie de la fixture est une victoire
+    assert (first_rank["record"], first_rank["rate"], first_rank["reliable"]) == ("1–0", "—", False)
+    assert first_rank["hint"] == "1 partie : 1 V, 0 D · taux affiché à partir de 10 parties"
 
 
 def test_pas_de_session_si_la_derniere_partie_est_ancienne(db, assets):
@@ -288,14 +288,19 @@ def test_pas_de_session_si_la_derniere_partie_est_ancienne(db, assets):
     assert view["session"] == "Pas de session en cours"
 
 
-def test_sous_dix_parties_une_case_affiche_n_sur_dix(db, assets):
+def test_le_taux_de_la_ligne_ne_s_affiche_qu_a_partir_de_dix_parties(db, assets):
     for i in range(10):
         capture(db, game_id=300 + i, pid=1, created=f"2026-10-05 08:{i:02d}:00")
     view = home_view(CoachingRepository(db), Champions(assets), NOW)
     (duree,) = [r for r in view["tables"][1]["rows"] if r["games"] == 10]
-    assert duree["share"] in ("0 %", "100 %")  # dix parties identiques : 0 ou 10 victoires
-    # une session de 10 parties : rangs 1 à 3 (3 parties), 4 et suivants (7), 6 et suivants (5)
-    assert [r["share"] for r in view["tables"][2]["rows"]] == ["3/10", "7/10", "5/10"]
+    assert (duree["record"], duree["rate"], duree["win_pct"]) == ("10–0", "100 %", 100)
+    # une session de 10 parties : rangs 1 à 3 (3 parties), 4+ (7), 6+ (5), toutes sous le seuil
+    ranks = view["tables"][2]["rows"]
+    assert [(r["record"], r["rate"], r["reliable"]) for r in ranks] == [
+        ("3–0", "—", False),
+        ("7–0", "—", False),
+        ("5–0", "—", False),
+    ]
 
 
 def test_le_tableau_d_adherence_compte_les_parties_suivies(db, assets):
@@ -308,9 +313,9 @@ def test_le_tableau_d_adherence_compte_les_parties_suivies(db, assets):
     view = home_view(CoachingRepository(db), Champions(assets), NOW)
     table = view["adherence"]
     assert table["title"] == "Conseil n° 1"
-    assert [(r["label"], r["games"], r["share"]) for r in table["rows"]] == [
-        ("Suivi", 2, "2/10"),
-        ("Non suivi", 1, "1/10"),
+    assert [(r["label"], r["record"], r["rate"]) for r in table["rows"]] == [
+        ("Suivi", "2–0", "—"),
+        ("Non suivi", "1–0", "—"),
     ]
 
 

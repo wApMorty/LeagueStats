@@ -24,9 +24,9 @@ from .data import ago, default_role, parse_utc, plural, rank_view, scale_of
 from .draft_view import ROLE_LABELS, Champions, signed
 from .review import clock
 
-# « n/10 » sous ce nombre de parties dans une case : la convention de `trends()` (deux moitiés de
-# `MIN_TREND_SAMPLE` parties).
-RESULTS_MIN_SHARE = 2 * coaching_config.MIN_TREND_SAMPLE
+# Taux de victoires d'une case affiché à partir de ce nombre de parties, « — » en dessous : la
+# convention de `trends()` (deux moitiés de `MIN_TREND_SAMPLE` parties).
+RESULTS_MIN_RATE_GAMES = 2 * coaching_config.MIN_TREND_SAMPLE
 
 GOAL_HUES = (290, 230)  # violet puis bleu : un axe par couleur
 ORIGINS = ("proposed", "player")
@@ -166,28 +166,30 @@ def _rank_card(history: List[dict]) -> Optional[dict]:
     return {**card, "spark": spark}
 
 
-def _share(games: int, wins: int) -> str:
-    """Le taux de victoires d'une case, ou « n/10 » sous `RESULTS_MIN_SHARE` parties."""
-    if games < RESULTS_MIN_SHARE:
-        return f"{games}/{RESULTS_MIN_SHARE}"
-    return f"{round(100 * wins / games)} %"
+def _cell(label: str, games: int, wins: int) -> dict:
+    """Une ligne de tableau : bilan victoires–défaites, taux de victoires de la ligne (« — » sous
+    `RESULTS_MIN_RATE_GAMES` parties) et part des victoires pour la barre (0 sans partie)."""
+    losses = games - wins
+    reliable = games >= RESULTS_MIN_RATE_GAMES
+    rate = round(100 * wins / games) if games else 0
+    hint = f"{plural(games, 'partie')} : {wins} V, {losses} D"
+    if not reliable:
+        hint += f" · taux affiché à partir de {RESULTS_MIN_RATE_GAMES} parties"
+    return {
+        "label": label,
+        "games": games,
+        "record": f"{wins}–{losses}",
+        "rate": f"{rate} %" if reliable else "—",
+        "win_pct": rate,
+        "reliable": reliable,
+        "hint": hint,
+    }
 
 
 def _table(title: str, rows: Sequence[Tuple[str, int, int]]) -> dict:
-    """Un tableau de l'écran Résultats : libellé, nombre de parties et taux de victoires de chaque
-    case."""
-    return {
-        "title": title,
-        "rows": [
-            {
-                "label": label,
-                "games": games,  # le nombre seul : la colonne reste étroite, le libellé tient
-                "games_title": plural(games, "partie"),
-                "share": _share(games, wins),
-            }
-            for label, games, wins in rows
-        ],
-    }
+    """Un tableau de l'écran Résultats : une ligne par case, chacune avec son propre bilan (les taux
+    ne se somment pas : chacun est celui de sa ligne)."""
+    return {"title": title, "rows": [_cell(label, games, wins) for label, games, wins in rows]}
 
 
 def _session_text(games: List[dict], now: datetime) -> str:
@@ -240,11 +242,12 @@ def _results_view(games: List[dict], champions: Champions, now: datetime) -> dic
         "session": _session_text(games, now),
         "last": _last_games(games, champions),
         "tables": [
-            _table("Écart d'or à 15 min", by_gold(games)),
-            _table("Durée de partie", by_duration(games)),
-            _table("Rang dans la session", by_session_rank(games)),
+            _table("Or à 15 min", by_gold(games)),
+            _table("Durée", by_duration(games)),
+            _table("Rang en session", by_session_rank(games)),
         ],
         "adherence": _adherence_table(games),
+        "rate_min": RESULTS_MIN_RATE_GAMES,
     }
 
 
@@ -288,5 +291,6 @@ def empty_home() -> Dict[str, object]:
         "last": {"games": [], "title": "Aucune partie"},
         "tables": [],
         "adherence": None,
+        "rate_min": RESULTS_MIN_RATE_GAMES,
         "axes": None,
     }

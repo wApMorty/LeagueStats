@@ -50,23 +50,21 @@
       </div>
     </div>
 
-    <div class="results-tables" id="results-tables">
-      {% for t in v.tables %}
-      <div class="results-block">
-        <span class="queue-name">{{ t.title }}</span>
+    {% macro results_table(t, id=None) %}
+      <div class="results-block results-table"{% if id %} id="{{ id }}"{% endif %}>
+        <div class="results-row results-cols"><span class="queue-name">{{ t.title }}</span><span>V–D</span><span>% vict.</span></div>
         {% for r in t.rows %}
-        <div class="results-row"><span>{{ r.label }}</span><span class="muted" title="{{ r.games_title }}">{{ r.games }}</span><b>{{ r.share }}</b></div>
+        <div class="results-row{{ '' if r.reliable else ' thin' }}{{ '' if r.games else ' none' }}" title="{{ r.hint }}">
+          <span>{{ r.label }}</span><span class="muted">{{ r.record }}</span><b>{{ r.rate }}</b>
+          <i class="results-bar" style="--w: {{ r.win_pct }}%"></i>
+        </div>
         {% endfor %}
       </div>
-      {% endfor %}
-      {% if v.adherence %}
-      <div class="results-block" id="results-adherence">
-        <span class="queue-name">{{ v.adherence.title }}</span>
-        {% for r in v.adherence.rows %}
-        <div class="results-row"><span>{{ r.label }}</span><span class="muted" title="{{ r.games_title }}">{{ r.games }}</span><b>{{ r.share }}</b></div>
-        {% endfor %}
-      </div>
-      {% endif %}
+    {% endmacro %}
+    <p class="muted results-note">Chaque ligne a son bilan V–D et son taux de victoires (dès {{ v.rate_min }} parties) ; le trait de la barre marque 50 %.</p>
+    <div class="results-tables" id="results-tables">
+      {% for t in v.tables %}{{ results_table(t) }}{% endfor %}
+      {% if v.adherence %}{{ results_table(v.adherence, "results-adherence") }}{% endif %}
     </div>
 </section>
 
