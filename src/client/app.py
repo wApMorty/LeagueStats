@@ -20,7 +20,7 @@ from ..config_client import client_config
 from ..config_constants import analysis_config, scraping_config
 from ..data_freshness import get_freshness_info
 from ..draft import calibration_notice
-from ..pool_manager import PoolManager, get_user_data_path, resolve_pool_for_lane
+from ..pool_manager import PoolManager, get_user_data_path
 from ..coaching.goals import set_goal
 from ..coaching.grid import GRID
 from ..repositories.coaching import CoachingRepository
@@ -32,7 +32,6 @@ from ..user_prefs import (
     load_motion,
     load_scrape_tier,
     load_strategies,
-    load_user_prefs,
     save_active_strategy,
     save_meta_lane,
     save_motion,
@@ -80,7 +79,15 @@ from .lobby import (
 )
 from .lcu_status import LcuProbe
 from .collection import VIEWS, read_collection
-from .pools import active_pool_name, champion_names, edit as edit_pool, forget_bans, pools_view
+from .game_plans import router as plans_router
+from .pools import (
+    active_pool_name,
+    champion_names,
+    edit as edit_pool,
+    forget_bans,
+    pools_view,
+    role_pool,
+)
 from .pool_swipe import (
     DB_UNAVAILABLE,
     accept as accept_swipe,
@@ -135,6 +142,7 @@ NAV = (
         (
             NavItem("draft", "Draft", "ᛟ", 55, "/draft"),
             NavItem("pool", "Pool", "ᚠ", 85, "/pool"),
+            NavItem("plans", "Plans de jeu", "ᛈ", 205, "/plans"),
             NavItem("strategies", "Stratégies", "ᚾ", 125, "/strategies"),
             NavItem("en-partie", "En partie", "ᛊ", 165, "/en-partie"),
             NavItem("postgame", "Post-game", "ᛞ", 345, "/postgame"),
@@ -234,6 +242,8 @@ def create_app(
         )
         return templates.TemplateResponse(request, name, context, status_code=status_code)
 
+    app.state.render = render
+
     async def in_thread(function, *args, **kwargs):
         """`render` sonde le LCU (requête synchrone) : hors de la boucle d'événements."""
         return await anyio.to_thread.run_sync(lambda: function(*args, **kwargs))
@@ -247,6 +257,8 @@ def create_app(
         fields = dict(request.query_params)
         fields.update({key: values[0] for key, values in body.items() if values})
         return fields
+
+    app.state.form_fields = form_fields
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -318,6 +330,8 @@ def create_app(
 
     def captured_ids() -> set:
         return coaching(lambda repo: repo.captured_game_ids(), set)
+
+    app.include_router(plans_router)
 
     @app.get("/sante")
     def sante() -> dict:
@@ -400,14 +414,6 @@ def create_app(
         target = f"/meta?poste={poste}" if poste in scraping_config.LANES else "/meta"
         return RedirectResponse(target, status_code=303)
 
-    def meta_pool(lane: str) -> Tuple[str, ...]:
-        """Champions du pool résolu pour le poste, comme sur l'écran Pool ; vide sans pool."""
-        manager = PoolManager()
-        prefs = load_user_prefs()
-        pools_by_role = prefs.pools_by_role if prefs else {}
-        pool, _ = resolve_pool_for_lane(manager, lane, pools_by_role, active_pool_name(manager))
-        return tuple(pool.champions) if pool else ()
-
     @app.get("/meta", response_class=HTMLResponse)
     def meta(request: Request, poste: Optional[str] = None):
         """Méta du poste (SPEC-51 §4.3) : un poste valide est mémorisé, sinon le poste mémorisé est lu."""
@@ -423,7 +429,7 @@ def create_app(
             data = {}
         picks = pick_order(data.get("matchups", {}), data.get("synergies", {}))
         champions = Champions(app.state.assets)
-        view = meta_view(data, champions, lane, meta_pool(lane), picks)
+        view = meta_view(data, champions, lane, role_pool(lane), picks)
         view["aside"] = aside_view(PoolManager(), app.state.db_path, lane, champions)
         return render(request, "meta_poste.html", v=view)
 

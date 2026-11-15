@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Plans de jeu · LeagueStats{% endblock %}
+{% block page_class %} page-client page-plans{% endblock %}
+{% block content %}
+<header class="page-head" data-rise="1">
+  <div class="page-titles">
+    <div class="kicker">Partie · plan de jeu par champion et par matchup</div>
+    <h1 data-spell="1">Plans de jeu</h1>
+  </div>
+  <nav class="chips" aria-label="Poste">
+    {% for lane in v.lanes %}
+    <a class="role-chip" style="--hue: 55" href="/plans?role={{ lane.key }}" {% if lane.on %}aria-current="true"{% endif %}>{{ lane.label }}</a>
+    {% endfor %}
+  </nav>
+</header>
+{#- hx-select="unset" : les réponses sont des cartes, pas la page #view héritée de la coque. -#}
+<div class="plan-page" data-fade="1" data-delay="100" hx-select="unset">
+  {% if v.notice %}<p class="notice" role="status">{{ v.notice }}</p>{% endif %}
+  {% for c in v.cards %}
+  <div class="plan-champion">
+    {% with card = c.card %}{% include "partials/plan_card.html" %}{% endwith %}
+    <div class="plan-matchups" id="plans-matchups-{{ c.id }}">
+      {% for m in c.matchups %}{% with card = m %}{% include "partials/plan_card.html" %}{% endwith %}{% endfor %}
+    </div>
+    {% if c.addable %}
+    <form class="pool-new plan-add" hx-post="/plans" hx-target="#plans-matchups-{{ c.id }}" hx-swap="beforeend">
+      <input type="hidden" name="champion" value="{{ c.id }}">
+      <input type="hidden" name="role" value="{{ v.role }}">
+      <select name="opponent" aria-label="Adversaire">{% for a in c.addable %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select>
+      <button type="submit" class="btn-ghost">Ajouter un matchup</button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}
+    {% if not v.notice %}<p class="empty">Aucun champion dans le pool de ce poste.</p>{% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1356,3 +1356,17 @@ html[data-motion="reduit"] .swipe-card { transition: none; }
 .strat-weight output { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
 .strat-search { display: flex; align-items: center; gap: 8px; }
 a.friend { text-decoration: none; color: inherit; }
+
+/* Écran Plans de jeu (SPEC-58 §4.5) : une colonne de fiches, formulaires en grille, indices sous le titre. */
+.plan-champion { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.plan-matchups { display: flex; flex-direction: column; gap: 12px; }
+.plan-form { display: flex; flex-direction: column; gap: 10px; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.plan-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted-2); }
+.plan-field textarea, .plan-field select { padding: 8px 12px; border-radius: var(--r-card); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.plan-indices { margin: 0 0 8px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.plan-indices b { color: var(--ink); }
+.plan-sample { color: var(--muted-2); }
+.plan-inherited { margin: 0 0 8px; }
+.plan-add { margin: 0; }
+.plan-add select { height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid var(--rule); background: transparent; color: var(--ink); }

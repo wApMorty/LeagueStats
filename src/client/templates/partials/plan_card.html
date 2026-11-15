@@ -1,0 +1,49 @@
+{#- Carte d'une fiche (champion ou matchup) : indices et rubriques héritées, puis le formulaire d'édition.
+    Incluse par plans.html et rendue seule en réponse à POST /plans (htmx, outerHTML du .plan-card). -#}
+{% macro select(name, label, options, current) -%}
+<label class="plan-field"><span>{{ label }}</span>
+  <select name="{{ name }}">{% for value, text in options %}<option value="{{ value }}"{% if (current or '') == value %} selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+</label>
+{%- endmacro %}
+<section class="panel plan-card" id="plan-{{ card.own.champion }}-{{ card.own.opponent }}">
+  <div class="panel-head">
+    <h3>{{ card.v.champion or "Champion" }} {% if card.v.opponent %}<span class="muted">contre {{ card.v.opponent }}</span>{% else %}<span class="muted">fiche champion</span>{% endif %}</h3>
+  </div>
+  {% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+  {% if card.v.indices %}
+  <ul class="plan-indices">
+    {% for i in card.v.indices %}<li>{{ i.label }} : <b>{{ i.value }}</b> <span class="plan-sample">({{ i.sample }})</span></li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% for r in card.v.rubrics if r.inherited %}<p class="fine plan-inherited">{{ r.label }} : hérité de la fiche champion ({{ r.text }})</p>{% endfor %}
+  <form class="plan-form" hx-post="/plans" hx-target="closest .plan-card" hx-swap="outerHTML" hx-select="unset">
+    <input type="hidden" name="champion" value="{{ card.own.champion }}">
+    <input type="hidden" name="role" value="{{ card.own.role }}">
+    <input type="hidden" name="opponent" value="{{ card.own.opponent }}">
+    {% if not card.own.opponent %}
+    <label class="plan-field"><span>Identité et repères</span><textarea name="identity" rows="2">{{ card.own.identity or "" }}</textarea></label>
+    <label class="plan-field"><span>Pics de puissance</span><textarea name="power_spikes" rows="2">{{ card.own.power_spikes or "" }}</textarea></label>
+    {% endif %}
+    <div class="plan-grid">
+      {{ select("prio_1", "Prio niveau 1", card.prio_options, card.own.prio_1) }}
+      {{ select("prio_2", "Prio niveau 2", card.prio_options, card.own.prio_2) }}
+      {{ select("prio_3", "Prio niveau 3", card.prio_options, card.own.prio_3) }}
+    </div>
+    <label class="plan-field"><span>Note de prio</span><textarea name="prio_note" rows="2">{{ card.own.prio_note or "" }}</textarea></label>
+    <div class="plan-grid">
+      {{ select("wave_plan", "Plan de vagues", card.wave_options, card.own.wave_plan) }}
+    </div>
+    <label class="plan-field"><span>Note de vagues</span><textarea name="wave_note" rows="2">{{ card.own.wave_note or "" }}</textarea></label>
+    <label class="plan-field"><span>Menaces et fenêtres</span><textarea name="threats" rows="2">{{ card.own.threats or "" }}</textarea></label>
+    <label class="plan-field"><span>Mid game</span><textarea name="mid_game" rows="3">{{ card.own.mid_game or "" }}</textarea></label>
+    <label class="plan-field"><span>Source</span><textarea name="source" rows="1">{{ card.own.source or "" }}</textarea></label>
+    <div class="pool-actions">
+      <button type="submit" class="btn-primary">Enregistrer</button>
+    </div>
+  </form>
+  {% if card.own.opponent %}
+  <div class="pool-actions">
+    <button type="button" class="btn-ghost" hx-post="/plans/supprimer?champion={{ card.own.champion }}&amp;role={{ card.own.role }}&amp;opponent={{ card.own.opponent }}" hx-target="closest .plan-card" hx-swap="outerHTML" hx-select="unset" hx-confirm="Supprimer ce matchup ?">Supprimer le matchup</button>
+  </div>
+  {% endif %}
+</section>

@@ -47,6 +47,15 @@ def active_pool_name(manager: PoolManager) -> Optional[str]:
     return name if name and manager.get_pool(name) else None
 
 
+def role_pool(lane: str) -> Tuple[str, ...]:
+    """Champions du pool résolu pour le poste, comme sur l'écran Pool ; vide sans pool."""
+    manager = PoolManager()
+    prefs = load_user_prefs()
+    pools_by_role = prefs.pools_by_role if prefs else {}
+    pool, _ = resolve_pool_for_lane(manager, lane, pools_by_role, active_pool_name(manager))
+    return tuple(pool.champions) if pool else ()
+
+
 def pools_view(
     manager: PoolManager,
     selected: Optional[str],
