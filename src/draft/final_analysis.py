@@ -17,17 +17,20 @@ through _get_display_name, and writes _last_prediction_id (consumed by the
 "outcome win/loss" command).
 """
 
+import sqlite3
 from dataclasses import asdict, dataclass, field
 from itertools import zip_longest
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from ..analysis.game_eval import Placed
+from ..analysis.lane_indices import expected, load_indices
 from ..analysis.mastery import term_of, with_term
 from ..analysis.probability import sigmoid
 from ..analysis.strategy import strategy_of
 from ..coaching.goals import draft_reminder
 from ..coaching.ranked import current_puuid
 from ..config_constants import analysis_config, draft_config, scraping_config
+from ..repositories.game_plans import resolve
 from ..utils.console import clear_console
 
 TOPIC = "game"  # sujet du bus : l'analyse de la draft qui vient de finir (SPEC-24 tâche 106)
@@ -76,6 +79,8 @@ class FinalAnalysis:
     reality: Optional[Dict[str, Any]] = field(default=None)
     # SPEC-41 : la draft seule, celle qu'on journalise (la calibration ne doit pas voir la maîtrise).
     draft_probability: Optional[float] = field(default=None)
+    # SPEC-58 : plan de jeu de mon champion contre mon vis-à-vis, None sans fiche ni indice.
+    plan: Optional[Dict[str, Any]] = field(default=None)
 
     def to_payload(self) -> Dict[str, Any]:
         """Charge utile du bus (types simples, sérialisable en JSON)."""
@@ -428,6 +433,7 @@ def build_final_analysis(
         evaluation=evaluation_of(draft_diff)[0],
         loadout=_loadout_of(monitor),
         draft_probability=draft_probability,
+        plan=_plan_of(monitor),
     )
 
 
@@ -450,3 +456,51 @@ def _loadout_of(monitor) -> Optional[Dict[str, Any]]:
     except Exception:  # pylint: disable=broad-exception-caught
         return None
     return loadout if isinstance(loadout, dict) else None
+
+
+def _plan_of(monitor) -> Optional[Dict[str, Any]]:
+    """Plan de jeu de mon champion verrouillé contre mon vis-à-vis de lane (SPEC-58 §4.7).
+
+    `{"champion", "opponent", "role", "names", "plan", "indices"}` : ids (`opponent` None sans vis-à-vis
+    unique), noms par id (clés en texte, JSON), fiche résolue (`inherited` en liste triée) ou None,
+    indices de `lane_indices.expected`. None sans fiche ni indice. Ne lève jamais : un échec (base en
+    retard, état illisible, monitor simulé) donne None et la fin de draft continue.
+    """
+    try:
+        conn = monitor.assistant.db.connection
+        if not isinstance(conn, sqlite3.Connection):
+            return None
+        state = monitor.last_draft_state
+        mine = next(
+            (
+                c.champion_id
+                for c in state.ally_cells
+                if c.cell_id == state.local_player_cell_id and c.champion_id
+            ),
+            None,
+        )
+        if not mine:
+            return None
+        lane = state.inferred_roles.get(mine) or monitor.hover._resolve_player_lane()
+        if lane not in scraping_config.LANES:
+            return None
+        rivals = [c for c in state.enemy_picks if state.inferred_roles.get(c) == lane]
+        opponent = rivals[0] if len(rivals) == 1 else None
+        plan = resolve(conn, mine, lane, opponent)
+        indices = expected(load_indices(conn), lane, mine, opponent) if opponent else []
+        if plan is None and not indices:
+            return None
+        fiche = None
+        if plan is not None:
+            fiche = {**asdict(plan), "inherited": sorted(plan.inherited)}
+        names = {str(cid): monitor._get_display_name(cid) for cid in (mine, opponent) if cid}
+        return {
+            "champion": mine,
+            "opponent": opponent,
+            "role": lane,
+            "names": names,
+            "plan": fiche,
+            "indices": indices,
+        }
+    except Exception:  # pylint: disable=broad-exception-caught
+        return None

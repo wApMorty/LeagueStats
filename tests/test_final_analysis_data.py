@@ -213,3 +213,67 @@ def test_un_lcu_muet_ou_en_panne_ecrit_la_prediction_sans_compte(answer):
     kwargs = _prediction_kwargs(monitor)
     assert kwargs["puuid"] is None
     assert monitor._last_prediction_id == 42
+
+
+class TestPlanDeJeu:
+    """SPEC-58 §4.7 : `_plan_of` lit la fiche de mon champion contre mon vis-à-vis, sans jamais lever."""
+
+    @staticmethod
+    def _monitor(conn, enemies=(14,)):
+        from types import SimpleNamespace
+
+        monitor = fo.make_monitor()
+        monitor.assistant.db.connection = conn
+        monitor._get_display_name = {2: "Olaf", 14: "Sion", 98: "Shen"}.get
+        monitor.last_draft_state = SimpleNamespace(
+            ally_cells=[SimpleNamespace(cell_id=3, champion_id=2)],
+            local_player_cell_id=3,
+            enemy_picks=list(enemies),
+            inferred_roles={2: "top", 14: "top", 98: "top"},
+        )
+        return monitor
+
+    @staticmethod
+    def _conn():
+        import sqlite3
+
+        from src.repositories.game_plans import GamePlan, save_plan
+        from tests.support_game_plans import make_plans_table
+
+        conn = sqlite3.connect(":memory:")
+        make_plans_table(conn)
+        conn.execute("CREATE TABLE db_meta (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)")
+        save_plan(conn, GamePlan(2, "top", mid_game="split"))
+        save_plan(conn, GamePlan(2, "top", 14, prio_1="lui", wave_plan="freeze"))
+        return conn
+
+    def test_fiche_du_matchup_dans_la_charge_utile(self):
+        from src.draft.final_analysis import _plan_of
+
+        plan = _plan_of(self._monitor(self._conn()))
+        assert plan["champion"] == 2 and plan["opponent"] == 14 and plan["role"] == "top"
+        assert plan["names"] == {"2": "Olaf", "14": "Sion"}
+        assert plan["plan"]["prio_1"] == "lui" and plan["plan"]["mid_game"] == "split"
+        assert plan["plan"]["inherited"] == ["mid_game"]
+        json.dumps(plan)
+
+    def test_deux_ennemis_sur_la_lane_donnent_la_fiche_champion(self):
+        from src.draft.final_analysis import _plan_of
+
+        plan = _plan_of(self._monitor(self._conn(), enemies=(14, 98)))
+        assert plan["opponent"] is None and plan["plan"]["prio_1"] is None
+        assert plan["plan"]["mid_game"] == "split"
+
+    def test_base_sans_table_ou_monitor_simule_donne_none(self):
+        import sqlite3
+
+        from src.draft.final_analysis import _plan_of
+
+        assert _plan_of(self._monitor(sqlite3.connect(":memory:"))) is None
+        assert _plan_of(fo.make_monitor()) is None  # connexion simulée (Mock)
+
+    def test_l_analyse_porte_le_plan_et_reste_du_json(self):
+        monitor = self._monitor(self._conn())
+        analysis = build_final_analysis(monitor, fo.ALLY_IDS, fo.ENEMY_IDS, fo.LANES_BY_ID)
+        assert analysis.plan["plan"]["wave_plan"] == "freeze"
+        json.dumps(analysis.to_payload())

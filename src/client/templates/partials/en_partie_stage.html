@@ -52,6 +52,24 @@
   <p class="empty">Plan de build indisponible : le Live Coach n'a pas vu le verrouillage de ton champion dans cette partie.</p>
 </section>
 {% endif %}
+{% if v.plan %}
+{% set pl = v.plan %}
+<section class="panel ig-plan" aria-label="Plan de jeu">
+  <div class="panel-head"><h2>Plan de jeu</h2><span class="muted">{{ pl.champion }}{% if pl.opponent %} contre {{ pl.opponent }}{% endif %}</span></div>
+  {% if pl.indices %}
+  <ul class="ig-plan-indices">{% for i in pl.indices %}<li>{{ i.label }} : <b>{{ i.value }}</b> <span class="muted">({{ i.sample }})</span></li>{% endfor %}</ul>
+  {% endif %}
+  {% if pl.rubrics %}
+  <dl class="ig-plan-rubrics">
+    {% for r in pl.rubrics if r.text and r.key != "source" %}
+    <dt>{{ r.label }}{% if r.inherited %} <span class="muted">(fiche champion)</span>{% endif %}</dt><dd>{{ r.text }}</dd>
+    {% endfor %}
+  </dl>
+  {% else %}
+  <p class="empty">Pas de plan écrit pour ce matchup : <a href="/plans?role={{ pl.role or '' }}">l'écrire</a> après la partie.</p>
+  {% endif %}
+</section>
+{% endif %}
 
 </div>
 <div class="ig-col">

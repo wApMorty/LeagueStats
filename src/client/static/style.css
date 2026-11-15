@@ -1282,6 +1282,11 @@ a.chip-btn { display: inline-flex; align-items: center; text-decoration: none; }
   line-height: 14px; text-align: center; font-style: normal; color: oklch(0.16 0.02 170); background: oklch(0.8 0.1 165); }
 .ig-subs { margin-top: 14px; } .ig-subs ul { margin: 0; padding-left: 18px; }
 .ig-skills { margin: 14px 0 0; }
+/* Plan de jeu (SPEC-58 §4.7) : sous le build, dans la même colonne ; 13 px minimum pour les chiffres. */
+.ig-plan-indices { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.ig-plan-rubrics { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; }
+.ig-plan-rubrics dt { font-size: 13px; color: var(--muted-2); }
+.ig-plan-rubrics dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 .ig-reality { margin: 0 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ig-table tr.is-corrected td { background: oklch(0.74 0.11 55 / 0.07); }
 .is-corrected .fine { font-size: 11px; white-space: nowrap; }

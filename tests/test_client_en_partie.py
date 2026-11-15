@@ -588,3 +588,51 @@ def test_sans_players_aucune_pastille_rendue(client, bus):  # noqa: F811
     bus.publish("game", analysis())
     html = stage(client)
     assert "ig-form" not in html
+
+
+PLAN = {
+    "champion": 2,
+    "opponent": 14,
+    "role": "top",
+    "names": {"2": "Olaf", "14": "Sion"},
+    "plan": {
+        "champion": 2,
+        "role": "top",
+        "opponent": 14,
+        "prio_1": "moi",
+        "wave_plan": "crash_3",
+        "mid_game": "Split bot, TP sur le dragon",
+        "inherited": ["mid_game"],
+    },
+    "indices": [
+        {"label": "CS à 5 min", "value": 4.2, "n_me": 1170, "n_them": 653, "metric": "cs_5"}
+    ],
+}
+
+
+def test_bloc_plan_de_jeu_sous_le_build(client, bus):  # noqa: F811
+    """SPEC-58 §4.7 : le plan du matchup s'affiche dans l'écran En partie, rubriques dépliées."""
+    bus.publish("ingame", LIVE)
+    bus.publish("game", {**analysis(), "plan": PLAN})
+    html = stage(client)
+    assert 'class="panel ig-plan"' in html and "Olaf contre Sion" in html
+    assert "Crash vague 3" in html and "Split bot, TP sur le dragon" in html
+    assert "(fiche champion)" in html  # mid_game hérité
+    assert "CS à 5 min" in html and "Olaf 1 170 parties" in html.replace("\u202f", " ")
+
+
+def test_sans_plan_pas_de_bloc(client, bus):  # noqa: F811
+    bus.publish("ingame", LIVE)
+    bus.publish("game", analysis())
+    assert "ig-plan" not in stage(client)
+
+
+def test_indices_seuls_proposent_d_ecrire_le_plan():
+    view = en_partie.plan_block({"plan": {**PLAN, "plan": None}})
+    assert view["rubrics"] == [] and view["role"] == "top"
+    assert view["champion"] == "Olaf" and view["opponent"] == "Sion"
+
+
+def test_charge_illisible_donne_none():
+    assert en_partie.plan_block({"plan": {"plan": {"inconnu": 1}}}) is None
+    assert en_partie.plan_block(None) is None

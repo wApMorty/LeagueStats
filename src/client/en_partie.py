@@ -13,8 +13,10 @@ from markupsafe import Markup
 from ..config_client import client_config
 from ..config_constants import draft_config
 from ..config_winprob import winprob_config
+from ..repositories.game_plans import GamePlan
 from .charts import Band, Mark, Series, Tick, line_chart
 from .draft_view import Champions
+from .game_plans import plan_view
 from .review import COST_COLOR, CURVE_STOPS, KIND_COLORS
 
 TRAIN_COMMAND = "python -m src.winprob.retrain --force"
@@ -403,6 +405,35 @@ def build_view(
     }
 
 
+def plan_block(analysis: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Le bloc « Plan de jeu » (SPEC-58 §4.7) : `plan_view` de `analysis["plan"]`, None sans plan.
+
+    `analysis["plan"]` est la charge de `final_analysis._plan_of` ; une charge illisible donne None.
+    """
+    data = (analysis or {}).get("plan")
+    if not data:
+        return None
+    try:
+        raw = data.get("plan")
+        plan = (
+            GamePlan(**{**raw, "inherited": frozenset(raw.get("inherited") or ())}) if raw else None
+        )
+        names = {int(cid): name for cid, name in (data.get("names") or {}).items()}
+        view = plan_view(
+            plan,
+            data.get("indices") or [],
+            names,
+            champion=data.get("champion"),
+            opponent=data.get("opponent"),
+        )
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return None
+    view["role"] = data.get(
+        "role"
+    )  # sans fiche, `plan_view` ne connaît pas le poste (lien « l'écrire »)
+    return view
+
+
 def en_partie_view(
     ingame: Optional[Dict[str, Any]],
     analysis: Optional[Dict[str, Any]],
@@ -429,4 +460,5 @@ def en_partie_view(
             build=build_view(analysis, data, items),
         )
     view["analysis"] = analysis_view(analysis, champions, players)
+    view["plan"] = plan_block(analysis)
     return view
