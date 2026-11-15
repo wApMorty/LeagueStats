@@ -10,6 +10,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 import scripts.repair_data as repair_data_module
+from src.analysis.lane_indices import LANE_INDICES_META_KEY
 from src.analysis.pick_order import PICK_ORDER_META_KEY, from_meta, pick_order
 from src.config_constants import scraping_config
 from src.data_quality import CompletenessReport, DataCompletenessError
@@ -354,6 +355,53 @@ class TestRunPipeline:
         warnings = [c.args for c in logger.warning.call_args_list]
         assert any(
             args[0].startswith("pick_order") and "base illisible" in str(args[-1])
+            for args in warnings
+        )
+
+    @pytest.mark.parametrize("recompute_only", [False, True])
+    def test_lane_indices_written_after_pick_order(self, monkeypatch, recompute_only):
+        """SPEC-58 §4.3 : les indices calculés sur crawl.db sont écrits en meta (étape 4d)."""
+        import src.pipeline as module
+
+        indices = {
+            "computed_utc": "2026-11-15T00:00:00+00:00",
+            "games": {lane: 3 for lane in LANES},
+            "gain": {lane: {"cs_5": 0.14, "kills_6": 0.02, "xp_3": 0.01} for lane in LANES},
+            "effects": {},
+        }
+        compute = MagicMock(return_value=indices)
+        monkeypatch.setattr(module, "compute_lane_indices", compute)
+
+        result, mocks = self._run(monkeypatch, recompute_only=recompute_only)
+
+        assert result.status == "ok"
+        assert compute.call_args.args[0].name == "crawl.db"
+        written = {c.args[0]: c.args[1] for c in mocks["db"].set_meta.call_args_list}
+        assert json.loads(written[LANE_INDICES_META_KEY]) == indices
+
+    @pytest.mark.parametrize("recompute_only", [False, True])
+    def test_lane_indices_failure_is_ignored_without_writing_key(self, monkeypatch, recompute_only):
+        """SPEC-58 §4.3 : une exception de compute est journalisée en WARNING, n'écrit pas la clé
+        et n'échoue pas le pipeline."""
+        import src.pipeline as module
+
+        monkeypatch.setattr(
+            module,
+            "compute_lane_indices",
+            MagicMock(side_effect=RuntimeError("crawl illisible")),
+        )
+        logger = MagicMock()
+        monkeypatch.setattr(module, "logger", logger)
+
+        result, mocks = self._run(monkeypatch, recompute_only=recompute_only)
+
+        assert result.status == "ok"
+        mocks["notifier"].notify_success.assert_called_once()
+        meta_keys = [call.args[0] for call in mocks["db"].set_meta.call_args_list]
+        assert LANE_INDICES_META_KEY not in meta_keys
+        warnings = [c.args for c in logger.warning.call_args_list]
+        assert any(
+            args[0].startswith("lane_indices") and "crawl illisible" in str(args[-1])
             for args in warnings
         )
 

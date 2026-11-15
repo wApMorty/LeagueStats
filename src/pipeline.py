@@ -29,6 +29,8 @@ from typing import Dict, List, Optional
 import psutil
 
 from .analysis.blindability import compute_blindability
+from .analysis.lane_indices import LANE_INDICES_META_KEY
+from .analysis.lane_indices import compute as compute_lane_indices
 from .analysis.pick_order import PICK_ORDER_META_KEY, pick_order, to_meta
 from .analysis.shrink import refresh_shrink_k
 from .config import config
@@ -48,6 +50,7 @@ from .notifications import Notifier
 from .parallel_parser import ParallelParser
 from .progress import PipelineCancelled, Progress, emit
 from .user_prefs import load_scrape_tier
+from .winprob.train import crawl_path as crawl_db_path
 
 logger = logging.getLogger("update_all")
 
@@ -445,6 +448,21 @@ def run_pipeline(
                 logger.info("pick_order recalculé: %d picks", len(line))
         except Exception as e:  # pylint: disable=broad-exception-caught
             logger.warning("pick_order non recalculé: %s", e)
+
+        # ── 4d. Indices mesurés par poste (SPEC-58 §4.3) ─────────────────────
+        # Best-effort comme 4c : crawl.db absent, étape sautée ; une exception n'écrit pas la clé.
+        try:
+            indices = compute_lane_indices(crawl_db_path())
+            db.set_meta(LANE_INDICES_META_KEY, json.dumps(indices))
+            logger.info(
+                "lane_indices recalculé: %d parties top, gain cs_5 top %+.1f %%",
+                indices["games"]["top"],
+                indices["gain"]["top"]["cs_5"] * 100,
+            )
+        except FileNotFoundError as e:
+            logger.info("lane_indices non recalculé: %s", e)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logger.warning("lane_indices non recalculé: %s", e)
 
         # ── 5. Freshness metadata ────────────────────────────────────────────
         if recompute_only:

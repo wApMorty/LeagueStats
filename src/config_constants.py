@@ -688,6 +688,26 @@ class DemoConfig:
     HERO_GIF_MAX_KB: int = 5000
 
 
+@dataclass
+class GamePlanConfig:
+    """Indices mesurés par poste sur crawl.db (SPEC-58 §4.4, src/analysis/lane_indices.py)."""
+
+    # Rétrécissement de la mesure du 2026-11-15 (SPEC-58 §1) : effet = somme / (n + K).
+    LANE_INDEX_SHRINK_K: int = 30
+    # Validé (@pj35, 2026-11-15) : gain de MSE hors échantillon minimal pour afficher un indice.
+    LANE_INDEX_MIN_GAIN: float = 0.01
+    # Image 6 requise pour compter les kills avant 6:00 (7 images, de 0 à 6).
+    LANE_INDEX_MIN_FRAMES: int = 7
+    # Libellés affichés pour chaque indice.
+    LANE_INDEX_LABELS: Dict[str, str] = field(
+        default_factory=lambda: {
+            "cs_5": "CS à 5 min",
+            "kills_6": "Kills en lane avant 6 min",
+            "xp_3": "XP à 3 min",
+        }
+    )
+
+
 # Global configuration instances
 scraping_config = ScrapingConfig()
 analysis_config = AnalysisConfig()
@@ -699,6 +719,7 @@ pool_stats_config = PoolStatisticsConfig()
 synergy_config = SynergyConfig()
 data_quality_config = DataQualityConfig()
 demo_config = DemoConfig()
+game_plan_config = GamePlanConfig()
 
 # Calibration appliquée par l'utilisateur (« Appliquer ? o/n » du Live Coach) :
 # K_MATCHUP, K_SYNERGY et MODEL_VERSION viennent de calibration.json s'il existe.
