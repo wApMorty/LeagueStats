@@ -51,7 +51,7 @@ Rédigée le 2026-11-15 ; tous les arbitrages validés par @pj35 le 2026-11-15.
 | 293 | Écran « Plans de jeu » : routeur, templates, navigation, tests | 5 | 291, 292 | ✅ |
 | 294 | Draft : `/draft/plan`, fragment compact chargé par `runes.js`, tests | 3 | 291, 292 | ✅ (rendu JS à recetter) |
 | 295 | En partie : `FinalAnalysis.plan`, bloc « Plan de jeu », tests | 3 | 291, 292 | ✅ (rendu à recetter aux deux tailles) |
-| 296 | Fiches de départ : brouillons résumés des guides TLA du pool top, @pj35 connecté lui-même (aucun code) | 2 | 293 | ⬜ |
+| 296 | Fiches de départ : brouillons résumés des guides TLA du pool top, @pj35 connecté lui-même (aucun code) | 2 | 293 | ✅ (51 fiches champion top, Reference Points résumés) |
 | 297 | Clôture : CHANGELOG, statuts ; `alembic upgrade head` et recette à @pj35 | 1 | 294, 295, 296 | ⬜ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
