@@ -38,6 +38,22 @@ Tous les arbitrages validés par @pj35 le 2026-11-10.
 | 1.3 | **Grille étendue** aux métriques adoptées en 1.2 ; axes à cible progressive (un axe acquis relève sa cible au lieu de revenir). Absorbe la révision de la grille de SPEC-19 (`scripts/explore_gameplay.py`, `GRID_VERSION`) | 5 | Plus aucun axe acquis en moins de 5 parties | ⬜ |
 | 1.4 | **Discipline de pool** : bilan par champion et par compte, coût chiffré des champions à moins de 45 %, profil de durée par champion calculé sur `crawl.db` | 5 | Avis « ce champion te coûte X pts » sur l'écran Pool | ⬜ |
 | 1.5 | **Maîtrise révisée** : variante à norme par champion rejugée, mélange avec le winrate personnel rétréci, budget d'apprentissage pour un champion neuf | 5 | Shen et Ambessa cohérents avec leurs résultats, ou statu quo motivé | ⬜ |
+| 1.6 | **Plans de jeu** ([SPEC-58](docs/specs/SPEC-58-plans-de-jeu-par-champion-et-matchup.md)) : fiche par champion et par matchup (prio niv. 1-3, plan de vagues, menaces, mid game), indices mesurés sur `crawl.db`, en draft et en partie ; après 1.1 | 22 | Plan affiché en draft et en partie pour le pool top | ⬜ |
+
+### SPEC-58 — Plans de jeu (chantier 1.6)
+
+Rédigée le 2026-11-15 ; arbitrages validés par @pj35, deux « à valider » (valeurs du plan de vagues, seuil
+d'affichage d'un indice).
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 291 | Migration `game_plans`, dépôt `src/repositories/game_plans.py`, tests | 3 | — | ⬜ |
+| 292 | `src/analysis/lane_indices.py`, étape 4d du pipeline, `GamePlanConfig`, tests | 5 | — | ⬜ |
+| 293 | Écran « Plans de jeu » : routeur, templates, navigation, tests | 5 | 291, 292 | ⬜ |
+| 294 | Draft : `/draft/plan`, fragment compact chargé par `runes.js`, tests | 3 | 291, 292 | ⬜ |
+| 295 | En partie : `FinalAnalysis.plan`, bloc « Plan de jeu », tests | 3 | 291, 292 | ⬜ |
+| 296 | Fiches de départ : brouillons résumés des guides TLA du pool top, @pj35 connecté lui-même (aucun code) | 2 | 293 | ⬜ |
+| 297 | Clôture : CHANGELOG, statuts ; `alembic upgrade head` et recette à @pj35 | 1 | 294, 295, 296 | ⬜ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
