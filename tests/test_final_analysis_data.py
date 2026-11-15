@@ -250,7 +250,7 @@ class TestPlanDeJeu:
     def test_fiche_du_matchup_dans_la_charge_utile(self):
         from src.draft.final_analysis import _plan_of
 
-        plan = _plan_of(self._monitor(self._conn()))
+        plan = _plan_of(self._monitor(self._conn()), [14], {})
         assert plan["champion"] == 2 and plan["opponent"] == 14 and plan["role"] == "top"
         assert plan["names"] == {"2": "Olaf", "14": "Sion"}
         assert plan["plan"]["prio_1"] == "lui" and plan["plan"]["mid_game"] == "split"
@@ -260,7 +260,7 @@ class TestPlanDeJeu:
     def test_deux_ennemis_sur_la_lane_donnent_la_fiche_champion(self):
         from src.draft.final_analysis import _plan_of
 
-        plan = _plan_of(self._monitor(self._conn(), enemies=(14, 98)))
+        plan = _plan_of(self._monitor(self._conn(), enemies=(14, 98)), [14, 98], {})
         assert plan["opponent"] is None and plan["plan"]["prio_1"] is None
         assert plan["plan"]["mid_game"] == "split"
 
@@ -269,11 +269,13 @@ class TestPlanDeJeu:
 
         from src.draft.final_analysis import _plan_of
 
-        assert _plan_of(self._monitor(sqlite3.connect(":memory:"))) is None
-        assert _plan_of(fo.make_monitor()) is None  # connexion simulée (Mock)
+        assert _plan_of(self._monitor(sqlite3.connect(":memory:")), [14], {}) is None
+        assert _plan_of(fo.make_monitor(), [], {}) is None  # connexion simulée (Mock)
 
     def test_l_analyse_porte_le_plan_et_reste_du_json(self):
         monitor = self._monitor(self._conn())
         analysis = build_final_analysis(monitor, fo.ALLY_IDS, fo.ENEMY_IDS, fo.LANES_BY_ID)
-        assert analysis.plan["plan"]["wave_plan"] == "freeze"
+        # Les postes de build_final_analysis placent Darius (7) en face de Garen (2) : pas de fiche
+        # matchup contre lui, la fiche champion s'affiche.
+        assert analysis.plan["opponent"] == 7 and analysis.plan["plan"]["mid_game"] == "split"
         json.dumps(analysis.to_payload())

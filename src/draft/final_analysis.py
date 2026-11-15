@@ -433,7 +433,7 @@ def build_final_analysis(
         evaluation=evaluation_of(draft_diff)[0],
         loadout=_loadout_of(monitor),
         draft_probability=draft_probability,
-        plan=_plan_of(monitor),
+        plan=_plan_of(monitor, enemy_picks, ally_lanes),
     )
 
 
@@ -458,8 +458,13 @@ def _loadout_of(monitor) -> Optional[Dict[str, Any]]:
     return loadout if isinstance(loadout, dict) else None
 
 
-def _plan_of(monitor) -> Optional[Dict[str, Any]]:
+def _plan_of(
+    monitor, enemy_picks: Sequence[int], lanes: Dict[int, str]
+) -> Optional[Dict[str, Any]]:
     """Plan de jeu de mon champion verrouillé contre mon vis-à-vis de lane (SPEC-58 §4.7).
+
+    `lanes` : championId -> poste, ceux de `build_final_analysis` (corrigés en partie par SPEC-27),
+    l'inférence de la draft en repli ; `enemy_picks` : les champions ennemis.
 
     `{"champion", "opponent", "role", "names", "plan", "indices"}` : ids (`opponent` None sans vis-à-vis
     unique), noms par id (clés en texte, JSON), fiche résolue (`inherited` en liste triée) ou None,
@@ -481,10 +486,11 @@ def _plan_of(monitor) -> Optional[Dict[str, Any]]:
         )
         if not mine:
             return None
-        lane = state.inferred_roles.get(mine) or monitor.hover._resolve_player_lane()
+        roles = {**state.inferred_roles, **lanes}
+        lane = roles.get(mine) or monitor.hover._resolve_player_lane()
         if lane not in scraping_config.LANES:
             return None
-        rivals = [c for c in state.enemy_picks if state.inferred_roles.get(c) == lane]
+        rivals = [c for c in enemy_picks if roles.get(c) == lane]
         opponent = rivals[0] if len(rivals) == 1 else None
         plan = resolve(conn, mine, lane, opponent)
         indices = expected(load_indices(conn), lane, mine, opponent) if opponent else []
