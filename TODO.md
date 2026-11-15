@@ -42,8 +42,7 @@ Tous les arbitrages validés par @pj35 le 2026-11-10.
 
 ### SPEC-58 — Plans de jeu (chantier 1.6)
 
-Rédigée le 2026-11-15 ; arbitrages validés par @pj35, deux « à valider » (valeurs du plan de vagues, seuil
-d'affichage d'un indice).
+Rédigée le 2026-11-15 ; tous les arbitrages validés par @pj35 le 2026-11-15.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|

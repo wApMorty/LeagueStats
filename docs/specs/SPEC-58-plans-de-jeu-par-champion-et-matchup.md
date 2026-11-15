@@ -1,6 +1,6 @@
 # SPEC-58 — Plans de jeu par champion et par matchup
 
-**Statut** : 🟡 Rédigée le 2026-11-15, arbitrages validés par @pj35 le 2026-11-15 (§2), deux points « à valider » en §2.
+**Statut** : 🟡 Rédigée le 2026-11-15, tous les arbitrages validés par @pj35 le 2026-11-15 (§2). Prête pour `/implement`.
 
 **Origine** : @pj35, 2026-11-15 — « définir des stratégies pour chaque champion et chaque matchup. Au-delà
 du build, un plan de jeu : la prio au niveau 1, 2, 3, crash vague 2, 3 ou 5, et une stratégie générale en mid
@@ -76,8 +76,8 @@ en draft et en partie.
 | Postes | **Validé (@pj35, 2026-11-15)** : tous, même schéma ; indices calculés pour chaque poste. |
 | Affichage | **Validé (@pj35, 2026-11-15)** : draft (colonne loadout, dès qu'un champion est survolé ou locké), écran En partie, écran d'édition « Plans de jeu ». Pas de rappel post-game. |
 | Indices affichés | **Validé (@pj35, 2026-11-15)** : CS à 5 min, kills en lane avant 6 min, XP à 3 min. Un indice ne s'affiche pour un poste que si son gain hors échantillon, recalculé à chaque mise à jour, atteint `LANE_INDEX_MIN_GAIN`. « Niveau 2 à 2:00 » est écarté (§1). |
-| Valeurs du plan de vagues | **À valider** : `crash_2`, `crash_3`, `crash_5`, `slow_push` (slow push sans crash fixé), `freeze`, `let_push` (laisser pousser, jouer sous sa tour), plus une note libre. |
-| Seuil d'affichage d'un indice | **À valider** : `LANE_INDEX_MIN_GAIN = 0.01` (gain de MSE de 1 %). Top garde alors les trois indices, la jungle garde seulement l'XP à 3 min. |
+| Valeurs du plan de vagues | **Validé (@pj35, 2026-11-15)** : `crash_2`, `crash_3`, `crash_5`, `slow_push` (slow push sans crash fixé), `freeze`, `let_push` (laisser pousser, jouer sous sa tour), plus une note libre. |
+| Seuil d'affichage d'un indice | **Validé (@pj35, 2026-11-15)** : `LANE_INDEX_MIN_GAIN = 0.01` (gain de MSE de 1 %). Top garde alors les trois indices, la jungle garde seulement l'XP à 3 min. |
 
 ## 3. Approches considérées
 
@@ -181,7 +181,7 @@ et n'écrit pas la clé). Elle écrit `db_meta["lane_indices"]` (JSON) et une li
 | Constante | Valeur | Origine |
 |---|---|---|
 | `LANE_INDEX_SHRINK_K` | `30` | Rétrécissement de la mesure du 2026-11-15 (§1) |
-| `LANE_INDEX_MIN_GAIN` | `0.01` | À valider (§2) : gain de MSE minimal pour afficher un indice |
+| `LANE_INDEX_MIN_GAIN` | `0.01` | Validé (@pj35, 2026-11-15) : gain de MSE minimal pour afficher un indice |
 | `LANE_INDEX_MIN_FRAMES` | `7` | Image 6 requise pour les kills avant 6:00 |
 | `LANE_INDEX_LABELS` | `{"cs_5": "CS à 5 min", "kills_6": "Kills en lane avant 6 min", "xp_3": "XP à 3 min"}` | Libellés |
 
