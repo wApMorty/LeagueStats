@@ -103,7 +103,8 @@ def test_migration_is_chained_on_head():
     SPEC-29 a empilé e5b7d2a14c93 (colonne reference sur coaching_goals, 2026-10-11),
     puis SPEC-46 a empilé a3f6c1d8b7e2 (colonne strategy sur predictions, 2026-10-30), puis
     SPEC-52 a empilé b52d1e7c9a40 (colonne puuid sur rank_snapshots, 2026-11-07), puis
-    SPEC-57 a empilé f3a8c2d61e57 (compte et adhérence, 2026-11-10) --
+    SPEC-57 a empilé f3a8c2d61e57 (compte et adhérence, 2026-11-10), puis
+    SPEC-58 a empilé c4e9a1f7b2d3 (table game_plans, 2026-11-15) --
     recalculé : nouvelle tête de la chaîne.
     """
     from alembic.config import Config
@@ -126,4 +127,5 @@ def test_migration_is_chained_on_head():
     assert script.get_revision("a3f6c1d8b7e2").down_revision == "e5b7d2a14c93"
     assert script.get_revision("b52d1e7c9a40").down_revision == "a3f6c1d8b7e2"
     assert script.get_revision("f3a8c2d61e57").down_revision == "b52d1e7c9a40"
-    assert heads[0] == "f3a8c2d61e57"
+    assert script.get_revision("c4e9a1f7b2d3").down_revision == "f3a8c2d61e57"
+    assert heads[0] == "c4e9a1f7b2d3"
