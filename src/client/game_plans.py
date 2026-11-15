@@ -77,7 +77,9 @@ def _index(entry: Dict[str, Any], me: Optional[str], them: Optional[str]) -> Dic
         f"{me + ' ' if me else ''}{format_games_count(entry['n_me'])} parties, "
         f"{them + ' ' if them else ''}{format_games_count(entry['n_them'])}"
     )
-    return {"label": entry["label"], "value": f"{signed(value)} {side}", "sample": sample}
+    # Les kills échangés valent quelques centièmes par partie : une décimale les écraserait à « +0,0 ».
+    digits = 2 if entry.get("metric") == "kills_6" else 1
+    return {"label": entry["label"], "value": f"{signed(value, digits)} {side}", "sample": sample}
 
 
 def plan_view(

@@ -192,3 +192,12 @@ def test_plan_view_sans_plan_rend_seulement_les_indices():
     named = plan_view(None, indices, {1: "Olaf", 2: "Sion"}, champion=1, opponent=2)
     assert named["champion"] == "Olaf" and named["opponent"] == "Sion" and named["rubrics"] == []
     assert named["indices"][0]["sample"] == "Olaf 10 parties, Sion 2 000"
+
+
+def test_les_kills_s_affichent_au_centieme():
+    """Les kills échangés valent quelques centièmes : « +0,08 », pas « +0,1 »."""
+    kills = {"metric": "kills_6", "label": "Kills", "value": 0.083, "n_me": 10, "n_them": 20}
+    cs = {"metric": "cs_5", "label": "CS", "value": 4.24, "n_me": 10, "n_them": 20}
+    view = plan_view(None, [kills, cs], {})
+    assert view["indices"][0]["value"] == "+0,08 pour toi"
+    assert view["indices"][1]["value"] == "+4,2 pour toi"
