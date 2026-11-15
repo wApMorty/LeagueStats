@@ -9,7 +9,7 @@ from typing import Optional
 
 # Révision Alembic de tête (fait du schéma, pas un réglage) : `tests/test_db_revision.py` impose
 # qu'elle égale la tête de `alembic/versions`. À mettre à jour avec chaque nouvelle migration.
-EXPECTED_DB_REVISION = "f3a8c2d61e57"
+EXPECTED_DB_REVISION = "c4e9a1f7b2d3"
 
 
 def db_revision(db) -> Optional[str]:

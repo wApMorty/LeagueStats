@@ -46,7 +46,7 @@ Rédigée le 2026-11-15 ; tous les arbitrages validés par @pj35 le 2026-11-15.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
-| 291 | Migration `game_plans`, dépôt `src/repositories/game_plans.py`, tests | 3 | — | ⬜ |
+| 291 | Migration `game_plans`, dépôt `src/repositories/game_plans.py`, tests | 3 | — | ✅ |
 | 292 | `src/analysis/lane_indices.py`, étape 4d du pipeline, `GamePlanConfig`, tests | 5 | — | ⬜ |
 | 293 | Écran « Plans de jeu » : routeur, templates, navigation, tests | 5 | 291, 292 | ⬜ |
 | 294 | Draft : `/draft/plan`, fragment compact chargé par `runes.js`, tests | 3 | 291, 292 | ⬜ |
