@@ -268,6 +268,9 @@ async def plan_save(request: Request):
                 conn = db.connection
                 indices = load_indices(conn)
                 names = _names(conn)
+                if fields.get("add") and get_plan(conn, plan.champion, plan.role, plan.opponent):
+                    # Réajout d'un matchup déjà saisi : ni écriture (l'upsert viderait la fiche), ni carte.
+                    return HTMLResponse("")
                 try:
                     save_plan(conn, plan)
                 except ValueError as error:

@@ -26,6 +26,7 @@
     <form class="pool-new plan-add" hx-post="/plans" hx-target="#plans-matchups-{{ c.id }}" hx-swap="beforeend">
       <input type="hidden" name="champion" value="{{ c.id }}">
       <input type="hidden" name="role" value="{{ v.role }}">
+      <input type="hidden" name="add" value="1">
       <select name="opponent" aria-label="Adversaire">{% for a in c.addable %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select>
       <button type="submit" class="btn-ghost">Ajouter un matchup</button>
     </form>
