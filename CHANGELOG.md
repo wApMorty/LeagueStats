@@ -4,7 +4,7 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
-**Action requise : `python -m alembic upgrade head`** (migration `f3a8c2d61e57`, SPEC-57). Tant qu'elle manque, le Live Coach et le client le disent au démarrage, et l'accueil reste vide.
+**Action requise : `python -m alembic upgrade head`** (migrations `f3a8c2d61e57`, SPEC-57, et `c4e9a1f7b2d3`, SPEC-58). Tant qu'elles manquent, le Live Coach et le client le disent au démarrage, l'accueil reste vide et l'écran Plans de jeu affiche la commande. Puis `python scripts/update_all.py --recompute-only` pour calculer les indices de lane.
 
 ### ✨ Feature
 
@@ -13,6 +13,8 @@ All notable changes to LeagueStats Coach will be documented in this file.
 - **Journal d'adhérence** (SPEC-57) : chaque prédiction garde le n° 1 du dernier classement avant mon lock, mon pick et l'écart en points (vide si le pick est hors du classement).
 - **Écran Résultats à l'accueil** (SPEC-57) : session en cours, 20 dernières parties SoloQ en portraits (issue par la couleur, durée dessous), carte de rang compacte à droite, puis quatre tableaux côte à côte (or à 15 min, durée, rang en session, conseil n° 1 suivi ou non). Chaque ligne a son bilan V–D, son taux de victoires à partir de 10 parties (« — » et ligne grisée en dessous) et une barre victoires/défaites avec un trait à 50 %. Les axes passent dessous ; la page grandit avec la fenêtre et tient sans défiler de 1280 × 800 à 1906 × 972 ; les constats et le bilan du rôle restent sur Progression.
 - **Alerte de base en retard** (SPEC-57) : au démarrage (menu, Live Coach, client) et sur l'accueil, une base qui n'est pas à la révision Alembic du code le dit, avec la commande. Une prédiction qui échoue faute de colonne le dit aussi, au lieu d'un `[ERROR]` muet.
+- **Plans de jeu par champion et par matchup** (SPEC-58) : nouvel écran « Plans de jeu » (groupe Partie). Une fiche par champion de ton pool (identité, pics de puissance, mid game) et une par matchup (prio aux niveaux 1, 2, 3, plan de vagues : crash vague 2, 3 ou 5, slow push, freeze, laisser pousser, menaces, mid game). Une rubrique vide du matchup reprend celle du champion, marquée « fiche champion ». Le plan s'affiche sous les runes dans la colonne loadout de la draft (« Pas de plan pour Olaf contre Sion — l'écrire » sinon) et sous le build sur l'écran En partie.
+- **Indices de lane mesurés** (SPEC-58) : la mise à jour calcule sur `crawl.db`, par poste, l'avance attendue au CS à 5 min, aux kills en lane avant 6 min et à l'XP à 3 min (effet par champion rétréci, effet(moi) − effet(lui)). Un indice ne s'affiche que s'il prédit hors échantillon (gain ≥ 1 %) : en top, le CS à 5 min explique 14,0 % de l'écart (13 215 parties), les kills 2,3 %, l'XP 1,9 %.
 
 ## [8.2.0] - 2026-11-10
 

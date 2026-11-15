@@ -1,6 +1,6 @@
 # SPEC-58 — Plans de jeu par champion et par matchup
 
-**Statut** : 🟡 Rédigée le 2026-11-15, tous les arbitrages validés par @pj35 le 2026-11-15 (§2). Prête pour `/implement`.
+**Statut** : 🟠 Tâches 291 à 295 livrées le 2026-11-15. Restent la tâche 296 (fiches de départ TLA, avec @pj35) et la clôture 297 : `alembic upgrade head`, `--recompute-only` et recette en draft réelle par @pj35 (§6, vérification de bout en bout). Arbitrages validés par @pj35 le 2026-11-15 (§2).
 
 **Origine** : @pj35, 2026-11-15 — « définir des stratégies pour chaque champion et chaque matchup. Au-delà
 du build, un plan de jeu : la prio au niveau 1, 2, 3, crash vague 2, 3 ou 5, et une stratégie générale en mid
