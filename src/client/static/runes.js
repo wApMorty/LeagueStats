@@ -290,7 +290,7 @@
     else if (lo.status === "loading") body = el("div", { class: "lo-empty" }, "Lecture du grimoire de runes…");
     else if (lo.status === "unavailable") body = el("div", { class: "lo-empty" }, lo.reason);
     else body = el("div", { class: "lo-body" }, el("button", { type: "button", class: "g-secondary lo-pages", onclick: openPages }, "3 pages OneTricks ›"), pageCard(lo.page), spellsBlock(), itemsBlock(), footer());
-    root.replaceChildren(head, body);
+    root.replaceChildren(head, body, ...(window.DraftPlan ? [window.DraftPlan.node] : []));
     if (lo?.status === "ready" && !Motion.opts().reduced && root.dataset.painted !== String(lo.championId)) {
       root.dataset.painted = String(lo.championId);
       root.querySelectorAll(".lo-body > *").forEach((node, i) =>

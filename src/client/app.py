@@ -24,7 +24,9 @@ from ..pool_manager import PoolManager, get_user_data_path
 from ..coaching.goals import set_goal
 from ..coaching.grid import GRID
 from ..repositories.coaching import CoachingRepository
+from ..repositories.game_plans import champion_id as id_of_name, resolve
 from ..analysis.blindability import compute_blindability
+from ..analysis.lane_indices import expected, load_indices
 from ..analysis.pick_order import pick_order
 from ..analysis.strategy import all_strategies
 from ..user_prefs import (
@@ -79,7 +81,7 @@ from .lobby import (
 )
 from .lcu_status import LcuProbe
 from .collection import VIEWS, read_collection
-from .game_plans import router as plans_router
+from .game_plans import _names, plan_view, router as plans_router
 from .pools import (
     active_pool_name,
     champion_names,
@@ -981,6 +983,32 @@ def create_app(
         if not snapshot:
             return {"available": False, "reason": "Pas de champ select en cours"}
         return loadout_pages(snapshot, champion_id, app.state.assets.rune_styles())
+
+    @app.get("/draft/plan", response_class=HTMLResponse)
+    def draft_plan(request: Request, champion_id: int = 0) -> HTMLResponse:
+        """Plan de jeu compact de ce champion contre mon vis-à-vis de lane (SPEC-58 §4.6). Fragment vide
+        si rien à montrer ; jamais d'erreur, la colonne loadout ne doit pas casser."""
+        try:
+            snapshot = draft_snapshot()
+            lane = (snapshot or {}).get("local_role")
+            if lane not in scraping_config.LANES:
+                return HTMLResponse("")
+            with read_only(app.state.db_path) as db:
+                conn = db.connection
+                opponent = id_of_name(conn, snapshot.get("versus"))
+                indices = load_indices(conn)
+                view = plan_view(
+                    resolve(conn, champion_id, lane, opponent),
+                    expected(indices, lane, champion_id, opponent) if opponent else [],
+                    _names(conn),
+                    champion=champion_id,
+                    opponent=opponent,
+                )
+            if not view["champion"]:
+                return HTMLResponse("")
+            return render(request, "partials/plan_compact.html", v=view, lane=lane)
+        except Exception:  # pylint: disable=broad-exception-caught
+            return HTMLResponse("")
 
     def tell_live_coach(line: str) -> bool:
         return commands is not None and commands(line)

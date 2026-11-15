@@ -1,0 +1,20 @@
+{#- Plan de jeu compact de la colonne loadout (SPEC-58 §4.6) : une ligne prio et vague, menaces et mid game
+    repliés, indices. Rendu par GET /draft/plan, inséré par draft_plan.js. -#}
+<div class="lo-plan-body">
+{% if v.rubrics %}
+  <p class="lo-plan-line">{%- for r in v.rubrics if r.text and r.key in ("prio_1", "prio_2", "prio_3", "wave_plan") -%}
+    {%- if not loop.first %} · {% endif -%}
+    {%- if r.key == "wave_plan" %}{{ r.text }}{% else %}Niv. {{ r.key[-1] }} {{ r.text }}{% endif -%}
+  {%- endfor -%}</p>
+  {% for r in v.rubrics if r.key in ("threats", "mid_game") and r.text %}
+  <details class="lo-plan-more"><summary>{{ r.label }}</summary><p>{{ r.text }}</p></details>
+  {% endfor %}
+{% else %}
+  <p class="lo-plan-line">Pas de plan pour {{ v.champion }}{% if v.opponent %} contre {{ v.opponent }}{% endif %} — <a href="/plans?role={{ lane }}">l'écrire</a></p>
+{% endif %}
+{% if v.indices %}
+  <ul class="lo-plan-indices">
+    {% for i in v.indices %}<li>{{ i.label }} : <b>{{ i.value }}</b> <span class="lo-plan-sample">({{ i.sample }})</span></li>{% endfor %}
+  </ul>
+{% endif %}
+</div>

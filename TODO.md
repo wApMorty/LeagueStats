@@ -49,7 +49,7 @@ Rédigée le 2026-11-15 ; tous les arbitrages validés par @pj35 le 2026-11-15.
 | 291 | Migration `game_plans`, dépôt `src/repositories/game_plans.py`, tests | 3 | — | ✅ |
 | 292 | `src/analysis/lane_indices.py`, étape 4d du pipeline, `GamePlanConfig`, tests | 5 | — | ✅ (gain cs_5 top +14,0 %, 13 215 parties) |
 | 293 | Écran « Plans de jeu » : routeur, templates, navigation, tests | 5 | 291, 292 | ✅ |
-| 294 | Draft : `/draft/plan`, fragment compact chargé par `runes.js`, tests | 3 | 291, 292 | ⬜ |
+| 294 | Draft : `/draft/plan`, fragment compact chargé par `runes.js`, tests | 3 | 291, 292 | ✅ (rendu JS à recetter) |
 | 295 | En partie : `FinalAnalysis.plan`, bloc « Plan de jeu », tests | 3 | 291, 292 | ⬜ |
 | 296 | Fiches de départ : brouillons résumés des guides TLA du pool top, @pj35 connecté lui-même (aucun code) | 2 | 293 | ⬜ |
 | 297 | Clôture : CHANGELOG, statuts ; `alembic upgrade head` et recette à @pj35 | 1 | 294, 295, 296 | ⬜ |
