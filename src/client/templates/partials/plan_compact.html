@@ -17,4 +17,13 @@
     {% for i in v.indices %}<li>{{ i.label }} : <b>{{ i.value }}</b> <span class="lo-plan-sample">({{ i.sample }})</span></li>{% endfor %}
   </ul>
 {% endif %}
+{% if v.duel %}
+  <p class="lo-duel-title">{{ v.duel.title }}</p>
+  <p class="lo-duel-summary">{{ v.duel.summary }}</p>
+  <details class="lo-plan-more"><summary>One-tricks</summary>
+    {% for g in v.duel.gaps %}<p class="lo-duel-gaps">{{ g.label }} : {% for c in g.cells %}{% if not loop.first %} · {% endif %}{{ c.minute }} min {{ c.text }}{% endfor %}</p>{% endfor %}
+    <p>{{ v.duel.solo }}</p>
+    {% for d in v.duel.durations %}<p>{{ d }}</p>{% endfor %}
+  </details>
+{% endif %}
 </div>

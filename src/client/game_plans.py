@@ -15,7 +15,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
 from ..analysis.lane_indices import expected, load_indices
-from ..config_constants import scraping_config
+from ..config_constants import game_plan_config, scraping_config
 from ..repositories.game_plans import (
     FIELDS,
     PRIO_LABELS,
@@ -33,7 +33,7 @@ from ..repositories.game_plans import (
 from ..user_prefs import load_meta_lane
 from ..utils.display import format_games_count
 from .db import read_only, writable
-from .draft_view import signed
+from .draft_view import fr, signed
 from .pools import ROLE_LABELS, role_pool
 
 router = APIRouter()
@@ -82,6 +82,59 @@ def _index(entry: Dict[str, Any], me: Optional[str], them: Optional[str]) -> Dic
     return {"label": entry["label"], "value": f"{signed(value, digits)} {side}", "sample": sample}
 
 
+def _pct(share: float) -> str:
+    """Pourcentage entier : « 55 % »."""
+    return f"{round(share * 100)} %"
+
+
+def duel_view(
+    duel: Optional[Mapping[str, Any]], me: Optional[str], them: Optional[str] = None
+) -> Optional[Dict[str, Any]]:
+    """Le bloc « One-tricks » en texte, depuis `asdict(DuelSummary)` (SPEC-59 §4.4).
+
+    `them` est le nom affiché de l'adversaire, repli sur l'id OneTricks `duel["opponent"]`. None si
+    `duel` est None ou illisible. Clés : `title`, `summary` (sans les combats si `fight_win_rate` est
+    None), `gaps` (une ligne par métrique, `cells` par minute : « −116 ± 71 », CS à une décimale),
+    `solo`, `durations` (tranches sans partie omises).
+    """
+    if duel is None:
+        return None
+    try:
+        foe = them or duel["opponent"]
+        labels = game_plan_config.DUEL_GAP_LABELS
+        head = f"{me} contre {foe}" if me else f"contre {foe}"
+        summary = [
+            f"{_pct(duel['win_rate'])} de victoires",
+            f"{signed(duel['gold_diff_15'], 0)} or à 15 min",  # le champ gd15 de OneTricks
+        ]
+        if duel["fight_win_rate"] is not None:
+            summary.append(f"{_pct(duel['fight_win_rate'])} des combats en solo gagnés")
+        rows: Dict[str, Dict[str, Any]] = {}
+        for minute, metric, mean, half, _ in duel["gaps"]:
+            digits = 1 if metric == "cs" else 0
+            row = rows.setdefault(metric, {"label": labels[metric], "cells": []})
+            row["cells"].append(
+                {"minute": minute, "text": f"{signed(mean, digits)} ± {fr(half, digits)}"}
+            )
+        kill_minutes = game_plan_config.DUEL_SOLO_KILL_MINUTES
+        return {
+            "title": f"One-tricks {head}, {format_games_count(int(duel['games']))} parties",
+            "summary": " · ".join(summary),
+            "gaps": list(rows.values()),
+            "solo": (
+                f"Solo kills avant {kill_minutes} min : "
+                f"{duel['solo_kills']} pour, {duel['solo_deaths']} contre"
+            ),
+            "durations": [
+                f"{label} min : {_pct(won / games)} ({won}/{games})"
+                for label, won, games in duel["by_duration"]
+                if games > 0
+            ],
+        }
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+        return None
+
+
 def plan_view(
     plan: Optional[GamePlan],
     indices: Sequence[Dict[str, Any]],
@@ -89,6 +142,7 @@ def plan_view(
     *,
     champion: Optional[int] = None,
     opponent: Optional[int] = None,
+    duel: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Vue pure d'une fiche et de ses indices, sans base ni rendu.
 
@@ -107,6 +161,7 @@ def plan_view(
     - `indices` : une entrée par indice affiché : `{"label", "value", "sample"}`. `value` est écrit
       « +4,2 pour toi » (écart favorable à mon champion), « −4,2 pour lui » (favorable à l'adversaire),
       « égal » à zéro. `sample` donne les parties de chaque champion, avec leur nom si le plan en a un.
+    - `duel` : le bloc « One-tricks » de `duel_view` (`duel` = `asdict(DuelSummary)`), None sans duel.
     """
     if plan is None:
         champion_name = names.get(champion) if champion is not None else None
@@ -132,6 +187,7 @@ def plan_view(
         "role": role,
         "rubrics": rubrics,
         "indices": [_index(entry, champion_name, opponent_name) for entry in indices],
+        "duel": duel_view(duel, champion_name, opponent_name),
     }
 
 

@@ -12,9 +12,11 @@ La modification manuelle prime sur l'import automatique du lock-in : le serveur 
 Coach par la commande `loadout manual` (voir `CommandListener`).
 """
 
+from dataclasses import asdict
 from typing import Any, Dict, List, Optional, Sequence
 
 from ..draft import loadout as onetricks
+from ..draft.duel_summary import read
 from ..draft.loadout_lcu import _apply_runes, _apply_spells
 from .draft_actions import Refusal
 from .lcu_proxy import LcuProxy
@@ -278,6 +280,24 @@ def _onetricks_build(champion: str, lane: Optional[str], opponent: Optional[str]
         if adapted is not None:
             return adapted[0], opponent
     return build, None
+
+
+def duel_of(snapshot: Dict[str, Any], champion_id: int) -> Optional[Dict[str, Any]]:
+    """Le duel OneTricks de `champion_id` contre le vis-à-vis, lu dans la page en cache (SPEC-59 §4.5).
+
+    None sans vis-à-vis, sans ligne du champion, sans page ou en cas d'erreur : jamais d'exception.
+    """
+    try:
+        row = next(
+            (c for c in snapshot.get("champions", []) if c["champion_id"] == champion_id), None
+        )
+        versus = snapshot.get("versus")
+        if row is None or not versus:
+            return None
+        summary = read(onetricks.get_page(row["champion"], snapshot.get("local_role"), versus))
+        return None if summary is None else asdict(summary)
+    except Exception:  # pylint: disable=broad-exception-caught
+        return None
 
 
 class _WhitelistedLcu:

@@ -201,3 +201,54 @@ def test_les_kills_s_affichent_au_centieme():
     view = plan_view(None, [kills, cs], {})
     assert view["indices"][0]["value"] == "+0,08 pour toi"
     assert view["indices"][1]["value"] == "+4,2 pour toi"
+
+
+DUEL = {
+    "opponent": "Darius",
+    "games": 93,
+    "win_rate": 0.548,
+    "gold_diff_15": -554,
+    "fight_win_rate": 0.529,
+    "gaps": [(5, "gold", -116.4, 71.2, 120), (5, "cs", 4.24, 1.1, 120), (10, "xp", 12.0, 9.0, 120)],
+    "solo_kills": 39,
+    "solo_deaths": 39,
+    "by_duration": [("< 15", 0, 0), ("15-20", 5, 7), ("20-25", 0, 0)],
+}
+
+
+def test_duel_view_formate_signes_entiers_et_decimale_du_cs():
+    view = game_plans.duel_view(DUEL, "Olaf", "Sion")
+    assert view["title"] == "One-tricks Olaf contre Sion, 93 parties"
+    assert (
+        view["summary"] == "55 % de victoires · −554 or à 15 min · 53 % des combats en solo gagnés"
+    )
+    assert view["gaps"] == [
+        {"label": "Or", "cells": [{"minute": 5, "text": "−116 ± 71"}]},
+        {"label": "CS", "cells": [{"minute": 5, "text": "+4,2 ± 1,1"}]},
+        {"label": "XP", "cells": [{"minute": 10, "text": "+12 ± 9"}]},
+    ]
+    assert view["solo"] == "Solo kills avant 6 min : 39 pour, 39 contre"
+    assert view["durations"] == ["15-20 min : 71 % (5/7)"]  # tranches vides omises
+    assert "-" not in "".join(view["summary"] + view["gaps"][0]["cells"][0]["text"])
+
+
+def test_duel_view_repli_sur_l_id_onetricks_sans_nom_affiche():
+    assert (
+        game_plans.duel_view(DUEL, "Olaf")["title"] == "One-tricks Olaf contre Darius, 93 parties"
+    )
+
+
+def test_duel_view_omet_les_combats_si_fight_win_rate_est_none():
+    view = game_plans.duel_view({**DUEL, "fight_win_rate": None}, "Olaf", "Sion")
+    assert view["summary"] == "55 % de victoires · −554 or à 15 min"
+
+
+def test_duel_view_none_sans_duel_ou_entree_illisible():
+    assert game_plans.duel_view(None, "Olaf", "Sion") is None
+    assert game_plans.duel_view({"foo": 1}, "Olaf", "Sion") is None
+
+
+def test_plan_view_sans_duel_rend_duel_none():
+    assert plan_view(None, [], {})["duel"] is None
+    view = plan_view(None, [], {1: "Olaf", 2: "Sion"}, champion=1, opponent=2, duel=DUEL)
+    assert view["duel"]["title"] == "One-tricks Olaf contre Sion, 93 parties"

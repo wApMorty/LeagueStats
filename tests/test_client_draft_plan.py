@@ -1,14 +1,18 @@
 """Plan de jeu compact de la draft (SPEC-58 §4.6, tâche 294) : `/draft/plan` et son chargement par `base.html`."""
 
+import json
 import sqlite3
 from contextlib import closing
+from dataclasses import asdict
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
+from src.client import draft_loadout
 from src.client.app import create_app
 from src.client.bus import EventBus
+from src.draft.snapshot import SnapshotChampion
 from src.repositories.game_plans import GamePlan, save_plan
 from tests.support_game_plans import make_plans_table
 from tests.support_lcu_nav import make_assets
@@ -16,6 +20,23 @@ from tests.test_client_draft import pick_snapshot
 
 LOCAL = "http://127.0.0.1"
 BASE_HTML = Path(__file__).parent.parent / "src" / "client" / "templates" / "base.html"
+TEEMO_PAGE = Path(__file__).parent / "fixtures" / "onetricks_teemo_top_vs_darius.json"
+
+
+@pytest.fixture(autouse=True)
+def no_onetricks(monkeypatch):
+    """Hermétisme : aucune page OneTricks lue sur le réseau. Un test qui en veut une la remplace."""
+    monkeypatch.setattr(draft_loadout.onetricks, "get_page", lambda *args, **kwargs: None)
+
+
+def duel_page(monkeypatch, page):
+    monkeypatch.setattr(draft_loadout.onetricks, "get_page", lambda *args, **kwargs: page)
+
+
+def olaf_snapshot(base):
+    """Draft top, Olaf (ligne du snapshot) contre Sion."""
+    row = asdict(SnapshotChampion(base["Olaf"], "Olaf", ["top"], None, None))
+    return pick_snapshot(versus="Sion", champions=[row])
 
 
 @pytest.fixture
@@ -100,3 +121,30 @@ def test_table_absente_donne_un_fragment_vide(client, base, temp_db):
 def test_base_charge_draft_plan_avant_runes():
     html = BASE_HTML.read_text(encoding="utf-8")
     assert html.index("/static/draft_plan.js") < html.index("/static/runes.js")
+
+
+def test_duel_sans_fiche_ni_indice_affiche_le_bloc_one_tricks(client, base, monkeypatch):
+    duel_page(monkeypatch, json.loads(TEEMO_PAGE.read_text(encoding="utf-8")))
+    client.bus.publish("draft", olaf_snapshot(base))
+    html = fragment(client, base["Olaf"])
+    assert "One-tricks Olaf contre Sion, 93 parties" in html
+    assert "<summary>One-tricks</summary>" in html
+    assert "Pas de plan pour Olaf contre Sion" in html
+
+
+def test_page_absente_ou_malformee_rend_le_fragment_d_avant(client, base, temp_db, monkeypatch):
+    """Critère 6 : sans duel lisible, le fragment est celui d'avant la tâche 299, octet pour octet."""
+    save(temp_db, GamePlan(champion=base["Olaf"], role="top", opponent=base["Sion"], prio_1="moi"))
+    client.bus.publish("draft", olaf_snapshot(base))
+    before = fragment(client, base["Olaf"])  # get_page -> None (autouse)
+    assert "One-tricks" not in before and "Niv. 1 Moi" in before
+    malformed = [
+        {"matchupSummary": {"selected": {"id": "Darius"}}},
+        {"matchupSummary": "pas un dict"},
+        {"patchStats": {"all": 93}},
+    ]
+    for page in malformed:
+        duel_page(monkeypatch, page)
+        assert fragment(client, base["Olaf"]) == before
+    monkeypatch.setattr(draft_loadout.onetricks, "get_page", lambda *a, **k: 1 / 0)
+    assert fragment(client, base["Olaf"]) == before

@@ -57,6 +57,7 @@ from .donnees import UpdateJob, donnees_view, last_scrape_lanes
 from .home import ORIGINS, REFERENCES, axes_view, empty_home, home_view
 from .draft_grimoire import grimoire_view
 from .draft_loadout import (
+    duel_of,
     normalize_page,
     pages as loadout_pages,
     plan as loadout_plan,
@@ -993,6 +994,7 @@ def create_app(
             lane = (snapshot or {}).get("local_role")
             if lane not in scraping_config.LANES:
                 return HTMLResponse("")
+            duel = duel_of(snapshot, champion_id)  # hors du bloc read_only : peut lire le réseau
             with read_only(app.state.db_path) as db:
                 conn = db.connection
                 opponent = id_of_name(conn, snapshot.get("versus"))
@@ -1003,6 +1005,7 @@ def create_app(
                     _names(conn),
                     champion=champion_id,
                     opponent=opponent,
+                    duel=duel,
                 )
             if not view["champion"]:
                 return HTMLResponse("")
