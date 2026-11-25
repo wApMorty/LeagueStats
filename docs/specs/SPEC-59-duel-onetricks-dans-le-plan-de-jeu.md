@@ -1,6 +1,6 @@
 # SPEC-59 — Le duel OneTricks dans le plan de jeu
 
-**Statut** : 🟡 Rédigée le 2026-11-25 ; arbitrages validés par @pj35 le 2026-11-25 (§2).
+**Statut** : 🟠 Implémentée le 2026-11-25 (tâches 298 à 300) ; reste la recette en draft réelle (tâche 301). Rédigée le 2026-11-25 ; arbitrages validés par @pj35 le 2026-11-25 (§2).
 
 **Origine** : @pj35, 2026-11-25 — « OneTricks a sorti une mise à jour de leur site pour afficher de
 nouvelles données de matchup. Est-ce qu'il y a des informations intéressantes à aller chercher ? », puis
