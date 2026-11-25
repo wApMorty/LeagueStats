@@ -19,7 +19,9 @@ from tests.support_game_plans import make_plans_table
 GAREN, DARIUS, LEE_SIN = 2, 7, 9
 
 
-def test_le_plan_suit_les_postes_corriges():
+def test_le_plan_suit_les_postes_corriges(monkeypatch):
+    # Hermétisme : `_plan_of` lit aussi le duel OneTricks (SPEC-59), sans réseau ici.
+    monkeypatch.setattr("src.draft.final_analysis.get_page", lambda *args, **kwargs: None)
     conn = sqlite3.connect(":memory:")
     make_plans_table(conn)
     conn.execute("CREATE TABLE db_meta (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)")
