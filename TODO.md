@@ -54,6 +54,19 @@ Rédigée le 2026-11-15 ; tous les arbitrages validés par @pj35 le 2026-11-15.
 | 296 | Fiches de départ : brouillons résumés des guides TLA du pool top, @pj35 connecté lui-même (aucun code) | 2 | 293 | ✅ (51 fiches champion top, Reference Points résumés) |
 | 297 | Clôture : CHANGELOG, statuts ; `alembic upgrade head` et recette à @pj35 | 1 | 294, 295, 296 | ⬜ |
 
+### SPEC-59 — Duel OneTricks dans le plan de jeu (complément de 1.6)
+
+[SPEC-59](docs/specs/SPEC-59-duel-onetricks-dans-le-plan-de-jeu.md), rédigée le 2026-11-25 ; arbitrages
+validés par @pj35 le 2026-11-25. Lit `matchupSummary` dans la page du duel déjà en cache : aucune requête
+en plus (ADR-003).
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 298 | `duel_summary.py`, `_trim` et verrou de `get_page`, constantes, fixture, vérification des tranches, tests | 3 | — | ⬜ |
+| 299 | `duel_view`, `plan_view(duel=)`, `duel_of`, `/draft/plan`, `plan_compact.html`, tests | 3 | 298 | ⬜ |
+| 300 | En partie : `_plan_of`, `plan_block`, `en_partie_stage.html`, tests | 3 | 298, 299 | ⬜ |
+| 301 | Clôture : CHANGELOG, statuts, recette en draft réelle à @pj35 | 1 | 300 | ⬜ |
+
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
 | # | Chantier | Pts | Sortie | État |
