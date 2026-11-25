@@ -32,6 +32,8 @@ from ..coaching.ranked import current_puuid
 from ..config_constants import analysis_config, draft_config, scraping_config
 from ..repositories.game_plans import resolve
 from ..utils.console import clear_console
+from .duel_summary import read as read_duel
+from .loadout import get_page
 
 TOPIC = "game"  # sujet du bus : l'analyse de la draft qui vient de finir (SPEC-24 tâche 106)
 
@@ -466,10 +468,11 @@ def _plan_of(
     `lanes` : championId -> poste, ceux de `build_final_analysis` (corrigés en partie par SPEC-27),
     l'inférence de la draft en repli ; `enemy_picks` : les champions ennemis.
 
-    `{"champion", "opponent", "role", "names", "plan", "indices"}` : ids (`opponent` None sans vis-à-vis
-    unique), noms par id (clés en texte, JSON), fiche résolue (`inherited` en liste triée) ou None,
-    indices de `lane_indices.expected`. None sans fiche ni indice. Ne lève jamais : un échec (base en
-    retard, état illisible, monitor simulé) donne None et la fin de draft continue.
+    `{"champion", "opponent", "role", "names", "plan", "indices", "duel"}` : ids (`opponent` None sans
+    vis-à-vis unique), noms par id (clés en texte, JSON), fiche résolue (`inherited` en liste triée) ou
+    None, indices de `lane_indices.expected`, duel OneTricks (`asdict(DuelSummary)`, SPEC-59) ou None.
+    None sans fiche, ni indice, ni duel. Ne lève jamais : un échec (base en retard, état illisible,
+    monitor simulé) donne None et la fin de draft continue.
     """
     try:
         conn = monitor.assistant.db.connection
@@ -494,12 +497,13 @@ def _plan_of(
         opponent = rivals[0] if len(rivals) == 1 else None
         plan = resolve(conn, mine, lane, opponent)
         indices = expected(load_indices(conn), lane, mine, opponent) if opponent else []
-        if plan is None and not indices:
+        names = {str(cid): monitor._get_display_name(cid) for cid in (mine, opponent) if cid}
+        duel = _duel_of(names, mine, lane, opponent)
+        if plan is None and not indices and duel is None:
             return None
         fiche = None
         if plan is not None:
             fiche = {**asdict(plan), "inherited": sorted(plan.inherited)}
-        names = {str(cid): monitor._get_display_name(cid) for cid in (mine, opponent) if cid}
         return {
             "champion": mine,
             "opponent": opponent,
@@ -507,6 +511,21 @@ def _plan_of(
             "names": names,
             "plan": fiche,
             "indices": indices,
+            "duel": duel,
         }
     except Exception:  # pylint: disable=broad-exception-caught
         return None
+
+
+def _duel_of(
+    names: Dict[str, str], mine: int, lane: str, opponent: Optional[int]
+) -> Optional[Dict[str, Any]]:
+    """Duel OneTricks de la page en cache depuis l'import du lock-in (mêmes noms, même clé), sinon
+    téléchargée. None sans vis-à-vis unique ou sur tout échec : la fiche et les indices restent."""
+    if not opponent:
+        return None
+    try:
+        summary = read_duel(get_page(names[str(mine)], lane, names[str(opponent)]))
+    except Exception:  # pylint: disable=broad-exception-caught
+        return None
+    return asdict(summary) if summary is not None else None

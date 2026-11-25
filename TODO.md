@@ -64,7 +64,7 @@ en plus (ADR-003).
 |---|---|---:|---|---|
 | 298 | `duel_summary.py`, `_trim` et verrou de `get_page`, constantes, fixture, vérification des tranches, tests | 3 | — | ✅ six tranches vérifiées sur la page, or à 15 min = gd15 (553,6 contre 554) |
 | 299 | `duel_view`, `plan_view(duel=)`, `duel_of`, `/draft/plan`, `plan_compact.html`, tests | 3 | 298 | ✅ |
-| 300 | En partie : `_plan_of`, `plan_block`, `en_partie_stage.html`, tests | 3 | 298, 299 | ⬜ |
+| 300 | En partie : `_plan_of`, `plan_block`, `en_partie_stage.html`, tests | 3 | 298, 299 | ✅ rendu vérifié en 1280 × 800 et 1906 × 972 (page de test, navigateur intégré) |
 | 301 | Clôture : CHANGELOG, statuts, recette en draft réelle à @pj35 | 1 | 300 | ⬜ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)

@@ -26,6 +26,13 @@ from tests import test_loadout_import as li
 from tests.test_loadout_import import enabled, http, importer, lcu  # noqa: F401  (fixtures)
 
 GOLDEN = Path(__file__).parent / "fixtures" / "final_analysis_console.txt"
+TEEMO_PAGE = Path(__file__).parent / "fixtures" / "onetricks_teemo_top_vs_darius.json"
+
+
+@pytest.fixture(autouse=True)
+def no_onetricks(monkeypatch):
+    """Hermétisme : `_plan_of` ne lit aucune page OneTricks sur le réseau (SPEC-59)."""
+    monkeypatch.setattr("src.draft.final_analysis.get_page", lambda *args, **kwargs: None)
 
 
 def console(probability, lanes=fo.LANES_BY_ID, thin=()):
@@ -271,6 +278,49 @@ class TestPlanDeJeu:
 
         assert _plan_of(self._monitor(sqlite3.connect(":memory:")), [14], {}) is None
         assert _plan_of(fo.make_monitor(), [], {}) is None  # connexion simulée (Mock)
+
+    def test_le_duel_onetricks_entre_dans_la_charge(self, monkeypatch):
+        from src.draft.final_analysis import _plan_of
+
+        page = json.loads(TEEMO_PAGE.read_text(encoding="utf-8"))
+        asked = []
+        monkeypatch.setattr(
+            "src.draft.final_analysis.get_page", lambda *key: asked.append(key) or page
+        )
+        plan = _plan_of(self._monitor(self._conn()), [14], {})
+        assert asked == [("Olaf", "top", "Sion")]  # mêmes noms que l'import du lock-in
+        assert plan["duel"]["games"] == 93 and plan["plan"]["prio_1"] == "lui"
+        json.dumps(plan)
+
+    def test_un_duel_seul_suffit_a_rendre_la_charge(self, monkeypatch):
+        import sqlite3
+
+        from src.draft.final_analysis import _plan_of
+        from tests.support_game_plans import make_plans_table
+
+        conn = sqlite3.connect(":memory:")
+        make_plans_table(conn)
+        conn.execute("CREATE TABLE db_meta (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)")
+        assert _plan_of(self._monitor(conn), [14], {}) is None
+        page = json.loads(TEEMO_PAGE.read_text(encoding="utf-8"))
+        monkeypatch.setattr("src.draft.final_analysis.get_page", lambda *key: page)
+        plan = _plan_of(self._monitor(conn), [14], {})
+        assert plan["plan"] is None and plan["indices"] == [] and plan["duel"]["games"] == 93
+
+    def test_onetricks_en_panne_garde_la_fiche(self, monkeypatch):
+        from src.draft.final_analysis import _plan_of
+
+        monkeypatch.setattr("src.draft.final_analysis.get_page", lambda *key: 1 / 0)
+        plan = _plan_of(self._monitor(self._conn()), [14], {})
+        assert plan["duel"] is None and plan["plan"]["prio_1"] == "lui"
+
+    def test_sans_vis_a_vis_unique_pas_de_page_demandee(self, monkeypatch):
+        from src.draft.final_analysis import _plan_of
+
+        asked = []
+        monkeypatch.setattr("src.draft.final_analysis.get_page", lambda *key: asked.append(key))
+        plan = _plan_of(self._monitor(self._conn(), enemies=(14, 98)), [14, 98], {})
+        assert asked == [] and plan["duel"] is None
 
     def test_l_analyse_porte_le_plan_et_reste_du_json(self):
         monitor = self._monitor(self._conn())

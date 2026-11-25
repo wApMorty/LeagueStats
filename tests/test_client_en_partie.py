@@ -633,6 +633,42 @@ def test_indices_seuls_proposent_d_ecrire_le_plan():
     assert view["champion"] == "Olaf" and view["opponent"] == "Sion"
 
 
+DUEL = {
+    "opponent": "Sion",
+    "games": 93,
+    "win_rate": 0.548,
+    "gold_diff_15": 554,
+    "fight_win_rate": 0.529,
+    "gaps": [(5, "gold", 116.0, 71.0, 93), (5, "cs", 5.8, 1.7, 93), (10, "gold", 279.0, 153.0, 93)],
+    "solo_kills": 39,
+    "solo_deaths": 39,
+    "by_duration": [("< 15", 0, 0), ("15-20", 5, 7)],
+}
+
+
+def test_duel_seul_rend_le_bloc_one_tricks(client, bus):  # noqa: F811
+    """SPEC-59 §4.6 : sans fiche ni indice, le duel OneTricks s'affiche déplié, écarts en tableau."""
+    bus.publish("ingame", LIVE)
+    bus.publish("game", {**analysis(), "plan": {**PLAN, "plan": None, "indices": [], "duel": DUEL}})
+    html = stage(client)
+    assert 'class="panel ig-plan"' in html and "One-tricks Olaf contre Sion, 93 parties" in html
+    assert '<table class="ig-ot-gaps">' in html and "<th>10 min</th>" in html
+    assert "+116 ± 71" in html and "+5,8 ± 1,7" in html
+    assert (
+        "Solo kills avant 6 min : 39 pour, 39 contre" in html and "15-20 min : 71 % (5/7)" in html
+    )
+    assert "<details" not in html.split('class="ig-ot"')[1].split("</div>")[0]  # déplié
+
+
+def test_charge_sans_duel_rend_le_bloc_d_avant(client, bus):  # noqa: F811
+    bus.publish("ingame", LIVE)
+    bus.publish("game", {**analysis(), "plan": PLAN})
+    before = stage(client)
+    bus.publish("game", {**analysis(), "plan": {**PLAN, "duel": None}})
+    after = stage(client)
+    assert "ig-ot" not in after and before == after
+
+
 def test_charge_illisible_donne_none():
     assert en_partie.plan_block({"plan": {"plan": {"inconnu": 1}}}) is None
     assert en_partie.plan_block(None) is None

@@ -425,6 +425,7 @@ def plan_block(analysis: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
             names,
             champion=data.get("champion"),
             opponent=data.get("opponent"),
+            duel=data.get("duel"),
         )
     except (TypeError, ValueError, KeyError, AttributeError):
         return None

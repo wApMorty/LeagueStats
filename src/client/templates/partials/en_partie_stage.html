@@ -59,6 +59,20 @@
   {% if pl.indices %}
   <ul class="ig-plan-indices">{% for i in pl.indices %}<li>{{ i.label }} : <b>{{ i.value }}</b> <span class="muted">({{ i.sample }})</span></li>{% endfor %}</ul>
   {% endif %}
+  {% if pl.duel %}
+  <div class="ig-ot">
+    <p class="ig-ot-title">{{ pl.duel.title }}</p>
+    <p>{{ pl.duel.summary }}</p>
+    {% if pl.duel.gaps %}
+    <table class="ig-ot-gaps">
+      <thead><tr><th></th>{% for c in pl.duel.gaps[0].cells %}<th>{{ c.minute }} min</th>{% endfor %}</tr></thead>
+      <tbody>{% for g in pl.duel.gaps %}<tr><th>{{ g.label }}</th>{% for c in g.cells %}<td>{{ c.text }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+    <p>{{ pl.duel.solo }}</p>
+    {% if pl.duel.durations %}<p class="muted">{{ pl.duel.durations | join(" · ") }}</p>{% endif %}
+  </div>
+  {% endif %}
   {% if pl.rubrics %}
   <dl class="ig-plan-rubrics">
     {% for r in pl.rubrics if r.text and r.key != "source" %}
