@@ -707,6 +707,19 @@ class GamePlanConfig:
         }
     )
 
+    # Duel OneTricks (SPEC-59 §4.3) : validé (@pj35, 2026-11-25), minutes des écarts affichés.
+    DUEL_GAP_MINUTES: Tuple[int, ...] = (5, 10, 15)
+    # Solo kills et morts avant 6:00, même borne que l'indice kills_6 de SPEC-58.
+    DUEL_SOLO_KILL_MINUTES: int = 6
+    # Intervalle à 95 % des écarts moyens.
+    DUEL_Z: float = 1.96
+    # Tranches de durée de wF/lF, vues sur la page le 2026-11-25 (≤15 à 35+). Moins de libellés que
+    # de tranches : les tranches en trop s'additionnent à la dernière (« 30+ »).
+    DUEL_DURATION_LABELS: Tuple[str, ...] = ("< 15", "15-20", "20-25", "25-30", "30-35", "35+")
+    DUEL_GAP_LABELS: Dict[str, str] = field(
+        default_factory=lambda: {"gold": "Or", "cs": "CS", "xp": "XP"}
+    )
+
 
 # Global configuration instances
 scraping_config = ScrapingConfig()

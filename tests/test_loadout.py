@@ -7,6 +7,8 @@ l'agrégat utilisé.
 
 import copy
 import json
+import threading
+import time
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -283,6 +285,53 @@ class TestGetPage:
             get_page("Jinx", "bottom", "Draven")
             get_page("Jinx", "bottom", "Draven")
         assert get.call_count == 2
+
+    def test_duel_summary_is_kept_with_its_curves(self):
+        page = load("onetricks_jinx_bot.json")
+        frame = {"tF": [40]}
+        page["matchupSummary"] = {
+            "selected": {"id": "Draven", "games": 40},
+            "hardest": [{"id": "Caitlyn"}],
+            "charts": {"frames": {"Draven": frame, "Caitlyn": {}}},
+        }
+        with patch("src.draft.loadout.requests.get", return_value=ok_response(page)):
+            trimmed = get_page("Jinx", "bottom", "Draven")
+        assert trimmed["matchupSummary"] == {
+            "selected": {"id": "Draven", "games": 40},
+            "frame": frame,
+        }
+
+    def test_malformed_duel_summary_keeps_the_build(self):
+        page = load("onetricks_jinx_bot.json")
+        page["matchupSummary"] = {"selected": {"id": "Draven"}, "charts": None}
+        with patch("src.draft.loadout.requests.get", return_value=ok_response(page)):
+            trimmed = get_page("Jinx", "bottom", "Draven")
+        assert trimmed["matchupSummary"]["frame"] is None
+        assert pick_build(trimmed) == pick_build(load("onetricks_jinx_bot.json"))
+
+    def test_general_page_has_no_duel_summary(self):
+        page = load("onetricks_jinx_bot.json")
+        page["matchupSummary"] = {"selected": None, "charts": {"frames": {}}}
+        with patch("src.draft.loadout.requests.get", return_value=ok_response(page)):
+            assert "matchupSummary" not in get_page("Jinx", "bottom")
+
+    def test_concurrent_calls_on_one_key_make_one_request(self):
+        page = load("onetricks_jinx_bot.json")
+
+        def slow_get(*_args, **_kwargs):
+            time.sleep(0.2)
+            return ok_response(page)
+
+        with patch("src.draft.loadout.requests.get", side_effect=slow_get) as get:
+            threads = [
+                threading.Thread(target=get_page, args=("Jinx", "bottom", "Draven"))
+                for _ in range(2)
+            ]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        assert get.call_count == 1
 
 
 def stats(page):

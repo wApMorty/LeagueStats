@@ -15,6 +15,7 @@ parties la build la plus jouée du duel diffère surtout par le bruit.
 import json
 import math
 import re
+import threading
 from collections import Counter
 from dataclasses import dataclass, replace
 from typing import Dict, List, Optional, Tuple
@@ -115,16 +116,38 @@ def _trim(page: dict) -> dict:
     def names(table: Optional[dict]) -> Dict[str, str]:
         return {key: value.get("name", key) for key, value in (table or {}).items()}
 
-    return {
+    trimmed = {
         "firstItemStats": {"all": {"all": page["firstItemStats"]["all"]["all"]}},
         "patchStats": page["patchStats"],
         "itemData": names(page.get("itemData")),
         "summonerSpells": names(page.get("summonerSpells")),
         "runes": {"subStyle": (page.get("runes") or {}).get("subStyle") or {}},
     }
+    duel = _duel_summary(page)
+    if duel is not None:
+        trimmed["matchupSummary"] = duel
+    return trimmed
+
+
+def _duel_summary(page: dict) -> Optional[dict]:
+    """Résumé du duel de la page (SPEC-59) : ``selected`` et ses courbes, None sans duel.
+
+    Les builds n'en dépendent pas : une structure inattendue donne None ou ``frame`` None, jamais
+    d'exception.
+    """
+    summary = page.get("matchupSummary")
+    selected = summary.get("selected") if isinstance(summary, dict) else None
+    if not isinstance(selected, dict):
+        return None
+    frames = (summary.get("charts") or {}).get("frames") or {}
+    frame = frames.get(selected.get("id")) if isinstance(frames, dict) else None
+    return {"selected": selected, "frame": frame}
 
 
 _pages: Dict[PageKey, dict] = {}
+# /draft/plan et /draft/loadout demandent la même page en même temps : une seule requête.
+# ponytail: verrou global (deux pages par draft), un verrou par clé si des pages se chargent en masse.
+_pages_lock = threading.Lock()
 
 
 def get_page(champion: str, lane: Optional[str], opponent: Optional[str] = None) -> Optional[dict]:
@@ -134,13 +157,14 @@ def get_page(champion: str, lane: Optional[str], opponent: Optional[str] = None)
     au prochain déclenchement, qui n'a lieu qu'une fois par clé et par draft.
     """
     key = (champion, lane, opponent)
-    if key not in _pages:
-        page = fetch_page(champion, lane, opponent)
-        try:
-            _pages[key] = _trim(page)
-        except (KeyError, TypeError, AttributeError):
-            return None
-    return _pages[key]
+    with _pages_lock:
+        if key not in _pages:
+            page = fetch_page(champion, lane, opponent)
+            try:
+                _pages[key] = _trim(page)
+            except (KeyError, TypeError, AttributeError):
+                return None
+        return _pages[key]
 
 
 def _core_path(

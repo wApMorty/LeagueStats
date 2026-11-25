@@ -85,7 +85,7 @@ font contre mon vis-à-vis, lu dans la page du duel déjà en cache.
 | Échantillon | **Validé (@pj35, 2026-11-25)** : seul le drapeau `lowSample` de OneTricks masque le duel. Le nombre de parties et les intervalles sont toujours affichés. |
 | Volume | Pas de changement d'ADR-003 : aucune requête en plus, un verrou empêche le doublon concurrent (§1). |
 | Stockage | Mémoire du processus seulement, comme les builds (ADR-003 : pas de collecte). |
-| Tranches 30-35 et 35+ | La tâche 298 vérifie les libellés du graphique sur la page (navigateur, une page). Non vérifiables : les deux tranches sont fusionnées en « 30+ ». |
+| Tranches 30-35 et 35+ | **Vérifié le 2026-11-25 (tâche 298)** : l'onglet « Game length » de la page Teemo top contre Darius affiche six barres « ≤15, 15–20, 20–25, 25–30, 30–35, 35+ », et leurs hauteurs concordent avec `wF`/`lF` (5/7 = 71 %, 12/24 = 50 %, 11/17 = 65 %). Les six tranches sont gardées, sans fusion. |
 | Libellé de `fightWR` | « Combats en solo gagnés » : c'est le sens de `fightMode: "solo"` ; la définition exacte n'est pas publiée. |
 | Distinction avec `crawl.db` | Bloc séparé, titré « One-tricks », sous les indices de SPEC-58 : ceux-ci viennent de toute la population (modèle additif), le duel OneTricks est mesuré sur la paire, chez des joueurs qui maîtrisent leur champion. |
 
@@ -145,7 +145,7 @@ def read(page: Optional[dict]) -> Optional[DuelSummary]
 | `DUEL_GAP_MINUTES` | `(5, 10, 15)` | Validé (@pj35, 2026-11-25) |
 | `DUEL_SOLO_KILL_MINUTES` | `6` | Même borne que l'indice `kills_6` de SPEC-58 |
 | `DUEL_Z` | `1.96` | Intervalle à 95 % |
-| `DUEL_DURATION_LABELS` | `("< 15", "15-20", "20-25", "25-30", "30-35", "35+")` | Bornes du §1 ; les deux dernières à vérifier par la tâche 298 |
+| `DUEL_DURATION_LABELS` | `("< 15", "15-20", "20-25", "25-30", "30-35", "35+")` | Bornes du §1, vérifiées sur la page (§2) |
 | `DUEL_GAP_LABELS` | `{"gold": "Or", "cs": "CS", "xp": "XP"}` | Libellés |
 
 ### 4.4 Vue : `src/client/game_plans.py` (tâche 299)
