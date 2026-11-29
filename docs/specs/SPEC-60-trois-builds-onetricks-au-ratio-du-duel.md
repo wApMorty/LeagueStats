@@ -1,6 +1,6 @@
 # SPEC-60 — Trois builds OneTricks dans le shop, classées par leur avantage au duel
 
-**Statut** : 🟢 Rédigée le 2026-11-29, tous les arbitrages validés par @pj35 le 2026-11-29 (§2).
+**Statut** : 🟠 Implémentée le 2026-11-29 (tâches 302 et 303) ; reste la recette en draft réelle (tâche 304). Rédigée le 2026-11-29, tous les arbitrages validés par @pj35 le 2026-11-29 (§2).
 
 **Origine** : @pj35, 2026-11-29 — « Plutôt que d'afficher des variantes dans le shop, il faudrait qu'on importe
 plusieurs builds OneTricks à chaque game. Disons le Top 3, trié par p_matchup. » Précisé en interview :
