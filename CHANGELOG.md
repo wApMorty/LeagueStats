@@ -4,6 +4,12 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+## [9.0.0] - 2026-11-29
+
+Chaque partie et chaque prédiction portent leur compte, et la maîtrise se lit pour le compte joué. L'accueil devient un écran Résultats. Un écran Plans de jeu donne la fiche de chaque champion et de chaque matchup, avec des indices de lane mesurés et le duel des one-tricks. Au lock-in, le shop reçoit trois builds OneTricks classées par leur avantage au duel.
+
+Version majeure : deux migrations Alembic à appliquer, puis un recalcul (commandes ci-dessous). Les objets ne sont plus substitués au duel.
+
 **Action requise : `python -m alembic upgrade head`** (migrations `f3a8c2d61e57`, SPEC-57, et `c4e9a1f7b2d3`, SPEC-58). Tant qu'elles manquent, le Live Coach et le client le disent au démarrage, l'accueil reste vide et l'écran Plans de jeu affiche la commande. Puis `python scripts/update_all.py --recompute-only` pour calculer les indices de lane.
 
 ### ✨ Feature

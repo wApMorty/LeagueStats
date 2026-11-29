@@ -19,8 +19,9 @@ Pendant le champion select, le coach lit la draft dans le client LoL et classe l
 duels et synergies, avec des poids calibrés sur des dizaines de milliers de parties classées. Il peut anticiper
 la réponse de ton vis-à-vis tant qu'il n'est pas posé, et tient compte de ton niveau sur chaque champion, tiré de tes propres parties : un champion
 sur lequel tu performes mal ne passe en tête que si la draft le justifie vraiment. Une stratégie règle le poids de chacun de ces critères : tu passes de l'une à l'autre d'un clic pendant la draft, et tu définis les tiennes sur l'écran Stratégies. Par défaut, la stratégie Arbre classe ton pool selon ce que chaque champion apporte face à la draft posée (duels, synergies), plus son exposition au counter des lanes ennemies pas encore choisies : même pické tard sans voir ton vis-à-vis, tu restes protégé ; l'écran Pool affiche l'arbre qui en découle. Tant que l'ordre de pick peut s'échanger, il te dit aussi quelle place viser pour ton poste. En phase de bans, il chiffre les menaces qui pèsent sur ta pool. Un clic suffit pour survoler ou
-verrouiller. Au verrouillage, il écrit dans le client les runes, sorts et objets les plus joués par les
-one-tricks de ton champion, affinés contre ton adversaire direct. Tu peux aussi comparer les trois
+verrouiller. Au verrouillage, il écrit dans le client les runes et sorts les plus joués par les
+one-tricks de ton champion, affinés contre ton adversaire direct, et trois builds dans le shop, classées
+par leur avantage contre lui. Tu peux aussi comparer les trois
 pages de runes les plus jouées et en choisir une d'un clic. L'écran Méta du poste montre, pour un poste, la
 séquence de pick conseillée et la place de ton pool dans les tirages ; il génère un pool optimal et te propose
 des échanges qui l'améliorent, que tu prends ou passes d'un glisser.
@@ -33,7 +34,9 @@ des échanges qui l'améliorent, que tu prends ou passes d'un glisser.
 
 La win chance se met à jour toutes les quelques secondes, avec les objectifs (tours, dragons, Nashor)
 sur la courbe. La build indique le prochain objet à acheter et l'or qu'il manque pour l'avoir. Le face-à-face rappelle
-les duels de la draft. Dès l'écran de chargement, une pastille donne la forme récente de chacun des dix
+les duels de la draft. Le plan de jeu du matchup (prio aux premiers niveaux, plan de vagues, indices de lane
+mesurés, chiffres des one-tricks dans ce duel) s'affiche sous la build ; tu l'écris sur l'écran Plans de jeu.
+Dès l'écran de chargement, une pastille donne la forme récente de chacun des dix
 joueurs.
 
 ![Écran « En partie » : win chance, build, face-à-face](docs/images/readme/en-partie.png)
@@ -42,7 +45,9 @@ joueurs.
 
 Chaque partie classée est revue : courbe de win chance, impact de chaque événement, classement des dix
 joueurs (MVP et ACE), écarts à ta norme et aux one-tricks Master+. Le coach te propose ensuite des axes
-de travail et les suit partie après partie.
+de travail et les suit partie après partie. L'accueil montre la session en cours, tes 20 dernières parties et
+tes résultats selon l'or à 15 min, la durée et le conseil suivi ou non. Chaque compte, principal ou smurf, a sa
+propre maîtrise.
 
 | Revue de partie | Accueil du coaching |
 |---|---|
@@ -183,4 +188,4 @@ LeagueStats Coach n'est ni approuvé ni sponsorisé par Riot Games et ne reflèt
 Games ni de quiconque ayant participé à la production ou à la gestion de League of Legends. League of
 Legends et Riot Games sont des marques ou des marques déposées de Riot Games, Inc.
 
-**Version** : 8.2.0
+**Version** : 9.0.0
