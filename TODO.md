@@ -67,6 +67,18 @@ en plus (ADR-003).
 | 300 | En partie : `_plan_of`, `plan_block`, `en_partie_stage.html`, tests | 3 | 298, 299 | ✅ rendu vérifié en 1280 × 800 et 1906 × 972 (page de test, navigateur intégré) |
 | 301 | Clôture : CHANGELOG, statuts, recette en draft réelle à @pj35 | 1 | 300 | ⬜ (CHANGELOG et statuts faits ; recette en draft réelle à @pj35) |
 
+### SPEC-60 — Trois builds OneTricks dans le shop
+
+[SPEC-60](docs/specs/SPEC-60-trois-builds-onetricks-au-ratio-du-duel.md), rédigée le 2026-11-29 ; arbitrages
+validés par @pj35 le 2026-11-29. Trois sets « LS », un par onglet OneTricks (premier objet), classés au ratio part
+au duel ÷ part générale ; variantes du set et affinage des objets au duel retirés ; aucune requête en plus (ADR-003).
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 302 | `loadout.py` : `_trim` avec onglets, `ItemSet`, `rank_builds`, `_set_blocks`, affinage des objets retiré ; constantes, fixtures, tests, scripts | 5 | — | ⬜ |
+| 303 | `loadout_lcu.py` (trois sets) et `loadout_import.py` (rapport) ; tests ; modèle principal (boucle de draft) | 3 | 302 | ⬜ |
+| 304 | Clôture : CHANGELOG, statuts, recette en draft réelle à @pj35 | 1 | 303 | ⬜ |
+
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
 | # | Chantier | Pts | Sortie | État |
