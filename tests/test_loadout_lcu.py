@@ -8,7 +8,9 @@ recette en partie réelle (tâche 14) les confirmera contre le client.
 import pytest
 
 from src.config_constants import draft_config
-from src.draft.loadout import Build
+from dataclasses import replace
+
+from src.draft.loadout import Build, ItemSet
 from src.draft.loadout_lcu import apply_build
 
 PREFIX = draft_config.LOADOUT_PREFIX
@@ -155,6 +157,52 @@ class TestItems:
             {"id": "2003", "count": 2},
             {"id": "3340", "count": 1},
         ]
+
+
+def three_sets():
+    """Trois builds classées, comme Malphite top contre Nasus (SPEC-60)."""
+    return replace(
+        BUILD,
+        item_sets=tuple(
+            ItemSet(first, (("Départ", (1054,)), ("Core", (first, 3047))), 0.1, None, None)
+            for first in (3075, 6662, 3110)
+        ),
+    )
+
+
+class TestItemSets:
+    """SPEC-60 §4.2 : un set par build, en un seul PUT."""
+
+    NAMES = {"3075": "Thornmail", "6662": "Iceborn Gauntlet", "3110": "Frozen Heart"}
+
+    def test_one_put_writes_three_ranked_sets_and_keeps_the_player_sets(self):
+        mine = {"uid": "a", "title": "Mon set", "blocks": [], "associatedChampions": [1]}
+        old = [{"uid": u, "title": PREFIX + f"Malphite top {u}", "blocks": []} for u in "bc"]
+        lcu = FakeLCU(sets=[mine, *old])
+        outcome = apply_build(lcu, three_sets(), 54, "Malphite top", self.NAMES)
+
+        assert outcome["items"] is None
+        assert [m for m, e, _ in lcu.calls if e.startswith("/lol-item-sets")].count("PUT") == 1
+        sets = lcu.item_sets["itemSets"]
+        assert sets[0] == mine
+        assert [s["title"] for s in sets[1:]] == [
+            PREFIX + "Malphite top 1 Thornmail",
+            PREFIX + "Malphite top 2 Iceborn Gauntlet",
+            PREFIX + "Malphite top 3 Frozen Heart",
+        ]
+        assert [s["sortrank"] for s in sets[1:]] == [0, 1, 2]
+        assert sets[1]["blocks"][1]["items"][0] == {"id": "3075", "count": 1}
+
+    def test_unknown_name_falls_back_to_the_id(self):
+        lcu = FakeLCU()
+        apply_build(lcu, three_sets(), 54, "Malphite top")
+        assert lcu.item_sets["itemSets"][0]["title"] == PREFIX + "Malphite top 1 3075"
+
+    def test_build_without_sets_writes_one_set_on_its_blocks(self):
+        lcu = FakeLCU()
+        apply_build(lcu, BUILD, 222, "Jinx bot", self.NAMES)
+        (item_set,) = lcu.item_sets["itemSets"]
+        assert item_set["title"] == PREFIX + "Jinx bot" and item_set["sortrank"] == 0
 
 
 class TestSpells:

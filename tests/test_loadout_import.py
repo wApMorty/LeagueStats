@@ -162,7 +162,7 @@ class TestRefinement:
         importer.on_tick(session(), state([DRAVEN], {DRAVEN: "bottom"}))
 
         assert len(writes(lcu)) == before
-        assert "aucun écart significatif, build générale conservée" in capsys.readouterr().out
+        assert "aucun écart significatif sur les runes et les sorts" in capsys.readouterr().out
 
     def test_opponent_known_at_lock_in_goes_straight_to_the_refined_build(
         self, importer, lcu, http
@@ -237,3 +237,58 @@ class TestRetarget:
             assert importer.retarget(JINX, "bottom", None) is None
         assert importer.state() is None
         assert "[INFO] Build non importée" in capsys.readouterr().out
+
+
+MALPHITE, NASUS = 54, 75
+
+
+def tabs_page(name):
+    return json.loads((FIXTURES / f"onetricks_tabs_{name}.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def malphite(lcu):
+    """Importer sur Malphite top, pages déjà en cache (fixtures réduites par ``_trim``)."""
+    general = tabs_page("malphite_top")
+    del general["itemData"]["3075"]  # Thornmail : son nom ne vient que de la page du duel
+    loadout._pages[("Malphite", "top", None)] = general
+    loadout._pages[("Malphite", "top", "Nasus")] = tabs_page("malphite_top_vs_nasus")
+    monitor = Mock()
+    monitor.lcu = lcu
+    monitor._get_display_name = {MALPHITE: "Malphite", NASUS: "Nasus"}.get
+    return LoadoutImporter(monitor)
+
+
+def malphite_session():
+    return {
+        "localPlayerCellId": 2,
+        "myTeam": [{"cellId": 2, "championId": MALPHITE}],
+        "actions": [
+            [{"type": "pick", "actorCellId": 2, "championId": MALPHITE, "completed": True}]
+        ],
+    }
+
+
+def malphite_state(enemies=()):
+    roles = {MALPHITE: "top", **{enemy: "top" for enemy in enemies}}
+    return DraftState(ally_picks=[MALPHITE], enemy_picks=list(enemies), inferred_roles=roles)
+
+
+class TestItemSetsReport:
+    """SPEC-60 §4.3 : une ligne de console pour les trois sets écrits."""
+
+    def test_without_duel_the_sets_give_their_share(self, malphite, lcu, capsys):
+        malphite.on_tick(malphite_session(), malphite_state())
+        out = capsys.readouterr().out
+        assert "[OK] Sets d'objets : 1 Sunfire Aegis (28 %) · 2 Malignance (14 %) · 3 " in out
+
+    def test_duel_sets_give_their_ratio_and_duel_games(self, malphite, lcu, capsys):
+        malphite.on_tick(malphite_session(), malphite_state())
+        malphite.on_tick(malphite_session(), malphite_state([NASUS]))
+        out = capsys.readouterr().out
+        assert (
+            "[OK] Sets d'objets : 1 Thornmail (x3,4, 10 parties au duel) · "
+            "2 Iceborn Gauntlet (x1,6, 4) · 3 Frozen Heart (x1,4, 4)"
+        ) in out
+        titles = [s["title"] for s in lcu.item_sets["itemSets"]]
+        assert titles[0] == draft_config.LOADOUT_PREFIX + "Malphite top 1 Thornmail"

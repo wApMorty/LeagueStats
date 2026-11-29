@@ -26,9 +26,6 @@ from .loadout import (
 from .loadout_lcu import apply_build
 from .state import DraftState
 
-# Catégories de substitution dont les options sont des objets (les autres : runes, sorts).
-ITEM_CATEGORIES = ("Départ", "Core", "Bottes", "Situationnels", "Autres cores")
-
 # (championId, lane, adversaire) : ce qui détermine la build cible.
 ImportKey = Tuple[int, Optional[str], Optional[str]]
 
@@ -176,7 +173,7 @@ class LoadoutImporter:
                 if not substitutions:
                     print(
                         f"[INFO] Duel vs {opponent} ({duel_games} parties) : aucun écart "
-                        "significatif, build générale conservée"
+                        "significatif sur les runes et les sorts"
                     )
         return label, (champion_id, label, build), general, duel, substitutions, duel_games
 
@@ -188,10 +185,12 @@ class LoadoutImporter:
         if target == self._applied:
             return
         build = target[2]
-        outcome = apply_build(self.m.lcu, build, champion_id, label)
+        # Un premier objet propre au duel (Thornmail contre Nasus) a son nom dans la page du duel.
+        names = {**((duel or {}).get("itemData") or {}), **general.get("itemData", {})}
+        outcome = apply_build(self.m.lcu, build, champion_id, label, names)
         self._applied = target
         self._duel_info = self._describe(build, substitutions, general, duel)
-        self._report(label, build, opponent, duel_games, substitutions, general, outcome)
+        self._report(label, build, opponent, duel_games, substitutions, general, outcome, names)
 
     def retarget(
         self, champion_id: int, lane: Optional[str], opponent: Optional[str]
@@ -221,9 +220,6 @@ class LoadoutImporter:
         rows = []
         for sub in substitutions:
             bound = "" if sub.general_listed else "<"
-            ids.update(
-                str(item) for item in (*sub.old, *sub.new) if sub.category in ITEM_CATEGORIES
-            )
             rows.append(
                 {
                     "category": sub.category,
@@ -245,7 +241,24 @@ class LoadoutImporter:
         }
 
     @staticmethod
-    def _report(label, build, opponent, duel_games, substitutions, page, outcome) -> None:
+    def _sets_line(build: Build, names: Dict[str, str]) -> str:
+        """Les sets écrits (SPEC-60 §4.3) : rang, premier objet, ratio et parties au duel, ou part."""
+        entries, duel_said = [], False
+        for rank, item_set in enumerate(build.item_sets, start=1):
+            name = names.get(str(item_set.first_item), str(item_set.first_item))
+            if item_set.ratio is None:
+                detail = f"{round(item_set.share * 100)} %"
+            else:
+                ratio = f"x{item_set.ratio:.1f}".replace(".", ",")
+                games = f"{item_set.duel_games}{'' if duel_said else ' parties au duel'}"
+                detail, duel_said = f"{ratio}, {games}", True
+            entries.append(f"{rank} {name} ({detail})")
+        return "[OK] Sets d'objets : " + " · ".join(entries)
+
+    @staticmethod
+    def _report(
+        label, build, opponent, duel_games, substitutions, page, outcome, names=None
+    ) -> None:
         written = [part for part, reason in outcome.items() if reason is None]
         if not written:
             reasons = "; ".join(reason for reason in outcome.values() if reason)
@@ -267,6 +280,8 @@ class LoadoutImporter:
             )
         if outcome.get("sorts") is None:
             print(f"  {'Sorts':<10} {option_name(page, 'Sorts', build.spells)}")
+        if outcome.get("items") is None and build.item_sets:
+            print(LoadoutImporter._sets_line(build, names or page.get("itemData", {})))
         if build.path_games:
             print(f"[INFO] Situationnels : suites du core ({build.path_games} parties)")
         else:

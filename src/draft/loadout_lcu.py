@@ -1,12 +1,12 @@
 """Écritures de la build dans le client au lock-in (SPEC-15 §3.3).
 
-Runes, set d'items et sorts, chacun best-effort : seuls la page et le set
+Runes, sets d'items et sorts, chacun best-effort : seuls la page et les sets
 préfixés ``draft_config.LOADOUT_PREFIX`` sont jamais remplacés.
 """
 
 import uuid
 from collections import Counter
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from ..config_constants import draft_config
 from .loadout import Build
@@ -64,8 +64,40 @@ def _apply_runes(lcu, build: Build, name: str) -> Optional[str]:
     return None if created is not None else "page de runes refusée par le client"
 
 
-def _apply_items(lcu, build: Build, champion_id: int, name: str) -> Optional[str]:
-    """Remplace le set « LS » ; les sets du joueur sont renvoyés à l'identique."""
+def _item_set(
+    blocks: Tuple[Tuple[str, Tuple[int, ...]], ...], title: str, sortrank: int, champion_id: int
+) -> dict:
+    """Un set d'objets au format du LCU."""
+    return {
+        "uid": str(uuid.uuid4()),
+        "title": title,
+        "type": "custom",
+        "map": "any",
+        "mode": "any",
+        "priority": False,
+        "sortrank": sortrank,
+        "startedFrom": "blank",
+        "associatedChampions": [champion_id],
+        "associatedMaps": [],
+        "blocks": [
+            {
+                "type": block_title,
+                "items": [{"id": str(item), "count": n} for item, n in Counter(items).items()],
+            }
+            for block_title, items in blocks
+            if items
+        ],
+    }
+
+
+def _apply_items(
+    lcu, build: Build, champion_id: int, name: str, item_names: Dict[str, str]
+) -> Optional[str]:
+    """Remplace les sets « LS » par un set par build (SPEC-60) ; les sets du joueur sont renvoyés à l'identique.
+
+    Titre « LS <name> <rang> <premier objet> », ``sortrank`` = rang - 1. Sans ``item_sets``, un seul
+    set « LS <name> » sur ``build.item_blocks``.
+    """
     summoner_id = (lcu._make_request("/lol-summoner/v1/current-summoner") or {}).get("summonerId")
     if summoner_id is None:
         return "invocateur inconnu"
@@ -73,28 +105,22 @@ def _apply_items(lcu, build: Build, champion_id: int, name: str) -> Optional[str
     current = lcu._make_request(endpoint)
     if current is None:
         return "sets d'items illisibles"
-    item_set = {
-        "uid": str(uuid.uuid4()),
-        "title": draft_config.LOADOUT_PREFIX + name,
-        "type": "custom",
-        "map": "any",
-        "mode": "any",
-        "priority": False,
-        "sortrank": 0,
-        "startedFrom": "blank",
-        "associatedChampions": [champion_id],
-        "associatedMaps": [],
-        "blocks": [
-            {
-                "type": title,
-                "items": [{"id": str(item), "count": n} for item, n in Counter(items).items()],
-            }
-            for title, items in build.item_blocks
-            if items
-        ],
-    }
+    prefix = draft_config.LOADOUT_PREFIX + name
+    if build.item_sets:
+        sets = [
+            _item_set(
+                item_set.blocks,
+                f"{prefix} {rank} "
+                + item_names.get(str(item_set.first_item), str(item_set.first_item)),
+                rank - 1,
+                champion_id,
+            )
+            for rank, item_set in enumerate(build.item_sets, start=1)
+        ]
+    else:
+        sets = [_item_set(build.item_blocks, prefix, 0, champion_id)]
     kept = [s for s in current.get("itemSets", []) if not _owned_by_coach(s.get("title"))]
-    saved = lcu._make_request(endpoint, "PUT", {**current, "itemSets": kept + [item_set]})
+    saved = lcu._make_request(endpoint, "PUT", {**current, "itemSets": kept + sets})
     return None if saved is not None else "set d'items refusé par le client"
 
 
@@ -128,8 +154,16 @@ def _apply_spells(lcu, build: Build) -> Optional[str]:
     return None
 
 
-def apply_build(lcu, build: Build, champion_id: int, name: str) -> Dict[str, Optional[str]]:
+def apply_build(
+    lcu,
+    build: Build,
+    champion_id: int,
+    name: str,
+    item_names: Optional[Dict[str, str]] = None,
+) -> Dict[str, Optional[str]]:
     """Les trois écritures, indépendantes et best-effort.
+
+    ``item_names`` : id -> nom des objets, pour le titre des sets (l'id en repli).
 
     Renvoie, par écriture (``runes``, ``items``, ``sorts``), None si elle a
     réussi, sinon la raison de l'échec. Ne lève jamais : une erreur du client
@@ -137,7 +171,7 @@ def apply_build(lcu, build: Build, champion_id: int, name: str) -> Dict[str, Opt
     """
     writes = {
         "runes": lambda: _apply_runes(lcu, build, name),
-        "items": lambda: _apply_items(lcu, build, champion_id, name),
+        "items": lambda: _apply_items(lcu, build, champion_id, name, item_names or {}),
         "sorts": lambda: _apply_spells(lcu, build),
     }
     outcome: Dict[str, Optional[str]] = {}

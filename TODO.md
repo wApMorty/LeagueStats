@@ -76,7 +76,7 @@ au duel ÷ part générale ; variantes du set et affinage des objets au duel ret
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
 | 302 | `loadout.py` : `_trim` avec onglets, `ItemSet`, `rank_builds`, `_set_blocks`, affinage des objets retiré ; constantes, fixtures, tests, scripts | 5 | — | ✅ Malphite contre Nasus 3075, 6662, 3110 ; Teemo contre Darius 2510, 3087, 6653 (fixtures du 2026-11-29) |
-| 303 | `loadout_lcu.py` (trois sets) et `loadout_import.py` (rapport) ; tests ; modèle principal (boucle de draft) | 3 | 302 | ⬜ |
+| 303 | `loadout_lcu.py` (trois sets) et `loadout_import.py` (rapport) ; tests ; modèle principal (boucle de draft) | 3 | 302 | ✅ |
 | 304 | Clôture : CHANGELOG, statuts, recette en draft réelle à @pj35 | 1 | 303 | ⬜ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
