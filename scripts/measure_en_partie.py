@@ -87,16 +87,12 @@ def fetch_factice(url: str) -> Optional[bytes]:
     return None
 
 
-def _blocs() -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
-    """Les sept blocs du plan, pleins (dont « Autres cores », en dernier : index 2 et 5 inchangés)."""
+def _blocs() -> Tuple[List[Dict[str, Any]], Dict[str, str], List[int]]:
+    """Les trois blocs d'un set (SPEC-60 §4.1), pleins, et les deux composants du Core hors blocs."""
     taille = {
         "Départ (62%)": 3,
-        "Autres départs": 4,
-        "Core (45%)": 3,
-        "Bottes (70%)": 3,
-        "Composants": 10,
+        "Core (45%, bottes 70%)": 5,
         "Situationnels": draft_config.LOADOUT_SITUATIONAL_ITEMS,
-        "Autres cores": draft_config.LOADOUT_ALT_CORE_ITEMS,
     }
     blocs, noms, suivant = [], {}, 3000
     for titre, nombre in taille.items():
@@ -104,20 +100,21 @@ def _blocs() -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
         suivant += nombre
         blocs.append({"title": titre, "items": ids})
         noms.update({str(i): f"Objet {i}" for i in ids})
-    return blocs, noms
+    composants = list(range(suivant, suivant + 2))
+    noms.update({str(i): f"Objet {i}" for i in composants})
+    return blocs, noms, composants
 
 
-BLOCS, NOMS = _blocs()
-CORE = BLOCS[2]["items"]
+BLOCS, NOMS, COMPOSANTS = _blocs()
+CORE = BLOCS[1]["items"]
 # item.json : le Core est assemblé de deux composants chacun (le prochain objet affiche coût et or manquant).
 ITEMS_DD = {
     str(i): {
         "name": NOMS[str(i)],
         "gold": {"base": 800, "total": 3000 if i in CORE else 1100},
-        **({"from": [str(i) for i in BLOCS[4]["items"][:2]]} if i in CORE else {}),
+        **({"from": [str(c) for c in COMPOSANTS]} if i in CORE else {}),
     }
-    for block in BLOCS
-    for i in block["items"]
+    for i in [i for block in BLOCS for i in block["items"]] + COMPOSANTS
 }
 
 
@@ -154,11 +151,11 @@ def analyse() -> Dict[str, Any]:
             "substitutions": [
                 {
                     "category": categorie,
-                    "old": f"Objet {BLOCS[2]['items'][n % 3]}",
-                    "new": f"Objet {BLOCS[5]['items'][n]}",
+                    "old": f"Objet {BLOCS[1]['items'][n]}",
+                    "new": f"Objet {BLOCS[2]['items'][n]}",
                     "reason": "40% vs 9% en général (80 parties)",
                 }
-                for n, categorie in enumerate(("Bottes", "Core", "Core", "Situationnels"))
+                for n, categorie in enumerate(("Keystone", "Sorts", "Rune 1", "Compétences"))
             ],
             "skills": {
                 "max_order": ["Q", "E", "W"],

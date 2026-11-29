@@ -369,11 +369,12 @@ class DraftConfig:
     # (5,2 %, 9 parties) reste (mesure du 2026-10-12, SPEC-31 §1).
     LOADOUT_PATH_MIN_SHARE: float = 0.05
     LOADOUT_PATH_MIN_GAMES: int = 3
-    # Parties de duel minimales pour qu'un core du duel remplace celui de la page générale :
-    # 3 × LOADOUT_PATH_MIN_GAMES, pour qu'au moins une suite du core passe le filtre (SPEC-56).
-    LOADOUT_CORE_MIN_GAMES: int = 9
-    # Taille du bloc « Autres cores » : seconds items des autres cores (Ambessa 3, Jinx 2).
-    LOADOUT_ALT_CORE_ITEMS: int = 4
+    # Sets d'objets écrits dans le client : les 3 builds les plus jouées (SPEC-60 §4.4,
+    # demande de @pj35 du 2026-11-29, « le Top 3 »).
+    LOADOUT_ITEM_SETS: int = 3
+    # Parties de duel minimales pour qu'un onglet du duel entre dans le classement des sets
+    # (SPEC-60 §4.4) : égal à LOADOUT_PATH_MIN_GAMES, validé le 2026-11-29.
+    LOADOUT_BUILD_MIN_DUEL_GAMES: int = 3
     # Pages de runes proposées au choix dans la draft (SPEC-38) : la page de l'import, puis
     # les plus jouées ensuite ; 3 = la demande de @pj35 du 2026-10-20.
     LOADOUT_RUNE_PAGES: int = 3

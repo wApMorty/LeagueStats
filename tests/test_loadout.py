@@ -59,24 +59,25 @@ def empty_cache():
 
 class TestPickBuild:
     def test_general_build_from_the_recorded_page(self):
-        assert pick_build(load("onetricks_jinx_bot.json")) == Build(
-            primary_style=8000,
-            sub_style=8300,
-            perks=(8008, 8009, 8017, 8313, 8321, 9103),
-            shards=(5005, 5008, 5011),
-            item_blocks=(
-                ("Départ (94%)", (1086, 2003, 2003, 3340)),
-                ("Autres départs", ()),
-                ("Core (57%, bottes 78%)", (2523, 3085, 3006)),  # sans séquence : après le core
-                ("Autres bottes", (3008, 3047)),
-                ("Composants", (1037, 6670, 1036, 1083, 1038, 3144)),
-                ("Situationnels", (3031, 3036, 3033, 3026, 3072)),
-                ("Autres cores", (3032, 3046)),
+        build = pick_build(load("onetricks_jinx_bot.json"))
+        assert [s.first_item for s in build.item_sets] == [2523]
+        assert build == replace(
+            Build(
+                primary_style=8000,
+                sub_style=8300,
+                perks=(8008, 8009, 8017, 8313, 8321, 9103),
+                shards=(5005, 5008, 5011),
+                item_blocks=(
+                    ("Départ (94%)", (1086, 2003, 2003, 3340)),
+                    ("Core (57%, bottes 78%)", (2523, 3085, 3006)),  # sans séquence : après le core
+                    ("Situationnels", (3031, 3036, 3033, 3026, 3072)),
+                ),
+                spells=(21, 4),
+                games=500,
+                path_games=283,
+                boots=(3006, 3008, 3047),
             ),
-            spells=(21, 4),
-            games=500,
-            path_games=283,
-            boots=(3006, 3008, 3047),
+            item_sets=build.item_sets,
         )
 
     def test_matchup_page_has_the_same_shape(self):
@@ -129,23 +130,6 @@ class TestSituationalsFollowTheCore:
         ]
         assert len(listed) == len(set(listed))  # pas de doublon hors départ
 
-    def test_ambessa_split_between_path_and_other_cores(self):
-        page = load(AMBESSA)
-        build = pick_build(page)
-        names = page["itemData"]
-        blocks = {
-            title.split(" (")[0]: [names[str(item)] for item in items]
-            for title, items in build.item_blocks
-        }
-        assert blocks["Situationnels"] == [
-            "Death's Dance",
-            "Maw of Malmortius",
-            "Mortal Reminder",
-        ]
-        assert blocks["Autres cores"] == ["Spear of Shojin", "Voltaic Cyclosword", "Profane Hydra"]
-        assert "Bastionbreaker" not in sum(blocks.values(), [])
-        assert build.path_games == 147
-
     def test_path_shares_are_part_of_the_core_games(self):
         page = load(AMBESSA)
         path = _core_path(page["firstItemStats"]["all"]["all"], 500, chosen_core(page))
@@ -170,10 +154,6 @@ class TestSituationalsFollowTheCore:
         path = _core_path(page["firstItemStats"]["all"]["all"], 500, chosen_core(page), False)
         assert [item for item, _, _ in path][-2:] == [3026, 2517]
 
-    def test_alt_core_size_is_read_from_the_config(self, monkeypatch):
-        monkeypatch.setattr(draft_config, "LOADOUT_ALT_CORE_ITEMS", 1)
-        assert len(dict(pick_build(load(AMBESSA)).item_blocks)["Autres cores"]) == 1
-
     @pytest.mark.parametrize(
         "breakage",
         [
@@ -192,7 +172,6 @@ class TestSituationalsFollowTheCore:
         build = pick_build(page)
         blocks = dict(build.item_blocks)
         assert build.path_games == 0
-        assert "Autres cores" not in blocks
         listed = {
             item for title, items in build.item_blocks if title != "Situationnels" for item in items
         }
@@ -264,11 +243,14 @@ class TestGetBuild:
 
 
 class TestGetPage:
-    def test_page_is_trimmed_to_the_all_tab_and_names(self):
-        page = load("onetricks_jinx_bot.json")
+    def test_page_is_trimmed_to_the_item_tabs_and_names(self):
+        page = load("onetricks_tabs_malphite_top.json")
+        page["firstItemStats"]["all"]["top"] = {"playrate": 0.1}
+        # Fixture déjà réduite (noms en chaînes) : la page brute a les noms sous "name".
+        page["itemData"], page["summonerSpells"] = {}, {}
         page["matchHistory"] = [{"lourd": True}]
         with patch("src.draft.loadout.requests.get", return_value=ok_response(page)):
-            trimmed = get_page("Jinx", "bottom")
+            trimmed = get_page("Malphite", "top")
         assert set(trimmed) == {
             "firstItemStats",
             "patchStats",
@@ -276,7 +258,8 @@ class TestGetPage:
             "summonerSpells",
             "runes",
         }
-        assert trimmed["summonerSpells"]["3"] == "Exhaust"
+        tabs = trimmed["firstItemStats"]["all"]
+        assert "all" in tabs and "3068" in tabs and "top" not in tabs
 
     def test_general_and_duel_pages_are_distinct_keys(self):
         page = load("onetricks_jinx_bot.json")
@@ -364,29 +347,6 @@ class TestAdaptToMatchup:
             spells=(3, 4),
         )
 
-    def test_unlisted_option_is_bounded_by_the_remaining_mass(self, monkeypatch):
-        """Le départ général ne publie qu'une option, à 94 % : le majorant d'une
-        option absente est la masse restante (6 %), pas 94 %."""
-        monkeypatch.setattr(draft_config, "LOADOUT_MATCHUP_ALPHA", 0.2)
-        _, subs = adapt_to_matchup(load(GENERAL), load(DUEL))
-        start = next(sub for sub in subs if sub.category == "Départ")
-        assert start.new == (1055, 2003, 3340)  # Lame de Doran, p ~ 0.098
-        assert start.general_share == pytest.approx(1 - 0.938, abs=0.001)
-
-    def test_a_new_core_leaves_the_follow_up_items(self, monkeypatch):
-        monkeypatch.setattr(draft_config, "LOADOUT_CORE_MIN_GAMES", 0)
-        monkeypatch.setattr(draft_config, "LOADOUT_MATCHUP_ALPHA", 0.3)
-        build, subs = adapt_to_matchup(load(GENERAL), load(DUEL))
-        blocks = dict(build.item_blocks)
-        # Popularité dans le duel ; à α = 0,3, les bottes changent aussi (Plated Steelcaps).
-        assert blocks["Core (13%, bottes 4%)"] == (2523, 3031, 3047)
-        # Le nouveau core n'existe que dans le duel (5 parties) : son chemin y est relu, mais
-        # aucune suite n'atteint 3 parties ; Runaan's, l'ancien core, passe en tête d'« Autres cores ».
-        assert build.path_games == 5
-        assert blocks["Situationnels"] == ()
-        assert blocks["Autres cores"][0] == 3085
-        assert 3031 not in blocks["Situationnels"] + blocks["Autres cores"]
-
     def test_most_played_significant_option_wins(self):
         general, duel = load(GENERAL), load(DUEL)
         stats(duel)["sSpells"] = [[["21", "4"], 0.5], [["3", "4"], 0.3], [["14", "4"], 0.2]]
@@ -437,81 +397,6 @@ class TestAdaptToMatchup:
         duel = load(DUEL)
         breakage(duel)
         assert adapt_to_matchup(load(GENERAL), duel) is None
-
-
-def put_in_path(page, *items):
-    """Suites du core choisi : ajoute ``items`` (25 parties de 500) au 3e item de popPath[0]."""
-    stats(page)["popPath"][0][0].extend([item, 0.05] for item in items)
-
-
-class TestMatchupItems:
-    """Situationnels : les items que le duel sur-représente passent en tête."""
-
-    def test_unlisted_item_enters_ahead_of_a_less_significant_one(self):
-        general, duel = load(GENERAL), load(DUEL)
-        # Kraken Slayer 5,9 % -> 20 % ; Randuin's, non publié (majorant 2,3 %) -> 20 %.
-        stats(duel)["popularItems"] = [["6672", 0.2], ["3143", 0.2]]
-        put_in_path(general, 6672, 3143)  # SPEC-31 : seules les suites du core montent en tête
-        build, subs = adapt_to_matchup(general, duel)
-        assert dict(build.item_blocks)["Situationnels"][:2] == (3143, 6672)
-        randuin = next(sub for sub in subs if sub.new == (3143,))
-        assert not randuin.general_listed
-        assert randuin.general_share == pytest.approx(0.023, abs=0.001)
-
-    def test_noise_keeps_the_general_order(self):
-        general, duel = load(GENERAL), load(DUEL)
-        stats(duel)["popularItems"] = [["6672", 0.1]]  # 4 parties sur 40, p ~ 0.2
-        build, subs = adapt_to_matchup(general, duel)
-        assert subs[-1].category != "Situationnels"
-        assert build.item_blocks == pick_build(general).item_blocks
-
-    def test_general_page_without_popular_items(self):
-        general, duel = load(GENERAL), load(DUEL)
-        stats(general).pop("popularItems")
-        stats(duel)["popularItems"] = [["6672", 0.5]]
-        build, subs = adapt_to_matchup(general, duel)
-        assert build.item_blocks == pick_build(general).item_blocks
-        assert subs[-1].category != "Situationnels"
-
-    def test_item_in_the_duel_page_path_only_leads_the_situationals(self):
-        """Dans le chemin du core lu sur la page du duel, sans seuil de parties."""
-        general, duel = load(GENERAL), load(DUEL)
-        stats(duel)["popularItems"] = [["6672", 0.5]]
-        stats(duel)["popPath"][0][0].append(["6672", 0.001])  # sous les seuils : le duel l'a testé
-        build, subs = adapt_to_matchup(general, duel)
-        assert dict(build.item_blocks)["Situationnels"][0] == 6672
-        assert [sub.new for sub in subs if sub.category == "Situationnels"] == [(6672,)]
-
-    def test_item_outside_the_path_but_in_another_core_leads_the_other_cores(self):
-        general, duel = load(GENERAL), load(DUEL)
-        before = dict(pick_build(general).item_blocks)["Autres cores"]
-        assert before == (3032, 3046)  # Phantom Dancer : second item du core (2523, 3046)
-        stats(duel)["popularItems"] = [["3046", 0.5]]
-        build, subs = adapt_to_matchup(general, duel)
-        blocks = dict(build.item_blocks)
-        assert blocks["Autres cores"] == (3046, 3032)
-        assert 3046 not in blocks["Situationnels"]
-        assert [sub.new for sub in subs if sub.category == "Autres cores"] == [(3046,)]
-        assert not [sub for sub in subs if sub.category == "Situationnels"]
-
-    def test_without_any_path_the_duel_items_lead_the_old_situationals(self):
-        general, duel = load(GENERAL), load(DUEL)
-        stats(general).pop("popPath")
-        stats(duel).pop("popPath")
-        stats(duel)["popularItems"] = [["6672", 0.5]]
-        build, subs = adapt_to_matchup(general, duel)
-        blocks = dict(build.item_blocks)
-        assert build.path_games == 0 and "Autres cores" not in blocks
-        assert blocks["Situationnels"][0] == 6672
-        assert [sub.new for sub in subs if sub.category == "Situationnels"] == [(6672,)]
-
-    def test_item_outside_the_core_path_stays_out_of_the_situationals(self):
-        """Kraken Slayer (hors chemin et hors de tout core) : ignoré, non signalé."""
-        general, duel = load(GENERAL), load(DUEL)
-        stats(duel)["popularItems"] = [["6672", 0.5]]
-        build, subs = adapt_to_matchup(general, duel)
-        assert 6672 not in [item for _, items in build.item_blocks for item in items]
-        assert not [sub for sub in subs if sub.category == "Situationnels"]
 
 
 class TestRuneSlots:
@@ -621,23 +506,6 @@ class TestSkillOrder:
         assert "Compétences" not in [sub.category for sub in subs]
 
 
-class TestCoreFloor:
-    """SPEC-56 §4.2 : un core du duel ne remplace la page générale qu'à partir de 9 parties."""
-
-    def test_thin_duel_core_is_not_substituted(self):
-        build, subs = adapt_to_matchup(load(MALPHITE), load(MALPHITE_NASUS))
-        assert "Core" not in [sub.category for sub in subs]
-        core_blocks = [items for title, items in build.item_blocks if title.startswith("Core")]
-        assert core_blocks == [(3068, 3009, 3075)]  # Swiftness à son rang, lu sur le duel
-        assert dict(build.item_blocks)["Situationnels"] != ()
-
-    def test_floor_is_read_from_the_config(self, monkeypatch):
-        monkeypatch.setattr(draft_config, "LOADOUT_CORE_MIN_GAMES", 4)
-        _, subs = adapt_to_matchup(load(MALPHITE), load(MALPHITE_NASUS))
-        core = next(sub for sub in subs if sub.category == "Core")
-        assert core.new == (6692, 6665)
-
-
 def core_block(build):
     return next(items for title, items in build.item_blocks if title.startswith("Core"))
 
@@ -662,18 +530,13 @@ class TestBootsInTheCore:
     def test_general_pages_put_the_boots_at_their_rank(self):
         assert core_block(pick_build(load(MALPHITE))) == (3068, 3047, 3075)
         assert core_block(pick_build(load(AMBESSA))) == (6692, 3047, 3071)
-        blocks = dict(pick_build(load(MALPHITE)).item_blocks)
-        assert 3047 not in blocks["Autres bottes"] and 3111 in blocks["Autres bottes"]
 
-    def test_the_duel_sequence_wins_and_the_general_one_is_the_fallback(self):
-        general, duel = load(MALPHITE), load(MALPHITE_NASUS)
-        stats(duel)["bootsTimingSequences"]["3009"] = [3009, 3068]
-        build, _ = adapt_to_matchup(general, duel)
-        assert core_block(build) == (3009, 3068, 3075)  # Swiftness en 1er d'après le duel
-        stats(duel).pop("bootsTimingSequences")
-        stats(general)["bootsTimingSequences"]["3009"] = [3068, 3075, 3009]
-        assert core_block(adapt_to_matchup(general, duel)[0]) == (3068, 3075, 3009)
-        assert adapt_to_matchup(general, duel)[0].boots[0] == 3009
+    def test_the_sequence_of_the_set_tab_places_the_boots(self):
+        page = load(MALPHITE)
+        stats(page)["bootsTimingSequences"]["3047"] = [3068, 3047]
+        assert core_block(pick_build(page)) == (3068, 3047, 3075)
+        stats(page)["bootsTimingSequences"]["3047"] = [3068, 3075, 3047]
+        assert core_block(pick_build(page)) == (3068, 3075, 3047)
 
     def test_malformed_sequence_puts_the_boots_after_the_core(self):
         page = load(MALPHITE)
@@ -683,7 +546,8 @@ class TestBootsInTheCore:
     def test_boots_are_the_retained_pair_then_the_alternatives(self):
         general, duel = load(MALPHITE), load(MALPHITE_NASUS)
         build, _ = adapt_to_matchup(general, duel)
-        assert build.boots == (3009, 3047, 3111, 3158, 3020, 3008)
+        # Page générale sans onglets : le set n° 1 se lit sur l'onglet ALL, sans le duel.
+        assert build.boots == (3047, 3111, 3158, 3020, 3008, 3009)
         # L'écran « En partie » les reçoit avec le détail du duel.
         assert LoadoutImporter._describe(build, [], general, duel)["boots"] == list(build.boots)
 
@@ -764,3 +628,101 @@ class TestRunePages:
         pages = rune_pages(general, pick_build(general), count=1)
         assert len(pages) == 1
         assert isinstance(pages[0], RunePage)
+
+
+TABS_MALPHITE = "onetricks_tabs_malphite_top.json"
+TABS_MALPHITE_NASUS = "onetricks_tabs_malphite_top_vs_nasus.json"
+TABS_TEEMO = "onetricks_tabs_teemo_top.json"
+TABS_TEEMO_DARIUS = "onetricks_tabs_teemo_top_vs_darius.json"
+
+
+class TestRankBuilds:
+    """SPEC-60 §4.1 : les builds les plus jouées, classées au ratio du duel."""
+
+    def test_malphite_against_nasus_ranks_the_duel_builds_first(self):
+        ranked = loadout.rank_builds(load(TABS_MALPHITE), load(TABS_MALPHITE_NASUS))
+        assert [s.first_item for s in ranked] == [3075, 6662, 3110]
+
+    def test_without_duel_the_general_builds_by_playrate(self):
+        ranked = loadout.rank_builds(load(TABS_MALPHITE))
+        assert [s.first_item for s in ranked] == [3068, 3118, 6664]
+
+    def test_teemo_third_set_is_a_general_complement_without_ratio(self):
+        ranked = loadout.rank_builds(load(TABS_TEEMO), load(TABS_TEEMO_DARIUS))
+        assert [s.first_item for s in ranked] == [2510, 3087, 6653]
+        assert ranked[0].ratio is not None and ranked[0].duel_games == 6  # Dusk and Dawn
+        assert ranked[2].ratio is None and ranked[2].duel_games is None
+
+    def test_item_absent_in_general_reads_the_duel_tab(self):
+        general, duel = load(TABS_MALPHITE), load(TABS_MALPHITE_NASUS)
+        thornmail = loadout.rank_builds(general, duel)[0]
+        tab = duel["firstItemStats"]["all"]["3075"]
+        shares = [t["playrate"] for k, t in general["firstItemStats"]["all"].items() if k.isdigit()]
+        ceiling = max(min(min(shares), 1 - sum(shares)), 1 / int(general["patchStats"]["all"]))
+        assert thornmail.share == pytest.approx(tab["playrate"])
+        assert thornmail.ratio == pytest.approx(tab["playrate"] / ceiling)
+        assert thornmail.duel_games == 10  # round(playrate x 40 parties du duel)
+        assert thornmail.blocks == loadout._set_blocks(tab, int(duel["patchStats"]["all"]))[0]
+
+    def test_item_present_in_general_reads_the_general_tab(self):
+        general = load(TABS_MALPHITE)
+        frozen = loadout.rank_builds(general, load(TABS_MALPHITE_NASUS))[2]
+        tab = general["firstItemStats"]["all"]["3110"]
+        assert frozen.share == pytest.approx(tab["playrate"])
+        assert frozen.blocks == loadout._set_blocks(tab, 500)[0]
+
+    def test_duel_tab_below_the_floor_stays_out(self, monkeypatch):
+        """Liandry : 2 parties au duel, sous le plancher ; Dead Man's Plate (1 partie) entre à 1."""
+        general, duel = load(TABS_TEEMO), load(TABS_TEEMO_DARIUS)
+        monkeypatch.setattr(draft_config, "LOADOUT_BUILD_MIN_DUEL_GAMES", 1)
+        ranked = loadout.rank_builds(general, duel, count=10)
+        assert 3742 in [s.first_item for s in ranked]
+        assert next(s for s in ranked if s.first_item == 6653).ratio is not None
+
+    def test_a_set_has_exactly_start_core_and_situationals(self):
+        for item_set in loadout.rank_builds(load(TABS_MALPHITE), load(TABS_MALPHITE_NASUS)):
+            titles = [title.split(" (")[0] for title, _ in item_set.blocks]
+            assert titles == ["Départ", "Core", "Situationnels"]
+
+    def test_core_percentage_is_internal_to_the_tab(self):
+        general = load(TABS_MALPHITE)
+        tab = general["firstItemStats"]["all"]["3068"]
+        share, rate = tab["popCore"][0][1], tab["playrate"]
+        core_title = loadout.rank_builds(general)[0].blocks[1][0]
+        assert core_title.startswith(f"Core ({share / rate:.0%}, bottes ")
+
+    def test_no_item_repeats_outside_the_start(self):
+        for item_set in loadout.rank_builds(load(TABS_MALPHITE), load(TABS_MALPHITE_NASUS)):
+            listed = [
+                item
+                for title, items in item_set.blocks
+                if not title.startswith("Départ")
+                for item in items
+            ]
+            assert len(listed) == len(set(listed))
+
+    def test_page_without_tabs_gives_one_set_on_the_all_tab(self):
+        ranked = loadout.rank_builds(load(GENERAL))
+        assert len(ranked) == 1
+        assert ranked[0].first_item == 2523  # premier objet du core
+        assert ranked[0].share == 1.0 and ranked[0].ratio is None
+
+    def test_unreadable_tab_is_skipped_not_the_list(self):
+        general = load(TABS_MALPHITE)
+        del general["firstItemStats"]["all"]["3068"]["popCore"]
+        assert [s.first_item for s in loadout.rank_builds(general)] == [3118, 6664, 3110]
+
+    def test_count_bounds_the_list(self):
+        assert len(loadout.rank_builds(load(TABS_MALPHITE), count=2)) == 2
+
+    def test_pick_build_puts_the_first_set_in_the_build(self):
+        build = pick_build(load(TABS_MALPHITE))
+        assert build.item_blocks == build.item_sets[0].blocks
+        assert [s.first_item for s in build.item_sets] == [3068, 3118, 6664]
+
+    def test_adapt_keeps_the_duel_sets_and_substitutes_no_item(self):
+        build, subs = adapt_to_matchup(load(TABS_MALPHITE), load(TABS_MALPHITE_NASUS))
+        assert [s.first_item for s in build.item_sets] == [3075, 6662, 3110]
+        assert build.item_blocks == build.item_sets[0].blocks
+        allowed = {"Keystone", "Sorts", "Compétences", *loadout.RUNE_SLOTS, loadout.SECONDARY}
+        assert {sub.category for sub in subs} <= allowed

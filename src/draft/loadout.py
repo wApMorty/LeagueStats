@@ -7,9 +7,10 @@ one-tricks) embarqué dans le JSON Next.js de la page (``__NEXT_DATA__``) : il
 n'y a pas d'API documentée, donc tout écart de structure donne ``None`` plutôt
 qu'une exception dans la boucle de draft.
 
-La page du duel ne remplace pas la build générale : elle n'y substitue que ce
-qu'elle sur-représente significativement (SPEC-15 §3.2.1), parce que sur ~40
-parties la build la plus jouée du duel diffère surtout par le bruit.
+La page du duel ne remplace pas les builds générales : elle les classe à son ratio
+(SPEC-60, ``rank_builds``), et n'affine runes, sorts et compétences que là où elle
+sur-représente significativement (SPEC-15 §3.2.1), parce que sur ~40 parties la
+build la plus jouée du duel diffère surtout par le bruit.
 """
 
 import json
@@ -42,19 +43,22 @@ SKILL_KEYS = "QWER"
 BOOTS_COMPONENT = 1001
 
 # Catégories comparées au duel, chacune comme une unité : (nom, clé OneTricks).
-CATEGORIES = (
-    ("Keystone", "popKeystone"),
-    ("Départ", "startingItems"),
-    ("Core", "popCore"),
-    ("Bottes", "boots"),
-    ("Sorts", "sSpells"),
-)
-# Composants d'items choisis un à un (substituables au duel) : (catégorie, clé).
-_ITEM_CHOICES = (("Départ", "startingItems"), ("Core", "popCore"), ("Bottes", "boots"))
+CATEGORIES = (("Keystone", "popKeystone"), ("Sorts", "sSpells"))
 # Emplacements de la page de runes comparés au duel, keystone inchangée
 # (§3.2.2) : chaque rangée primaire, et l'arbre secondaire avec ses 2 runes.
 RUNE_SLOTS = ("Rune 1", "Rune 2", "Rune 3")
 SECONDARY = "Secondaire"
+
+
+@dataclass(frozen=True)
+class ItemSet:
+    """Un set d'objets écrit dans le client : une build OneTricks (onglet par premier objet)."""
+
+    first_item: int
+    blocks: Tuple[Tuple[str, Tuple[int, ...]], ...]  # (titre, items), comme Build.item_blocks
+    share: float  # playrate de l'onglet sur la page générale (au duel s'il n'y est pas publié)
+    ratio: Optional[float]  # part au duel ÷ part générale ; None sans duel
+    duel_games: Optional[int]  # parties du duel de l'onglet ; None sans duel
 
 
 @dataclass(frozen=True)
@@ -73,6 +77,7 @@ class Build:
     path_games: int = 0  # parties du core derrière « Situationnels » (SPEC-31) ; 0 = repli
     skills: Optional[Skills] = None  # SPEC-56 : None si la page ne publie pas l'ordre
     boots: Tuple[int, ...] = ()  # SPEC-56 : bottes retenues puis alternatives publiées
+    item_sets: Tuple[ItemSet, ...] = ()  # SPEC-60 : les builds classées, la n° 1 = item_blocks
 
 
 @dataclass(frozen=True)
@@ -111,13 +116,18 @@ def fetch_page(
 
 
 def _trim(page: dict) -> dict:
-    """Ne garde de ``pageProps`` que l'onglet ALL et les noms (~250 Ko -> quelques Ko)."""
+    """Ne garde de ``pageProps`` que les onglets d'objets (ALL compris) et les noms (~250 Ko -> quelques Ko).
+
+    Les onglets par premier objet (SPEC-60) servent à classer les builds ; ``top`` n'est pas gardé.
+    """
 
     def names(table: Optional[dict]) -> Dict[str, str]:
         return {key: value.get("name", key) for key, value in (table or {}).items()}
 
     trimmed = {
-        "firstItemStats": {"all": {"all": page["firstItemStats"]["all"]["all"]}},
+        "firstItemStats": {
+            "all": {key: tab for key, tab in page["firstItemStats"]["all"].items() if key != "top"}
+        },
         "patchStats": page["patchStats"],
         "itemData": names(page.get("itemData")),
         "summonerSpells": names(page.get("summonerSpells")),
@@ -200,16 +210,6 @@ def _core_path(
     ]
 
 
-def _other_core_items(stats: dict, core: Tuple[int, ...]) -> List[int]:
-    """Items des options de ``popCore`` autres que ``core``, du core le plus joué au moins joué."""
-    return [
-        item
-        for option, _ in stats.get("popCore") or []
-        if _option(option) != core
-        for item in _option(option)
-    ]
-
-
 def _read_path(
     pages: List[Tuple[dict, int]], core: Tuple[int, ...], filtered: bool = True
 ) -> Tuple[Optional[List[PathItem]], int]:
@@ -253,76 +253,137 @@ def _boots_of(stats: dict, chosen: Tuple[int, ...]) -> Tuple[int, ...]:
     return tuple(dict.fromkeys((*chosen, *published)))
 
 
-def _item_blocks(
-    stats: dict,
-    chosen: Dict[str, Tuple[Tuple[int, ...], float]],
-    matchup_items: Tuple[int, ...] = (),
-    path: Optional[List[PathItem]] = None,
-    matchup_alt: Tuple[int, ...] = (),
-    boots_rank: Optional[int] = None,
-) -> tuple:
-    """Blocs du set, du choix le plus joué aux alternatives, façon Coachless.
+def _set_blocks(stats: dict, games: int) -> Tuple[tuple, int, Tuple[int, ...]]:
+    """Blocs d'un set (Départ, Core, Situationnels), parties du core et bottes, lus sur un onglet.
 
-    ``chosen`` : option retenue et sa popularité, par catégorie de
-    ``_ITEM_CHOICES``. Chaque bloc suivant ne reprend que les items pas encore
-    listés ; le départ garde ses doublons (deux potions). ``path`` : suites du
-    core choisi (``_core_path``). « Situationnels » n'en contient que des suites ;
-    les seconds items des autres cores vont dans « Autres cores », après (un item
-    des deux reste situationnel : Death's Dance d'Ambessa, 2026-09-25). Sans
-    chemin (None), « Situationnels » garde les items les plus joués.
-    ``matchup_items`` : items que le duel sur-représente et qui sont dans le chemin du
-    core, en tête de « Situationnels » ; ``matchup_alt`` : ceux qui n'y sont pas mais
-    appartiennent à un autre core, en tête de « Autres cores » (``adapt_to_matchup`` les trie).
-    ``boots_rank`` : rang d'achat des bottes retenues dans le core (SPEC-56, ``_boots_rank``) ;
-    None (séquence non publiée) les place après le core. « Autres bottes » garde les alternatives.
+    ``stats`` : onglet (ou ALL), ``games`` : ses parties. Départ, core et bottes sont les
+    premières options de ``startingItems``, ``popCore`` et ``boots``. Les pourcentages des
+    titres sont internes à l'onglet (part ÷ ``playrate``, 1 pour ALL). Les bottes vont à leur
+    rang d'achat (``_boots_rank``), après le core à défaut. « Situationnels » = suites du core
+    (``_read_path``), repli sur les items les plus joués ; sans doublon hors départ, plafonné à
+    ``LOADOUT_SITUATIONAL_ITEMS``.
     """
-    (start, start_share), (core, core_share), (boots, boots_share) = (
-        chosen[category] for category, _ in _ITEM_CHOICES
-    )
-
-    def ids(key: str) -> List[int]:
-        return [item for option, _ in stats.get(key) or [] for item in _option(option)]
-
-    in_path = [] if path is None else [item for item, _, _ in path]
-    if path is None:
-        situational = [*matchup_items, *ids("popularItems")]
-    else:
-        situational = [*matchup_items, *in_path]
-    items_of_other_cores = [
-        item for item in _other_core_items(stats, core) if path is None or item not in in_path
-    ]
-    rank = len(core) if boots_rank is None else boots_rank
+    playrate = float(stats.get("playrate", 1.0))
+    start, start_share = _option(stats["startingItems"][0][0]), float(stats["startingItems"][0][1])
+    core, core_share = _option(stats["popCore"][0][0]), float(stats["popCore"][0][1])
+    boots, boots_share = _option(stats["boots"][0][0]), float(stats["boots"][0][1])
+    sequence = _boots_sequence([stats], boots[0])
+    rank = len(core) if sequence is None else _boots_rank(sequence, boots[0], len(core))
     core_with_boots = core[:rank] + boots + core[rank:]
-    blocks = [(f"Départ ({start_share:.0%})", start)]
+    path, path_games = _read_path([(stats, games)], core)
+    if path is None:
+        situational = [
+            item for option, _ in stats.get("popularItems") or [] for item in _option(option)
+        ]
+    else:
+        situational = [item for item, _, _ in path]
     seen = set(start)
+    blocks = [(f"Départ ({start_share / playrate:.0%})", start)]
     sections = [
-        ("Autres départs", ids("startingItems"), None),
-        (f"Core ({core_share:.0%}, bottes {boots_share:.0%})", core_with_boots, None),
-        ("Autres bottes", ids("boots"), None),
-        ("Composants", ids("componentBuildPaths"), None),
+        (
+            f"Core ({core_share / playrate:.0%}, bottes {boots_share / playrate:.0%})",
+            core_with_boots,
+            None,
+        ),
         ("Situationnels", situational, draft_config.LOADOUT_SITUATIONAL_ITEMS),
     ]
-    if path is not None:
-        sections.append(
-            (
-                "Autres cores",
-                [*matchup_alt, *items_of_other_cores],
-                draft_config.LOADOUT_ALT_CORE_ITEMS,
-            )
-        )
     for title, items, limit in sections:
         kept = [item for item in dict.fromkeys(items) if item not in seen][:limit]
         seen.update(kept)
         blocks.append((title, tuple(kept)))
-    return tuple(blocks)
+    return tuple(blocks), path_games, _boots_of(stats, boots)
 
 
-def _chosen_items(stats: dict) -> Dict[str, Tuple[Tuple[int, ...], float]]:
-    """Option la plus jouée de chaque catégorie d'items, avec sa popularité."""
-    return {
-        category: (_option(stats[key][0][0]), float(stats[key][0][1]))
-        for category, key in _ITEM_CHOICES
-    }
+def _tabs(page: dict) -> Dict[int, dict]:
+    """Onglets par premier objet de ``firstItemStats["all"]`` ; {} si la page n'en publie pas."""
+    try:
+        return {
+            int(key): tab
+            for key, tab in page["firstItemStats"]["all"].items()
+            if key.isdigit() and isinstance(tab, dict)
+        }
+    except (KeyError, TypeError, AttributeError):
+        return {}
+
+
+def _playrates(tabs: Dict[int, dict]) -> Dict[int, float]:
+    """Playrate de chaque onglet lisible et non nul ; un onglet illisible est sauté."""
+    rates = {}
+    for item, tab in tabs.items():
+        try:
+            if float(tab["playrate"]) > 0:
+                rates[item] = float(tab["playrate"])
+        except (KeyError, TypeError, ValueError):
+            continue
+    return rates
+
+
+def _ranked_sets(
+    general: dict, duel: Optional[dict] = None, count: int = draft_config.LOADOUT_ITEM_SETS
+) -> List[Tuple[ItemSet, dict, int]]:
+    """Sets classés (SPEC-60 §4.1) : (set, onglet qui porte son contenu, parties de cet onglet).
+
+    Contenu lu sur l'onglet général s'il existe, sinon sur celui du duel. Sans onglet général,
+    un seul set, lu sur l'onglet ALL. Un onglet illisible est sauté ; jamais d'exception.
+    """
+    gen_tabs = _tabs(general)
+    try:
+        games = int(general["patchStats"]["all"])
+        if not gen_tabs:
+            stats = general["firstItemStats"]["all"]["all"]
+            first = _option(stats["popCore"][0][0])[0]
+            return [(ItemSet(first, _set_blocks(stats, games)[0], 1.0, None, None), stats, games)]
+        gen_rates = _playrates(gen_tabs)
+        ceiling = max(min(min(gen_rates.values()), 1 - sum(gen_rates.values())), 1 / games)
+    except (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError):
+        return []
+    try:
+        duel_games = int(duel["patchStats"]["all"])
+    except (KeyError, TypeError, ValueError):
+        duel_games = 0
+    duel_tabs = _tabs(duel)
+    duel_rates = _playrates(duel_tabs)
+    # Onglets du duel assez joués, par ratio ; un onglet absent en général est majoré.
+    picks = sorted(
+        (
+            (item, rate / gen_rates.get(item, ceiling), round(rate * duel_games))
+            for item, rate in duel_rates.items()
+            if round(rate * duel_games) >= draft_config.LOADOUT_BUILD_MIN_DUEL_GAMES
+        ),
+        key=lambda pick: -pick[1],
+    )
+    listed = {item for item, _, _ in picks}
+    complement = [
+        (item, None, None)
+        for item in sorted(gen_rates, key=lambda item: -gen_rates[item])
+        if item not in listed
+    ]
+    ranked = []
+    for item, ratio, picked_games in [*picks, *complement]:
+        if len(ranked) == count:
+            break
+        try:
+            if item in gen_tabs:
+                stats, stats_games, share = gen_tabs[item], games, gen_rates[item]
+            else:
+                stats, stats_games, share = duel_tabs[item], duel_games, duel_rates[item]
+            blocks = _set_blocks(stats, stats_games)[0]
+        except (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError):
+            continue
+        item_set = ItemSet(item, blocks, share, ratio, picked_games)
+        ranked.append((item_set, stats, stats_games))
+    return ranked
+
+
+def rank_builds(
+    general: dict, duel: Optional[dict] = None, count: int = draft_config.LOADOUT_ITEM_SETS
+) -> List[ItemSet]:
+    """Les ``count`` builds les plus jouées de la page, classées au duel (SPEC-60 §4.1).
+
+    Sans duel : onglets généraux par playrate. Avec duel : onglets du duel assez joués, par ratio
+    (part au duel ÷ part générale), complétés par les onglets généraux les plus joués.
+    """
+    return [item_set for item_set, _, _ in _ranked_sets(general, duel, count)]
 
 
 def _skill_options(stats: dict) -> Dict[Tuple[int, ...], Tuple[float, Tuple[str, ...]]]:
@@ -372,29 +433,28 @@ def _skill_substitution(
 
 
 def pick_build(page: dict) -> Optional[Build]:
-    """La build la plus jouée de la page : keystone, page de runes, items, sorts."""
+    """La build la plus jouée de la page : keystone, page de runes, sets d'items, sorts."""
     try:
         stats = page["firstItemStats"]["all"]["all"]
         keystone = stats["popKeystone"][0][0]
         perks, _, (primary_style, sub_style, _) = stats["popRunes"][str(keystone)][0]
         spell1, spell2 = stats["sSpells"][0][0]
         games = int(page["patchStats"]["all"])
-        chosen = _chosen_items(stats)
-        core, boots = chosen["Core"][0], chosen["Bottes"][0]
-        path, path_games = _read_path([(stats, games)], core)
-        sequence = _boots_sequence([stats], boots[0])
-        rank = None if sequence is None else _boots_rank(sequence, boots[0], len(core))
+        ranked = _ranked_sets(page)
+        item_set, tab, tab_games = ranked[0]
+        _, path_games, boots = _set_blocks(tab, tab_games)
         return Build(
             primary_style=int(primary_style),
             sub_style=int(sub_style),
             perks=tuple(int(perk) for perk in perks),
             shards=tuple(int(shard) for shard in stats["popStat"]),
-            item_blocks=_item_blocks(stats, chosen, path=path, boots_rank=rank),
+            item_blocks=item_set.blocks,
             spells=(int(spell1), int(spell2)),
             games=games,
             path_games=path_games,
             skills=_top_skills(stats),
-            boots=_boots_of(stats, boots),
+            boots=boots,
+            item_sets=tuple(item for item, _, _ in ranked),
         )
     except (KeyError, IndexError, TypeError, ValueError):
         return None
@@ -515,29 +575,6 @@ def _significant(
     return _best_option(category, chosen, shares, duel_shares, ceiling, duel_games)
 
 
-def _matchup_items(general: dict, duel: dict, duel_games: int) -> List[Substitution]:
-    """Items que le duel sur-représente significativement, du plus significatif au moins.
-
-    Chaque item est testé seul : ``popularItems`` donne la part des parties
-    où il est acheté, pas un choix exclusif. Un item non publié en général est
-    majoré par le moins acheté des items publiés.
-    """
-    general_items = general["firstItemStats"]["all"]["all"].get("popularItems") or []
-    shares = {_option(raw): share for raw, share in general_items}
-    if not shares:
-        return []
-    ceiling = max(min(shares.values()), 1.0 / int(general["patchStats"]["all"]))
-    found = []
-    for raw, share in duel["firstItemStats"]["all"]["all"].get("popularItems") or []:
-        item = _option(raw)
-        p0 = shares.get(item, ceiling)
-        p_value = binomial_tail(duel_games, p0, round(share * duel_games))
-        if p_value < draft_config.LOADOUT_MATCHUP_ALPHA:
-            sub = Substitution("Situationnels", (), item, share, p0, item in shares, duel_games)
-            found.append((p_value, sub))
-    return [sub for _, sub in sorted(found, key=lambda pair: pair[0])]
-
-
 def _rune_table(page: dict) -> Dict[int, Tuple[int, int, str]]:
     """Rune -> (arbre, rangée, nom) ; la rangée 0 est celle des keystones."""
     trees = (page.get("runes") or {}).get("subStyle") or {}
@@ -613,7 +650,7 @@ def _rune_substitutions(
 
 
 def adapt_to_matchup(general: dict, duel: dict) -> Optional[Tuple[Build, List[Substitution]]]:
-    """Build générale, avec les substitutions significatives du duel (§3.2.1)."""
+    """Build générale : sets classés au duel (SPEC-60), runes, sorts et compétences affinés (§3.2.1)."""
     build = pick_build(general)
     if build is None:
         return None
@@ -627,17 +664,8 @@ def adapt_to_matchup(general: dict, duel: dict) -> Optional[Tuple[Build, List[Su
             )
             if sub is not None
         ]
-        # SPEC-56 : un core du duel trop peu joué ne remplace pas celui de la page générale.
-        substitutions = [
-            sub
-            for sub in substitutions
-            if sub.category != "Core"
-            or round(sub.duel_share * sub.duel_games) >= draft_config.LOADOUT_CORE_MIN_GAMES
-        ]
         if all(sub.category != "Keystone" for sub in substitutions):
             substitutions = _rune_substitutions(build, general, duel, duel_games) + substitutions
-        general_stats = general["firstItemStats"]["all"]["all"]
-        chosen = _chosen_items(general_stats)
         table = _rune_table(general)
         runes = _rune_choices(build.perks, build.primary_style, table) if table else {}
         for sub in substitutions:
@@ -660,43 +688,21 @@ def adapt_to_matchup(general: dict, duel: dict) -> Optional[Tuple[Build, List[Su
                     sub_style=table[runes[SECONDARY][0]][0],
                     perks=tuple(sorted(sum(runes.values(), (keystone,)))),
                 )
-            else:
-                chosen[sub.category] = (sub.new, sub.duel_share)
         skill_sub = _skill_substitution(build, general, duel, duel_games)
         if skill_sub is not None:
             substitutions.append(skill_sub[0])
             build = replace(build, skills=skill_sub[1])
-        matchup = _matchup_items(general, duel, duel_games)
-        # SPEC-31 : le core final (peut-être celui du duel) a son chemin lu sur la page
-        # générale, sinon sur celle du duel ; un item du duel n'entre en tête que s'il suit le core.
-        core = chosen["Core"][0]
-        duel_stats = duel["firstItemStats"]["all"]["all"]
-        pages = [(general_stats, int(general["patchStats"]["all"])), (duel_stats, duel_games)]
-        path, path_games = _read_path(pages, core)
-        in_path, in_cores = set(), set()
-        for stats, games in pages:
-            in_path.update(item for item, _, _ in _core_path(stats, games, core, False) or [])
-            in_cores.update(_other_core_items(stats, core))
-        if path is None:
-            in_path = {sub.new[0] for sub in matchup}  # repli : l'ancien calcul les promeut tous
-        followers = tuple(sub.new[0] for sub in matchup if sub.new[0] in in_path)
-        elsewhere = tuple(
-            sub.new[0] for sub in matchup if sub.new[0] not in in_path and sub.new[0] in in_cores
+        ranked = _ranked_sets(general, duel)
+        item_set, tab, tab_games = ranked[0]
+        _, path_games, boots = _set_blocks(tab, tab_games)
+        build = replace(
+            build,
+            item_blocks=item_set.blocks,
+            path_games=path_games,
+            boots=boots,
+            item_sets=tuple(item for item, _, _ in ranked),
         )
-        # SPEC-56 : le rang des bottes retenues se lit sur le duel s'il le publie, sinon en général.
-        boots = chosen["Bottes"][0]
-        sequence = _boots_sequence([duel_stats, general_stats], boots[0])
-        rank = None if sequence is None else _boots_rank(sequence, boots[0], len(core))
-        blocks = _item_blocks(general_stats, chosen, followers, path, elsewhere, rank)
-        # Seuls ceux qui atterrissent dans le set le changent (pas un item du core).
-        placed = dict(blocks)
-        for sub in matchup:
-            if sub.new[0] in followers and sub.new[0] in placed["Situationnels"]:
-                substitutions.append(sub)
-            elif sub.new[0] in elsewhere and sub.new[0] in placed["Autres cores"]:
-                substitutions.append(replace(sub, category="Autres cores"))
-        build = replace(build, path_games=path_games, boots=_boots_of(general_stats, boots))
-        return replace(build, item_blocks=blocks), substitutions
+        return build, substitutions
     except (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError):
         return None
 
