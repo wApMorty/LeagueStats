@@ -4,6 +4,10 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+### 🐛 Fix
+
+- **Sets « LS » complets** : le bloc « Situationnels » de chaque set ne gardait que les suites du core lues dans l'onglet de sa build ; un onglet peu joué (Thornmail, lu sur les 40 parties du duel contre Nasus) le laissait vide. Il est maintenant complété par les objets les plus joués de l'onglet, puis de la page générale, jusqu'à 8 : contre Nasus, Thornmail est suivi de Frozen Heart, Randuin's Omen, Kaenic Rookern, Jak'Sho…
+
 ## [9.0.0] - 2026-11-29
 
 Chaque partie et chaque prédiction portent leur compte, et la maîtrise se lit pour le compte joué. L'accueil devient un écran Résultats. Un écran Plans de jeu donne la fiche de chaque champion et de chaque matchup, avec des indices de lane mesurés et le duel des one-tricks. Au lock-in, le shop reçoit trois builds OneTricks classées par leur avantage au duel.

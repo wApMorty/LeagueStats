@@ -253,14 +253,26 @@ def _boots_of(stats: dict, chosen: Tuple[int, ...]) -> Tuple[int, ...]:
     return tuple(dict.fromkeys((*chosen, *published)))
 
 
-def _set_blocks(stats: dict, games: int) -> Tuple[tuple, int, Tuple[int, ...]]:
+def _popular(stats: Optional[dict]) -> List[int]:
+    """Items de ``popularItems``, du plus au moins joué ; [] si absent ou illisible."""
+    try:
+        ranked = sorted(stats.get("popularItems") or [], key=lambda entry: -float(entry[1]))
+        return [item for option, _ in ranked for item in _option(option)]
+    except (AttributeError, IndexError, TypeError, ValueError):
+        return []
+
+
+def _set_blocks(
+    stats: dict, games: int, fallback: Optional[dict] = None
+) -> Tuple[tuple, int, Tuple[int, ...]]:
     """Blocs d'un set (Départ, Core, Situationnels), parties du core et bottes, lus sur un onglet.
 
     ``stats`` : onglet (ou ALL), ``games`` : ses parties. Départ, core et bottes sont les
     premières options de ``startingItems``, ``popCore`` et ``boots``. Les pourcentages des
     titres sont internes à l'onglet (part ÷ ``playrate``, 1 pour ALL). Les bottes vont à leur
     rang d'achat (``_boots_rank``), après le core à défaut. « Situationnels » = suites du core
-    (``_read_path``), repli sur les items les plus joués ; sans doublon hors départ, plafonné à
+    (``_read_path``), complétées par les items les plus joués de l'onglet puis de ``fallback``
+    (onglet ALL de la page générale) ; sans doublon hors départ, plafonné à
     ``LOADOUT_SITUATIONAL_ITEMS``.
     """
     playrate = float(stats.get("playrate", 1.0))
@@ -271,12 +283,8 @@ def _set_blocks(stats: dict, games: int) -> Tuple[tuple, int, Tuple[int, ...]]:
     rank = len(core) if sequence is None else _boots_rank(sequence, boots[0], len(core))
     core_with_boots = core[:rank] + boots + core[rank:]
     path, path_games = _read_path([(stats, games)], core)
-    if path is None:
-        situational = [
-            item for option, _ in stats.get("popularItems") or [] for item in _option(option)
-        ]
-    else:
-        situational = [item for item, _, _ in path]
+    suites = [] if path is None else [item for item, _, _ in path]
+    situational = [*suites, *_popular(stats), *_popular(fallback)]
     seen = set(start)
     blocks = [(f"Départ ({start_share / playrate:.0%})", start)]
     sections = [
@@ -333,6 +341,7 @@ def _ranked_sets(
             stats = general["firstItemStats"]["all"]["all"]
             first = _option(stats["popCore"][0][0])[0]
             return [(ItemSet(first, _set_blocks(stats, games)[0], 1.0, None, None), stats, games)]
+        general_all = general["firstItemStats"]["all"].get("all")
         gen_rates = _playrates(gen_tabs)
         ceiling = max(min(min(gen_rates.values()), 1 - sum(gen_rates.values())), 1 / games)
     except (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError):
@@ -367,7 +376,7 @@ def _ranked_sets(
                 stats, stats_games, share = gen_tabs[item], games, gen_rates[item]
             else:
                 stats, stats_games, share = duel_tabs[item], duel_games, duel_rates[item]
-            blocks = _set_blocks(stats, stats_games)[0]
+            blocks = _set_blocks(stats, stats_games, general_all)[0]
         except (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError):
             continue
         item_set = ItemSet(item, blocks, share, ratio, picked_games)

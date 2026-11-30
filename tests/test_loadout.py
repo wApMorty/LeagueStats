@@ -70,7 +70,7 @@ class TestPickBuild:
                 item_blocks=(
                     ("Départ (94%)", (1086, 2003, 2003, 3340)),
                     ("Core (57%, bottes 78%)", (2523, 3085, 3006)),  # sans séquence : après le core
-                    ("Situationnels", (3031, 3036, 3033, 3026, 3072)),
+                    ("Situationnels", (3031, 3036, 3033, 3026, 3072, 3032, 3046, 6672)),
                 ),
                 spells=(21, 4),
                 games=500,
@@ -112,15 +112,16 @@ def chosen_core(page):
 
 
 class TestSituationalsFollowTheCore:
-    """SPEC-31 : « Situationnels » = suites du core choisi (popPath), « Autres cores » = le reste."""
+    """SPEC-31 : « Situationnels » commence par les suites du core choisi (popPath)."""
 
     @pytest.mark.parametrize("name", PAGES)
-    def test_every_situational_is_in_the_core_path(self, name):
+    def test_situationals_start_with_the_core_path(self, name):
         page = load(name)
         build = pick_build(page)
         path = _core_path(page["firstItemStats"]["all"]["all"], build.games, chosen_core(page))
         blocks = dict(build.item_blocks)
-        assert set(blocks["Situationnels"]) <= {item for item, _, _ in path}
+        suites = [item for item, _, _ in path][: draft_config.LOADOUT_SITUATIONAL_ITEMS]
+        assert blocks["Situationnels"][: len(suites)] == tuple(suites)
         assert build.path_games > 0
         listed = [
             item
