@@ -1,0 +1,87 @@
+# ADR-005 — Réécrire LeagueStats Coach en Rust, en parallèle de la version Python
+
+**Date** : 2026-12-07
+**Statut** : Accepté (@pj35)
+
+## Contexte
+
+Version 9.0.0 : 47 000 lignes Python dans `src/`, 51 000 dans `tests/`. @pj35 veut une base Rust qui
+serve de référence de bonnes pratiques et rende l'application plus fluide. Le périmètre est complet :
+scraping, modèle `winprob`, Live Coach, Client LeagueStats.
+
+Faits qui orientent le choix :
+
+- Gel des fonctionnalités pendant la migration : la version Python devient un oracle stable.
+- Le modèle `winprob` est en Python pur (`math`, `statistics`), sans numpy ni sklearn.
+- Les matchups Lolalytics s'affichent dans un carrousel virtualisé et chargé au défilement
+  (`src/parser.py`) : un navigateur est nécessaire, sauf si les données viennent d'un appel réseau
+  réutilisable directement.
+- Seul le Client LeagueStats (`src/client`) est encore utilisé ; les menus console (`src/ui`) ne le sont plus.
+- La fluidité n'a jamais été mesurée. Seule trace : draft de 6 à 28,7 s (`TODO.md`, SPEC-28).
+
+## Options étudiées
+
+| Option | Pour | Contre |
+|---|---|---|
+| A. Remplacement progressif via PyO3 | Application utilisable à chaque étape, tests Python réutilisés | Deux toolchains, couche FFI jetable, contraint le Rust à la forme du Python |
+| **B. Réécriture parallèle** | Rust idiomatique dès le départ, gain mesuré composant par composant | Banc de parité à construire ; rien n'est utilisé en vrai avant la bascule du client |
+| C. Big-bang | Simple sur le papier | Aucun point de contrôle |
+
+## Décision
+
+**Option B, sans rien hériter de Python** : un workspace Cargo `rust/` avec son propre schéma et sa
+propre base. La version Python ne sert que d'oracle de parité, puis disparaît.
+
+Seule exception : les données personnelles de @pj35, qu'aucun scrape ne recrée (pools et préférences
+JSON, historique de parties, prédictions, objectifs de coaching, rangs), sont importées une fois dans la
+base Rust à la bascule.
+
+### Stack
+
+| Besoin | Choix | Pourquoi |
+|---|---|---|
+| Application | **Tauri v2** | Multi-fenêtres (client + overlay `winprob`), IPC typé, notifications, packaging |
+| Front | **Leptos** (WASM) | Tout en Rust : les types de `ls-domain` servent au front sans génération de code |
+| Base | **`sqlx`** (SQLite) | SQL vérifié à la compilation, migrations intégrées ; schéma repensé, sans Alembic |
+| Scraping | **`chromiumoxide`** headless (CDP) pour Lolalytics, `reqwest` pour le reste | Pas de chromedriver ; si le spike trouve l'appel réseau du carrousel, `reqwest` seul |
+| HTML | `scraper` | — |
+| LCU | `reqwest` + `tokio-tungstenite`, certificat Riot épinglé via `rustls` | — |
+| Erreurs / logs | `thiserror` (bibliothèques), `anyhow` (binaires), `tracing` | — |
+| Tests | `cargo test`, `insta` (instantanés), `proptest` sur le modèle | — |
+| Qualité | `rustfmt`, `clippy -D warnings`, `cargo deny` | — |
+
+### Crates
+
+`ls-domain` (types, constantes de réglage), `ls-db`, `ls-scrape`, `ls-model` (analysis, winprob,
+coaching), `ls-draft`, `ls-lcu`, `ls-ui` (Leptos), `ls-app` (Tauri). Dépendances vers le bas
+uniquement ; `ls-domain` ne dépend de rien d'interne.
+
+### Banc de parité
+
+Un script Python gelé rejoue des fixtures (base de test, drafts enregistrées de @pj35) et écrit les
+sorties en JSON. Un convertisseur, outil de test uniquement, construit la base Rust équivalente aux
+fixtures. Les tests Rust comparent : égalité stricte pour les entiers et les classements, tolérance 1e-9
+pour les flottants. Un écart est soit un bug Rust, soit un bug Python documenté et corrigé côté Rust seulement.
+
+### Phases (une spec chacune)
+
+| Phase | Contenu |
+|---|---|
+| 0 | Mesures de référence (draft, démarrage, scrape), spike scraping (appel réseau du carrousel ou headless), squelette du workspace, CI, banc de parité, règles Rust dans `CLAUDE.md` |
+| 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles (inventaire exact des tables) |
+| 2 | `ls-scrape` : pipeline complet vers la base Rust ; parité sur les données d'un même patch |
+| 3 | `ls-model` : analysis, winprob, coaching |
+| 4 | `ls-draft` : moteur de draft, recommandations, loadout |
+| 5 | `ls-lcu` : client LCU, boucle du Live Coach ; parité sur événements enregistrés |
+| 6 | `ls-ui` + `ls-app` : écrans du Client LeagueStats, overlay |
+| 7 | Bascule : import définitif des données personnelles, exécutable, suppression de `src/`, `tests/`, Alembic, docs et règles réécrites |
+
+## Conséquences
+
+- Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
+- Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.
+- Le gain de fluidité est chiffré à chaque phase contre les mesures de la phase 0.
+- Un bug Python trouvé pendant la migration n'est corrigé en Python que s'il gêne l'usage ; sinon il est
+  consigné et corrigé côté Rust.
+- Les règles de `CLAUDE.md` propres à Python reçoivent leur équivalent Rust en phase 0 ; elles cohabitent
+  jusqu'à la phase 7.
