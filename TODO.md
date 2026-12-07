@@ -79,6 +79,38 @@ au duel ÷ part générale ; variantes du set et affinage des objets au duel ret
 | 303 | `loadout_lcu.py` (trois sets) et `loadout_import.py` (rapport) ; tests ; modèle principal (boucle de draft) | 3 | 302 | ✅ |
 | 304 | Clôture : CHANGELOG, statuts, recette en draft réelle à @pj35 | 1 | 303 | ⬜ (CHANGELOG et statuts faits ; recette en draft réelle à @pj35) |
 
+## Migration Rust ([ADR-005](docs/adr/ADR-005-migration-rust.md))
+
+Réécriture complète en parallèle de la version Python, gelée pendant toute la migration : aucune
+fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
+
+| Phase | Contenu | Spec | État |
+|---|---|---|---|
+| 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟡 |
+| 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | — | ⬜ |
+| 2 | `ls-scrape` : pipeline complet | — | ⬜ |
+| 3 | `ls-model` : analysis, winprob, coaching | — | ⬜ |
+| 4 | `ls-draft` : moteur de draft, recommandations, loadout | — | ⬜ |
+| 5 | `ls-lcu` : client LCU, boucle du Live Coach | — | ⬜ |
+| 6 | `ls-ui` + `ls-app` : Client LeagueStats en Leptos et Tauri | — | ⬜ |
+| 7 | Bascule : import des données, exécutable, suppression du Python | — | ⬜ |
+
+### SPEC-61 — Phase 0 : socle, banc de parité, spike scraping, mesures de référence
+
+[Spec](docs/specs/SPEC-61-migration-rust-phase-0.md). Arbitrages à valider : taille de l'extrait, OS des
+tests en CI, sonde témoin.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 305 | Workspace `rust/` : 9 crates, toolchain, lints, `deny.toml`, `xtask layers` | 3 | — | ⬜ |
+| 306 | CI `rust.yml` (lint ubuntu, test windows) | 2 | 305 | ⬜ |
+| 307 | Règles : `.claude/rules/rust.md`, section Rust de `CLAUDE.md`, hook `rustfmt` | 2 | 305 | ⬜ |
+| 308 | Extrait de parité anonymisé et son test ; lancé par @pj35 | 3 | — | ⬜ |
+| 309 | Banc : `dump.py`, `ls-parity`, sonde témoin `champion_names` | 5 | 305, 308 | ⬜ |
+| 310 | Spike `spike-lolalytics`, lancé par @pj35 ; verdict | 5 | 305, 309 | ⬜ |
+| 311 | `baseline.py`, mesures de @pj35, `docs/migration/BASELINE.md` | 2 | — | ⬜ |
+| 312 | Clôture : statuts, ADR-005, `TODO.md`, index | 2 | 306, 307, 310, 311 | ⬜ |
+
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
 | # | Chantier | Pts | Sortie | État |
