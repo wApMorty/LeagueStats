@@ -40,6 +40,8 @@ base Rust à la bascule.
 
 Windows et Linux (décision de @pj35, 2026-12-07) : tout crate compile et passe ses tests sur les deux, en
 CI comme en local.
+Sous Linux, LoL ne tourne pas (anti-triche Vanguard) : le pipeline de scraping y tourne en headless et le
+Client LeagueStats y démarre et sert tous ses écrans hors partie, sans client LoL connecté.
 
 ### Stack
 
