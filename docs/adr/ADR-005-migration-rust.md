@@ -36,6 +36,11 @@ Seule exception : les données personnelles de @pj35, qu'aucun scrape ne recrée
 JSON, historique de parties, prédictions, objectifs de coaching, rangs), sont importées une fois dans la
 base Rust à la bascule.
 
+### Plateformes
+
+Windows et Linux (décision de @pj35, 2026-12-07) : tout crate compile et passe ses tests sur les deux, en
+CI comme en local.
+
 ### Stack
 
 | Besoin | Choix | Pourquoi |

@@ -1,6 +1,6 @@
 # SPEC-61 — Migration Rust, phase 0 : socle, banc de parité, spike scraping, mesures de référence
 
-**Statut** : 🟡 Rédigée le 2026-12-07, arbitrages « à valider » en §2.
+**Statut** : 🟡 Rédigée le 2026-12-07, arbitrages validés par @pj35 le 2026-12-07 (§2).
 
 **Origine** : @pj35, 2026-12-07 — phase 0 de l'[ADR-005](../adr/ADR-005-migration-rust.md) : « mesures de
 référence, spike scraping, squelette du workspace, CI, banc de parité, règles Rust ».
@@ -46,9 +46,9 @@ scraping sans navigateur, et une référence chiffrée de la fluidité actuelle.
 | Données du banc de parité | **Validé (@pj35, 2026-12-07)** : extrait réel anonymisé de `data/db.db`, commité. Liste blanche de tables et de colonnes, aucun `puuid` |
 | Lieu du spike scraping | **Validé (@pj35, 2026-12-07)** : binaire Rust écrit par Claude, lancé par @pj35 sur son PC, rapport collé dans la session |
 | CI | **Validé (@pj35, 2026-12-07)** : workflow `rust.yml` séparé ; la dette mypy/bandit de `ci.yml` reste jusqu'à la phase 7 |
-| Taille de l'extrait | **À valider** : la patch courante entière si `parity.db` fait 20 Mo ou moins ; au-delà, uniquement les champions des pools et tous leurs matchups et synergies |
-| OS des tests Rust en CI | **À valider** : `cargo test` sur `windows-latest` (cible réelle, Tauri et WebView2 viendront) ; `fmt`, `clippy` et `deny` sur `ubuntu-latest` (plus rapide) |
-| Sonde témoin du banc | **À valider** : `src/champion_name_normalization.py` (144 lignes, 3 fonctions pures) porté dans `ls-domain`, pour éprouver la chaîne de bout en bout avant la phase 1 |
+| Taille de l'extrait | **Validé (@pj35, 2026-12-07)** : la patch courante entière si `parity.db` fait 20 Mo ou moins ; au-delà, uniquement les champions des pools et tous leurs matchups et synergies |
+| Plateformes | **Validé (@pj35, 2026-12-07)** : tout le code Rust compile et passe ses tests sous Windows **et** Linux. `cargo test` en matrice `windows-latest` + `ubuntu-latest` ; `fmt`, `clippy` et `deny` sur `ubuntu-latest` |
+| Sonde témoin du banc | **Validé (@pj35, 2026-12-07)** : `src/champion_name_normalization.py` (144 lignes, 3 fonctions pures) porté dans `ls-domain`, pour éprouver la chaîne de bout en bout avant la phase 1 |
 
 ## 3. Approches considérées
 
@@ -101,8 +101,7 @@ rust/
 
 Déclenché sur `push` et `pull_request` avec `paths: ["rust/**", "tests/fixtures/parity/**",
 ".github/workflows/rust.yml"]`. Jobs : `lint` (ubuntu : `cargo fmt --check`, `cargo clippy --workspace
---all-targets -- -D warnings`, `cargo deny check`, `cargo xtask layers`) et `test` (windows :
-`cargo test --workspace`). Cache `Swatinem/rust-cache`. `ci.yml` n'est pas modifié.
+--all-targets -- -D warnings`, `cargo deny check`, `cargo xtask layers`) et `test` (matrice `windows-latest`, `ubuntu-latest` : `cargo test --workspace`, `fail-fast: false`). Cache `Swatinem/rust-cache`. `ci.yml` n'est pas modifié.
 
 ### 4.3 Règles Rust
 
@@ -114,7 +113,9 @@ Déclenché sur `push` et `pull_request` avec `paths: ["rust/**", "tests/fixture
   - SQL par les macros `sqlx::query!` seulement (phase 1) ;
   - tests hermétiques (`tempfile`, jamais `data/` ni `logs/`) ;
   - régression : `tests/regression.rs` du crate, rouge avant le correctif, vert après ;
-  - boucle du Live Coach best-effort (aucune erreur ne remonte).
+  - boucle du Live Coach best-effort (aucune erreur ne remonte) ;
+  - portabilité Windows et Linux : chemins par `std::path` et le crate `directories`, jamais de séparateur
+    en dur ; tout `#[cfg(windows)]` a son pendant `#[cfg(unix)]` et un test qui tourne sur les deux.
 - `CLAUDE.md` : section « Rust » avec les commandes (`cargo test --workspace`, `cargo clippy …`,
   `cargo xtask layers`) et un renvoi à la règle. Les règles Python restent jusqu'à la phase 7.
 - `.claude/hooks/rustfmt_fmt.py` : sur le modèle de `black_fmt.py`, lance `rustfmt --edition 2024` sur un
@@ -176,7 +177,7 @@ Déclenché sur `push` et `pull_request` avec `paths: ["rust/**", "tests/fixture
 | # | Tâche | Pts | Dépend de |
 |---|---|---|---|
 | 305 | Workspace `rust/` : 9 crates, `rust-toolchain.toml`, `rustfmt.toml`, lints, `deny.toml` ; `xtask layers` et son test (arête interdite → échec) | 3 | — |
-| 306 | CI `.github/workflows/rust.yml` (lint ubuntu, test windows) | 2 | 305 |
+| 306 | CI `.github/workflows/rust.yml` (lint ubuntu, test en matrice windows + ubuntu) | 2 | 305 |
 | 307 | Règles : `.claude/rules/rust.md`, section Rust de `CLAUDE.md`, hook `rustfmt_fmt.py` | 2 | 305 |
 | 308 | `scripts/parity/extract_fixture.py` et son test ; extrait lancé par @pj35, commité après relecture | 3 | — |
 | 309 | Banc : `dump.py`, crate `ls-parity`, sonde témoin `champion_names` portée dans `ls-domain` | 5 | 305, 308 |
@@ -190,7 +191,7 @@ Déclenché sur `push` et `pull_request` avec `paths: ["rust/**", "tests/fixture
    `cargo test --workspace` passent.
 2. `cargo deny check` passe.
 3. `cargo xtask layers` passe ; son test prouve qu'une arête `ls-domain → ls-db` le fait échouer.
-4. `rust.yml` est vert sur la PR de la phase ; `ci.yml` est inchangé (`git diff master -- .github/workflows/ci.yml` vide).
+4. `rust.yml` est vert sur la PR de la phase, job `test` vert sous Windows et sous Linux ; `ci.yml` est inchangé (`git diff master -- .github/workflows/ci.yml` vide).
 5. `python -m pytest tests/test_parity_extract.py -v` passe.
 6. `sqlite3 tests/fixtures/parity/parity.db "SELECT name FROM pragma_table_list"` ne liste que la liste
    blanche ; aucune colonne `puuid` (`SELECT * FROM pragma_table_info(t)` sur chaque table).
@@ -206,7 +207,7 @@ Déclenché sur `push` et `pull_request` avec `paths: ["rust/**", "tests/fixture
     rien de visible pour l'utilisateur.
 
 **Vérification de bout en bout** : `cd rust && cargo xtask layers && cargo test --workspace` sur le PC de
-@pj35. Puis `spike-lolalytics --champion malphite --lane top --compare ../tests/fixtures/parity/parity.db`,
+@pj35 (Windows) et dans l'environnement cloud (Linux). Puis `spike-lolalytics --champion malphite --lane top --compare ../tests/fixtures/parity/parity.db`,
 dont le rapport retrouve les matchups de Malphite top présents en base.
 
 ## 7. Hors périmètre

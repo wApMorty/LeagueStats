@@ -97,13 +97,13 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 
 ### SPEC-61 — Phase 0 : socle, banc de parité, spike scraping, mesures de référence
 
-[Spec](docs/specs/SPEC-61-migration-rust-phase-0.md). Arbitrages à valider : taille de l'extrait, OS des
-tests en CI, sonde témoin.
+[Spec](docs/specs/SPEC-61-migration-rust-phase-0.md). Arbitrages validés par @pj35 le 2026-12-07 ;
+code Rust portable Windows et Linux.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
 | 305 | Workspace `rust/` : 9 crates, toolchain, lints, `deny.toml`, `xtask layers` | 3 | — | ⬜ |
-| 306 | CI `rust.yml` (lint ubuntu, test windows) | 2 | 305 | ⬜ |
+| 306 | CI `rust.yml` (lint ubuntu, test en matrice windows + ubuntu) | 2 | 305 | ⬜ |
 | 307 | Règles : `.claude/rules/rust.md`, section Rust de `CLAUDE.md`, hook `rustfmt` | 2 | 305 | ⬜ |
 | 308 | Extrait de parité anonymisé et son test ; lancé par @pj35 | 3 | — | ⬜ |
 | 309 | Banc : `dump.py`, `ls-parity`, sonde témoin `champion_names` | 5 | 305, 308 | ⬜ |
