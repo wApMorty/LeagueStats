@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO pool_champions (pool_id, position, champion_id) VALUES (1, 'x', 1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "1f651911e1fd62297aef7c89d46d8312b6d9651fcf1abecdd7d362eea2fe5299"
+}

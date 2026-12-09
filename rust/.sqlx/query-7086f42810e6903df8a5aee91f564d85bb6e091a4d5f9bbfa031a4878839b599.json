@@ -1,0 +1,98 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT name, force, duel, other, synergy, mastery, search AS \"search: bool\" FROM strategies ORDER BY name",
+  "describe": {
+    "columns": [
+      {
+        "name": "name",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "strategies",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "force",
+        "ordinal": 1,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "strategies",
+            "name": "force"
+          }
+        }
+      },
+      {
+        "name": "duel",
+        "ordinal": 2,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "strategies",
+            "name": "duel"
+          }
+        }
+      },
+      {
+        "name": "other",
+        "ordinal": 3,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "strategies",
+            "name": "other"
+          }
+        }
+      },
+      {
+        "name": "synergy",
+        "ordinal": 4,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "strategies",
+            "name": "synergy"
+          }
+        }
+      },
+      {
+        "name": "mastery",
+        "ordinal": 5,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "strategies",
+            "name": "mastery"
+          }
+        }
+      },
+      {
+        "name": "search: bool",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "strategies",
+            "name": "search"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7086f42810e6903df8a5aee91f564d85bb6e091a4d5f9bbfa031a4878839b599"
+}

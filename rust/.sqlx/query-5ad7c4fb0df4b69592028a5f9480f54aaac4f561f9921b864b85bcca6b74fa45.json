@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT role, champion_id FROM pool_exclusions ORDER BY role, champion_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "role",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pool_exclusions",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "champion_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_exclusions",
+            "name": "champion_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "5ad7c4fb0df4b69592028a5f9480f54aaac4f561f9921b864b85bcca6b74fa45"
+}

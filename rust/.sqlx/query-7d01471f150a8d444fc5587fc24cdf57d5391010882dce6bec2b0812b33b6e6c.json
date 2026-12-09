@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT role, champion_id, data_version_ms FROM pool_swipes ORDER BY role, champion_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "role",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pool_swipes",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "champion_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_swipes",
+            "name": "champion_id"
+          }
+        }
+      },
+      {
+        "name": "data_version_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_swipes",
+            "name": "data_version_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7d01471f150a8d444fc5587fc24cdf57d5391010882dce6bec2b0812b33b6e6c"
+}

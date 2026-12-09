@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO pool_swipes (role, champion_id, data_version_ms) VALUES ('top', 1, 'x')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "02f5e613cd4cf156cc2ff2872aff8b4138f1732ec8c337905728271b15e40997"
+}

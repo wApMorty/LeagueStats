@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT role, pool_id FROM role_pools ORDER BY role",
+  "describe": {
+    "columns": [
+      {
+        "name": "role",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "role_pools",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "pool_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "role_pools",
+            "name": "pool_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "31a45f97dd6e6e837edf5d5ff373a9c33387f82cf6223ea43e120198ba6f4b44"
+}

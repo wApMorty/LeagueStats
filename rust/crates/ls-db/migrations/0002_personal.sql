@@ -141,3 +141,69 @@ CREATE TABLE game_plans (
     updated_ms   INTEGER NOT NULL,
     UNIQUE (champion_id, role, opponent_id)
 ) STRICT;
+
+-- Réglages : pools de champions, préférences, stratégies, exclusions, swipes, artefacts du modèle
+-- (SPEC-62 §4.3). Aucune clé étrangère vers `champions`.
+
+CREATE TABLE pools (
+    id          INTEGER PRIMARY KEY,
+    name        TEXT NOT NULL UNIQUE,
+    role        TEXT CHECK (role IN ('top', 'jungle', 'middle', 'bottom', 'support')),
+    description TEXT
+) STRICT;
+
+CREATE TABLE pool_champions (
+    pool_id     INTEGER NOT NULL REFERENCES pools(id) ON DELETE CASCADE,
+    position    INTEGER NOT NULL,
+    champion_id INTEGER NOT NULL,
+    PRIMARY KEY (pool_id, position),
+    UNIQUE (pool_id, champion_id)
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE settings (
+    id                 INTEGER PRIMARY KEY CHECK (id = 1),
+    auto_hover         INTEGER CHECK (auto_hover IN (0, 1)),
+    auto_accept_queue  INTEGER CHECK (auto_accept_queue IN (0, 1)),
+    auto_ban_hover     INTEGER CHECK (auto_ban_hover IN (0, 1)),
+    active_pool_id     INTEGER REFERENCES pools(id) ON DELETE SET NULL,
+    motion             TEXT,
+    active_strategy    TEXT,
+    meta_role          TEXT CHECK (meta_role IN ('top', 'jungle', 'middle', 'bottom', 'support')),
+    scrape_tier        TEXT
+) STRICT;
+
+CREATE TABLE role_pools (
+    role     TEXT PRIMARY KEY CHECK (role IN ('top', 'jungle', 'middle', 'bottom', 'support')),
+    pool_id  INTEGER NOT NULL REFERENCES pools(id) ON DELETE CASCADE
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE strategies (
+    name     TEXT PRIMARY KEY,
+    force    REAL NOT NULL,
+    duel     REAL NOT NULL,
+    other    REAL NOT NULL,
+    synergy  REAL NOT NULL,
+    mastery  REAL NOT NULL,
+    search   INTEGER NOT NULL CHECK (search IN (0, 1))
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE pool_exclusions (
+    role         TEXT NOT NULL CHECK (role IN ('top', 'jungle', 'middle', 'bottom', 'support')),
+    champion_id  INTEGER NOT NULL,
+    PRIMARY KEY (role, champion_id)
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE pool_swipes (
+    role             TEXT NOT NULL CHECK (role IN ('top', 'jungle', 'middle', 'bottom', 'support')),
+    champion_id      INTEGER NOT NULL,
+    data_version_ms  INTEGER NOT NULL,
+    PRIMARY KEY (role, champion_id)
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE model_artifacts (
+    name        TEXT NOT NULL CHECK (name IN ('winprob', 'calibration')),
+    version     TEXT NOT NULL,
+    content     TEXT NOT NULL CHECK (json_valid(content)),
+    created_ms  INTEGER NOT NULL,
+    PRIMARY KEY (name, version)
+) STRICT, WITHOUT ROWID;

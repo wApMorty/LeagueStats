@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO settings (id, active_pool_id) VALUES (1, 'x')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "732ebe9e06ce354178d792dfeb0321d3e16a8a52b997b09be08202acc1057a9a"
+}

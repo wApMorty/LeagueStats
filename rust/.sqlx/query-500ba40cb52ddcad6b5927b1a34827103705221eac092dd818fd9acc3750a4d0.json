@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO strategies (name, force, duel, other, synergy, mastery, search) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "500ba40cb52ddcad6b5927b1a34827103705221eac092dd818fd9acc3750a4d0"
+}

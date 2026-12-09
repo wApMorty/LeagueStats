@@ -1,0 +1,122 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, auto_hover AS \"auto_hover: bool\", auto_accept_queue AS \"auto_accept_queue: bool\", auto_ban_hover AS \"auto_ban_hover: bool\", active_pool_id, motion, active_strategy, meta_role, scrape_tier FROM settings",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "auto_hover: bool",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "auto_hover"
+          }
+        }
+      },
+      {
+        "name": "auto_accept_queue: bool",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "auto_accept_queue"
+          }
+        }
+      },
+      {
+        "name": "auto_ban_hover: bool",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "auto_ban_hover"
+          }
+        }
+      },
+      {
+        "name": "active_pool_id",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "active_pool_id"
+          }
+        }
+      },
+      {
+        "name": "motion",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "motion"
+          }
+        }
+      },
+      {
+        "name": "active_strategy",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "active_strategy"
+          }
+        }
+      },
+      {
+        "name": "meta_role",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "meta_role"
+          }
+        }
+      },
+      {
+        "name": "scrape_tier",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "scrape_tier"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "baf77d93d12ad1066326448aaae07cc64c26d87ac9b7f11fe2f5ffe799459d6c"
+}

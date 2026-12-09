@@ -4,6 +4,7 @@
 #![allow(clippy::unwrap_used)]
 
 use ls_db::Db;
+use ls_db::repo::artifacts::{ArtifactRow, insert_artifacts, list_artifacts};
 use ls_db::repo::coaching::{
     CoachingGoalRow, GameFindingRow, GoalVerdictRow, insert_coaching_goals, insert_game_findings,
     insert_goal_verdicts, list_coaching_goals, list_game_findings, list_goal_verdicts,
@@ -14,6 +15,11 @@ use ls_db::repo::games::{
     list_game_metrics, list_games,
 };
 use ls_db::repo::plans::{GamePlanRow, insert_game_plans, list_game_plans};
+use ls_db::repo::pools::{
+    PoolChampionRow, PoolExclusionRow, PoolRow, PoolSwipeRow, RolePoolRow, insert_pool_champions,
+    insert_pool_exclusions, insert_pool_swipes, insert_pools, insert_role_pools,
+    list_pool_champions, list_pool_exclusions, list_pool_swipes, list_pools, list_role_pools,
+};
 use ls_db::repo::predictions::{
     PredictionPickRow, PredictionRow, insert_prediction_picks, insert_predictions,
     list_prediction_picks, list_predictions,
@@ -23,6 +29,9 @@ use ls_db::repo::reference::{
     ChampionRoleRow, ChampionRow, ChampionScoreRow, MatchupRow, SynergyRow, insert_champion_roles,
     insert_champion_scores, insert_champions, insert_matchups, insert_synergies,
     list_champion_roles, list_champion_scores, list_champions, list_matchups, list_synergies,
+};
+use ls_db::repo::settings::{
+    SettingsRow, StrategyRow, insert_settings, insert_strategies, list_settings, list_strategies,
 };
 
 fn champions() -> Vec<ChampionRow> {
@@ -852,4 +861,361 @@ async fn metriques_impacts_et_plans_aller_retour() {
     assert_eq!(list_game_metrics(&db).await.unwrap(), metriques);
     assert_eq!(list_game_impacts(&db).await.unwrap(), impacts);
     assert_eq!(list_game_plans(&db).await.unwrap(), vec![plan(1)]);
+}
+
+// --- Réglages, pools et artefacts (`0002_personal.sql`) ---
+
+fn pool(id: i64, name: &str, role: Option<&str>) -> PoolRow {
+    PoolRow {
+        id,
+        name: name.into(),
+        role: role.map(Into::into),
+        description: None,
+    }
+}
+
+/// Base en mémoire avec le pool 1 (`GRIND`, top), référencé par les réglages.
+async fn base_pools() -> Db {
+    let db = Db::open_in_memory().await.unwrap();
+    let mut tx = db.begin().await.unwrap();
+    insert_pools(&mut tx, &[pool(1, "GRIND", Some("top"))])
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    db
+}
+
+fn reglages() -> SettingsRow {
+    SettingsRow {
+        id: 1,
+        auto_hover: Some(true),
+        auto_accept_queue: Some(false),
+        auto_ban_hover: None,
+        active_pool_id: Some(1),
+        motion: Some("complet".into()),
+        active_strategy: Some("Arbre".into()),
+        meta_role: Some("top".into()),
+        scrape_tier: Some("emerald_plus".into()),
+    }
+}
+
+#[tokio::test]
+async fn settings_id_2_refuse() {
+    let db = base_pools().await;
+    let mut tx = db.begin().await.unwrap();
+    assert!(
+        insert_settings(
+            &mut tx,
+            &SettingsRow {
+                id: 2,
+                ..reglages()
+            }
+        )
+        .await
+        .is_err()
+    );
+}
+
+#[tokio::test]
+async fn artefact_hors_liste_ou_json_invalide_refuse() {
+    let db = Db::open_in_memory().await.unwrap();
+    let mut tx = db.begin().await.unwrap();
+    let nom_inconnu = ArtifactRow {
+        name: "embeddings".into(),
+        version: "v1".into(),
+        content: "{}".into(),
+        created_ms: 1,
+    };
+    assert!(insert_artifacts(&mut tx, &[nom_inconnu]).await.is_err());
+    let json_invalide = ArtifactRow {
+        name: "winprob".into(),
+        version: "v1".into(),
+        content: "pas du json".into(),
+        created_ms: 1,
+    };
+    assert!(insert_artifacts(&mut tx, &[json_invalide]).await.is_err());
+}
+
+#[tokio::test]
+async fn doublon_pool_champion_refuse() {
+    let db = base_pools().await;
+    let mut tx = db.begin().await.unwrap();
+    insert_pool_champions(
+        &mut tx,
+        &[PoolChampionRow {
+            pool_id: 1,
+            position: 0,
+            champion_id: 7,
+        }],
+    )
+    .await
+    .unwrap();
+    let doublon = PoolChampionRow {
+        pool_id: 1,
+        position: 1,
+        champion_id: 7,
+    };
+    assert!(insert_pool_champions(&mut tx, &[doublon]).await.is_err());
+}
+
+#[tokio::test]
+async fn poste_hors_liste_refuse_dans_pools_et_reglages() {
+    let db = base_pools().await;
+    let mut tx = db.begin().await.unwrap();
+    assert!(
+        insert_pools(&mut tx, &[pool(2, "Mid", Some("mid"))])
+            .await
+            .is_err()
+    );
+    assert!(
+        insert_role_pools(
+            &mut tx,
+            &[RolePoolRow {
+                role: "mid".into(),
+                pool_id: 1,
+            }]
+        )
+        .await
+        .is_err()
+    );
+    assert!(
+        insert_settings(
+            &mut tx,
+            &SettingsRow {
+                meta_role: Some("mid".into()),
+                ..reglages()
+            }
+        )
+        .await
+        .is_err()
+    );
+    assert!(
+        insert_pool_exclusions(
+            &mut tx,
+            &[PoolExclusionRow {
+                role: "mid".into(),
+                champion_id: 4,
+            }]
+        )
+        .await
+        .is_err()
+    );
+    assert!(
+        insert_pool_swipes(
+            &mut tx,
+            &[PoolSwipeRow {
+                role: "mid".into(),
+                champion_id: 5,
+                data_version_ms: 1,
+            }]
+        )
+        .await
+        .is_err()
+    );
+}
+
+#[tokio::test]
+async fn booleens_hors_zero_un_refuses_dans_reglages() {
+    let db = base_pools().await;
+    let reglage = sqlx::query!("INSERT INTO settings (id, auto_hover) VALUES (1, 2)")
+        .execute(db.pool())
+        .await;
+    assert!(reglage.is_err());
+    let strategie = sqlx::query!(
+        "INSERT INTO strategies (name, force, duel, other, synergy, mastery, search) \
+         VALUES ('X', 1.0, 1.0, 1.0, 1.0, 1.0, 2)"
+    )
+    .execute(db.pool())
+    .await;
+    assert!(strategie.is_err());
+}
+
+#[tokio::test]
+async fn pools_aller_retour() {
+    let db = Db::open_in_memory().await.unwrap();
+    let pools = vec![
+        pool(1, "GRIND", Some("top")),
+        PoolRow {
+            description: Some("Sans rôle figé".into()),
+            ..pool(2, "Divers", None)
+        },
+    ];
+    let champions = vec![
+        PoolChampionRow {
+            pool_id: 1,
+            position: 0,
+            champion_id: 1,
+        },
+        PoolChampionRow {
+            pool_id: 1,
+            position: 1,
+            champion_id: 2,
+        },
+        PoolChampionRow {
+            pool_id: 2,
+            position: 0,
+            champion_id: 3,
+        },
+    ];
+    let roles = vec![RolePoolRow {
+        role: "top".into(),
+        pool_id: 1,
+    }];
+    let exclusions = vec![PoolExclusionRow {
+        role: "middle".into(),
+        champion_id: 4,
+    }];
+    let swipes = vec![PoolSwipeRow {
+        role: "top".into(),
+        champion_id: 5,
+        data_version_ms: 1_700_000_000_000,
+    }];
+    let mut tx = db.begin().await.unwrap();
+    insert_pools(&mut tx, &pools).await.unwrap();
+    insert_pool_champions(&mut tx, &champions).await.unwrap();
+    insert_role_pools(&mut tx, &roles).await.unwrap();
+    insert_pool_exclusions(&mut tx, &exclusions).await.unwrap();
+    insert_pool_swipes(&mut tx, &swipes).await.unwrap();
+    tx.commit().await.unwrap();
+
+    assert_eq!(list_pools(&db).await.unwrap(), pools);
+    assert_eq!(list_pool_champions(&db).await.unwrap(), champions);
+    assert_eq!(list_role_pools(&db).await.unwrap(), roles);
+    assert_eq!(list_pool_exclusions(&db).await.unwrap(), exclusions);
+    assert_eq!(list_pool_swipes(&db).await.unwrap(), swipes);
+}
+
+#[tokio::test]
+async fn reglages_et_strategies_aller_retour() {
+    let db = base_pools().await;
+    assert_eq!(list_settings(&db).await.unwrap(), None);
+    let strategies = vec![
+        StrategyRow {
+            name: "PresqueComplet".into(),
+            force: 1.0,
+            duel: 1.0,
+            other: 1.0,
+            synergy: 1.0,
+            mastery: 0.0,
+            search: true,
+        },
+        StrategyRow {
+            name: "WIN LANE".into(),
+            force: 1.0,
+            duel: 3.0,
+            other: 0.25,
+            synergy: 0.0,
+            mastery: 0.0,
+            search: false,
+        },
+    ];
+    let mut tx = db.begin().await.unwrap();
+    insert_settings(&mut tx, &reglages()).await.unwrap();
+    insert_strategies(&mut tx, &strategies).await.unwrap();
+    tx.commit().await.unwrap();
+
+    assert_eq!(list_settings(&db).await.unwrap(), Some(reglages()));
+    assert_eq!(list_strategies(&db).await.unwrap(), strategies);
+}
+
+#[tokio::test]
+async fn artefacts_aller_retour() {
+    let db = Db::open_in_memory().await.unwrap();
+    let lignes = vec![
+        ArtifactRow {
+            name: "calibration".into(),
+            version: "spec43-v1+cal1".into(),
+            content: r#"{"K_MATCHUP": 0.5}"#.into(),
+            created_ms: 1,
+        },
+        ArtifactRow {
+            name: "winprob".into(),
+            version: "2026-11-07".into(),
+            content: "{}".into(),
+            created_ms: 2,
+        },
+    ];
+    let mut tx = db.begin().await.unwrap();
+    insert_artifacts(&mut tx, &lignes).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(list_artifacts(&db).await.unwrap(), lignes);
+}
+
+#[tokio::test]
+async fn type_errone_refuse_dans_chaque_table_reglage_strict() {
+    // Même méthode que `type_errone_refuse_dans_chaque_table_strict` : `STRICT` se vérifie par
+    // le refus d'un texte dans une colonne `INTEGER` ou `REAL`.
+    let db = base_pools().await;
+    let refus = [
+        sqlx::query!("INSERT INTO pools (id, name) VALUES ('x', 'Y')")
+            .execute(db.pool())
+            .await
+            .err()
+            .map(|e| e.to_string()),
+        sqlx::query!(
+            "INSERT INTO pool_champions (pool_id, position, champion_id) VALUES (1, 'x', 1)"
+        )
+        .execute(db.pool())
+        .await
+        .err()
+        .map(|e| e.to_string()),
+        sqlx::query!("INSERT INTO settings (id, active_pool_id) VALUES (1, 'x')")
+            .execute(db.pool())
+            .await
+            .err()
+            .map(|e| e.to_string()),
+        sqlx::query!("INSERT INTO role_pools (role, pool_id) VALUES ('top', 'x')")
+            .execute(db.pool())
+            .await
+            .err()
+            .map(|e| e.to_string()),
+        sqlx::query!(
+            "INSERT INTO strategies (name, force, duel, other, synergy, mastery, search) \
+             VALUES ('X', 'x', 1.0, 1.0, 1.0, 1.0, 1)"
+        )
+        .execute(db.pool())
+        .await
+        .err()
+        .map(|e| e.to_string()),
+        sqlx::query!("INSERT INTO pool_exclusions (role, champion_id) VALUES ('top', 'x')")
+            .execute(db.pool())
+            .await
+            .err()
+            .map(|e| e.to_string()),
+        sqlx::query!(
+            "INSERT INTO pool_swipes (role, champion_id, data_version_ms) VALUES ('top', 1, 'x')"
+        )
+        .execute(db.pool())
+        .await
+        .err()
+        .map(|e| e.to_string()),
+        sqlx::query!(
+            "INSERT INTO model_artifacts (name, version, content, created_ms) \
+             VALUES ('winprob', 'v1', '{}', 'x')"
+        )
+        .execute(db.pool())
+        .await
+        .err()
+        .map(|e| e.to_string()),
+    ];
+    for (table, message) in [
+        "pools",
+        "pool_champions",
+        "settings",
+        "role_pools",
+        "strategies",
+        "pool_exclusions",
+        "pool_swipes",
+        "model_artifacts",
+    ]
+    .into_iter()
+    .zip(refus)
+    {
+        let message = message.unwrap_or_else(|| panic!("{table} accepte un type erroné"));
+        // « cannot store » hors clé `INTEGER PRIMARY KEY`, « datatype mismatch » sur elle.
+        assert!(
+            message.contains("cannot store") || message.contains("datatype mismatch"),
+            "{table} : {message}"
+        );
+    }
 }

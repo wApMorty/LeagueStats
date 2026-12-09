@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO pool_exclusions (role, champion_id) VALUES ('top', 'x')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "2a825bf50abde830c25b2b7d436940fe0f2f0299ffe477dddc6d3d701d1c4f56"
+}

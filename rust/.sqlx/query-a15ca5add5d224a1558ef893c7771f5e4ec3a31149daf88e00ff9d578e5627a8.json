@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO settings (id, auto_hover, auto_accept_queue, auto_ban_hover, active_pool_id, motion, active_strategy, meta_role, scrape_tier) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "a15ca5add5d224a1558ef893c7771f5e4ec3a31149daf88e00ff9d578e5627a8"
+}

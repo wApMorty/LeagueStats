@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT pool_id, position, champion_id FROM pool_champions ORDER BY pool_id, position",
+  "describe": {
+    "columns": [
+      {
+        "name": "pool_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_champions",
+            "name": "pool_id"
+          }
+        }
+      },
+      {
+        "name": "position",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_champions",
+            "name": "position"
+          }
+        }
+      },
+      {
+        "name": "champion_id",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_champions",
+            "name": "champion_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c785ed8060e9afda525a874b887ca21c83008c60902f13ee6f0d698ef7c2bfe4"
+}
