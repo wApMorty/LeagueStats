@@ -1,0 +1,13 @@
+[package]
+name = "ls-scrape"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+ls-domain = { workspace = true }
+ls-db = { workspace = true }

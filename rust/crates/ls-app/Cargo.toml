@@ -1,0 +1,18 @@
+[package]
+name = "ls-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+ls-domain = { workspace = true }
+ls-db = { workspace = true }
+ls-scrape = { workspace = true }
+ls-model = { workspace = true }
+ls-draft = { workspace = true }
+ls-lcu = { workspace = true }
+ls-ui = { workspace = true }
