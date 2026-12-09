@@ -87,6 +87,9 @@ pour les flottants. Un écart est soit un bug Rust, soit un bug Python document�
 
 - Phase 0 livrée le 2026-12-09 (SPEC-61) : workspace, banc de parité, verdict du spike ci-dessus,
   référence chiffrée de la draft dans [BASELINE.md](../migration/BASELINE.md).
+- Phase 1 livrée le 2026-12-09 (SPEC-62) : `ls-db` (24 tables STRICT, migrations `sqlx` hors ligne),
+  importeur `legacy`. Import à blanc de la vraie base sans perte ni avertissement, bruts de parties
+  compressés ×8 par zstd ([IMPORT_DRY_RUN.md](../migration/IMPORT_DRY_RUN.md)).
 
 - Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
 - Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.

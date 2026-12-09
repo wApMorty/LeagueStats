@@ -1,0 +1,70 @@
+# Import à blanc des données personnelles (SPEC-62, tâche 320)
+
+**Date** : 2026-12-09, après le commit `3e7a3b2`. Source : `data/db.db` (125,8 Mo) et les JSON personnels de la racine.
+Commande, lancée par @pj35 depuis `rust/` :
+
+```
+cargo run -p import-legacy -- --db ../data/db.db --json-dir .. --model ../data/winprob_model.json --dry-run
+```
+
+Le fichier `--dry-run` est créé dans un dossier temporaire, puis effacé. La base source est seulement lue.
+
+## Lignes par table
+
+Pour chaque table, le nombre de lignes écrites est égal au nombre de lignes lues.
+
+| Table | Lues | Écrites |
+|---|---:|---:|
+| champions | 173 | 173 |
+| champion_roles | 865 | 865 |
+| matchups | 57 153 | 57 153 |
+| synergies | 49 383 | 49 383 |
+| champion_scores | 508 | 508 |
+| accounts | 3 | 3 |
+| games | 437 | 437 |
+| predictions | 471 | 471 |
+| prediction_picks | 4 710 | 4 710 |
+| rank_snapshots | 725 | 725 |
+| coaching_goals | 34 | 34 |
+| goal_verdicts | 663 | 663 |
+| game_findings | 772 | 772 |
+| game_metrics | 71 675 | 71 675 |
+| game_impacts | 155 792 | 155 792 |
+| game_plans | 51 | 51 |
+| pools | 15 | 15 |
+| pool_champions | 84 | 84 |
+| role_pools | 5 | 5 |
+| pool_exclusions | 137 | 137 |
+| pool_swipes | 12 | 12 |
+| settings | 1 | 1 |
+| strategies | 2 | 2 |
+| model_artifacts | 1 | 1 |
+
+La spec attendait 469 × 10 choix de champions. Le Live Coach a ajouté deux parties à la base le jour même, d'où 471 prédictions et 4 710 choix, toujours 10 par prédiction.
+
+## Messages
+
+L'import n'a émis aucun avertissement (`[ALERTE]`). Il a affiché deux messages `[INFO]` :
+
+- `calibration.json absent` : ce fichier n'existe pas dans `data/`, la version Python n'en a jamais écrit ici. La table `model_artifacts` reçoit donc seulement le modèle `winprob`.
+- `préférences reprises (12)` : `auto_hover`, `auto_accept_queue`, `auto_ban_hover`, `pool_name`, `pools_by_role`, `motion`, `active_strategy`, `strategies`, `pool_swipe`, `pool_exclusions`, `meta_lane`, `scrape_tier`.
+
+Les 15 pools sont tous repris. Aucun rôle de pool n'a été ramené à NULL et aucun doublon n'a été signalé.
+
+## Tailles et durée
+
+| Mesure | Valeur |
+|---|---|
+| Bruts de parties avant compression | 80,2 Mo |
+| Bruts après zstd niveau 3 (`RAW_ZSTD_LEVEL`) | 9,96 Mo, ratio 8,05 |
+| Base Rust produite (`--out`, relancé juste après) | 34,8 Mo |
+| Durée (build `dev`, non optimisé) | 18,4 s |
+
+## Vérification de bout en bout
+
+J'ai relancé l'import vers un fichier (`--out`) quelques minutes plus tard, puis relu ce fichier avec `sqlite3`. Les résultats :
+
+- `accounts` contient 3 lignes.
+- `predictions` contient 472 lignes et `prediction_picks` 4 720, toujours 10 par prédiction. Une partie avait été ajoutée entre-temps.
+- Aucune table ne déroge au mode `STRICT`.
+- `PRAGMA foreign_key_check` ne renvoie rien.
