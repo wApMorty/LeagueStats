@@ -1,6 +1,8 @@
 # SPEC-61 — Migration Rust, phase 0 : socle, banc de parité, spike scraping, mesures de référence
 
-**Statut** : 🟡 Rédigée le 2026-12-07, arbitrages validés par @pj35 le 2026-12-07 (§2).
+**Statut** : 🟠 Implémentée le 2026-12-09 (tâches 305 à 312) ; reste à voir `rust.yml` vert sous Windows et
+Linux au premier push (critère 4). Chronos manuels de §4.7 non pris, clôture sans eux décidée par @pj35 le
+2026-12-09. Rédigée le 2026-12-07, arbitrages validés par @pj35 le 2026-12-07 (§2).
 
 **Origine** : @pj35, 2026-12-07 — phase 0 de l'[ADR-005](../adr/ADR-005-migration-rust.md) : « mesures de
 référence, spike scraping, squelette du workspace, CI, banc de parité, règles Rust ».

@@ -86,7 +86,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 
 | Phase | Contenu | Spec | État |
 |---|---|---|---|
-| 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟡 |
+| 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
 | 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | — | ⬜ |
 | 2 | `ls-scrape` : pipeline complet | — | ⬜ |
 | 3 | `ls-model` : analysis, winprob, coaching | — | ⬜ |
@@ -108,8 +108,8 @@ code Rust portable Windows et Linux.
 | 308 | Extrait de parité anonymisé et son test ; lancé par @pj35 | 3 | — | ✅ 6,4 Mo, patch 14 entière, aucun `puuid` |
 | 309 | Banc : `dump.py`, `ls-parity`, sonde témoin `champion_names` | 5 | 305, 308 | ✅ 178 cas |
 | 310 | Spike `spike-lolalytics`, lancé par @pj35 ; verdict | 5 | 305, 309 | ✅ GET seul (état Qwik), 0,23 s contre 15,3 s |
-| 311 | `baseline.py`, mesures de @pj35, `docs/migration/BASELINE.md` | 2 | — | ⬜ |
-| 312 | Clôture : statuts, ADR-005, `TODO.md`, index | 2 | 306, 307, 310, 311 | ⬜ |
+| 311 | `baseline.py`, mesures de @pj35, `docs/migration/BASELINE.md` | 2 | — | ✅ draft vue : médiane 1,0 s, p90 4,9 s (chronos manuels écartés par @pj35) |
+| 312 | Clôture : statuts, ADR-005, `TODO.md`, index | 2 | 306, 307, 310, 311 | ✅ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 

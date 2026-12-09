@@ -50,7 +50,7 @@ Client LeagueStats y démarre et sert tous ses écrans hors partie, sans client 
 | Application | **Tauri v2** | Multi-fenêtres (client + overlay `winprob`), IPC typé, notifications, packaging |
 | Front | **Leptos** (WASM) | Tout en Rust : les types de `ls-domain` servent au front sans génération de code |
 | Base | **`sqlx`** (SQLite) | SQL vérifié à la compilation, migrations intégrées ; schéma repensé, sans Alembic |
-| Scraping | **`chromiumoxide`** headless (CDP) pour Lolalytics, `reqwest` pour le reste | Pas de chromedriver ; si le spike trouve l'appel réseau du carrousel, `reqwest` seul |
+| Scraping | **`reqwest`** seul : matchups lus dans l'état Qwik du HTML rendu côté serveur ; `chromiumoxide` headless (CDP) en repli | Spike du 2026-12-09 ([SPIKE_LOLALYTICS.md](../migration/SPIKE_LOLALYTICS.md)) : aucun appel XHR, tous les adversaires des 5 postes dans la page, 0,23 s par page contre 15,3 s en headless ; synergies à confirmer en phase 2 |
 | HTML | `scraper` | — |
 | LCU | `reqwest` + `tokio-tungstenite`, certificat Riot épinglé via `rustls` | — |
 | Erreurs / logs | `thiserror` (bibliothèques), `anyhow` (binaires), `tracing` | — |
@@ -84,6 +84,9 @@ pour les flottants. Un écart est soit un bug Rust, soit un bug Python document�
 | 7 | Bascule : import définitif des données personnelles, exécutable, suppression de `src/`, `tests/`, Alembic, docs et règles réécrites |
 
 ## Conséquences
+
+- Phase 0 livrée le 2026-12-09 (SPEC-61) : workspace, banc de parité, verdict du spike ci-dessus,
+  référence chiffrée de la draft dans [BASELINE.md](../migration/BASELINE.md).
 
 - Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
 - Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.
