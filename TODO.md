@@ -132,7 +132,7 @@ telles quelles, JSON personnels en tables, base dans le dossier de données de l
 
 [Spec](docs/specs/SPEC-63-migration-rust-phase-2.md). Arbitrages validés par @pj35 le 2026-12-09 : synergies par
 l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en une transaction, pickrate ≥ 0,5 %,
-4 requêtes en parallèle à 250 ms, binaire `ls-update` avec progression ; seuils du scrape croisé à valider.
+4 requêtes en parallèle à 250 ms, binaire `ls-update` avec progression ; scrape croisé : ≥ 98 % des paires, écart médian de winrate ≤ 0,5 pt.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|

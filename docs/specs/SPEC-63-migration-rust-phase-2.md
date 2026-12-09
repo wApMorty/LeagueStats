@@ -1,7 +1,6 @@
 # SPEC-63 — Migration Rust, phase 2 : `ls-scrape`, scrape Lolalytics par GET vers la base Rust
 
-**Statut** : 🟡 Rédigée le 2026-12-09, arbitrages validés par @pj35 le 2026-12-09 (§2), seuils de la
-comparaison croisée « à valider ».
+**Statut** : 🟡 Rédigée le 2026-12-09, tous les arbitrages validés par @pj35 le 2026-12-09 (§2).
 
 **Origine** : @pj35, 2026-12-09 — phase 2 de l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-scrape` :
 pipeline complet vers la base Rust ; parité sur les données d'un même patch ».
@@ -59,7 +58,7 @@ navigateur, prouvé équivalent au scrape Python sur des données du même jour.
 | Source des synergies | **Validé (@pj35, 2026-12-09)** : API `mega/?ep=build-team`, après une mesure lancée par @pj35 (tâche 321) |
 | Si la mesure échoue | **Validé (@pj35, 2026-12-09)** : repli headless `chromiumoxide` (clic sur l'onglet), tâche 329 conditionnelle ; le reste de la spec ne change pas |
 | Parité | **Validé (@pj35, 2026-12-09)** : sondes sur les fonctions pures Python et pages enregistrées en fixtures, puis scrape Python et Rust le même jour, comparés par un script |
-| Seuils de la comparaison croisée | **À valider** : ≥ 98 % des paires Python (pickrate ≥ 0,5, hors Wukong) présentes côté Rust ; écart absolu médian de winrate ≤ 0,5 pt. Le scrape Python dure ~2 h et Lolalytics se met à jour pendant ce temps |
+| Seuils de la comparaison croisée | **Validé (@pj35, 2026-12-09)** : ≥ 98 % des paires Python (pickrate ≥ 0,5, hors Wukong) présentes côté Rust ; écart absolu médian de winrate ≤ 0,5 pt. Le scrape Python dure ~2 h et Lolalytics se met à jour pendant ce temps |
 | Périmètre du pipeline | **Validé (@pj35, 2026-12-09)** : scrape seul (champions DDragon, postes, matchups, synergies), complétude avant écriture, nouvelles tentatives par requête, table `scrape_runs`. Écriture en une transaction : ni sauvegarde ni verrou. Recalculs en phases 3 et 4 ; pas de notifications ; pas de scrape restreint à un pool |
 | Seuil de pickrate | **Validé (@pj35, 2026-12-09)** : le Rust ne garde que pickrate ≥ 0,5 %, filtre appliqué à chaque poste adverse avant la règle « un adversaire par ligne » ; la parité se compare sur ces lignes |
 | Débit | **Validé (@pj35, 2026-12-09)** : 4 requêtes en parallèle, 250 ms d'attente avant chaque requête |
@@ -286,8 +285,7 @@ pages, matchups, synergies, avertissements, durée. Code de sortie 0 pour `ok` e
 7. `cargo test -p ls-scrape --test parity` passe ; changer une valeur `output` d'un cas `one_per_opponent`
    le fait échouer avec le chemin JSON de l'écart.
 8. `docs/migration/SPIKE_LOLALYTICS.md` a sa section « Synergies (phase 2) » avec verdict.
-9. `docs/migration/SCRAPE_PARITY.md` montre, sur un scrape du même jour, les seuils de §2 tenus (ou leur
-   écart expliqué), l'absence de Wukong côté Python seulement, et la durée des deux scrapes.
+9. `docs/migration/SCRAPE_PARITY.md` montre, sur un scrape du même jour, les seuils de §2 tenus, l'absence de Wukong côté Python seulement, et la durée des deux scrapes.
 10. `git diff master -- src tests/conftest.py` vide ; `python -m pytest tests/ -v` reste vert.
 11. Statut de cette spec, `docs/specs/README.md`, `TODO.md`, ADR-005 et BASELINE.md à jour. Pas d'entrée
     `CHANGELOG.md` : rien de visible pour l'utilisateur.
