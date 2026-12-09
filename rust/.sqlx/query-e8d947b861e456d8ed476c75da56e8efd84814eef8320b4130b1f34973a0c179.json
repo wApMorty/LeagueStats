@@ -1,0 +1,110 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT champion_id, enemy_id, role, winrate, delta1, delta2, pickrate, games FROM matchups ORDER BY champion_id, enemy_id, role",
+  "describe": {
+    "columns": [
+      {
+        "name": "champion_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "champion_id"
+          }
+        }
+      },
+      {
+        "name": "enemy_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "enemy_id"
+          }
+        }
+      },
+      {
+        "name": "role",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "winrate",
+        "ordinal": 3,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "winrate"
+          }
+        }
+      },
+      {
+        "name": "delta1",
+        "ordinal": 4,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "delta1"
+          }
+        }
+      },
+      {
+        "name": "delta2",
+        "ordinal": 5,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "delta2"
+          }
+        }
+      },
+      {
+        "name": "pickrate",
+        "ordinal": 6,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "pickrate"
+          }
+        }
+      },
+      {
+        "name": "games",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "games"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "e8d947b861e456d8ed476c75da56e8efd84814eef8320b4130b1f34973a0c179"
+}

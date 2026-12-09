@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO champion_roles (champion_id, role, share) VALUES (?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "8d3a8f259bef3b2abdbc09827b2be56b2e5578acdde2b79735ba075cf915b44f"
+}

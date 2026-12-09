@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO synergies (champion_id, ally_id, role, winrate, delta1, delta2, pickrate, games)              VALUES (1, 2, 'top', 0.5, 0.0, 0.0, 0.1, 'beaucoup')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "964aa35c2da789f0853e14ec83b8ddac7556fb83b71f9993a3354b5986e3437b"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO champion_scores (champion_id, scope, avg_delta2) VALUES (1, 'all', 'x')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "8c8b7b8a270c6e10232216499b71591cd6c9ac66c25c666c9ced268a6e39d0cf"
+}

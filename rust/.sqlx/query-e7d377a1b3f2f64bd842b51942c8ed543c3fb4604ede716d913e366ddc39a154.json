@@ -1,0 +1,110 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT champion_id, ally_id, role, winrate, delta1, delta2, pickrate, games FROM synergies ORDER BY champion_id, ally_id, role",
+  "describe": {
+    "columns": [
+      {
+        "name": "champion_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "synergies",
+            "name": "champion_id"
+          }
+        }
+      },
+      {
+        "name": "ally_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "synergies",
+            "name": "ally_id"
+          }
+        }
+      },
+      {
+        "name": "role",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "synergies",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "winrate",
+        "ordinal": 3,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "synergies",
+            "name": "winrate"
+          }
+        }
+      },
+      {
+        "name": "delta1",
+        "ordinal": 4,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "synergies",
+            "name": "delta1"
+          }
+        }
+      },
+      {
+        "name": "delta2",
+        "ordinal": 5,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "synergies",
+            "name": "delta2"
+          }
+        }
+      },
+      {
+        "name": "pickrate",
+        "ordinal": 6,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "synergies",
+            "name": "pickrate"
+          }
+        }
+      },
+      {
+        "name": "games",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "synergies",
+            "name": "games"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "e7d377a1b3f2f64bd842b51942c8ed543c3fb4604ede716d913e366ddc39a154"
+}

@@ -1,0 +1,4 @@
+//! Dépôts de la base : une struct de ligne par table, `insert_*` dans une transaction fournie,
+//! `list_*` trié par clé (SPEC-62 §4.4).
+
+pub mod reference;

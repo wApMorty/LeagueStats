@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO champions (id, slug, name) VALUES (9, X'00', 'x')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "18875d7d0ccac6be5966defed016fa7a9e8bffd970e7be6805740912f36fe17f"
+}

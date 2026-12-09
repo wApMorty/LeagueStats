@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO matchups (champion_id, enemy_id, role, winrate, delta1, delta2, pickrate, games)              VALUES (1, 2, 'top', 0.5, 0.0, 0.0, 0.1, 'beaucoup')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "5966cd2d1e80f09309ef5db828683c28ab501e22aff7212b0221f530fcc2b647"
+}

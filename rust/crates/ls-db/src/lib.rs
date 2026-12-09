@@ -4,6 +4,7 @@
 //! (SPEC-62 §4.2).
 
 mod error;
+pub mod repo;
 
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};

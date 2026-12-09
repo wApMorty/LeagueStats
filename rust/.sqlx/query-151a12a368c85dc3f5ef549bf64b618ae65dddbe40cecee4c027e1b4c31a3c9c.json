@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT champion_id, role, share FROM champion_roles ORDER BY champion_id, role",
+  "describe": {
+    "columns": [
+      {
+        "name": "champion_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "champion_roles",
+            "name": "champion_id"
+          }
+        }
+      },
+      {
+        "name": "role",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "champion_roles",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "share",
+        "ordinal": 2,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "champion_roles",
+            "name": "share"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "151a12a368c85dc3f5ef549bf64b618ae65dddbe40cecee4c027e1b4c31a3c9c"
+}
