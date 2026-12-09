@@ -1,0 +1,69 @@
+# Mesures de référence de la version Python (SPEC-61 §4.7)
+
+**Date** : 2026-12-09, commit `215ea5b`, version 9.0.0.
+Les gains de chaque phase Rust se chiffrent contre ces valeurs ([ADR-005](../adr/ADR-005-migration-rust.md)).
+
+## Live Coach : `logs/draft_monitor_ticks.log`
+
+Journal du 2026-10-10 au 2026-12-09, lu par `python scripts/parity/baseline.py` (lecture seule).
+Rappel du format (`src/draft/tick_timer.py`) : un tour n'est journalisé qu'au-delà de 3 s
+(`TICK_SLOW_S`), et seules les étapes de 0,5 s ou plus y figurent. Les médianes ci-dessous sont donc
+celles des tours lents, pas de tous les tours.
+
+### Délai d'affichage de la draft (entrée en champ select → draft vue)
+
+| Drafts | Médiane (s) | p90 (s) | Max (s) |
+|---|---|---|---|
+| 361 | 1.00 | 4.90 | 22.30 |
+
+### Tours lents par phase du client
+
+| Phase | Tours lents |
+|---|---|
+| ChampSelect | 175 |
+| CheckedIntoTournament | 1 |
+| EndOfGame | 490 |
+| GameStart | 15 |
+| InProgress | 418 |
+| Lobby | 298 |
+| Matchmaking | 70 |
+| None | 195 |
+| PreEndOfGame | 185 |
+| ReadyCheck | 8 |
+| WaitingForStats | 156 |
+
+### Étapes des tours lents
+
+| Étape | Apparitions | Médiane (s) | Max (s) |
+|---|---|---|---|
+| analyze | 985 | 4.40 | 52.60 |
+| capture_recent | 712 | 1.40 | 10.10 |
+| champ_select | 5 | 2.60 | 5.00 |
+| crawler_report | 337 | 4.80 | 64.20 |
+| crawler_seed | 640 | 5.50 | 1024.50 |
+| crawler_step | 66 | 5.60 | 166.10 |
+| draft | 170 | 3.50 | 37.90 |
+| impact | 899 | 1.80 | 59.00 |
+| post_game | 1328 | 5.70 | 86.50 |
+| ready_check | 2 | 3.65 | 3.80 |
+| resolve_outcomes | 1144 | 2.00 | 21.20 |
+| scout | 2 | 6.85 | 8.60 |
+| write_lp | 144 | 0.70 | 7.40 |
+
+L'étape `draft` (calcul et requêtes au client mêlés, `docs/RECETTE_2026_11.md` §2) a une médiane de
+3,5 s et un maximum de 37,9 s sur ses tours lents.
+
+## Chronos manuels
+
+Non mesurés : clôture sans eux, décision de @pj35 du 2026-12-09. Le démarrage du Client LeagueStats
+et la durée de `scripts/update_all.py` seront chronométrés quand la phase qui les remplace en aura
+besoin (phase 2 pour le pipeline, phase 6 pour le client). Seule trace existante pour le scrape :
+109 à 163 min (`TODO.md`, 3.5).
+
+## Scraping d'une page (spike, [SPIKE_LOLALYTICS.md](SPIKE_LOLALYTICS.md))
+
+| Méthode | Temps par page de champion |
+|---|---|
+| Python, Firefox + Selenium (délais fixes de 2 s + 2 s, puis défilement) | non chronométré seul ; scrape complet 109 à 163 min (`TODO.md`, 3.5) |
+| Chrome headless, CDP, défilement des 5 lignes | 15,3 s |
+| GET HTTP seul (état Qwik) | 0,23 s |
