@@ -88,7 +88,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 |---|---|---|---|
 | 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
 | 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟠 CI (`sqlx prepare --check`) à confirmer au push |
-| 2 | `ls-scrape` : pipeline complet | — | ⬜ |
+| 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟡 rédigée |
 | 3 | `ls-model` : analysis, winprob, coaching | — | ⬜ |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | — | ⬜ |
 | 5 | `ls-lcu` : client LCU, boucle du Live Coach | — | ⬜ |
@@ -127,6 +127,24 @@ telles quelles, JSON personnels en tables, base dans le dossier de données de l
 | 318 | Importeur des JSON, binaire `import-legacy` | 3 | 317 | ✅ |
 | 319 | Parité du référentiel et du découpage des prédictions | 3 | 317 | ✅ (10 cas `reference_tables`, 469 `predictions_split`) |
 | 320 | Import à blanc sur `data/db.db` par @pj35, `docs/migration/IMPORT_DRY_RUN.md`, clôture | 2 | 318, 319 | ✅ 24 tables lues = écrites, 0 avertissement, bruts zstd ×8,05, 18 s |
+
+### SPEC-63 — Phase 2 : `ls-scrape`, scrape Lolalytics par GET vers la base Rust
+
+[Spec](docs/specs/SPEC-63-migration-rust-phase-2.md). Arbitrages validés par @pj35 le 2026-12-09 : synergies par
+l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en une transaction, pickrate ≥ 0,5 %,
+4 requêtes en parallèle à 250 ms, binaire `ls-update` avec progression ; seuils du scrape croisé à valider.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 321 | Mesure de l'API des coéquipiers et de la page sans `lane` (spike `--team`, lancé par @pj35), fixtures | 3 | — | ⬜ |
+| 322 | Socle : dépendances, constantes, `Source`/`HttpSource` (débit, essais), DDragon | 3 | — | ⬜ |
+| 323 | Décodage Qwik et règles (postes, un adversaire par ligne, complétude), tests | 5 | 321, 322 | ⬜ |
+| 324 | Synergies par l'API `build-team`, tests | 3 | 321, 323 | ⬜ |
+| 325 | Orchestrateur `run`, migration `scrape_runs`, `replace_scraped`, tests de bout en bout | 5 | 323, 324 | ⬜ |
+| 326 | Binaire `ls-update` | 2 | 325 | ⬜ |
+| 327 | Parité : sondes `one_per_opponent`, `select_lanes`, `completeness` | 3 | 323 | ⬜ |
+| 328 | Scrape croisé par @pj35, `SCRAPE_PARITY.md`, clôture | 3 | 326, 327 | ⬜ |
+| 329 | Conditionnelle (si 321 échoue, remplace 324) : synergies en headless | 5 | 321, 323 | ⬜ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
