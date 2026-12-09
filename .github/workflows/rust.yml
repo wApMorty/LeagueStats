@@ -27,7 +27,7 @@ jobs:
   # Toolchain: rustup lit rust/rust-toolchain.toml (1.97.0 + rustfmt, clippy)
   # =========================================================================
   lint:
-    name: Lint (fmt, clippy, deny, layers)
+    name: Lint (fmt, clippy, deny, layers, sqlx)
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -64,6 +64,19 @@ jobs:
 
       - name: Check crate layers (xtask)
         run: cargo xtask layers
+
+      # Cache hors ligne `.sqlx/` à jour avec les requêtes et les migrations (SPEC-62 §4.2).
+      - name: Install sqlx-cli
+        uses: taiki-e/install-action@v2
+        with:
+          tool: sqlx-cli@0.9.1
+
+      - name: Check sqlx offline cache
+        env:
+          DATABASE_URL: sqlite:${{ runner.temp }}/sqlx.db
+        run: |
+          sqlx database setup --source crates/ls-db/migrations
+          cargo sqlx prepare --workspace --check -- --all-targets
 
   # =========================================================================
   # JOB 2: TESTS (Windows + Linux)

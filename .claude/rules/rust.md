@@ -11,7 +11,14 @@ Workspace `rust/` de la migration ([ADR-005](../../docs/adr/ADR-005-migration-ru
 - Erreurs : `thiserror` dans les bibliothèques, `anyhow` dans les binaires (`xtask`, `tools/*`, `ls-app`).
 - Pas d'`unwrap`/`expect` hors tests (`clippy::unwrap_used = deny` ; `#[allow(clippy::unwrap_used)]` sur le module `#[cfg(test)]`).
 - Logs par `tracing` ; sorties console sans emoji, mêmes préfixes que le Python : `[OK]`, `[ALERTE]`, `[INFO]`, `[ERREUR]`, `[DATA]`.
-- SQL par les macros `sqlx::query!` seulement (à partir de la phase 1), jamais de `format!` dans une requête.
+- SQL par les macros `sqlx::query!` seulement (à partir de la phase 1), jamais de `format!` dans une requête. Seule exception : `ls-db/src/legacy/`, qui lit la base Python (schéma hors des migrations) par `sqlx::query_as` à l'exécution, avec des chaînes `&'static str` paramétrées.
+- Cache hors ligne `rust/.sqlx/` commité (`SQLX_OFFLINE=true` dans `rust/.cargo/config.toml`) : à régénérer après tout ajout ou changement de requête ou de migration, depuis `rust/`, avec `sqlx-cli` 0.9.1 :
+  ```bash
+  export DATABASE_URL=sqlite:$TEMP/sqlx-lsc.db   # base jetable, jamais data/
+  sqlx database reset -y --source crates/ls-db/migrations
+  cargo sqlx prepare --workspace -- --all-targets
+  ```
+  La CI (`rust.yml`, job `lint`) rejoue `cargo sqlx prepare --workspace --check -- --all-targets`.
 - Couches : `cargo xtask layers` fait foi ; `ls-domain` ne dépend d'aucun crate interne, `ls-parity` seulement en dev-dependency.
 - Tests hermétiques : `tempfile`, jamais `data/` ni `logs/`, ni vrai client League of Legends.
 - Parité : un comportement porté du Python a sa sonde dans `scripts/parity/dump.py` et ses cas dans `tests/fixtures/parity/cases/<sonde>/` ; un écart est un bug Rust, ou un bug Python documenté et corrigé côté Rust seulement.

@@ -1,3 +1,7 @@
 //! Types du domaine et constantes de réglage (`ls-domain::config`). Ne dépend d'aucun crate interne.
 
 pub mod champion_name;
+pub mod config;
+pub mod role;
+
+pub use role::{ChampionId, Role, UnknownRole};

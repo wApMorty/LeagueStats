@@ -7,6 +7,14 @@ allow = [
     "Apache-2.0",
     "Unicode-3.0",
     "Zlib",
+    # SPEC-62 : `zstd`, `zstd-safe`, `zstd-sys` (compression des bruts), licences BSD permissives.
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+]
+# SPEC-62 §2 : `option-ext` (tiré par `directories`) est sous MPL-2.0, utilisé sans modification.
+# Seule exception de licence (critère 2).
+exceptions = [
+    { crate = "option-ext", allow = ["MPL-2.0"] },
 ]
 
 [bans]

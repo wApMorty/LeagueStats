@@ -10,3 +10,16 @@ workspace = true
 
 [dependencies]
 ls-domain = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+directories = { workspace = true }
+zstd = { workspace = true }
+jiff = { workspace = true }
+
+[dev-dependencies]
+ls-parity = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }

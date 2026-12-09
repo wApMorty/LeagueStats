@@ -1,2 +1,7 @@
 [alias]
 xtask = "run --package xtask --"
+
+# Requêtes `sqlx::query!` vérifiées contre le cache `rust/.sqlx/` commité : aucune base requise pour
+# compiler (SPEC-62 §4.2). `cargo sqlx prepare` pose lui-même `SQLX_OFFLINE=false`.
+[env]
+SQLX_OFFLINE = "true"
