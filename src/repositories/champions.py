@@ -11,6 +11,10 @@ from typing import Dict
 
 import requests
 
+from ..champion_name_normalization import (
+    denormalize_champion_name_from_url,
+    normalize_champion_name_for_url,
+)
 from ..constants import CHAMPIONS_LIST
 
 
@@ -42,13 +46,15 @@ class ChampionsRepository:
             print(f"The error '{e}' occurred")
 
     def get_champion_id(self, champion: str) -> int:
-        """Get champion ID by name (for backward compatibility)."""
+        """Get champion ID by name, or by its LoLalytics URL segment (`wukong` -> `MonkeyKing`)."""
         cursor = self.db.connection.cursor()
         try:
-            cursor.execute("SELECT id FROM champions WHERE name = ? COLLATE NOCASE", (champion,))
-            # No commit needed for SELECT queries!
-            result = cursor.fetchone()
-            return result[0] if result else None
+            for name in (champion, denormalize_champion_name_from_url(champion)):
+                cursor.execute("SELECT id FROM champions WHERE name = ? COLLATE NOCASE", (name,))
+                result = cursor.fetchone()
+                if result:
+                    return result[0]
+            return None
         except Error as e:
             print(f"The error '{e}' occurred")
             return None
@@ -267,6 +273,8 @@ class ChampionsRepository:
                 cache[name] = champ_id
                 # Add lowercase version for flexible matching
                 cache[name.lower()] = champ_id
+                # Add the LoLalytics URL segment the scraper reads ("wukong" for MonkeyKing)
+                cache[normalize_champion_name_for_url(name)] = champ_id
 
             return cache
         except Exception as e:

@@ -7,6 +7,7 @@ All notable changes to LeagueStats Coach will be documented in this file.
 ### 🐛 Fix
 
 - **Sets « LS » complets** : le bloc « Situationnels » de chaque set ne gardait que les suites du core lues dans l'onglet de sa build ; un onglet peu joué (Thornmail, lu sur les 40 parties du duel contre Nasus) le laissait vide. Il est maintenant complété par les objets les plus joués de l'onglet, puis de la page générale, jusqu'à 8 : contre Nasus, Thornmail est suivi de Frozen Heart, Randuin's Omen, Kaenic Rookern, Jak'Sho…
+- **Wukong enfin dans les données** : le scrape lit chaque adversaire et chaque allié sous son segment d'URL Lolalytics (`wukong`), alors que la base nomme ce champion `MonkeyKing`. Aucun matchup ni aucune synergie avec Wukong n'était donc enregistré, et le draft n'avait rien sur lui. Le segment est maintenant résolu. Les données arrivent au prochain `python scripts/update_all.py`.
 
 ## [9.0.0] - 2026-11-29
 
