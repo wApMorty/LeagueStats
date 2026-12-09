@@ -1,0 +1,137 @@
+{
+ "input": {
+  "part": "rows",
+  "table": "champions"
+ },
+ "output": {
+  "count": 173,
+  "first": [
+   {
+    "id": 1,
+    "name": "Annie",
+    "slug": "Annie",
+    "title": "the Dark Child"
+   },
+   {
+    "id": 2,
+    "name": "Olaf",
+    "slug": "Olaf",
+    "title": "the Berserker"
+   },
+   {
+    "id": 3,
+    "name": "Galio",
+    "slug": "Galio",
+    "title": "the Colossus"
+   },
+   {
+    "id": 4,
+    "name": "TwistedFate",
+    "slug": "TwistedFate",
+    "title": "the Card Master"
+   },
+   {
+    "id": 5,
+    "name": "XinZhao",
+    "slug": "XinZhao",
+    "title": "the Seneschal of Demacia"
+   },
+   {
+    "id": 6,
+    "name": "Urgot",
+    "slug": "Urgot",
+    "title": "the Dreadnought"
+   },
+   {
+    "id": 7,
+    "name": "Leblanc",
+    "slug": "Leblanc",
+    "title": "the Deceiver"
+   },
+   {
+    "id": 8,
+    "name": "Vladimir",
+    "slug": "Vladimir",
+    "title": "the Crimson Reaper"
+   },
+   {
+    "id": 9,
+    "name": "Fiddlesticks",
+    "slug": "Fiddlesticks",
+    "title": "the Ancient Fear"
+   },
+   {
+    "id": 10,
+    "name": "Kayle",
+    "slug": "Kayle",
+    "title": "the Righteous"
+   }
+  ],
+  "last": [
+   {
+    "id": 887,
+    "name": "Gwen",
+    "slug": "Gwen",
+    "title": "The Hallowed Seamstress"
+   },
+   {
+    "id": 888,
+    "name": "Renata",
+    "slug": "Renata",
+    "title": "the Chem-Baroness"
+   },
+   {
+    "id": 893,
+    "name": "Aurora",
+    "slug": "Aurora",
+    "title": "the Witch Between Worlds"
+   },
+   {
+    "id": 895,
+    "name": "Nilah",
+    "slug": "Nilah",
+    "title": "the Joy Unbound"
+   },
+   {
+    "id": 897,
+    "name": "KSante",
+    "slug": "KSante",
+    "title": "the Pride of Nazumah"
+   },
+   {
+    "id": 901,
+    "name": "Smolder",
+    "slug": "Smolder",
+    "title": "the Fiery Fledgling"
+   },
+   {
+    "id": 902,
+    "name": "Milio",
+    "slug": "Milio",
+    "title": "The Gentle Flame"
+   },
+   {
+    "id": 904,
+    "name": "Zaahen",
+    "slug": "Zaahen",
+    "title": "The Unsundered"
+   },
+   {
+    "id": 910,
+    "name": "Hwei",
+    "slug": "Hwei",
+    "title": "the Visionary"
+   },
+   {
+    "id": 950,
+    "name": "Naafiri",
+    "slug": "Naafiri",
+    "title": "the Hound of a Hundred Bites"
+   }
+  ]
+ },
+ "probe": "reference_tables",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

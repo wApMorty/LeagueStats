@@ -1,0 +1,55 @@
+{
+ "input": {
+  "part": "sums",
+  "table": "matchups"
+ },
+ "output": {
+  "count": 57153,
+  "groups": {
+   "bottom": {
+    "count": 7686,
+    "delta1": 32702.55,
+    "delta2": -146.13,
+    "games": 20889170,
+    "pickrate": 17453.75,
+    "winrate": 400867.79
+   },
+   "jungle": {
+    "count": 12115,
+    "delta1": 43172.56,
+    "delta2": -100.24000000000001,
+    "games": 20803995,
+    "pickrate": 28091.53,
+    "winrate": 625066.74
+   },
+   "middle": {
+    "count": 12633,
+    "delta1": 44649.29,
+    "delta2": -242.70000000000002,
+    "games": 20056291,
+    "pickrate": 28681.04,
+    "winrate": 651285.55
+   },
+   "support": {
+    "count": 10226,
+    "delta1": 28739.88,
+    "delta2": 156.60999999999999,
+    "games": 19880968,
+    "pickrate": 23537.54,
+    "winrate": 521451.1
+   },
+   "top": {
+    "count": 14493,
+    "delta1": 47395.36,
+    "delta2": -695.71,
+    "games": 20270534,
+    "pickrate": 33685.72,
+    "winrate": 743653.43
+   }
+  }
+ },
+ "probe": "reference_tables",
+ "tolerance": {
+  "float_abs": 1e-06
+ }
+}

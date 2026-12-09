@@ -1,0 +1,217 @@
+{
+ "input": {
+  "part": "rows",
+  "table": "synergies"
+ },
+ "output": {
+  "count": 49383,
+  "first": [
+   {
+    "ally_id": 2,
+    "champion_id": 1,
+    "delta1": 0.94,
+    "delta2": 0.05,
+    "games": 1160,
+    "pickrate": 1.72,
+    "role": "middle",
+    "winrate": 53.53
+   },
+   {
+    "ally_id": 2,
+    "champion_id": 1,
+    "delta1": 3.72,
+    "delta2": 3.72,
+    "games": 148,
+    "pickrate": 1.67,
+    "role": "support",
+    "winrate": 55.41
+   },
+   {
+    "ally_id": 3,
+    "champion_id": 1,
+    "delta1": 0.92,
+    "delta2": -0.61,
+    "games": 360,
+    "pickrate": 0.53,
+    "role": "middle",
+    "winrate": 54.17
+   },
+   {
+    "ally_id": 3,
+    "champion_id": 1,
+    "delta1": 0.9,
+    "delta2": 0.99,
+    "games": 219,
+    "pickrate": 2.48,
+    "role": "support",
+    "winrate": 52.51
+   },
+   {
+    "ally_id": 4,
+    "champion_id": 1,
+    "delta1": -4.98,
+    "delta2": -5.21,
+    "games": 247,
+    "pickrate": 2.79,
+    "role": "support",
+    "winrate": 46.96
+   },
+   {
+    "ally_id": 5,
+    "champion_id": 1,
+    "delta1": 2.06,
+    "delta2": 0.89,
+    "games": 974,
+    "pickrate": 1.44,
+    "role": "middle",
+    "winrate": 54.93
+   },
+   {
+    "ally_id": 5,
+    "champion_id": 1,
+    "delta1": 9.64,
+    "delta2": 9.36,
+    "games": 112,
+    "pickrate": 1.27,
+    "role": "support",
+    "winrate": 61.61
+   },
+   {
+    "ally_id": 6,
+    "champion_id": 1,
+    "delta1": 0.1,
+    "delta2": -1.23,
+    "games": 832,
+    "pickrate": 1.23,
+    "role": "middle",
+    "winrate": 53.13
+   },
+   {
+    "ally_id": 6,
+    "champion_id": 1,
+    "delta1": -1.63,
+    "delta2": -2.06,
+    "games": 99,
+    "pickrate": 1.12,
+    "role": "support",
+    "winrate": 50.51
+   },
+   {
+    "ally_id": 7,
+    "champion_id": 1,
+    "delta1": 3.28,
+    "delta2": 2.75,
+    "games": 227,
+    "pickrate": 0.34,
+    "role": "middle",
+    "winrate": 55.51
+   }
+  ],
+  "last": [
+   {
+    "ally_id": 901,
+    "champion_id": 950,
+    "delta1": 0.99,
+    "delta2": -0.22,
+    "games": 230,
+    "pickrate": 2.58,
+    "role": "top",
+    "winrate": 53.91
+   },
+   {
+    "ally_id": 902,
+    "champion_id": 950,
+    "delta1": -1.16,
+    "delta2": -1.43,
+    "games": 3528,
+    "pickrate": 2.67,
+    "role": "jungle",
+    "winrate": 50.82
+   },
+   {
+    "ally_id": 902,
+    "champion_id": 950,
+    "delta1": 2.4,
+    "delta2": 1.8,
+    "games": 640,
+    "pickrate": 2.83,
+    "role": "middle",
+    "winrate": 54.69
+   },
+   {
+    "ally_id": 902,
+    "champion_id": 950,
+    "delta1": -4.69,
+    "delta2": -5.27,
+    "games": 250,
+    "pickrate": 2.81,
+    "role": "top",
+    "winrate": 47.6
+   },
+   {
+    "ally_id": 904,
+    "champion_id": 950,
+    "delta1": -2.33,
+    "delta2": -2.84,
+    "games": 2091,
+    "pickrate": 1.58,
+    "role": "jungle",
+    "winrate": 49.88
+   },
+   {
+    "ally_id": 904,
+    "champion_id": 950,
+    "delta1": 1.42,
+    "delta2": 0.59,
+    "games": 304,
+    "pickrate": 1.35,
+    "role": "middle",
+    "winrate": 53.95
+   },
+   {
+    "ally_id": 904,
+    "champion_id": 950,
+    "delta1": 13.36,
+    "delta2": 11.77,
+    "games": 57,
+    "pickrate": 0.64,
+    "role": "top",
+    "winrate": 66.67
+   },
+   {
+    "ally_id": 910,
+    "champion_id": 950,
+    "delta1": 0.07,
+    "delta2": -0.57,
+    "games": 2324,
+    "pickrate": 1.76,
+    "role": "jungle",
+    "winrate": 52.41
+   },
+   {
+    "ally_id": 910,
+    "champion_id": 950,
+    "delta1": 6.01,
+    "delta2": 4.18,
+    "games": 183,
+    "pickrate": 0.81,
+    "role": "middle",
+    "winrate": 59.56
+   },
+   {
+    "ally_id": 910,
+    "champion_id": 950,
+    "delta1": 3.92,
+    "delta2": 2.97,
+    "games": 175,
+    "pickrate": 1.97,
+    "role": "top",
+    "winrate": 56.57
+   }
+  ]
+ },
+ "probe": "reference_tables",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

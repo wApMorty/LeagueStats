@@ -1,0 +1,35 @@
+{
+ "input": {
+  "part": "sums",
+  "table": "champion_roles"
+ },
+ "output": {
+  "count": 865,
+  "groups": {
+   "bottom": {
+    "count": 173,
+    "share": 2626.4
+   },
+   "jungle": {
+    "count": 173,
+    "share": 3956.7000000000003
+   },
+   "middle": {
+    "count": 173,
+    "share": 3282.7
+   },
+   "support": {
+    "count": 173,
+    "share": 3372.2
+   },
+   "top": {
+    "count": 173,
+    "share": 4059.9
+   }
+  }
+ },
+ "probe": "reference_tables",
+ "tolerance": {
+  "float_abs": 1e-06
+ }
+}

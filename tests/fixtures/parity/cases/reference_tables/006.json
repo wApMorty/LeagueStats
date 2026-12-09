@@ -1,0 +1,55 @@
+{
+ "input": {
+  "part": "sums",
+  "table": "synergies"
+ },
+ "output": {
+  "count": 49383,
+  "groups": {
+   "bottom": {
+    "count": 6829,
+    "delta1": 2485.41,
+    "delta2": -851.35,
+    "games": 17159959,
+    "pickrate": 14595.07,
+    "winrate": 358891.56
+   },
+   "jungle": {
+    "count": 10124,
+    "delta1": 1613.76,
+    "delta2": -425.05,
+    "games": 18100785,
+    "pickrate": 24480.64,
+    "winrate": 527045.11
+   },
+   "middle": {
+    "count": 11476,
+    "delta1": 1684.14,
+    "delta2": -835.28,
+    "games": 18250465,
+    "pickrate": 26043.96,
+    "winrate": 597507.06
+   },
+   "support": {
+    "count": 8655,
+    "delta1": -1872.47,
+    "delta2": -522.4,
+    "games": 16847914,
+    "pickrate": 19828.51,
+    "winrate": 444210.29
+   },
+   "top": {
+    "count": 12299,
+    "delta1": 666.88,
+    "delta2": -670.13,
+    "games": 17629885,
+    "pickrate": 29400.24,
+    "winrate": 637828.03
+   }
+  }
+ },
+ "probe": "reference_tables",
+ "tolerance": {
+  "float_abs": 1e-06
+ }
+}

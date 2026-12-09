@@ -1,0 +1,34 @@
+{
+ "input": {
+  "ally": "202,412,234,13,23",
+  "enemy": "114,117,15,8,876",
+  "lanes": "bottom,support,jungle,middle,top"
+ },
+ "output": {
+  "ally": [
+   202,
+   412,
+   234,
+   13,
+   23
+  ],
+  "enemy": [
+   114,
+   117,
+   15,
+   8,
+   876
+  ],
+  "roles": [
+   "bottom",
+   "support",
+   "jungle",
+   "middle",
+   "top"
+  ]
+ },
+ "probe": "predictions_split",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "input": {
+  "part": "rows",
+  "table": "champion_roles"
+ },
+ "output": {
+  "count": 865,
+  "first": [
+   {
+    "champion_id": 1,
+    "role": "bottom",
+    "share": 1.4
+   },
+   {
+    "champion_id": 1,
+    "role": "jungle",
+    "share": 0.1
+   },
+   {
+    "champion_id": 1,
+    "role": "middle",
+    "share": 82.9
+   },
+   {
+    "champion_id": 1,
+    "role": "support",
+    "share": 10.8
+   },
+   {
+    "champion_id": 1,
+    "role": "top",
+    "share": 4.8
+   },
+   {
+    "champion_id": 2,
+    "role": "bottom",
+    "share": 1.5
+   },
+   {
+    "champion_id": 2,
+    "role": "jungle",
+    "share": 9.2
+   },
+   {
+    "champion_id": 2,
+    "role": "middle",
+    "share": 1.8
+   },
+   {
+    "champion_id": 2,
+    "role": "support",
+    "share": 0.2
+   },
+   {
+    "champion_id": 2,
+    "role": "top",
+    "share": 87.3
+   }
+  ],
+  "last": [
+   {
+    "champion_id": 910,
+    "role": "bottom",
+    "share": 16.0
+   },
+   {
+    "champion_id": 910,
+    "role": "jungle",
+    "share": 0.0
+   },
+   {
+    "champion_id": 910,
+    "role": "middle",
+    "share": 70.2
+   },
+   {
+    "champion_id": 910,
+    "role": "support",
+    "share": 11.7
+   },
+   {
+    "champion_id": 910,
+    "role": "top",
+    "share": 2.1
+   },
+   {
+    "champion_id": 950,
+    "role": "bottom",
+    "share": 0.7
+   },
+   {
+    "champion_id": 950,
+    "role": "jungle",
+    "share": 79.8
+   },
+   {
+    "champion_id": 950,
+    "role": "middle",
+    "share": 13.6
+   },
+   {
+    "champion_id": 950,
+    "role": "support",
+    "share": 0.5
+   },
+   {
+    "champion_id": 950,
+    "role": "top",
+    "share": 5.4
+   }
+  ]
+ },
+ "probe": "reference_tables",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
