@@ -1,0 +1,18 @@
+[package]
+name = "spike-lolalytics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+ls-domain = { workspace = true }
+chromiumoxide = "0.9"
+futures = "0.3"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
