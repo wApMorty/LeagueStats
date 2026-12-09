@@ -87,7 +87,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | Phase | Contenu | Spec | État |
 |---|---|---|---|
 | 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
-| 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟡 Rédigée |
+| 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟠 Import à blanc à faire par @pj35 |
 | 2 | `ls-scrape` : pipeline complet | — | ⬜ |
 | 3 | `ls-model` : analysis, winprob, coaching | — | ⬜ |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | — | ⬜ |
@@ -126,7 +126,7 @@ telles quelles, JSON personnels en tables, base dans le dossier de données de l
 | 317 | Importeur `legacy` des tables SQL, `legacy_schema.sql`, tests synthétiques | 5 | 314, 316 | ✅ |
 | 318 | Importeur des JSON, binaire `import-legacy` | 3 | 317 | ✅ |
 | 319 | Parité du référentiel et du découpage des prédictions | 3 | 317 | ✅ (10 cas `reference_tables`, 469 `predictions_split`) |
-| 320 | Import à blanc sur `data/db.db` par @pj35, `docs/migration/IMPORT_DRY_RUN.md`, clôture | 2 | 318, 319 | ⬜ |
+| 320 | Import à blanc sur `data/db.db` par @pj35, `docs/migration/IMPORT_DRY_RUN.md`, clôture | 2 | 318, 319 | ⬜ (import à blanc à lancer par @pj35) |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 

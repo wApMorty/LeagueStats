@@ -1,6 +1,10 @@
 # SPEC-62 — Migration Rust, phase 1 : `ls-db`, schéma repensé, dépôts, importeur des données personnelles
 
-**Statut** : 🟡 Rédigée le 2026-12-09, arbitrages validés par @pj35 le 2026-12-09 (§2).
+**Statut** : 🟠 Implémentée le 2026-12-09 (tâches 313 à 319), arbitrages validés par @pj35 le 2026-12-09
+(§2) ; reste l'import à blanc sur `data/db.db` par @pj35 et la clôture (tâche 320). Écarts : `chrono`
+(non maintenu selon `cargo deny`) remplacé par `jiff` ; licences BSD-2/3-Clause de `zstd` ajoutées à la
+liste blanche ; rôles de pool `mid`/`adc` ramenés à `middle`/`bottom` comme `src/pool_manager.py` ;
+parité des prédictions sur la fonction de découpage (`parity.db` n'a pas les colonnes personnelles).
 
 **Origine** : @pj35, 2026-12-09 — phase 1 de l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-db` :
 schéma, migrations `sqlx`, dépôts, importeur des données personnelles (inventaire exact des tables) ».
