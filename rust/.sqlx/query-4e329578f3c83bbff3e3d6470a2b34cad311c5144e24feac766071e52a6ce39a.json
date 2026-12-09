@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT game_id, metric, polarity, z, reference, rank FROM game_findings ORDER BY game_id, metric",
+  "describe": {
+    "columns": [
+      {
+        "name": "game_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_findings",
+            "name": "game_id"
+          }
+        }
+      },
+      {
+        "name": "metric",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_findings",
+            "name": "metric"
+          }
+        }
+      },
+      {
+        "name": "polarity",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_findings",
+            "name": "polarity"
+          }
+        }
+      },
+      {
+        "name": "z",
+        "ordinal": 3,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_findings",
+            "name": "z"
+          }
+        }
+      },
+      {
+        "name": "reference",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_findings",
+            "name": "reference"
+          }
+        }
+      },
+      {
+        "name": "rank",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_findings",
+            "name": "rank"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "4e329578f3c83bbff3e3d6470a2b34cad311c5144e24feac766071e52a6ce39a"
+}

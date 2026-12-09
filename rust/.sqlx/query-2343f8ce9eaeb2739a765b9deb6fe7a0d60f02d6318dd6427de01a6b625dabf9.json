@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO game_findings (game_id, metric, polarity, z, reference, rank) VALUES (?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "2343f8ce9eaeb2739a765b9deb6fe7a0d60f02d6318dd6427de01a6b625dabf9"
+}

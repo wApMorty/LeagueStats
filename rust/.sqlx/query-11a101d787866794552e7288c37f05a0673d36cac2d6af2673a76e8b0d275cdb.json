@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT prediction_id, side, slot, champion_id, role FROM prediction_picks ORDER BY prediction_id, side, slot",
+  "describe": {
+    "columns": [
+      {
+        "name": "prediction_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "prediction_picks",
+            "name": "prediction_id"
+          }
+        }
+      },
+      {
+        "name": "side",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "prediction_picks",
+            "name": "side"
+          }
+        }
+      },
+      {
+        "name": "slot",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "prediction_picks",
+            "name": "slot"
+          }
+        }
+      },
+      {
+        "name": "champion_id",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "prediction_picks",
+            "name": "champion_id"
+          }
+        }
+      },
+      {
+        "name": "role",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "prediction_picks",
+            "name": "role"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "11a101d787866794552e7288c37f05a0673d36cac2d6af2673a76e8b0d275cdb"
+}

@@ -4,6 +4,21 @@
 #![allow(clippy::unwrap_used)]
 
 use ls_db::Db;
+use ls_db::repo::coaching::{
+    CoachingGoalRow, GameFindingRow, GoalVerdictRow, insert_coaching_goals, insert_game_findings,
+    insert_goal_verdicts, list_coaching_goals, list_game_findings, list_goal_verdicts,
+};
+use ls_db::repo::games::{
+    AccountRow, GameImpactRow, GameMetricRow, GameRow, RawGame, insert_accounts,
+    insert_game_impacts, insert_game_metrics, insert_games, list_accounts, list_game_impacts,
+    list_game_metrics, list_games,
+};
+use ls_db::repo::plans::{GamePlanRow, insert_game_plans, list_game_plans};
+use ls_db::repo::predictions::{
+    PredictionPickRow, PredictionRow, insert_prediction_picks, insert_predictions,
+    list_prediction_picks, list_predictions,
+};
+use ls_db::repo::ranks::{RankSnapshotRow, insert_rank_snapshots, list_rank_snapshots};
 use ls_db::repo::reference::{
     ChampionRoleRow, ChampionRow, ChampionScoreRow, MatchupRow, SynergyRow, insert_champion_roles,
     insert_champion_scores, insert_champions, insert_matchups, insert_synergies,
@@ -271,4 +286,570 @@ async fn champion_scores_aller_retour() {
     insert_champion_scores(&mut tx, &lignes).await.unwrap();
     tx.commit().await.unwrap();
     assert_eq!(list_champion_scores(&db).await.unwrap(), lignes);
+}
+
+// --- Tables personnelles (`0002_personal.sql`) ---
+
+fn compte() -> AccountRow {
+    AccountRow {
+        id: 1,
+        puuid: "puuid-1".into(),
+    }
+}
+
+fn partie(id: i64) -> (GameRow, RawGame) {
+    (
+        GameRow {
+            id,
+            account_id: 1,
+            queue_id: 420,
+            created_ms: 1_700_000_000_000,
+            duration_s: Some(1800),
+            participant_id: Some(3),
+            captured_ms: 1_700_000_100_000,
+        },
+        RawGame {
+            game: "{\"gameId\":1}".into(),
+            timeline: Some("{}".into()),
+            eog: None,
+        },
+    )
+}
+
+fn prediction(id: i64) -> PredictionRow {
+    PredictionRow {
+        id,
+        account_id: Some(1),
+        created_ms: 1_700_000_000_000,
+        game_id: Some(100),
+        strategy: Some("Arbre".into()),
+        model_version: "wp-test".into(),
+        probability: 0.55,
+        outcome: Some(true),
+        recommended_champion_id: Some(2),
+        picked_champion_id: None,
+        adherence_gap_pts: Some(1.5),
+    }
+}
+
+fn pick(prediction_id: i64, side: &str, slot: i64) -> PredictionPickRow {
+    PredictionPickRow {
+        prediction_id,
+        side: side.into(),
+        slot,
+        champion_id: 1,
+        role: Some("top".into()),
+    }
+}
+
+fn objectif(id: i64) -> CoachingGoalRow {
+    CoachingGoalRow {
+        id,
+        metric: "deaths_per_10".into(),
+        role: "top".into(),
+        target: 2.0,
+        origin: "player".into(),
+        status: "active".into(),
+        reference: "norm".into(),
+        started_ms: 1_700_000_000_000,
+        acquired_ms: None,
+    }
+}
+
+fn metrique(role: &str) -> GameMetricRow {
+    GameMetricRow {
+        game_id: 100,
+        participant_id: 3,
+        metric: "deaths_per_10".into(),
+        is_player: true,
+        role: Some(role.into()),
+        champion_id: Some(2),
+        value: 1.0,
+        norm_mean: None,
+        norm_sd: None,
+        norm_n: None,
+        z_norm: None,
+        objective_value: None,
+        objective_sd: None,
+        objective_source: None,
+        z_objective: None,
+        grid_version: None,
+    }
+}
+
+fn plan(id: i64) -> GamePlanRow {
+    GamePlanRow {
+        id,
+        champion_id: 1,
+        role: "top".into(),
+        opponent_id: 0,
+        identity: Some("bagarreur".into()),
+        power_spikes: None,
+        prio_1: Some("moi".into()),
+        prio_2: Some("lui".into()),
+        prio_3: Some("egal".into()),
+        prio_note: None,
+        wave_plan: Some("freeze".into()),
+        wave_note: None,
+        threats: None,
+        mid_game: None,
+        source: Some("manuel".into()),
+        updated_ms: 1_700_000_000_000,
+    }
+}
+
+/// Base en mémoire avec un compte, la partie 100, la prédiction 1 et l'objectif 1 committés.
+async fn base() -> Db {
+    let db = Db::open_in_memory().await.unwrap();
+    let mut tx = db.begin().await.unwrap();
+    insert_accounts(&mut tx, &[compte()]).await.unwrap();
+    insert_games(&mut tx, &[partie(100)]).await.unwrap();
+    insert_predictions(&mut tx, &[prediction(1)]).await.unwrap();
+    insert_coaching_goals(&mut tx, &[objectif(1)])
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    db
+}
+
+#[tokio::test]
+async fn role_hors_liste_refuse_dans_les_tables_personnelles() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    assert!(
+        insert_coaching_goals(
+            &mut tx,
+            &[CoachingGoalRow {
+                role: "mid".into(),
+                ..objectif(2)
+            }]
+        )
+        .await
+        .is_err()
+    );
+    assert!(
+        insert_game_metrics(&mut tx, &[metrique("mid")])
+            .await
+            .is_err()
+    );
+    assert!(
+        insert_game_plans(
+            &mut tx,
+            &[GamePlanRow {
+                role: "mid".into(),
+                ..plan(2)
+            }]
+        )
+        .await
+        .is_err()
+    );
+    assert!(
+        insert_prediction_picks(
+            &mut tx,
+            &[PredictionPickRow {
+                role: Some("mid".into()),
+                ..pick(1, "ally", 0)
+            }]
+        )
+        .await
+        .is_err()
+    );
+}
+
+#[tokio::test]
+async fn file_hors_liste_refusee() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    let ligne = RankSnapshotRow {
+        id: 1,
+        account_id: 1,
+        captured_ms: 1,
+        queue: "RANKED_TFT".into(),
+        tier: "GOLD".into(),
+        division: None,
+        lp: 0,
+        wins: None,
+        losses: None,
+        lp_delta: None,
+        game_id: None,
+    };
+    assert!(insert_rank_snapshots(&mut tx, &[ligne]).await.is_err());
+}
+
+#[tokio::test]
+async fn origin_status_reference_hors_liste_refuses() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    for ligne in [
+        CoachingGoalRow {
+            origin: "bot".into(),
+            ..objectif(2)
+        },
+        CoachingGoalRow {
+            status: "pending".into(),
+            ..objectif(2)
+        },
+        CoachingGoalRow {
+            reference: "rank".into(),
+            ..objectif(2)
+        },
+    ] {
+        assert!(insert_coaching_goals(&mut tx, &[ligne]).await.is_err());
+    }
+}
+
+#[tokio::test]
+async fn polarity_hors_liste_refusee() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    let ligne = GameFindingRow {
+        game_id: 100,
+        metric: "deaths".into(),
+        polarity: "neutral".into(),
+        z: 0.0,
+        reference: "norm".into(),
+        rank: 1,
+    };
+    assert!(insert_game_findings(&mut tx, &[ligne]).await.is_err());
+}
+
+#[tokio::test]
+async fn side_et_slot_hors_liste_refuses() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    assert!(
+        insert_prediction_picks(&mut tx, &[pick(1, "team", 0)])
+            .await
+            .is_err()
+    );
+    assert!(
+        insert_prediction_picks(&mut tx, &[pick(1, "ally", 5)])
+            .await
+            .is_err()
+    );
+    assert!(
+        insert_prediction_picks(&mut tx, &[pick(1, "ally", -1)])
+            .await
+            .is_err()
+    );
+}
+
+#[tokio::test]
+async fn outcome_hors_liste_refuse() {
+    let db = base().await;
+    let refus = sqlx::query!("UPDATE predictions SET outcome = 2 WHERE id = 1")
+        .execute(db.pool())
+        .await;
+    assert!(refus.is_err());
+}
+
+#[tokio::test]
+async fn prio_et_wave_plan_hors_liste_refuses() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    assert!(
+        insert_game_plans(
+            &mut tx,
+            &[GamePlanRow {
+                prio_1: Some("nous".into()),
+                ..plan(2)
+            }]
+        )
+        .await
+        .is_err()
+    );
+    assert!(
+        insert_game_plans(
+            &mut tx,
+            &[GamePlanRow {
+                wave_plan: Some("push".into()),
+                ..plan(3)
+            }]
+        )
+        .await
+        .is_err()
+    );
+}
+
+#[tokio::test]
+async fn booleens_hors_zero_un_refuses() {
+    let db = base().await;
+    let verdict = sqlx::query!(
+        "INSERT INTO goal_verdicts (goal_id, game_id, value, held) VALUES (1, 100, 0.5, 2)"
+    )
+    .execute(db.pool())
+    .await;
+    assert!(verdict.is_err());
+    let joueur = sqlx::query!(
+        "INSERT INTO game_metrics (game_id, participant_id, metric, is_player, value) \
+         VALUES (100, 4, 'deaths', 2, 0.0)"
+    )
+    .execute(db.pool())
+    .await;
+    assert!(joueur.is_err());
+}
+
+#[tokio::test]
+async fn suppression_d_un_champion_n_efface_aucune_ligne_personnelle() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    insert_champions(
+        &mut tx,
+        &[ChampionRow {
+            id: 1,
+            slug: "Annie".into(),
+            name: "Annie".into(),
+            title: None,
+        }],
+    )
+    .await
+    .unwrap();
+    insert_prediction_picks(&mut tx, &[pick(1, "ally", 0)])
+        .await
+        .unwrap();
+    insert_game_plans(&mut tx, &[plan(1)]).await.unwrap();
+    insert_game_metrics(&mut tx, &[metrique("top")])
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+
+    sqlx::query!("DELETE FROM champions WHERE id = ?", 1)
+        .execute(db.pool())
+        .await
+        .unwrap();
+
+    assert_eq!(list_prediction_picks(&db).await.unwrap().len(), 1);
+    assert_eq!(list_game_plans(&db).await.unwrap(), vec![plan(1)]);
+    assert_eq!(list_game_metrics(&db).await.unwrap(), vec![metrique("top")]);
+    assert_eq!(list_predictions(&db).await.unwrap(), vec![prediction(1)]);
+}
+
+#[tokio::test]
+async fn brut_de_1_mo_relu_a_l_identique() {
+    let db = base().await;
+    let game: String = (0..1_000_000_u64)
+        .map(|i| char::from(u8::try_from((i * 31 + i / 7) % 94 + 33).unwrap()))
+        .collect();
+    let brut = RawGame {
+        game: game.clone(),
+        timeline: Some(game),
+        eog: None,
+    };
+    let mut tx = db.begin().await.unwrap();
+    insert_games(&mut tx, &[(partie(200).0, brut.clone())])
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(db.raw_game(200).await.unwrap(), Some(brut));
+    assert_eq!(db.raw_game(999).await.unwrap(), None);
+}
+
+#[tokio::test]
+async fn brut_zstd_ou_utf8_invalide_refuse_a_la_lecture() {
+    let db = base().await;
+    let pas_zstd = b"pas du zstd".to_vec();
+    sqlx::query!(
+        "INSERT INTO games (id, account_id, queue_id, created_ms, captured_ms, raw_game) \
+         VALUES (300, 1, 420, 0, 0, ?)",
+        pas_zstd
+    )
+    .execute(db.pool())
+    .await
+    .unwrap();
+    assert!(db.raw_game(300).await.is_err());
+
+    let non_utf8 = zstd::stream::encode_all(&[0xff_u8][..], 3).unwrap();
+    sqlx::query!(
+        "INSERT INTO games (id, account_id, queue_id, created_ms, captured_ms, raw_game) \
+         VALUES (301, 1, 420, 0, 0, ?)",
+        non_utf8
+    )
+    .execute(db.pool())
+    .await
+    .unwrap();
+    assert!(db.raw_game(301).await.is_err());
+}
+
+#[tokio::test]
+async fn comptes_et_parties_aller_retour() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    let autre = AccountRow {
+        id: 2,
+        puuid: "puuid-2".into(),
+    };
+    insert_accounts(&mut tx, std::slice::from_ref(&autre))
+        .await
+        .unwrap();
+    insert_games(
+        &mut tx,
+        &[(
+            GameRow {
+                duration_s: None,
+                participant_id: None,
+                ..partie(200).0
+            },
+            partie(200).1,
+        )],
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(list_accounts(&db).await.unwrap(), vec![compte(), autre]);
+    let parties = list_games(&db).await.unwrap();
+    assert_eq!(parties.len(), 2);
+    assert_eq!(parties[0], partie(100).0);
+    assert_eq!(parties[1].duration_s, None);
+    assert_eq!(parties[1].participant_id, None);
+}
+
+#[tokio::test]
+async fn predictions_et_picks_aller_retour() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    let anonyme = PredictionRow {
+        id: 2,
+        account_id: None,
+        game_id: None,
+        strategy: None,
+        outcome: None,
+        recommended_champion_id: None,
+        picked_champion_id: None,
+        adherence_gap_pts: None,
+        ..prediction(2)
+    };
+    insert_predictions(&mut tx, std::slice::from_ref(&anonyme))
+        .await
+        .unwrap();
+    let picks = vec![
+        pick(1, "ally", 0),
+        PredictionPickRow {
+            role: None,
+            ..pick(1, "enemy", 4)
+        },
+    ];
+    insert_prediction_picks(&mut tx, &picks).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(
+        list_predictions(&db).await.unwrap(),
+        vec![prediction(1), anonyme]
+    );
+    assert_eq!(list_prediction_picks(&db).await.unwrap(), picks);
+}
+
+#[tokio::test]
+async fn rangs_aller_retour() {
+    let db = base().await;
+    let lignes = vec![
+        RankSnapshotRow {
+            id: 1,
+            account_id: 1,
+            captured_ms: 1_700_000_000_000,
+            queue: "RANKED_SOLO_5x5".into(),
+            tier: "GOLD".into(),
+            division: Some("I".into()),
+            lp: 42,
+            wins: Some(10),
+            losses: Some(9),
+            lp_delta: Some(-18),
+            game_id: Some(100),
+        },
+        RankSnapshotRow {
+            id: 2,
+            account_id: 1,
+            captured_ms: 1_700_000_100_000,
+            queue: "RANKED_FLEX_SR".into(),
+            tier: "MASTER".into(),
+            division: None,
+            lp: 0,
+            wins: None,
+            losses: None,
+            lp_delta: None,
+            game_id: None,
+        },
+    ];
+    let mut tx = db.begin().await.unwrap();
+    insert_rank_snapshots(&mut tx, &lignes).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(list_rank_snapshots(&db).await.unwrap(), lignes);
+}
+
+#[tokio::test]
+async fn coaching_aller_retour() {
+    let db = base().await;
+    let acquis = CoachingGoalRow {
+        id: 2,
+        status: "acquired".into(),
+        origin: "proposed".into(),
+        reference: "objective".into(),
+        acquired_ms: Some(1_700_000_200_000),
+        ..objectif(2)
+    };
+    let verdict = GoalVerdictRow {
+        goal_id: 1,
+        game_id: 100,
+        value: 0.5,
+        held: true,
+    };
+    let constat = GameFindingRow {
+        game_id: 100,
+        metric: "deaths".into(),
+        polarity: "negative".into(),
+        z: -2.5,
+        reference: "norm".into(),
+        rank: 1,
+    };
+    let mut tx = db.begin().await.unwrap();
+    insert_coaching_goals(&mut tx, std::slice::from_ref(&acquis))
+        .await
+        .unwrap();
+    insert_goal_verdicts(&mut tx, std::slice::from_ref(&verdict))
+        .await
+        .unwrap();
+    insert_game_findings(&mut tx, std::slice::from_ref(&constat))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(
+        list_coaching_goals(&db).await.unwrap(),
+        vec![objectif(1), acquis]
+    );
+    assert_eq!(list_goal_verdicts(&db).await.unwrap(), vec![verdict]);
+    assert_eq!(list_game_findings(&db).await.unwrap(), vec![constat]);
+}
+
+#[tokio::test]
+async fn metriques_impacts_et_plans_aller_retour() {
+    let db = base().await;
+    let metriques = vec![GameMetricRow {
+        participant_id: 3,
+        norm_mean: Some(3.5),
+        norm_sd: Some(1.25),
+        norm_n: Some(120),
+        z_norm: Some(-1.0),
+        objective_value: Some(0.25),
+        objective_sd: Some(0.5),
+        objective_source: Some("OneTricks".into()),
+        z_objective: Some(0.5),
+        grid_version: Some(2),
+        ..metrique("top")
+    }];
+    // Pas de clé primaire : deux impacts identiques sont acceptés (97 doublons réels).
+    let impact = GameImpactRow {
+        game_id: 100,
+        participant_id: 3,
+        event_ms: 60_000,
+        event_type: "kill".into(),
+        delta_p: 0.02,
+        model_version: "wp-test".into(),
+    };
+    let impacts = vec![impact.clone(), impact];
+    let mut tx = db.begin().await.unwrap();
+    insert_game_metrics(&mut tx, &metriques).await.unwrap();
+    insert_game_impacts(&mut tx, &impacts).await.unwrap();
+    insert_game_plans(&mut tx, &[plan(1)]).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(list_game_metrics(&db).await.unwrap(), metriques);
+    assert_eq!(list_game_impacts(&db).await.unwrap(), impacts);
+    assert_eq!(list_game_plans(&db).await.unwrap(), vec![plan(1)]);
 }

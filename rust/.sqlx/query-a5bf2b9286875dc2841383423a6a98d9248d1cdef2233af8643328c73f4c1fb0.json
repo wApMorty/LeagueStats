@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO rank_snapshots (id, account_id, captured_ms, queue, tier, division, lp, wins, losses, lp_delta, game_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 11
+    },
+    "nullable": []
+  },
+  "hash": "a5bf2b9286875dc2841383423a6a98d9248d1cdef2233af8643328c73f4c1fb0"
+}

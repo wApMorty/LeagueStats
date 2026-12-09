@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE predictions SET outcome = 2 WHERE id = 1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "49c507f2807b2470c65cfda201e64e14e9f34f34da45e2efe7335626ec8aab4d"
+}

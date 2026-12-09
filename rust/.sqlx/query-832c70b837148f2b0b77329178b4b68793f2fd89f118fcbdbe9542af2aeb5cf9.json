@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT game_id, participant_id, event_ms, event_type, delta_p, model_version FROM game_impacts ORDER BY game_id, event_ms, participant_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "game_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "game_id"
+          }
+        }
+      },
+      {
+        "name": "participant_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "participant_id"
+          }
+        }
+      },
+      {
+        "name": "event_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "event_ms"
+          }
+        }
+      },
+      {
+        "name": "event_type",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "event_type"
+          }
+        }
+      },
+      {
+        "name": "delta_p",
+        "ordinal": 4,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "delta_p"
+          }
+        }
+      },
+      {
+        "name": "model_version",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "model_version"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "832c70b837148f2b0b77329178b4b68793f2fd89f118fcbdbe9542af2aeb5cf9"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO game_impacts (game_id, participant_id, event_ms, event_type, delta_p, model_version) VALUES (?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "0929dd9e61d353b70c1614cef1197cd038aaa67de451490fb1194e3a03929857"
+}

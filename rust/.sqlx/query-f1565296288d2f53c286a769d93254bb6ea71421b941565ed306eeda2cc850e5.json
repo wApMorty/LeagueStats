@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT goal_id, game_id, value, held AS \"held: bool\" FROM goal_verdicts ORDER BY goal_id, game_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "goal_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "goal_verdicts",
+            "name": "goal_id"
+          }
+        }
+      },
+      {
+        "name": "game_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "goal_verdicts",
+            "name": "game_id"
+          }
+        }
+      },
+      {
+        "name": "value",
+        "ordinal": 2,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "goal_verdicts",
+            "name": "value"
+          }
+        }
+      },
+      {
+        "name": "held: bool",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "goal_verdicts",
+            "name": "held"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f1565296288d2f53c286a769d93254bb6ea71421b941565ed306eeda2cc850e5"
+}

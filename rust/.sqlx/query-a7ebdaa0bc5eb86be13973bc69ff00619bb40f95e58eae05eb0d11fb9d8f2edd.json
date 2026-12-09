@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO coaching_goals (id, metric, role, target, origin, status, reference, started_ms, acquired_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "a7ebdaa0bc5eb86be13973bc69ff00619bb40f95e58eae05eb0d11fb9d8f2edd"
+}

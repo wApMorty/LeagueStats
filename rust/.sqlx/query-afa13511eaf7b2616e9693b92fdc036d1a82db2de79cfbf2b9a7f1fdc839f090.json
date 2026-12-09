@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO game_metrics (game_id, participant_id, metric, is_player, value) VALUES (100, 4, 'deaths', 2, 0.0)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "afa13511eaf7b2616e9693b92fdc036d1a82db2de79cfbf2b9a7f1fdc839f090"
+}

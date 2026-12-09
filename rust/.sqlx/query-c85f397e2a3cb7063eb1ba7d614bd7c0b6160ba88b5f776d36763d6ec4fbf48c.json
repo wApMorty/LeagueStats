@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO game_metrics (game_id, participant_id, metric, is_player, role, champion_id, value, norm_mean, norm_sd, norm_n, z_norm, objective_value, objective_sd, objective_source, z_objective, grid_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 16
+    },
+    "nullable": []
+  },
+  "hash": "c85f397e2a3cb7063eb1ba7d614bd7c0b6160ba88b5f776d36763d6ec4fbf48c"
+}

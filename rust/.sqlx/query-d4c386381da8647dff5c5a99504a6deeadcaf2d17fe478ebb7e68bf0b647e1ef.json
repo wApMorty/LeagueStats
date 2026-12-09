@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO goal_verdicts (goal_id, game_id, value, held) VALUES (?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "d4c386381da8647dff5c5a99504a6deeadcaf2d17fe478ebb7e68bf0b647e1ef"
+}

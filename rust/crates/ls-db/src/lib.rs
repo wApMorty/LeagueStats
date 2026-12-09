@@ -85,6 +85,36 @@ impl Db {
     pub async fn begin(&self) -> Result<Transaction<'static, Sqlite>, DbError> {
         Ok(self.pool.begin().await?)
     }
+
+    /// Bruts d'une partie, décompressés ; `None` si la partie n'est pas enregistrée.
+    ///
+    /// # Errors
+    ///
+    /// Erreur `sqlx` (lecture), zstd ou UTF-8 invalide à la décompression.
+    pub async fn raw_game(&self, id: i64) -> Result<Option<repo::games::RawGame>, DbError> {
+        let Some(row) = sqlx::query!(
+            "SELECT raw_game, raw_timeline, raw_eog FROM games WHERE id = ?",
+            id
+        )
+        .fetch_optional(&self.pool)
+        .await?
+        else {
+            return Ok(None);
+        };
+        Ok(Some(repo::games::RawGame {
+            game: repo::games::decompress(&row.raw_game)?,
+            timeline: row
+                .raw_timeline
+                .as_deref()
+                .map(repo::games::decompress)
+                .transpose()?,
+            eog: row
+                .raw_eog
+                .as_deref()
+                .map(repo::games::decompress)
+                .transpose()?,
+        }))
+    }
 }
 
 /// Chemin de la base : `$LSC_DATA_DIR/leaguestats.db` si la variable est posée, sinon le dossier

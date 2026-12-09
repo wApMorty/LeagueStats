@@ -1,0 +1,146 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, account_id, created_ms, game_id, strategy, model_version, probability, outcome AS \"outcome: bool\", recommended_champion_id, picked_champion_id, adherence_gap_pts FROM predictions ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "account_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "account_id"
+          }
+        }
+      },
+      {
+        "name": "created_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "created_ms"
+          }
+        }
+      },
+      {
+        "name": "game_id",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "game_id"
+          }
+        }
+      },
+      {
+        "name": "strategy",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "strategy"
+          }
+        }
+      },
+      {
+        "name": "model_version",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "model_version"
+          }
+        }
+      },
+      {
+        "name": "probability",
+        "ordinal": 6,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "probability"
+          }
+        }
+      },
+      {
+        "name": "outcome: bool",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "outcome"
+          }
+        }
+      },
+      {
+        "name": "recommended_champion_id",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "recommended_champion_id"
+          }
+        }
+      },
+      {
+        "name": "picked_champion_id",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "picked_champion_id"
+          }
+        }
+      },
+      {
+        "name": "adherence_gap_pts",
+        "ordinal": 10,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "adherence_gap_pts"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "41ba0c86db63e9544e78a0e59f96f383ecec65d141f7a59ee97462806543c625"
+}

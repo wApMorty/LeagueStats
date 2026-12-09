@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO prediction_picks (prediction_id, side, slot, champion_id, role) VALUES (?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "6e081d32d6faaee1cddba6cb749738de38d141ea40e76a93257c0f980f84337a"
+}

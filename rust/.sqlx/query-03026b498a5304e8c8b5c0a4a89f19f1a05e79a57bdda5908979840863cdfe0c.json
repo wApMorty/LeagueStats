@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO game_plans (id, champion_id, role, opponent_id, identity, power_spikes, prio_1, prio_2, prio_3, prio_note, wave_plan, wave_note, threats, mid_game, source, updated_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 16
+    },
+    "nullable": []
+  },
+  "hash": "03026b498a5304e8c8b5c0a4a89f19f1a05e79a57bdda5908979840863cdfe0c"
+}

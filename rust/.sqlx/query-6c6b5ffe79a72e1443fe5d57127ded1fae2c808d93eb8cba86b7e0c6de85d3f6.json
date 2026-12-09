@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT raw_game, raw_timeline, raw_eog FROM games WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "raw_game",
+        "ordinal": 0,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_game"
+          }
+        }
+      },
+      {
+        "name": "raw_timeline",
+        "ordinal": 1,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_timeline"
+          }
+        }
+      },
+      {
+        "name": "raw_eog",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_eog"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "6c6b5ffe79a72e1443fe5d57127ded1fae2c808d93eb8cba86b7e0c6de85d3f6"
+}

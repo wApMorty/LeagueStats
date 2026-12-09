@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO games (id, account_id, queue_id, created_ms, captured_ms, raw_game) VALUES (300, 1, 420, 0, 0, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "2c17c6f37c80cff256e4f6092d59a49cb7b9714cb5f4f5feb860973529c48c94"
+}

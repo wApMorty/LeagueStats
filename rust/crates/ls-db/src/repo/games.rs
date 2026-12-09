@@ -1,0 +1,299 @@
+//! Dépôt des parties (`0002_personal.sql`) : métadonnées par `GameRow`, bruts compressés en zstd
+//! par `RawGame`.
+//!
+//! `list_games` ne lit jamais les bruts ; les lire passe par [`Db::raw_game`](crate::Db::raw_game).
+
+use ls_domain::config::RAW_ZSTD_LEVEL;
+use sqlx::SqliteConnection;
+
+use crate::{Db, DbError};
+
+/// Ligne de `games`, sans les bruts.
+#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+pub struct GameRow {
+    /// Identifiant de partie Riot.
+    pub id: i64,
+    /// Compte joueur de la partie.
+    pub account_id: i64,
+    /// File de jeu.
+    pub queue_id: i64,
+    /// Création de la partie, en ms depuis l'époque Unix (UTC).
+    pub created_ms: i64,
+    /// Durée en secondes, si connue.
+    pub duration_s: Option<i64>,
+    /// Participant du joueur dans la partie, si connu.
+    pub participant_id: Option<i64>,
+    /// Capture de la partie, en ms depuis l'époque Unix (UTC).
+    pub captured_ms: i64,
+}
+
+/// Bruts d'une partie, tels que le Python les stocke (JSON en texte).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RawGame {
+    /// Détail de la partie.
+    pub game: String,
+    /// Timeline, si capturée.
+    pub timeline: Option<String>,
+    /// Fin de partie, si capturée.
+    pub eog: Option<String>,
+}
+
+/// Compresse un brut en zstd au niveau du référentiel.
+pub(crate) fn compress(text: &str) -> Result<Vec<u8>, DbError> {
+    zstd::stream::encode_all(text.as_bytes(), RAW_ZSTD_LEVEL).map_err(DbError::Zstd)
+}
+
+/// Décompresse un brut zstd ; un contenu qui n'est pas de l'UTF-8 est une erreur.
+pub(crate) fn decompress(blob: &[u8]) -> Result<String, DbError> {
+    let bytes = zstd::stream::decode_all(blob).map_err(DbError::Zstd)?;
+    String::from_utf8(bytes).map_err(|_| {
+        DbError::Zstd(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "brut non UTF-8",
+        ))
+    })
+}
+
+/// Écrit les parties et leurs bruts compressés dans `conn`.
+///
+/// # Errors
+///
+/// Erreur de compression, ou erreur `sqlx` (contrainte violée, connexion).
+pub async fn insert_games(
+    conn: &mut SqliteConnection,
+    rows: &[(GameRow, RawGame)],
+) -> Result<(), DbError> {
+    for (row, raw) in rows {
+        let game = compress(&raw.game)?;
+        let timeline = raw.timeline.as_deref().map(compress).transpose()?;
+        let eog = raw.eog.as_deref().map(compress).transpose()?;
+        sqlx::query!(
+            "INSERT INTO games \
+             (id, account_id, queue_id, created_ms, duration_s, participant_id, captured_ms, \
+              raw_game, raw_timeline, raw_eog) \
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            row.id,
+            row.account_id,
+            row.queue_id,
+            row.created_ms,
+            row.duration_s,
+            row.participant_id,
+            row.captured_ms,
+            game,
+            timeline,
+            eog,
+        )
+        .execute(&mut *conn)
+        .await?;
+    }
+    Ok(())
+}
+
+/// Relit les parties, sans les bruts, triées par identifiant.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn list_games(db: &Db) -> Result<Vec<GameRow>, DbError> {
+    Ok(sqlx::query_as!(
+        GameRow,
+        "SELECT id, account_id, queue_id, created_ms, duration_s, participant_id, captured_ms \
+         FROM games ORDER BY id"
+    )
+    .fetch_all(db.pool())
+    .await?)
+}
+
+/// Ligne de `accounts` : un compte joueur, identifié par son `puuid`.
+#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+pub struct AccountRow {
+    /// Identifiant local du compte.
+    pub id: i64,
+    /// `puuid` Riot, unique.
+    pub puuid: String,
+}
+
+/// Écrit les comptes dans `conn`.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn insert_accounts(
+    conn: &mut SqliteConnection,
+    rows: &[AccountRow],
+) -> Result<(), DbError> {
+    for row in rows {
+        sqlx::query!(
+            "INSERT INTO accounts (id, puuid) VALUES (?, ?)",
+            row.id,
+            row.puuid,
+        )
+        .execute(&mut *conn)
+        .await?;
+    }
+    Ok(())
+}
+
+/// Relit les comptes, triés par identifiant.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn list_accounts(db: &Db) -> Result<Vec<AccountRow>, DbError> {
+    Ok(
+        sqlx::query_as!(AccountRow, "SELECT id, puuid FROM accounts ORDER BY id")
+            .fetch_all(db.pool())
+            .await?,
+    )
+}
+
+/// Ligne de `game_metrics` : métriques d'un participant dans une partie.
+#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+pub struct GameMetricRow {
+    /// Partie.
+    pub game_id: i64,
+    /// Participant dans la partie.
+    pub participant_id: i64,
+    /// Nom de la métrique.
+    pub metric: String,
+    /// Vrai pour le joueur suivi.
+    pub is_player: bool,
+    /// Poste, si connu.
+    pub role: Option<String>,
+    /// Champion joué, si connu.
+    pub champion_id: Option<i64>,
+    /// Valeur mesurée.
+    pub value: f64,
+    /// Moyenne de la norme.
+    pub norm_mean: Option<f64>,
+    /// Écart-type de la norme.
+    pub norm_sd: Option<f64>,
+    /// Effectif de la norme.
+    pub norm_n: Option<i64>,
+    /// Z-score face à la norme.
+    pub z_norm: Option<f64>,
+    /// Valeur objectif.
+    pub objective_value: Option<f64>,
+    /// Écart-type de l'objectif.
+    pub objective_sd: Option<f64>,
+    /// Source de l'objectif.
+    pub objective_source: Option<String>,
+    /// Z-score face à l'objectif.
+    pub z_objective: Option<f64>,
+    /// Version de la grille de normes.
+    pub grid_version: Option<i64>,
+}
+
+/// Écrit les métriques de parties dans `conn`.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn insert_game_metrics(
+    conn: &mut SqliteConnection,
+    rows: &[GameMetricRow],
+) -> Result<(), DbError> {
+    for row in rows {
+        sqlx::query!(
+            "INSERT INTO game_metrics \
+             (game_id, participant_id, metric, is_player, role, champion_id, value, norm_mean, \
+              norm_sd, norm_n, z_norm, objective_value, objective_sd, objective_source, z_objective, \
+              grid_version) \
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            row.game_id,
+            row.participant_id,
+            row.metric,
+            row.is_player,
+            row.role,
+            row.champion_id,
+            row.value,
+            row.norm_mean,
+            row.norm_sd,
+            row.norm_n,
+            row.z_norm,
+            row.objective_value,
+            row.objective_sd,
+            row.objective_source,
+            row.z_objective,
+            row.grid_version,
+        )
+        .execute(&mut *conn)
+        .await?;
+    }
+    Ok(())
+}
+
+/// Relit les métriques, triées par partie, participant puis métrique.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn list_game_metrics(db: &Db) -> Result<Vec<GameMetricRow>, DbError> {
+    Ok(sqlx::query_as!(
+        GameMetricRow,
+        "SELECT game_id, participant_id, metric, is_player AS \"is_player: bool\", role, champion_id, value, norm_mean, \
+         norm_sd, norm_n, z_norm, objective_value, objective_sd, objective_source, z_objective, \
+         grid_version FROM game_metrics ORDER BY game_id, participant_id, metric"
+    )
+    .fetch_all(db.pool())
+    .await?)
+}
+
+/// Ligne de `game_impacts` : variation de probabilité à un événement d'une partie.
+#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+pub struct GameImpactRow {
+    /// Partie.
+    pub game_id: i64,
+    /// Participant concerné.
+    pub participant_id: i64,
+    /// Instant de l'événement, en ms de partie.
+    pub event_ms: i64,
+    /// Type d'événement.
+    pub event_type: String,
+    /// Variation de probabilité de victoire.
+    pub delta_p: f64,
+    /// Version du modèle.
+    pub model_version: String,
+}
+
+/// Écrit les impacts dans `conn`.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn insert_game_impacts(
+    conn: &mut SqliteConnection,
+    rows: &[GameImpactRow],
+) -> Result<(), DbError> {
+    for row in rows {
+        sqlx::query!(
+            "INSERT INTO game_impacts \
+             (game_id, participant_id, event_ms, event_type, delta_p, model_version) \
+             VALUES (?, ?, ?, ?, ?, ?)",
+            row.game_id,
+            row.participant_id,
+            row.event_ms,
+            row.event_type,
+            row.delta_p,
+            row.model_version,
+        )
+        .execute(&mut *conn)
+        .await?;
+    }
+    Ok(())
+}
+
+/// Relit les impacts, triés par partie puis instant.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn list_game_impacts(db: &Db) -> Result<Vec<GameImpactRow>, DbError> {
+    Ok(sqlx::query_as!(
+        GameImpactRow,
+        "SELECT game_id, participant_id, event_ms, event_type, delta_p, model_version \
+         FROM game_impacts ORDER BY game_id, event_ms, participant_id"
+    )
+    .fetch_all(db.pool())
+    .await?)
+}

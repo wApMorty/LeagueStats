@@ -121,7 +121,7 @@ telles quelles, JSON personnels en tables, base dans le dossier de données de l
 |---|---|---:|---|---|
 | 313 | Socle : dépendances, exception `option-ext`, `ls-domain::config`, `Db`, `.sqlx/` hors ligne, `sqlx prepare --check` en CI | 3 | — | ✅ (`chrono` non maintenu remplacé par `jiff`) |
 | 314 | Migration du référentiel, dépôt `reference`, tests de schéma | 3 | 313 | ✅ |
-| 315 | Migration des données personnelles (parties, prédictions, rangs, coaching, plans), bruts zstd, dépôts | 5 | 313 | ⬜ |
+| 315 | Migration des données personnelles (parties, prédictions, rangs, coaching, plans), bruts zstd, dépôts | 5 | 313 | ✅ |
 | 316 | Tables des réglages (pools, préférences, stratégies, artefacts du modèle), dépôts | 3 | 315 | ⬜ |
 | 317 | Importeur `legacy` des tables SQL, `legacy_schema.sql`, tests synthétiques | 5 | 314, 316 | ⬜ |
 | 318 | Importeur des JSON, binaire `import-legacy` | 3 | 317 | ⬜ |

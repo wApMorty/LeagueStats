@@ -1,0 +1,146 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, account_id, captured_ms, queue, tier, division, lp, wins, losses, lp_delta, game_id FROM rank_snapshots ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "account_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "account_id"
+          }
+        }
+      },
+      {
+        "name": "captured_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "captured_ms"
+          }
+        }
+      },
+      {
+        "name": "queue",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "queue"
+          }
+        }
+      },
+      {
+        "name": "tier",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "tier"
+          }
+        }
+      },
+      {
+        "name": "division",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "division"
+          }
+        }
+      },
+      {
+        "name": "lp",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "lp"
+          }
+        }
+      },
+      {
+        "name": "wins",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "wins"
+          }
+        }
+      },
+      {
+        "name": "losses",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "losses"
+          }
+        }
+      },
+      {
+        "name": "lp_delta",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "lp_delta"
+          }
+        }
+      },
+      {
+        "name": "game_id",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "game_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "df06a4f74819541553f5dd1770dcb7d684f3ac8bc5ede5cb0ccdfa2072e69b1b"
+}
