@@ -17,7 +17,9 @@ LOG_DIR = Path(__file__).resolve().parents[2] / "logs"
 LOG_GLOB = "draft_monitor_ticks.log*"
 
 _NUM = r"\d+(?:\.\d+)?"
-_TOUR_RE = re.compile(rf"tour (?P<total>{_NUM}) s phase=(?P<phase>\S+) \| (?P<steps>.*)$")
+# Phase vide (`phase=`) quand le client ne répond pas ; aucun ` | ` quand aucune étape n'est lente.
+_TOUR_RE = re.compile(rf"tour (?P<total>{_NUM}) s phase=(?P<phase>\S*)(?: \| (?P<steps>.*))?$")
+EMPTY_PHASE = "(vide)"
 _DRAFT_RE = re.compile(rf"draft vue (?P<wait>{_NUM}) s après l'entrée en champ select")
 _STEP_RE = re.compile(rf"^(?P<name>\S+) (?P<dur>{_NUM})$")
 
@@ -39,8 +41,8 @@ def parse(lines: Iterable[str]) -> Dict[str, Any]:
         tour = _TOUR_RE.search(line)
         if not tour:
             continue
-        slow_by_phase[tour.group("phase")] += 1
-        for part in tour.group("steps").split(" | "):
+        slow_by_phase[tour.group("phase") or EMPTY_PHASE] += 1
+        for part in (tour.group("steps") or "").split(" | "):
             step = _STEP_RE.match(part.strip())
             if step:
                 steps.setdefault(step.group("name"), []).append(float(step.group("dur")))

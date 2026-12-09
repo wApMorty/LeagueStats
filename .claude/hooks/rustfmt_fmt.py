@@ -16,9 +16,7 @@ def main() -> None:
     rustfmt = shutil.which("rustfmt") or str(Path.home() / ".cargo" / "bin" / "rustfmt")
     try:
         # cwd = dossier du fichier : le proxy rustup y trouve rust/rust-toolchain.toml.
-        subprocess.run(
-            [rustfmt, "--edition", "2024", path], check=False, cwd=Path(path).parent
-        )
+        subprocess.run([rustfmt, "--edition", "2024", path], check=False, cwd=Path(path).parent)
     except FileNotFoundError:
         pass
 

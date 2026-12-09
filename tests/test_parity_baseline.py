@@ -46,6 +46,19 @@ def test_parse_accepte_les_lignes_sans_horodatage():
     assert dict(data["slow_by_phase"]) == {"Lobby": 1}
 
 
+def test_parse_compte_la_phase_vide_et_le_tour_sans_etape():
+    """`tick_timer` écrit `phase=` quand le client ne répond pas, et aucun ` | ` sans étape lente."""
+    data = baseline.parse(
+        [
+            "2026-10-12 17:27:54 tour 4.1 s phase= | phase 1.2 | resolve_outcomes 2.0",
+            "2026-11-02 10:00:00 tour 21.0 s phase=Lobby",
+        ]
+    )
+
+    assert dict(data["slow_by_phase"]) == {"(vide)": 1, "Lobby": 1}
+    assert data["steps"] == {"phase": [1.2], "resolve_outcomes": [2.0]}
+
+
 def test_main_lit_un_dossier_temporaire(tmp_path, monkeypatch, capsys):
     (tmp_path / "draft_monitor_ticks.log").write_text("\n".join(LINES), encoding="utf-8")
     monkeypatch.setattr(baseline, "LOG_DIR", tmp_path)

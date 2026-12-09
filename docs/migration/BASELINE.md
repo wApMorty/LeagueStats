@@ -8,7 +8,8 @@ Les gains de chaque phase Rust se chiffrent contre ces valeurs ([ADR-005](../adr
 Journal du 2026-10-10 au 2026-12-09, lu par `python scripts/parity/baseline.py` (lecture seule).
 Rappel du format (`src/draft/tick_timer.py`) : un tour n'est journalisé qu'au-delà de 3 s
 (`TICK_SLOW_S`), et seules les étapes de 0,5 s ou plus y figurent. Les médianes ci-dessous sont donc
-celles des tours lents, pas de tous les tours.
+celles des tours lents, pas de tous les tours. `(vide)` : phase non lue (client qui ne répond pas),
+écrite `phase=` par le journal.
 
 ### Délai d'affichage de la draft (entrée en champ select → draft vue)
 
@@ -20,12 +21,13 @@ celles des tours lents, pas de tous les tours.
 
 | Phase | Tours lents |
 |---|---|
+| (vide) | 488 |
 | ChampSelect | 175 |
 | CheckedIntoTournament | 1 |
 | EndOfGame | 490 |
 | GameStart | 15 |
 | InProgress | 418 |
-| Lobby | 298 |
+| Lobby | 299 |
 | Matchmaking | 70 |
 | None | 195 |
 | PreEndOfGame | 185 |
@@ -36,17 +38,18 @@ celles des tours lents, pas de tous les tours.
 
 | Étape | Apparitions | Médiane (s) | Max (s) |
 |---|---|---|---|
-| analyze | 985 | 4.40 | 52.60 |
-| capture_recent | 712 | 1.40 | 10.10 |
+| analyze | 997 | 4.30 | 52.60 |
+| capture_recent | 1190 | 1.00 | 10.10 |
 | champ_select | 5 | 2.60 | 5.00 |
 | crawler_report | 337 | 4.80 | 64.20 |
-| crawler_seed | 640 | 5.50 | 1024.50 |
+| crawler_seed | 641 | 5.50 | 1024.50 |
 | crawler_step | 66 | 5.60 | 166.10 |
 | draft | 170 | 3.50 | 37.90 |
-| impact | 899 | 1.80 | 59.00 |
-| post_game | 1328 | 5.70 | 86.50 |
+| impact | 906 | 1.80 | 59.00 |
+| phase | 488 | 1.00 | 6.70 |
+| post_game | 1806 | 4.70 | 86.50 |
 | ready_check | 2 | 3.65 | 3.80 |
-| resolve_outcomes | 1144 | 2.00 | 21.20 |
+| resolve_outcomes | 1622 | 2.00 | 21.20 |
 | scout | 2 | 6.85 | 8.60 |
 | write_lp | 144 | 0.70 | 7.40 |
 

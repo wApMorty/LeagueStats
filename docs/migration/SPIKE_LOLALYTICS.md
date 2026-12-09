@@ -35,7 +35,9 @@ Toutes les autres réponses (scripts, images, polices) ne contiennent aucun matc
 
 ### 2. Le HTML obtenu sans navigateur contient tout
 
-`curl` avec un User-Agent de navigateur, sans JavaScript ni cookie :
+`curl` sans JavaScript ni cookie, avec un User-Agent de navigateur
+(`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36`)
+sur `https://lolalytics.com/lol/malphite/build/?lane=top&tier=master_plus&patch=14` :
 `200`, 746 351 octets en **0,23 s**, avec un bloc `qwik/json` de 454 Ko.
 
 Chemin dans l'état Qwik : `objs` est un tableau, et une référence est un index en base 36.
