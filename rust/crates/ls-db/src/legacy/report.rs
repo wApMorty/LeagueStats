@@ -22,6 +22,10 @@ pub struct ImportReport {
     pub tables: Vec<TableReport>,
     /// Avertissements (valeurs ignorées, expliquées).
     pub warnings: Vec<String>,
+    /// Informations (fichier absent, source non fournie).
+    pub infos: Vec<String>,
+    /// Clés de préférences reprises de `user_prefs.json`.
+    pub preferences: Vec<String>,
     /// Taille des bruts de parties avant compression, en octets.
     pub raw_bytes_before: u64,
     /// Taille des bruts de parties après compression zstd, en octets.
@@ -52,6 +56,17 @@ impl fmt::Display for ImportReport {
         }
         for warning in &self.warnings {
             writeln!(f, "[ALERTE] {warning}")?;
+        }
+        for info in &self.infos {
+            writeln!(f, "[INFO] {info}")?;
+        }
+        if !self.preferences.is_empty() {
+            writeln!(
+                f,
+                "[INFO] préférences reprises ({}) : {}",
+                self.preferences.len(),
+                self.preferences.join(", ")
+            )?;
         }
         writeln!(
             f,

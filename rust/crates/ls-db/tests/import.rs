@@ -6,7 +6,8 @@
 use std::path::{Path, PathBuf};
 
 use ls_db::Db;
-use ls_db::legacy::{ImportError, LegacySource, Scope, import};
+use ls_db::legacy::{ImportError, LegacySource, Scope, import, parse_timestamp_ms};
+use ls_db::repo::artifacts::{ArtifactRow, list_artifacts};
 use ls_db::repo::coaching::{
     CoachingGoalRow, GameFindingRow, GoalVerdictRow, list_coaching_goals, list_game_findings,
     list_goal_verdicts,
@@ -16,11 +17,16 @@ use ls_db::repo::games::{
     list_game_metrics, list_games,
 };
 use ls_db::repo::plans::{GamePlanRow, list_game_plans};
+use ls_db::repo::pools::{
+    PoolChampionRow, PoolExclusionRow, PoolRow, PoolSwipeRow, RolePoolRow, list_pool_champions,
+    list_pool_exclusions, list_pool_swipes, list_pools, list_role_pools,
+};
 use ls_db::repo::predictions::{
     PredictionPickRow, PredictionRow, list_prediction_picks, list_predictions,
 };
 use ls_db::repo::ranks::{RankSnapshotRow, list_rank_snapshots};
 use ls_db::repo::reference::{ChampionRow, insert_champions, list_champions, list_matchups};
+use ls_db::repo::settings::{SettingsRow, StrategyRow, list_settings, list_strategies};
 use sqlx::sqlite::SqliteConnectOptions;
 use sqlx::{Connection, SqliteConnection};
 
@@ -103,7 +109,16 @@ async fn legacy_db(dir: &Path, seeds: &[&'static str]) -> PathBuf {
 }
 
 fn source(path: PathBuf) -> LegacySource {
-    LegacySource { db: path }
+    LegacySource {
+        db: path,
+        json_dir: None,
+        model: None,
+    }
+}
+
+/// Écrit `text` dans `dir/name`.
+fn write_file(dir: &Path, name: &str, text: &str) {
+    std::fs::write(dir.join(name), text).unwrap();
 }
 
 fn pick(
@@ -592,4 +607,260 @@ async fn parity_db_passe_en_referentiel_seul() {
             .map(|t| t.written),
         Some(expected("champion_scores"))
     );
+}
+
+/// Pools aux postes `mid` et `adc`, un `created_by` étranger, un `tags` non vide, un rôle inconnu,
+/// et des préférences désignant un pool absent (§4.6 cas 6, SPEC-62 plan 318).
+#[tokio::test]
+async fn pools_json_roles_et_avertissements() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = legacy_db(dir.path(), &[SEED_REFERENCE]).await;
+    let json = tempfile::tempdir().unwrap();
+    write_file(
+        json.path(),
+        "champion_pools.json",
+        r#"{"custom_pools": [
+            {"name": "Mid", "champions": ["Ahri", "Inconnu", "Ahri"], "description": "", "role": "mid", "created_by": "user", "tags": []},
+            {"name": "Bot", "champions": ["Aatrox"], "role": "adc", "created_by": "bot", "tags": ["x"]},
+            {"name": "Libre", "champions": [], "role": "zzz"}
+        ]}"#,
+    );
+    write_file(
+        json.path(),
+        "user_prefs.json",
+        r#"{"pool_name": "Absent", "pools_by_role": {"top": "Fantome"}, "cle_inconnue": 1,
+            "pool_exclusions": {"top": ["Aatrox", "Aatrox"]},
+            "pool_swipe": {"version": "2026-11-25T16:27:23.814166+00:00",
+                           "passed": {"top": ["Aatrox", "Aatrox"]}}}"#,
+    );
+    let src = LegacySource {
+        db: path,
+        json_dir: Some(json.path().to_path_buf()),
+        model: None,
+    };
+    let db = Db::open_in_memory().await.unwrap();
+
+    let report = import(&src, &db, BOTH).await.unwrap();
+
+    let roles: Vec<(String, Option<String>)> = list_pools(&db)
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|p| (p.name, p.role))
+        .collect();
+    assert_eq!(
+        roles,
+        vec![
+            ("Mid".to_owned(), Some("middle".to_owned())),
+            ("Bot".to_owned(), Some("bottom".to_owned())),
+            ("Libre".to_owned(), None),
+        ]
+    );
+    for attendu in [
+        "champion « Inconnu » inconnu",
+        "created_by « bot »",
+        "tags",
+        "rôle « zzz » inconnu",
+        "pool_name « Absent »",
+        "pool « Fantome »",
+        "clé de préférence inconnue « cle_inconnue »",
+        "pool « Mid » : champion « Ahri » en double",
+        "pool_exclusions top : champion « Aatrox » en double",
+        "pool_swipe top : champion « Aatrox » en double",
+    ] {
+        assert!(
+            report.warnings.iter().any(|w| w.contains(attendu)),
+            "avertissement absent : {attendu} ; {:?}",
+            report.warnings
+        );
+    }
+    // « Ahri » dans Mid (doublon écarté), « Aatrox » dans Bot ; « Inconnu » ignoré.
+    assert_eq!(list_pool_champions(&db).await.unwrap().len(), 2);
+    assert_eq!(list_pool_exclusions(&db).await.unwrap().len(), 1);
+    assert_eq!(list_pool_swipes(&db).await.unwrap().len(), 1);
+}
+
+/// `calibration.json` absent : aucun artefact `calibration`, pas d'erreur ; le modèle, lui,
+/// est importé avec `meta.trained` pour version et date.
+#[tokio::test]
+async fn calibration_absente_sans_artefact() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = legacy_db(dir.path(), &[SEED_REFERENCE]).await;
+    let json = tempfile::tempdir().unwrap();
+    let model_text = r#"{"meta": {"games": 16224, "trained": "2026-11-01T19:32:04.363774+00:00"}}"#;
+    let model = json.path().join("winprob_model.json");
+    write_file(json.path(), "winprob_model.json", model_text);
+    let src = LegacySource {
+        db: path,
+        json_dir: Some(json.path().to_path_buf()),
+        model: Some(model),
+    };
+    let db = Db::open_in_memory().await.unwrap();
+
+    let report = import(&src, &db, BOTH).await.unwrap();
+
+    assert_eq!(
+        list_artifacts(&db).await.unwrap(),
+        vec![ArtifactRow {
+            name: "winprob".into(),
+            version: "2026-11-01T19:32:04.363774+00:00".into(),
+            content: model_text.into(),
+            created_ms: parse_timestamp_ms("2026-11-01T19:32:04.363774+00:00").unwrap(),
+        }]
+    );
+    assert!(
+        report
+            .infos
+            .iter()
+            .any(|i| i.contains("calibration.json absent")),
+        "{:?}",
+        report.infos
+    );
+}
+
+/// Chaque table de réglages relue par `list_*` égale les valeurs écrites depuis les JSON.
+#[tokio::test]
+#[allow(clippy::too_many_lines)]
+async fn aller_retour_des_reglages_json() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = legacy_db(dir.path(), &[SEED_REFERENCE]).await;
+    let json = tempfile::tempdir().unwrap();
+    write_file(
+        json.path(),
+        "champion_pools.json",
+        r#"{"custom_pools": [
+            {"name": "Mid", "champions": ["Ahri", "Aatrox"], "description": "", "role": "mid", "created_by": "user", "tags": []},
+            {"name": "Bot", "champions": ["Aatrox"], "description": null, "role": "adc", "created_by": "user", "tags": []}
+        ]}"#,
+    );
+    let prefs = r#"{
+        "auto_hover": true, "auto_accept_queue": false, "auto_ban_hover": true,
+        "pool_name": "Mid",
+        "pools_by_role": {"middle": "Mid", "bottom": "Bot"},
+        "motion": "complet", "active_strategy": "Arbre",
+        "strategies": [{"name": "WIN LANE", "force": 1.0, "duel": 3.0, "other": 0.25,
+                        "synergy": 0.0, "mastery": 0.0, "search": true}],
+        "pool_swipe": {"version": "2026-11-25T16:27:23.814166+00:00",
+                       "passed": {"top": ["Aatrox", "Ahri"]}},
+        "pool_exclusions": {"top": ["Aatrox"]},
+        "meta_lane": "top", "scrape_tier": "emerald_plus"
+    }"#;
+    write_file(json.path(), "user_prefs.json", prefs);
+    let calibration = r#"{"K_MATCHUP": 1.2, "K_SYNERGY": 0.8, "MODEL_VERSION": "spec43-v1+cal1"}"#;
+    write_file(json.path(), "calibration.json", calibration);
+    let src = LegacySource {
+        db: path,
+        json_dir: Some(json.path().to_path_buf()),
+        model: None,
+    };
+    let db = Db::open_in_memory().await.unwrap();
+
+    let report = import(&src, &db, BOTH).await.unwrap();
+
+    assert_eq!(report.preferences.len(), 12, "{:?}", report.preferences);
+    assert_eq!(
+        list_pools(&db).await.unwrap(),
+        vec![
+            PoolRow {
+                id: 1,
+                name: "Mid".into(),
+                role: Some("middle".into()),
+                description: Some(String::new()),
+            },
+            PoolRow {
+                id: 2,
+                name: "Bot".into(),
+                role: Some("bottom".into()),
+                description: None,
+            },
+        ]
+    );
+    assert_eq!(
+        list_pool_champions(&db).await.unwrap(),
+        vec![
+            PoolChampionRow {
+                pool_id: 1,
+                position: 0,
+                champion_id: 2,
+            },
+            PoolChampionRow {
+                pool_id: 1,
+                position: 1,
+                champion_id: 1,
+            },
+            PoolChampionRow {
+                pool_id: 2,
+                position: 0,
+                champion_id: 1,
+            },
+        ]
+    );
+    assert_eq!(
+        list_role_pools(&db).await.unwrap(),
+        vec![
+            RolePoolRow {
+                role: "bottom".into(),
+                pool_id: 2,
+            },
+            RolePoolRow {
+                role: "middle".into(),
+                pool_id: 1,
+            },
+        ]
+    );
+    assert_eq!(
+        list_pool_exclusions(&db).await.unwrap(),
+        vec![PoolExclusionRow {
+            role: "top".into(),
+            champion_id: 1,
+        }]
+    );
+    let version_ms = parse_timestamp_ms("2026-11-25T16:27:23.814166+00:00").unwrap();
+    assert_eq!(
+        list_pool_swipes(&db).await.unwrap(),
+        vec![
+            PoolSwipeRow {
+                role: "top".into(),
+                champion_id: 1,
+                data_version_ms: version_ms,
+            },
+            PoolSwipeRow {
+                role: "top".into(),
+                champion_id: 2,
+                data_version_ms: version_ms,
+            },
+        ]
+    );
+    assert_eq!(
+        list_settings(&db).await.unwrap(),
+        Some(SettingsRow {
+            id: 1,
+            auto_hover: Some(true),
+            auto_accept_queue: Some(false),
+            auto_ban_hover: Some(true),
+            active_pool_id: Some(1),
+            motion: Some("complet".into()),
+            active_strategy: Some("Arbre".into()),
+            meta_role: Some("top".into()),
+            scrape_tier: Some("emerald_plus".into()),
+        })
+    );
+    assert_eq!(
+        list_strategies(&db).await.unwrap(),
+        vec![StrategyRow {
+            name: "WIN LANE".into(),
+            force: 1.0,
+            duel: 3.0,
+            other: 0.25,
+            synergy: 0.0,
+            mastery: 0.0,
+            search: true,
+        }]
+    );
+    let artifacts = list_artifacts(&db).await.unwrap();
+    assert_eq!(artifacts.len(), 1);
+    assert_eq!(artifacts[0].name, "calibration");
+    assert_eq!(artifacts[0].version, "spec43-v1+cal1");
+    assert_eq!(artifacts[0].content, calibration);
+    assert!(artifacts[0].created_ms > 0);
 }

@@ -5,9 +5,11 @@
 //! Seul module de `ls-db` autorisé à exécuter du SQL à l'exécution (`sqlx::query_as`).
 
 mod convert;
+mod json;
 mod report;
 mod source;
 
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::time::Instant;
 
@@ -18,16 +20,23 @@ use sqlx::{Sqlite, SqliteConnection};
 
 use crate::Db;
 use crate::DbError;
+use crate::repo::artifacts::insert_artifacts;
 use crate::repo::coaching::{insert_coaching_goals, insert_game_findings, insert_goal_verdicts};
 use crate::repo::games::{insert_accounts, insert_game_impacts, insert_game_metrics, insert_games};
 use crate::repo::plans::insert_game_plans;
+use crate::repo::pools::{
+    insert_pool_champions, insert_pool_exclusions, insert_pool_swipes, insert_pools,
+    insert_role_pools,
+};
 use crate::repo::predictions::{insert_prediction_picks, insert_predictions};
 use crate::repo::ranks::insert_rank_snapshots;
 use crate::repo::reference::{
     insert_champion_roles, insert_champion_scores, insert_champions, insert_matchups,
-    insert_synergies,
+    insert_synergies, list_champions,
 };
+use crate::repo::settings::{insert_settings, insert_strategies};
 use convert::Converted;
+use json::JsonRows;
 use source::SourceRows;
 
 /// Erreur d'import : source refusée, valeur illisible, ou destination non vide.
@@ -95,6 +104,24 @@ pub enum ImportError {
         /// Valeur refusée.
         value: String,
     },
+    /// Lecture d'un fichier impossible (ou `--model` absent).
+    #[error("entrée-sortie sur {path} : {source}")]
+    Io {
+        /// Fichier concerné.
+        path: PathBuf,
+        /// Erreur d'entrée-sortie.
+        #[source]
+        source: std::io::Error,
+    },
+    /// JSON invalide, ou champ requis absent.
+    #[error("JSON {path} : {source}")]
+    Json {
+        /// Fichier concerné.
+        path: PathBuf,
+        /// Erreur de désérialisation.
+        #[source]
+        source: serde_json::Error,
+    },
 }
 
 /// Source de l'import : la base Python à lire.
@@ -102,6 +129,10 @@ pub enum ImportError {
 pub struct LegacySource {
     /// Chemin de `db.db`, ouvert en lecture seule.
     pub db: PathBuf,
+    /// Dossier des JSON personnels (`champion_pools.json`, `user_prefs.json`, `calibration.json`).
+    pub json_dir: Option<PathBuf>,
+    /// Modèle `winprob_model.json`, artefact `winprob`.
+    pub model: Option<PathBuf>,
 }
 
 /// Périmètre d'un import.
@@ -135,6 +166,14 @@ const PERSONAL_COUNTS: &[(&str, &str)] = &[
     ("game_metrics", "SELECT count(*) FROM game_metrics"),
     ("game_impacts", "SELECT count(*) FROM game_impacts"),
     ("game_plans", "SELECT count(*) FROM game_plans"),
+    ("pools", "SELECT count(*) FROM pools"),
+    ("pool_champions", "SELECT count(*) FROM pool_champions"),
+    ("settings", "SELECT count(*) FROM settings"),
+    ("role_pools", "SELECT count(*) FROM role_pools"),
+    ("strategies", "SELECT count(*) FROM strategies"),
+    ("pool_exclusions", "SELECT count(*) FROM pool_exclusions"),
+    ("pool_swipes", "SELECT count(*) FROM pool_swipes"),
+    ("model_artifacts", "SELECT count(*) FROM model_artifacts"),
 ];
 
 /// Importe le périmètre `scope` de `src` dans `dst`, en une seule transaction : une erreur
@@ -156,13 +195,16 @@ pub async fn import(
     source::check_alembic(&pool).await?;
     let mut rows = source::read(&pool, scope).await?;
     let converted = convert::convert(&mut rows, scope)?;
+    let slugs = champion_slugs(dst, scope, &converted).await?;
+    let mut report = ImportReport::default();
+    let json = json::read(src, &slugs, scope, &mut report)?;
 
     let mut tx = dst.begin().await?;
     let conn: &mut SqliteConnection = &mut tx;
     check_destination(conn, scope, &converted).await?;
-    let mut report = ImportReport::default();
     write_reference(conn, &rows, &converted, scope, &mut report).await?;
     write_personal(conn, &rows, &converted, scope, &mut report).await?;
+    write_json(conn, &json, scope, &mut report).await?;
     if scope.personal {
         report.raw_bytes_before = converted.raw_bytes_before;
         report.raw_bytes_after = raw_bytes_stored(conn).await?;
@@ -170,6 +212,78 @@ pub async fn import(
     tx.commit().await?;
     report.duration = started.elapsed();
     Ok(report)
+}
+
+/// `champions.slug` → `ChampionId` pour les noms des JSON : table issue du référentiel importé
+/// (même passe), sinon lue dans la destination avant la transaction. Vide hors périmètre personnel.
+async fn champion_slugs(
+    dst: &Db,
+    scope: Scope,
+    converted: &Converted,
+) -> Result<BTreeMap<String, i64>, ImportError> {
+    if !scope.personal {
+        return Ok(BTreeMap::new());
+    }
+    if scope.reference {
+        return Ok(converted
+            .champions
+            .iter()
+            .map(|c| (c.slug.clone(), c.id))
+            .collect());
+    }
+    Ok(list_champions(dst)
+        .await?
+        .into_iter()
+        .map(|c| (c.slug, c.id))
+        .collect())
+}
+
+/// Écrit les tables issues des JSON, après les tables SQL (clés étrangères vers `pools`).
+async fn write_json(
+    conn: &mut SqliteConnection,
+    json: &JsonRows,
+    scope: Scope,
+    report: &mut ImportReport,
+) -> Result<(), ImportError> {
+    if !scope.personal {
+        return Ok(());
+    }
+    let read = |table: &str| json.read.get(table).copied().unwrap_or(0);
+    insert_pools(conn, &json.pools).await?;
+    report.table("pools", read("pools"), json.pools.len());
+    insert_pool_champions(conn, &json.pool_champions).await?;
+    report.table(
+        "pool_champions",
+        read("pool_champions"),
+        json.pool_champions.len(),
+    );
+    insert_role_pools(conn, &json.role_pools).await?;
+    report.table("role_pools", read("role_pools"), json.role_pools.len());
+    insert_pool_exclusions(conn, &json.pool_exclusions).await?;
+    report.table(
+        "pool_exclusions",
+        read("pool_exclusions"),
+        json.pool_exclusions.len(),
+    );
+    insert_pool_swipes(conn, &json.pool_swipes).await?;
+    report.table("pool_swipes", read("pool_swipes"), json.pool_swipes.len());
+    if let Some(settings) = &json.settings {
+        insert_settings(conn, settings).await?;
+    }
+    report.table(
+        "settings",
+        read("settings"),
+        usize::from(json.settings.is_some()),
+    );
+    insert_strategies(conn, &json.strategies).await?;
+    report.table("strategies", read("strategies"), json.strategies.len());
+    insert_artifacts(conn, &json.artifacts).await?;
+    report.table(
+        "model_artifacts",
+        read("model_artifacts"),
+        json.artifacts.len(),
+    );
+    Ok(())
 }
 
 async fn count(conn: &mut SqliteConnection, sql: &'static str) -> Result<i64, ImportError> {

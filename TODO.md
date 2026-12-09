@@ -124,7 +124,7 @@ telles quelles, JSON personnels en tables, base dans le dossier de données de l
 | 315 | Migration des données personnelles (parties, prédictions, rangs, coaching, plans), bruts zstd, dépôts | 5 | 313 | ✅ |
 | 316 | Tables des réglages (pools, préférences, stratégies, artefacts du modèle), dépôts | 3 | 315 | ✅ |
 | 317 | Importeur `legacy` des tables SQL, `legacy_schema.sql`, tests synthétiques | 5 | 314, 316 | ✅ |
-| 318 | Importeur des JSON, binaire `import-legacy` | 3 | 317 | ⬜ |
+| 318 | Importeur des JSON, binaire `import-legacy` | 3 | 317 | ✅ |
 | 319 | Parité du référentiel et du découpage des prédictions | 3 | 317 | ⬜ |
 | 320 | Import à blanc sur `data/db.db` par @pj35, `docs/migration/IMPORT_DRY_RUN.md`, clôture | 2 | 318, 319 | ⬜ |
 

@@ -12,6 +12,7 @@ members = [
     "crates/ls-parity",
     "xtask",
     "tools/spike-lolalytics",
+    "tools/import-legacy",
 ]
 
 [workspace.package]
@@ -29,6 +30,7 @@ unwrap_used = "deny"
 
 [workspace.dependencies]
 anyhow = "1"
+serde = "1"
 serde_json = "1"
 sqlx = { version = "0.9.1", default-features = false, features = [
     "runtime-tokio",
