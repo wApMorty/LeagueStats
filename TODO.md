@@ -87,7 +87,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | Phase | Contenu | Spec | État |
 |---|---|---|---|
 | 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
-| 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | — | ⬜ |
+| 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟡 Rédigée |
 | 2 | `ls-scrape` : pipeline complet | — | ⬜ |
 | 3 | `ls-model` : analysis, winprob, coaching | — | ⬜ |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | — | ⬜ |
@@ -110,6 +110,23 @@ code Rust portable Windows et Linux.
 | 310 | Spike `spike-lolalytics`, lancé par @pj35 ; verdict | 5 | 305, 309 | ✅ GET seul (état Qwik), 0,23 s contre 15,3 s |
 | 311 | `baseline.py`, mesures de @pj35, `docs/migration/BASELINE.md` | 2 | — | ✅ draft vue : médiane 1,0 s, p90 4,9 s (chronos manuels écartés par @pj35) |
 | 312 | Clôture : statuts, ADR-005, `TODO.md`, index | 2 | 306, 307, 310, 311 | ✅ |
+
+### SPEC-62 — Phase 1 : `ls-db`, schéma repensé, dépôts, importeur des données personnelles
+
+[Spec](docs/specs/SPEC-62-migration-rust-phase-1.md). Arbitrages validés par @pj35 le 2026-12-09 : schéma
+profond (STRICT, comptes, horodatages en ms, bruts zstd), dépôts minimaux, dérivées de coaching importées
+telles quelles, JSON personnels en tables, base dans le dossier de données de l'OS.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 313 | Socle : dépendances, exception `option-ext`, `ls-domain::config`, `Db`, `.sqlx/` hors ligne, `sqlx prepare --check` en CI | 3 | — | ⬜ |
+| 314 | Migration du référentiel, dépôt `reference`, tests de schéma | 3 | 313 | ⬜ |
+| 315 | Migration des données personnelles (parties, prédictions, rangs, coaching, plans), bruts zstd, dépôts | 5 | 313 | ⬜ |
+| 316 | Tables des réglages (pools, préférences, stratégies, artefacts du modèle), dépôts | 3 | 315 | ⬜ |
+| 317 | Importeur `legacy` des tables SQL, `legacy_schema.sql`, tests synthétiques | 5 | 314, 316 | ⬜ |
+| 318 | Importeur des JSON, binaire `import-legacy` | 3 | 317 | ⬜ |
+| 319 | Parité du référentiel et du découpage des prédictions | 3 | 317 | ⬜ |
+| 320 | Import à blanc sur `data/db.db` par @pj35, `docs/migration/IMPORT_DRY_RUN.md`, clôture | 2 | 318, 319 | ⬜ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
