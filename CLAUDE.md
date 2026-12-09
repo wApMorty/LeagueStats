@@ -1,7 +1,7 @@
 # LeagueStats Coach
 
 Outil perso d'analyse et de coaching de draft pour League of Legends (173 champions, ~25 000 matchups par rôle). Python 3.13, SQLite + Alembic, Selenium, PyInstaller. Mainteneur : @pj35.
-<!-- Version : src/__init__.py. Règles scopées : .claude/rules/. Procédures : .claude/skills/. -->
+<!-- Version : src/__init__.py. Règles scopées : .claude/rules/. Procédures /spec, /implement, /release et leurs agents : partagés dans ~/.claude/skills/ et ~/.claude/agents/, paramétrés par la section « Paramètres des skills ». -->
 
 ## Commandes
 
@@ -40,6 +40,20 @@ python build_app.py                              # exe PyInstaller
 - Décision d'architecture non triviale : proposer 2-3 approches avec leurs compromis et attendre le choix de @pj35.
 - Specs : `/spec <sujet>` rédige la spec et met à jour le `TODO.md` ; `/implement SPEC-NN tâches a-b` l'exécute (un commit par tâche, jamais de push).
 - Release : la proposer sans attendre à la fin d'une spec ou d'un sprint du `TODO.md`, ou dès 8 entrées sous `[Unreleased]` ; la procédure est `/release`.
+
+## Paramètres des skills
+
+Lus par les skills partagés `/spec`, `/implement`, `/release` et leurs agents.
+
+- **Doc des décisions** : `docs/ROADMAP_2026.md` et `docs/adr/`. Un constat se vérifie sur le code ou la base (`sqlite3`, bench).
+- **Fichier de constantes** : `src/config_constants.py`.
+- **Fichiers souvent partagés** (jamais dans la même vague) : `src/config_constants.py`, `tests/conftest.py`, les modules partagés de `src/`.
+- **Tâches réservées au modèle principal** : boucle de draft du Live Coach, migration Alembic.
+- **Fichiers protégés** : aucun.
+- **Checks de fin de lot** : `python -m black --check src/ tests/ scripts/`, puis `python -m pylint src/ --fail-under=8.0`.
+- **Version** : `src/__init__.py` et `README.md`.
+- **Version majeure** : migration Alembic ou scrape complet requis de l'utilisateur.
+- **Étapes de release en plus** : `python build_app.py`, puis `echo 8 | ./LeagueStatsCoach.exe` dans `LeagueStatsCoach_Release/` pour vérifier qu'il démarre (8 = Quitter ; 7 ouvre la fenêtre du client).
 
 ## Comportement attendu
 
