@@ -106,7 +106,7 @@ code Rust portable Windows et Linux.
 | 306 | CI `rust.yml` (lint ubuntu, test en matrice windows + ubuntu) | 2 | 305 | ✅ (vert à confirmer au push) |
 | 307 | Règles : `.claude/rules/rust.md`, section Rust de `CLAUDE.md`, hook `rustfmt` | 2 | 305 | ⬜ |
 | 308 | Extrait de parité anonymisé et son test ; lancé par @pj35 | 3 | — | ✅ 6,4 Mo, patch 14 entière, aucun `puuid` |
-| 309 | Banc : `dump.py`, `ls-parity`, sonde témoin `champion_names` | 5 | 305, 308 | ⬜ |
+| 309 | Banc : `dump.py`, `ls-parity`, sonde témoin `champion_names` | 5 | 305, 308 | ✅ 178 cas |
 | 310 | Spike `spike-lolalytics`, lancé par @pj35 ; verdict | 5 | 305, 309 | ⬜ |
 | 311 | `baseline.py`, mesures de @pj35, `docs/migration/BASELINE.md` | 2 | — | ⬜ |
 | 312 | Clôture : statuts, ADR-005, `TODO.md`, index | 2 | 306, 307, 310, 311 | ⬜ |

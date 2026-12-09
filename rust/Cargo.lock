@@ -37,6 +37,10 @@ dependencies = [
 [[package]]
 name = "ls-domain"
 version = "0.1.0"
+dependencies = [
+ "ls-parity",
+ "serde_json",
+]
 
 [[package]]
 name = "ls-draft"
@@ -65,6 +69,9 @@ dependencies = [
 [[package]]
 name = "ls-parity"
 version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
 
 [[package]]
 name = "ls-scrape"

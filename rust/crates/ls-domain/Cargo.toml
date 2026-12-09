@@ -9,3 +9,7 @@ publish = false
 workspace = true
 
 [dependencies]
+
+[dev-dependencies]
+ls-parity = { workspace = true }
+serde_json = { workspace = true }
