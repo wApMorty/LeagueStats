@@ -14,6 +14,19 @@ python scripts/update_all.py                     # pipeline de données (scrape 
 python build_app.py                              # exe PyInstaller
 ```
 
+## Rust
+
+Migration en cours ([ADR-005](docs/adr/ADR-005-migration-rust.md)) : workspace `rust/`, règles dans `.claude/rules/rust.md`. Les règles Python ci-dessous restent valables pour `src/` jusqu'à la phase 7.
+
+```bash
+cd rust
+cargo test --workspace                                   # tests (Windows et Linux en CI : rust.yml)
+cargo clippy --workspace --all-targets -- -D warnings    # lint (fmt appliqué par un hook après chaque édition .rs)
+cargo xtask layers                                       # dépendances entre crates
+cargo deny check                                         # licences et advisories
+python -m scripts.parity.dump                            # régénère les cas de parité (depuis la racine)
+```
+
 ## Décisions tranchées (ne pas rouvrir)
 
 - SQLite seul, outil mono-utilisateur : pas de backend distant (Neon, FastAPI décommissionnés).

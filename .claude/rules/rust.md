@@ -1,0 +1,21 @@
+---
+paths:
+  - "rust/**"
+---
+
+# Rust
+
+Workspace `rust/` de la migration ([ADR-005](../../docs/adr/ADR-005-migration-rust.md)). Le Python reste l'oracle gelé jusqu'à la phase 7.
+
+- Réglages (seuils, délais, tailles) dans `ls-domain::config`, jamais en dur.
+- Erreurs : `thiserror` dans les bibliothèques, `anyhow` dans les binaires (`xtask`, `tools/*`, `ls-app`).
+- Pas d'`unwrap`/`expect` hors tests (`clippy::unwrap_used = deny` ; `#[allow(clippy::unwrap_used)]` sur le module `#[cfg(test)]`).
+- Logs par `tracing` ; sorties console sans emoji, mêmes préfixes que le Python : `[OK]`, `[ALERTE]`, `[INFO]`, `[ERREUR]`, `[DATA]`.
+- SQL par les macros `sqlx::query!` seulement (à partir de la phase 1), jamais de `format!` dans une requête.
+- Couches : `cargo xtask layers` fait foi ; `ls-domain` ne dépend d'aucun crate interne, `ls-parity` seulement en dev-dependency.
+- Tests hermétiques : `tempfile`, jamais `data/` ni `logs/`, ni vrai client League of Legends.
+- Parité : un comportement porté du Python a sa sonde dans `scripts/parity/dump.py` et ses cas dans `tests/fixtures/parity/cases/<sonde>/` ; un écart est un bug Rust, ou un bug Python documenté et corrigé côté Rust seulement.
+- Régression : `tests/regression.rs` du crate, rouge avant le correctif, vert après, commités ensemble.
+- Boucle du Live Coach : best-effort, aucune erreur ne remonte jusqu'à interrompre le monitoring.
+- Portabilité Windows et Linux : chemins par `std::path` et le crate `directories`, jamais de séparateur en dur ; tout `#[cfg(windows)]` a son pendant `#[cfg(unix)]` et un test qui tourne sur les deux.
+- Nouvelle licence de dépendance : l'ajouter à `rust/deny.toml` seulement si elle est permissive, et le dire dans le commit.
