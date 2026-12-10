@@ -298,3 +298,53 @@ pub async fn list_champion_scores(db: &Db) -> Result<Vec<ChampionScoreRow>, DbEr
     .fetch_all(db.pool())
     .await?)
 }
+
+/// Remplace le référentiel scrapé dans `conn` (une transaction, SPEC-63 §4.5) : upsert des
+/// champions, suppression des champions absents de `champions` (cascade sur leurs lignes, scores
+/// compris), puis postes, matchups et synergies vidés et réécrits. Les scores des champions
+/// conservés restent.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn replace_scraped(
+    conn: &mut SqliteConnection,
+    champions: &[ChampionRow],
+    roles: &[ChampionRoleRow],
+    matchups: &[MatchupRow],
+    synergies: &[SynergyRow],
+) -> Result<(), DbError> {
+    for row in champions {
+        sqlx::query!(
+            "INSERT INTO champions (id, slug, name, title) VALUES (?, ?, ?, ?) \
+             ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, name = excluded.name, \
+             title = excluded.title",
+            row.id,
+            row.slug,
+            row.name,
+            row.title,
+        )
+        .execute(&mut *conn)
+        .await?;
+    }
+    let ids: Vec<i64> = champions.iter().map(|row| row.id).collect();
+    let ids = serde_json::Value::from(ids).to_string();
+    sqlx::query!(
+        "DELETE FROM champions WHERE id NOT IN (SELECT value FROM json_each(?))",
+        ids
+    )
+    .execute(&mut *conn)
+    .await?;
+    sqlx::query!("DELETE FROM champion_roles")
+        .execute(&mut *conn)
+        .await?;
+    sqlx::query!("DELETE FROM matchups")
+        .execute(&mut *conn)
+        .await?;
+    sqlx::query!("DELETE FROM synergies")
+        .execute(&mut *conn)
+        .await?;
+    insert_champion_roles(conn, roles).await?;
+    insert_matchups(conn, matchups).await?;
+    insert_synergies(conn, synergies).await
+}

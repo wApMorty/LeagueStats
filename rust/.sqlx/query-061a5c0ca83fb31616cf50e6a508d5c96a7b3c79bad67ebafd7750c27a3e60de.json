@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO scrape_runs (started_ms, finished_ms, status, \"window\", tier, pages_ok, pages_failed, matchups, synergies, lanes, warnings) VALUES ('tôt', 2, 'ok', '14', 'master_plus', 0, 0, 0, 0, '{}', '[]')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "061a5c0ca83fb31616cf50e6a508d5c96a7b3c79bad67ebafd7750c27a3e60de"
+}

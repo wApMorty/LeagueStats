@@ -140,7 +140,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 322 | Socle : dépendances, constantes, `Source`/`HttpSource` (débit, essais), DDragon | 3 | — | ✅ (`reqwest` 0.13 en `rustls` : licences ISC, MIT-0, CDLA-Permissive-2.0) |
 | 323 | Décodage Qwik et règles (postes, un adversaire par ligne, complétude), tests | 5 | 321, 322 | ✅ (fixture : 164 adversaires top pour Malphite, Wukong par la ligne jungle) |
 | 324 | Synergies par l'API `build-team`, tests | 3 | 321, 323 | ✅ |
-| 325 | Orchestrateur `run`, migration `scrape_runs`, `replace_scraped`, tests de bout en bout | 5 | 323, 324 | ⬜ |
+| 325 | Orchestrateur `run`, migration `scrape_runs`, `replace_scraped`, tests de bout en bout | 5 | 323, 324 | ✅ (6 cas de bout en bout ; ids absents de DDragon écartés et journalisés) |
 | 326 | Binaire `ls-update` | 2 | 325 | ⬜ |
 | 327 | Parité : sondes `one_per_opponent`, `select_lanes`, `completeness` | 3 | 323 | ✅ (25, 177 et 4 cas) |
 | 328 | Scrape croisé par @pj35, `SCRAPE_PARITY.md`, clôture | 3 | 326, 327 | ⬜ |

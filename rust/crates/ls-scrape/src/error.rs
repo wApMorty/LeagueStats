@@ -23,4 +23,10 @@ pub enum ScrapeError {
     /// Réponse reçue mais non décodable (JSON invalide, champ absent, valeur inattendue).
     #[error("décodage impossible : {0}")]
     Decode(String),
+    /// Arrêt demandé par le drapeau `stop` : rien n'est écrit au référentiel.
+    #[error("arrêt demandé")]
+    Stopped,
+    /// Erreur de la base (écriture du référentiel ou de `scrape_runs`).
+    #[error(transparent)]
+    Db(#[from] ls_db::DbError),
 }

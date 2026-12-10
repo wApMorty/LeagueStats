@@ -1399,6 +1399,7 @@ dependencies = [
 name = "ls-scrape"
 version = "0.1.0"
 dependencies = [
+ "futures",
  "ls-db",
  "ls-domain",
  "ls-parity",

@@ -29,7 +29,9 @@ use ls_db::repo::reference::{
     ChampionRoleRow, ChampionRow, ChampionScoreRow, MatchupRow, SynergyRow, insert_champion_roles,
     insert_champion_scores, insert_champions, insert_matchups, insert_synergies,
     list_champion_roles, list_champion_scores, list_champions, list_matchups, list_synergies,
+    replace_scraped,
 };
+use ls_db::repo::scrape_runs::{ScrapeRunRow, insert_scrape_run, list_scrape_runs};
 use ls_db::repo::settings::{
     SettingsRow, StrategyRow, insert_settings, insert_strategies, list_settings, list_strategies,
 };
@@ -1218,4 +1220,126 @@ async fn type_errone_refuse_dans_chaque_table_reglage_strict() {
             "{table} : {message}"
         );
     }
+}
+
+fn scrape_run(status: &str) -> ScrapeRunRow {
+    ScrapeRunRow {
+        id: 0,
+        started_ms: 1_000,
+        finished_ms: 2_000,
+        status: status.into(),
+        window: "14".into(),
+        tier: "master_plus".into(),
+        pages_ok: 3,
+        pages_failed: 1,
+        matchups: 10,
+        synergies: 8,
+        lanes: r#"{"top": {"success": 2, "failed": 1, "total": 3, "duration_s": 1.5}}"#.into(),
+        warnings: r#"["1 champion(s) sous 75 matchups : 1"]"#.into(),
+        error: None,
+    }
+}
+
+#[tokio::test]
+async fn scrape_runs_aller_retour_et_id_attribue() {
+    let db = Db::open_in_memory().await.unwrap();
+    let mut tx = db.begin().await.unwrap();
+    let first = insert_scrape_run(&mut tx, &scrape_run("ok")).await.unwrap();
+    let second = insert_scrape_run(&mut tx, &scrape_run("partial"))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert!(second > first);
+    let runs = list_scrape_runs(&db).await.unwrap();
+    assert_eq!(runs.len(), 2);
+    assert_eq!(
+        runs[1],
+        ScrapeRunRow {
+            id: second,
+            ..scrape_run("partial")
+        }
+    );
+}
+
+#[tokio::test]
+async fn scrape_runs_strict_statut_et_json_controles() {
+    let db = Db::open_in_memory().await.unwrap();
+    let mut tx = db.begin().await.unwrap();
+    assert!(
+        insert_scrape_run(&mut tx, &scrape_run("aborted"))
+            .await
+            .is_err()
+    );
+    let invalid = ScrapeRunRow {
+        lanes: "{pas du json".into(),
+        ..scrape_run("ok")
+    };
+    assert!(insert_scrape_run(&mut tx, &invalid).await.is_err());
+    let message = sqlx::query!(
+        "INSERT INTO scrape_runs (started_ms, finished_ms, status, \"window\", tier, pages_ok, \
+         pages_failed, matchups, synergies, lanes, warnings) \
+         VALUES ('tôt', 2, 'ok', '14', 'master_plus', 0, 0, 0, 0, '{}', '[]')"
+    )
+    .execute(&mut *tx)
+    .await
+    .err()
+    .map(|e| e.to_string())
+    .expect("scrape_runs accepte un type erroné");
+    assert!(message.contains("cannot store"), "{message}");
+}
+
+#[tokio::test]
+async fn replace_scraped_remplace_et_supprime_les_absents() {
+    let db = base_avec_champions().await;
+    let mut tx = db.begin().await.unwrap();
+    insert_matchups(&mut tx, &[matchup("top")]).await.unwrap();
+    insert_champion_scores(&mut tx, &[score("all")])
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+
+    // Annie (1) reste, renommée ; Olaf (2) disparaît de DDragon ; Ahri (103) arrive.
+    let annie = ChampionRow {
+        id: 1,
+        slug: "Annie".into(),
+        name: "Annie2".into(),
+        title: None,
+    };
+    let ahri = ChampionRow {
+        id: 103,
+        slug: "Ahri".into(),
+        name: "Ahri".into(),
+        title: None,
+    };
+    let duel = MatchupRow {
+        enemy_id: 103,
+        ..matchup("middle")
+    };
+    let synergie_ahri = SynergyRow {
+        ally_id: 103,
+        ..synergie("support")
+    };
+    let roles = [ChampionRoleRow {
+        champion_id: 103,
+        role: "middle".into(),
+        share: 90.0,
+    }];
+    let mut tx = db.begin().await.unwrap();
+    replace_scraped(
+        &mut tx,
+        &[annie.clone(), ahri.clone()],
+        &roles,
+        std::slice::from_ref(&duel),
+        std::slice::from_ref(&synergie_ahri),
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+
+    assert_eq!(list_champions(&db).await.unwrap(), vec![annie, ahri]);
+    assert_eq!(list_champion_roles(&db).await.unwrap(), roles.to_vec());
+    assert_eq!(list_matchups(&db).await.unwrap(), vec![duel]);
+    assert_eq!(list_synergies(&db).await.unwrap(), vec![synergie_ahri]);
+    // Le score d'Annie (champion conservé) reste.
+    assert_eq!(list_champion_scores(&db).await.unwrap().len(), 1);
 }

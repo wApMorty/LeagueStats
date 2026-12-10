@@ -1,0 +1,170 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, started_ms, finished_ms, status, \"window\" AS \"window!\", tier, pages_ok, pages_failed, matchups, synergies, lanes, warnings, error FROM scrape_runs ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "started_ms",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "started_ms"
+          }
+        }
+      },
+      {
+        "name": "finished_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "finished_ms"
+          }
+        }
+      },
+      {
+        "name": "status",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "name": "window!",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "window"
+          }
+        }
+      },
+      {
+        "name": "tier",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "tier"
+          }
+        }
+      },
+      {
+        "name": "pages_ok",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "pages_ok"
+          }
+        }
+      },
+      {
+        "name": "pages_failed",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "pages_failed"
+          }
+        }
+      },
+      {
+        "name": "matchups",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "matchups"
+          }
+        }
+      },
+      {
+        "name": "synergies",
+        "ordinal": 9,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "synergies"
+          }
+        }
+      },
+      {
+        "name": "lanes",
+        "ordinal": 10,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "lanes"
+          }
+        }
+      },
+      {
+        "name": "warnings",
+        "ordinal": 11,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "warnings"
+          }
+        }
+      },
+      {
+        "name": "error",
+        "ordinal": 12,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "error"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "fb57b30b27c068ff3c56c7f74eac0f4f0172655c507602ceb4455c1c1d024f71"
+}
