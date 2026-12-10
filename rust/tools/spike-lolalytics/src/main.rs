@@ -6,24 +6,29 @@
 //! réponses réseau avec les matchups qu'elles contiennent, matchups lus dans le DOM, temps de la
 //! page et, avec `--compare`, l'écart avec les matchups de `parity.db`.
 //!
+//! Avec `--team` : mesure de l'API des coéquipiers (`ep=build-team`) et de la page sans `lane`
+//! (SPEC-63 §4.1) ; `--fixtures <dossier>` écrit les fixtures de `ls-scrape` (exige `--team`).
+//!
 //! ```text
 //! spike-lolalytics --champion malphite --lane top [--headful] [--compare parity.db] [--out dir]
+//!     [--team [--fixtures dossier]]
 //! ```
 
 use std::collections::{BTreeMap, HashSet};
 use std::fmt::Write as _;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, bail};
+use chromiumoxide::Page;
 use chromiumoxide::browser::{Browser, BrowserConfig};
 use chromiumoxide::cdp::browser_protocol::network::{
     EnableParams, EventResponseReceived, GetResponseBodyParams, RequestId, ResourceType,
 };
 use futures::StreamExt;
 use ls_domain::champion_name::denormalize_from_url;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 /// Délais et pas repris de `src/config_constants.py` (`ScrapingConfig`) et de `src/parser.py`.
 const PAGE_LOAD_DELAY: Duration = Duration::from_secs(2);
@@ -38,6 +43,53 @@ const LANES: [&str; 5] = ["top", "jungle", "middle", "bottom", "support"];
 const ROW_BASE: &str = "/html/body/main/div[6]/div[1]/div[{index}]/div[2]/div";
 /// Extrait conservé par réponse candidate dans le rapport.
 const EXCERPT_CHARS: usize = 600;
+/// `XPathConfig.SYNERGIES_BUTTON_XPATH` de `src/config_constants.py`.
+const SYNERGIES_BUTTON_XPATH: &str = "//span[text()='Common Teammates']/..";
+/// Lignes du carrousel des coéquipiers : 4 postes alliés, comme `range(2, 6)` du Python.
+const TEAM_ROWS: std::ops::RangeInclusive<usize> = 2..=5;
+/// Répétitions du rejeu `fetch` de l'URL `build-team`, pour la médiane.
+const TEAM_REPLAYS: usize = 3;
+/// Segment d'URL de l'API des coéquipiers.
+const TEAM_EP: &str = "ep=build-team";
+/// Nombre d'entrées `objs` différentes détaillées dans le rapport.
+const DIFF_SAMPLE: usize = 10;
+/// Longueur maximale d'un extrait d'entrée `objs` dans le rapport.
+const DIFF_EXCERPT_CHARS: usize = 120;
+const DDRAGON_VERSIONS_URL: &str = "https://ddragon.leagueoflegends.com/api/versions.json";
+const DDRAGON_CHAMPION_URL: &str =
+    "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_US/champion.json";
+/// Champions gardés dans `ddragon_champion.json` (`reduce_ddragon`).
+const DDRAGON_CHAMPIONS: [&str; 3] = ["Malphite", "Jayce", "MonkeyKing"];
+
+/// Clic sur l'onglet, par `XPath` passé en argument ; `false` si absent.
+const CLICK_JS: &str = r"(xpath) => {
+  const node = document.evaluate(xpath, document, null,
+    XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+  if (!node) return false;
+  node.click();
+  return true;
+}";
+
+/// Rejeu de l'URL dans la page : statut et durée de chaque appel, en ms (`performance.now()`).
+const REPLAY_JS: &str = r"async (url, times) => {
+  const ms = [];
+  let status = 0;
+  for (let i = 0; i < times; i++) {
+    const t0 = performance.now();
+    const r = await fetch(url);
+    status = r.status;
+    await r.text();
+    ms.push(performance.now() - t0);
+  }
+  return { status, ms };
+}";
+
+/// Bloc `<script type="qwik/json">` d'une page, renvoyé tel quel (ou `null`).
+const QWIK_BLOCK_JS: &str = r#"async (url) => {
+  const text = await (await fetch(url)).text();
+  const m = text.match(/<script type="qwik\/json">([\s\S]*?)<\/script>/);
+  return m ? m[1] : null;
+}"#;
 
 /// Parcourt une ligne du carrousel comme `Parser._extract_carousel_rows` : cases lues à chaque
 /// passe, défilement du parent de la piste, arrêt sur pickrate bas ou passe sans nouveauté.
@@ -125,6 +177,8 @@ struct Args {
     headful: bool,
     compare: Option<PathBuf>,
     out: PathBuf,
+    team: bool,
+    fixtures: Option<PathBuf>,
 }
 
 fn parse_args() -> Result<Args> {
@@ -134,6 +188,8 @@ fn parse_args() -> Result<Args> {
         headful: false,
         compare: None,
         out: PathBuf::from("."),
+        team: false,
+        fixtures: None,
     };
     let mut it = std::env::args().skip(1);
     while let Some(flag) = it.next() {
@@ -143,15 +199,22 @@ fn parse_args() -> Result<Args> {
             "--headful" => args.headful = true,
             "--compare" => args.compare = Some(it.next().context("--compare sans valeur")?.into()),
             "--out" => args.out = it.next().context("--out sans valeur")?.into(),
+            "--team" => args.team = true,
+            "--fixtures" => {
+                args.fixtures = Some(it.next().context("--fixtures sans valeur")?.into());
+            }
             other => bail!("argument inconnu : {other}"),
         }
     }
     if args.champion.is_empty() || !LANES.contains(&args.lane.as_str()) {
         bail!(
             "usage : spike-lolalytics --champion <slug> --lane <{}> [--headful] \
-             [--compare parity.db] [--out dossier]",
+             [--compare parity.db] [--out dossier] [--team [--fixtures dossier]]",
             LANES.join("|")
         );
+    }
+    if args.fixtures.is_some() && !args.team {
+        bail!("--fixtures demande --team");
     }
     Ok(args)
 }
@@ -159,6 +222,16 @@ fn parse_args() -> Result<Args> {
 /// Segment d'URL de l'adversaire dans le lien d'une case (`/lol/malphite/vs/nasus/build/…`).
 fn slug_from_href(href: &str) -> Option<&str> {
     href.split("vs/").nth(1)?.split('/').next()
+}
+
+/// Segment d'URL de l'allié dans le lien d'une case des coéquipiers (`/lol/jayce/build/…`) ;
+/// un lien `vs/` n'est pas un coéquipier.
+fn slug_from_team_href(href: &str) -> Option<&str> {
+    if href.contains("vs/") {
+        return None;
+    }
+    let (slug, tail) = href.strip_prefix("/lol/")?.split_once('/')?;
+    tail.starts_with("build").then_some(slug)
 }
 
 /// Nombre d'aiguilles distinctes présentes dans `body` (insensible à la casse).
@@ -201,7 +274,7 @@ fn median(mut values: Vec<f64>) -> Option<f64> {
     })
 }
 
-fn to_matchups(row: usize, value: &Value) -> Vec<Matchup> {
+fn to_matchups(row: usize, value: &Value, slug_of: fn(&str) -> Option<&str>) -> Vec<Matchup> {
     value
         .as_array()
         .into_iter()
@@ -209,7 +282,7 @@ fn to_matchups(row: usize, value: &Value) -> Vec<Matchup> {
         .filter_map(|cell| {
             Some(Matchup {
                 row,
-                slug: slug_from_href(cell["href"].as_str()?)?.to_owned(),
+                slug: slug_of(cell["href"].as_str()?)?.to_owned(),
                 winrate: cell["winrate"].as_f64()?,
                 delta1: cell["delta1"].as_f64()?,
                 delta2: cell["delta2"].as_f64()?,
@@ -290,7 +363,7 @@ async fn main() -> Result<()> {
             .value()
             .cloned()
             .unwrap_or(Value::Null);
-        let cells = to_matchups(row, &value);
+        let cells = to_matchups(row, &value, slug_from_href);
         println!(
             "[DATA] ligne {row} ({}) : {} cases",
             LANES[offset],
@@ -305,38 +378,44 @@ async fn main() -> Result<()> {
         .map(|mut list| std::mem::take(&mut *list))
         .unwrap_or_default();
     let inspected = inspect(&page, responses, &dom).await;
+    let team = if args.team {
+        Some(run_team(&page, &observed, &args, &url).await?)
+    } else {
+        None
+    };
 
     browser.close().await.ok();
     listener.abort();
     driver.abort();
 
-    let report = render(&args, &url, page_time, &dom, &inspected)?;
+    let report = render(&args, &url, page_time, &dom, &inspected, team.as_ref())?;
     let path = args
         .out
         .join(format!("spike_lolalytics_{}.md", args.champion));
     std::fs::write(&path, report).with_context(|| format!("écriture de {}", path.display()))?;
     println!("[OK] rapport : {}", path.display());
+    if let (Some(dir), Some(team)) = (&args.fixtures, &team) {
+        write_fixtures(dir, &args, team)?;
+    }
     Ok(())
 }
 
+/// Corps d'une réponse réseau ; un corps binaire ou indisponible est décrit en clair.
+async fn read_body(page: &Page, request_id: RequestId) -> String {
+    match page.execute(GetResponseBodyParams::new(request_id)).await {
+        Ok(reply) if !reply.result.base64_encoded => reply.result.body.clone(),
+        Ok(_) => String::from("(corps binaire)"),
+        Err(err) => format!("(corps indisponible : {err})"),
+    }
+}
+
 /// Corps de chaque réponse observée et ce qu'il contient des matchups lus dans le DOM.
-async fn inspect(
-    page: &chromiumoxide::Page,
-    responses: Vec<Observed>,
-    dom: &[Matchup],
-) -> Vec<Inspected> {
+async fn inspect(page: &Page, responses: Vec<Observed>, dom: &[Matchup]) -> Vec<Inspected> {
     let slugs: Vec<&str> = dom.iter().map(|m| m.slug.as_str()).collect();
     let games: Vec<String> = dom.iter().map(|m| m.games.to_string()).collect();
     let mut inspected = Vec::new();
     for response in responses {
-        let body = match page
-            .execute(GetResponseBodyParams::new(response.request_id.clone()))
-            .await
-        {
-            Ok(reply) if !reply.result.base64_encoded => reply.result.body.clone(),
-            Ok(_) => String::from("(corps binaire)"),
-            Err(err) => format!("(corps indisponible : {err})"),
-        };
+        let body = read_body(page, response.request_id.clone()).await;
         inspected.push(Inspected {
             names: count_hits(&body, slugs.iter().copied()),
             games: count_hits(&body, games.iter().map(String::as_str)),
@@ -352,12 +431,379 @@ async fn inspect(
     inspected
 }
 
+/// Une réponse `build-team` : corps complet et ce qu'il contient des coéquipiers lus dans le DOM.
+struct TeamReply {
+    url: String,
+    status: i64,
+    mime: String,
+    body: String,
+    names: usize,
+    games: usize,
+}
+
+/// Rejeu `fetch` de la première réponse `build-team` : statut et médiane des durées.
+struct Replay {
+    status: i64,
+    median_ms: Option<f64>,
+}
+
+/// Résultat de `--team` : coéquipiers, rejeu, page avec et sans `lane`, ddragon (fixtures).
+struct TeamRun {
+    dom: Vec<Matchup>,
+    replies: Vec<TeamReply>,
+    replay: Option<Replay>,
+    without_lane: Value,
+    with_lane: Value,
+    with_lane_raw: String,
+    ddragon: Option<Value>,
+}
+
+/// Écart entre les tableaux `objs` de deux blocs Qwik.
+#[derive(Debug, PartialEq)]
+struct ObjsDiff {
+    len_a: usize,
+    len_b: usize,
+    /// Index où les entrées diffèrent (une entrée absente d'un côté compte comme différente).
+    differing: Vec<usize>,
+}
+
+/// Exécute `function` dans la page, appelée avec `args` (sérialisés en JSON), et renvoie sa valeur.
+async fn run_js(page: &Page, function: &str, args: &[Value]) -> Result<Value> {
+    let args: Vec<String> = args.iter().map(Value::to_string).collect();
+    let call = format!("async () => ({function})({})", args.join(", "));
+    Ok(page
+        .evaluate_function(call)
+        .await?
+        .value()
+        .cloned()
+        .unwrap_or(Value::Null))
+}
+
+/// Texte du `body` de la page courante (JSON servi nu par ddragon).
+async fn page_text(page: &Page) -> Result<String> {
+    run_js(page, "() => document.body.innerText", &[])
+        .await?
+        .as_str()
+        .map(str::to_owned)
+        .context("texte de la page absent")
+}
+
+/// Bloc `qwik/json` renvoyé par `QWIK_BLOCK_JS`, ou erreur s'il est absent.
+fn qwik_block(value: &Value, label: &str) -> Result<String> {
+    value
+        .as_str()
+        .map(str::to_owned)
+        .with_context(|| format!("bloc qwik/json absent ({label})"))
+}
+
+/// Mesure de l'onglet des coéquipiers et de la page sans `lane` (`--team`).
+async fn run_team(
+    page: &Page,
+    observed: &Mutex<Vec<Observed>>,
+    args: &Args,
+    url: &str,
+) -> Result<TeamRun> {
+    let clicked = run_js(page, CLICK_JS, &[json!(SYNERGIES_BUTTON_XPATH)]).await?;
+    if clicked.as_bool() != Some(true) {
+        bail!("onglet « Common Teammates » absent de la page");
+    }
+    tokio::time::sleep(SCROLL_DELAY).await;
+    page.evaluate(format!("window.scrollTo(0, {MATCHUP_SCROLL_Y})"))
+        .await?;
+    tokio::time::sleep(SCROLL_DELAY).await;
+
+    let mut dom = Vec::new();
+    for row in TEAM_ROWS {
+        let value = run_js(
+            page,
+            WALK_ROW_JS,
+            &[
+                json!(ROW_BASE),
+                json!(row),
+                json!(CAROUSEL_SCROLL_X),
+                json!(MIN_PICKRATE),
+            ],
+        )
+        .await?;
+        let cells = to_matchups(row, &value, slug_from_team_href);
+        println!(
+            "[DATA] coéquipiers, ligne {row} ({}) : {} cases",
+            LANES[row - 2],
+            cells.len()
+        );
+        dom.extend(cells);
+    }
+
+    let responses: Vec<Observed> = observed
+        .lock()
+        .map(|mut list| std::mem::take(&mut *list))
+        .unwrap_or_default();
+    let team_slugs: Vec<&str> = dom.iter().map(|m| m.slug.as_str()).collect();
+    let team_games: Vec<String> = dom.iter().map(|m| m.games.to_string()).collect();
+    let mut replies = Vec::new();
+    for response in responses.into_iter().filter(|r| r.url.contains(TEAM_EP)) {
+        let body = read_body(page, response.request_id.clone()).await;
+        replies.push(TeamReply {
+            names: count_hits(&body, team_slugs.iter().copied()),
+            games: count_hits(&body, team_games.iter().map(String::as_str)),
+            url: response.url,
+            status: response.status,
+            mime: response.mime,
+            body,
+        });
+    }
+    match replies.first() {
+        Some(_) => println!("[OK] {} réponse(s) build-team observée(s)", replies.len()),
+        None => println!("[ALERTE] aucune réponse build-team observée après le clic"),
+    }
+
+    let replay = match replies.first() {
+        Some(first) => {
+            let value = run_js(page, REPLAY_JS, &[json!(first.url), json!(TEAM_REPLAYS)]).await?;
+            Some(Replay {
+                status: value["status"].as_i64().unwrap_or(0),
+                median_ms: median(
+                    value["ms"]
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter_map(Value::as_f64)
+                        .collect(),
+                ),
+            })
+        }
+        None => None,
+    };
+
+    let without_url = format!(
+        "https://lolalytics.com/lol/{}/build/?tier={TIER}&patch={PATCH}",
+        args.champion
+    );
+    let without_raw = qwik_block(
+        &run_js(page, QWIK_BLOCK_JS, &[json!(without_url)]).await?,
+        "sans lane",
+    )?;
+    let with_lane_raw = qwik_block(
+        &run_js(page, QWIK_BLOCK_JS, &[json!(url)]).await?,
+        "avec lane",
+    )?;
+    let without_lane: Value =
+        serde_json::from_str(&without_raw).context("bloc qwik/json sans lane")?;
+    let with_lane: Value =
+        serde_json::from_str(&with_lane_raw).context("bloc qwik/json avec lane")?;
+
+    // En dernier : la navigation vers ddragon quitte la page du champion.
+    let ddragon = if args.fixtures.is_some() {
+        Some(fetch_ddragon(page).await?)
+    } else {
+        None
+    };
+
+    Ok(TeamRun {
+        dom,
+        replies,
+        replay,
+        without_lane,
+        with_lane,
+        with_lane_raw,
+        ddragon,
+    })
+}
+
+/// Données ddragon des seuls champions de `DDRAGON_CHAMPIONS`, dans la version courante.
+async fn fetch_ddragon(page: &Page) -> Result<Value> {
+    page.goto(DDRAGON_VERSIONS_URL).await?;
+    let versions: Value = serde_json::from_str(&page_text(page).await?)?;
+    let version = versions[0].as_str().context("versions.json sans version")?;
+    page.goto(DDRAGON_CHAMPION_URL.replace("{version}", version).as_str())
+        .await?;
+    let full: Value = serde_json::from_str(&page_text(page).await?)?;
+    Ok(reduce_ddragon(&full, &DDRAGON_CHAMPIONS))
+}
+
+/// Tableau `objs` d'un bloc Qwik (vide s'il est absent).
+fn objs_of(value: &Value) -> &[Value] {
+    match value["objs"].as_array() {
+        Some(objs) => objs,
+        None => &[],
+    }
+}
+
+/// Compare les tableaux `objs` de deux blocs Qwik, entrée par entrée.
+fn diff_objs(a: &Value, b: &Value) -> ObjsDiff {
+    let (xa, xb) = (objs_of(a), objs_of(b));
+    let differing = (0..xa.len().max(xb.len()))
+        .filter(|&i| xa.get(i) != xb.get(i))
+        .collect();
+    ObjsDiff {
+        len_a: xa.len(),
+        len_b: xb.len(),
+        differing,
+    }
+}
+
+/// Ne garde de la réponse ddragon que `type`, `format`, `version` et les champions demandés.
+fn reduce_ddragon(full: &Value, keys: &[&str]) -> Value {
+    let mut out = serde_json::Map::new();
+    for key in ["type", "format", "version"] {
+        if let Some(value) = full.get(key) {
+            out.insert(key.to_owned(), value.clone());
+        }
+    }
+    let mut data = serde_json::Map::new();
+    for key in keys {
+        if let Some(value) = full["data"].get(key) {
+            data.insert((*key).to_owned(), value.clone());
+        }
+    }
+    out.insert("data".to_owned(), Value::Object(data));
+    Value::Object(out)
+}
+
+/// Enveloppe un bloc `qwik/json` dans une page HTML minimale, comme la page Lolalytics.
+fn wrap_qwik(bloc: &str) -> String {
+    format!(r#"<html><body><script type="qwik/json">{bloc}</script></body></html>"#)
+}
+
+/// Clés de premier niveau d'un JSON et forme de chaque valeur (tableau ou objet : sa taille).
+fn json_shape(body: &str) -> Vec<(String, String)> {
+    fn shape(value: &Value) -> String {
+        match value {
+            Value::Array(a) => format!("tableau de {}", a.len()),
+            Value::Object(o) => format!("objet de {}", o.len()),
+            Value::String(_) => "texte".to_owned(),
+            Value::Number(_) => "nombre".to_owned(),
+            Value::Bool(_) => "booléen".to_owned(),
+            Value::Null => "null".to_owned(),
+        }
+    }
+    match serde_json::from_str::<Value>(body) {
+        Ok(Value::Object(map)) => map.iter().map(|(k, v)| (k.clone(), shape(v))).collect(),
+        Ok(other) => vec![("(racine)".to_owned(), shape(&other))],
+        Err(err) => vec![("(JSON invalide)".to_owned(), err.to_string())],
+    }
+}
+
+/// Extrait tronqué d'une entrée `objs` pour le rapport.
+fn extract(value: Option<&Value>) -> String {
+    value.map_or_else(
+        || "(absent)".to_owned(),
+        |v| {
+            v.to_string()
+                .chars()
+                .take(DIFF_EXCERPT_CHARS)
+                .collect::<String>()
+                .replace('`', "'")
+        },
+    )
+}
+
+/// Écrit les fixtures de `ls-scrape` : bloc avec `lane`, réponse `build-team`, ddragon réduit.
+fn write_fixtures(dir: &Path, args: &Args, team: &TeamRun) -> Result<()> {
+    std::fs::create_dir_all(dir).with_context(|| format!("création de {}", dir.display()))?;
+    let stem = format!("{}_{}", args.champion, args.lane);
+    write_file(
+        &dir.join(format!("{stem}.html")),
+        &wrap_qwik(&team.with_lane_raw),
+    )?;
+    match team.replies.first() {
+        Some(reply) => write_file(&dir.join(format!("{stem}_team.json")), &reply.body)?,
+        None => println!("[ALERTE] pas de fixture coéquipiers : aucune réponse build-team"),
+    }
+    if let Some(ddragon) = &team.ddragon {
+        write_file(
+            &dir.join("ddragon_champion.json"),
+            &serde_json::to_string_pretty(ddragon)?,
+        )?;
+    }
+    Ok(())
+}
+
+fn write_file(path: &Path, content: &str) -> Result<()> {
+    std::fs::write(path, content).with_context(|| format!("écriture de {}", path.display()))?;
+    println!("[OK] fixture : {}", path.display());
+    Ok(())
+}
+
+/// Sections « Synergies » et « Page sans `lane` » du rapport (`--team`).
+fn render_team(out: &mut String, team: &TeamRun) -> Result<()> {
+    writeln!(out, "\n## Synergies\n")?;
+    writeln!(
+        out,
+        "Cases lues dans le DOM (onglet « Common Teammates ») : {}\n",
+        team.dom.len()
+    )?;
+    writeln!(out, "| Ligne | Poste | Cases |")?;
+    writeln!(out, "|---|---|---:|")?;
+    for row in TEAM_ROWS {
+        let count = team.dom.iter().filter(|m| m.row == row).count();
+        writeln!(out, "| {row} | {} | {count} |", LANES[row - 2])?;
+    }
+    writeln!(
+        out,
+        "\n### Réponses `build-team` ({})\n",
+        team.replies.len()
+    )?;
+    writeln!(out, "| Statut | MIME | Taille | Noms | Parties | URL |")?;
+    writeln!(out, "|---|---|---:|---:|---:|---|")?;
+    for r in &team.replies {
+        writeln!(
+            out,
+            "| {} | {} | {} | {} | {} | `{}` |",
+            r.status,
+            r.mime,
+            r.body.len(),
+            r.names,
+            r.games,
+            r.url
+        )?;
+    }
+    if let Some(first) = team.replies.first() {
+        writeln!(out, "\n### Forme du JSON\n")?;
+        writeln!(out, "| Clé | Forme |")?;
+        writeln!(out, "|---|---|")?;
+        for (key, shape) in json_shape(&first.body) {
+            writeln!(out, "| `{key}` | {shape} |")?;
+        }
+    }
+    if let Some(replay) = &team.replay {
+        let median = replay
+            .median_ms
+            .map_or_else(|| "—".to_owned(), |ms| format!("{ms:.0}"));
+        writeln!(out, "\n### Temps par appel\n")?;
+        writeln!(
+            out,
+            "Rejeu `fetch` de la première URL ({TEAM_REPLAYS} appels) : statut {}, médiane {median} ms.",
+            replay.status
+        )?;
+    }
+
+    let diff = diff_objs(&team.without_lane, &team.with_lane);
+    writeln!(out, "\n## Page sans `lane`\n")?;
+    writeln!(
+        out,
+        "- Entrées `objs` sans lane : {} ; avec lane : {}",
+        diff.len_a, diff.len_b
+    )?;
+    writeln!(out, "- Entrées différentes : {}\n", diff.differing.len())?;
+    for &i in diff.differing.iter().take(DIFF_SAMPLE) {
+        writeln!(
+            out,
+            "- index {i} : sans lane `{}` / avec lane `{}`",
+            extract(objs_of(&team.without_lane).get(i)),
+            extract(objs_of(&team.with_lane).get(i))
+        )?;
+    }
+    Ok(())
+}
+
 fn render(
     args: &Args,
     url: &str,
     page_time: Duration,
     dom: &[Matchup],
     inspected: &[Inspected],
+    team: Option<&TeamRun>,
 ) -> Result<String> {
     let mut out = String::new();
     writeln!(
@@ -414,6 +860,9 @@ fn render(
         writeln!(out, "| {row} | {lane} | {count} |")?;
     }
 
+    if let Some(team) = team {
+        render_team(&mut out, team)?;
+    }
     if let Some(db) = &args.compare {
         writeln!(out, "\n## Comparaison avec `{}`\n", db.display())?;
         compare(&mut out, db, args, dom)?;
@@ -559,5 +1008,75 @@ mod tests {
         assert_eq!(median(vec![3.0, 1.0, 2.0]), Some(2.0));
         assert_eq!(median(vec![4.0, 1.0, 2.0, 3.0]), Some(2.5));
         assert_eq!(median(Vec::new()), None);
+    }
+
+    #[test]
+    fn slug_allie_dans_le_lien_build() {
+        assert_eq!(
+            slug_from_team_href("/lol/jayce/build/?lane=top"),
+            Some("jayce")
+        );
+        assert_eq!(slug_from_team_href("/lol/malphite/vs/nasus/build/"), None);
+        assert_eq!(slug_from_team_href("/lol/jayce/stats/"), None);
+    }
+
+    #[test]
+    fn diff_objs_identiques_longueurs_et_entree_changee() {
+        let a = json!({"objs": [1, "x", {"k": 2}]});
+        assert_eq!(
+            diff_objs(&a, &a),
+            ObjsDiff {
+                len_a: 3,
+                len_b: 3,
+                differing: vec![]
+            }
+        );
+        let longer = json!({"objs": [1, "x", {"k": 2}, 9]});
+        assert_eq!(
+            diff_objs(&a, &longer),
+            ObjsDiff {
+                len_a: 3,
+                len_b: 4,
+                differing: vec![3]
+            }
+        );
+        let changed = json!({"objs": [1, "y", {"k": 2}]});
+        assert_eq!(
+            diff_objs(&a, &changed),
+            ObjsDiff {
+                len_a: 3,
+                len_b: 3,
+                differing: vec![1]
+            }
+        );
+    }
+
+    #[test]
+    fn ddragon_garde_trois_champions_et_version() {
+        let full = json!({
+            "type": "champion",
+            "format": "1.0.0",
+            "version": "14.23.1",
+            "data": {"Malphite": {"id": "Malphite"}, "Jayce": {}, "MonkeyKing": {},
+                     "Ahri": {}}
+        });
+        let reduced = reduce_ddragon(&full, &DDRAGON_CHAMPIONS);
+        assert_eq!(reduced["version"], "14.23.1");
+        assert_eq!(reduced["type"], "champion");
+        assert_eq!(
+            reduced["data"].as_object().map(serde_json::Map::len),
+            Some(3)
+        );
+        assert!(reduced["data"].get("Ahri").is_none());
+        let absent = reduce_ddragon(&json!({"data": {}}), &["Yone"]);
+        assert_eq!(absent["data"], json!({}));
+    }
+
+    #[test]
+    fn bloc_qwik_enveloppe() {
+        assert_eq!(
+            wrap_qwik(r#"{"objs":[]}"#),
+            r#"<html><body><script type="qwik/json">{"objs":[]}</script></body></html>"#
+        );
     }
 }
