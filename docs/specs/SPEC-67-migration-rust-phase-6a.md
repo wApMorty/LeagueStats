@@ -1,6 +1,6 @@
 # SPEC-67 — Migration Rust, phase 6a : socle Tauri + Leptos, écrans de partie, overlay
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages « à valider » en §2.
+**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 6 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) (« `ls-ui` + `ls-app` : écrans du Client LeagueStats,
@@ -45,8 +45,8 @@ draft, file, en partie, overlay, branchés sur `ls-live`, à l'identique du Pyth
 | Overlay | **Validé (@pj35, 2026-12-11)** : seconde fenêtre Tauri transparente, au premier plan, traversée par les clics, ouverte depuis le client ; non ouverte sous Linux |
 | Recette visuelle | **Validé (@pj35, 2026-12-11)** : captures headless des deux clients aux tailles 1 906 × 972 et 1 280 × 800, côte à côte, puis recette manuelle de @pj35 |
 | Fluidité | **Validé (@pj35, 2026-12-11)** : draft vue ≤ 1 s p90, bloquant, mesurée en vrai par le journal des tours |
-| Rendu Leptos | **À valider** : CSR (WASM servi par Tauri, `trunk`), pas de SSR : aucun serveur HTTP local |
-| Accès aux données du front | **À valider** : trait `Backend` dans `ls-ui` (commandes typées), deux implémentations : IPC Tauri, et fixtures JSON (feature `demo`) pour les captures et les tests |
+| Rendu Leptos | **Validé (@pj35, 2026-12-11)** : CSR (WASM servi par Tauri, `trunk`), pas de SSR : aucun serveur HTTP local |
+| Accès aux données du front | **Validé (@pj35, 2026-12-11)** : trait `Backend` dans `ls-ui` (commandes typées), deux implémentations : IPC Tauri, et fixtures JSON (feature `demo`) pour les captures et les tests |
 | htmx et scripts | **Décidé ici** : remplacés par des composants Leptos ; la logique de `ban_logic.js`, `rune_logic.js` passe en Rust dans `ls-ui` (testée par `cargo test`) |
 
 ## 3. Approches considérées

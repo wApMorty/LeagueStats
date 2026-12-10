@@ -149,7 +149,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 ### SPEC-64 — Phase 3 : `ls-model`, analysis, winprob, coaching
 
-[Spec](docs/specs/SPEC-64-migration-rust-phase-3.md). Arbitrages validés par @pj35 le 2026-12-11 : code LCU dans `ls-live` (phase 5), entraînement porté (coefficients à 1e-6, Brier à 1e-4), `crawl.db` en fichier Rust séparé importé. À valider : table `derived_values`, OneTricks dans `ls-scrape`, identifiant du modèle, modules sans appelant non portés.
+[Spec](docs/specs/SPEC-64-migration-rust-phase-3.md). Arbitrages validés par @pj35 le 2026-12-11 : code LCU dans `ls-live` (phase 5), entraînement porté (coefficients à 1e-6, Brier à 1e-4), `crawl.db` en fichier Rust séparé importé, table `derived_values`, OneTricks dans `ls-scrape`, identifiant du modèle, modules sans appelant non portés.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
@@ -168,7 +168,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 ### SPEC-65 — Phase 4 : `ls-draft`, moteur de draft, recommandations, loadout
 
-[Spec](docs/specs/SPEC-65-migration-rust-phase-4.md). Arbitrages validés par @pj35 le 2026-12-11 : seuil bloquant 200 ms p90 par recommandation, I/O LCU en phase 5. À valider : corpus de parité (469 + 219 drafts), console non portée.
+[Spec](docs/specs/SPEC-65-migration-rust-phase-4.md). Arbitrages validés par @pj35 le 2026-12-11 : seuil bloquant 200 ms p90 par recommandation, I/O LCU en phase 5, corpus de parité (469 + 219 drafts), console non portée.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
@@ -183,7 +183,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 ### SPEC-66 — Phase 5 : `ls-lcu` et `ls-live`, boucle du Live Coach
 
-[Spec](docs/specs/SPEC-66-migration-rust-phase-5.md). Arbitrages validés par @pj35 le 2026-12-11 : crate `ls-live`, enregistreur Python sur ~10 parties réelles. À valider : tâches longues en `tokio`, interrogation à 1 s, certificat épinglé.
+[Spec](docs/specs/SPEC-66-migration-rust-phase-5.md). Arbitrages validés par @pj35 le 2026-12-11 : crate `ls-live`, enregistreur Python sur ~10 parties réelles, tâches longues en `tokio`, interrogation à 1 s, certificat épinglé.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
@@ -199,7 +199,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 ### SPEC-67 — Phase 6a : socle Tauri + Leptos, écrans de partie, overlay
 
-[Spec](docs/specs/SPEC-67-migration-rust-phase-6a.md). Arbitrages validés par @pj35 le 2026-12-11 : phase 6 en deux specs, écrans à l'identique, overlay en seconde fenêtre, captures headless aux deux tailles puis recette, draft vue ≤ 1 s p90. À valider : Leptos CSR, `Backend` à deux implémentations.
+[Spec](docs/specs/SPEC-67-migration-rust-phase-6a.md). Arbitrages validés par @pj35 le 2026-12-11 : phase 6 en deux specs, écrans à l'identique, overlay en seconde fenêtre, captures headless aux deux tailles puis recette, draft vue ≤ 1 s p90, Leptos CSR, `Backend` à deux implémentations.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
@@ -215,7 +215,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 ### SPEC-68 — Phase 6b : écrans hors partie
 
-[Spec](docs/specs/SPEC-68-migration-rust-phase-6b.md). Arbitrages validés par @pj35 le 2026-12-11 : tous les écrans, groupe Client compris. À valider : graphiques SVG en Rust, actualisation en tâche, banc d'animations porté.
+[Spec](docs/specs/SPEC-68-migration-rust-phase-6b.md). Arbitrages validés par @pj35 le 2026-12-11 : tous les écrans, groupe Client compris, graphiques SVG en Rust, actualisation en tâche, banc d'animations porté.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
@@ -229,7 +229,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 ### SPEC-69 — Phase 7 : bascule, exécutable, suppression du Python
 
-[Spec](docs/specs/SPEC-69-migration-rust-phase-7.md). Arbitrages validés par @pj35 le 2026-12-11 : suppression après 2 semaines ou 20 parties en Rust seul, exe portable. À valider : version 10.0.0, cas de parité gelés, `data/` laissé intact, scripts d'étude supprimés.
+[Spec](docs/specs/SPEC-69-migration-rust-phase-7.md). Arbitrages validés par @pj35 le 2026-12-11 : suppression après 2 semaines ou 20 parties en Rust seul, exe portable, version 10.0.0, cas de parité gelés, `data/` laissé intact, scripts d'étude supprimés.
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|

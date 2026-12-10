@@ -1,6 +1,6 @@
 # SPEC-66 — Migration Rust, phase 5 : `ls-lcu` et `ls-live` (client LCU, boucle du Live Coach)
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages « à valider » en §2.
+**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 5 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-lcu` : client LCU, boucle du Live Coach ; parité sur
@@ -42,9 +42,9 @@ le vrai client LoL, sans interface, avec des décisions égales au Python sur de
 |---|---|
 | Où vit la boucle | **Validé (@pj35, 2026-12-11)** : nouveau crate `ls-live` (→ `ls-domain`, `ls-db`, `ls-model`, `ls-draft`, `ls-lcu`, `ls-scrape` pour OneTricks) ; `ls-app` ne fait que le brancher. ADR-005 amendé |
 | Corpus de parité | **Validé (@pj35, 2026-12-11)** : enregistreur Python lancé par @pj35 sur ~10 parties réelles (champ select → fin), anonymisé ; complété de séquences synthétiques pour les cas limites |
-| Tâches longues | **À valider** : crawl, éclaireur et capture dans des tâches `tokio` séparées de la draft (fin du blocage mesuré ci-dessus) ; la draft garde un tour d'1 s |
-| Rythme de la draft | **À valider** : interrogation toutes les 1 s comme le Python (parité tour à tour) ; le WebSocket ne sert qu'à l'interface (phase 6) |
-| Certificat | **À valider** : `riotgames.pem` (racine publique de Riot) épinglé par `rustls`, comme l'ADR ; pas d'option pour le désactiver |
+| Tâches longues | **Validé (@pj35, 2026-12-11)** : crawl, éclaireur et capture dans des tâches `tokio` séparées de la draft (fin du blocage mesuré ci-dessus) ; la draft garde un tour d'1 s |
+| Rythme de la draft | **Validé (@pj35, 2026-12-11)** : interrogation toutes les 1 s comme le Python (parité tour à tour) ; le WebSocket ne sert qu'à l'interface (phase 6) |
+| Certificat | **Validé (@pj35, 2026-12-11)** : `riotgames.pem` (racine publique de Riot) épinglé par `rustls`, comme l'ADR ; pas d'option pour le désactiver |
 | Linux | **Décidé ici** : `ls-lcu` compile et se teste sous Linux ; la découverte renvoie « client absent » (pas de LoL), la boucle attend sans erreur |
 | Best-effort | **Décidé ici** : chaque étape d'un tour renvoie `Result`, journalisée et oubliée ; un `panic` dans une tâche est rattrapé (`JoinHandle`) et la tâche relancée |
 

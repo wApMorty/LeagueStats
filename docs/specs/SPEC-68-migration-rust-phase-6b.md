@@ -1,6 +1,6 @@
 # SPEC-68 — Migration Rust, phase 6b : écrans hors partie du Client LeagueStats
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages « à valider » en §2.
+**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; seconde moitié
 de la phase 6 de l'[ADR-005](../adr/ADR-005-migration-rust.md), après [SPEC-67](SPEC-67-migration-rust-phase-6a.md).
@@ -38,9 +38,9 @@ client Python.
 |---|---|
 | Écrans | **Validé (@pj35, 2026-12-11)** : tous, groupe « Client » compris (Profil, Historique, Collection, Lobby, Social), à l'identique |
 | Recette | **Validé (@pj35, 2026-12-11)** : captures headless aux deux tailles (`cargo xtask shots`, SPEC-67), puis recette manuelle |
-| Graphiques | **À valider** : SVG produit en Rust par une fonction pure par graphique (`ls-ui::charts`), port direct de `charts.py`, testé par instantané `insta` |
-| Actualisation des données | **À valider** : `ls-scrape::run` puis `ls_model::refresh::after_scrape` dans une tâche `tokio` de `ls-app`, progression par événement, bouton Arrêter qui pose le drapeau ; un seul run à la fois |
-| Banc d'animations (`/_motion`) | **À valider** : porté (outil de réglage des transitions, SPEC-21) |
+| Graphiques | **Validé (@pj35, 2026-12-11)** : SVG produit en Rust par une fonction pure par graphique (`ls-ui::charts`), port direct de `charts.py`, testé par instantané `insta` |
+| Actualisation des données | **Validé (@pj35, 2026-12-11)** : `ls-scrape::run` puis `ls_model::refresh::after_scrape` dans une tâche `tokio` de `ls-app`, progression par événement, bouton Arrêter qui pose le drapeau ; un seul run à la fois |
+| Banc d'animations (`/_motion`) | **Validé (@pj35, 2026-12-11)** : porté (outil de réglage des transitions, SPEC-21) |
 
 ## 3. Approches considérées
 

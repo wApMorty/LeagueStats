@@ -1,6 +1,6 @@
 # SPEC-64 — Migration Rust, phase 3 : `ls-model` (analysis, winprob, coaching)
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages « à valider » en §2.
+**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 3 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-model` : analysis, winprob, coaching ».
@@ -51,10 +51,10 @@ prouvé égal au Python par le banc de parité, sans aucun accès au LCU.
 | Parité de l'entraînement | **Validé (@pj35, 2026-12-11)** : mêmes images tirées (MT19937 de Python reproduit), coefficients à 1e-6, Brier et calibration du rapport à 1e-4 ; inférence à 1e-9 |
 | `crawl.db` | **Validé (@pj35, 2026-12-11)** : fichier Rust séparé (bruts zstd), importé à blanc ici, définitivement en phase 7 |
 | Fluidité | **Validé (@pj35, 2026-12-11)** : rapportée ici (temps d'une évaluation de draft, d'un entraînement) ; seuil bloquant en phase 4 |
-| Valeurs dérivées de `db_meta` (shrink K, ordre de pick, indices par poste) | **À valider** : table `derived_values` (clé en liste fermée, JSON, date de calcul) plutôt qu'élargir le `CHECK` de `model_artifacts` (reconstruction de table en SQLite) |
-| Pages OneTricks lues par la grille | **À valider** : lecture HTTP dans `ls-scrape::onetricks` (dès cette phase, réutilisée par le loadout en phase 4), décodage en struct ; `ls-model` ne reçoit que la struct |
-| Identifiant du modèle | **À valider** : `wp-` + 8 premiers hex du SHA-256 du JSON `serde_json` des entrées et poids ; les prédictions importées gardent leur ancien identifiant |
-| Modules non portés | **À valider** : `pool_statistics.py`, `moneyball.py`, `retrain.py` (aucun appelant) |
+| Valeurs dérivées de `db_meta` (shrink K, ordre de pick, indices par poste) | **Validé (@pj35, 2026-12-11)** : table `derived_values` (clé en liste fermée, JSON, date de calcul) plutôt qu'élargir le `CHECK` de `model_artifacts` (reconstruction de table en SQLite) |
+| Pages OneTricks lues par la grille | **Validé (@pj35, 2026-12-11)** : lecture HTTP dans `ls-scrape::onetricks` (dès cette phase, réutilisée par le loadout en phase 4), décodage en struct ; `ls-model` ne reçoit que la struct |
+| Identifiant du modèle | **Validé (@pj35, 2026-12-11)** : `wp-` + 8 premiers hex du SHA-256 du JSON `serde_json` des entrées et poids ; les prédictions importées gardent leur ancien identifiant |
+| Modules non portés | **Validé (@pj35, 2026-12-11)** : `pool_statistics.py`, `moneyball.py`, `retrain.py` (aucun appelant) |
 | `binomial_tail`, `_to_points` | **Décidé ici** : dans `ls-model::stats` (fonctions pures), `ls-draft` les réutilise |
 
 ## 3. Approches considérées
@@ -199,6 +199,6 @@ mesuré par `scripts/parity/baseline.py --model` sur les mêmes entrées. Résul
 
 - ❌ Lecture du LCU (crawl, éclaireur, capture, veille d'après-partie) : `ls-live`, phase 5.
 - ❌ Moteur de draft (`src/draft`) et cache des bans de pool : phase 4.
-- ❌ `pool_statistics.py`, `moneyball.py`, `retrain.py` : sans appelant (à valider, §2).
+- ❌ `pool_statistics.py`, `moneyball.py`, `retrain.py` : sans appelant (§2).
 - ❌ Import définitif de `crawl.db` : phase 7.
 - ❌ Correction de bugs Python trouvés en route : consignés dans la spec et corrigés côté Rust (ADR-005).

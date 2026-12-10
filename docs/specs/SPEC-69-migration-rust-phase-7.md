@@ -1,6 +1,6 @@
 # SPEC-69 — Migration Rust, phase 7 : bascule, exécutable, suppression du Python
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages « à valider » en §2.
+**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 7 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « import définitif des données personnelles, exécutable,
@@ -36,10 +36,10 @@ supprimé, documentation et règles réécrites.
 |---|---|
 | Quand supprimer le Python | **Validé (@pj35, 2026-12-11)** : après la recette de la phase 6b, 2 semaines ou 20 parties en Rust seul sans régression bloquante ; le Python reste lançable en secours pendant ce temps ; tag git avant suppression |
 | Livrable | **Validé (@pj35, 2026-12-11)** : exe portable Tauri (`--no-bundle`), WebView2 du système, données dans le dossier de l'OS ; binaire Linux à côté |
-| Version | **À valider** : 10.0.0 (majeure : nouvelle base, scrape complet requis selon « Paramètres des skills ») |
-| Banc de parité après suppression | **À valider** : `scripts/parity/` et `parity.db` supprimés ; les cas JSON de `tests/fixtures/parity/cases/` déplacés sous `rust/` et gardés comme tests gelés (`ls-parity` reste) |
-| Données Python après import | **À valider** : `data/` laissé intact (lecture seule pour l'import), à supprimer par @pj35 à la main après la période d'usage |
-| Scripts d'étude | **À valider** : supprimés avec `src/` (leurs résultats sont dans `docs/` et la mémoire) ; aucun portage |
+| Version | **Validé (@pj35, 2026-12-11)** : 10.0.0 (majeure : nouvelle base, scrape complet requis selon « Paramètres des skills ») |
+| Banc de parité après suppression | **Validé (@pj35, 2026-12-11)** : `scripts/parity/` et `parity.db` supprimés ; les cas JSON de `tests/fixtures/parity/cases/` déplacés sous `rust/` et gardés comme tests gelés (`ls-parity` reste) |
+| Données Python après import | **Validé (@pj35, 2026-12-11)** : `data/` laissé intact (lecture seule pour l'import), à supprimer par @pj35 à la main après la période d'usage |
+| Scripts d'étude | **Validé (@pj35, 2026-12-11)** : supprimés avec `src/` (leurs résultats sont dans `docs/` et la mémoire) ; aucun portage |
 
 ## 3. Approches considérées
 

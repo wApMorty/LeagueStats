@@ -1,6 +1,6 @@
 # SPEC-65 — Migration Rust, phase 4 : `ls-draft` (moteur de draft, recommandations, loadout)
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages « à valider » en §2.
+**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 4 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-draft` : moteur de draft, recommandations, loadout ».
@@ -42,9 +42,9 @@ pures sur `ls-model`, aux mêmes classements que le Python, et sous 200 ms p90 p
 |---|---|
 | Seuil de fluidité | **Validé (@pj35, 2026-12-11)** : bloquant, calcul d'une recommandation ≤ 200 ms p90 sur le corpus du banc (release, PC de @pj35) |
 | Ce qui touche le LCU (survol, ban, écriture de build, phase, cycle de vie, chronomètre) | **Validé (@pj35, 2026-12-11)** : `ls-live`, phase 5. Ici, la décision pure (quoi survoler, quelle build écrire) |
-| Corpus de parité | **À valider** : 469 drafts de `parity.db`, chacune déroulée pick par pick (préfixes dans l'ordre des slots), plus 219 drafts de `crawl_parity.db` ; comparaison du top-n complet (ordre et scores) à chaque préfixe |
-| Lecture OneTricks | **À valider** : `ls-scrape::onetricks` de la phase 3, cache mémoire par (champion, poste, adversaire) dans `ls-live` ; `ls-draft` ne reçoit que `pageProps` décodé |
-| `commands.py`, `display.py`, `memory_diagnostics.py`, `pool_selection` interactif | **À valider** : non portés (console, stdin, diagnostic RSS) ; le pool se lit dans `pools` et `role_pools` |
+| Corpus de parité | **Validé (@pj35, 2026-12-11)** : 469 drafts de `parity.db`, chacune déroulée pick par pick (préfixes dans l'ordre des slots), plus 219 drafts de `crawl_parity.db` ; comparaison du top-n complet (ordre et scores) à chaque préfixe |
+| Lecture OneTricks | **Validé (@pj35, 2026-12-11)** : `ls-scrape::onetricks` de la phase 3, cache mémoire par (champion, poste, adversaire) dans `ls-live` ; `ls-draft` ne reçoit que `pageProps` décodé |
+| `commands.py`, `display.py`, `memory_diagnostics.py`, `pool_selection` interactif | **Validé (@pj35, 2026-12-11)** : non portés (console, stdin, diagnostic RSS) ; le pool se lit dans `pools` et `role_pools` |
 | Cache des bans | **Décidé ici** : migration `0005_pool_bans.sql`, recalcul ajouté à `refresh::after_scrape` |
 
 ## 3. Approches considérées
@@ -138,5 +138,5 @@ pool, stratégie et modèle n'ont pas changé depuis (écarts expliqués dans BA
 
 - ❌ Survol, ban, écriture de build, phase, cycle de vie, chronomètre : `ls-live`, phase 5.
 - ❌ Affichage de la draft : phase 6a.
-- ❌ Console (`commands.py`, `display.py`), diagnostic RSS : non portés (à valider, §2).
+- ❌ Console (`commands.py`, `display.py`), diagnostic RSS : non portés (§2).
 - ❌ Nouveau terme ou nouvelle stratégie : gel des fonctionnalités (ADR-005).
