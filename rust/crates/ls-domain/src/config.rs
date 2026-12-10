@@ -66,3 +66,6 @@ pub const DDRAGON_BASE_URL: &str = "https://ddragon.leagueoflegends.com";
 
 /// URL de base de Lolalytics (pages de build).
 pub const LOLALYTICS_BASE_URL: &str = "https://lolalytics.com";
+
+/// URL de l'API `mega` de Lolalytics (`ep=build-team`, coéquipiers par poste allié).
+pub const LOLALYTICS_API_URL: &str = "https://a1.lolalytics.com/mega/";

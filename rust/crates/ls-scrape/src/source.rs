@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use ls_domain::Role;
 use ls_domain::config::{
-    DDRAGON_BASE_URL, LOLALYTICS_BASE_URL, LOLALYTICS_WINDOW, SCRAPE_ATTEMPTS,
+    DDRAGON_BASE_URL, LOLALYTICS_API_URL, LOLALYTICS_BASE_URL, LOLALYTICS_WINDOW, SCRAPE_ATTEMPTS,
     SCRAPE_BACKOFF_MAX_S, SCRAPE_BACKOFF_MIN_S, SCRAPE_REQUEST_DELAY_MS, SCRAPE_TIMEOUT_S,
     SCRAPE_USER_AGENT,
 };
@@ -25,6 +25,14 @@ pub trait Source: Sync {
         lane: Option<Role>,
         tier: &str,
     ) -> impl Future<Output = Result<String, ScrapeError>> + Send;
+
+    /// Corps brut de `build-team` : coéquipiers du champion par poste allié (`lane` obligatoire).
+    fn team(
+        &self,
+        slug: &str,
+        lane: Role,
+        tier: &str,
+    ) -> impl Future<Output = Result<String, ScrapeError>> + Send;
 }
 
 /// URL de la page de build Lolalytics, avec `lane` si `Some`.
@@ -38,6 +46,18 @@ pub fn build_page_url(slug: &str, lane: Option<Role>, tier: &str) -> String {
         ),
         None => format!("{base}?tier={tier}&patch={LOLALYTICS_WINDOW}"),
     }
+}
+
+/// URL de l'API `build-team` (coéquipiers d'un champion à un poste, JSON simple).
+///
+/// Paramètres relevés au clic sur « Common Teammates » (`SPIKE_LOLALYTICS`, « Synergies (phase 2) ») :
+/// `v=1` version du protocole, `queue=ranked` et `region=all` filtres de la page.
+#[must_use]
+pub fn team_url(slug: &str, lane: Role, tier: &str) -> String {
+    format!(
+        "{LOLALYTICS_API_URL}?ep=build-team&v=1&patch={LOLALYTICS_WINDOW}&c={slug}&lane={}&tier={tier}&queue=ranked&region=all",
+        lane.as_str()
+    )
 }
 
 /// Attente avant le nouvel essai après l'essai `attempt` raté (1 = premier), bornée à
@@ -147,6 +167,10 @@ impl Source for HttpSource {
     ) -> Result<String, ScrapeError> {
         self.get(&build_page_url(slug, lane, tier)).await
     }
+
+    async fn team(&self, slug: &str, lane: Role, tier: &str) -> Result<String, ScrapeError> {
+        self.get(&team_url(slug, lane, tier)).await
+    }
 }
 
 #[cfg(test)]
@@ -163,6 +187,14 @@ mod tests {
         assert_eq!(
             build_page_url("Malphite", None, "master_plus"),
             "https://lolalytics.com/lol/Malphite/build/?tier=master_plus&patch=14"
+        );
+    }
+
+    #[test]
+    fn team_url_exacte() {
+        assert_eq!(
+            team_url("malphite", Role::Top, "master_plus"),
+            "https://a1.lolalytics.com/mega/?ep=build-team&v=1&patch=14&c=malphite&lane=top&tier=master_plus&queue=ranked&region=all"
         );
     }
 

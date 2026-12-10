@@ -241,6 +241,19 @@ pub fn grade_completeness<S: BuildHasher>(
     }
 }
 
+/// Synergies d'une équipe : filtre `pickrate >= min_pickrate` sur chaque poste allié, puis un
+/// coéquipier par id (sans duel direct, donc le plus joué).
+#[must_use]
+pub fn synergies_for(team: &[Vec<Stat>; 5], min_pickrate: f64) -> Vec<Stat> {
+    let kept: Vec<Stat> = team
+        .iter()
+        .flatten()
+        .filter(|stat| stat.pickrate >= min_pickrate)
+        .cloned()
+        .collect();
+    one_per_opponent(&[], &kept)
+}
+
 /// Indice du poste dans `Role::ALL` (l'ordre des tableaux `enemies`).
 const fn role_index(role: Role) -> usize {
     match role {
