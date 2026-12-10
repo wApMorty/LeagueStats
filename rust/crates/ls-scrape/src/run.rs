@@ -285,7 +285,18 @@ async fn read_lanes(
         check(stop)?;
         let matchups = match source.build_page(slug, Some(lane), tier).await {
             Ok(html) => parse_build_page(&html)
-                .map(|page| matchups_for(&page, t.min_pickrate))
+                .and_then(|page| {
+                    // Une page d'un autre poste (repli de Lolalytics) rangerait ses duels sous
+                    // le poste demandé : elle compte comme une page en échec.
+                    if page.lane == lane {
+                        Ok(matchups_for(&page, t.min_pickrate))
+                    } else {
+                        Err(ScrapeError::Decode(format!(
+                            "page du poste {} au lieu de {lane}",
+                            page.lane
+                        )))
+                    }
+                })
                 .inspect_err(|err| tracing::warn!(%slug, %lane, %err, "page indécodable"))
                 .ok(),
             Err(err) => {

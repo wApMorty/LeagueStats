@@ -36,6 +36,8 @@ struct FakeSource {
     page: String,
     team: String,
     failures: HashSet<(String, Option<Role>)>,
+    /// Couples servis avec la page `top` d'origine, quel que soit le poste demandé.
+    wrong_lane: HashSet<(String, Role)>,
     requests: AtomicUsize,
     stop_after: Option<usize>,
     stop: Arc<AtomicBool>,
@@ -48,6 +50,7 @@ impl FakeSource {
             page: fixture("malphite_top.html"),
             team: fixture("malphite_top_team.json"),
             failures: HashSet::new(),
+            wrong_lane: HashSet::new(),
             requests: AtomicUsize::new(0),
             stop_after: None,
             stop,
@@ -85,12 +88,40 @@ impl Source for FakeSource {
         lane: Option<Role>,
         _tier: &str,
     ) -> Result<String, ScrapeError> {
-        self.reply(slug, lane, &self.page)
+        match lane {
+            Some(role) if !self.wrong_lane.contains(&(slug.to_owned(), role)) => {
+                self.reply(slug, lane, &page_with_lane(&self.page, role))
+            }
+            _ => self.reply(slug, lane, &self.page),
+        }
     }
 
     async fn team(&self, slug: &str, _lane: Role, _tier: &str) -> Result<String, ScrapeError> {
         self.reply(slug, None, &self.team)
     }
+}
+
+/// Page de la fixture dont `header.lane` annonce `role`, comme Lolalytics pour `lane=<role>`.
+fn page_with_lane(html: &str, role: Role) -> String {
+    let open = r#"<script type="qwik/json">"#;
+    let start = html.find(open).unwrap() + open.len();
+    let end = start + html[start..].find("</script>").unwrap();
+    let mut state: serde_json::Value = serde_json::from_str(&html[start..end]).unwrap();
+    let objs = state["objs"].as_array_mut().unwrap();
+    let index = |v: &serde_json::Value| usize::from_str_radix(v.as_str().unwrap(), 36).unwrap();
+    let page = objs
+        .iter()
+        .position(|o| o.get("enemy").is_some() && o.get("enemy_h").is_some())
+        .unwrap();
+    let header = index(&objs[page]["header"]);
+    let lane = index(&objs[header]["lane"]);
+    objs[lane] = serde_json::Value::from(role.as_str());
+    format!(
+        "{}{}{}",
+        &html[..start],
+        serde_json::to_string(&state).unwrap(),
+        &html[end..]
+    )
 }
 
 /// Seuils abaissés : la fixture n'a que 3 champions.
@@ -316,4 +347,27 @@ async fn champion_absent_de_ddragon_supprime_scores_des_autres_intacts() {
     let scores = list_champion_scores(&db).await.unwrap();
     assert_eq!(scores.len(), 1);
     assert_eq!(scores[0].champion_id, 54);
+}
+
+#[tokio::test]
+async fn page_d_un_autre_poste_comptee_en_echec() {
+    // Lolalytics renvoie la page `top` pour une demande `lane=middle` : ses duels sont ceux du
+    // top, les ranger sous `middle` fausserait le référentiel sans erreur.
+    let db = Db::open_in_memory().await.unwrap();
+    let stop = Arc::new(AtomicBool::new(false));
+    let mut source = FakeSource::new(Arc::clone(&stop));
+    source.wrong_lane.insert(("jayce".to_owned(), Role::Middle));
+
+    let row = run(&db, &source, "master_plus", &low(), &quiet, &stop)
+        .await
+        .unwrap();
+
+    assert_eq!(row.status, "partial", "{row:?}");
+    assert_eq!(row.pages_failed, 1);
+    let matchups = list_matchups(&db).await.unwrap();
+    assert!(
+        !matchups
+            .iter()
+            .any(|m| m.champion_id == 126 && m.role == "middle")
+    );
 }
