@@ -89,11 +89,12 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
 | 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟠 CI (`sqlx prepare --check`) à confirmer au push |
 | 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟠 implémentée, scrape croisé à faire |
-| 3 | `ls-model` : analysis, winprob, coaching | — | ⬜ |
-| 4 | `ls-draft` : moteur de draft, recommandations, loadout | — | ⬜ |
-| 5 | `ls-lcu` : client LCU, boucle du Live Coach | — | ⬜ |
-| 6 | `ls-ui` + `ls-app` : Client LeagueStats en Leptos et Tauri | — | ⬜ |
-| 7 | Bascule : import des données, exécutable, suppression du Python | — | ⬜ |
+| 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | 🟡 rédigée |
+| 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟡 rédigée |
+| 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟡 rédigée |
+| 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟡 rédigée |
+| 6b | Écrans hors partie | SPEC-68 | 🟡 rédigée |
+| 7 | Bascule : import des données, exécutable, suppression du Python | SPEC-69 | 🟡 rédigée |
 
 ### SPEC-61 — Phase 0 : socle, banc de parité, spike scraping, mesures de référence
 
@@ -145,6 +146,99 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 327 | Parité : sondes `one_per_opponent`, `select_lanes`, `completeness` | 3 | 323 | ✅ (25, 177 et 4 cas) |
 | 328 | Scrape croisé par @pj35, `SCRAPE_PARITY.md`, clôture | 3 | 326, 327 | ⬜ |
 | 329 | Conditionnelle (si 321 échoue, remplace 324) : synergies en headless | 5 | 321, 323 | ➖ sans objet (321 réussie) |
+
+### SPEC-64 — Phase 3 : `ls-model`, analysis, winprob, coaching
+
+[Spec](docs/specs/SPEC-64-migration-rust-phase-3.md). Arbitrages validés par @pj35 le 2026-12-11 : code LCU dans `ls-live` (phase 5), entraînement porté (coefficients à 1e-6, Brier à 1e-4), `crawl.db` en fichier Rust séparé importé. À valider : table `derived_values`, OneTricks dans `ls-scrape`, identifiant du modèle, modules sans appelant non portés.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 330 | Extrait : `crawl_parity.db` et 40 parties personnelles anonymisées, test d'anonymisation ; lancé par @pj35 | 3 | — | ⬜ |
+| 331 | Socle : modules, constantes, `MatchupMatrix`, `derived_values`, `stats.rs` ; sondes `mt_random` | 3 | — | ⬜ |
+| 332 | Cœur : agrégation, shrink, scoring, `champion_scores`, calibration ; sondes `shrink`, `champion_scores` | 5 | 331 | ⬜ |
+| 333 | Évaluation : maîtrise, `GameEvaluator`, stratégies, exposition, anticipation ; sondes `game_eval`, `mastery`, `strategy` | 5 | 332 | ⬜ |
+| 334 | Pools et ordre : blindabilité, ordre de pick, pools, trios, bans, recommandations, tier list, équipe, lane restante ; sondes | 5 | 333 | ⬜ |
+| 335 | `winprob` inférence : état, `WinModel`, forme, impact, draft, live, pending ; sondes `winprob_state`, `winprob_infer`, `form`, `impact` | 5 | 330, 331 | ⬜ |
+| 336 | Crawl : migrations `migrations_crawl`, `CrawlDb`, dépôt, fonctions pures de `crawl.py`, import à blanc ; `lane_indices` et sa sonde | 5 | 330, 335 | ⬜ |
+| 337 | Entraînement : `fit`, `train`, `report`, binaire `ls-train` ; sonde `winprob_fit` | 3 | 335, 336 | ⬜ |
+| 338 | `ls-scrape::onetricks` (page, décodage `__NEXT_DATA__`) ; coaching : métriques, constats, objectifs ; sondes `coaching_metrics`, `coaching_findings` | 5 | 330, 331 | ⬜ |
+| 339 | Coaching : grille, progression, rapport, résultats, rang ; sondes `grid`, `progression`, `results` | 3 | 338 | ⬜ |
+| 340 | Recalculs après scrape dans `ls-update` (`refresh::after_scrape`), couches | 2 | 334, 336 | ⬜ |
+| 341 | Bench, recalcul du coaching sur l'import à blanc (§6, critère 8), clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 337, 339, 340 | ⬜ |
+
+### SPEC-65 — Phase 4 : `ls-draft`, moteur de draft, recommandations, loadout
+
+[Spec](docs/specs/SPEC-65-migration-rust-phase-4.md). Arbitrages validés par @pj35 le 2026-12-11 : seuil bloquant 200 ms p90 par recommandation, I/O LCU en phase 5. À valider : corpus de parité (469 + 219 drafts), console non portée.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 342 | État : `DraftState`, phases, `parse_session`, rôles, pool et préférences en lecture ; sonde `draft_parse` | 5 | SPEC-64 | ⬜ |
+| 343 | Moteur : scoring, `DraftSearch`, `Context`, `recommend` ; sonde `draft_recommend` sur le corpus | 5 | 342 | ⬜ |
+| 344 | Bans : conseil de ban, cache `pool_bans`, migration, recalcul après scrape ; sonde `draft_bans` | 3 | 343 | ⬜ |
+| 345 | Fin de draft : analyse finale, vérification des postes, rapprochement des prédictions, avis de calibration ; sonde `final_analysis` | 5 | 343 | ⬜ |
+| 346 | Conseils et instantané : `snapshot`, place de pick, échange de rôle, duel ; sondes | 3 | 343 | ⬜ |
+| 347 | Loadout : sélection de build, décision de cible ; sondes `loadout_build`, `loadout_target` | 5 | 342, SPEC-64 (338) | ⬜ |
+| 348 | Corpus `crawl_parity.db` dans le dump, bench bloquant, `baseline.py --draft` | 5 | 343 | ⬜ |
+| 349 | Clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 2 | 344 à 348 | ⬜ |
+
+### SPEC-66 — Phase 5 : `ls-lcu` et `ls-live`, boucle du Live Coach
+
+[Spec](docs/specs/SPEC-66-migration-rust-phase-5.md). Arbitrages validés par @pj35 le 2026-12-11 : crate `ls-live`, enregistreur Python sur ~10 parties réelles. À valider : tâches longues en `tokio`, interrogation à 1 s, certificat épinglé.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 350 | Enregistreur `record_lcu.py`, anonymisation, ~10 parties par @pj35 | 3 | — | ⬜ |
+| 351 | `ls-lcu` : découverte (Windows, Linux), `LcuClient` épinglé, méthodes, Live Client API, `trait Lcu`, `ReplayLcu` | 5 | — | ⬜ |
+| 352 | `ls-lcu` : WebSocket, reconnexion, tests sur un serveur `tokio-tungstenite` local | 3 | 351 | ⬜ |
+| 353 | `ls-live` : crate, couches, ADR-005 amendé ; `Monitor`, cycle de vie, phase, journal des tours, `Event` | 5 | 351, SPEC-65 | ⬜ |
+| 354 | Draft dans la boucle : analyse, survol, ban, build OneTricks, rapprochement, vérification des postes | 5 | 353 | ⬜ |
+| 355 | Après-partie : capture, veille, LP, constats, prédictions en attente | 5 | 353 | ⬜ |
+| 356 | Crawl et éclaireur en tâches `tokio`, partie en cours (`ingame.rs`) | 5 | 353 | ⬜ |
+| 357 | Rejeu : sonde `live_replay`, `tests/replay.rs`, cas synthétiques | 5 | 350, 354 à 356 | ⬜ |
+| 358 | Binaire `ls-coach`, vérification réelle par @pj35 sur 3 parties, BASELINE.md (durée des tours), clôture | 1 | 357 | ⬜ |
+
+### SPEC-67 — Phase 6a : socle Tauri + Leptos, écrans de partie, overlay
+
+[Spec](docs/specs/SPEC-67-migration-rust-phase-6a.md). Arbitrages validés par @pj35 le 2026-12-11 : phase 6 en deux specs, écrans à l'identique, overlay en seconde fenêtre, captures headless aux deux tailles puis recette, draft vue ≤ 1 s p90. À valider : Leptos CSR, `Backend` à deux implémentations.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 359 | Socle : Tauri v2, Leptos CSR, `trunk`, cible WASM en CI, licences, `ls-domain::view`, `Backend` et `DemoBackend` | 5 | SPEC-66 | ⬜ |
+| 360 | Fenêtre et navigation : `shell.rs`, routeur, `style.css`, polices, cache DDragon, état client, erreur | 5 | 359 | ⬜ |
+| 361 | Pont `ls-live` → front (événements), commandes de base, accueil | 3 | 360 | ⬜ |
+| 362 | Draft (1/2) : vue, actions, grimoire, logique de ban | 5 | 361 | ⬜ |
+| 363 | Draft (2/2) : loadout, runes et `rune_logic`, skins, échanges, plan | 5 | 362 | ⬜ |
+| 364 | File, partie trouvée, en partie | 5 | 361 | ⬜ |
+| 365 | Overlay : seconde fenêtre, clics traversants (Windows), absente sous Linux | 3 | 364 | ⬜ |
+| 366 | `cargo xtask shots` (Rust et Python, deux tailles) et données `demo/` des écrans 6a | 5 | 360 | ⬜ |
+| 367 | Mesure de la draft vue, recette de @pj35, BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 362 à 366 | ⬜ |
+
+### SPEC-68 — Phase 6b : écrans hors partie
+
+[Spec](docs/specs/SPEC-68-migration-rust-phase-6b.md). Arbitrages validés par @pj35 le 2026-12-11 : tous les écrans, groupe Client compris. À valider : graphiques SVG en Rust, actualisation en tâche, banc d'animations porté.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 368 | Données : écran, actualisation en tâche, progression, arrêt, Elo | 5 | SPEC-67 | ⬜ |
+| 369 | Préparer (1/2) : pool, arbre, suggestions à swiper | 5 | SPEC-67 | ⬜ |
+| 370 | Préparer (2/2) : méta du poste, stratégies, plans, blindabilité | 3 | 369 | ⬜ |
+| 371 | Progresser : parties, détail, LP, après-partie, graphiques SVG | 5 | SPEC-67 | ⬜ |
+| 372 | Progresser : progression, rang, calibration et son application | 3 | 371 | ⬜ |
+| 373 | Client : profil, historique, collection, lobby, social ; banc d'animations | 5 | SPEC-67 | ⬜ |
+| 374 | Captures `demo/` et paires de tous les écrans 6b, recette de @pj35, statuts, ADR-005, `TODO.md`, index | 3 | 368 à 373 | ⬜ |
+
+### SPEC-69 — Phase 7 : bascule, exécutable, suppression du Python
+
+[Spec](docs/specs/SPEC-69-migration-rust-phase-7.md). Arbitrages validés par @pj35 le 2026-12-11 : suppression après 2 semaines ou 20 parties en Rust seul, exe portable. À valider : version 10.0.0, cas de parité gelés, `data/` laissé intact, scripts d'étude supprimés.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 375 | `import-legacy --final` (garde anti double import, crawl), `--check` de l'exécutable | 3 | SPEC-68 | ⬜ |
+| 376 | `cargo xtask dist`, version 10.0.0, binaires Windows et Linux | 3 | 375 | ⬜ |
+| 377 | Import définitif, scrape et entraînement Rust par @pj35 ; début de `BASCULE.md` | 1 | 376 | ⬜ |
+| 378 | Période d'usage (2 semaines ou 20 parties), incidents corrigés au fil de l'eau | 2 | 377 | ⬜ |
+| 379 | Tag `python-final`, suppression du Python, cas de parité déplacés, CI Python retirée | 5 | 378 | ⬜ |
+| 380 | Docs et règles réécrites, ADR-005 terminé, `TODO.md`, CHANGELOG ; release 10.0.0 par `/release` | 3 | 379 | ⬜ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
