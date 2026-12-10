@@ -1,0 +1,226 @@
+//! Sources de données du scrape : trait `Source`, implémentation HTTP, débit et essais.
+
+use std::future::Future;
+use std::time::Duration;
+
+use ls_domain::Role;
+use ls_domain::config::{
+    DDRAGON_BASE_URL, LOLALYTICS_BASE_URL, LOLALYTICS_WINDOW, SCRAPE_ATTEMPTS,
+    SCRAPE_BACKOFF_MAX_S, SCRAPE_BACKOFF_MIN_S, SCRAPE_REQUEST_DELAY_MS, SCRAPE_TIMEOUT_S,
+    SCRAPE_USER_AGENT,
+};
+
+use crate::ddragon;
+use crate::error::ScrapeError;
+
+/// Source distante du scrape. `HttpSource` en production, une fausse source dans les tests.
+pub trait Source: Sync {
+    /// Corps brut de `champion.json` de la version `DDragon` courante.
+    fn ddragon(&self) -> impl Future<Output = Result<String, ScrapeError>> + Send;
+
+    /// Corps brut de la page de build d'un champion (`lane` absent = page sans poste).
+    fn build_page(
+        &self,
+        slug: &str,
+        lane: Option<Role>,
+        tier: &str,
+    ) -> impl Future<Output = Result<String, ScrapeError>> + Send;
+}
+
+/// URL de la page de build Lolalytics, avec `lane` si `Some`.
+#[must_use]
+pub fn build_page_url(slug: &str, lane: Option<Role>, tier: &str) -> String {
+    let base = format!("{LOLALYTICS_BASE_URL}/lol/{slug}/build/");
+    match lane {
+        Some(lane) => format!(
+            "{base}?lane={}&tier={tier}&patch={LOLALYTICS_WINDOW}",
+            lane.as_str()
+        ),
+        None => format!("{base}?tier={tier}&patch={LOLALYTICS_WINDOW}"),
+    }
+}
+
+/// Attente avant le nouvel essai après l'essai `attempt` raté (1 = premier), bornée à
+/// `[SCRAPE_BACKOFF_MIN_S, SCRAPE_BACKOFF_MAX_S]` (`wait_exponential` de tenacity).
+#[must_use]
+pub fn backoff(attempt: u32) -> Duration {
+    let secs = 2u64
+        .saturating_pow(attempt.saturating_sub(1))
+        .clamp(SCRAPE_BACKOFF_MIN_S, SCRAPE_BACKOFF_MAX_S);
+    Duration::from_secs(secs)
+}
+
+/// Exécute `op` jusqu'à `attempts` fois. Attend `SCRAPE_REQUEST_DELAY_MS` avant chaque essai et
+/// `backoff` entre deux échecs ; renvoie la dernière erreur si tous échouent.
+async fn with_retries<T, F, Fut>(attempts: u32, mut op: F) -> Result<T, ScrapeError>
+where
+    F: FnMut() -> Fut,
+    Fut: Future<Output = Result<T, ScrapeError>>,
+{
+    let mut attempt = 1;
+    loop {
+        tokio::time::sleep(Duration::from_millis(SCRAPE_REQUEST_DELAY_MS)).await;
+        match op().await {
+            Ok(value) => return Ok(value),
+            Err(err) if attempt >= attempts => return Err(err),
+            Err(err) => {
+                tracing::warn!(attempt, error = %err, "essai de scrape raté, nouvel essai");
+                tokio::time::sleep(backoff(attempt)).await;
+                attempt += 1;
+            }
+        }
+    }
+}
+
+/// Source HTTP (`reqwest`) : UA de navigateur, délai `SCRAPE_TIMEOUT_S`, essais de `with_retries`.
+#[derive(Debug, Clone)]
+pub struct HttpSource {
+    client: reqwest::Client,
+}
+
+impl HttpSource {
+    /// Crée le client HTTP du scrape.
+    ///
+    /// # Errors
+    ///
+    /// `Http` si le client `reqwest` ne peut pas être construit (TLS indisponible, par exemple).
+    pub fn new() -> Result<Self, ScrapeError> {
+        let client = reqwest::Client::builder()
+            .user_agent(SCRAPE_USER_AGENT)
+            .timeout(Duration::from_secs(SCRAPE_TIMEOUT_S))
+            .gzip(true)
+            .build()
+            .map_err(|source| ScrapeError::Http {
+                url: "(construction du client)".to_string(),
+                source,
+            })?;
+        Ok(Self { client })
+    }
+
+    /// Un seul GET ; un statut non 2xx donne `Status`.
+    async fn get_once(&self, url: &str) -> Result<String, ScrapeError> {
+        let response = self
+            .client
+            .get(url)
+            .send()
+            .await
+            .map_err(|source| ScrapeError::Http {
+                url: url.to_string(),
+                source,
+            })?;
+        let status = response.status();
+        if !status.is_success() {
+            return Err(ScrapeError::Status {
+                url: url.to_string(),
+                status: status.as_u16(),
+            });
+        }
+        response.text().await.map_err(|source| ScrapeError::Http {
+            url: url.to_string(),
+            source,
+        })
+    }
+
+    /// GET avec le débit et les essais de `with_retries`.
+    async fn get(&self, url: &str) -> Result<String, ScrapeError> {
+        with_retries(SCRAPE_ATTEMPTS, || self.get_once(url)).await
+    }
+}
+
+impl Source for HttpSource {
+    async fn ddragon(&self) -> Result<String, ScrapeError> {
+        let versions = self
+            .get(&format!("{DDRAGON_BASE_URL}/api/versions.json"))
+            .await?;
+        let version = ddragon::parse_versions(&versions)?;
+        self.get(&format!(
+            "{DDRAGON_BASE_URL}/cdn/{version}/data/en_US/champion.json"
+        ))
+        .await
+    }
+
+    async fn build_page(
+        &self,
+        slug: &str,
+        lane: Option<Role>,
+        tier: &str,
+    ) -> Result<String, ScrapeError> {
+        self.get(&build_page_url(slug, lane, tier)).await
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn build_page_url_avec_et_sans_poste() {
+        assert_eq!(
+            build_page_url("Malphite", Some(Role::Top), "master_plus"),
+            "https://lolalytics.com/lol/Malphite/build/?lane=top&tier=master_plus&patch=14"
+        );
+        assert_eq!(
+            build_page_url("Malphite", None, "master_plus"),
+            "https://lolalytics.com/lol/Malphite/build/?tier=master_plus&patch=14"
+        );
+    }
+
+    #[test]
+    fn backoff_borne_entre_min_et_max() {
+        let secs: Vec<u64> = (1..=5).map(|n| backoff(n).as_secs()).collect();
+        assert_eq!(secs, vec![2, 2, 4, 8, 10]);
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn with_retries_succes_au_troisieme_essai() {
+        let mut calls = 0;
+        let start = tokio::time::Instant::now();
+        let result = with_retries(3, || {
+            calls += 1;
+            let ok = calls == 3;
+            async move {
+                if ok {
+                    Ok(42)
+                } else {
+                    Err(ScrapeError::Decode("essai raté".to_string()))
+                }
+            }
+        })
+        .await;
+        assert_eq!(result.unwrap(), 42);
+        assert_eq!(calls, 3);
+        // 3 délais de requête + backoff(1) + backoff(2)
+        assert_eq!(
+            start.elapsed(),
+            Duration::from_millis(3 * 250 + 2_000 + 2_000)
+        );
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn with_retries_echec_permanent_renvoie_la_derniere_erreur() {
+        let mut calls = 0;
+        let result: Result<(), ScrapeError> = with_retries(3, || {
+            calls += 1;
+            let n = calls;
+            async move { Err(ScrapeError::Decode(format!("essai {n}"))) }
+        })
+        .await;
+        assert_eq!(calls, 3);
+        assert!(matches!(result, Err(ScrapeError::Decode(m)) if m == "essai 3"));
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn with_retries_succes_immediat_un_seul_appel() {
+        let mut calls = 0;
+        let start = tokio::time::Instant::now();
+        let result = with_retries(3, || {
+            calls += 1;
+            async { Ok::<_, ScrapeError>(()) }
+        })
+        .await;
+        assert!(result.is_ok());
+        assert_eq!(calls, 1);
+        assert_eq!(start.elapsed(), Duration::from_millis(250));
+    }
+}

@@ -10,6 +10,11 @@ allow = [
     # SPEC-62 : `zstd`, `zstd-safe`, `zstd-sys` (compression des bruts), licences BSD permissives.
     "BSD-2-Clause",
     "BSD-3-Clause",
+    # SPEC-63 : `reqwest` en `rustls` tire `aws-lc-rs`, `aws-lc-sys`, `rustls-webpki` et `untrusted`
+    # (ISC), `aws-lc-sys` (MIT-0) et `webpki-root-certs` (CDLA-Permissive-2.0). Permissives.
+    "ISC",
+    "MIT-0",
+    "CDLA-Permissive-2.0",
 ]
 # SPEC-62 §2 : `option-ext` (tiré par `directories`) est sous MPL-2.0, utilisé sans modification.
 # Seule exception de licence (critère 2).

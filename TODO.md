@@ -137,7 +137,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
 | 321 | Mesure de l'API des coéquipiers et de la page sans `lane` (spike `--team`, lancé par @pj35), fixtures | 3 | — | ⬜ |
-| 322 | Socle : dépendances, constantes, `Source`/`HttpSource` (débit, essais), DDragon | 3 | — | ⬜ |
+| 322 | Socle : dépendances, constantes, `Source`/`HttpSource` (débit, essais), DDragon | 3 | — | ✅ (`reqwest` 0.13 en `rustls` : licences ISC, MIT-0, CDLA-Permissive-2.0) |
 | 323 | Décodage Qwik et règles (postes, un adversaire par ligne, complétude), tests | 5 | 321, 322 | ⬜ |
 | 324 | Synergies par l'API `build-team`, tests | 3 | 321, 323 | ⬜ |
 | 325 | Orchestrateur `run`, migration `scrape_runs`, `replace_scraped`, tests de bout en bout | 5 | 323, 324 | ⬜ |
