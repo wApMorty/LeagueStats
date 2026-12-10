@@ -1,0 +1,157 @@
+{
+  "data": {
+    "Jayce": {
+      "blurb": "Jayce Talis is a brilliant inventor who, along with his friend Viktor, made the first great discoveries in the field of hextech. Celebrated across Piltover, he tries to live up to his reputation as \"the Man of Progress,\" but often struggles with the...",
+      "id": "Jayce",
+      "image": {
+        "full": "Jayce.png",
+        "group": "champion",
+        "h": 48,
+        "sprite": "champion1.png",
+        "w": 48,
+        "x": 96,
+        "y": 96
+      },
+      "info": {
+        "attack": 8,
+        "defense": 4,
+        "difficulty": 7,
+        "magic": 3
+      },
+      "key": "126",
+      "name": "Jayce",
+      "partype": "Mana",
+      "stats": {
+        "armor": 22,
+        "armorperlevel": 5,
+        "attackdamage": 59,
+        "attackdamageperlevel": 0,
+        "attackrange": 125,
+        "attackspeed": 0.658,
+        "attackspeedperlevel": 3,
+        "crit": 0,
+        "critperlevel": 0,
+        "hp": 590,
+        "hpperlevel": 109,
+        "hpregen": 6,
+        "hpregenperlevel": 0.6,
+        "movespeed": 335,
+        "mp": 375,
+        "mpperlevel": 45,
+        "mpregen": 6,
+        "mpregenperlevel": 0.8,
+        "spellblock": 30,
+        "spellblockperlevel": 1.3
+      },
+      "tags": [
+        "Fighter",
+        "Marksman"
+      ],
+      "title": "the Defender of Tomorrow",
+      "version": "16.24.1"
+    },
+    "Malphite": {
+      "blurb": "A massive creature of living stone, Malphite struggles to impose blessed order on a chaotic world. Birthed as a servitor-shard to an otherworldly obelisk known as the Monolith, he used his tremendous elemental strength to maintain and protect his...",
+      "id": "Malphite",
+      "image": {
+        "full": "Malphite.png",
+        "group": "champion",
+        "h": 48,
+        "sprite": "champion2.png",
+        "w": 48,
+        "x": 384,
+        "y": 48
+      },
+      "info": {
+        "attack": 5,
+        "defense": 9,
+        "difficulty": 2,
+        "magic": 7
+      },
+      "key": "54",
+      "name": "Malphite",
+      "partype": "Mana",
+      "stats": {
+        "armor": 40,
+        "armorperlevel": 4.95,
+        "attackdamage": 62,
+        "attackdamageperlevel": 0,
+        "attackrange": 125,
+        "attackspeed": 0.736,
+        "attackspeedperlevel": 3.4,
+        "crit": 0,
+        "critperlevel": 0,
+        "hp": 665,
+        "hpperlevel": 104,
+        "hpregen": 7,
+        "hpregenperlevel": 0.55,
+        "movespeed": 335,
+        "mp": 280,
+        "mpperlevel": 60,
+        "mpregen": 7.3,
+        "mpregenperlevel": 0.55,
+        "spellblock": 28,
+        "spellblockperlevel": 2.05
+      },
+      "tags": [
+        "Tank",
+        "Mage"
+      ],
+      "title": "Shard of the Monolith",
+      "version": "16.24.1"
+    },
+    "MonkeyKing": {
+      "blurb": "Wukong is a vastayan trickster who uses his strength, agility, and intelligence to confuse his opponents and gain the upper hand. After finding a lifelong friend in the warrior known as Master Yi, Wukong became the last student of the ancient martial...",
+      "id": "MonkeyKing",
+      "image": {
+        "full": "MonkeyKing.png",
+        "group": "champion",
+        "h": 48,
+        "sprite": "champion2.png",
+        "w": 48,
+        "x": 240,
+        "y": 96
+      },
+      "info": {
+        "attack": 8,
+        "defense": 5,
+        "difficulty": 3,
+        "magic": 2
+      },
+      "key": "62",
+      "name": "Wukong",
+      "partype": "Mana",
+      "stats": {
+        "armor": 31,
+        "armorperlevel": 4.7,
+        "attackdamage": 66,
+        "attackdamageperlevel": 0,
+        "attackrange": 175,
+        "attackspeed": 0.69,
+        "attackspeedperlevel": 3,
+        "crit": 0,
+        "critperlevel": 0,
+        "hp": 610,
+        "hpperlevel": 99,
+        "hpregen": 5.5,
+        "hpregenperlevel": 0.65,
+        "movespeed": 340,
+        "mp": 330,
+        "mpperlevel": 65,
+        "mpregen": 8,
+        "mpregenperlevel": 0.8,
+        "spellblock": 28,
+        "spellblockperlevel": 2.05
+      },
+      "tags": [
+        "Fighter",
+        "Tank"
+      ],
+      "title": "the Monkey King",
+      "version": "16.24.1"
+    }
+  },
+  "format": "standAloneComplex",
+  "type": "champion",
+  "version": "16.24.1"
+}

@@ -90,3 +90,62 @@ calendrier, pas une erreur de lecture : le DOM et l'état Qwik donnent les même
   alors que la base nomme le champion `MonkeyKing` : l'adversaire est perdu. Le Rust s'en affranchit en
   lisant l'`id` Riot de l'état Qwik. Côté Python, selon l'ADR-005, on ne le corrige que s'il gêne l'usage.
 - **Heimerdinger** : présent en base, absent du carrousel le 2026-12-09 (pickrate sous 0,5 %).
+
+## Synergies (phase 2)
+
+**Date** : 2026-12-10, SPEC-63 tâche 321, commit de mesure `96ab233`, lancé par @pj35.
+
+```text
+cd rust
+cargo run -p spike-lolalytics -- --champion malphite --lane top --team --fixtures crates/ls-scrape/tests/fixtures --out ../reports
+```
+
+### Verdict
+
+**L'API `build-team` suffit : un GET, sans navigateur.** Le clic sur « Common Teammates » déclenche une
+seule requête JSON, qui se rejoue hors navigateur avec le seul User-Agent : la tâche 324 s'applique, et la
+329 (headless) tombe.
+
+### Appel
+
+- URL relevée au clic :
+  `https://a1.lolalytics.com/mega/?ep=build-team&v=1&patch=14&c=malphite&lane=top&tier=master_plus&queue=ranked&region=all`.
+  `c` est le slug d'URL du champion, `lane` est obligatoire (une requête par poste retenu), `patch` est la
+  fenêtre de 14 jours.
+- Statut 200, `application/json`, 16 623 octets. Rejeu par `fetch` dans la page : médiane 43 ms sur 3
+  appels. Rejeu par `curl` hors navigateur (UA Chrome 131, ni cookie ni `Origin`) : 200, 16 639 octets,
+  0,20 s.
+
+### Forme du JSON
+
+- `response` : `{"valid": true, "duration": "51"}` ;
+- `team_h` : `["id", "wr", "d1", "d2", "pr", "n"]`, les mêmes en-têtes que `enemy_h` de l'état Qwik ;
+- `team` : un tableau par poste **allié**, sans le poste du champion (`jungle`, `middle`, `bottom`,
+  `support` pour Malphite top), chaque ligne `[id, wr, d1, d2, pr, n]` avec l'`id` Riot du coéquipier,
+  triée par pickrate décroissant.
+- Lignes par poste : 111, 160, 134, 152, dont 49, 43, 34, 40 au pickrate ≥ 0,5. Le JSON donne **tous**
+  les coéquipiers, jusqu'à 1 partie : le filtre ≥ 0,5 de la spec s'applique au décodage.
+
+### Concordance avec le DOM
+
+- 195 cases lues dans le carrousel des coéquipiers (54, 47, 47, 47 sur les lignes 2 à 5 ; le rapport du
+  spike les étiquette `top` à `bottom` par erreur, ce sont les postes alliés du JSON). Le carrousel
+  s'arrête au premier lot sous 0,5 % mais garde tout le lot affiché, d'où plus de cases que de lignes au
+  seuil.
+- 177 nombres de parties distincts du DOM se retrouvent dans le JSON ; 0 slug, le JSON référençant les
+  champions par `id` (comme l'état Qwik).
+
+### Page sans `lane`
+
+Les blocs `qwik/json` des GET sans `lane` et avec `lane=top` (poste par défaut de Malphite) ont 16 356 et
+16 355 entrées `objs` : le premier a un objet de plus en tête, ce qui décale toutes les références base 36
+(3 595 entrées différentes, toutes par décalage d'index dans l'échantillon). La comparaison brute ne
+conclut donc pas. Décision, prévue par SPEC-63 §4.5 : le GET sans `lane` sert à lire `nav.lanes` et
+`header.defaultLane`, et **chaque poste retenu, défaut compris, se relit avec `lane`** (un GET de plus par
+champion, ~170 requêtes).
+
+### Fixtures
+
+`rust/crates/ls-scrape/tests/fixtures/` : `malphite_top.html` (bloc `qwik/json` de la page avec
+`lane=top`, enveloppé d'un `<html>` minimal, 458 Ko), `malphite_top_team.json` (réponse brute
+`build-team`), `ddragon_champion.json` (DDragon 16.24.1 réduit à Jayce, Malphite, MonkeyKing).
