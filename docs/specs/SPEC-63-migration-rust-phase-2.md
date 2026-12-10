@@ -1,6 +1,11 @@
 # SPEC-63 — Migration Rust, phase 2 : `ls-scrape`, scrape Lolalytics par GET vers la base Rust
 
-**Statut** : 🟡 Rédigée le 2026-12-09, tous les arbitrages validés par @pj35 le 2026-12-09 (§2).
+**Statut** : 🟠 Implémentée le 2026-12-10 (tâches 321 à 327), arbitrages validés par @pj35 le 2026-12-09
+(§2) ; reste le scrape croisé par @pj35 et la clôture (tâche 328). 329 tombe : `build-team` répond en GET
+(321). Écarts : `reqwest` 0.13 en `rustls` (la feature `rustls-tls` n'existe plus), licences ISC, MIT-0
+et CDLA-Permissive-2.0 ajoutées ; chaque poste retenu, défaut compris, relu avec `lane` (page sans `lane`
+non comparable, 321) ; lignes d'un adversaire ou allié absent de DDragon écartées et journalisées, sans
+changer le statut ; `ls-update` ajouté à la table de `cargo xtask layers`.
 
 **Origine** : @pj35, 2026-12-09 — phase 2 de l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-scrape` :
 pipeline complet vers la base Rust ; parité sur les données d'un même patch ».

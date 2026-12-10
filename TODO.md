@@ -88,7 +88,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 |---|---|---|---|
 | 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
 | 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟠 CI (`sqlx prepare --check`) à confirmer au push |
-| 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟡 rédigée |
+| 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟠 implémentée, scrape croisé à faire |
 | 3 | `ls-model` : analysis, winprob, coaching | — | ⬜ |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | — | ⬜ |
 | 5 | `ls-lcu` : client LCU, boucle du Live Coach | — | ⬜ |
@@ -144,7 +144,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 326 | Binaire `ls-update` | 2 | 325 | ✅ |
 | 327 | Parité : sondes `one_per_opponent`, `select_lanes`, `completeness` | 3 | 323 | ✅ (25, 177 et 4 cas) |
 | 328 | Scrape croisé par @pj35, `SCRAPE_PARITY.md`, clôture | 3 | 326, 327 | ⬜ |
-| 329 | Conditionnelle (si 321 échoue, remplace 324) : synergies en headless | 5 | 321, 323 | ⬜ |
+| 329 | Conditionnelle (si 321 échoue, remplace 324) : synergies en headless | 5 | 321, 323 | ➖ sans objet (321 réussie) |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
