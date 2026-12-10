@@ -1,0 +1,34 @@
+{
+ "input": {
+  "pairs": [
+   [
+    "top",
+    8.5
+   ],
+   [
+    "jungle",
+    0.1
+   ],
+   [
+    "middle",
+    87.7
+   ],
+   [
+    "bottom",
+    0.6
+   ],
+   [
+    "support",
+    3.2
+   ]
+  ]
+ },
+ "output": [
+  "middle",
+  "top"
+ ],
+ "probe": "select_lanes",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

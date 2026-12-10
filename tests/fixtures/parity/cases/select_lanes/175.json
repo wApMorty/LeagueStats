@@ -1,0 +1,17 @@
+{
+ "input": {
+  "pairs": [
+   [
+    "support",
+    100.0
+   ]
+  ]
+ },
+ "output": [
+  "support"
+ ],
+ "probe": "select_lanes",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

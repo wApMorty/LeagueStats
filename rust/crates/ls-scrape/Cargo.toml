@@ -19,4 +19,5 @@ tracing = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
 
 [dev-dependencies]
+ls-parity = { workspace = true }
 tokio = { workspace = true, features = ["test-util", "macros"] }

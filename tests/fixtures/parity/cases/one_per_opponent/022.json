@@ -1,0 +1,29 @@
+{
+ "input": {
+  "direct": [
+   [
+    5,
+    55.0,
+    0.5,
+    0.5,
+    6.0,
+    12
+   ]
+  ],
+  "indirect": []
+ },
+ "output": [
+  [
+   5,
+   55.0,
+   0.5,
+   0.5,
+   6.0,
+   12
+  ]
+ ],
+ "probe": "one_per_opponent",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

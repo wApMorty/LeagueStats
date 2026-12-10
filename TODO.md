@@ -142,7 +142,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 324 | Synergies par l'API `build-team`, tests | 3 | 321, 323 | ✅ |
 | 325 | Orchestrateur `run`, migration `scrape_runs`, `replace_scraped`, tests de bout en bout | 5 | 323, 324 | ⬜ |
 | 326 | Binaire `ls-update` | 2 | 325 | ⬜ |
-| 327 | Parité : sondes `one_per_opponent`, `select_lanes`, `completeness` | 3 | 323 | ⬜ |
+| 327 | Parité : sondes `one_per_opponent`, `select_lanes`, `completeness` | 3 | 323 | ✅ (25, 177 et 4 cas) |
 | 328 | Scrape croisé par @pj35, `SCRAPE_PARITY.md`, clôture | 3 | 326, 327 | ⬜ |
 | 329 | Conditionnelle (si 321 échoue, remplace 324) : synergies en headless | 5 | 321, 323 | ⬜ |
 

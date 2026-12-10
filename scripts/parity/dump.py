@@ -22,6 +22,14 @@ Sondes :
 - `predictions_split` : un cas par prédiction (ordre `rowid`), entrée `{ally, enemy, lanes}` en CSV
   brut, sortie le découpage de `src/repositories/predictions.py:181-182` (`roles` vaut `null` sans
   `lanes`).
+- `one_per_opponent` : `_one_per_opponent(direct, indirect)` (SPEC-63 §4.9), 20 couples
+  `(champion, lane)` de `matchups` plus 5 cas limites écrits à la main. Entrée `{direct, indirect}`
+  (lignes `[id, wr, d1, d2, pr, n]`).
+- `select_lanes` : `select_lanes(dict(pairs))` (seuil par défaut), un cas par champion de
+  `champion_lanes` plus 4 distributions dégénérées. Entrée `{pairs}` (`[poste, part]`, top -> support).
+- `completeness` : `check_completeness` sur `parity.db` et sur 3 copies en mémoire dégradées.
+  Entrée `{champions, matchups, synergies}` (comptes par champion, 0 compris) ; sortie
+  `{passed, blocking, warnings, incomplete}`.
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -33,6 +41,7 @@ import sqlite3
 import sys
 from collections.abc import Callable, Iterable
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 from src.champion_name_normalization import (
@@ -40,6 +49,10 @@ from src.champion_name_normalization import (
     normalize_champion_name_for_onetricks,
     normalize_champion_name_for_url,
 )
+from src.config_constants import data_quality_config, scraping_config
+from src.data_quality import check_completeness
+from src.lane_discovery import select_lanes
+from src.parser import _one_per_opponent
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PARITY_DB = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "parity.db"
@@ -181,10 +194,161 @@ def _predictions_split_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ..
         yield case_input, output
 
 
+LANES = scraping_config.LANES  # top -> support : ordre des sorties et des entrées
+ONE_PER_OPPONENT_COUPLES = 20
+# Cas limites écrits à la main : égalité de parties, doublon direct et indirect, direct seul,
+# indirect seul, deux listes vides.
+ONE_PER_OPPONENT_EDGE_CASES: list[tuple[list[list[Any]], list[list[Any]]]] = [
+    ([], [[1, 50.0, 0.1, 0.2, 1.0, 100], [1, 51.0, 0.3, 0.4, 2.0, 100]]),
+    ([[2, 60.0, 1.0, 1.0, 3.0, 7]], [[3, 40.0, 0.0, 0.0, 4.0, 90], [2, 45.0, 0.0, 0.0, 5.0, 30]]),
+    ([[5, 55.0, 0.5, 0.5, 6.0, 12]], []),
+    (
+        [],
+        [
+            [6, 49.0, -1.0, -1.0, 2.5, 10],
+            [6, 48.0, -2.0, -2.0, 2.0, 20],
+            [7, 52.0, 1.0, 1.0, 3.0, 5],
+        ],
+    ),
+    ([], []),
+]
+# Distributions dégénérées : sous le seuil, égalité au sommet, un seul poste, vide.
+SELECT_LANES_DEGENERATE: list[list[list[Any]]] = [
+    [["top", 1.0], ["jungle", 2.0], ["middle", 3.0], ["bottom", 2.5], ["support", 0.5]],
+    [["top", 40.0], ["jungle", 10.0], ["middle", 40.0], ["bottom", 5.0], ["support", 5.0]],
+    [["support", 100.0]],
+    [],
+]
+MATCHUPS_COUNT_SQL = (
+    "SELECT c.id, COUNT(m.champion) FROM champions c "
+    "LEFT JOIN matchups m ON m.champion = c.id GROUP BY c.id"
+)
+SYNERGIES_COUNT_SQL = (
+    "SELECT c.id, COUNT(s.champion) FROM champions c "
+    "LEFT JOIN synergies s ON s.champion = c.id GROUP BY c.id"
+)
+
+
+def _lanes_by_champion(conn: sqlite3.Connection) -> dict[int, dict[str, float]]:
+    """Parts par poste de chaque champion, d'après `champion_lanes`."""
+    lanes_of: dict[int, dict[str, float]] = {}
+    for champion, lane, share in conn.execute("SELECT champion, lane, share FROM champion_lanes"):
+        lanes_of.setdefault(champion, {})[lane] = share
+    return lanes_of
+
+
+def _one_per_opponent_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `one_per_opponent` : direct et indirect construits comme `matchups_for`."""
+    lanes_of = _lanes_by_champion(conn)
+    couples = conn.execute(
+        "SELECT DISTINCT champion, lane FROM matchups ORDER BY champion, lane LIMIT ?",
+        (ONE_PER_OPPONENT_COUPLES,),
+    ).fetchall()
+    for champion, lane in couples:
+        rows = conn.execute(
+            "SELECT enemy, winrate, delta1, delta2, pickrate, games FROM matchups "
+            "WHERE champion = ? AND lane = ? ORDER BY enemy",
+            (champion, lane),
+        ).fetchall()
+        # Direct : l'adversaire joue ce poste au-dessus du seuil de poste (`champion_lanes` a les
+        # 5 postes de chaque champion : sans seuil, tout serait direct et la règle du plus joué
+        # ne serait jamais exercée). Indirect : une copie par autre poste de l'adversaire,
+        # parties pondérées par sa part, postes top -> support.
+        threshold = scraping_config.LANE_PICKRATE_THRESHOLD
+        direct = [list(row) for row in rows if lanes_of.get(row[0], {}).get(lane, 0) > threshold]
+        indirect = []
+        for other in LANES:
+            if other == lane:
+                continue
+            for enemy, winrate, delta1, delta2, pickrate, games in rows:
+                share = lanes_of.get(enemy, {}).get(other)
+                if share is not None:
+                    games_share = round(games * share / 100)
+                    indirect.append([enemy, winrate, delta1, delta2, pickrate, games_share])
+        yield {"direct": direct, "indirect": indirect}, _one_per_opponent(direct, indirect)
+    for direct, indirect in ONE_PER_OPPONENT_EDGE_CASES:
+        yield {"direct": direct, "indirect": indirect}, _one_per_opponent(direct, indirect)
+
+
+def _lane_pairs(lanes: dict[str, float]) -> list[list[Any]]:
+    """Paires `[poste, part]` dans l'ordre top -> support."""
+    return [[lane, lanes[lane]] for lane in LANES if lane in lanes]
+
+
+def _select_lanes_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `select_lanes` : un cas par champion, puis les distributions dégénérées."""
+    lanes_of = _lanes_by_champion(conn)
+    for champion in sorted(lanes_of):
+        pairs = _lane_pairs(lanes_of[champion])
+        yield {"pairs": pairs}, select_lanes(dict(pairs))
+    for pairs in SELECT_LANES_DEGENERATE:
+        yield {"pairs": pairs}, select_lanes(dict(pairs))
+
+
+def _completeness_case(conn: sqlite3.Connection) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Entrée (comptes par champion) et sortie de `check_completeness` sur `conn`."""
+    champions = [row[0] for row in conn.execute("SELECT id FROM champions ORDER BY id")]
+    id_by_name = {name: cid for name, cid in conn.execute("SELECT name, id FROM champions")}
+    matchups = dict(conn.execute(MATCHUPS_COUNT_SQL).fetchall())
+    synergies = dict(conn.execute(SYNERGIES_COUNT_SQL).fetchall())
+    report = check_completeness(SimpleNamespace(connection=conn))
+    incomplete_names = set(report.incomplete_matchup_champions) | set(
+        report.incomplete_synergy_champions
+    )
+    case_input = {"champions": champions, "matchups": matchups, "synergies": synergies}
+    output = {
+        "passed": report.passed,
+        "blocking": len(report.blocking_failures),
+        "warnings": len(report.warnings),
+        "incomplete": sorted(id_by_name[name] for name in incomplete_names),
+    }
+    return case_input, output
+
+
+def _mutated_copy(
+    conn: sqlite3.Connection, statements: list[tuple[str, tuple[Any, ...]]]
+) -> sqlite3.Connection:
+    """Copie en mémoire de `conn`, à laquelle on applique `statements` (suppressions)."""
+    dst = sqlite3.connect(":memory:")
+    conn.backup(dst)
+    for sql, params in statements:
+        dst.execute(sql, params)
+    return dst
+
+
+def _completeness_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `completeness` : parity.db, puis trois copies dégradées."""
+    yield _completeness_case(conn)
+    ids = [row[0] for row in conn.execute("SELECT id FROM champions ORDER BY id")]
+    scenarios = [
+        # un champion sans matchups
+        [("DELETE FROM matchups WHERE champion = ?", (ids[0],))],
+        # 10 % des champions sans matchups (ids les plus petits)
+        [("DELETE FROM matchups WHERE champion = ?", (cid,)) for cid in ids[: len(ids) // 10]],
+        # matchups ramenés sous le total minimal (on garde les premiers rowid)
+        [
+            (
+                "DELETE FROM matchups WHERE rowid NOT IN "
+                "(SELECT rowid FROM matchups ORDER BY rowid LIMIT ?)",
+                (data_quality_config.MIN_TOTAL_MATCHUPS - 1,),
+            )
+        ],
+    ]
+    for statements in scenarios:
+        copy = _mutated_copy(conn, statements)
+        try:
+            yield _completeness_case(copy)
+        finally:
+            copy.close()
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
     "predictions_split": _predictions_split_probe,
+    "one_per_opponent": _one_per_opponent_probe,
+    "select_lanes": _select_lanes_probe,
+    "completeness": _completeness_probe,
 }
 
 
