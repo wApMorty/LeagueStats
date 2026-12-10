@@ -4,6 +4,12 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+## [9.0.1] - 2026-12-11
+
+Deux correctifs : les sets « LS » ont toujours leur bloc « Situationnels » rempli, et Wukong entre enfin dans les matchups et les synergies.
+
+Action conseillée : lancer `python scripts/update_all.py` pour que les données de Wukong arrivent en base.
+
 ### 🐛 Fix
 
 - **Sets « LS » complets** : le bloc « Situationnels » de chaque set ne gardait que les suites du core lues dans l'onglet de sa build ; un onglet peu joué (Thornmail, lu sur les 40 parties du duel contre Nasus) le laissait vide. Il est maintenant complété par les objets les plus joués de l'onglet, puis de la page générale, jusqu'à 8 : contre Nasus, Thornmail est suivi de Frozen Heart, Randuin's Omen, Kaenic Rookern, Jak'Sho…
