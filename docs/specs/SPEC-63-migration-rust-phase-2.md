@@ -47,7 +47,9 @@ Mesuré le 2026-12-09 sur `5595d25`.
   avec `ep` ∈ {`build-team`, `build-itemset`, `build-earlyset`} ; la page cite `https://a1.lolalytics.com/mega/`.
   L'appel lui-même n'a pas été fait (refusé par le mode auto de la session) : la tâche 321 le mesure.
 - **Bug Python** (SPIKE_LOLALYTICS.md) : Wukong n'est jamais enregistré comme adversaire (0 ligne
-  `enemy = 62`), le slug `wukong` étant cherché par nom. Le Rust lit l'`id` Riot.
+  `enemy = 62`), le slug `wukong` étant cherché par nom. Le Rust lit l'`id` Riot. Corrigé côté Python le
+  2026-12-09 (`a8a41de`, avant la rédaction de cette spec) : le scrape croisé (328) doit donc trouver
+  Wukong des deux côtés, ce qui contredit la fin du critère 9 et le §7 (à trancher par @pj35 à la clôture).
 - **Tables de suivi** : `parsing_sessions` et `parsing_progress` n'ont aucun lecteur dans `src/` (grep). La
   fraîcheur se lit dans `db_meta` (`last_scrape_lanes` par `src/client/donnees.py:216`).
 - **Durée** : scrape Python complet 109 à 163 min (`TODO.md`, 3.5), jamais chronométré seul

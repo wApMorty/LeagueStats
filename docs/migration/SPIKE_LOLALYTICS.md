@@ -89,6 +89,8 @@ calendrier, pas une erreur de lecture : le DOM et l'état Qwik donnent les même
   `enemy = 62`). Le slug `wukong` est cherché par nom (`get_champion_id`, `name = ? COLLATE NOCASE`),
   alors que la base nomme le champion `MonkeyKing` : l'adversaire est perdu. Le Rust s'en affranchit en
   lisant l'`id` Riot de l'état Qwik. Côté Python, selon l'ADR-005, on ne le corrige que s'il gêne l'usage.
+  **Corrigé côté Python** le 2026-12-09 (`a8a41de`, segment `wukong` résolu en `MonkeyKing`) : les
+  lignes arrivent au prochain scrape Python.
 - **Heimerdinger** : présent en base, absent du carrousel le 2026-12-09 (pickrate sous 0,5 %).
 
 ## Synergies (phase 2)
