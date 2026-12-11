@@ -68,3 +68,23 @@ J'ai relancé l'import vers un fichier (`--out`) quelques minutes plus tard, pui
 - `predictions` contient 472 lignes et `prediction_picks` 4 720, toujours 10 par prédiction. Une partie avait été ajoutée entre-temps.
 - Aucune table ne déroge au mode `STRICT`.
 - `PRAGMA foreign_key_check` ne renvoie rien.
+
+## Phase 3 : import du crawl et recalcul du coaching (SPEC-64, critère 8)
+
+Lancé par @pj35 le 2026-12-11 ; commandes dans l'en-tête de `rust/crates/ls-model/tests/recompute_coaching.rs`.
+
+- Import de la base : 24 tables, lignes lues = écrites (444 parties, 72 860 métriques, 788 constats),
+  bruts 81,6 Mo → 10,1 Mo, 13,5 s.
+- Import de `crawl.db` : 33 770 parties, 131 891 joueurs, 5 217 673 historiques, lus = écrits ; bruts
+  4,16 Go → 496 Mo (×8,4), 21 min 32 s.
+- Recalcul du coaching depuis `games` : 432 parties analysées, 12 passées. `game_metrics` : 72 860
+  lignes, 0 écart à 1e-9. `game_findings` : 789 recalculés contre 788 importés, 1 écart.
+
+**L'écart** : la partie 8042584642 (top, 2026-11-10) n'a aucun constat dans la base Python, ses
+métriques si. Le Rust y trouve un constat positif `damage_per_min` (z 1,445, norme sur 41 parties). Le
+Python actuel, rejoué sur une copie en mémoire de `db.db`, trouve le même constat : grille et seuil
+inchangés depuis le 2026-09-29, l'écart vient de la base. Cause probable : `analyze_game` écrit les
+métriques puis les constats en deux écritures validées séparément ; une interruption entre les deux
+laisse la partie sans constat, et elle n'est jamais reprise (une partie est « analysée » dès qu'elle a
+des métriques). Le Rust écrit les deux dans une transaction (`store_game_analysis`). Bug Python non
+corrigé (ADR-005 : sans gêne d'usage, un constat sur 789).
