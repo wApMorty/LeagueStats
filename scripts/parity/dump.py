@@ -88,6 +88,13 @@ Sondes :
   timeline}`), `expected` (30 couples tirés des effets calculés, plus cas limites ; entrée `{role,
   champion, opponent, indices}`, `indices` nul : ceux de `compute`).
 
+- `winprob_fit` (tâche 337) : `train.load`, `model.fit` et `model.evaluate`, `train.cross_validate` sur
+  `crawl_parity.db` (lecture seule, draft à 0 comme avec un chemin donné), deux fois : plafond par
+  défaut (toutes les images) et `WINPROB_MAX_ROWS` réduit à la moitié des images (le tirage
+  MT19937 garde une image sur deux). Entrée `{part, max_rows[, inputs]}` ; `part: load` (comptes
+  d'images, taux de victoire bleue, 1e-9), `fit` (`mean`, `scale`, `weights` des modèles `model` et
+  `gold`, 1e-6), `evaluate` et `cross_validate` (Brier et écart par décile, 1e-4).
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
@@ -141,6 +148,7 @@ from src.config_constants import (
     game_plan_config,
     scraping_config,
 )
+from src.config_winprob import winprob_config
 from src.db import Database
 from src.data_quality import check_completeness
 from src.lane_discovery import select_lanes
@@ -153,6 +161,7 @@ from src.winprob import model as wp_model
 from src.winprob import pending as wp_pending
 from src.winprob import report as wp_report
 from src.winprob import state as wp_state
+from src.winprob import train as wp_train
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PARITY_DB = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "parity.db"
@@ -2163,6 +2172,50 @@ def _lane_indices_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
     yield from _lane_expected_cases(computed, rng)
 
 
+FIT_TOLERANCE = {"float_abs": 1e-6}
+SCORE_TOLERANCE = {"float_abs": 1e-4}
+# `WINPROB_MAX_ROWS` du second cas : `crawl_parity.db` compte ~14 000 images (500 parties × 28), le
+# plafond en garde la moitié.
+FIT_REDUCED_MAX_ROWS = 7_000
+
+
+def _fit_cases(max_rows: int) -> Iterable[tuple[Any, ...]]:
+    """Les cas de `winprob_fit` pour un plafond d'images donné."""
+    default = winprob_config.WINPROB_MAX_ROWS
+    winprob_config.WINPROB_MAX_ROWS = max_rows
+    try:
+        (train_x, train_y), (val_x, val_y) = wp_train.load(CRAWL_PARITY_DB)
+        base = sum(val_y) / len(val_y)
+        yield {"part": "load", "max_rows": max_rows}, {
+            "train_images": len(train_x),
+            "validation_images": len(val_x),
+            "base_rate": base,
+        }
+        for name, inputs in (
+            ("model", wp_model.MODEL_INPUTS),
+            ("gold", wp_model.MODEL_INPUTS + ("gold",)),
+        ):
+            model = wp_model.fit(train_x, train_y, inputs)
+            case = {"part": "fit", "max_rows": max_rows, "inputs": name}
+            yield case, {"mean": model.mean, "scale": model.scale, "weights": model.weights}, (
+                FIT_TOLERANCE
+            )
+            yield {**case, "part": "evaluate"}, wp_model.evaluate(model, val_x, val_y), (
+                SCORE_TOLERANCE
+            )
+        yield {"part": "cross_validate", "max_rows": max_rows}, wp_train.cross_validate(
+            CRAWL_PARITY_DB
+        ), SCORE_TOLERANCE
+    finally:
+        winprob_config.WINPROB_MAX_ROWS = default
+
+
+def _winprob_fit_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `winprob_fit` : entraînement sur `crawl_parity.db`, plafond par défaut puis réduit."""
+    yield from _fit_cases(winprob_config.WINPROB_MAX_ROWS)
+    yield from _fit_cases(FIT_REDUCED_MAX_ROWS)
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -2189,6 +2242,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "form": _form_probe,
     "impact": _impact_probe,
     "lane_indices": _lane_indices_probe,
+    "winprob_fit": _winprob_fit_probe,
 }
 
 

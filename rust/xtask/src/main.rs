@@ -18,6 +18,8 @@ const LAYERS: &[(&str, &[&str])] = &[
     ("ls-ui", &["ls-domain"]),
     // Binaire de scrape (SPEC-63 §4.7) : outil de `tools/`, nommé `ls-*` par la spec.
     ("ls-update", &["ls-domain", "ls-db", "ls-scrape"]),
+    // Entraînement du modèle de win chance (SPEC-64 §4.5).
+    ("ls-train", &["ls-domain", "ls-db", "ls-model"]),
     (
         "ls-app",
         &[

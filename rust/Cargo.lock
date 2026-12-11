@@ -1478,6 +1478,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ls-train"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "jiff",
+ "ls-db",
+ "ls-domain",
+ "ls-model",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
 name = "ls-ui"
 version = "0.1.0"
 dependencies = [

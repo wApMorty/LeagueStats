@@ -1,6 +1,6 @@
 //! Win chance hors parité (SPEC-64 §4.7, tâche 335) : propriétés de `WinModel::predict`, état de la
 //! Live Client API, rattrapage des impacts sur une base en mémoire, postes ambigus, partie sans
-//! événement, aller-retour JSON du modèle.
+//! événement, aller-retour JSON du modèle, ajustement (SPEC-64 tâche 337) et mesure.
 
 #![allow(clippy::unwrap_used, clippy::float_cmp)]
 
@@ -20,7 +20,7 @@ use ls_model::raw::{Eog, Game, Timeline};
 use ls_model::winprob::draft::{game_draft, live_draft};
 use ls_model::winprob::impact::impacts;
 use ls_model::winprob::live::{LiveData, state_from_live};
-use ls_model::winprob::model::{INPUTS, WinModel};
+use ls_model::winprob::model::{INPUTS, MODEL_INPUTS, WinModel, evaluate, fit, score};
 use ls_model::winprob::pending::compute_pending;
 use ls_model::winprob::state::{State, blue_win, frame_states};
 use proptest::prelude::*;
@@ -506,4 +506,74 @@ fn unknown_roles_fall_back_to_the_opposing_mean() {
     let with_unknown = impacts(&model(0.0), &game, &timeline, Some(&unknown));
     let without = impacts(&model(0.0), &game, &timeline, None);
     assert_eq!(with_unknown, without);
+}
+
+/// Images synthétiques : l'équipe bleue gagne exactement quand elle mène aux kills.
+fn separable_games() -> (Vec<State>, Vec<i64>) {
+    let states: Vec<State> = (0..200_u32)
+        .map(|i| State {
+            time_min: 5.0 + f64::from(i % 30),
+            kills: f64::from(i % 7) - 3.0 + if i % 7 == 3 { 1.0 } else { 0.0 },
+            towers: f64::from(i % 3) - 1.0,
+            ..State::default()
+        })
+        .collect();
+    let wins = states.iter().map(|s| i64::from(s.kills > 0.0)).collect();
+    (states, wins)
+}
+
+#[test]
+fn fit_learns_the_sign_of_a_separating_variable() {
+    let (states, wins) = separable_games();
+    let model = fit(&states, &wins, &MODEL_INPUTS).unwrap();
+    let kills = MODEL_INPUTS.iter().position(|n| *n == "kills").unwrap();
+    let draft = MODEL_INPUTS.iter().position(|n| *n == "draft").unwrap();
+    assert!(model.weights[kills] > 0.0, "{:?}", model.weights);
+    // `draft` reste à 0 sur toutes les images : moyenne nulle, échelle ramenée à 1.
+    assert_eq!((model.mean[draft], model.scale[draft]), (0.0, 1.0));
+    let (ahead, behind) = (
+        State {
+            time_min: 20.0,
+            kills: 4.0,
+            ..State::default()
+        },
+        State {
+            time_min: 20.0,
+            kills: -4.0,
+            ..State::default()
+        },
+    );
+    assert!(model.predict(&ahead) > 0.9 && model.predict(&behind) < 0.1);
+    let measured = evaluate(&model, &states, &wins).unwrap();
+    assert!(measured.brier < 0.05 && measured.accepted, "{measured:?}");
+    // Le modèle relu depuis son JSON prédit pareil.
+    let again = WinModel::from_json(&model.to_json().unwrap()).unwrap();
+    assert_eq!(again.predict(&ahead), model.predict(&ahead));
+}
+
+#[test]
+fn fit_refuses_no_image_and_unknown_inputs() {
+    assert!(fit(&[], &[], &MODEL_INPUTS).is_err());
+    let (states, wins) = separable_games();
+    assert!(fit(&states, &wins, &["inconnue"]).is_err());
+}
+
+#[test]
+fn score_needs_images_after_the_evaluation_minute() {
+    // Rien après 10 min : aucun décile, aucune mesure (le Python lève).
+    assert!(score([(0.6, 1, 4.0), (0.4, 0, 9.9)]).is_none());
+    assert!(score(std::iter::empty()).is_none());
+    // Moins de dix images : les déciles vides sont ignorés, les autres tiennent une image.
+    let few = score([(0.9, 1, 12.0), (0.1, 0, 12.0), (0.8, 1, 30.0)]).unwrap();
+    assert_eq!(few.images, 3);
+    assert!(
+        (few.max_gap - 0.2).abs() < 1e-12 && !few.accepted,
+        "{few:?}"
+    );
+    // Triées par (p, issue) : les dix défaites tombent dans les premiers déciles (écart 0,9).
+    let bad = score((0..20).map(|i| (0.9, i64::from(i >= 10), 15.0))).unwrap();
+    assert!(
+        (bad.max_gap - 0.9).abs() < 1e-12 && !bad.accepted,
+        "{bad:?}"
+    );
 }

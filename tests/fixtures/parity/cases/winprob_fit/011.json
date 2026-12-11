@@ -1,0 +1,16 @@
+{
+ "input": {
+  "max_rows": 7000,
+  "part": "cross_validate"
+ },
+ "output": {
+  "accepted": false,
+  "brier": 0.17211409139129616,
+  "images": 4974,
+  "max_gap": 0.0669085051881819
+ },
+ "probe": "winprob_fit",
+ "tolerance": {
+  "float_abs": 0.0001
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "input": {
+  "inputs": "gold",
+  "max_rows": 7000,
+  "part": "evaluate"
+ },
+ "output": {
+  "accepted": false,
+  "brier": 0.15192582369110025,
+  "images": 971,
+  "max_gap": 0.10462185000566693
+ },
+ "probe": "winprob_fit",
+ "tolerance": {
+  "float_abs": 0.0001
+ }
+}

@@ -45,3 +45,40 @@ pub const CRAWL_DB_FILENAME: &str = "crawl.db";
 /// Parties lues d'un coup dans `crawl.db` (import et parcours) : une partie pèse des dizaines de Ko
 /// décompressée, le parcours ne garde qu'un lot en mémoire.
 pub const CRAWL_READ_BATCH: i64 = 200;
+
+/// (`WinProbConfig.WINPROB_VALIDATION_FRACTION`) Part des parties les plus récentes mise de côté
+/// pour la validation (découpage par partie, jamais par image).
+pub const WINPROB_VALIDATION_FRACTION: f64 = 0.2;
+
+/// (`WinProbConfig.WINPROB_MAX_ROWS`) Images tirées au hasard, au plus, pour l'entraînement et la
+/// validation.
+pub const WINPROB_MAX_ROWS: usize = 300_000;
+
+/// (`WinProbConfig.WINPROB_L2`) Régularisation L2 (par rapport à la perte moyenne), légère, sur
+/// les variables centrées-réduites (poids, hors biais).
+pub const WINPROB_L2: f64 = 1e-4;
+
+/// (`WinProbConfig.WINPROB_HESSIAN_ROWS`) Images au plus pour la hessienne de Newton (le
+/// gradient prend toutes les images).
+pub const WINPROB_HESSIAN_ROWS: usize = 20_000;
+
+/// (`WinProbConfig.WINPROB_ITERATIONS`) Itérations de Newton au plus.
+pub const WINPROB_ITERATIONS: usize = 15;
+
+/// (`model.fit`, codé en dur dans `model.py:143`) Pas de Newton sous lequel l'ajustement s'arrête
+/// (écart absolu maximal d'un poids).
+pub const WINPROB_NEWTON_STEP_TOLERANCE: f64 = 1e-4;
+
+/// (`train.cross_validate`, codé en dur dans `train.py:95`) Blocs contigus de la validation croisée.
+pub const WINPROB_CV_FOLDS: usize = 5;
+
+/// (`train.games`, codé en dur dans `train.py:62`) Images par partie, pour estimer la part
+/// d'images gardée sous `WINPROB_MAX_ROWS`.
+pub const WINPROB_FRAMES_PER_GAME: usize = 28;
+
+/// (`train.games`, codé en dur dans `train.py:68`) Durée minimale d'une partie entraînée, en
+/// secondes : en deçà, c'est un remake.
+pub const WINPROB_MIN_GAME_DURATION_S: f64 = 300.0;
+
+/// (`train.games`, paramètre `seed` de `train.py:50`) Graine du tirage des images.
+pub const WINPROB_TRAIN_SEED: u64 = 0;

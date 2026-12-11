@@ -184,6 +184,9 @@ pub struct Game {
     /// File de jeu.
     #[serde(default)]
     pub queue_id: Option<i64>,
+    /// Durée de la partie en secondes (`gameDuration`).
+    #[serde(default)]
+    pub game_duration: Option<f64>,
 }
 
 /// Joueur de l'écran de fin.

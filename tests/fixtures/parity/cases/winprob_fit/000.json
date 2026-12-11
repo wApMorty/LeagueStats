@@ -1,0 +1,15 @@
+{
+ "input": {
+  "max_rows": 300000,
+  "part": "load"
+ },
+ "output": {
+  "base_rate": 0.5414498785986819,
+  "train_images": 11976,
+  "validation_images": 2883
+ },
+ "probe": "winprob_fit",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
