@@ -64,7 +64,7 @@ Lus par les skills partagés `/spec`, `/implement`, `/release` et leurs agents.
 - **Tâches réservées au modèle principal** : boucle de draft du Live Coach, migration Alembic.
 - **Modèle de task-implementer** : `sonnet` (Sonnet 5.5) pour toute tâche qui touche `rust/` ; Haiku 5.5 (défaut de l'agent) sinon.
 - **Fichiers protégés** : aucun.
-- **Checks de fin de lot** : `python -m black --check src/ tests/ scripts/`, puis `python -m pylint src/ --fail-under=8.0`.
+- **Checks de fin de lot** : `python -m black --check src/ tests/ scripts/`, puis `python -m pylint src/ --fail-under=8.0` ; si le lot touche `rust/`, depuis `rust/` : `cargo test --workspace` puis `cargo clippy --workspace --all-targets -- -D warnings`. La suite pytest (test-runner) seulement si le lot touche `src/`, `tests/` ou `scripts/`.
 - **Version** : `src/__init__.py` et `README.md`.
 - **Version majeure** : migration Alembic ou scrape complet requis de l'utilisateur.
 - **Étapes de release en plus** : `python build_app.py`, puis `echo 8 | ./LeagueStatsCoach.exe` dans `LeagueStatsCoach_Release/` pour vérifier qu'il démarre (8 = Quitter ; 7 ouvre la fenêtre du client).
