@@ -1,0 +1,31 @@
+{
+ "input": {
+  "allies": [
+   "Warwick",
+   "Milio",
+   "Yunara",
+   "Sion"
+  ],
+  "banned": [],
+  "champion": "Yasuo",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "middle",
+  "team": [
+   "Tristana"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.05165989984520579,
+  "avg_winrate": 51.058813413036575,
+  "final_score": -0.4499360198918992,
+  "score_against_team": -0.0059501717436571955,
+  "synergy_bonus": -0.237320978060527
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

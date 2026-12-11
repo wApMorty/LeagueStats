@@ -1,0 +1,43 @@
+{
+ "input": {
+  "allies": [
+   "Annie",
+   "Zac",
+   "Kennen",
+   "Varus"
+  ],
+  "banned": [
+   "Nasus"
+  ],
+  "champion": "Yasuo",
+  "enemy_lanes": {
+   "Ekko": "support",
+   "Ezreal": "bottom",
+   "Kayle": "top",
+   "MonkeyKing": "bottom",
+   "Swain": "bottom"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "middle",
+  "team": [
+   "Ekko",
+   "MonkeyKing",
+   "Ezreal",
+   "Swain",
+   "Kayle"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.01990303703357332,
+  "avg_winrate": 51.10434609208789,
+  "final_score": 1.6660545970917204,
+  "score_against_team": -0.05420206783449122,
+  "synergy_bonus": 1.1545346744471219
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

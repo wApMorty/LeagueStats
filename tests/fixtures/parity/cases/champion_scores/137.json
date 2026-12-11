@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Nami"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.07551388368541244,
+   "coverage": 0.5653655637592752,
+   "peak_impact": 71.51262824393741,
+   "target_ratio": 0.17280282194682509,
+   "variance": 1.6986374788357654,
+   "volatility": 1.6986374788357654
+  },
+  "support": {
+   "avg_delta2": 0.07551388368541244,
+   "coverage": 0.5653655637592752,
+   "peak_impact": 71.51262824393741,
+   "target_ratio": 0.17280282194682509,
+   "variance": 1.6986374788357654,
+   "volatility": 1.6986374788357654
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

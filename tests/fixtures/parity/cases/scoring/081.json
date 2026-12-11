@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Yasuo",
+   "Elise",
+   "Renata",
+   "Zaahen"
+  ],
+  "banned": [],
+  "champion": "Kalista",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "bottom",
+  "team": [
+   "Lillia",
+   "Amumu",
+   "Velkoz",
+   "Gangplank",
+   "Kaisa"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.001429860547042961,
+  "avg_winrate": 50.800862354099344,
+  "final_score": -1.0291801106101461,
+  "score_against_team": -1.2101636129447702,
+  "synergy_bonus": 0.2543046905358879
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

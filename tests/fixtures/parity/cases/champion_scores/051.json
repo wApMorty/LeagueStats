@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Nocturne"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.036984989121451484,
+   "coverage": 0.46674033484418137,
+   "peak_impact": 138.6509703889684,
+   "target_ratio": 0.23140037100165067,
+   "variance": 3.3728770500182548,
+   "volatility": 3.3728770500182548
+  },
+  "jungle": {
+   "avg_delta2": 0.036984989121451484,
+   "coverage": 0.46674033484418137,
+   "peak_impact": 138.6509703889684,
+   "target_ratio": 0.23140037100165067,
+   "variance": 3.3728770500182548,
+   "volatility": 3.3728770500182548
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

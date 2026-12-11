@@ -1,0 +1,42 @@
+{
+ "input": {
+  "allies": [
+   "Caitlyn",
+   "JarvanIV",
+   "Malzahar",
+   "Teemo"
+  ],
+  "banned": [
+   "Graves",
+   "Gnar"
+  ],
+  "champion": "Azir",
+  "enemy_lanes": {
+   "Ashe": "support",
+   "Fiddlesticks": "support",
+   "Fizz": "top",
+   "Lulu": "top"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "middle",
+  "team": [
+   "Lulu",
+   "Fiddlesticks",
+   "Fizz",
+   "Ashe"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.028899525738453738,
+  "avg_winrate": 52.00012170645458,
+  "final_score": -1.0465359764996702,
+  "score_against_team": -2.2040478538332353,
+  "synergy_bonus": 1.185238143128199
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

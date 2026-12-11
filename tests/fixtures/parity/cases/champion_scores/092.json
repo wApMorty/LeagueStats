@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Nautilus"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.009164091008708375,
+   "coverage": 0.49582391996946873,
+   "peak_impact": 94.78455315674896,
+   "target_ratio": 0.25558217026820484,
+   "variance": 2.140333850808057,
+   "volatility": 2.140333850808057
+  },
+  "support": {
+   "avg_delta2": 0.009164091008708375,
+   "coverage": 0.49582391996946873,
+   "peak_impact": 94.78455315674896,
+   "target_ratio": 0.25558217026820484,
+   "variance": 2.140333850808057,
+   "volatility": 2.140333850808057
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

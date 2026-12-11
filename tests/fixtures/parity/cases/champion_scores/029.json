@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Karthus"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.056645033566291254,
+   "coverage": 0.5056778094586579,
+   "peak_impact": 458.786392916129,
+   "target_ratio": 0.32340734775110236,
+   "variance": 5.486611787561582,
+   "volatility": 5.486611787561582
+  },
+  "bottom": {
+   "avg_delta2": -0.2707625085326272,
+   "coverage": 0.44088113098771003,
+   "peak_impact": 142.870260409526,
+   "target_ratio": 0.3087270406806606,
+   "variance": 13.439037861869313,
+   "volatility": 13.439037861869313
+  },
+  "jungle": {
+   "avg_delta2": 0.02486901443336801,
+   "coverage": 0.5446650506246162,
+   "peak_impact": 157.1955973793456,
+   "target_ratio": 0.34538048927287285,
+   "variance": 6.809328061498351,
+   "volatility": 6.809328061498351
+  },
+  "middle": {
+   "avg_delta2": 0.42904418179440273,
+   "coverage": 0.5184386565469525,
+   "peak_impact": 162.60416799325577,
+   "target_ratio": 0.4364883269613894,
+   "variance": 32.58583075027996,
+   "volatility": 32.58583075027996
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

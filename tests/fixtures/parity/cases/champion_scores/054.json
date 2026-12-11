@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "JarvanIV"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.00016918458611067268,
+   "coverage": 0.4634699363860733,
+   "peak_impact": 77.97590864880499,
+   "target_ratio": 0.20848160245707947,
+   "variance": 1.8028410107736046,
+   "volatility": 1.8028410107736046
+  },
+  "jungle": {
+   "avg_delta2": 0.00016918458611067268,
+   "coverage": 0.4634699363860733,
+   "peak_impact": 77.97590864880499,
+   "target_ratio": 0.20848160245707947,
+   "variance": 1.8028410107736046,
+   "volatility": 1.8028410107736046
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

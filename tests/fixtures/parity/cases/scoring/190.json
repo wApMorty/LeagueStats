@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Caitlyn",
+   "Garen",
+   "Tristana",
+   "Malphite"
+  ],
+  "banned": [],
+  "champion": "Lulu",
+  "enemy_lanes": {
+   "Kassadin": "bottom",
+   "Kled": "top",
+   "Sivir": "bottom",
+   "Zyra": "bottom"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "support",
+  "team": [
+   "Zyra",
+   "Kled",
+   "Kassadin",
+   "Sivir"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 3.055901638062846,
+  "score_against_team": 2.927448024474366,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

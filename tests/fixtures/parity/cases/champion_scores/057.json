@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "MonkeyKing"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.04970677196671139,
+   "coverage": 0.4334671253573561,
+   "peak_impact": 167.29508099277615,
+   "target_ratio": 0.19696944884847048,
+   "variance": 1.9275555871695635,
+   "volatility": 1.9275555871695635
+  },
+  "jungle": {
+   "avg_delta2": -0.05053134071833691,
+   "coverage": 0.4417676738955877,
+   "peak_impact": 94.84589300354808,
+   "target_ratio": 0.21394386372549454,
+   "variance": 2.03125608277901,
+   "volatility": 2.03125608277901
+  },
+  "top": {
+   "avg_delta2": 0.04874720876688453,
+   "coverage": 0.5894822119321438,
+   "peak_impact": 108.45280441506894,
+   "target_ratio": 0.23508831994938173,
+   "variance": 7.917558865409377,
+   "volatility": 7.917558865409377
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

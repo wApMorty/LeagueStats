@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Draven"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.08642437640467585,
+   "coverage": 0.520220771517239,
+   "peak_impact": 96.41499287273385,
+   "target_ratio": 0.27559842159940096,
+   "variance": 2.979174994589135,
+   "volatility": 2.979174994589135
+  },
+  "bottom": {
+   "avg_delta2": 0.08642437640467585,
+   "coverage": 0.520220771517239,
+   "peak_impact": 96.41499287273385,
+   "target_ratio": 0.27559842159940096,
+   "variance": 2.979174994589135,
+   "volatility": 2.979174994589135
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

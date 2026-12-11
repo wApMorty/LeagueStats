@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Ziggs"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.10655450537370752,
+   "coverage": 0.45614326320554927,
+   "peak_impact": 281.7656790602239,
+   "target_ratio": 0.24799901625423298,
+   "variance": 4.456128034750544,
+   "volatility": 4.456128034750544
+  },
+  "bottom": {
+   "avg_delta2": -0.18727047873615418,
+   "coverage": 0.430076660542836,
+   "peak_impact": 149.86936555865447,
+   "target_ratio": 0.2652819132453579,
+   "variance": 4.890883155080214,
+   "volatility": 4.890883155080214
+  },
+  "middle": {
+   "avg_delta2": 0.04924241992096347,
+   "coverage": 0.5634499160669201,
+   "peak_impact": 135.23926360684925,
+   "target_ratio": 0.31678267895326584,
+   "variance": 10.079543611300462,
+   "volatility": 10.079543611300462
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

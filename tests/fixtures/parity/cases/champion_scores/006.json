@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Leblanc"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.1380911513751977,
+   "coverage": 0.4697817018109706,
+   "peak_impact": 116.27150156357185,
+   "target_ratio": 0.18557963024366048,
+   "variance": 2.4178018587125614,
+   "volatility": 2.4178018587125614
+  },
+  "middle": {
+   "avg_delta2": -0.09164991167485007,
+   "coverage": 0.5137962509298888,
+   "peak_impact": 63.34965361992413,
+   "target_ratio": 0.20674853026530815,
+   "variance": 2.256668741952587,
+   "volatility": 2.256668741952587
+  },
+  "support": {
+   "avg_delta2": -0.33480511406477276,
+   "coverage": 0.48156951807130716,
+   "peak_impact": 121.11241920478103,
+   "target_ratio": 0.2597923842000738,
+   "variance": 10.342384100620817,
+   "volatility": 10.342384100620817
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

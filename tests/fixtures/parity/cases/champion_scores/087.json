@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Graves"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.06710964831534777,
+   "coverage": 0.5028651731171604,
+   "peak_impact": 64.7635261651254,
+   "target_ratio": 0.18988179040048372,
+   "variance": 2.0235420080321287,
+   "volatility": 2.0235420080321287
+  },
+  "jungle": {
+   "avg_delta2": -0.06710964831534777,
+   "coverage": 0.5028651731171604,
+   "peak_impact": 64.7635261651254,
+   "target_ratio": 0.18988179040048372,
+   "variance": 2.0235420080321287,
+   "volatility": 2.0235420080321287
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

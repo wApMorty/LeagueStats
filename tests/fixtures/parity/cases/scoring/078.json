@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Diana",
+   "Jhin",
+   "Ambessa",
+   "Kennen"
+  ],
+  "banned": [
+   "Tryndamere",
+   "Yorick"
+  ],
+  "champion": "Seraphine",
+  "enemy_lanes": {
+   "Ezreal": "top",
+   "Mordekaiser": "support"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "support",
+  "team": [
+   "Mordekaiser",
+   "Ezreal"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.01699645117119622,
+  "avg_winrate": 52.44831877574391,
+  "final_score": -1.8960992770715515,
+  "score_against_team": -1.2648598788329135,
+  "synergy_bonus": -0.4236506028447234
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

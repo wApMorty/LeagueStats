@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Hecarim"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.002038745523423413,
+   "coverage": 0.4569792051121651,
+   "peak_impact": 102.10099037019833,
+   "target_ratio": 0.20735092376512587,
+   "variance": 2.3567280974113425,
+   "volatility": 2.3567280974113425
+  },
+  "jungle": {
+   "avg_delta2": 0.002038745523423413,
+   "coverage": 0.4569792051121651,
+   "peak_impact": 102.10099037019833,
+   "target_ratio": 0.20735092376512587,
+   "variance": 2.3567280974113425,
+   "volatility": 2.3567280974113425
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

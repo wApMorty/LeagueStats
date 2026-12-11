@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "DrMundo"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.047382184692436116,
+   "coverage": 0.45980402512447394,
+   "peak_impact": 356.1241154269732,
+   "target_ratio": 0.28635563074884723,
+   "variance": 5.951604470490275,
+   "volatility": 5.951604470490275
+  },
+  "jungle": {
+   "avg_delta2": 0.05803325800558589,
+   "coverage": 0.48766513124572974,
+   "peak_impact": 176.1038463505838,
+   "target_ratio": 0.3679055842327351,
+   "variance": 10.178292100137075,
+   "volatility": 10.178292100137075
+  },
+  "top": {
+   "avg_delta2": -0.021526693973700783,
+   "coverage": 0.49632473256134,
+   "peak_impact": 195.43672170673676,
+   "target_ratio": 0.30490472255675827,
+   "variance": 6.107559986366735,
+   "volatility": 6.107559986366735
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

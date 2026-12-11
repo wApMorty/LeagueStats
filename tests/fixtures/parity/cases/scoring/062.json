@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Tristana",
+   "Gwen",
+   "Zoe",
+   "LeeSin"
+  ],
+  "banned": [
+   "Bard",
+   "Aphelios"
+  ],
+  "champion": "Lux",
+  "enemy_lanes": {
+   "Braum": "jungle",
+   "Kaisa": "bottom"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "support",
+  "team": [
+   "Braum",
+   "Kaisa"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.052016901227903964,
+  "avg_winrate": 53.46623035569063,
+  "final_score": -1.7235379485567397,
+  "score_against_team": -2.7442053184244033,
+  "synergy_bonus": 1.0973252281013455
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

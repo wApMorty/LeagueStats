@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Yorick"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.11850795278478163,
+   "coverage": 0.5109862808614724,
+   "peak_impact": 131.70176348483977,
+   "target_ratio": 0.2201611384567469,
+   "variance": 4.892236756797698,
+   "volatility": 4.892236756797698
+  },
+  "top": {
+   "avg_delta2": -0.11850795278478163,
+   "coverage": 0.5109862808614724,
+   "peak_impact": 131.70176348483977,
+   "target_ratio": 0.2201611384567469,
+   "variance": 4.892236756797698,
+   "volatility": 4.892236756797698
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

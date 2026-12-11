@@ -1,0 +1,29 @@
+{
+ "input": {
+  "allies": [
+   "Warwick",
+   "Kaisa",
+   "Ahri",
+   "Ambessa"
+  ],
+  "banned": [],
+  "champion": "Rakan",
+  "enemy_lanes": {},
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "support",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": 0.10159662869129737,
+  "avg_winrate": 52.8285586613918,
+  "final_score": -1.1947529909994627,
+  "score_against_team": 0.06908566354549839,
+  "synergy_bonus": -0.8482138621107121
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Trundle"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.02972729432579923,
+   "coverage": 0.46815278600400995,
+   "peak_impact": 199.96961717108942,
+   "target_ratio": 0.23526830435910567,
+   "variance": 3.91102952110912,
+   "volatility": 3.91102952110912
+  },
+  "jungle": {
+   "avg_delta2": 0.16771097847157276,
+   "coverage": 0.4916073493436508,
+   "peak_impact": 165.66306960989448,
+   "target_ratio": 0.35294162995521927,
+   "variance": 7.955664044168392,
+   "volatility": 7.955664044168392
+  },
+  "top": {
+   "avg_delta2": -0.04806582986272635,
+   "coverage": 0.49524291314675806,
+   "peak_impact": 115.92538458828477,
+   "target_ratio": 0.2718894663397623,
+   "variance": 5.374419534368071,
+   "volatility": 5.374419534368071
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

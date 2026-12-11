@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Sett"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.08072819952800118,
+   "coverage": 0.5395319257275764,
+   "peak_impact": 107.16291634531547,
+   "target_ratio": 0.24693441451245846,
+   "variance": 2.57910535313482,
+   "volatility": 2.57910535313482
+  },
+  "top": {
+   "avg_delta2": 0.08072819952800118,
+   "coverage": 0.5395319257275764,
+   "peak_impact": 107.16291634531547,
+   "target_ratio": 0.24693441451245846,
+   "variance": 2.57910535313482,
+   "volatility": 2.57910535313482
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

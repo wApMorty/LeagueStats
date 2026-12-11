@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Nasus"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.012773069161654136,
+   "coverage": 0.45352571192605867,
+   "peak_impact": 275.22700689686735,
+   "target_ratio": 0.22685109641191292,
+   "variance": 5.055518227645053,
+   "volatility": 5.055518227645053
+  },
+  "middle": {
+   "avg_delta2": 0.12086872283713257,
+   "coverage": 0.46114712335153246,
+   "peak_impact": 188.83411564967452,
+   "target_ratio": 0.32276122292592996,
+   "variance": 17.79018856778919,
+   "volatility": 17.79018856778919
+  },
+  "top": {
+   "avg_delta2": -0.024895782715875083,
+   "coverage": 0.4758354463058269,
+   "peak_impact": 129.60792463576487,
+   "target_ratio": 0.25790100761805784,
+   "variance": 4.006211739756116,
+   "volatility": 4.006211739756116
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

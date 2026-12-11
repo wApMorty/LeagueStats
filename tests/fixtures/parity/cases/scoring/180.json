@@ -1,0 +1,31 @@
+{
+ "input": {
+  "allies": [
+   "Yuumi",
+   "Hwei",
+   "Lucian",
+   "Kennen"
+  ],
+  "banned": [
+   "Katarina"
+  ],
+  "champion": "Udyr",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.07937192131685178,
+  "avg_winrate": 52.40242862063727,
+  "final_score": 0.45366895843979793,
+  "score_against_team": -0.05608676854051975,
+  "synergy_bonus": 0.29570985688245194
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

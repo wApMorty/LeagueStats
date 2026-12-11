@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Zac"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.07009146107669983,
+   "coverage": 0.4647016870354267,
+   "peak_impact": 338.9570237119044,
+   "target_ratio": 0.24684959214700158,
+   "variance": 3.3387388940908393,
+   "volatility": 3.3387388940908393
+  },
+  "jungle": {
+   "avg_delta2": -0.04009785962331071,
+   "coverage": 0.5214480427121493,
+   "peak_impact": 118.75891281052853,
+   "target_ratio": 0.23711229607870996,
+   "variance": 4.25252041202757,
+   "volatility": 4.25252041202757
+  },
+  "support": {
+   "avg_delta2": -0.1475945972214677,
+   "coverage": 0.4472110809646183,
+   "peak_impact": 148.05614225116094,
+   "target_ratio": 0.3385283436251034,
+   "variance": 15.832477324774462,
+   "volatility": 15.832477324774462
+  },
+  "top": {
+   "avg_delta2": -0.25087456632146315,
+   "coverage": 0.3823916037517522,
+   "peak_impact": 156.15492877493205,
+   "target_ratio": 0.27395933880803136,
+   "variance": 15.149726981132076,
+   "volatility": 15.149726981132076
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

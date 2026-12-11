@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Syndra"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.007787294924277931,
+   "coverage": 0.501899967207225,
+   "peak_impact": 143.60527686928717,
+   "target_ratio": 0.2031580191286352,
+   "variance": 2.456061622161665,
+   "volatility": 2.456061622161665
+  },
+  "bottom": {
+   "avg_delta2": 0.15434274264270506,
+   "coverage": 0.5739484979865879,
+   "peak_impact": 140.77091476253534,
+   "target_ratio": 0.3876703166138162,
+   "variance": 9.344339792792066,
+   "volatility": 9.344339792792066
+  },
+  "middle": {
+   "avg_delta2": 0.04207442070515793,
+   "coverage": 0.5576967833405975,
+   "peak_impact": 87.49558607302683,
+   "target_ratio": 0.2323620472990289,
+   "variance": 2.4007249904148455,
+   "volatility": 2.4007249904148455
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

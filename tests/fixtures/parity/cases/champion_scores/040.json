@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Gangplank"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.06601428125490238,
+   "coverage": 0.5823157040336757,
+   "peak_impact": 181.77875743274305,
+   "target_ratio": 0.2194777701176531,
+   "variance": 3.811138724102283,
+   "volatility": 3.811138724102283
+  },
+  "middle": {
+   "avg_delta2": -0.013339970093301625,
+   "coverage": 0.48635768105667804,
+   "peak_impact": 132.4648917999619,
+   "target_ratio": 0.3201526337191988,
+   "variance": 14.285415536005804,
+   "volatility": 14.285415536005804
+  },
+  "top": {
+   "avg_delta2": 0.04937663930670048,
+   "coverage": 0.5687382459825826,
+   "peak_impact": 97.1026862419981,
+   "target_ratio": 0.2523873749668836,
+   "variance": 3.023870896304055,
+   "volatility": 3.023870896304055
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

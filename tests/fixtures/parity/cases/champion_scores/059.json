@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "LeeSin"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.08151079973697621,
+   "coverage": 0.4095514395463195,
+   "peak_impact": 32.255686085537725,
+   "target_ratio": 0.11921163215454535,
+   "variance": 1.030372314713399,
+   "volatility": 1.030372314713399
+  },
+  "jungle": {
+   "avg_delta2": -0.08151079973697621,
+   "coverage": 0.4095514395463195,
+   "peak_impact": 32.255686085537725,
+   "target_ratio": 0.11921163215454535,
+   "variance": 1.030372314713399,
+   "volatility": 1.030372314713399
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

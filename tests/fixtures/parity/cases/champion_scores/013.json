@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Sion"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.03676704607109383,
+   "coverage": 0.5059486963923298,
+   "peak_impact": 378.78088199889305,
+   "target_ratio": 0.21873959008947774,
+   "variance": 3.2458474452762243,
+   "volatility": 3.2458474452762243
+  },
+  "jungle": {
+   "avg_delta2": 0.07977823483384168,
+   "coverage": 0.5299116891370336,
+   "peak_impact": 171.4239407775083,
+   "target_ratio": 0.30286542605444045,
+   "variance": 9.365177679231339,
+   "volatility": 9.365177679231339
+  },
+  "middle": {
+   "avg_delta2": -0.12278600817757446,
+   "coverage": 0.5166783012639369,
+   "peak_impact": 159.9061711274437,
+   "target_ratio": 0.32619448371709314,
+   "variance": 13.218909262422361,
+   "volatility": 13.218909262422361
+  },
+  "top": {
+   "avg_delta2": -0.03759431819991442,
+   "coverage": 0.49242221605129805,
+   "peak_impact": 132.2866017198704,
+   "target_ratio": 0.2482769395588622,
+   "variance": 3.447772241157313,
+   "volatility": 3.447772241157313
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

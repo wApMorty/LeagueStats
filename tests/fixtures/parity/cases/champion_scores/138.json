@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Azir"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.043031782202264925,
+   "coverage": 0.46122160658335726,
+   "peak_impact": 237.342720497475,
+   "target_ratio": 0.23129988161276735,
+   "variance": 4.755499777788767,
+   "volatility": 4.755499777788767
+  },
+  "middle": {
+   "avg_delta2": 0.053715935929626056,
+   "coverage": 0.44263004245556503,
+   "peak_impact": 124.50885821576011,
+   "target_ratio": 0.24516744028710719,
+   "variance": 3.887796591683708,
+   "volatility": 3.887796591683708
+  },
+  "top": {
+   "avg_delta2": -0.028899525738453738,
+   "coverage": 0.485413001889264,
+   "peak_impact": 142.57527894023812,
+   "target_ratio": 0.3824502892595975,
+   "variance": 19.389836239495796,
+   "volatility": 19.389836239495796
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Elise"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.03918450977447082,
+   "coverage": 0.5431202876279556,
+   "peak_impact": 158.37007920569545,
+   "target_ratio": 0.2151669303019662,
+   "variance": 2.8597926441707133,
+   "volatility": 2.8597926441707133
+  },
+  "jungle": {
+   "avg_delta2": -0.020166647275644177,
+   "coverage": 0.571377916995407,
+   "peak_impact": 84.75705882283826,
+   "target_ratio": 0.26239374968346935,
+   "variance": 3.0771528100425654,
+   "volatility": 3.0771528100425654
+  },
+  "support": {
+   "avg_delta2": -0.170515435008223,
+   "coverage": 0.4206496819577345,
+   "peak_impact": 143.72113464624542,
+   "target_ratio": 0.2200725367773414,
+   "variance": 12.842085786163523,
+   "volatility": 12.842085786163523
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

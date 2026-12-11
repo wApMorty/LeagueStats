@@ -1,0 +1,42 @@
+{
+ "input": {
+  "allies": [
+   "Ivern",
+   "Yuumi",
+   "TwistedFate",
+   "Volibear"
+  ],
+  "banned": [
+   "Neeko",
+   "Ahri"
+  ],
+  "champion": "Tristana",
+  "enemy_lanes": {
+   "Alistar": "top",
+   "Karthus": "support",
+   "Shyvana": "top",
+   "Yone": "bottom"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "bottom",
+  "team": [
+   "Shyvana",
+   "Karthus",
+   "Yone",
+   "Alistar"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.327731943252607,
+  "score_against_team": -1.6008526563952519,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

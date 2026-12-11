@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "KogMaw"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.045083720766962744,
+   "coverage": 0.432799619545384,
+   "peak_impact": 307.90764531494045,
+   "target_ratio": 0.2366943942284681,
+   "variance": 4.269437803533724,
+   "volatility": 4.269437803533724
+  },
+  "bottom": {
+   "avg_delta2": -0.05084295104132291,
+   "coverage": 0.4102926103749551,
+   "peak_impact": 128.02036893048134,
+   "target_ratio": 0.23748785629827526,
+   "variance": 4.399323291925466,
+   "volatility": 4.399323291925466
+  },
+  "middle": {
+   "avg_delta2": -0.10430295176705168,
+   "coverage": 0.3956470397899481,
+   "peak_impact": 127.28485203426133,
+   "target_ratio": 0.2951280523695918,
+   "variance": 13.60171775554022,
+   "volatility": 13.60171775554022
+  },
+  "top": {
+   "avg_delta2": 0.0037820519555806973,
+   "coverage": 0.5830919568618834,
+   "peak_impact": 148.51624548076953,
+   "target_ratio": 0.4588710072615185,
+   "variance": 29.94063291257597,
+   "volatility": 29.94063291257597
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

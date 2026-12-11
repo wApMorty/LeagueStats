@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Soraka",
+   "Malphite",
+   "Corki",
+   "Garen"
+  ],
+  "banned": [
+   "Yasuo",
+   "Sona"
+  ],
+  "champion": "Yone",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "middle",
+  "team": [
+   "Karthus"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.4262733225440019,
+  "score_against_team": 0.0,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

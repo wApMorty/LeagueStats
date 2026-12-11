@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Sivir"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.023087565475895567,
+   "coverage": 0.5661261773264289,
+   "peak_impact": 136.35829755088744,
+   "target_ratio": 0.26935272657360526,
+   "variance": 3.364629425130652,
+   "volatility": 3.364629425130652
+  },
+  "bottom": {
+   "avg_delta2": -0.023087565475895567,
+   "coverage": 0.5661261773264289,
+   "peak_impact": 136.35829755088744,
+   "target_ratio": 0.26935272657360526,
+   "variance": 3.364629425130652,
+   "volatility": 3.364629425130652
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

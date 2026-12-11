@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Tristana",
+   "Brand",
+   "Fiddlesticks",
+   "Jax"
+  ],
+  "banned": [
+   "Aphelios"
+  ],
+  "champion": "Locke",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "middle",
+  "team": [
+   "Milio",
+   "Varus",
+   "Zaahen"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.4441389487525451,
+  "score_against_team": 0.5677755936688622,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Ivern"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.17998100368875047,
+   "coverage": 0.6006099028378199,
+   "peak_impact": 445.3030351487467,
+   "target_ratio": 0.3557228585661121,
+   "variance": 7.21581752987682,
+   "volatility": 7.21581752987682
+  },
+  "jungle": {
+   "avg_delta2": 0.11293528977233472,
+   "coverage": 0.5731414821310297,
+   "peak_impact": 155.51351785697284,
+   "target_ratio": 0.4044732438407892,
+   "variance": 9.29183932365704,
+   "volatility": 9.29183932365704
+  },
+  "support": {
+   "avg_delta2": 0.3076343234065059,
+   "coverage": 0.5023940877832395,
+   "peak_impact": 126.4433472646406,
+   "target_ratio": 0.36772417009945674,
+   "variance": 20.900510030864197,
+   "volatility": 20.900510030864197
+  },
+  "top": {
+   "avg_delta2": 0.14366270287480468,
+   "coverage": 0.5225698745461647,
+   "peak_impact": 125.40209518144908,
+   "target_ratio": 0.40492414209136385,
+   "variance": 27.68215157894737,
+   "volatility": 27.68215157894737
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "MissFortune"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.042244488355133995,
+   "coverage": 0.5108620598872258,
+   "peak_impact": 72.14640241878233,
+   "target_ratio": 0.21793754168355176,
+   "variance": 1.6011086381891202,
+   "volatility": 1.6011086381891202
+  },
+  "bottom": {
+   "avg_delta2": 0.042244488355133995,
+   "coverage": 0.5108620598872258,
+   "peak_impact": 72.14640241878233,
+   "target_ratio": 0.21793754168355176,
+   "variance": 1.6011086381891202,
+   "volatility": 1.6011086381891202
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

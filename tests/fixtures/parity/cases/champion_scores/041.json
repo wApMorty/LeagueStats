@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Corki"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.01627897869865087,
+   "coverage": 0.47514470850829404,
+   "peak_impact": 230.35079962429555,
+   "target_ratio": 0.19200582464727706,
+   "variance": 2.379567919341309,
+   "volatility": 2.379567919341309
+  },
+  "bottom": {
+   "avg_delta2": 0.00042742771822039746,
+   "coverage": 0.4755307255163298,
+   "peak_impact": 88.60420910831434,
+   "target_ratio": 0.20358031982561067,
+   "variance": 2.157861624875393,
+   "volatility": 2.157861624875393
+  },
+  "middle": {
+   "avg_delta2": -0.027485267563891982,
+   "coverage": 0.47711199185161274,
+   "peak_impact": 122.2003796309685,
+   "target_ratio": 0.3368213519412693,
+   "variance": 12.483987865425446,
+   "volatility": 12.483987865425446
+  },
+  "top": {
+   "avg_delta2": -0.16666467599525728,
+   "coverage": 0.38203161997873974,
+   "peak_impact": 162.7660791794077,
+   "target_ratio": 0.3283043694227182,
+   "variance": 16.114911119172863,
+   "volatility": 16.114911119172863
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

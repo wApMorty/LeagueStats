@@ -1,0 +1,43 @@
+{
+ "input": {
+  "allies": [
+   "Ziggs",
+   "Xerath",
+   "Leona",
+   "Vi"
+  ],
+  "banned": [
+   "Rengar",
+   "KogMaw",
+   "Malzahar"
+  ],
+  "champion": "Yorick",
+  "enemy_lanes": {
+   "Khazix": "middle",
+   "Morgana": "support",
+   "Varus": "bottom",
+   "Viktor": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "top",
+  "team": [
+   "Varus",
+   "Khazix",
+   "Viktor",
+   "Morgana"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -0.8944304700573574,
+  "score_against_team": -0.9110991392531687,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

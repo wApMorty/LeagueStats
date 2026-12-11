@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Annie"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.005654590152049999,
+   "coverage": 0.5116838553313877,
+   "peak_impact": 224.69990616679934,
+   "target_ratio": 0.26986649618128633,
+   "variance": 3.529308076936787,
+   "volatility": 3.529308076936787
+  },
+  "middle": {
+   "avg_delta2": 0.07369674563214282,
+   "coverage": 0.5014700684788778,
+   "peak_impact": 121.92308333971013,
+   "target_ratio": 0.26349086181528136,
+   "variance": 3.9448080707000996,
+   "volatility": 3.9448080707000996
+  },
+  "support": {
+   "avg_delta2": -0.31461032336170125,
+   "coverage": 0.3731706040392187,
+   "peak_impact": 114.48828606261098,
+   "target_ratio": 0.23372377425359908,
+   "variance": 12.308942370820668,
+   "volatility": 12.308942370820668
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Briar"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.044802820571170264,
+   "coverage": 0.4886155150452777,
+   "peak_impact": 155.69873079222845,
+   "target_ratio": 0.19729605873574949,
+   "variance": 2.1949048389636046,
+   "volatility": 2.1949048389636046
+  },
+  "jungle": {
+   "avg_delta2": -0.03135761005505012,
+   "coverage": 0.48052977224439875,
+   "peak_impact": 83.34464255564119,
+   "target_ratio": 0.19859389972977876,
+   "variance": 2.2883692150419863,
+   "volatility": 2.2883692150419863
+  },
+  "top": {
+   "avg_delta2": 0.17506319615890553,
+   "coverage": 0.5034585331396804,
+   "peak_impact": 120.39120883309442,
+   "target_ratio": 0.4290833382776234,
+   "variance": 16.525145207185943,
+   "volatility": 16.525145207185943
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

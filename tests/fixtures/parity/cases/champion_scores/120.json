@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Belveth"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.014708176928813457,
+   "coverage": 0.4500009604161631,
+   "peak_impact": 157.3701693810895,
+   "target_ratio": 0.25012851913606016,
+   "variance": 4.641247132241541,
+   "volatility": 4.641247132241541
+  },
+  "jungle": {
+   "avg_delta2": -0.014708176928813457,
+   "coverage": 0.4500009604161631,
+   "peak_impact": 157.3701693810895,
+   "target_ratio": 0.25012851913606016,
+   "variance": 4.641247132241541,
+   "volatility": 4.641247132241541
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

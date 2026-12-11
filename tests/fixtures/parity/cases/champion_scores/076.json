@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Garen"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.13539981591826375,
+   "coverage": 0.4479434184639473,
+   "peak_impact": 156.85631199588303,
+   "target_ratio": 0.1586157541153468,
+   "variance": 2.522893524226313,
+   "volatility": 2.522893524226313
+  },
+  "middle": {
+   "avg_delta2": 0.05779216971394312,
+   "coverage": 0.5090101706098763,
+   "peak_impact": 118.88741845662715,
+   "target_ratio": 0.2637047643995147,
+   "variance": 15.698102794363507,
+   "volatility": 15.698102794363507
+  },
+  "top": {
+   "avg_delta2": -0.08258242407913428,
+   "coverage": 0.4534527911609462,
+   "peak_impact": 99.60987608585393,
+   "target_ratio": 0.18643443561627526,
+   "variance": 2.5355461042201313,
+   "volatility": 2.5355461042201313
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

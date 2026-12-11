@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Thresh",
+   "Kaisa",
+   "Olaf",
+   "Taliyah"
+  ],
+  "banned": [
+   "Akali",
+   "Darius",
+   "Pantheon"
+  ],
+  "champion": "Zaahen",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.14759504598939516,
+  "avg_winrate": 53.75508122785563,
+  "final_score": 0.2535598703678544,
+  "score_against_team": -0.10430497351034407,
+  "synergy_bonus": 0.019418442696626976
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

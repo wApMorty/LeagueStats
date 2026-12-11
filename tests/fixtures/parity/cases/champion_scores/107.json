@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "AurelionSol"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.11906840830755552,
+   "coverage": 0.4624501266306914,
+   "peak_impact": 383.19144236059685,
+   "target_ratio": 0.2899479075445419,
+   "variance": 5.305773038834917,
+   "volatility": 5.305773038834917
+  },
+  "bottom": {
+   "avg_delta2": -0.15497446833950423,
+   "coverage": 0.4657305439212793,
+   "peak_impact": 139.9445643467925,
+   "target_ratio": 0.3303228822454559,
+   "variance": 11.84105185842135,
+   "volatility": 11.84105185842135
+  },
+  "middle": {
+   "avg_delta2": -0.0627662510824816,
+   "coverage": 0.5170937720252081,
+   "peak_impact": 126.52307368782847,
+   "target_ratio": 0.27617704305791235,
+   "variance": 6.119498039802484,
+   "volatility": 6.119498039802484
+  },
+  "top": {
+   "avg_delta2": -0.3115148240174991,
+   "coverage": 0.41899285873051606,
+   "peak_impact": 122.79505579376166,
+   "target_ratio": 0.31008250622765693,
+   "variance": 26.733051515151516,
+   "volatility": 26.733051515151516
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

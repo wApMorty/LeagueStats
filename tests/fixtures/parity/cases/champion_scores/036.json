@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Sona"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.061832013079740344,
+   "coverage": 0.5243186530228736,
+   "peak_impact": 102.08161679868431,
+   "target_ratio": 0.2480372284864776,
+   "variance": 2.823337552742616,
+   "volatility": 2.823337552742616
+  },
+  "support": {
+   "avg_delta2": 0.061832013079740344,
+   "coverage": 0.5243186530228736,
+   "peak_impact": 102.08161679868431,
+   "target_ratio": 0.2480372284864776,
+   "variance": 2.823337552742616,
+   "volatility": 2.823337552742616
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

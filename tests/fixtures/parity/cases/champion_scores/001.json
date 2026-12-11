@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Olaf"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.05444730148833811,
+   "coverage": 0.5008137774681307,
+   "peak_impact": 266.31005114995924,
+   "target_ratio": 0.27561313902688916,
+   "variance": 4.092918302801328,
+   "volatility": 4.092918302801328
+  },
+  "jungle": {
+   "avg_delta2": 0.14448020141224138,
+   "coverage": 0.501129562370532,
+   "peak_impact": 167.60619731949552,
+   "target_ratio": 0.3736209255412834,
+   "variance": 17.066193750590458,
+   "volatility": 17.066193750590458
+  },
+  "top": {
+   "avg_delta2": -0.08312760278139275,
+   "coverage": 0.4551483659612422,
+   "peak_impact": 134.72367870913675,
+   "target_ratio": 0.25702931862340395,
+   "variance": 4.265698560933122,
+   "volatility": 4.265698560933122
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

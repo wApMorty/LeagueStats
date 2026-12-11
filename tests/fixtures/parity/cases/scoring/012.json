@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   "Ashe",
+   "Senna",
+   "Nocturne",
+   "AurelionSol"
+  ],
+  "banned": [
+   "Samira",
+   "Skarner"
+  ],
+  "champion": "Garen",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "top",
+  "team": [
+   "Anivia",
+   "Jhin",
+   "Warwick"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -0.41525664832737325,
+  "score_against_team": -0.686756808645822,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

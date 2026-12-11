@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Samira"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.08487078584769737,
+   "coverage": 0.5840819093415729,
+   "peak_impact": 149.38080108387436,
+   "target_ratio": 0.30096406608109505,
+   "variance": 3.7850010603650683,
+   "volatility": 3.7850010603650683
+  },
+  "bottom": {
+   "avg_delta2": 0.08487078584769737,
+   "coverage": 0.5840819093415729,
+   "peak_impact": 149.38080108387436,
+   "target_ratio": 0.30096406608109505,
+   "variance": 3.7850010603650683,
+   "volatility": 3.7850010603650683
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

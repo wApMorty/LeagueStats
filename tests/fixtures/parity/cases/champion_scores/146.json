@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Bard"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.002645277728903219,
+   "coverage": 0.5125642864546521,
+   "peak_impact": 66.46638919559817,
+   "target_ratio": 0.2138974913664021,
+   "variance": 1.9012851552795031,
+   "volatility": 1.9012851552795031
+  },
+  "support": {
+   "avg_delta2": 0.002645277728903219,
+   "coverage": 0.5125642864546521,
+   "peak_impact": 66.46638919559817,
+   "target_ratio": 0.2138974913664021,
+   "variance": 1.9012851552795031,
+   "volatility": 1.9012851552795031
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

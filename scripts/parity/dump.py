@@ -34,6 +34,18 @@ Sondes :
   par cas. Entrée `{seed, method, n?, k?}` ; `random` (1 000 tirages), `randrange` (200 tirages
   pour chaque `n` de `MT_RANDRANGE_NS`), `choice` (50 tirages sur `range(173)`), `sample`
   (`sample(range(n), k)`, chemin du pool et chemin de l'ensemble).
+- `shrink` (SPEC-64 §4.5, tâche 332) : `fetch_samples` puis `estimate_shrink_k` et
+  `estimate_signal_variance` par table (`part: signal`) ; `shrunk_lane_winrates` et `lane_strength`
+  pour `None` et chaque poste (`part: shrunk_lane_winrates` / `lane_strength`, clés en noms) ;
+  `read_shrink_k` et `shrink_is_measured` pour quatre contenus de `db_meta` (`part: stored`, les
+  K de `db_meta` passés dans l'entrée). Sur une copie en mémoire de `parity.db` (`_memory_database`).
+- `champion_scores` : `GlobalScoreCalculator.calculate_all` sur la copie, `save_champion_scores`
+  capturé ; un cas par champion, sortie `{poste ou "all": six scores}`.
+- `scoring` : 200 cas `kind: score` (champion, équipe ennemie partielle, bans, `enemy_lanes`,
+  `player_lane`, `lane`, garde-fou ouvert un cas sur deux) sortie `score_against_team`,
+  `avg_delta2`, `avg_winrate`, `synergy_bonus`, `final_score` ; 20 cas `kind: team_winrate`.
+- `calibration` : trois jeux de prédictions labellisées (toutes, `spec43-v1`, `spec13-v1`) et un
+  jeu dégénéré ; sortie `buckets`, `brier`, `suggest_scale`, `auc`, `scale_interval` (0,9 ; 200 ; graine 0).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -49,12 +61,14 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+from src.analysis import calibration, champion_scores, scoring, shrink
 from src.champion_name_normalization import (
     denormalize_champion_name_from_url,
     normalize_champion_name_for_onetricks,
     normalize_champion_name_for_url,
 )
-from src.config_constants import data_quality_config, scraping_config
+from src.config_constants import analysis_config, data_quality_config, scraping_config
+from src.db import Database
 from src.data_quality import check_completeness
 from src.lane_discovery import select_lanes
 from src.parser import _one_per_opponent
@@ -372,6 +386,203 @@ def _mt_random_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
             yield {"seed": seed, "method": "sample", "n": n, "k": k}, rng.sample(range(n), k)
 
 
+SHRINK_LANES = (None, *LANES)
+SHRINK_META_CASES: list[dict[str, str]] = [
+    {"shrink_k_matchup": "1552.0", "shrink_k_synergy": "5854.9"},
+    {"shrink_k_matchup": "1552.0"},
+    {"shrink_k_matchup": "0", "shrink_k_synergy": "abc"},
+    {},
+]
+SCORING_CASES = 200
+TEAM_WINRATE_CASES = 20
+CALIBRATION_CI = (
+    analysis_config.CALIBRATION_CI_CONFIDENCE,
+    analysis_config.CALIBRATION_CI_RESAMPLES,
+)
+CALIBRATION_SEED = 0
+
+
+def _memory_database(conn: sqlite3.Connection) -> Database:
+    """`Database` des src/ sur une copie en mémoire de `conn` (parity.db, jamais écrit)."""
+    copy = sqlite3.connect(":memory:")
+    conn.backup(copy)
+    db = Database(":memory:")
+    db.connection = copy
+    db._init_repositories()
+    return db
+
+
+def _shrink_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `shrink` : K et variance du signal par table, winrates rétrécis, K stockés."""
+    db = _memory_database(conn)
+    for table in ("matchups", "synergies"):
+        samples = shrink.fetch_samples(db, table)
+        yield (
+            {"part": "signal", "table": table},
+            {
+                "k": shrink.estimate_shrink_k(samples),
+                "signal_variance": shrink.estimate_signal_variance(samples),
+            },
+        )
+    for part, function in (
+        ("shrunk_lane_winrates", shrink.shrunk_lane_winrates),
+        ("lane_strength", shrink.lane_strength),
+    ):
+        for lane in SHRINK_LANES:
+            values = function(db, lane)
+            yield {"part": part, "lane": lane}, {name: value for name, value in values.items()}
+    for meta in SHRINK_META_CASES:
+        db.connection.execute("DELETE FROM db_meta WHERE key LIKE 'shrink_k_%'")
+        for key, value in meta.items():
+            # Table legacy sans clé unique : INSERT direct, pas `set_meta` (ON CONFLICT).
+            db.connection.execute(
+                "INSERT INTO db_meta (key, value, updated_at) VALUES (?, ?, '')", (key, value)
+            )
+        yield (
+            {"part": "stored", "db_meta": meta},
+            {
+                "matchups": shrink.read_shrink_k(db, "matchups"),
+                "synergies": shrink.read_shrink_k(db, "synergies"),
+                "measured": shrink.shrink_is_measured(db),
+            },
+        )
+
+
+def _champion_scores_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `champion_scores` : les lignes que `calculate_all` écrirait, par champion."""
+    db = _memory_database(conn)
+    captured: list[dict[str, Any]] = []
+    db.save_champion_scores = lambda **kwargs: captured.append(kwargs)  # capture, pas d'écriture
+    calculator = champion_scores.GlobalScoreCalculator(db, scoring.ChampionScorer(db))
+    calculator.calculate_all()
+    for champion_id, name in sorted(db.get_all_champion_names().items()):
+        rows = {}
+        for row in captured:
+            if row["champion_id"] == champion_id:
+                rows[row["lane"]] = {column: row[column] for column in SCORE_COLUMNS}
+        yield {"champion": name}, rows
+
+
+def _scoring_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `scoring` : scores d'un champion contre une équipe partielle, et winrates d'équipe."""
+    db = _memory_database(conn)
+    scorer = scoring.ChampionScorer(db)
+    names = db.get_all_champion_names()
+    all_names = sorted(names.values())
+    predictions = [
+        row
+        for row in conn.execute(
+            "SELECT ally_champions, ally_lanes, enemy_champions FROM predictions ORDER BY rowid"
+        )
+        if row[0] and row[2]
+    ]
+    rng = random.Random(0)
+    for index in range(SCORING_CASES):
+        ally_csv, lanes_csv, enemy_csv = predictions[rng.randrange(len(predictions))]
+        allies = [names[int(c)] for c in ally_csv.split(",") if c]
+        enemies = [names[int(c)] for c in enemy_csv.split(",") if c]
+        roles = lanes_csv.split(",") if lanes_csv else []
+        champion_index = rng.randrange(len(allies))
+        champion = allies[champion_index]
+        rest = [ally for i, ally in enumerate(allies) if i != champion_index]
+        if len(roles) == len(allies):
+            player_lane = roles[champion_index]
+        else:
+            player_lane = rng.choice(LANES)
+        team = enemies[: rng.randrange(6)]
+        banned = rng.sample(all_names, rng.randrange(4))
+        enemy_lanes = {enemy: rng.choice(LANES) for enemy in team} if rng.random() < 0.5 else None
+        lane = rng.choice((None, *LANES))
+        scorer._lane_restante_enabled = index % 2 == 0  # garde-fou ouvert un cas sur deux
+        matchups = db.get_champion_matchups_by_name(champion, lane=lane)
+        score = scorer.score_against_team(
+            matchups,
+            team,
+            champion_name=champion,
+            banned_champions=banned,
+            lane=lane,
+            enemy_lanes=enemy_lanes,
+            player_lane=player_lane,
+        )
+        case_input = {
+            "kind": "score",
+            "champion": champion,
+            "team": team,
+            "banned": banned,
+            "lane": lane,
+            "enemy_lanes": enemy_lanes,
+            "player_lane": player_lane,
+            "allies": rest,
+            "gate": scorer._lane_restante_enabled,
+        }
+        yield case_input, {
+            "avg_delta2": scorer.avg_delta2(matchups),
+            "avg_winrate": scorer.avg_winrate(matchups),
+            "score_against_team": score,
+            "synergy_bonus": scorer.calculate_synergy_bonus(champion, rest, lane=lane),
+            "final_score": scorer.calculate_final_score_with_synergies(score, champion, rest),
+        }
+    winrate_rng = random.Random(1)
+    for index in range(TEAM_WINRATE_CASES):
+        winrates = [round(winrate_rng.uniform(40, 60), 3) for _ in range(index % 6)]
+        yield (
+            {"kind": "team_winrate", "winrates": winrates},
+            {
+                "team_winrate": scorer.calculate_team_winrate(winrates)["team_winrate"],
+                "estimate": scoring.estimate_win_probability(winrates),
+            },
+        )
+
+
+def _calibration_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `calibration` : buckets, Brier, Platt, intervalle bootstrap et AUC par jeu."""
+    db = _memory_database(conn)
+    sets = (
+        ("toutes", None),
+        ("spec43-v1", "spec43-v1"),
+        ("spec13-v1", "spec13-v1"),
+    )
+    for name, model_version in sets:
+        # `fetch_labeled_predictions` lit la colonne `puuid` (SPEC-57), absente de parity.db :
+        # même filtre (issue connue, version de modèle), lu directement, ordre de rowid.
+        rows = [
+            list(row)
+            for row in db.connection.execute(
+                "SELECT predicted_probability, outcome FROM predictions "
+                "WHERE outcome IS NOT NULL AND (? IS NULL OR model_version = ?) ORDER BY rowid",
+                (model_version, model_version),
+            )
+        ]
+        yield {
+            "set": name,
+            "rows": rows,
+            "ci": list(CALIBRATION_CI),
+            "seed": CALIBRATION_SEED,
+        }, _calibration_output(rows)
+    degenerate = [[0.6, 1], [0.7, 1]]
+    yield {
+        "set": "sans perdant",
+        "rows": degenerate,
+        "ci": list(CALIBRATION_CI),
+        "seed": CALIBRATION_SEED,
+    }, _calibration_output(degenerate)
+
+
+def _calibration_output(rows: list[list[Any]]) -> dict[str, Any]:
+    """Sortie de la sonde `calibration` pour un jeu de lignes `[probabilité, issue]`."""
+    pairs = [(p, o) for p, o in rows]
+    confidence, resamples = CALIBRATION_CI
+    return {
+        "buckets": calibration.calibration_buckets(pairs),
+        "brier": calibration.brier_score(pairs),
+        "suggest_scale": calibration.suggest_scale(pairs),
+        "auc": calibration.auc(pairs),
+        "scale_interval": list(
+            calibration.scale_interval(pairs, confidence, resamples, CALIBRATION_SEED)
+        ),
+    }
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -380,6 +591,10 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "select_lanes": _select_lanes_probe,
     "completeness": _completeness_probe,
     "mt_random": _mt_random_probe,
+    "shrink": _shrink_probe,
+    "champion_scores": _champion_scores_probe,
+    "scoring": _scoring_probe,
+    "calibration": _calibration_probe,
 }
 
 

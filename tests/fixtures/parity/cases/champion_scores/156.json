@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Yone"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.08449905517731462,
+   "coverage": 0.4615917218547891,
+   "peak_impact": 182.67029648136705,
+   "target_ratio": 0.18415816713331296,
+   "variance": 2.1745260707456646,
+   "volatility": 2.1745260707456646
+  },
+  "middle": {
+   "avg_delta2": -0.046826111919895115,
+   "coverage": 0.4499819846986457,
+   "peak_impact": 103.94834110616375,
+   "target_ratio": 0.20037110320988444,
+   "variance": 2.9020051351965463,
+   "volatility": 2.9020051351965463
+  },
+  "top": {
+   "avg_delta2": -0.13083445317176975,
+   "coverage": 0.4163328090473009,
+   "peak_impact": 98.62364540098105,
+   "target_ratio": 0.19778381537128145,
+   "variance": 2.6515168067863364,
+   "volatility": 2.6515168067863364
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

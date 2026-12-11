@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Janna",
+   "Leblanc",
+   "Aphelios",
+   "Graves"
+  ],
+  "banned": [
+   "Ekko",
+   "Shyvana"
+  ],
+  "champion": "Kennen",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Milio"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0892999440607578,
+  "avg_winrate": 52.031463398657195,
+  "final_score": 1.7614796209690655,
+  "score_against_team": 0.5911221604731232,
+  "synergy_bonus": 0.7854748057019748
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

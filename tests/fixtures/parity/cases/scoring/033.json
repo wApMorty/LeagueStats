@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Yuumi",
+   "Evelynn",
+   "Jinx",
+   "Kassadin"
+  ],
+  "banned": [],
+  "champion": "Yorick",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "top",
+  "team": [
+   "Locke",
+   "Soraka",
+   "Twitch",
+   "Udyr",
+   "Darius"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.11850795278478163,
+  "avg_winrate": 50.662691267497664,
+  "final_score": 0.5621735532368966,
+  "score_against_team": 0.800971473782397,
+  "synergy_bonus": -0.16026706076879224
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

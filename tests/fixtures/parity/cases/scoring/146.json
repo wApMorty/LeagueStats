@@ -1,0 +1,31 @@
+{
+ "input": {
+  "allies": [
+   "Talon",
+   "Viktor",
+   "Riven",
+   "Pyke"
+  ],
+  "banned": [
+   "Urgot"
+  ],
+  "champion": "Yasuo",
+  "enemy_lanes": {},
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "middle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.05561859215750617,
+  "avg_winrate": 49.98225341612927,
+  "final_score": -0.5463698620035257,
+  "score_against_team": -0.043556953693241196,
+  "synergy_bonus": -0.5311922599619714
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

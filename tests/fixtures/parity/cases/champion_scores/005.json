@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Urgot"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.1229856962426878,
+   "coverage": 0.5175108828450389,
+   "peak_impact": 75.96898767079307,
+   "target_ratio": 0.2057447887037842,
+   "variance": 3.835390661213361,
+   "volatility": 3.835390661213361
+  },
+  "top": {
+   "avg_delta2": -0.1229856962426878,
+   "coverage": 0.5175108828450389,
+   "peak_impact": 75.96898767079307,
+   "target_ratio": 0.2057447887037842,
+   "variance": 3.835390661213361,
+   "volatility": 3.835390661213361
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

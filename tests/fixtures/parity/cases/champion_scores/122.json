@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Jhin"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.15527681044033892,
+   "coverage": 0.4338756956608024,
+   "peak_impact": 47.39158068042573,
+   "target_ratio": 0.11199694066465574,
+   "variance": 1.2074124990414845,
+   "volatility": 1.2074124990414845
+  },
+  "bottom": {
+   "avg_delta2": -0.15527681044033892,
+   "coverage": 0.4338756956608024,
+   "peak_impact": 47.39158068042573,
+   "target_ratio": 0.11199694066465574,
+   "variance": 1.2074124990414845,
+   "volatility": 1.2074124990414845
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

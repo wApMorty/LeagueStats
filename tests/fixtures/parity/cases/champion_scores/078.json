@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Malzahar"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.06426753284641655,
+   "coverage": 0.4995804932790749,
+   "peak_impact": 257.71881560156066,
+   "target_ratio": 0.22161076806045263,
+   "variance": 3.8037200058281395,
+   "volatility": 3.8037200058281395
+  },
+  "middle": {
+   "avg_delta2": -0.0027569525080174706,
+   "coverage": 0.5215891618733921,
+   "peak_impact": 142.22462472630122,
+   "target_ratio": 0.23217877206195991,
+   "variance": 4.071576703621582,
+   "volatility": 4.071576703621582
+  },
+  "top": {
+   "avg_delta2": -0.03176728105783909,
+   "coverage": 0.572155641310014,
+   "peak_impact": 118.91764267284526,
+   "target_ratio": 0.29237062764346816,
+   "variance": 12.25202937356761,
+   "volatility": 12.25202937356761
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

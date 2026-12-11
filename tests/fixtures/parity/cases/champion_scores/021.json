@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Ashe"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.03812973296630969,
+   "coverage": 0.4797004496088506,
+   "peak_impact": 148.3362426924849,
+   "target_ratio": 0.21954486187170053,
+   "variance": 1.812910373336617,
+   "volatility": 1.812910373336617
+  },
+  "bottom": {
+   "avg_delta2": 0.04878463968539505,
+   "coverage": 0.5102590898882645,
+   "peak_impact": 81.76758777901844,
+   "target_ratio": 0.22147955653506687,
+   "variance": 1.937067469879518,
+   "volatility": 1.937067469879518
+  },
+  "support": {
+   "avg_delta2": -0.049850201468804,
+   "coverage": 0.4404580156709761,
+   "peak_impact": 170.13001637447616,
+   "target_ratio": 0.3531411112561907,
+   "variance": 9.591259382655561,
+   "volatility": 9.591259382655561
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

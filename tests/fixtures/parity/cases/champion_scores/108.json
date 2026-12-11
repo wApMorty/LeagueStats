@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Kayn"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.017263124508121785,
+   "coverage": 0.436657148947129,
+   "peak_impact": 83.22559021940711,
+   "target_ratio": 0.20935956061320526,
+   "variance": 1.9897911683096021,
+   "volatility": 1.9897911683096021
+  },
+  "jungle": {
+   "avg_delta2": -0.017263124508121785,
+   "coverage": 0.436657148947129,
+   "peak_impact": 83.22559021940711,
+   "target_ratio": 0.20935956061320526,
+   "variance": 1.9897911683096021,
+   "volatility": 1.9897911683096021
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

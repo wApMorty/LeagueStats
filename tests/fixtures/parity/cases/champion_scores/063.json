@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Skarner"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.00868681561214487,
+   "coverage": 0.42915230816377925,
+   "peak_impact": 376.4643627676485,
+   "target_ratio": 0.2637296994537539,
+   "variance": 5.372935915269857,
+   "volatility": 5.372935915269857
+  },
+  "jungle": {
+   "avg_delta2": 0.02417763951493797,
+   "coverage": 0.5648532495928368,
+   "peak_impact": 122.09701299222075,
+   "target_ratio": 0.29424854262285466,
+   "variance": 5.998334595241658,
+   "volatility": 5.998334595241658
+  },
+  "support": {
+   "avg_delta2": 0.06163104545906949,
+   "coverage": 0.4130798359502629,
+   "peak_impact": 141.98903803302534,
+   "target_ratio": 0.3672575276156124,
+   "variance": 14.53169995614035,
+   "volatility": 14.53169995614035
+  },
+  "top": {
+   "avg_delta2": -0.3619457922086757,
+   "coverage": 0.4688541840538543,
+   "peak_impact": 130.26031273088347,
+   "target_ratio": 0.38520471576727217,
+   "variance": 20.064135745614035,
+   "volatility": 20.064135745614035
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

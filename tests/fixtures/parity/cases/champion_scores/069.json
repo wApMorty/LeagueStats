@@ -1,0 +1,51 @@
+{
+ "input": {
+  "champion": "Gragas"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.03390521109100453,
+   "coverage": 0.4827038302984724,
+   "peak_impact": 235.14642626463333,
+   "target_ratio": 0.16115499853496543,
+   "variance": 1.9443159159233414,
+   "volatility": 1.9443159159233414
+  },
+  "jungle": {
+   "avg_delta2": -0.19259407438711335,
+   "coverage": 0.4355308600701695,
+   "peak_impact": 127.79649562912621,
+   "target_ratio": 0.2948358032722954,
+   "variance": 9.43212027346637,
+   "volatility": 9.43212027346637
+  },
+  "middle": {
+   "avg_delta2": 0.24652607126193862,
+   "coverage": 0.4697205799244193,
+   "peak_impact": 179.99325733897825,
+   "target_ratio": 0.3965872075495631,
+   "variance": 13.077496799161493,
+   "volatility": 13.077496799161493
+  },
+  "support": {
+   "avg_delta2": -0.3830504699544754,
+   "coverage": 0.43920977660262034,
+   "peak_impact": 95.74282324616838,
+   "target_ratio": 0.33666783343946993,
+   "variance": 15.437022545022087,
+   "volatility": 15.437022545022087
+  },
+  "top": {
+   "avg_delta2": -0.030912278036902212,
+   "coverage": 0.5501697675911685,
+   "peak_impact": 58.679691020022844,
+   "target_ratio": 0.1557059875541729,
+   "variance": 2.460468771509801,
+   "volatility": 2.460468771509801
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

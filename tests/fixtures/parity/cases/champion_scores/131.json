@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Zed"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.005887953564651503,
+   "coverage": 0.5101628472891178,
+   "peak_impact": 164.4832180705008,
+   "target_ratio": 0.12294367632281479,
+   "variance": 1.5403316034668861,
+   "volatility": 1.5403316034668861
+  },
+  "jungle": {
+   "avg_delta2": -0.01588990074900622,
+   "coverage": 0.49940853320889816,
+   "peak_impact": 103.26305172017196,
+   "target_ratio": 0.23660003566589075,
+   "variance": 3.4778129818980537,
+   "volatility": 3.4778129818980537
+  },
+  "middle": {
+   "avg_delta2": 0.014884205984371113,
+   "coverage": 0.5153241933756312,
+   "peak_impact": 57.55725573525669,
+   "target_ratio": 0.14009457479141896,
+   "variance": 1.8220313377679231,
+   "volatility": 1.8220313377679231
+  },
+  "top": {
+   "avg_delta2": -0.03664503690382892,
+   "coverage": 0.5273992087497319,
+   "peak_impact": 124.72149389309611,
+   "target_ratio": 0.2599492935127371,
+   "variance": 10.508316874771815,
+   "volatility": 10.508316874771815
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

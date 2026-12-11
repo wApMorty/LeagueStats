@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Ambessa",
+   "Hwei",
+   "Thresh",
+   "Yone"
+  ],
+  "banned": [
+   "Volibear",
+   "Nasus",
+   "Urgot"
+  ],
+  "champion": "Taliyah",
+  "enemy_lanes": {},
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.08302717769698896,
+  "avg_winrate": 50.81506296512477,
+  "final_score": 0.3882707298296146,
+  "score_against_team": -0.05629183369481594,
+  "synergy_bonus": -0.06584754542093993
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Pyke"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.10822015543936597,
+   "coverage": 0.43100550403358256,
+   "peak_impact": 98.73552514417693,
+   "target_ratio": 0.19792680981264388,
+   "variance": 2.9673721855345914,
+   "volatility": 2.9673721855345914
+  },
+  "support": {
+   "avg_delta2": -0.10822015543936597,
+   "coverage": 0.43100550403358256,
+   "peak_impact": 98.73552514417693,
+   "target_ratio": 0.19792680981264388,
+   "variance": 2.9673721855345914,
+   "volatility": 2.9673721855345914
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

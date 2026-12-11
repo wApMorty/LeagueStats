@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Renata"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.10992769079982305,
+   "coverage": 0.4899929678100906,
+   "peak_impact": 138.47191103534453,
+   "target_ratio": 0.2854519973730426,
+   "variance": 4.408343167155425,
+   "volatility": 4.408343167155425
+  },
+  "support": {
+   "avg_delta2": 0.10992769079982305,
+   "coverage": 0.4899929678100906,
+   "peak_impact": 138.47191103534453,
+   "target_ratio": 0.2854519973730426,
+   "variance": 4.408343167155425,
+   "volatility": 4.408343167155425
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

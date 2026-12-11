@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Chogath",
+   "Morgana",
+   "Tristana",
+   "Yorick"
+  ],
+  "banned": [
+   "Fiddlesticks",
+   "Anivia"
+  ],
+  "champion": "Velkoz",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "middle",
+  "team": [
+   "Sylas",
+   "Zoe"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.6977931022614405,
+  "score_against_team": 0.9246945557809139,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Orianna"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.013426067260735768,
+   "coverage": 0.4728921101397518,
+   "peak_impact": 58.11444506601316,
+   "target_ratio": 0.16203938740240034,
+   "variance": 1.7940197379383473,
+   "volatility": 1.7940197379383473
+  },
+  "middle": {
+   "avg_delta2": -0.013426067260735768,
+   "coverage": 0.4728921101397518,
+   "peak_impact": 58.11444506601316,
+   "target_ratio": 0.16203938740240034,
+   "variance": 1.7940197379383473,
+   "volatility": 1.7940197379383473
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

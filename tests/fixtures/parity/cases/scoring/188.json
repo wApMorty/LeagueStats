@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Bard",
+   "Darius",
+   "Ezreal",
+   "Teemo"
+  ],
+  "banned": [
+   "Thresh",
+   "Ambessa"
+  ],
+  "champion": "Caitlyn",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "bottom",
+  "team": [
+   "Qiyana",
+   "Veigar"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.5181584902874298,
+  "score_against_team": -0.17679926314277394,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

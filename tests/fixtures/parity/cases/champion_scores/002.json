@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Galio"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.1239619481766426,
+   "coverage": 0.4731892876394498,
+   "peak_impact": 345.6989557627803,
+   "target_ratio": 0.21226613973603917,
+   "variance": 3.2665447046593377,
+   "volatility": 3.2665447046593377
+  },
+  "middle": {
+   "avg_delta2": -0.06365976194963822,
+   "coverage": 0.4895735271893102,
+   "peak_impact": 135.60711961033118,
+   "target_ratio": 0.22194113415759012,
+   "variance": 3.93569263803681,
+   "volatility": 3.93569263803681
+  },
+  "support": {
+   "avg_delta2": -0.32065887660395476,
+   "coverage": 0.3153488634134066,
+   "peak_impact": 91.64052699628559,
+   "target_ratio": 0.21071084053719655,
+   "variance": 6.2281079245283015,
+   "volatility": 6.2281079245283015
+  },
+  "top": {
+   "avg_delta2": 0.08814061645269805,
+   "coverage": 0.5480450131113611,
+   "peak_impact": 145.12516881956125,
+   "target_ratio": 0.405144204229042,
+   "variance": 15.765655409561084,
+   "volatility": 15.765655409561084
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

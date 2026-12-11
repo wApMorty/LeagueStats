@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Yunara"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.02906780104430292,
+   "coverage": 0.45125575860290923,
+   "peak_impact": 85.82515438551019,
+   "target_ratio": 0.20706084878306,
+   "variance": 1.795531318639703,
+   "volatility": 1.795531318639703
+  },
+  "bottom": {
+   "avg_delta2": 0.02906780104430292,
+   "coverage": 0.45125575860290923,
+   "peak_impact": 85.82515438551019,
+   "target_ratio": 0.20706084878306,
+   "variance": 1.795531318639703,
+   "volatility": 1.795531318639703
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Zilean"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.030119516634667887,
+   "coverage": 0.5166038072361293,
+   "peak_impact": 319.72992379723286,
+   "target_ratio": 0.2313474855453387,
+   "variance": 3.592793114281853,
+   "volatility": 3.592793114281853
+  },
+  "middle": {
+   "avg_delta2": -0.1832740215901067,
+   "coverage": 0.5138837247084465,
+   "peak_impact": 125.78046587773851,
+   "target_ratio": 0.3895815818088781,
+   "variance": 18.966034575260803,
+   "volatility": 18.966034575260803
+  },
+  "support": {
+   "avg_delta2": -0.02091808236456419,
+   "coverage": 0.5510954285972126,
+   "peak_impact": 111.40546471529046,
+   "target_ratio": 0.2550513813284942,
+   "variance": 3.87712253005334,
+   "volatility": 3.87712253005334
+  },
+  "top": {
+   "avg_delta2": -0.05533259938066766,
+   "coverage": 0.5611958751412447,
+   "peak_impact": 129.02351276211374,
+   "target_ratio": 0.37442219627685525,
+   "variance": 19.595644179192455,
+   "volatility": 19.595644179192455
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

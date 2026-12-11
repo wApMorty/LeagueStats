@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Vayne"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.022961552763651392,
+   "coverage": 0.44477261611758084,
+   "peak_impact": 215.29295158352522,
+   "target_ratio": 0.20111405299469529,
+   "variance": 3.0455483488810704,
+   "volatility": 3.0455483488810704
+  },
+  "bottom": {
+   "avg_delta2": -0.04511447658729095,
+   "coverage": 0.4821813354910274,
+   "peak_impact": 95.82633714532813,
+   "target_ratio": 0.23193317473687208,
+   "variance": 2.9341844202075285,
+   "volatility": 2.9341844202075285
+  },
+  "top": {
+   "avg_delta2": 0.010924655799166776,
+   "coverage": 0.5500525611793342,
+   "peak_impact": 184.85012053790248,
+   "target_ratio": 0.276515283129667,
+   "variance": 7.424738127698251,
+   "volatility": 7.424738127698251
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Zoe"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.09255989063162248,
+   "coverage": 0.4903505260139811,
+   "peak_impact": 189.44699992319914,
+   "target_ratio": 0.2131501061741041,
+   "variance": 2.2354685148895674,
+   "volatility": 2.2354685148895674
+  },
+  "middle": {
+   "avg_delta2": -0.06552830798332732,
+   "coverage": 0.5292411424096616,
+   "peak_impact": 59.147355982666994,
+   "target_ratio": 0.21388621755017528,
+   "variance": 2.8221435204120278,
+   "volatility": 2.8221435204120278
+  },
+  "support": {
+   "avg_delta2": -0.08845432653095431,
+   "coverage": 0.43479614509830794,
+   "peak_impact": 142.71341891545273,
+   "target_ratio": 0.29236465245884474,
+   "variance": 6.849433447204969,
+   "volatility": 6.849433447204969
+  },
+  "top": {
+   "avg_delta2": 0.17949613947098952,
+   "coverage": 0.4794928035720213,
+   "peak_impact": 168.62359992249878,
+   "target_ratio": 0.38182015165851935,
+   "variance": 20.694003049398813,
+   "volatility": 20.694003049398813
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

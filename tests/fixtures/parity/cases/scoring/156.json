@@ -1,0 +1,42 @@
+{
+ "input": {
+  "allies": [
+   "Nocturne",
+   "Bard",
+   "Pantheon",
+   "Kennen"
+  ],
+  "banned": [
+   "Chogath",
+   "Malphite"
+  ],
+  "champion": "Smolder",
+  "enemy_lanes": {
+   "Rell": "bottom",
+   "Samira": "jungle",
+   "Sejuani": "top",
+   "Viktor": "middle"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "bottom",
+  "team": [
+   "Sejuani",
+   "Viktor",
+   "Samira",
+   "Rell"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.7172391284774287,
+  "avg_winrate": 47.78385247458729,
+  "final_score": -2.5649106774157815,
+  "score_against_team": -2.3983736826246718,
+  "synergy_bonus": 1.4097707046285963
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

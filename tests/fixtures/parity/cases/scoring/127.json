@@ -1,0 +1,42 @@
+{
+ "input": {
+  "allies": [
+   "Rengar",
+   "Kaisa",
+   "Tristana",
+   "Ornn"
+  ],
+  "banned": [
+   "Sivir",
+   "Sejuani"
+  ],
+  "champion": "Locke",
+  "enemy_lanes": {
+   "Ezreal": "jungle",
+   "Karma": "support",
+   "Syndra": "bottom",
+   "Zac": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "middle",
+  "team": [
+   "Ezreal",
+   "Karma",
+   "Zac",
+   "Syndra"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.5128850915020644,
+  "score_against_team": 2.334102277325001,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

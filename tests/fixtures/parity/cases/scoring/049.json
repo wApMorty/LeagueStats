@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Rell",
+   "Vayne",
+   "Lissandra",
+   "Ezreal"
+  ],
+  "banned": [
+   "Elise"
+  ],
+  "champion": "Rammus",
+  "enemy_lanes": {
+   "Caitlyn": "top",
+   "Nasus": "jungle",
+   "Thresh": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "jungle",
+  "team": [
+   "Thresh",
+   "Nasus",
+   "Caitlyn"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -4.2563286651075245,
+  "score_against_team": -1.8283843762255836,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

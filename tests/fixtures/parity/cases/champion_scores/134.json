@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Qiyana"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.023521883780759176,
+   "coverage": 0.47169102617305375,
+   "peak_impact": 126.71679670428144,
+   "target_ratio": 0.20673050935756052,
+   "variance": 1.447271085156256,
+   "volatility": 1.447271085156256
+  },
+  "jungle": {
+   "avg_delta2": -0.01563426934616139,
+   "coverage": 0.4895284972981444,
+   "peak_impact": 62.57145456826225,
+   "target_ratio": 0.2089337173140508,
+   "variance": 1.5794149412019336,
+   "volatility": 1.5794149412019336
+  },
+  "middle": {
+   "avg_delta2": 0.0880597135740865,
+   "coverage": 0.5281065649535647,
+   "peak_impact": 109.85091703661035,
+   "target_ratio": 0.24804924186981167,
+   "variance": 4.100478477457502,
+   "volatility": 4.100478477457502
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

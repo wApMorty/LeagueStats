@@ -1,0 +1,43 @@
+{
+ "input": {
+  "allies": [
+   "Seraphine",
+   "MissFortune",
+   "Shaco",
+   "Vex"
+  ],
+  "banned": [
+   "Caitlyn"
+  ],
+  "champion": "Garen",
+  "enemy_lanes": {
+   "Camille": "support",
+   "DrMundo": "top",
+   "Jhin": "jungle",
+   "Orianna": "jungle",
+   "Rakan": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "top",
+  "team": [
+   "Jhin",
+   "Rakan",
+   "DrMundo",
+   "Orianna",
+   "Camille"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.08258242407913428,
+  "avg_winrate": 52.65438941307415,
+  "final_score": 1.1692141355413028,
+  "score_against_team": 0.3626603067339751,
+  "synergy_bonus": 0.47323715316555753
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

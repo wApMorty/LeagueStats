@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Lulu"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.010341237892639792,
+   "coverage": 0.41965277123631456,
+   "peak_impact": 88.62048480218408,
+   "target_ratio": 0.2338022740287437,
+   "variance": 1.8205434019271598,
+   "volatility": 1.8205434019271598
+  },
+  "support": {
+   "avg_delta2": -0.010341237892639792,
+   "coverage": 0.41965277123631456,
+   "peak_impact": 88.62048480218408,
+   "target_ratio": 0.2338022740287437,
+   "variance": 1.8205434019271598,
+   "volatility": 1.8205434019271598
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

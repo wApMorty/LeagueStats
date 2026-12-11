@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "TwistedFate"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.10272651548156303,
+   "coverage": 0.4152250314762287,
+   "peak_impact": 74.37240261396073,
+   "target_ratio": 0.18917897678343634,
+   "variance": 2.037988516984894,
+   "volatility": 2.037988516984894
+  },
+  "middle": {
+   "avg_delta2": -0.10272651548156303,
+   "coverage": 0.4152250314762287,
+   "peak_impact": 74.37240261396073,
+   "target_ratio": 0.18917897678343634,
+   "variance": 2.037988516984894,
+   "volatility": 2.037988516984894
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

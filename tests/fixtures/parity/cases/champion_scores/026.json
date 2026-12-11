@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Singed"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.1642783102961947,
+   "coverage": 0.5042227806642503,
+   "peak_impact": 245.19487044429587,
+   "target_ratio": 0.24596237970540552,
+   "variance": 5.106960731120019,
+   "volatility": 5.106960731120019
+  },
+  "middle": {
+   "avg_delta2": -0.2817225600070238,
+   "coverage": 0.52175718956824,
+   "peak_impact": 129.73236269494433,
+   "target_ratio": 0.4018978766987021,
+   "variance": 18.98778037294564,
+   "volatility": 18.98778037294564
+  },
+  "top": {
+   "avg_delta2": -0.1044640768017044,
+   "coverage": 0.4801527092029368,
+   "peak_impact": 142.13351428347372,
+   "target_ratio": 0.3137791442912372,
+   "variance": 5.220653101152177,
+   "volatility": 5.220653101152177
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

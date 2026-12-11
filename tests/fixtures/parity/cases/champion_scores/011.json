@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Alistar"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.03300395730559003,
+   "coverage": 0.5345359232291286,
+   "peak_impact": 77.40377844268355,
+   "target_ratio": 0.2016492311247995,
+   "variance": 2.248370341981132,
+   "volatility": 2.248370341981132
+  },
+  "support": {
+   "avg_delta2": 0.03300395730559003,
+   "coverage": 0.5345359232291286,
+   "peak_impact": 77.40377844268355,
+   "target_ratio": 0.2016492311247995,
+   "variance": 2.248370341981132,
+   "volatility": 2.248370341981132
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

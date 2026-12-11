@@ -1,0 +1,40 @@
+{
+ "input": {
+  "allies": [
+   "Sona",
+   "Tristana",
+   "Warwick",
+   "Qiyana"
+  ],
+  "banned": [
+   "Heimerdinger",
+   "Talon"
+  ],
+  "champion": "Ambessa",
+  "enemy_lanes": {
+   "Ekko": "support",
+   "Jinx": "jungle",
+   "Zed": "top"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "top",
+  "team": [
+   "Jinx",
+   "Ekko",
+   "Zed"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.0625402653657474,
+  "score_against_team": 1.1422012520565406,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

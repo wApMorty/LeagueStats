@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Fiora"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.042563102104834265,
+   "coverage": 0.4230326418345308,
+   "peak_impact": 111.4368894649891,
+   "target_ratio": 0.2382379728485262,
+   "variance": 3.1865552795031054,
+   "volatility": 3.1865552795031054
+  },
+  "top": {
+   "avg_delta2": -0.042563102104834265,
+   "coverage": 0.4230326418345308,
+   "peak_impact": 111.4368894649891,
+   "target_ratio": 0.2382379728485262,
+   "variance": 3.1865552795031054,
+   "volatility": 3.1865552795031054
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

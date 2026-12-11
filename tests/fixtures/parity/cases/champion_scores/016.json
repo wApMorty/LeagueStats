@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Teemo"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.004005885676582548,
+   "coverage": 0.4949382343655298,
+   "peak_impact": 350.0415458069956,
+   "target_ratio": 0.20667465343235072,
+   "variance": 3.57650852317363,
+   "volatility": 3.57650852317363
+  },
+  "jungle": {
+   "avg_delta2": 0.11965761792569934,
+   "coverage": 0.46505762631895536,
+   "peak_impact": 160.12465107148364,
+   "target_ratio": 0.3398384413611221,
+   "variance": 12.128182106782106,
+   "volatility": 12.128182106782106
+  },
+  "support": {
+   "avg_delta2": -0.1315023689932741,
+   "coverage": 0.46957826231122923,
+   "peak_impact": 126.20233083750321,
+   "target_ratio": 0.2921475466830745,
+   "variance": 15.136075125201595,
+   "volatility": 15.136075125201595
+  },
+  "top": {
+   "avg_delta2": 0.024607398300901334,
+   "coverage": 0.4679274653139846,
+   "peak_impact": 141.92340597822385,
+   "target_ratio": 0.24034162430003844,
+   "variance": 4.283166467065868,
+   "volatility": 4.283166467065868
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

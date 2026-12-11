@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Yasuo"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.01990303703357332,
+   "coverage": 0.5204752518469234,
+   "peak_impact": 285.5329921342519,
+   "target_ratio": 0.2105834600508757,
+   "variance": 2.6828399274628105,
+   "volatility": 2.6828399274628105
+  },
+  "bottom": {
+   "avg_delta2": 0.04211789985714801,
+   "coverage": 0.5579651526253572,
+   "peak_impact": 163.68083395965408,
+   "target_ratio": 0.3732468061408857,
+   "variance": 7.2393572701807996,
+   "volatility": 7.2393572701807996
+  },
+  "middle": {
+   "avg_delta2": 0.05165989984520579,
+   "coverage": 0.5285030952028622,
+   "peak_impact": 120.6128577979836,
+   "target_ratio": 0.24629055304159006,
+   "variance": 3.428791226903178,
+   "volatility": 3.428791226903178
+  },
+  "top": {
+   "avg_delta2": -0.05561859215750617,
+   "coverage": 0.47638996742492723,
+   "peak_impact": 93.49646522572453,
+   "target_ratio": 0.1794365189797582,
+   "variance": 4.215076232201533,
+   "volatility": 4.215076232201533
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

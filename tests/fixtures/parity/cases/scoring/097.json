@@ -1,0 +1,40 @@
+{
+ "input": {
+  "allies": [
+   "Varus",
+   "LeeSin",
+   "Camille",
+   "Fizz"
+  ],
+  "banned": [
+   "Galio",
+   "Skarner"
+  ],
+  "champion": "Shen",
+  "enemy_lanes": {
+   "Ekko": "jungle",
+   "Lux": "support",
+   "Yasuo": "top"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "support",
+  "team": [
+   "Lux",
+   "Ekko",
+   "Yasuo"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.017056120154391622,
+  "avg_winrate": 51.42105942271064,
+  "final_score": -0.11716720088194865,
+  "score_against_team": -0.7005702038243411,
+  "synergy_bonus": 4.055263449462752
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Leona"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.09019424894413909,
+   "coverage": 0.4742778499107011,
+   "peak_impact": 107.39127017733402,
+   "target_ratio": 0.2598823536531908,
+   "variance": 2.2896987264150943,
+   "volatility": 2.2896987264150943
+  },
+  "support": {
+   "avg_delta2": 0.09019424894413909,
+   "coverage": 0.4742778499107011,
+   "peak_impact": 107.39127017733402,
+   "target_ratio": 0.2598823536531908,
+   "variance": 2.2896987264150943,
+   "volatility": 2.2896987264150943
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

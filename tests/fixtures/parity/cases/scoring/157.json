@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Nocturne",
+   "Bard",
+   "Smolder",
+   "Kennen"
+  ],
+  "banned": [],
+  "champion": "Pantheon",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "middle",
+  "team": [
+   "Sejuani",
+   "Viktor",
+   "Samira",
+   "Rell",
+   "Quinn"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.13372623531404096,
+  "avg_winrate": 49.67753422902863,
+  "final_score": -2.206080236905716,
+  "score_against_team": -1.981162213022225,
+  "synergy_bonus": -0.4385120722048986
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

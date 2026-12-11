@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Fiddlesticks"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.049877321930170866,
+   "coverage": 0.508877147362069,
+   "peak_impact": 392.345512206787,
+   "target_ratio": 0.31257065923145483,
+   "variance": 3.8446962743014184,
+   "volatility": 3.8446962743014184
+  },
+  "jungle": {
+   "avg_delta2": 0.12246385477702529,
+   "coverage": 0.5589679787550944,
+   "peak_impact": 148.0883197922106,
+   "target_ratio": 0.32254737856636506,
+   "variance": 4.733331692535107,
+   "volatility": 4.733331692535107
+  },
+  "support": {
+   "avg_delta2": -0.1357074230726943,
+   "coverage": 0.5029484552892468,
+   "peak_impact": 135.8045609508295,
+   "target_ratio": 0.3641798294302719,
+   "variance": 13.886243149888143,
+   "volatility": 13.886243149888143
+  },
+  "top": {
+   "avg_delta2": -0.31239590901451975,
+   "coverage": 0.48165205951627005,
+   "peak_impact": 141.0246552514423,
+   "target_ratio": 0.3314206574202541,
+   "variance": 19.24071377661886,
+   "volatility": 19.24071377661886
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

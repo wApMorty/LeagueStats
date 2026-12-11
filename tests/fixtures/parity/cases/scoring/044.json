@@ -1,0 +1,40 @@
+{
+ "input": {
+  "allies": [
+   "Yunara",
+   "Vladimir",
+   "Jax",
+   "Nami"
+  ],
+  "banned": [
+   "Morgana",
+   "Evelynn"
+  ],
+  "champion": "Vi",
+  "enemy_lanes": {
+   "Kaisa": "bottom",
+   "Malzahar": "bottom",
+   "MasterYi": "top"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": [
+   "Kaisa",
+   "Malzahar",
+   "MasterYi"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.0377078039442857,
+  "avg_winrate": 50.90870367126692,
+  "final_score": 0.33432871508185136,
+  "score_against_team": -0.11826558592197278,
+  "synergy_bonus": 0.30375456443209675
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

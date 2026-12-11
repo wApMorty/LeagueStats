@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Elise",
+   "Twitch",
+   "Sona",
+   "Nasus"
+  ],
+  "banned": [],
+  "champion": "Ambessa",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "top",
+  "team": [
+   "Udyr",
+   "Samira",
+   "Diana",
+   "Pyke",
+   "Yasuo"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.04893499858262002,
+  "avg_winrate": 48.24866510070445,
+  "final_score": -2.2378320507671656,
+  "score_against_team": -1.5111796108175979,
+  "synergy_bonus": -0.6166425968063927
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

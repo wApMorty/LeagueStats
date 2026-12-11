@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Ezreal"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.059737654294012454,
+   "coverage": 0.42605890809942903,
+   "peak_impact": 171.3899954294233,
+   "target_ratio": 0.2012632013428924,
+   "variance": 1.9458971749955243,
+   "volatility": 1.9458971749955243
+  },
+  "bottom": {
+   "avg_delta2": -0.05373526608094355,
+   "coverage": 0.4372326139322225,
+   "peak_impact": 90.9717616423081,
+   "target_ratio": 0.20947733797669407,
+   "variance": 1.830879245283019,
+   "volatility": 1.830879245283019
+  },
+  "middle": {
+   "avg_delta2": 0.10977318195629958,
+   "coverage": 0.5274583110354643,
+   "peak_impact": 134.10965897828478,
+   "target_ratio": 0.27980893719410044,
+   "variance": 5.787506598832859,
+   "volatility": 5.787506598832859
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

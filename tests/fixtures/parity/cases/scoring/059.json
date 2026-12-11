@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Aphelios",
+   "Warwick",
+   "Gwen",
+   "Zilean"
+  ],
+  "banned": [
+   "Singed",
+   "Ornn",
+   "Volibear"
+  ],
+  "champion": "Yorick",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Kaisa",
+   "Khazix",
+   "Zed",
+   "Vladimir"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.11850795278478163,
+  "avg_winrate": 50.662691267497664,
+  "final_score": 2.255056961341999,
+  "score_against_team": 1.9895788593280672,
+  "synergy_bonus": 0.17817322282814224
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

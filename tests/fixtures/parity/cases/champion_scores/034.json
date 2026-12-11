@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Shaco"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.0721556375287482,
+   "coverage": 0.4936744298476843,
+   "peak_impact": 209.8307681092879,
+   "target_ratio": 0.2418676289638427,
+   "variance": 2.872544652564211,
+   "volatility": 2.872544652564211
+  },
+  "jungle": {
+   "avg_delta2": -0.035365253294703615,
+   "coverage": 0.5204274703030741,
+   "peak_impact": 111.4775781619304,
+   "target_ratio": 0.2837175659246524,
+   "variance": 3.1956488276397517,
+   "volatility": 3.1956488276397517
+  },
+  "support": {
+   "avg_delta2": -0.17462530787813163,
+   "coverage": 0.5170456930552081,
+   "peak_impact": 150.40823806619562,
+   "target_ratio": 0.30074239670192265,
+   "variance": 7.94699301011066,
+   "volatility": 7.94699301011066
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Katarina"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.09721231464824645,
+   "coverage": 0.4844772558613932,
+   "peak_impact": 188.0033984887337,
+   "target_ratio": 0.22545777511425688,
+   "variance": 3.330218944119753,
+   "volatility": 3.330218944119753
+  },
+  "bottom": {
+   "avg_delta2": -0.21335052031583973,
+   "coverage": 0.4561705465929559,
+   "peak_impact": 172.7377749643794,
+   "target_ratio": 0.3406239541916064,
+   "variance": 10.471252727272727,
+   "volatility": 10.471252727272727
+  },
+  "middle": {
+   "avg_delta2": -0.02296129524912931,
+   "coverage": 0.49464807825089996,
+   "peak_impact": 116.50104683925183,
+   "target_ratio": 0.2702852366252972,
+   "variance": 3.1503558130727867,
+   "volatility": 3.1503558130727867
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

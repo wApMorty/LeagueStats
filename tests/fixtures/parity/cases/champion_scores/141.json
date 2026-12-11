@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Thresh"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.010522520941003541,
+   "coverage": 0.533684362999731,
+   "peak_impact": 37.99935295973782,
+   "target_ratio": 0.13295894043402265,
+   "variance": 1.079632717890833,
+   "volatility": 1.079632717890833
+  },
+  "support": {
+   "avg_delta2": 0.010522520941003541,
+   "coverage": 0.533684362999731,
+   "peak_impact": 37.99935295973782,
+   "target_ratio": 0.13295894043402265,
+   "variance": 1.079632717890833,
+   "volatility": 1.079632717890833
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

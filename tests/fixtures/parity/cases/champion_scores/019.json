@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Nunu"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.03432070890211197,
+   "coverage": 0.49333555714831584,
+   "peak_impact": 348.1100206302272,
+   "target_ratio": 0.2709054707131673,
+   "variance": 3.3212874825629513,
+   "volatility": 3.3212874825629513
+  },
+  "jungle": {
+   "avg_delta2": 0.01663212378168633,
+   "coverage": 0.524064387623143,
+   "peak_impact": 111.65277212885542,
+   "target_ratio": 0.2859793206016455,
+   "variance": 3.811196068104754,
+   "volatility": 3.811196068104754
+  },
+  "middle": {
+   "avg_delta2": -0.09941931616925759,
+   "coverage": 0.4981509241369424,
+   "peak_impact": 151.28580636863975,
+   "target_ratio": 0.3877940090886561,
+   "variance": 21.22578346301586,
+   "volatility": 21.22578346301586
+  },
+  "support": {
+   "avg_delta2": -0.1424898400666837,
+   "coverage": 0.4948710313504186,
+   "peak_impact": 115.35544204079228,
+   "target_ratio": 0.3483061607349215,
+   "variance": 24.99825344600527,
+   "volatility": 24.99825344600527
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

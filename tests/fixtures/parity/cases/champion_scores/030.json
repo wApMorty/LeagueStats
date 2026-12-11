@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Chogath"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.00932200830435193,
+   "coverage": 0.4579528735320591,
+   "peak_impact": 357.3054655088321,
+   "target_ratio": 0.20768274085116512,
+   "variance": 2.9063872217140783,
+   "volatility": 2.9063872217140783
+  },
+  "jungle": {
+   "avg_delta2": -0.027737822007036415,
+   "coverage": 0.4786901166350398,
+   "peak_impact": 108.7479248216677,
+   "target_ratio": 0.22251386877831203,
+   "variance": 3.390573166990872,
+   "volatility": 3.390573166990872
+  },
+  "middle": {
+   "avg_delta2": -0.1118984875227716,
+   "coverage": 0.48494295318680825,
+   "peak_impact": 140.2618864502715,
+   "target_ratio": 0.3249840448603454,
+   "variance": 12.472820341981132,
+   "volatility": 12.472820341981132
+  },
+  "top": {
+   "avg_delta2": 0.0167949334910253,
+   "coverage": 0.4505624940438619,
+   "peak_impact": 139.4853809230866,
+   "target_ratio": 0.27068262882099947,
+   "variance": 3.865588068638189,
+   "volatility": 3.865588068638189
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

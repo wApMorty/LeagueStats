@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   "Kaisa",
+   "Qiyana",
+   "Smolder",
+   "Yorick"
+  ],
+  "banned": [
+   "Aphelios"
+  ],
+  "champion": "Sona",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "support",
+  "team": [
+   "Yuumi",
+   "Rammus",
+   "Malzahar",
+   "Yunara"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 2.418019352204988,
+  "score_against_team": 1.4072282603754371,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

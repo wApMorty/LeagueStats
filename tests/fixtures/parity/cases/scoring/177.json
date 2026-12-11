@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Syndra",
+   "Thresh",
+   "TwistedFate",
+   "Teemo"
+  ],
+  "banned": [
+   "Darius",
+   "Shaco"
+  ],
+  "champion": "Zaahen",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "jungle",
+  "team": [
+   "Darius",
+   "Yasuo"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.036570185583103564,
+  "avg_winrate": 52.277099209859294,
+  "final_score": 1.4654952452301844,
+  "score_against_team": 1.6480379168239523,
+  "synergy_bonus": -0.036471775062609686
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

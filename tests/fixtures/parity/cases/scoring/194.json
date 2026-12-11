@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Jhin",
+   "Amumu",
+   "Aurora",
+   "Alistar"
+  ],
+  "banned": [
+   "KogMaw",
+   "Nunu",
+   "Jhin"
+  ],
+  "champion": "Olaf",
+  "enemy_lanes": {},
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "top",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.08312760278139275,
+  "avg_winrate": 51.55677650191592,
+  "final_score": -0.7023540166093075,
+  "score_against_team": -0.0829092219524763,
+  "synergy_bonus": -0.47827762017301384
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

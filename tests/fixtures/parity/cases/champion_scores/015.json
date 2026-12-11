@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Soraka"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.00026565921199163585,
+   "coverage": 0.454219835716436,
+   "peak_impact": 92.80789399572296,
+   "target_ratio": 0.22283662960839973,
+   "variance": 2.353260095119934,
+   "volatility": 2.353260095119934
+  },
+  "support": {
+   "avg_delta2": -0.00026565921199163585,
+   "coverage": 0.454219835716436,
+   "peak_impact": 92.80789399572296,
+   "target_ratio": 0.22283662960839973,
+   "variance": 2.353260095119934,
+   "volatility": 2.353260095119934
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

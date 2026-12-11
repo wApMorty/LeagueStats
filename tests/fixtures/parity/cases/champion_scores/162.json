@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Lillia"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.03673805418107527,
+   "coverage": 0.49996382591632144,
+   "peak_impact": 138.39453767008058,
+   "target_ratio": 0.2775226884884361,
+   "variance": 4.747486459719142,
+   "volatility": 4.747486459719142
+  },
+  "jungle": {
+   "avg_delta2": 0.03673805418107527,
+   "coverage": 0.49996382591632144,
+   "peak_impact": 138.39453767008058,
+   "target_ratio": 0.2775226884884361,
+   "variance": 4.747486459719142,
+   "volatility": 4.747486459719142
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

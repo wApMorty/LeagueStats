@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Nami",
+   "Azir",
+   "Varus",
+   "Vi"
+  ],
+  "banned": [
+   "Irelia",
+   "Ivern"
+  ],
+  "champion": "Ambessa",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Viego"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.08720122274653251,
+  "avg_winrate": 49.31599868703968,
+  "final_score": -0.045959789549867014,
+  "score_against_team": 0.48487396655330084,
+  "synergy_bonus": -0.35626426584105225
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

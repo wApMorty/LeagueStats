@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Qiyana",
+   "Xayah",
+   "Mordekaiser",
+   "Rakan"
+  ],
+  "banned": [
+   "Illaoi",
+   "Naafiri",
+   "Velkoz"
+  ],
+  "champion": "Ahri",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "middle",
+  "team": [
+   "LeeSin",
+   "Garen",
+   "Nami",
+   "Yone",
+   "Kaisa"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.020942795584812143,
+  "avg_winrate": 52.76698917819907,
+  "final_score": 0.13877299490213946,
+  "score_against_team": 0.47908158852159044,
+  "synergy_bonus": -0.22839502927479932
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

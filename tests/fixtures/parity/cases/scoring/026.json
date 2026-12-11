@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Karma",
+   "Swain",
+   "Syndra",
+   "Qiyana"
+  ],
+  "banned": [
+   "Zyra",
+   "Nautilus"
+  ],
+  "champion": "Shen",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "top",
+  "team": [
+   "Twitch",
+   "Velkoz"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.09250883707270287,
+  "avg_winrate": 50.238975343003574,
+  "final_score": -0.7145547738928102,
+  "score_against_team": -0.142746430870061,
+  "synergy_bonus": -0.1355392494548199
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

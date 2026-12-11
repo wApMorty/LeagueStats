@@ -1,0 +1,32 @@
+{
+ "input": {
+  "allies": [
+   "Elise",
+   "Jhin",
+   "Hwei",
+   "Katarina"
+  ],
+  "banned": [],
+  "champion": "Ornn",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "top",
+  "team": [
+   "Blitzcrank",
+   "Shyvana"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.010344333478813653,
+  "avg_winrate": 52.89347276153739,
+  "final_score": 0.926837422803199,
+  "score_against_team": -0.08900627742298717,
+  "synergy_bonus": 0.6817742954538163
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

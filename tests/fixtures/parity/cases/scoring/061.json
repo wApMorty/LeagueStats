@@ -1,0 +1,40 @@
+{
+ "input": {
+  "allies": [
+   "MonkeyKing",
+   "Aurora",
+   "Lucian",
+   "Riven"
+  ],
+  "banned": [
+   "Lux",
+   "Quinn"
+  ],
+  "champion": "Rakan",
+  "enemy_lanes": {
+   "Bard": "bottom",
+   "LeeSin": "top",
+   "Viktor": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "support",
+  "team": [
+   "Bard",
+   "LeeSin",
+   "Viktor"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.10159662869129737,
+  "avg_winrate": 52.8285586613918,
+  "final_score": -3.2326129913566684,
+  "score_against_team": -0.4629337466000194,
+  "synergy_bonus": -1.8588451307091602
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

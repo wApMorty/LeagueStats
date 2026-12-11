@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Aatrox"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.08999437370073383,
+   "coverage": 0.4218733921242153,
+   "peak_impact": 146.56605573155576,
+   "target_ratio": 0.1665883883725031,
+   "variance": 3.0656004951128724,
+   "volatility": 3.0656004951128724
+  },
+  "jungle": {
+   "avg_delta2": -0.06514266726723257,
+   "coverage": 0.5465751256939406,
+   "peak_impact": 102.50592184689793,
+   "target_ratio": 0.2769723022242145,
+   "variance": 7.850828441568158,
+   "volatility": 7.850828441568158
+  },
+  "top": {
+   "avg_delta2": -0.0953775082137044,
+   "coverage": 0.4397916215029244,
+   "peak_impact": 73.31872175656767,
+   "target_ratio": 0.15171319473895903,
+   "variance": 2.6601664596273293,
+   "volatility": 2.6601664596273293
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Evelynn"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.011875748043460295,
+   "coverage": 0.5175446802180845,
+   "peak_impact": 121.2019210063635,
+   "target_ratio": 0.2578158264924639,
+   "variance": 3.9243428824833706,
+   "volatility": 3.9243428824833706
+  },
+  "jungle": {
+   "avg_delta2": 0.011875748043460295,
+   "coverage": 0.5175446802180845,
+   "peak_impact": 121.2019210063635,
+   "target_ratio": 0.2578158264924639,
+   "variance": 3.9243428824833706,
+   "volatility": 3.9243428824833706
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

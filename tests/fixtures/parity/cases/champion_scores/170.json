@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Zaahen"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.07099891285895836,
+   "coverage": 0.4502173167362578,
+   "peak_impact": 162.82073539594853,
+   "target_ratio": 0.226384088066877,
+   "variance": 2.5305976689717773,
+   "volatility": 2.5305976689717773
+  },
+  "jungle": {
+   "avg_delta2": -0.14759504598939516,
+   "coverage": 0.49972659309088413,
+   "peak_impact": 116.69221044334509,
+   "target_ratio": 0.31297897439850597,
+   "variance": 7.584583632712668,
+   "volatility": 7.584583632712668
+  },
+  "top": {
+   "avg_delta2": -0.036570185583103564,
+   "coverage": 0.48586914858008895,
+   "peak_impact": 79.52368064759689,
+   "target_ratio": 0.21672621198735248,
+   "variance": 2.2664874357794647,
+   "volatility": 2.2664874357794647
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

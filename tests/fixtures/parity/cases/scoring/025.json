@@ -1,0 +1,32 @@
+{
+ "input": {
+  "allies": [
+   "Karma",
+   "Ezreal",
+   "Malphite",
+   "Kennen"
+  ],
+  "banned": [],
+  "champion": "Zed",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "middle",
+  "team": [
+   "Braum",
+   "Garen"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.03664503690382892,
+  "avg_winrate": 52.954321837463105,
+  "final_score": -0.8672633434234616,
+  "score_against_team": -1.3912984994955024,
+  "synergy_bonus": 0.011289366548315569
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

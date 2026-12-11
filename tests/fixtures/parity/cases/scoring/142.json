@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Braum",
+   "Aphelios",
+   "JarvanIV",
+   "Olaf"
+  ],
+  "banned": [
+   "Talon"
+  ],
+  "champion": "Viktor",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "middle",
+  "team": [
+   "Jinx",
+   "Velkoz",
+   "Viego",
+   "TwistedFate",
+   "Chogath"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.043952249203992155,
+  "avg_winrate": 50.71770971348434,
+  "final_score": 1.4174423336636335,
+  "score_against_team": 1.2726850394270683,
+  "synergy_bonus": 0.10780899415865641
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

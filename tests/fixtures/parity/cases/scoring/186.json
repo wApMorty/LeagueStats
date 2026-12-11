@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Lulu",
+   "Yunara",
+   "Taliyah",
+   "Shaco"
+  ],
+  "banned": [
+   "Corki",
+   "Renekton"
+  ],
+  "champion": "Jax",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "top",
+  "team": [
+   "Kaisa",
+   "Yone",
+   "Nami",
+   "Shyvana",
+   "Darius"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.028525727573513755,
+  "avg_winrate": 50.726886951539385,
+  "final_score": 2.91457328829643,
+  "score_against_team": 1.485589280416455,
+  "synergy_bonus": 0.8485312918246666
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Rell"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.002808675707762505,
+   "coverage": 0.523927192344718,
+   "peak_impact": 104.20569920387629,
+   "target_ratio": 0.2739909023316438,
+   "variance": 2.919646222484277,
+   "volatility": 2.919646222484277
+  },
+  "support": {
+   "avg_delta2": 0.002808675707762505,
+   "coverage": 0.523927192344718,
+   "peak_impact": 104.20569920387629,
+   "target_ratio": 0.2739909023316438,
+   "variance": 2.919646222484277,
+   "volatility": 2.919646222484277
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

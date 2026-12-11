@@ -1,0 +1,41 @@
+{
+ "input": {
+  "allies": [
+   "Ezreal",
+   "Amumu",
+   "Syndra",
+   "Thresh"
+  ],
+  "banned": [
+   "Ornn",
+   "Kaisa",
+   "JarvanIV"
+  ],
+  "champion": "Aurora",
+  "enemy_lanes": {
+   "Maokai": "top",
+   "Seraphine": "jungle",
+   "Tristana": "support"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "top",
+  "team": [
+   "Seraphine",
+   "Tristana",
+   "Maokai"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.1073554597891842,
+  "avg_winrate": 52.55686751063148,
+  "final_score": -0.06828456789967219,
+  "score_against_team": -1.319489521987921,
+  "synergy_bonus": 0.819688221252381
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

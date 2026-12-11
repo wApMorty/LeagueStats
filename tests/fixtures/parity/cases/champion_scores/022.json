@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Tryndamere"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.01033987389318149,
+   "coverage": 0.4140676739096992,
+   "peak_impact": 408.30088816684514,
+   "target_ratio": 0.2571056566567996,
+   "variance": 4.9528187732627575,
+   "volatility": 4.9528187732627575
+  },
+  "jungle": {
+   "avg_delta2": -0.0224362205483538,
+   "coverage": 0.5381147439123461,
+   "peak_impact": 124.96268361221372,
+   "target_ratio": 0.3748662477365161,
+   "variance": 18.039171304347825,
+   "volatility": 18.039171304347825
+  },
+  "middle": {
+   "avg_delta2": -0.2566886701776773,
+   "coverage": 0.39719726209624256,
+   "peak_impact": 143.96348126572684,
+   "target_ratio": 0.3164619352792454,
+   "variance": 20.720312498768838,
+   "volatility": 20.720312498768838
+  },
+  "top": {
+   "avg_delta2": -0.0044521766917711295,
+   "coverage": 0.4422695103416416,
+   "peak_impact": 152.36896663736388,
+   "target_ratio": 0.2746014374470102,
+   "variance": 4.068420069368383,
+   "volatility": 4.068420069368383
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

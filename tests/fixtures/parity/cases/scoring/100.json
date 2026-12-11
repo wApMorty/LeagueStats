@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Xerath",
+   "Brand",
+   "Jhin",
+   "Garen"
+  ],
+  "banned": [
+   "Galio"
+  ],
+  "champion": "Graves",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": [
+   "TwistedFate",
+   "Kindred",
+   "Thresh",
+   "Yorick",
+   "Ezreal"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.06710964831534777,
+  "avg_winrate": 51.01654645045439,
+  "final_score": 1.4130880989092183,
+  "score_against_team": 0.28695684937216637,
+  "synergy_bonus": 0.7557927849241959
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

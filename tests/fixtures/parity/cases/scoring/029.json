@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Fiddlesticks",
+   "Yasuo",
+   "Ezreal",
+   "XinZhao"
+  ],
+  "banned": [],
+  "champion": "Tryndamere",
+  "enemy_lanes": {
+   "Caitlyn": "support",
+   "Khazix": "bottom",
+   "Taliyah": "top"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "top",
+  "team": [
+   "Caitlyn",
+   "Khazix",
+   "Taliyah"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.0044521766917711295,
+  "avg_winrate": 52.37172557855612,
+  "final_score": -0.23815439552021836,
+  "score_against_team": -0.41257074703346386,
+  "synergy_bonus": 0.18283897871161342
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

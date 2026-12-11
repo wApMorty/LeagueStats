@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "XinZhao"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.06885031692505951,
+   "coverage": 0.4751609707723683,
+   "peak_impact": 157.21961169346787,
+   "target_ratio": 0.19651771995425177,
+   "variance": 2.6287604702715663,
+   "volatility": 2.6287604702715663
+  },
+  "jungle": {
+   "avg_delta2": -0.04036757151359346,
+   "coverage": 0.5048234055038179,
+   "peak_impact": 80.63337930516656,
+   "target_ratio": 0.20537903612862882,
+   "variance": 2.5588344912199985,
+   "volatility": 2.5588344912199985
+  },
+  "top": {
+   "avg_delta2": -0.17732185527746316,
+   "coverage": 0.4987566385000665,
+   "peak_impact": 126.59431660548627,
+   "target_ratio": 0.33253515942820844,
+   "variance": 21.641795903330387,
+   "volatility": 21.641795903330387
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

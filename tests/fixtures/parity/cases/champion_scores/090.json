@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Rengar"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.03473193303635,
+   "coverage": 0.42841277654898174,
+   "peak_impact": 336.78036032072845,
+   "target_ratio": 0.2496379609892288,
+   "variance": 3.667828858692988,
+   "volatility": 3.667828858692988
+  },
+  "jungle": {
+   "avg_delta2": 0.08278545867396045,
+   "coverage": 0.4308539084934726,
+   "peak_impact": 177.16129795399786,
+   "target_ratio": 0.28329306114793595,
+   "variance": 3.7460889558232933,
+   "volatility": 3.7460889558232933
+  },
+  "top": {
+   "avg_delta2": -0.1922876009624218,
+   "coverage": 0.532961522910916,
+   "peak_impact": 154.02915961905407,
+   "target_ratio": 0.3868726255724328,
+   "variance": 22.386701332800214,
+   "volatility": 22.386701332800214
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

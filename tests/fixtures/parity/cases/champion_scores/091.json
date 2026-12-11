@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Varus"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.06674669285229852,
+   "coverage": 0.5893186797917062,
+   "peak_impact": 129.2495693868561,
+   "target_ratio": 0.23725805637449365,
+   "variance": 3.0687748600947504,
+   "volatility": 3.0687748600947504
+  },
+  "bottom": {
+   "avg_delta2": 0.10912643599806708,
+   "coverage": 0.555436220426587,
+   "peak_impact": 67.37437508707544,
+   "target_ratio": 0.2258188655626458,
+   "variance": 2.720170332500189,
+   "volatility": 2.720170332500189
+  },
+  "top": {
+   "avg_delta2": -0.11981632894411097,
+   "coverage": 0.43076514279986383,
+   "peak_impact": 128.94997510168687,
+   "target_ratio": 0.2993485927609309,
+   "variance": 14.750832847703208,
+   "volatility": 14.750832847703208
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

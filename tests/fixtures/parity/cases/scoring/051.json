@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Yuumi",
+   "Zeri",
+   "Quinn",
+   "Shen"
+  ],
+  "banned": [
+   "Gangplank",
+   "Udyr",
+   "Qiyana"
+  ],
+  "champion": "Annie",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "middle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": 0.07369674563214282,
+  "avg_winrate": 53.32369234068681,
+  "final_score": 0.2531578230977686,
+  "score_against_team": 0.06214252160929856,
+  "synergy_bonus": 0.3275283134042689
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

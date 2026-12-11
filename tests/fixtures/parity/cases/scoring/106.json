@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   "Seraphine",
+   "Ashe",
+   "Syndra",
+   "Ornn"
+  ],
+  "banned": [
+   "Senna",
+   "Azir",
+   "Yone"
+  ],
+  "champion": "Vi",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "jungle",
+  "team": [
+   "Nami",
+   "Talon"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.13306463431778615,
+  "score_against_team": -0.6731593238754718,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

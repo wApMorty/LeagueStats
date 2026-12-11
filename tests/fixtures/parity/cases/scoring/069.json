@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   "Yasuo",
+   "Renata",
+   "Kalista",
+   "Zaahen"
+  ],
+  "banned": [
+   "Yone",
+   "Briar"
+  ],
+  "champion": "Elise",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "jungle",
+  "team": [
+   "Lillia",
+   "Amumu",
+   "Velkoz"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.03918450977447082,
+  "avg_winrate": 52.514102437373204,
+  "final_score": 0.09133964584226273,
+  "score_against_team": 0.6757218147844912,
+  "synergy_bonus": -0.3922027979478044
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

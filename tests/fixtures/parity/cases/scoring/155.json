@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Kalista",
+   "Renata",
+   "Syndra",
+   "Sion"
+  ],
+  "banned": [
+   "Blitzcrank",
+   "Renata",
+   "Yorick"
+  ],
+  "champion": "LeeSin",
+  "enemy_lanes": {
+   "Rengar": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": [
+   "Rengar"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.08151079973697621,
+  "avg_winrate": 49.89093870321607,
+  "final_score": 1.4684311056478108,
+  "score_against_team": 0.8993386486149668,
+  "synergy_bonus": 0.38194124633076765
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

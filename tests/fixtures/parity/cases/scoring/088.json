@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Jhin",
+   "Khazix",
+   "Ryze",
+   "Zilean"
+  ],
+  "banned": [],
+  "champion": "Shen",
+  "enemy_lanes": {
+   "Caitlyn": "middle",
+   "Janna": "top",
+   "Kayle": "support"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "top",
+  "team": [
+   "Janna",
+   "Caitlyn",
+   "Kayle"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -0.5657044700287139,
+  "score_against_team": 0.36039375857066513,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Ambessa"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.08720122274653251,
+   "coverage": 0.5184658460787767,
+   "peak_impact": 179.9978309602387,
+   "target_ratio": 0.17250960829942466,
+   "variance": 2.958931817310326,
+   "volatility": 2.958931817310326
+  },
+  "jungle": {
+   "avg_delta2": -0.04893499858262002,
+   "coverage": 0.4944216470787722,
+   "peak_impact": 154.99296337565067,
+   "target_ratio": 0.2972644114523488,
+   "variance": 9.26905049753105,
+   "volatility": 9.26905049753105
+  },
+  "top": {
+   "avg_delta2": -0.08055984401852616,
+   "coverage": 0.511167304325377,
+   "peak_impact": 91.13375948851169,
+   "target_ratio": 0.19058262586510935,
+   "variance": 2.794832727410437,
+   "volatility": 2.794832727410437
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

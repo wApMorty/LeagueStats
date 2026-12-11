@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Lucian"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.09136964080968162,
+   "coverage": 0.3976820455058752,
+   "peak_impact": 52.65714188462948,
+   "target_ratio": 0.15170610270780027,
+   "variance": 1.2509363271266887,
+   "volatility": 1.2509363271266887
+  },
+  "bottom": {
+   "avg_delta2": -0.09136964080968162,
+   "coverage": 0.3976820455058752,
+   "peak_impact": 52.65714188462948,
+   "target_ratio": 0.15170610270780027,
+   "variance": 1.2509363271266887,
+   "volatility": 1.2509363271266887
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

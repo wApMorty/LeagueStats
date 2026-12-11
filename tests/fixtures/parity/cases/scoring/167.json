@@ -1,0 +1,29 @@
+{
+ "input": {
+  "allies": [
+   "Ahri",
+   "Karthus",
+   "Nautilus",
+   "Yasuo"
+  ],
+  "banned": [],
+  "champion": "Olaf",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "top",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": 0.14448020141224138,
+  "avg_winrate": 51.327569922711604,
+  "final_score": -0.018917934586392557,
+  "score_against_team": 0.09824641051877636,
+  "synergy_bonus": 1.9849614077819528
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

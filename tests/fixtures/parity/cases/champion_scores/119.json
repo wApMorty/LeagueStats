@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Akshan"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.12084636634321713,
+   "coverage": 0.4657686845310993,
+   "peak_impact": 270.5555737596193,
+   "target_ratio": 0.2776085192309875,
+   "variance": 4.940942049460612,
+   "volatility": 4.940942049460612
+  },
+  "middle": {
+   "avg_delta2": -0.10488638648047807,
+   "coverage": 0.4730385653034999,
+   "peak_impact": 135.28200443449109,
+   "target_ratio": 0.25539699154728196,
+   "variance": 5.164131138211382,
+   "volatility": 5.164131138211382
+  },
+  "top": {
+   "avg_delta2": -0.23501278004700482,
+   "coverage": 0.4323720059412494,
+   "peak_impact": 112.73247601076976,
+   "target_ratio": 0.3872609932288587,
+   "variance": 19.954248984725965,
+   "volatility": 19.954248984725965
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

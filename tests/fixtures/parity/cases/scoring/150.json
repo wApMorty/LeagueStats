@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Hecarim",
+   "Akali",
+   "Lulu",
+   "Kennen"
+  ],
+  "banned": [
+   "Renekton"
+  ],
+  "champion": "Jinx",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "bottom",
+  "team": [
+   "Vladimir",
+   "Kalista"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.002018457599898138,
+  "avg_winrate": 52.80254546865592,
+  "final_score": -0.039642179345661395,
+  "score_against_team": -0.09638368802648567,
+  "synergy_bonus": 0.03808154945021763
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

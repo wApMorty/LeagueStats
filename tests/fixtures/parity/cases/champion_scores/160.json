@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Locke"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.12312919088636404,
+   "coverage": 0.4394424394601851,
+   "peak_impact": 202.33058559332926,
+   "target_ratio": 0.19473865004802962,
+   "variance": 2.4732295634443098,
+   "volatility": 2.4732295634443098
+  },
+  "jungle": {
+   "avg_delta2": -0.11880293589860891,
+   "coverage": 0.41634741321925683,
+   "peak_impact": 125.91293409825127,
+   "target_ratio": 0.2633481390416629,
+   "variance": 8.65423911308204,
+   "volatility": 8.65423911308204
+  },
+  "middle": {
+   "avg_delta2": -0.09717484390981893,
+   "coverage": 0.47352084892760155,
+   "peak_impact": 101.8851954266147,
+   "target_ratio": 0.1935182779455551,
+   "variance": 2.6902376198144315,
+   "volatility": 2.6902376198144315
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

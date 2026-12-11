@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Syndra",
+   "Tristana",
+   "Graves",
+   "Yorick"
+  ],
+  "banned": [],
+  "champion": "Lulu",
+  "enemy_lanes": {
+   "Senna": "jungle",
+   "Ziggs": "top"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "support",
+  "team": [
+   "Ziggs",
+   "Senna"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.010341237892639792,
+  "avg_winrate": 51.137183020333644,
+  "final_score": -1.6752393188012464,
+  "score_against_team": -1.6235293206539547,
+  "synergy_bonus": -0.03470469674314884
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

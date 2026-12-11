@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Akali"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.06076337797640798,
+   "coverage": 0.45281109691132876,
+   "peak_impact": 198.55510939352075,
+   "target_ratio": 0.21986835232724383,
+   "variance": 2.5869669999781104,
+   "volatility": 2.5869669999781104
+  },
+  "middle": {
+   "avg_delta2": -0.06103309409102582,
+   "coverage": 0.43809612927358726,
+   "peak_impact": 115.78517302830255,
+   "target_ratio": 0.22356624641978196,
+   "variance": 3.003400068166326,
+   "volatility": 3.003400068166326
+  },
+  "top": {
+   "avg_delta2": -0.06974330294018799,
+   "coverage": 0.4638718772858994,
+   "peak_impact": 109.69629195893114,
+   "target_ratio": 0.22023534058031458,
+   "variance": 3.9921863488543976,
+   "volatility": 3.9921863488543976
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

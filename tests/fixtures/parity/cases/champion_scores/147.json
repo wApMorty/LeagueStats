@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Rakan"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.10159662869129737,
+   "coverage": 0.5654697452741078,
+   "peak_impact": 156.000239666452,
+   "target_ratio": 0.30008710178222986,
+   "variance": 2.970697045069741,
+   "volatility": 2.970697045069741
+  },
+  "support": {
+   "avg_delta2": 0.10159662869129737,
+   "coverage": 0.5654697452741078,
+   "peak_impact": 156.000239666452,
+   "target_ratio": 0.30008710178222986,
+   "variance": 2.970697045069741,
+   "volatility": 2.970697045069741
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

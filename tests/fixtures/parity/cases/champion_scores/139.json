@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Yuumi"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.00471057369268879,
+   "coverage": 0.4889407563632318,
+   "peak_impact": 162.0401680252533,
+   "target_ratio": 0.26133281201627717,
+   "variance": 4.67248215754253,
+   "volatility": 4.67248215754253
+  },
+  "support": {
+   "avg_delta2": -0.00471057369268879,
+   "coverage": 0.4889407563632318,
+   "peak_impact": 162.0401680252533,
+   "target_ratio": 0.26133281201627717,
+   "variance": 4.67248215754253,
+   "volatility": 4.67248215754253
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

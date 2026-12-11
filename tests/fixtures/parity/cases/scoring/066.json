@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Shyvana",
+   "Jinx",
+   "Yorick",
+   "Kassadin"
+  ],
+  "banned": [
+   "Xayah",
+   "Yone",
+   "Mordekaiser"
+  ],
+  "champion": "Lulu",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "support",
+  "team": [
+   "Rell",
+   "Yunara",
+   "Sion",
+   "Hwei"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.010341237892639792,
+  "avg_winrate": 51.137183020333644,
+  "final_score": -0.6119234772739646,
+  "score_against_team": -0.3108851852059835,
+  "synergy_bonus": -0.20203912219327583
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

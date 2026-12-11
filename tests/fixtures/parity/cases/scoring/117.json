@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Jinx",
+   "Nami",
+   "Sylas",
+   "Shen"
+  ],
+  "banned": [
+   "Rengar",
+   "DrMundo"
+  ],
+  "champion": "Talon",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": [
+   "Thresh",
+   "Ahri"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.02797443936399925,
+  "avg_winrate": 51.6236353835993,
+  "final_score": -0.014468376992713201,
+  "score_against_team": 0.013502191364311855,
+  "synergy_bonus": 0.07917959691230222
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

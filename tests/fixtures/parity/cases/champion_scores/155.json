@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Vex"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.021869933265790474,
+   "coverage": 0.5134897520202812,
+   "peak_impact": 123.09540060158646,
+   "target_ratio": 0.23970740102454702,
+   "variance": 4.483039858490566,
+   "volatility": 4.483039858490566
+  },
+  "middle": {
+   "avg_delta2": -0.021869933265790474,
+   "coverage": 0.5134897520202812,
+   "peak_impact": 123.09540060158646,
+   "target_ratio": 0.23970740102454702,
+   "variance": 4.483039858490566,
+   "volatility": 4.483039858490566
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

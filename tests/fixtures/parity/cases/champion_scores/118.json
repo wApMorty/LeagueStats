@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Camille"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.03274261893362796,
+   "coverage": 0.45235222970381095,
+   "peak_impact": 161.30419550641324,
+   "target_ratio": 0.15331313316474876,
+   "variance": 2.812438929785077,
+   "volatility": 2.812438929785077
+  },
+  "support": {
+   "avg_delta2": -0.1455651139146009,
+   "coverage": 0.4653270631254151,
+   "peak_impact": 117.28801233856566,
+   "target_ratio": 0.25195188005825697,
+   "variance": 8.454794394409937,
+   "volatility": 8.454794394409937
+  },
+  "top": {
+   "avg_delta2": 0.01067060286306948,
+   "coverage": 0.4889589699271646,
+   "peak_impact": 91.94223624211645,
+   "target_ratio": 0.21757356455508964,
+   "variance": 2.1430656138756343,
+   "volatility": 2.1430656138756343
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Warwick",
+   "Senna",
+   "Xayah",
+   "Olaf"
+  ],
+  "banned": [],
+  "champion": "Syndra",
+  "enemy_lanes": {
+   "Ashe": "jungle",
+   "Quinn": "support",
+   "Seraphine": "bottom",
+   "Thresh": "top"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "middle",
+  "team": [
+   "Ashe",
+   "Seraphine",
+   "Thresh",
+   "Quinn"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.007787294924277931,
+  "avg_winrate": 50.64657087145601,
+  "final_score": -0.07551475990419339,
+  "score_against_team": -0.14289644397358914,
+  "synergy_bonus": 0.04522260675798373
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

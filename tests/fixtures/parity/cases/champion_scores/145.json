@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Kalista"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.017384745339861524,
+   "coverage": 0.5602036040683414,
+   "peak_impact": 186.12138270981606,
+   "target_ratio": 0.2664675913046545,
+   "variance": 2.8549615099180996,
+   "volatility": 2.8549615099180996
+  },
+  "bottom": {
+   "avg_delta2": -0.001429860547042961,
+   "coverage": 0.5222003712633594,
+   "peak_impact": 97.77455343031556,
+   "target_ratio": 0.2784481607980071,
+   "variance": 2.7039903726708077,
+   "volatility": 2.7039903726708077
+  },
+  "top": {
+   "avg_delta2": -0.31809075435616324,
+   "coverage": 0.5631624064096917,
+   "peak_impact": 115.37290671378958,
+   "target_ratio": 0.2721829270336941,
+   "variance": 18.749972366412212,
+   "volatility": 18.749972366412212
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

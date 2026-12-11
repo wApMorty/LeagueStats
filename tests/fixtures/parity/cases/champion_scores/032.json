@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Rammus"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.05239594371870078,
+   "coverage": 0.5288817562097615,
+   "peak_impact": 168.4576916171598,
+   "target_ratio": 0.36300554772455074,
+   "variance": 7.568737291681697,
+   "volatility": 7.568737291681697
+  },
+  "jungle": {
+   "avg_delta2": 0.05239594371870078,
+   "coverage": 0.5288817562097615,
+   "peak_impact": 168.4576916171598,
+   "target_ratio": 0.36300554772455074,
+   "variance": 7.568737291681697,
+   "volatility": 7.568737291681697
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

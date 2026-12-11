@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Blitzcrank"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.04965256294323041,
+   "coverage": 0.5474507504777609,
+   "peak_impact": 89.28404027273785,
+   "target_ratio": 0.22620747137932024,
+   "variance": 1.8830871386575208,
+   "volatility": 1.8830871386575208
+  },
+  "support": {
+   "avg_delta2": 0.04965256294323041,
+   "coverage": 0.5474507504777609,
+   "peak_impact": 89.28404027273785,
+   "target_ratio": 0.22620747137932024,
+   "variance": 1.8830871386575208,
+   "volatility": 1.8830871386575208
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

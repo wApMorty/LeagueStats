@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Lissandra"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.08194346559642605,
+   "coverage": 0.5301378873990233,
+   "peak_impact": 243.83439944782415,
+   "target_ratio": 0.3168029251340422,
+   "variance": 3.4985631262158416,
+   "volatility": 3.4985631262158416
+  },
+  "middle": {
+   "avg_delta2": 0.11652264363816732,
+   "coverage": 0.5449365411135825,
+   "peak_impact": 141.9082845333161,
+   "target_ratio": 0.3192340930994516,
+   "variance": 3.1572306211180123,
+   "volatility": 3.1572306211180123
+  },
+  "top": {
+   "avg_delta2": 0.21018210303019802,
+   "coverage": 0.5491689931309814,
+   "peak_impact": 148.48523666659312,
+   "target_ratio": 0.3556633671013364,
+   "variance": 11.4113718732585,
+   "volatility": 11.4113718732585
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

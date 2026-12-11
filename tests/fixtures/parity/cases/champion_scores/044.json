@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Veigar"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.055111873024942526,
+   "coverage": 0.48998025866892797,
+   "peak_impact": 278.7673008360375,
+   "target_ratio": 0.20044820272489744,
+   "variance": 2.694686071393883,
+   "volatility": 2.694686071393883
+  },
+  "bottom": {
+   "avg_delta2": 0.046127752098197194,
+   "coverage": 0.578440960647249,
+   "peak_impact": 129.12754683256966,
+   "target_ratio": 0.27399793983311116,
+   "variance": 7.145700491816496,
+   "volatility": 7.145700491816496
+  },
+  "middle": {
+   "avg_delta2": 0.09603573889445834,
+   "coverage": 0.47533526550071226,
+   "peak_impact": 116.10476184068816,
+   "target_ratio": 0.2534553774784481,
+   "variance": 3.210876929485723,
+   "volatility": 3.210876929485723
+  },
+  "support": {
+   "avg_delta2": 0.25072045230762313,
+   "coverage": 0.5648778060816353,
+   "peak_impact": 141.11368113995294,
+   "target_ratio": 0.36042653445560713,
+   "variance": 17.459531415443013,
+   "volatility": 17.459531415443013
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

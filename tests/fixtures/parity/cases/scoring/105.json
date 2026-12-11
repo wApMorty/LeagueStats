@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Leblanc",
+   "Thresh",
+   "Viego",
+   "Mordekaiser"
+  ],
+  "banned": [
+   "Warwick",
+   "Cassiopeia"
+  ],
+  "champion": "Zeri",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "bottom",
+  "team": [
+   "Shyvana"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.034019069824386516,
+  "avg_winrate": 52.84912518436618,
+  "final_score": -0.40221676186361244,
+  "score_against_team": 0.4261187213768669,
+  "synergy_bonus": -0.5559298545238116
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

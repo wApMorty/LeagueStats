@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Udyr"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.09193347437941156,
+   "coverage": 0.4101957700302265,
+   "peak_impact": 197.1392827456325,
+   "target_ratio": 0.22227138496934895,
+   "variance": 3.716222738365748,
+   "volatility": 3.716222738365748
+  },
+  "jungle": {
+   "avg_delta2": -0.07937192131685178,
+   "coverage": 0.4391421226200986,
+   "peak_impact": 113.60813966540627,
+   "target_ratio": 0.21203156554664349,
+   "variance": 4.853770402053037,
+   "volatility": 4.853770402053037
+  },
+  "top": {
+   "avg_delta2": -0.1404414528052411,
+   "coverage": 0.4213056355088865,
+   "peak_impact": 123.93539035050148,
+   "target_ratio": 0.3089839591718319,
+   "variance": 13.246786895947775,
+   "volatility": 13.246786895947775
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Talon",
+   "Lulu",
+   "Syndra",
+   "Ambessa"
+  ],
+  "banned": [
+   "Zeri",
+   "Ahri"
+  ],
+  "champion": "Hwei",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "middle",
+  "team": [
+   "MonkeyKing"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.010047602720449716,
+  "avg_winrate": 54.40587613738317,
+  "final_score": -0.006913854661122265,
+  "score_against_team": -0.8594103470623449,
+  "synergy_bonus": 0.35273943440234723
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

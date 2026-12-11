@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Nami",
+   "Talon",
+   "Sylas",
+   "Shen"
+  ],
+  "banned": [
+   "Ezreal",
+   "Yorick",
+   "LeeSin"
+  ],
+  "champion": "Jinx",
+  "enemy_lanes": {
+   "Ahri": "support",
+   "Thresh": "jungle"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "bottom",
+  "team": [
+   "Thresh",
+   "Ahri"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -0.1493586876705283,
+  "score_against_team": 0.0,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Aurora"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.06542413942514878,
+   "coverage": 0.5234132766352768,
+   "peak_impact": 154.3210956367248,
+   "target_ratio": 0.2128662048481192,
+   "variance": 2.456474679571287,
+   "volatility": 2.456474679571287
+  },
+  "middle": {
+   "avg_delta2": 0.1073554597891842,
+   "coverage": 0.5472494019830116,
+   "peak_impact": 92.14606924091017,
+   "target_ratio": 0.22284217531608563,
+   "variance": 2.8094536999166855,
+   "volatility": 2.8094536999166855
+  },
+  "top": {
+   "avg_delta2": -0.027683299784097382,
+   "coverage": 0.5006074065481934,
+   "peak_impact": 120.24136270451464,
+   "target_ratio": 0.29416050002713995,
+   "variance": 9.697722155688624,
+   "volatility": 9.697722155688624
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

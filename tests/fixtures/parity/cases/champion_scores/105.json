@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Quinn"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.009583786207674699,
+   "coverage": 0.47076683675199815,
+   "peak_impact": 343.0215863719874,
+   "target_ratio": 0.21125272492954378,
+   "variance": 4.788602524221137,
+   "volatility": 4.788602524221137
+  },
+  "jungle": {
+   "avg_delta2": -0.0339893909921968,
+   "coverage": 0.45880739140067067,
+   "peak_impact": 133.94255524083457,
+   "target_ratio": 0.3066498872607953,
+   "variance": 8.401905953192456,
+   "volatility": 8.401905953192456
+  },
+  "middle": {
+   "avg_delta2": 0.06554799831140792,
+   "coverage": 0.48908543220434536,
+   "peak_impact": 108.04064233947496,
+   "target_ratio": 0.3880053978746716,
+   "variance": 19.430087765444014,
+   "volatility": 19.430087765444014
+  },
+  "top": {
+   "avg_delta2": -0.0008966088841270917,
+   "coverage": 0.48591743305134316,
+   "peak_impact": 150.03489424915193,
+   "target_ratio": 0.31242281612862816,
+   "variance": 8.169512262364615,
+   "volatility": 8.169512262364615
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

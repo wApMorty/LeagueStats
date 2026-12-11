@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Jax"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.05219926460084173,
+   "coverage": 0.4617591647266745,
+   "peak_impact": 256.0571872878323,
+   "target_ratio": 0.22439915218359452,
+   "variance": 3.3030318338851714,
+   "volatility": 3.3030318338851714
+  },
+  "jungle": {
+   "avg_delta2": -0.1619671237739203,
+   "coverage": 0.45850879888103097,
+   "peak_impact": 129.64035845704504,
+   "target_ratio": 0.3063844067211472,
+   "variance": 8.31790658183746,
+   "volatility": 8.31790658183746
+  },
+  "top": {
+   "avg_delta2": -0.028525727573513755,
+   "coverage": 0.474436359521432,
+   "peak_impact": 133.41317458239712,
+   "target_ratio": 0.22113321299761962,
+   "variance": 3.467437930773309,
+   "volatility": 3.467437930773309
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

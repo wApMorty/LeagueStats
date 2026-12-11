@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Zeri"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.034019069824386516,
+   "coverage": 0.4593431417694408,
+   "peak_impact": 102.44038082166475,
+   "target_ratio": 0.2294972846064224,
+   "variance": 3.0215286136032513,
+   "volatility": 3.0215286136032513
+  },
+  "bottom": {
+   "avg_delta2": -0.034019069824386516,
+   "coverage": 0.4593431417694408,
+   "peak_impact": 102.44038082166475,
+   "target_ratio": 0.2294972846064224,
+   "variance": 3.0215286136032513,
+   "volatility": 3.0215286136032513
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

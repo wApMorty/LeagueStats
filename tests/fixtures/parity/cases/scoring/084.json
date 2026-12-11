@@ -1,0 +1,41 @@
+{
+ "input": {
+  "allies": [
+   "Thresh",
+   "Hwei",
+   "Ornn",
+   "Viktor"
+  ],
+  "banned": [
+   "Akali",
+   "Rammus",
+   "Mel"
+  ],
+  "champion": "Khazix",
+  "enemy_lanes": {
+   "Bard": "bottom",
+   "Caitlyn": "middle",
+   "Hecarim": "middle"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "jungle",
+  "team": [
+   "Hecarim",
+   "Caitlyn",
+   "Bard"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.007972563287163028,
+  "avg_winrate": 51.24954705120234,
+  "final_score": 0.07962270641054059,
+  "score_against_team": -0.45211986649242863,
+  "synergy_bonus": 0.35687421000199276
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

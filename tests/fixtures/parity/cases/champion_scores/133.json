@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Ekko"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.04252820560454393,
+   "coverage": 0.4622168317987253,
+   "peak_impact": 108.19981492593291,
+   "target_ratio": 0.14933541649186644,
+   "variance": 1.4928682463427463,
+   "volatility": 1.4928682463427463
+  },
+  "jungle": {
+   "avg_delta2": 0.036933067413024594,
+   "coverage": 0.502728416528771,
+   "peak_impact": 68.1899427619721,
+   "target_ratio": 0.16789418475229254,
+   "variance": 1.9724125277161864,
+   "volatility": 1.9724125277161864
+  },
+  "middle": {
+   "avg_delta2": 0.04354069874957522,
+   "coverage": 0.47133250898557116,
+   "peak_impact": 79.4647743210092,
+   "target_ratio": 0.19005432123898877,
+   "variance": 2.2528006134969325,
+   "volatility": 2.2528006134969325
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

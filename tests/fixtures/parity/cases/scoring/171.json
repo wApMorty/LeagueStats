@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   "Taliyah",
+   "Caitlyn",
+   "Yorick",
+   "Hwei"
+  ],
+  "banned": [
+   "Nautilus"
+  ],
+  "champion": "Karma",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "support",
+  "team": [
+   "Draven",
+   "Nautilus",
+   "Velkoz",
+   "Zac"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.04080699386684856,
+  "avg_winrate": 49.7633013172993,
+  "final_score": 2.3161942865313057,
+  "score_against_team": 0.03460352760790153,
+  "synergy_bonus": 1.5312689657204055
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

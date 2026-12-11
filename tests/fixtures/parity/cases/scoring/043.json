@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Sivir",
+   "Lulu",
+   "Yorick",
+   "Malzahar"
+  ],
+  "banned": [],
+  "champion": "Shyvana",
+  "enemy_lanes": {
+   "Ezreal": "middle",
+   "Leblanc": "top",
+   "Nami": "bottom",
+   "Zed": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "jungle",
+  "team": [
+   "Zed",
+   "Ezreal",
+   "Nami",
+   "Leblanc"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.10836857829356923,
+  "avg_winrate": 53.11369675985358,
+  "final_score": -0.8705037640689227,
+  "score_against_team": -0.2594041824471094,
+  "synergy_bonus": -0.41013394739719017
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

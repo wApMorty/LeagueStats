@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Naafiri"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.0704524069390679,
+   "coverage": 0.5314599124560905,
+   "peak_impact": 485.45769019123225,
+   "target_ratio": 0.3275614391340975,
+   "variance": 4.253152948157377,
+   "volatility": 4.253152948157377
+  },
+  "jungle": {
+   "avg_delta2": -0.057265034077325534,
+   "coverage": 0.5378858241514903,
+   "peak_impact": 169.24366106785516,
+   "target_ratio": 0.3268500403406942,
+   "variance": 4.727716651884701,
+   "volatility": 4.727716651884701
+  },
+  "middle": {
+   "avg_delta2": 0.01862572870578729,
+   "coverage": 0.5092861092147964,
+   "peak_impact": 195.23841396437882,
+   "target_ratio": 0.3495885390250457,
+   "variance": 9.977696794104444,
+   "volatility": 9.977696794104444
+  },
+  "top": {
+   "avg_delta2": -0.17160810886191075,
+   "coverage": 0.47623175796638856,
+   "peak_impact": 145.69447367439045,
+   "target_ratio": 0.3740917870688139,
+   "variance": 16.66885313179027,
+   "volatility": 16.66885313179027
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

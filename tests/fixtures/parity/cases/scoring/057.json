@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Diana",
+   "Twitch",
+   "Yorick",
+   "Zed"
+  ],
+  "banned": [
+   "Nocturne",
+   "Soraka",
+   "Olaf"
+  ],
+  "champion": "Yuumi",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "support",
+  "team": [
+   "Ezreal"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.7489752712721214,
+  "score_against_team": 1.8080113521920627,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Shyvana"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.10836857829356923,
+   "coverage": 0.5462951918681823,
+   "peak_impact": 223.72804847672126,
+   "target_ratio": 0.26014477870597236,
+   "variance": 3.7348044557015796,
+   "volatility": 3.7348044557015796
+  },
+  "jungle": {
+   "avg_delta2": 0.10141550209675142,
+   "coverage": 0.5743866484195307,
+   "peak_impact": 115.77071135332511,
+   "target_ratio": 0.2666680503881054,
+   "variance": 3.621636849215042,
+   "volatility": 3.621636849215042
+  },
+  "top": {
+   "avg_delta2": 0.09864938575715997,
+   "coverage": 0.5490706547694313,
+   "peak_impact": 132.2395860150869,
+   "target_ratio": 0.4265136222200705,
+   "variance": 16.729509969345596,
+   "volatility": 16.729509969345596
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

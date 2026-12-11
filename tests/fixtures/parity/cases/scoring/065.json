@@ -1,0 +1,32 @@
+{
+ "input": {
+  "allies": [
+   "Tristana",
+   "Ahri",
+   "Brand",
+   "Garen"
+  ],
+  "banned": [
+   "Janna",
+   "Orianna"
+  ],
+  "champion": "Malphite",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": 0.4397093502353547,
+  "avg_winrate": 51.99582441553565,
+  "final_score": 1.5168463651615378,
+  "score_against_team": 0.3080037633940713,
+  "synergy_bonus": -1.229227886411537
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

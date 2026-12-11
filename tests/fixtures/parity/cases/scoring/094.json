@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Malphite",
+   "Teemo",
+   "Yasuo",
+   "Kalista"
+  ],
+  "banned": [],
+  "champion": "Lucian",
+  "enemy_lanes": {
+   "Braum": "bottom",
+   "Orianna": "support",
+   "Swain": "middle",
+   "Sylas": "middle"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "bottom",
+  "team": [
+   "Orianna",
+   "Braum",
+   "Sylas",
+   "Swain"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -0.00911682641272088,
+  "score_against_team": 0.4714526940974295,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

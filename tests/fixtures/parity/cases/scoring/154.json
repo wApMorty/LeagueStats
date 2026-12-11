@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Jhin",
+   "Khazix",
+   "Ahri",
+   "Olaf"
+  ],
+  "banned": [
+   "Kassadin",
+   "Samira",
+   "Swain"
+  ],
+  "champion": "Karma",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "support",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.04080699386684856,
+  "avg_winrate": 49.7633013172993,
+  "final_score": 0.7296741042330764,
+  "score_against_team": -0.029324268930402964,
+  "synergy_bonus": 0.5093948813177714
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

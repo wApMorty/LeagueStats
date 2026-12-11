@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Cassiopeia"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.06828310723108613,
+   "coverage": 0.5041780292735303,
+   "peak_impact": 285.5254300446103,
+   "target_ratio": 0.22307613085908518,
+   "variance": 3.625955009441777,
+   "volatility": 3.625955009441777
+  },
+  "bottom": {
+   "avg_delta2": 0.18390575626830688,
+   "coverage": 0.5591637398118388,
+   "peak_impact": 116.0759970396392,
+   "target_ratio": 0.34903730571181624,
+   "variance": 20.69443456879845,
+   "volatility": 20.69443456879845
+  },
+  "middle": {
+   "avg_delta2": -0.08138441368645188,
+   "coverage": 0.4700573882945743,
+   "peak_impact": 99.1954425379935,
+   "target_ratio": 0.2703406475778416,
+   "variance": 4.707247316156736,
+   "volatility": 4.707247316156736
+  },
+  "top": {
+   "avg_delta2": -0.12402591063091259,
+   "coverage": 0.478125122563616,
+   "peak_impact": 144.75884634732162,
+   "target_ratio": 0.3231242316002384,
+   "variance": 15.374814019584429,
+   "volatility": 15.374814019584429
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

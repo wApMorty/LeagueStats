@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Lulu",
+   "Zac",
+   "Ezreal",
+   "Ambessa"
+  ],
+  "banned": [
+   "Jhin"
+  ],
+  "champion": "Ekko",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "middle",
+  "team": [
+   "Vladimir",
+   "Blitzcrank"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.04354069874957522,
+  "avg_winrate": 53.8901484988222,
+  "final_score": -1.4127030784239631,
+  "score_against_team": -1.751730403228502,
+  "synergy_bonus": 0.44051324273698006
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

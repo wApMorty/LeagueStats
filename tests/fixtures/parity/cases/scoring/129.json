@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Xayah",
+   "Janna",
+   "Akali",
+   "Yorick"
+  ],
+  "banned": [
+   "Belveth",
+   "Jhin",
+   "Aphelios"
+  ],
+  "champion": "Kayn",
+  "enemy_lanes": {
+   "Ezreal": "middle",
+   "Soraka": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "jungle",
+  "team": [
+   "Soraka",
+   "Ezreal"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -0.21912129098132804,
+  "score_against_team": -0.632366280080332,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

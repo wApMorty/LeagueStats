@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Jayce"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.14803249017815986,
+   "coverage": 0.43000765109433087,
+   "peak_impact": 164.126988431412,
+   "target_ratio": 0.1508860922207115,
+   "variance": 2.0187615032615915,
+   "volatility": 2.0187615032615915
+  },
+  "jungle": {
+   "avg_delta2": -0.09597750368625738,
+   "coverage": 0.49784488760109297,
+   "peak_impact": 94.6335532243096,
+   "target_ratio": 0.22938002796014695,
+   "variance": 3.2321153510716925,
+   "volatility": 3.2321153510716925
+  },
+  "middle": {
+   "avg_delta2": -0.04986796263165678,
+   "coverage": 0.46208400814715894,
+   "peak_impact": 114.79142802425639,
+   "target_ratio": 0.2501284091235578,
+   "variance": 10.834459370447052,
+   "volatility": 10.834459370447052
+  },
+  "top": {
+   "avg_delta2": -0.2133625402911628,
+   "coverage": 0.38549433038818287,
+   "peak_impact": 77.77131699292622,
+   "target_ratio": 0.18747994231052245,
+   "variance": 2.7656163220480194,
+   "volatility": 2.7656163220480194
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

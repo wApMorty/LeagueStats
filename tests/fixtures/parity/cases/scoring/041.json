@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Milio",
+   "Vayne",
+   "Ahri",
+   "Olaf"
+  ],
+  "banned": [],
+  "champion": "Viego",
+  "enemy_lanes": {
+   "Lucian": "support",
+   "Qiyana": "jungle",
+   "Volibear": "jungle",
+   "Yuumi": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": [
+   "Volibear",
+   "Qiyana",
+   "Lucian",
+   "Yuumi"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.03814470279129487,
+  "avg_winrate": 51.80714373171984,
+  "final_score": -0.8275499015411248,
+  "score_against_team": -0.862490269171029,
+  "synergy_bonus": 0.023449911161009487
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "input": {
+  "allies": [
+   "Sylas",
+   "Fizz",
+   "Nunu",
+   "Quinn"
+  ],
+  "banned": [
+   "Kassadin",
+   "Nunu"
+  ],
+  "champion": "Tristana",
+  "enemy_lanes": {
+   "Kaisa": "support",
+   "Morgana": "middle",
+   "Velkoz": "bottom"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "bottom",
+  "team": [
+   "Velkoz",
+   "Kaisa",
+   "Morgana"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.03075368934566601,
+  "avg_winrate": 48.42598219547835,
+  "final_score": 1.4670278940787131,
+  "score_against_team": 0.7882242398853712,
+  "synergy_bonus": 2.0868697237290643
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

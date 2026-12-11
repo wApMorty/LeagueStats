@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Jhin",
+   "Alistar",
+   "Velkoz",
+   "Malphite"
+  ],
+  "banned": [
+   "Alistar"
+  ],
+  "champion": "Zed",
+  "enemy_lanes": {
+   "Ahri": "jungle",
+   "Twitch": "top"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "jungle",
+  "team": [
+   "Twitch",
+   "Ahri"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -2.6276327773300343,
+  "score_against_team": -2.188201378902288,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

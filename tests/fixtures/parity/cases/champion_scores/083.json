@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Lux"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.037479478828882466,
+   "coverage": 0.48316255297592886,
+   "peak_impact": 220.1788354399066,
+   "target_ratio": 0.2233891241124496,
+   "variance": 1.9968836003463488,
+   "volatility": 1.9968836003463488
+  },
+  "bottom": {
+   "avg_delta2": -0.052016901227903964,
+   "coverage": 0.468097042326032,
+   "peak_impact": 129.59773367940133,
+   "target_ratio": 0.294923830268853,
+   "variance": 9.942806638902498,
+   "volatility": 9.942806638902498
+  },
+  "middle": {
+   "avg_delta2": 0.08703657339456666,
+   "coverage": 0.5211804455921307,
+   "peak_impact": 112.38547645736715,
+   "target_ratio": 0.2686790108278355,
+   "variance": 2.6181550026509126,
+   "volatility": 2.6181550026509126
+  },
+  "support": {
+   "avg_delta2": -0.09628102475820521,
+   "coverage": 0.4878770845348088,
+   "peak_impact": 103.13706032384141,
+   "target_ratio": 0.2192568800526364,
+   "variance": 2.7290706711249104,
+   "volatility": 2.7290706711249104
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

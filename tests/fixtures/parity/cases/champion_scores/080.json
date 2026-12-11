@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Riven"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.018092978465474047,
+   "coverage": 0.49028872436775045,
+   "peak_impact": 204.1478745631709,
+   "target_ratio": 0.24428433418651427,
+   "variance": 3.5272220494065034,
+   "volatility": 3.5272220494065034
+  },
+  "middle": {
+   "avg_delta2": -0.008983238801188296,
+   "coverage": 0.5602921034006376,
+   "peak_impact": 149.47672020002076,
+   "target_ratio": 0.31790717110034294,
+   "variance": 14.072264952117312,
+   "volatility": 14.072264952117312
+  },
+  "top": {
+   "avg_delta2": -0.04998495721642239,
+   "coverage": 0.5215380475077642,
+   "peak_impact": 93.600003088259,
+   "target_ratio": 0.23172532544488492,
+   "variance": 3.1943999848519278,
+   "volatility": 3.1943999848519278
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Xayah",
+   "Galio",
+   "MasterYi",
+   "Gragas"
+  ],
+  "banned": [
+   "Zyra"
+  ],
+  "champion": "Yasuo",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "middle",
+  "team": [
+   "Leona"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.01990303703357332,
+  "avg_winrate": 51.10434609208789,
+  "final_score": -1.2932823232626713,
+  "score_against_team": -1.7233616414894681,
+  "synergy_bonus": 0.2886438377361053
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

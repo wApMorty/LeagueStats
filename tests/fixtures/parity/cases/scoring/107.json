@@ -1,0 +1,45 @@
+{
+ "input": {
+  "allies": [
+   "Zed",
+   "Twitch",
+   "Pyke",
+   "Ornn"
+  ],
+  "banned": [
+   "Veigar",
+   "Sejuani",
+   "Sivir"
+  ],
+  "champion": "Rengar",
+  "enemy_lanes": {
+   "Aphelios": "bottom",
+   "Camille": "top",
+   "Hecarim": "middle",
+   "Lulu": "jungle",
+   "Malphite": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "jungle",
+  "team": [
+   "Aphelios",
+   "Lulu",
+   "Hecarim",
+   "Malphite",
+   "Camille"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.03473193303635,
+  "avg_winrate": 49.806863404357046,
+  "final_score": -0.7492612515741655,
+  "score_against_team": 0.47386867857230897,
+  "synergy_bonus": -0.8208925705681036
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

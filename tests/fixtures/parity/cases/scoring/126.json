@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Lulu",
+   "Azir",
+   "Jinx",
+   "Kennen"
+  ],
+  "banned": [
+   "Nasus",
+   "Volibear",
+   "Vi"
+  ],
+  "champion": "Rengar",
+  "enemy_lanes": {
+   "Vi": "bottom"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "jungle",
+  "team": [
+   "Vi"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.03473193303635,
+  "avg_winrate": 49.806863404357046,
+  "final_score": 0.7851196258335253,
+  "score_against_team": -0.5967223316648285,
+  "synergy_bonus": 0.9274107097304388
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

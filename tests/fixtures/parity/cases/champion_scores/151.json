@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Neeko"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.02111988563127603,
+   "coverage": 0.5271844476767228,
+   "peak_impact": 161.60988862565682,
+   "target_ratio": 0.23363004116906994,
+   "variance": 3.7218428898573084,
+   "volatility": 3.7218428898573084
+  },
+  "middle": {
+   "avg_delta2": -0.03605109730404223,
+   "coverage": 0.4889926990728501,
+   "peak_impact": 123.23337767846144,
+   "target_ratio": 0.38736770609493065,
+   "variance": 11.787765351230425,
+   "volatility": 11.787765351230425
+  },
+  "support": {
+   "avg_delta2": -0.001756870676173034,
+   "coverage": 0.5515160805877121,
+   "peak_impact": 97.58205408550262,
+   "target_ratio": 0.26201567212601407,
+   "variance": 3.586947706200113,
+   "volatility": 3.586947706200113
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

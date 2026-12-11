@@ -1,0 +1,29 @@
+{
+ "input": {
+  "allies": [
+   "AurelionSol",
+   "Nunu",
+   "Swain",
+   "Ambessa"
+  ],
+  "banned": [],
+  "champion": "LeeSin",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.08151079973697621,
+  "avg_winrate": 49.89093870321607,
+  "final_score": -0.4484258919883615,
+  "score_against_team": -0.055427321116707784,
+  "synergy_bonus": -0.26375743011520386
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

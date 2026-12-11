@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Yorick",
+   "Bard",
+   "Ziggs",
+   "Qiyana"
+  ],
+  "banned": [
+   "Zoe",
+   "Yasuo",
+   "Aatrox"
+  ],
+  "champion": "Shaco",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.035365253294703615,
+  "avg_winrate": 52.201098078580344,
+  "final_score": 0.8014106369185677,
+  "score_against_team": -0.02482198089263643,
+  "synergy_bonus": 0.09578863535508104
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

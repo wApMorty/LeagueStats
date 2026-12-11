@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   "Jhin",
+   "MonkeyKing",
+   "Alistar",
+   "Ambessa"
+  ],
+  "banned": [
+   "Zyra",
+   "Lux"
+  ],
+  "champion": "Zed",
+  "enemy_lanes": {
+   "Syndra": "bottom"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "middle",
+  "team": [
+   "Syndra"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.01588990074900622,
+  "avg_winrate": 48.6896071432363,
+  "final_score": -0.8588656829182403,
+  "score_against_team": -0.3115912759203199,
+  "synergy_bonus": -0.8688012637188737
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

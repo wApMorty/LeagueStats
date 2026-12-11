@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Vi"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.0377078039442857,
+   "coverage": 0.4948514672537614,
+   "peak_impact": 58.102689899923156,
+   "target_ratio": 0.14875523994977957,
+   "variance": 1.9888419222903886,
+   "volatility": 1.9888419222903886
+  },
+  "jungle": {
+   "avg_delta2": -0.0377078039442857,
+   "coverage": 0.4948514672537614,
+   "peak_impact": 58.102689899923156,
+   "target_ratio": 0.14875523994977957,
+   "variance": 1.9888419222903886,
+   "volatility": 1.9888419222903886
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

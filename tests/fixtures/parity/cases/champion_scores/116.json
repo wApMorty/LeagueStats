@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Velkoz"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.06320278900403739,
+   "coverage": 0.5549509911706628,
+   "peak_impact": 407.37067848814877,
+   "target_ratio": 0.34695574768046117,
+   "variance": 3.5168528852826406,
+   "volatility": 3.5168528852826406
+  },
+  "bottom": {
+   "avg_delta2": -0.0874539723359447,
+   "coverage": 0.43080870452154946,
+   "peak_impact": 171.75710284868063,
+   "target_ratio": 0.3101359165366625,
+   "variance": 9.171916441251057,
+   "volatility": 9.171916441251057
+  },
+  "middle": {
+   "avg_delta2": 0.09802775697559288,
+   "coverage": 0.5085092914831914,
+   "peak_impact": 141.02784568262243,
+   "target_ratio": 0.36057951497758284,
+   "variance": 5.775215213975759,
+   "volatility": 5.775215213975759
+  },
+  "support": {
+   "avg_delta2": 0.08288071393504369,
+   "coverage": 0.5345042386452461,
+   "peak_impact": 172.2346286632067,
+   "target_ratio": 0.376965864185371,
+   "variance": 4.181188445206598,
+   "volatility": 4.181188445206598
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "TahmKench"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.03761560889434219,
+   "coverage": 0.5297975543036214,
+   "peak_impact": 200.0083381846303,
+   "target_ratio": 0.23172241814683137,
+   "variance": 3.76891383635748,
+   "volatility": 3.76891383635748
+  },
+  "support": {
+   "avg_delta2": -0.040072483359596484,
+   "coverage": 0.5230985128546887,
+   "peak_impact": 113.29042934675266,
+   "target_ratio": 0.27562021067841025,
+   "variance": 5.07981708462702,
+   "volatility": 5.07981708462702
+  },
+  "top": {
+   "avg_delta2": -0.02799199298196298,
+   "coverage": 0.4483777237992829,
+   "peak_impact": 140.64931749301383,
+   "target_ratio": 0.2627233407784983,
+   "variance": 5.314128311234674,
+   "volatility": 5.314128311234674
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

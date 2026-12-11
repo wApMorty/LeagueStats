@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   "Qiyana",
+   "Camille",
+   "Lucian",
+   "Yorick"
+  ],
+  "banned": [
+   "Brand",
+   "Belveth"
+  ],
+  "champion": "Yasuo",
+  "enemy_lanes": {
+   "Lillia": "bottom"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "middle",
+  "team": [
+   "Lillia"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.05561859215750617,
+  "avg_winrate": 49.98225341612927,
+  "final_score": -2.0985240698772323,
+  "score_against_team": -0.2456764598789407,
+  "synergy_bonus": -1.4566339686936192
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

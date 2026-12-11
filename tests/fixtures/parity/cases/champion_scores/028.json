@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Twitch"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.03151308324867862,
+   "coverage": 0.4730976906553001,
+   "peak_impact": 285.51748541544555,
+   "target_ratio": 0.2524480669683186,
+   "variance": 4.067424450847465,
+   "volatility": 4.067424450847465
+  },
+  "bottom": {
+   "avg_delta2": 0.07531755735587738,
+   "coverage": 0.4772348562236287,
+   "peak_impact": 151.31375892286363,
+   "target_ratio": 0.2738298859337039,
+   "variance": 3.374170226463683,
+   "volatility": 3.374170226463683
+  },
+  "support": {
+   "avg_delta2": -0.20681299473149534,
+   "coverage": 0.476388512202977,
+   "peak_impact": 141.59604977589106,
+   "target_ratio": 0.3708270113359222,
+   "variance": 17.897563483335205,
+   "volatility": 17.897563483335205
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Sejuani"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.0024768848390171834,
+   "coverage": 0.46882031242492894,
+   "peak_impact": 229.35885375989295,
+   "target_ratio": 0.27652381284744465,
+   "variance": 3.9227027831335866,
+   "volatility": 3.9227027831335866
+  },
+  "jungle": {
+   "avg_delta2": 0.01030221449695152,
+   "coverage": 0.48631730382245564,
+   "peak_impact": 114.19184943404147,
+   "target_ratio": 0.25259739348645127,
+   "variance": 4.3406743311160385,
+   "volatility": 4.3406743311160385
+  },
+  "top": {
+   "avg_delta2": 0.05379713912940707,
+   "coverage": 0.49501713729898145,
+   "peak_impact": 138.93296627720588,
+   "target_ratio": 0.3955311107684328,
+   "variance": 18.46003541938998,
+   "volatility": 18.46003541938998
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

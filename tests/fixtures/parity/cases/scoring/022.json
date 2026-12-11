@@ -1,0 +1,32 @@
+{
+ "input": {
+  "allies": [
+   "Qiyana",
+   "Nunu",
+   "Alistar",
+   "MissFortune"
+  ],
+  "banned": [],
+  "champion": "Jax",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "top",
+  "team": [
+   "Brand",
+   "Leona"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -0.6130702247501139,
+  "score_against_team": -0.5711751526165598,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

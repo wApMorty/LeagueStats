@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Braum"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.1556552900865163,
+   "coverage": 0.6004645299645307,
+   "peak_impact": 102.01894513067208,
+   "target_ratio": 0.2889713391456269,
+   "variance": 2.9835062489660875,
+   "volatility": 2.9835062489660875
+  },
+  "support": {
+   "avg_delta2": 0.1556552900865163,
+   "coverage": 0.6004645299645307,
+   "peak_impact": 102.01894513067208,
+   "target_ratio": 0.2889713391456269,
+   "variance": 2.9835062489660875,
+   "volatility": 2.9835062489660875
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

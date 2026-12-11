@@ -1,0 +1,44 @@
+{
+ "input": {
+  "allies": [
+   "Xayah",
+   "Katarina",
+   "Blitzcrank",
+   "Sion"
+  ],
+  "banned": [
+   "Aphelios",
+   "Aatrox"
+  ],
+  "champion": "Yorick",
+  "enemy_lanes": {
+   "Khazix": "support",
+   "Lulu": "jungle",
+   "Renekton": "jungle",
+   "Vladimir": "jungle",
+   "Yunara": "jungle"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "top",
+  "team": [
+   "Yunara",
+   "Khazix",
+   "Vladimir",
+   "Lulu",
+   "Renekton"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.11850795278478163,
+  "avg_winrate": 50.662691267497664,
+  "final_score": 0.8181867149573199,
+  "score_against_team": 1.0246165395240814,
+  "synergy_bonus": -0.13854350642064528
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

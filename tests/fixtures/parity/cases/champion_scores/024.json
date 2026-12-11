@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Morgana"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.014964569857460072,
+   "coverage": 0.46888155714580193,
+   "peak_impact": 416.25222675144664,
+   "target_ratio": 0.27497805242314405,
+   "variance": 3.79490433993775,
+   "volatility": 3.79490433993775
+  },
+  "jungle": {
+   "avg_delta2": -0.025761425307027696,
+   "coverage": 0.4504695106589698,
+   "peak_impact": 136.4606680196043,
+   "target_ratio": 0.3711846934274652,
+   "variance": 17.15480672954834,
+   "volatility": 17.15480672954834
+  },
+  "middle": {
+   "avg_delta2": -0.04666427597926546,
+   "coverage": 0.5333209887780074,
+   "peak_impact": 123.45972611395702,
+   "target_ratio": 0.3935058938649894,
+   "variance": 11.713997335359675,
+   "volatility": 11.713997335359675
+  },
+  "support": {
+   "avg_delta2": 0.0867558487069013,
+   "coverage": 0.4679490891854089,
+   "peak_impact": 161.6492940363804,
+   "target_ratio": 0.30796677065651556,
+   "variance": 3.629719427244582,
+   "volatility": 3.629719427244582
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Kassadin"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.019927853150598123,
+   "coverage": 0.5321725523683133,
+   "peak_impact": 94.81728674398485,
+   "target_ratio": 0.24756443906299963,
+   "variance": 3.2512856553486675,
+   "volatility": 3.2512856553486675
+  },
+  "middle": {
+   "avg_delta2": 0.019927853150598123,
+   "coverage": 0.5321725523683133,
+   "peak_impact": 94.81728674398485,
+   "target_ratio": 0.24756443906299963,
+   "variance": 3.2512856553486675,
+   "volatility": 3.2512856553486675
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

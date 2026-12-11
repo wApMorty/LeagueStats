@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Nidalee",
+   "Jax",
+   "Janna",
+   "Lissandra"
+  ],
+  "banned": [
+   "Kindred"
+  ],
+  "champion": "Tristana",
+  "enemy_lanes": {
+   "Camille": "middle",
+   "Kaisa": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "bottom",
+  "team": [
+   "Camille",
+   "Kaisa"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.05083800315209219,
+  "avg_winrate": 51.72264923848869,
+  "final_score": -0.27362368481000304,
+  "score_against_team": -0.7717870606333277,
+  "synergy_bonus": 0.13985476334172744
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

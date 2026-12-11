@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Darius"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.03940295257992037,
+   "coverage": 0.5554679279386887,
+   "peak_impact": 113.81180239216741,
+   "target_ratio": 0.1521821016807724,
+   "variance": 1.6318443840316765,
+   "volatility": 1.6318443840316765
+  },
+  "jungle": {
+   "avg_delta2": 0.08196484158359309,
+   "coverage": 0.5687508603667685,
+   "peak_impact": 113.35042382940831,
+   "target_ratio": 0.25774236322034844,
+   "variance": 5.928628182988715,
+   "volatility": 5.928628182988715
+  },
+  "top": {
+   "avg_delta2": 0.033405682662701046,
+   "coverage": 0.5603075886241827,
+   "peak_impact": 71.10271855829433,
+   "target_ratio": 0.16001557776033076,
+   "variance": 1.809918603104213,
+   "volatility": 1.809918603104213
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

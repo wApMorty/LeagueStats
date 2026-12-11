@@ -1,0 +1,43 @@
+{
+ "input": {
+  "allies": [
+   "Lux",
+   "MasterYi",
+   "Hwei",
+   "Corki"
+  ],
+  "banned": [
+   "Volibear"
+  ],
+  "champion": "Garen",
+  "enemy_lanes": {
+   "Amumu": "bottom",
+   "Ekko": "jungle",
+   "Lulu": "middle",
+   "XinZhao": "jungle",
+   "Yunara": "support"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Ekko",
+   "Amumu",
+   "XinZhao",
+   "Lulu",
+   "Yunara"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.13539981591826375,
+  "avg_winrate": 52.60614224731722,
+  "final_score": -0.6188288056846585,
+  "score_against_team": -0.4342033607072304,
+  "synergy_bonus": -0.12390969461572349
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

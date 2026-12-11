@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "MasterYi"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.05081833035562874,
+   "coverage": 0.5067098196569582,
+   "peak_impact": 256.1142758401943,
+   "target_ratio": 0.25940833476213443,
+   "variance": 3.576581181174783,
+   "volatility": 3.576581181174783
+  },
+  "jungle": {
+   "avg_delta2": 0.08471038943211316,
+   "coverage": 0.497241921341444,
+   "peak_impact": 128.08206126633843,
+   "target_ratio": 0.2515049845131877,
+   "variance": 3.402395341614907,
+   "volatility": 3.402395341614907
+  },
+  "top": {
+   "avg_delta2": -0.25814940981021467,
+   "coverage": 0.4103117756924344,
+   "peak_impact": 152.65922087265113,
+   "target_ratio": 0.2627954599653863,
+   "variance": 15.117511296871267,
+   "volatility": 15.117511296871267
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

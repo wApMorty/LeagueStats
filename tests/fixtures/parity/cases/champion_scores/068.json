@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Poppy"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.11871931366084025,
+   "coverage": 0.44866892022974586,
+   "peak_impact": 269.32404398329726,
+   "target_ratio": 0.17383699719258208,
+   "variance": 3.221270873420528,
+   "volatility": 3.221270873420528
+  },
+  "jungle": {
+   "avg_delta2": -0.37118383138172856,
+   "coverage": 0.3538317900796549,
+   "peak_impact": 119.95253179708884,
+   "target_ratio": 0.2492900382687588,
+   "variance": 11.542144874441005,
+   "volatility": 11.542144874441005
+  },
+  "support": {
+   "avg_delta2": -0.07655152643803621,
+   "coverage": 0.5147861304005084,
+   "peak_impact": 119.8412336661469,
+   "target_ratio": 0.25553971481370763,
+   "variance": 4.9520545736804396,
+   "volatility": 4.9520545736804396
+  },
+  "top": {
+   "avg_delta2": -0.08329940365723194,
+   "coverage": 0.45943252519413447,
+   "peak_impact": 110.33688636080484,
+   "target_ratio": 0.25076264750997596,
+   "variance": 5.8865957211870255,
+   "volatility": 5.8865957211870255
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

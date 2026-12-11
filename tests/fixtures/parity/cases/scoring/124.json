@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Briar",
+   "Samira",
+   "Alistar",
+   "Taliyah"
+  ],
+  "banned": [],
+  "champion": "Kennen",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "top",
+  "team": [
+   "Lulu",
+   "Jinx",
+   "MasterYi",
+   "Katarina",
+   "Renekton"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.1739835810097706,
+  "avg_winrate": 53.247422121758554,
+  "final_score": 0.6803403177871921,
+  "score_against_team": 0.06935995550967355,
+  "synergy_bonus": 0.532077551842325
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

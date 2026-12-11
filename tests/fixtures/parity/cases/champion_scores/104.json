@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Diana"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.05833576370225884,
+   "coverage": 0.5497925842894764,
+   "peak_impact": 165.49468674699298,
+   "target_ratio": 0.21267284479927276,
+   "variance": 2.3689113005535973,
+   "volatility": 2.3689113005535973
+  },
+  "jungle": {
+   "avg_delta2": 0.10321933634264335,
+   "coverage": 0.5210823420693438,
+   "peak_impact": 100.04643191001776,
+   "target_ratio": 0.2782399286841269,
+   "variance": 2.958739589256322,
+   "volatility": 2.958739589256322
+  },
+  "middle": {
+   "avg_delta2": 0.02556500293625624,
+   "coverage": 0.5101038355155149,
+   "peak_impact": 108.63075134214131,
+   "target_ratio": 0.2335815169216988,
+   "variance": 3.769291542059658,
+   "volatility": 3.769291542059658
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

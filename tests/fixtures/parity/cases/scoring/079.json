@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Caitlyn",
+   "Leona",
+   "Volibear",
+   "Olaf"
+  ],
+  "banned": [
+   "Nunu"
+  ],
+  "champion": "Syndra",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "middle",
+  "team": [
+   "Warwick",
+   "Varus"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.3715203173410969,
+  "score_against_team": 0.975676133171377,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

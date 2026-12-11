@@ -1,0 +1,45 @@
+{
+ "input": {
+  "allies": [
+   "Yunara",
+   "Diana",
+   "Hecarim",
+   "Rakan"
+  ],
+  "banned": [
+   "Maokai",
+   "Aatrox",
+   "Jinx"
+  ],
+  "champion": "Riven",
+  "enemy_lanes": {
+   "Fizz": "support",
+   "Jhin": "top",
+   "Kennen": "jungle",
+   "Senna": "top",
+   "Vi": "support"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Jhin",
+   "Fizz",
+   "Vi",
+   "Senna",
+   "Kennen"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.018092978465474047,
+  "avg_winrate": 51.63953781236662,
+  "final_score": -1.0195887016110865,
+  "score_against_team": -0.7270506833836565,
+  "synergy_bonus": -0.19633424042109396
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

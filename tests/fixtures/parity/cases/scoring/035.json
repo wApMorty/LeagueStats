@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Seraphine",
+   "Syndra",
+   "Tristana",
+   "Sylas"
+  ],
+  "banned": [
+   "Illaoi",
+   "Darius"
+  ],
+  "champion": "Nasus",
+  "enemy_lanes": {
+   "Chogath": "top",
+   "Yunara": "bottom"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Yunara",
+   "Chogath"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.012773069161654136,
+  "avg_winrate": 52.16443895615444,
+  "final_score": 0.3750833340529052,
+  "score_against_team": 0.0007575761523659352,
+  "synergy_bonus": 0.25122534087284515
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Nilah"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.04567184810796445,
+   "coverage": 0.4874549203166235,
+   "peak_impact": 208.96772064509855,
+   "target_ratio": 0.3729562553498492,
+   "variance": 9.912681204730228,
+   "volatility": 9.912681204730228
+  },
+  "bottom": {
+   "avg_delta2": 0.04567184810796445,
+   "coverage": 0.4874549203166235,
+   "peak_impact": 208.96772064509855,
+   "target_ratio": 0.3729562553498492,
+   "variance": 9.912681204730228,
+   "volatility": 9.912681204730228
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

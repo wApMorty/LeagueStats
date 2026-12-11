@@ -1,0 +1,20 @@
+{
+ "input": {
+  "kind": "team_winrate",
+  "winrates": [
+   56.715,
+   48.655,
+   55.246,
+   40.042,
+   48.908
+  ]
+ },
+ "output": {
+  "estimate": 0.4956601089920541,
+  "team_winrate": 49.56601089920541
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Aphelios"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.0867629271287415,
+   "coverage": 0.4891571861629169,
+   "peak_impact": 67.85746579411578,
+   "target_ratio": 0.20837161756693637,
+   "variance": 1.6776150793650795,
+   "volatility": 1.6776150793650795
+  },
+  "bottom": {
+   "avg_delta2": 0.0867629271287415,
+   "coverage": 0.4891571861629169,
+   "peak_impact": 67.85746579411578,
+   "target_ratio": 0.20837161756693637,
+   "variance": 1.6776150793650795,
+   "volatility": 1.6776150793650795
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

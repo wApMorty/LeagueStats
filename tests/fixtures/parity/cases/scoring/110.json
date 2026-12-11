@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Caitlyn",
+   "Fiddlesticks",
+   "Sett",
+   "Ambessa"
+  ],
+  "banned": [
+   "Teemo",
+   "Sejuani"
+  ],
+  "champion": "Senna",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "support",
+  "team": [
+   "Udyr",
+   "Kaisa"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.7057133802165495,
+  "score_against_team": 1.2305514601977041,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

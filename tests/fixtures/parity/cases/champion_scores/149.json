@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Ornn"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.010344333478813653,
+   "coverage": 0.46680055867104076,
+   "peak_impact": 81.78096086937383,
+   "target_ratio": 0.21015539351398563,
+   "variance": 2.47006558431842,
+   "volatility": 2.47006558431842
+  },
+  "top": {
+   "avg_delta2": -0.010344333478813653,
+   "coverage": 0.46680055867104076,
+   "peak_impact": 81.78096086937383,
+   "target_ratio": 0.21015539351398563,
+   "variance": 2.47006558431842,
+   "volatility": 2.47006558431842
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Lulu",
+   "Shyvana",
+   "Jinx",
+   "Yorick"
+  ],
+  "banned": [
+   "Anivia"
+  ],
+  "champion": "Kassadin",
+  "enemy_lanes": {
+   "Rell": "bottom",
+   "Yunara": "bottom"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "middle",
+  "team": [
+   "Rell",
+   "Yunara"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.019927853150598123,
+  "avg_winrate": 51.74973815621548,
+  "final_score": 1.3592200995651387,
+  "score_against_team": 1.04858030913072,
+  "synergy_bonus": 0.20848308082846898
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

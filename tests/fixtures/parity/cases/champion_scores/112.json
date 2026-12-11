@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Seraphine"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.01699645117119622,
+   "coverage": 0.5322108780860942,
+   "peak_impact": 115.10899915706173,
+   "target_ratio": 0.192833904978277,
+   "variance": 3.397162493268296,
+   "volatility": 3.397162493268296
+  },
+  "bottom": {
+   "avg_delta2": 0.23319158108529098,
+   "coverage": 0.5034651122096302,
+   "peak_impact": 129.1467163583921,
+   "target_ratio": 0.3529550427113008,
+   "variance": 11.470484568073804,
+   "volatility": 11.470484568073804
+  },
+  "support": {
+   "avg_delta2": 0.015878042445733893,
+   "coverage": 0.5378085068948708,
+   "peak_impact": 64.77877169287545,
+   "target_ratio": 0.2131949293237598,
+   "variance": 1.880978058141434,
+   "volatility": 1.880978058141434
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

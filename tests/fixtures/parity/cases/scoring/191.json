@@ -1,0 +1,43 @@
+{
+ "input": {
+  "allies": [
+   "Lulu",
+   "Yunara",
+   "Qiyana",
+   "Orianna"
+  ],
+  "banned": [
+   "Graves",
+   "Hecarim",
+   "Morgana"
+  ],
+  "champion": "Sion",
+  "enemy_lanes": {
+   "Fiora": "support",
+   "Sylas": "support",
+   "Teemo": "middle",
+   "Tristana": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Tristana",
+   "Fiora",
+   "Teemo",
+   "Sylas"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.03676704607109383,
+  "avg_winrate": 52.59258271579714,
+  "final_score": 0.38892644143512883,
+  "score_against_team": 0.7251524026940737,
+  "synergy_bonus": -0.2256550075563388
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

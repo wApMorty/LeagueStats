@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Illaoi"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.032340289661526286,
+   "coverage": 0.5179253630492962,
+   "peak_impact": 138.35810693026374,
+   "target_ratio": 0.2656956059952615,
+   "variance": 5.282641958939265,
+   "volatility": 5.282641958939265
+  },
+  "top": {
+   "avg_delta2": 0.032340289661526286,
+   "coverage": 0.5179253630492962,
+   "peak_impact": 138.35810693026374,
+   "target_ratio": 0.2656956059952615,
+   "variance": 5.282641958939265,
+   "volatility": 5.282641958939265
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

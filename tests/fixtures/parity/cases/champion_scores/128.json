@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Viego"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.03814470279129487,
+   "coverage": 0.4576279372659102,
+   "peak_impact": 86.89981977603566,
+   "target_ratio": 0.1915287457353427,
+   "variance": 2.1814963266814487,
+   "volatility": 2.1814963266814487
+  },
+  "jungle": {
+   "avg_delta2": -0.03814470279129487,
+   "coverage": 0.4576279372659102,
+   "peak_impact": 86.89981977603566,
+   "target_ratio": 0.1915287457353427,
+   "variance": 2.1814963266814487,
+   "volatility": 2.1814963266814487
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

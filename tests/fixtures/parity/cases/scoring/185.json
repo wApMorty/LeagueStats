@@ -1,0 +1,42 @@
+{
+ "input": {
+  "allies": [
+   "Pyke",
+   "Twitch",
+   "Lissandra",
+   "Ambessa"
+  ],
+  "banned": [
+   "Kayn",
+   "Fizz"
+  ],
+  "champion": "Trundle",
+  "enemy_lanes": {
+   "AurelionSol": "bottom",
+   "Fizz": "support",
+   "Samira": "top",
+   "Talon": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "jungle",
+  "team": [
+   "Talon",
+   "Fizz",
+   "AurelionSol",
+   "Samira"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.04806582986272635,
+  "avg_winrate": 50.76569306845779,
+  "final_score": -0.76502202983719,
+  "score_against_team": 0.1320452435562003,
+  "synergy_bonus": -0.29902596831169015
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

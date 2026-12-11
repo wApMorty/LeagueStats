@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Caitlyn"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.0026040113126212417,
+   "coverage": 0.49166725907747316,
+   "peak_impact": 56.09687595800164,
+   "target_ratio": 0.19879703171107643,
+   "variance": 1.1200912778386272,
+   "volatility": 1.1200912778386272
+  },
+  "bottom": {
+   "avg_delta2": -0.0026040113126212417,
+   "coverage": 0.49166725907747316,
+   "peak_impact": 56.09687595800164,
+   "target_ratio": 0.19879703171107643,
+   "variance": 1.1200912778386272,
+   "volatility": 1.1200912778386272
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

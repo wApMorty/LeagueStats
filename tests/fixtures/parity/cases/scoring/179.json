@@ -1,0 +1,37 @@
+{
+ "input": {
+  "allies": [
+   "Jhin",
+   "Lissandra",
+   "Malphite",
+   "Camille"
+  ],
+  "banned": [
+   "Amumu",
+   "Singed"
+  ],
+  "champion": "Pyke",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "support",
+  "team": [
+   "Seraphine",
+   "Aphelios",
+   "Fizz",
+   "Sejuani"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.10822015543936597,
+  "avg_winrate": 51.11969794467834,
+  "final_score": 0.7195131303349809,
+  "score_against_team": 1.0878393420974408,
+  "synergy_bonus": -0.2471987998405771
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

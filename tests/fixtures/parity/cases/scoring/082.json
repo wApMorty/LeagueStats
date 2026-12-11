@@ -1,0 +1,29 @@
+{
+ "input": {
+  "allies": [
+   "Renata",
+   "Volibear",
+   "Caitlyn",
+   "Kennen"
+  ],
+  "banned": [],
+  "champion": "Chogath",
+  "enemy_lanes": {},
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "middle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.027737822007036415,
+  "avg_winrate": 53.57208931596264,
+  "final_score": 0.05914785471734983,
+  "score_against_team": -0.018861718070067868,
+  "synergy_bonus": 0.17148740813643323
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

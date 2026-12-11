@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Briar",
+   "Ezreal",
+   "Yorick",
+   "Karma"
+  ],
+  "banned": [],
+  "champion": "Xerath",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "middle",
+  "team": [
+   "Volibear",
+   "Veigar",
+   "Pyke"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.27198231496186204,
+  "avg_winrate": 52.40211294418753,
+  "final_score": -0.7045123597192451,
+  "score_against_team": -1.8254243159527728,
+  "synergy_bonus": 3.3602713947385263
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

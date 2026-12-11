@@ -1,0 +1,32 @@
+{
+ "input": {
+  "allies": [
+   "Diana",
+   "Yuumi",
+   "Twitch",
+   "Zed"
+  ],
+  "banned": [],
+  "champion": "Yorick",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Ezreal",
+   "Kindred"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.11850795278478163,
+  "avg_winrate": 50.662691267497664,
+  "final_score": -2.705858421311931,
+  "score_against_team": -1.4691290668284118,
+  "synergy_bonus": -0.8300197009956505
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

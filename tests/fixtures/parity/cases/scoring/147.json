@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Yunara",
+   "Locke",
+   "Lulu",
+   "Riven"
+  ],
+  "banned": [
+   "Zilean",
+   "Ziggs",
+   "Khazix"
+  ],
+  "champion": "Maokai",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "jungle",
+  "team": [
+   "Talon",
+   "Kaisa",
+   "Senna",
+   "Vex",
+   "Ornn"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.08297069180850951,
+  "avg_winrate": 51.820609547192475,
+  "final_score": -1.4857630973267806,
+  "score_against_team": -0.5738947959735174,
+  "synergy_bonus": -1.2909682871916337
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

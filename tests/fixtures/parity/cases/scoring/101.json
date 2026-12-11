@@ -1,0 +1,41 @@
+{
+ "input": {
+  "allies": [
+   "Janna",
+   "Kayn",
+   "Akali",
+   "Yorick"
+  ],
+  "banned": [
+   "MissFortune",
+   "Orianna",
+   "Hecarim"
+  ],
+  "champion": "Xayah",
+  "enemy_lanes": {
+   "Ezreal": "jungle",
+   "Lillia": "bottom",
+   "Soraka": "bottom"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "bottom",
+  "team": [
+   "Soraka",
+   "Ezreal",
+   "Lillia"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.03335626117254503,
+  "score_against_team": 0.33319506773956675,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

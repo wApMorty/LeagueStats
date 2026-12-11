@@ -1,0 +1,31 @@
+{
+ "input": {
+  "allies": [
+   "Ahri",
+   "JarvanIV",
+   "Lulu",
+   "Ornn"
+  ],
+  "banned": [
+   "Leona"
+  ],
+  "champion": "Tristana",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "bottom",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.009093831662841188,
+  "avg_winrate": 51.39611680504596,
+  "final_score": 1.2375443333413017,
+  "score_against_team": -0.014174253003479409,
+  "synergy_bonus": 0.8400795881508598
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

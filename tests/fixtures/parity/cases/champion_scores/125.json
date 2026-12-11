@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Jinx"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.002018457599898138,
+   "coverage": 0.5223933228221951,
+   "peak_impact": 63.366268020686036,
+   "target_ratio": 0.17413809816890577,
+   "variance": 1.598458850156829,
+   "volatility": 1.598458850156829
+  },
+  "bottom": {
+   "avg_delta2": 0.002018457599898138,
+   "coverage": 0.5223933228221951,
+   "peak_impact": 63.366268020686036,
+   "target_ratio": 0.17413809816890577,
+   "variance": 1.598458850156829,
+   "volatility": 1.598458850156829
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "input": {
+  "allies": [
+   "Senna",
+   "Qiyana",
+   "Vi",
+   "Kennen"
+  ],
+  "banned": [],
+  "champion": "Ezreal",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "bottom",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.059737654294012454,
+  "avg_winrate": 47.610209004726464,
+  "final_score": 0.2585948723774922,
+  "score_against_team": -0.04062159598255399,
+  "synergy_bonus": 0.2008164217181518
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

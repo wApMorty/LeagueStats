@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Gnar"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.02450110978171245,
+   "coverage": 0.46168244506994627,
+   "peak_impact": 92.57668833813557,
+   "target_ratio": 0.1969017680891217,
+   "variance": 2.420019600886918,
+   "volatility": 2.420019600886918
+  },
+  "top": {
+   "avg_delta2": -0.02450110978171245,
+   "coverage": 0.46168244506994627,
+   "peak_impact": 92.57668833813557,
+   "target_ratio": 0.1969017680891217,
+   "variance": 2.420019600886918,
+   "volatility": 2.420019600886918
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

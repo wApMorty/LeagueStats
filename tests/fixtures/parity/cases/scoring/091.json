@@ -1,0 +1,45 @@
+{
+ "input": {
+  "allies": [
+   "Jinx",
+   "Nidalee",
+   "Thresh",
+   "Malphite"
+  ],
+  "banned": [
+   "Rumble",
+   "Diana",
+   "Kennen"
+  ],
+  "champion": "Zed",
+  "enemy_lanes": {
+   "Blitzcrank": "top",
+   "Fiora": "jungle",
+   "Lucian": "top",
+   "Shaco": "support",
+   "Yone": "top"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "middle",
+  "team": [
+   "Fiora",
+   "Shaco",
+   "Yone",
+   "Lucian",
+   "Blitzcrank"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.01588990074900622,
+  "avg_winrate": 48.6896071432363,
+  "final_score": -1.4970363052763798,
+  "score_against_team": -0.4501478374297374,
+  "synergy_bonus": -0.7754465092794979
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

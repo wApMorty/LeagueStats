@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Nidalee"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.09564472527926288,
+   "coverage": 0.4720246396452774,
+   "peak_impact": 177.56615473499824,
+   "target_ratio": 0.24132536585023664,
+   "variance": 4.202901103669569,
+   "volatility": 4.202901103669569
+  },
+  "jungle": {
+   "avg_delta2": -0.10984521270147742,
+   "coverage": 0.4540896646211784,
+   "peak_impact": 93.23511283875985,
+   "target_ratio": 0.2546438291409894,
+   "variance": 3.735108375729463,
+   "volatility": 3.735108375729463
+  },
+  "support": {
+   "avg_delta2": -0.1180560228838015,
+   "coverage": 0.4481857110494348,
+   "peak_impact": 144.10194060101625,
+   "target_ratio": 0.399599967713795,
+   "variance": 21.718253818640857,
+   "volatility": 21.718253818640857
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

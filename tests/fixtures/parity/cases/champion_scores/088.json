@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Fizz"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.012746003523851619,
+   "coverage": 0.44485063547085363,
+   "peak_impact": 210.80560313839857,
+   "target_ratio": 0.2211580896399414,
+   "variance": 3.6369475930033826,
+   "volatility": 3.6369475930033826
+  },
+  "jungle": {
+   "avg_delta2": -0.21049294495402424,
+   "coverage": 0.409353164376323,
+   "peak_impact": 141.31305013422764,
+   "target_ratio": 0.29887317595635843,
+   "variance": 13.090812625565524,
+   "volatility": 13.090812625565524
+  },
+  "middle": {
+   "avg_delta2": 0.08104727076117069,
+   "coverage": 0.499849856428581,
+   "peak_impact": 116.73835666029699,
+   "target_ratio": 0.26421920341940913,
+   "variance": 3.218275679769749,
+   "volatility": 3.218275679769749
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

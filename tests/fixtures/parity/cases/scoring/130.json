@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Diana",
+   "Pyke",
+   "Syndra",
+   "Ornn"
+  ],
+  "banned": [
+   "Zoe",
+   "Graves"
+  ],
+  "champion": "Ashe",
+  "enemy_lanes": {
+   "Renekton": "support",
+   "Viego": "middle"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "bottom",
+  "team": [
+   "Viego",
+   "Renekton"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.04878463968539505,
+  "avg_winrate": 51.75010595060183,
+  "final_score": -0.4870245019007027,
+  "score_against_team": -0.35906397106818533,
+  "synergy_bonus": -0.1354391764926725
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

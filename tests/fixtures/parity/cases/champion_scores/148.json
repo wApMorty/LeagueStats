@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Xayah"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 5.55973484187128e-05,
+   "coverage": 0.4698335730542274,
+   "peak_impact": 107.72731274882304,
+   "target_ratio": 0.21199133379857435,
+   "variance": 2.112418391994479,
+   "volatility": 2.112418391994479
+  },
+  "bottom": {
+   "avg_delta2": 5.55973484187128e-05,
+   "coverage": 0.4698335730542274,
+   "peak_impact": 107.72731274882304,
+   "target_ratio": 0.21199133379857435,
+   "variance": 2.112418391994479,
+   "volatility": 2.112418391994479
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

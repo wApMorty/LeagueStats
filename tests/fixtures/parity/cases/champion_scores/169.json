@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Milio"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.0020447339566189993,
+   "coverage": 0.4881094220888585,
+   "peak_impact": 76.57821516645183,
+   "target_ratio": 0.162555421794362,
+   "variance": 1.9755136824465855,
+   "volatility": 1.9755136824465855
+  },
+  "support": {
+   "avg_delta2": -0.0020447339566189993,
+   "coverage": 0.4881094220888585,
+   "peak_impact": 76.57821516645183,
+   "target_ratio": 0.162555421794362,
+   "variance": 1.9755136824465855,
+   "volatility": 1.9755136824465855
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

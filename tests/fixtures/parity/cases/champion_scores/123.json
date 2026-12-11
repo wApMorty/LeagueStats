@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Kindred"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.07635157417018941,
+   "coverage": 0.5103474755079707,
+   "peak_impact": 111.4923495252497,
+   "target_ratio": 0.2382866814227068,
+   "variance": 3.580417140043929,
+   "volatility": 3.580417140043929
+  },
+  "jungle": {
+   "avg_delta2": 0.07635157417018941,
+   "coverage": 0.5103474755079707,
+   "peak_impact": 111.4923495252497,
+   "target_ratio": 0.2382866814227068,
+   "variance": 3.580417140043929,
+   "volatility": 3.580417140043929
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

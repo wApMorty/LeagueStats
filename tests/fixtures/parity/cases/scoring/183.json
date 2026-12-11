@@ -1,0 +1,43 @@
+{
+ "input": {
+  "allies": [
+   "Xayah",
+   "Sett",
+   "Lux",
+   "Irelia"
+  ],
+  "banned": [
+   "Garen"
+  ],
+  "champion": "Warwick",
+  "enemy_lanes": {
+   "Hwei": "support",
+   "Karma": "top",
+   "Pantheon": "top",
+   "Sivir": "top",
+   "Udyr": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "jungle",
+  "team": [
+   "Udyr",
+   "Hwei",
+   "Sivir",
+   "Pantheon",
+   "Karma"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.05535154623562378,
+  "avg_winrate": 53.73054315226725,
+  "final_score": -2.066131563786317,
+  "score_against_team": -2.172193644537873,
+  "synergy_bonus": 0.07118260453124552
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

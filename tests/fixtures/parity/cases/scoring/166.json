@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Lux",
+   "Xayah",
+   "Irelia",
+   "Ekko"
+  ],
+  "banned": [
+   "MonkeyKing"
+  ],
+  "champion": "Volibear",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "jungle",
+  "team": [
+   "Fizz",
+   "Kaisa",
+   "Thresh"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.02251576985975312,
+  "avg_winrate": 50.74976833939792,
+  "final_score": -0.5296379181164602,
+  "score_against_team": -0.5307326990120875,
+  "synergy_bonus": -0.40141804127426317
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

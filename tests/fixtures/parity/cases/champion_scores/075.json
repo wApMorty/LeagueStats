@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Kennen"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.0892999440607578,
+   "coverage": 0.5391324599436668,
+   "peak_impact": 252.3028686929153,
+   "target_ratio": 0.29839669897110666,
+   "variance": 4.535714075476553,
+   "volatility": 4.535714075476553
+  },
+  "middle": {
+   "avg_delta2": 0.1739835810097706,
+   "coverage": 0.5217223037913868,
+   "peak_impact": 181.11360067923678,
+   "target_ratio": 0.4635897916704891,
+   "variance": 18.433406469681398,
+   "volatility": 18.433406469681398
+  },
+  "top": {
+   "avg_delta2": 0.05407084034171,
+   "coverage": 0.533786006044507,
+   "peak_impact": 132.04360137954706,
+   "target_ratio": 0.3143838693471208,
+   "variance": 4.733316064718963,
+   "volatility": 4.733316064718963
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

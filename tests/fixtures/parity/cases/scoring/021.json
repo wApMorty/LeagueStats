@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Zyra",
+   "Aphelios",
+   "Olaf",
+   "Pantheon"
+  ],
+  "banned": [
+   "Urgot",
+   "Hecarim",
+   "Zyra"
+  ],
+  "champion": "Amumu",
+  "enemy_lanes": {
+   "Milio": "jungle",
+   "Naafiri": "top"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "support",
+  "team": [
+   "Naafiri",
+   "Milio"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -10.662205925738307,
+  "score_against_team": -9.117671833454327,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

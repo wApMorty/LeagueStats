@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "RekSai"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.08509541691386259,
+   "coverage": 0.4539203315867365,
+   "peak_impact": 190.17934334548954,
+   "target_ratio": 0.2668779746148826,
+   "variance": 4.460169617715829,
+   "volatility": 4.460169617715829
+  },
+  "jungle": {
+   "avg_delta2": -0.05609919800607628,
+   "coverage": 0.4730503792193697,
+   "peak_impact": 94.74425996710087,
+   "target_ratio": 0.2523858007589564,
+   "variance": 4.057877251552795,
+   "volatility": 4.057877251552795
+  },
+  "top": {
+   "avg_delta2": -0.6326664469668892,
+   "coverage": 0.43944853864078737,
+   "peak_impact": 97.20567004737369,
+   "target_ratio": 0.3380331790943076,
+   "variance": 28.186058666666668,
+   "volatility": 28.186058666666668
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

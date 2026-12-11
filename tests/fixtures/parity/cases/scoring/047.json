@@ -1,0 +1,41 @@
+{
+ "input": {
+  "allies": [
+   "Jhin",
+   "Khazix",
+   "Ryze",
+   "Shen"
+  ],
+  "banned": [
+   "Rell"
+  ],
+  "champion": "Zilean",
+  "enemy_lanes": {
+   "Caitlyn": "middle",
+   "Janna": "jungle",
+   "Kayle": "support",
+   "MasterYi": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "support",
+  "team": [
+   "Janna",
+   "Caitlyn",
+   "Kayle",
+   "MasterYi"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.1832740215901067,
+  "avg_winrate": 55.57619159852162,
+  "final_score": -1.8800381731649618,
+  "score_against_team": -2.0608612363190835,
+  "synergy_bonus": 3.7999999999999994
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

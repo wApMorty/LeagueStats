@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Warwick"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.05535154623562378,
+   "coverage": 0.48155853175103225,
+   "peak_impact": 202.0015659992801,
+   "target_ratio": 0.20179466072739907,
+   "variance": 2.9939969023010775,
+   "volatility": 2.9939969023010775
+  },
+  "jungle": {
+   "avg_delta2": -0.0038682035582538834,
+   "coverage": 0.47956832895923585,
+   "peak_impact": 123.65785483515866,
+   "target_ratio": 0.2820355813980877,
+   "variance": 3.6779029084299024,
+   "volatility": 3.6779029084299024
+  },
+  "top": {
+   "avg_delta2": -0.14356926304545625,
+   "coverage": 0.46626343464816555,
+   "peak_impact": 134.1045462165785,
+   "target_ratio": 0.28285230231672376,
+   "variance": 5.624915067542899,
+   "volatility": 5.624915067542899
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

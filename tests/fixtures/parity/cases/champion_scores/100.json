@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Khazix"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.007972563287163028,
+   "coverage": 0.5259991095734748,
+   "peak_impact": 109.60378867260607,
+   "target_ratio": 0.23191158667122058,
+   "variance": 2.6769528455284552,
+   "volatility": 2.6769528455284552
+  },
+  "jungle": {
+   "avg_delta2": -0.007972563287163028,
+   "coverage": 0.5259991095734748,
+   "peak_impact": 109.60378867260607,
+   "target_ratio": 0.23191158667122058,
+   "variance": 2.6769528455284552,
+   "volatility": 2.6769528455284552
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

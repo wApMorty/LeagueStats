@@ -1,0 +1,32 @@
+{
+ "input": {
+  "allies": [
+   "Xayah",
+   "Sett",
+   "Lux",
+   "Irelia"
+  ],
+  "banned": [
+   "Ashe",
+   "Ekko"
+  ],
+  "champion": "Warwick",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.0038682035582538834,
+  "avg_winrate": 53.98394306482695,
+  "final_score": 0.11379360255907495,
+  "score_against_team": 0.007731521807519126,
+  "synergy_bonus": 0.4549637363319224
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

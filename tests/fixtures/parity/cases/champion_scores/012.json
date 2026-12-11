@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Ryze"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.07043213371366217,
+   "coverage": 0.5094948245790301,
+   "peak_impact": 208.24122259675093,
+   "target_ratio": 0.19947630061858812,
+   "variance": 4.6172076964496505,
+   "volatility": 4.6172076964496505
+  },
+  "middle": {
+   "avg_delta2": -0.06582134067400443,
+   "coverage": 0.40813117656075526,
+   "peak_impact": 126.22560134567716,
+   "target_ratio": 0.23489907558533923,
+   "variance": 5.2064546428571425,
+   "volatility": 5.2064546428571425
+  },
+  "top": {
+   "avg_delta2": -0.033956152253966775,
+   "coverage": 0.46377875843322386,
+   "peak_impact": 144.02576231109063,
+   "target_ratio": 0.38851287184270483,
+   "variance": 13.0636849378882,
+   "volatility": 13.0636849378882
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Irelia"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.06080756721684692,
+   "coverage": 0.45539592846257737,
+   "peak_impact": 198.38022877178378,
+   "target_ratio": 0.22250687702405303,
+   "variance": 3.232566075901788,
+   "volatility": 3.232566075901788
+  },
+  "middle": {
+   "avg_delta2": -0.01506331786140678,
+   "coverage": 0.49190554190761804,
+   "peak_impact": 112.47075695845331,
+   "target_ratio": 0.2481911985770657,
+   "variance": 4.803994819359237,
+   "volatility": 4.803994819359237
+  },
+  "top": {
+   "avg_delta2": -0.07010618435852117,
+   "coverage": 0.549958103401044,
+   "peak_impact": 109.14322258754592,
+   "target_ratio": 0.21653681625656668,
+   "variance": 4.034556307047733,
+   "volatility": 4.034556307047733
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

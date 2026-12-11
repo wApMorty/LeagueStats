@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Malphite"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.11379784618442679,
+   "coverage": 0.5690189670893139,
+   "peak_impact": 449.5526292152006,
+   "target_ratio": 0.2412504079699432,
+   "variance": 3.764760770072791,
+   "volatility": 3.764760770072791
+  },
+  "jungle": {
+   "avg_delta2": 0.1108897193923944,
+   "coverage": 0.5468235464422726,
+   "peak_impact": 149.12799664258964,
+   "target_ratio": 0.42121698814108044,
+   "variance": 9.933571907829155,
+   "volatility": 9.933571907829155
+  },
+  "middle": {
+   "avg_delta2": 0.4397093502353547,
+   "coverage": 0.6109822552720444,
+   "peak_impact": 219.92187660285907,
+   "target_ratio": 0.43855262730851347,
+   "variance": 12.1047162189441,
+   "volatility": 12.1047162189441
+  },
+  "top": {
+   "avg_delta2": 0.11322861660772954,
+   "coverage": 0.5654524737368788,
+   "peak_impact": 147.5120429822188,
+   "target_ratio": 0.23705887492469926,
+   "variance": 4.2398220113488225,
+   "volatility": 4.2398220113488225
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

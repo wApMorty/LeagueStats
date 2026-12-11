@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Kaisa"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.12896092574957954,
+   "coverage": 0.4600494482354451,
+   "peak_impact": 60.07082251400187,
+   "target_ratio": 0.17085008837696683,
+   "variance": 1.5312788002726654,
+   "volatility": 1.5312788002726654
+  },
+  "bottom": {
+   "avg_delta2": -0.12896092574957954,
+   "coverage": 0.4600494482354451,
+   "peak_impact": 60.07082251400187,
+   "target_ratio": 0.17085008837696683,
+   "variance": 1.5312788002726654,
+   "volatility": 1.5312788002726654
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

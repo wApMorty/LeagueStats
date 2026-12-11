@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Velkoz",
+   "Graves",
+   "Yone",
+   "Yorick"
+  ],
+  "banned": [
+   "DrMundo",
+   "Lux",
+   "Tryndamere"
+  ],
+  "champion": "Ezreal",
+  "enemy_lanes": {
+   "Caitlyn": "support",
+   "Milio": "top"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "bottom",
+  "team": [
+   "Milio",
+   "Caitlyn"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.2630727968852706,
+  "score_against_team": 0.0,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

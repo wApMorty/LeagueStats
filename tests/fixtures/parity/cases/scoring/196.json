@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Ashe",
+   "Chogath",
+   "Yasuo",
+   "Jax"
+  ],
+  "banned": [
+   "Hecarim"
+  ],
+  "champion": "Seraphine",
+  "enemy_lanes": {
+   "Leona": "jungle",
+   "Nunu": "jungle",
+   "Yunara": "top"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "support",
+  "team": [
+   "Nunu",
+   "Leona",
+   "Yunara"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.23319158108529098,
+  "avg_winrate": 51.84320131204428,
+  "final_score": 1.2998044640437119,
+  "score_against_team": -0.14431783642938623,
+  "synergy_bonus": 3.030592205264969
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "input": {
+  "allies": [
+   "Nasus",
+   "Lux",
+   "Diana",
+   "Yorick"
+  ],
+  "banned": [],
+  "champion": "Jinx",
+  "enemy_lanes": {
+   "Janna": "top",
+   "KSante": "bottom",
+   "Kassadin": "support",
+   "Trundle": "top",
+   "Xayah": "support"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "bottom",
+  "team": [
+   "Janna",
+   "Trundle",
+   "Xayah",
+   "KSante",
+   "Kassadin"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.002018457599898138,
+  "avg_winrate": 52.80254546865592,
+  "final_score": -0.1662490947143412,
+  "score_against_team": -0.2368320650564304,
+  "synergy_bonus": 0.047371121034959184
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Amumu"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.1287073525227717,
+   "coverage": 0.5148603601618656,
+   "peak_impact": 215.7682944643089,
+   "target_ratio": 0.28175124574214755,
+   "variance": 3.4070288130250317,
+   "volatility": 3.4070288130250317
+  },
+  "jungle": {
+   "avg_delta2": 0.14563689824582374,
+   "coverage": 0.5549445576590062,
+   "peak_impact": 110.88706001611371,
+   "target_ratio": 0.27437812258010785,
+   "variance": 4.156249866962306,
+   "volatility": 4.156249866962306
+  },
+  "support": {
+   "avg_delta2": 0.07853216310076937,
+   "coverage": 0.46538167697982374,
+   "peak_impact": 137.72595732746154,
+   "target_ratio": 0.3529025394934107,
+   "variance": 9.184459060559005,
+   "volatility": 9.184459060559005
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Shen"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.05223038031051286,
+   "coverage": 0.4848701903199273,
+   "peak_impact": 278.10772793356836,
+   "target_ratio": 0.23208667583212703,
+   "variance": 2.400141644410309,
+   "volatility": 2.400141644410309
+  },
+  "jungle": {
+   "avg_delta2": 0.017056120154391622,
+   "coverage": 0.5089529284562201,
+   "peak_impact": 139.0470983873869,
+   "target_ratio": 0.3153403476803977,
+   "variance": 15.144594470046084,
+   "volatility": 15.144594470046084
+  },
+  "support": {
+   "avg_delta2": -0.09250883707270287,
+   "coverage": 0.47385769173501,
+   "peak_impact": 152.02188485083457,
+   "target_ratio": 0.31303260013036505,
+   "variance": 11.754563773584906,
+   "volatility": 11.754563773584906
+  },
+  "top": {
+   "avg_delta2": 0.06821790095187198,
+   "coverage": 0.5010195197098867,
+   "peak_impact": 108.11513436225965,
+   "target_ratio": 0.2766160213342161,
+   "variance": 2.8775756319290466,
+   "volatility": 2.8775756319290466
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "input": {
+  "allies": [
+   "Yunara",
+   "Alistar",
+   "Nasus",
+   "Shen"
+  ],
+  "banned": [
+   "Fiora",
+   "Zed"
+  ],
+  "champion": "Kayn",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.5090167910438786,
+  "score_against_team": 0.0,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

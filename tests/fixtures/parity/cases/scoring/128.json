@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Zyra",
+   "Caitlyn",
+   "Vi",
+   "Malphite"
+  ],
+  "banned": [],
+  "champion": "Akali",
+  "enemy_lanes": {
+   "Talon": "bottom",
+   "Zeri": "support"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "middle",
+  "team": [
+   "Zeri",
+   "Talon"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": -0.027767906973470095,
+  "score_against_team": 0.0,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

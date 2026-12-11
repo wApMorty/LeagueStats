@@ -1,0 +1,45 @@
+{
+ "input": {
+  "allies": [
+   "Thresh",
+   "Qiyana",
+   "Annie",
+   "Irelia"
+  ],
+  "banned": [
+   "Soraka",
+   "Malphite",
+   "Ekko"
+  ],
+  "champion": "Brand",
+  "enemy_lanes": {
+   "Aatrox": "top",
+   "TahmKench": "support",
+   "Vladimir": "top",
+   "Yuumi": "bottom",
+   "Zeri": "bottom"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "bottom",
+  "team": [
+   "TahmKench",
+   "Zeri",
+   "Aatrox",
+   "Vladimir",
+   "Yuumi"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.04372489831382374,
+  "avg_winrate": 51.60741360606021,
+  "final_score": -2.5998680694288443,
+  "score_against_team": -2.8562267725387223,
+  "synergy_bonus": 0.1720528208791126
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

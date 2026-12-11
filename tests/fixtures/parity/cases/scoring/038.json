@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Qiyana",
+   "Viktor",
+   "Alistar",
+   "Yorick"
+  ],
+  "banned": [
+   "TwistedFate",
+   "Maokai"
+  ],
+  "champion": "Syndra",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "bottom",
+  "player_lane": "middle",
+  "team": [
+   "Lucian",
+   "Jayce",
+   "Annie",
+   "Camille",
+   "Malphite"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.15434274264270506,
+  "avg_winrate": 52.015303564078486,
+  "final_score": 0.10540052814633416,
+  "score_against_team": -0.25431780681237637,
+  "synergy_bonus": 0.4100989671428907
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "input": {
+  "ci": [
+   0.9,
+   200
+  ],
+  "rows": [
+   [
+    0.6,
+    1
+   ],
+   [
+    0.7,
+    1
+   ]
+  ],
+  "seed": 0,
+  "set": "sans perdant"
+ },
+ "output": {
+  "auc": 0.5,
+  "brier": 0.12500000000000003,
+  "buckets": [
+   {
+    "hi": 10,
+    "lo": 0,
+    "n": 0,
+    "observed": null,
+    "predicted": null
+   },
+   {
+    "hi": 20,
+    "lo": 10,
+    "n": 0,
+    "observed": null,
+    "predicted": null
+   },
+   {
+    "hi": 30,
+    "lo": 20,
+    "n": 0,
+    "observed": null,
+    "predicted": null
+   },
+   {
+    "hi": 40,
+    "lo": 30,
+    "n": 0,
+    "observed": null,
+    "predicted": null
+   },
+   {
+    "hi": 50,
+    "lo": 40,
+    "n": 0,
+    "observed": null,
+    "predicted": null
+   },
+   {
+    "hi": 60,
+    "lo": 50,
+    "n": 0,
+    "observed": null,
+    "predicted": null
+   },
+   {
+    "hi": 70,
+    "lo": 60,
+    "n": 1,
+    "observed": 1.0,
+    "predicted": 0.6
+   },
+   {
+    "hi": 80,
+    "lo": 70,
+    "n": 1,
+    "observed": 1.0,
+    "predicted": 0.7
+   },
+   {
+    "hi": 90,
+    "lo": 80,
+    "n": 0,
+    "observed": null,
+    "predicted": null
+   },
+   {
+    "hi": 100,
+    "lo": 90,
+    "n": 0,
+    "observed": null,
+    "predicted": null
+   }
+  ],
+  "scale_interval": [
+   33.55579424286334,
+   67.2353041996818
+  ],
+  "suggest_scale": 64.00185278555922
+ },
+ "probe": "calibration",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

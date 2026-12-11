@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Kled"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.027215365539079855,
+   "coverage": 0.48252955062681135,
+   "peak_impact": 237.51976700066388,
+   "target_ratio": 0.2871709466800835,
+   "variance": 4.596240692568071,
+   "volatility": 4.596240692568071
+  },
+  "middle": {
+   "avg_delta2": -0.2930420737991119,
+   "coverage": 0.4666188703454322,
+   "peak_impact": 109.56815754485467,
+   "target_ratio": 0.3358534332204048,
+   "variance": 25.42083080673759,
+   "volatility": 25.42083080673759
+  },
+  "top": {
+   "avg_delta2": 0.005328913797603838,
+   "coverage": 0.49608459582794406,
+   "peak_impact": 133.5102778692216,
+   "target_ratio": 0.31176345688550505,
+   "variance": 4.7646702719078995,
+   "volatility": 4.7646702719078995
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

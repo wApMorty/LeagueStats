@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Seraphine",
+   "Yunara",
+   "Lillia",
+   "Aurora"
+  ],
+  "banned": [],
+  "champion": "Yasuo",
+  "enemy_lanes": {
+   "Nautilus": "bottom",
+   "Zoe": "top"
+  },
+  "gate": true,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "top",
+  "team": [
+   "Zoe",
+   "Nautilus"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.12257937682757257,
+  "score_against_team": 0.0,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

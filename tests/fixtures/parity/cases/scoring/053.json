@@ -1,0 +1,33 @@
+{
+ "input": {
+  "allies": [
+   "Smolder",
+   "Khazix",
+   "Rakan",
+   "Viktor"
+  ],
+  "banned": [],
+  "champion": "Olaf",
+  "enemy_lanes": {
+   "Warwick": "middle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "jungle",
+  "player_lane": "top",
+  "team": [
+   "Warwick"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.14448020141224138,
+  "avg_winrate": 51.327569922711604,
+  "final_score": -0.6235998223906232,
+  "score_against_team": -0.33331028859297507,
+  "synergy_bonus": 0.21989905643991942
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

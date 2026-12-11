@@ -1,0 +1,18 @@
+{
+ "input": {
+  "db_meta": {
+   "shrink_k_matchup": "1552.0",
+   "shrink_k_synergy": "5854.9"
+  },
+  "part": "stored"
+ },
+ "output": {
+  "matchups": 1552.0,
+  "measured": true,
+  "synergies": 5854.9
+ },
+ "probe": "shrink",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Janna"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.02586476599981408,
+   "coverage": 0.49352297722880495,
+   "peak_impact": 75.64634632408067,
+   "target_ratio": 0.21488122825774875,
+   "variance": 2.4570367370797386,
+   "volatility": 2.4570367370797386
+  },
+  "support": {
+   "avg_delta2": 0.02586476599981408,
+   "coverage": 0.49352297722880495,
+   "peak_impact": 75.64634632408067,
+   "target_ratio": 0.21488122825774875,
+   "variance": 2.4570367370797386,
+   "volatility": 2.4570367370797386
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

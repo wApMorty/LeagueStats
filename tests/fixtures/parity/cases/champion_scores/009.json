@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Kayle"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.005126410645907858,
+   "coverage": 0.5209427091841954,
+   "peak_impact": 248.20693029949177,
+   "target_ratio": 0.204511774135352,
+   "variance": 3.6748673201374302,
+   "volatility": 3.6748673201374302
+  },
+  "middle": {
+   "avg_delta2": -0.000368811948620428,
+   "coverage": 0.4953173602223502,
+   "peak_impact": 134.20594268446405,
+   "target_ratio": 0.3762496347462955,
+   "variance": 11.749165553283344,
+   "volatility": 11.749165553283344
+  },
+  "top": {
+   "avg_delta2": 0.051817814011760034,
+   "coverage": 0.48334094314613146,
+   "peak_impact": 153.62445375062208,
+   "target_ratio": 0.23063210149614805,
+   "variance": 3.6474964553510567,
+   "volatility": 3.6474964553510567
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Mordekaiser"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.002016848674479429,
+   "coverage": 0.5164247118933829,
+   "peak_impact": 191.168112781177,
+   "target_ratio": 0.18602842301978373,
+   "variance": 3.7839406435463707,
+   "volatility": 3.7839406435463707
+  },
+  "jungle": {
+   "avg_delta2": -0.05206250281780657,
+   "coverage": 0.5169563002546187,
+   "peak_impact": 156.42961902776176,
+   "target_ratio": 0.3716469124995221,
+   "variance": 17.71192135662898,
+   "volatility": 17.71192135662898
+  },
+  "top": {
+   "avg_delta2": 0.04768837456614458,
+   "coverage": 0.5113975576544622,
+   "peak_impact": 96.5757645848158,
+   "target_ratio": 0.19091157742239737,
+   "variance": 2.928843868817693,
+   "volatility": 2.928843868817693
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

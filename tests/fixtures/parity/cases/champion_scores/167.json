@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "KSante"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.081172363215209,
+   "coverage": 0.4804493178863398,
+   "peak_impact": 76.31637042934062,
+   "target_ratio": 0.14594423714558338,
+   "variance": 2.5482802755933913,
+   "volatility": 2.5482802755933913
+  },
+  "top": {
+   "avg_delta2": -0.081172363215209,
+   "coverage": 0.4804493178863398,
+   "peak_impact": 76.31637042934062,
+   "target_ratio": 0.14594423714558338,
+   "variance": 2.5482802755933913,
+   "volatility": 2.5482802755933913
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Mel"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.09380940115119633,
+   "coverage": 0.48129185411027353,
+   "peak_impact": 396.8213757984006,
+   "target_ratio": 0.2872791155328502,
+   "variance": 3.698279419209877,
+   "volatility": 3.698279419209877
+  },
+  "bottom": {
+   "avg_delta2": 0.07483175017528947,
+   "coverage": 0.4717297208277637,
+   "peak_impact": 155.46351427464535,
+   "target_ratio": 0.33651931162993753,
+   "variance": 8.13883722848277,
+   "volatility": 8.13883722848277
+  },
+  "middle": {
+   "avg_delta2": 0.10851702166489015,
+   "coverage": 0.49275250892178957,
+   "peak_impact": 167.58732550308724,
+   "target_ratio": 0.27587933401320974,
+   "variance": 5.148618382185867,
+   "volatility": 5.148618382185867
+  },
+  "support": {
+   "avg_delta2": 0.2249019501696166,
+   "coverage": 0.5348515498785681,
+   "peak_impact": 149.39126238452113,
+   "target_ratio": 0.36344415718325424,
+   "variance": 10.965547834451902,
+   "volatility": 10.965547834451902
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

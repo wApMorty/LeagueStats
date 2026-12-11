@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Xerath"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.2096897202878897,
+   "coverage": 0.45065803439602803,
+   "peak_impact": 430.9479755361652,
+   "target_ratio": 0.21456603840460112,
+   "variance": 4.174763876106425,
+   "volatility": 4.174763876106425
+  },
+  "bottom": {
+   "avg_delta2": -0.27198231496186204,
+   "coverage": 0.45703127397943216,
+   "peak_impact": 139.60195547982536,
+   "target_ratio": 0.27389435177091137,
+   "variance": 15.571545318733554,
+   "volatility": 15.571545318733554
+  },
+  "middle": {
+   "avg_delta2": -0.11438891996006642,
+   "coverage": 0.47129568441721803,
+   "peak_impact": 131.02791019191088,
+   "target_ratio": 0.2223793375373351,
+   "variance": 4.530804002760524,
+   "volatility": 4.530804002760524
+  },
+  "support": {
+   "avg_delta2": -0.19139440465419366,
+   "coverage": 0.46392478867706083,
+   "peak_impact": 179.2948853568035,
+   "target_ratio": 0.2867028748844248,
+   "variance": 6.021890216194969,
+   "volatility": 6.021890216194969
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

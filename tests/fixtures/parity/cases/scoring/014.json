@@ -1,0 +1,31 @@
+{
+ "input": {
+  "allies": [
+   "Diana",
+   "Ambessa",
+   "Seraphine",
+   "Kennen"
+  ],
+  "banned": [],
+  "champion": "Jhin",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "bottom",
+  "team": [
+   "Mordekaiser"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.15527681044033892,
+  "avg_winrate": 51.73644417403467,
+  "final_score": -1.0904620097374922,
+  "score_against_team": -0.9485627182204637,
+  "synergy_bonus": -0.09523442383693195
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

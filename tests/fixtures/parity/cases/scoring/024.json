@@ -1,0 +1,38 @@
+{
+ "input": {
+  "allies": [
+   "Briar",
+   "Samira",
+   "Anivia",
+   "DrMundo"
+  ],
+  "banned": [
+   "Gnar",
+   "Twitch"
+  ],
+  "champion": "Swain",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "support",
+  "team": [
+   "Sivir",
+   "Thresh",
+   "Qiyana",
+   "Fiddlesticks",
+   "Aurora"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.10570524681933627,
+  "avg_winrate": 52.42073903555221,
+  "final_score": -4.057063923367067,
+  "score_against_team": -1.814802427331369,
+  "synergy_bonus": -0.9486242922807102
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Gwen"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.03482629660990841,
+   "coverage": 0.5324671674284118,
+   "peak_impact": 391.33863119124953,
+   "target_ratio": 0.22086747736880114,
+   "variance": 3.91216277479418,
+   "volatility": 3.91216277479418
+  },
+  "jungle": {
+   "avg_delta2": 0.03805292429329335,
+   "coverage": 0.5262489273186725,
+   "peak_impact": 169.63011238846036,
+   "target_ratio": 0.3361637220615617,
+   "variance": 9.36613853596203,
+   "volatility": 9.36613853596203
+  },
+  "middle": {
+   "avg_delta2": -0.0038607322905214723,
+   "coverage": 0.4784089569701701,
+   "peak_impact": 114.94592361233805,
+   "target_ratio": 0.335316217587851,
+   "variance": 13.444617812241521,
+   "volatility": 13.444617812241521
+  },
+  "top": {
+   "avg_delta2": 0.1114537271614849,
+   "coverage": 0.4913911807688603,
+   "peak_impact": 158.15538145244705,
+   "target_ratio": 0.30104000839103734,
+   "variance": 4.599321533406353,
+   "volatility": 4.599321533406353
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

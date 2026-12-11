@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Talon"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.0019510824061630915,
+   "coverage": 0.41404357139041,
+   "peak_impact": 138.4152390512485,
+   "target_ratio": 0.1824662959873249,
+   "variance": 1.8187987423588987,
+   "volatility": 1.8187987423588987
+  },
+  "jungle": {
+   "avg_delta2": 0.02797443936399925,
+   "coverage": 0.5026406993758302,
+   "peak_impact": 76.1987949821096,
+   "target_ratio": 0.18771800952937134,
+   "variance": 2.1627771771659434,
+   "volatility": 2.1627771771659434
+  },
+  "middle": {
+   "avg_delta2": -0.07460856202502572,
+   "coverage": 0.4380596547782438,
+   "peak_impact": 114.48869087460679,
+   "target_ratio": 0.24690796025395056,
+   "variance": 4.50262306294024,
+   "volatility": 4.50262306294024
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

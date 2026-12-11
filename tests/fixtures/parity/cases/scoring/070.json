@@ -1,0 +1,31 @@
+{
+ "input": {
+  "allies": [
+   "Zeri",
+   "Blitzcrank",
+   "Yasuo",
+   "Malphite"
+  ],
+  "banned": [
+   "Karma"
+  ],
+  "champion": "XinZhao",
+  "enemy_lanes": {},
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "jungle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.03814849767207241,
+  "score_against_team": 0.0,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

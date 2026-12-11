@@ -1,0 +1,35 @@
+{
+ "input": {
+  "allies": [
+   "Zed",
+   "Kayn",
+   "Syndra",
+   "Nautilus"
+  ],
+  "banned": [
+   "Udyr",
+   "Akshan",
+   "Graves"
+  ],
+  "champion": "Ambessa",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Yone"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.08720122274653251,
+  "avg_winrate": 49.31599868703968,
+  "final_score": 0.8384653042243089,
+  "score_against_team": 0.8558137636836993,
+  "synergy_bonus": -0.01164326138214127
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

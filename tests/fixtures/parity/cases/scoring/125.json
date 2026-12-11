@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Brand",
+   "Shyvana",
+   "Nami",
+   "Olaf"
+  ],
+  "banned": [],
+  "champion": "Syndra",
+  "enemy_lanes": {
+   "Nautilus": "jungle",
+   "Sivir": "bottom",
+   "Volibear": "support",
+   "Warwick": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "middle",
+  "team": [
+   "Warwick",
+   "Sivir",
+   "Volibear",
+   "Nautilus"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.151018192039198,
+  "score_against_team": 0.7785370725964746,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

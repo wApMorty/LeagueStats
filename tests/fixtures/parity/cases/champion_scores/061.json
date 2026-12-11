@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Rumble"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.17940838627534691,
+   "coverage": 0.47819910595859977,
+   "peak_impact": 233.3584147905391,
+   "target_ratio": 0.18509776761153857,
+   "variance": 4.087420387625104,
+   "volatility": 4.087420387625104
+  },
+  "jungle": {
+   "avg_delta2": 0.24452823667545331,
+   "coverage": 0.47043610238942035,
+   "peak_impact": 113.24069721054144,
+   "target_ratio": 0.40563947355533553,
+   "variance": 12.704028370221328,
+   "volatility": 12.704028370221328
+  },
+  "middle": {
+   "avg_delta2": -0.48573147703502756,
+   "coverage": 0.42991449202343285,
+   "peak_impact": 127.98091065212174,
+   "target_ratio": 0.3554536793106583,
+   "variance": 27.1443526458616,
+   "volatility": 27.1443526458616
+  },
+  "top": {
+   "avg_delta2": -0.22222707823505372,
+   "coverage": 0.4542365629236846,
+   "peak_impact": 78.62630847598437,
+   "target_ratio": 0.1633424592449002,
+   "variance": 4.662471308203991,
+   "volatility": 4.662471308203991
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

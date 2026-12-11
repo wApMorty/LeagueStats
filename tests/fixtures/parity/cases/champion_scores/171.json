@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Hwei"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.01512825852839221,
+   "coverage": 0.5281433492782749,
+   "peak_impact": 307.49533458389135,
+   "target_ratio": 0.24086246920206406,
+   "variance": 3.4846919781692893,
+   "volatility": 3.4846919781692893
+  },
+  "bottom": {
+   "avg_delta2": 0.010047602720449716,
+   "coverage": 0.5047177719043016,
+   "peak_impact": 139.8179453503678,
+   "target_ratio": 0.3553407302071107,
+   "variance": 9.797182476013868,
+   "volatility": 9.797182476013868
+  },
+  "middle": {
+   "avg_delta2": 0.03382412292602224,
+   "coverage": 0.50454733355405,
+   "peak_impact": 125.61603789630709,
+   "target_ratio": 0.255802381833857,
+   "variance": 3.953772551951537,
+   "volatility": 3.953772551951537
+  },
+  "support": {
+   "avg_delta2": -0.08869592145166118,
+   "coverage": 0.4507023539446208,
+   "peak_impact": 166.7783649463481,
+   "target_ratio": 0.2986130828599416,
+   "variance": 12.466898190993788,
+   "volatility": 12.466898190993788
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Ahri"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.020942795584812143,
+   "coverage": 0.40349379303622046,
+   "peak_impact": 65.72996873241053,
+   "target_ratio": 0.17768739037585254,
+   "variance": 1.4579701863354038,
+   "volatility": 1.4579701863354038
+  },
+  "middle": {
+   "avg_delta2": -0.020942795584812143,
+   "coverage": 0.40349379303622046,
+   "peak_impact": 65.72996873241053,
+   "target_ratio": 0.17768739037585254,
+   "variance": 1.4579701863354038,
+   "volatility": 1.4579701863354038
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

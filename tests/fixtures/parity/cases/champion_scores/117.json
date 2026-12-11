@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Taliyah"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.05095610431293975,
+   "coverage": 0.47663975389462826,
+   "peak_impact": 306.38385431603615,
+   "target_ratio": 0.20166206180929952,
+   "variance": 2.988666433236555,
+   "volatility": 2.988666433236555
+  },
+  "bottom": {
+   "avg_delta2": -0.16907242158302246,
+   "coverage": 0.4866156901599148,
+   "peak_impact": 145.99856041026112,
+   "target_ratio": 0.38205974518547803,
+   "variance": 11.701354310344827,
+   "volatility": 11.701354310344827
+  },
+  "jungle": {
+   "avg_delta2": -0.06001176738669112,
+   "coverage": 0.49300748563300134,
+   "peak_impact": 129.5481281427655,
+   "target_ratio": 0.2190696297329314,
+   "variance": 4.469752391383716,
+   "volatility": 4.469752391383716
+  },
+  "middle": {
+   "avg_delta2": -0.08302717769698896,
+   "coverage": 0.46989386277555917,
+   "peak_impact": 115.79154163906136,
+   "target_ratio": 0.2849324256468311,
+   "variance": 4.245081730695499,
+   "volatility": 4.245081730695499
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

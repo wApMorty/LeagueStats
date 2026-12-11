@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Smolder"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.17514319474954798,
+   "coverage": 0.4972119653726161,
+   "peak_impact": 315.72891431633843,
+   "target_ratio": 0.2659321696382698,
+   "variance": 3.518802974578917,
+   "volatility": 3.518802974578917
+  },
+  "bottom": {
+   "avg_delta2": 0.04883192099360693,
+   "coverage": 0.465918298675022,
+   "peak_impact": 112.60977286869871,
+   "target_ratio": 0.222077464566994,
+   "variance": 2.9942656142450996,
+   "volatility": 2.9942656142450996
+  },
+  "middle": {
+   "avg_delta2": 0.7172391284774287,
+   "coverage": 0.5857055475896802,
+   "peak_impact": 261.9279409770406,
+   "target_ratio": 0.4380882710118861,
+   "variance": 13.461900261309816,
+   "volatility": 13.461900261309816
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Taric"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.14780469036424915,
+   "coverage": 0.46000305943438824,
+   "peak_impact": 175.3431229211762,
+   "target_ratio": 0.34903940830268776,
+   "variance": 6.672356134065759,
+   "volatility": 6.672356134065759
+  },
+  "support": {
+   "avg_delta2": 0.14780469036424915,
+   "coverage": 0.46000305943438824,
+   "peak_impact": 175.3431229211762,
+   "target_ratio": 0.34903940830268776,
+   "variance": 6.672356134065759,
+   "volatility": 6.672356134065759
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

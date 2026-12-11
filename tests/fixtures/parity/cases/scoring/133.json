@@ -1,0 +1,41 @@
+{
+ "input": {
+  "allies": [
+   "Janna",
+   "Jhin",
+   "Akali",
+   "Yorick"
+  ],
+  "banned": [
+   "Galio",
+   "Nautilus",
+   "Malzahar"
+  ],
+  "champion": "LeeSin",
+  "enemy_lanes": {
+   "Jinx": "middle",
+   "Thresh": "bottom",
+   "Yasuo": "bottom"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "jungle",
+  "team": [
+   "Jinx",
+   "Thresh",
+   "Yasuo"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.08151079973697621,
+  "avg_winrate": 49.89093870321607,
+  "final_score": -0.7271440425175779,
+  "score_against_team": -0.5752636958847424,
+  "synergy_bonus": -0.10193311854552725
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

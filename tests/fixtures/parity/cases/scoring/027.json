@@ -1,0 +1,34 @@
+{
+ "input": {
+  "allies": [
+   "Warwick",
+   "Rakan",
+   "Kaisa",
+   "Ahri"
+  ],
+  "banned": [
+   "Ornn",
+   "Rammus"
+  ],
+  "champion": "Ambessa",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": null,
+  "player_lane": "top",
+  "team": [
+   "Elise"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.08720122274653251,
+  "avg_winrate": 49.31599868703968,
+  "final_score": 0.23963952963793883,
+  "score_against_team": -0.25436801492005334,
+  "synergy_bonus": 0.33154868762281353
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

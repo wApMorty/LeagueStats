@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Volibear"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.04629269505471011,
+   "coverage": 0.5090045710913962,
+   "peak_impact": 208.62097726151774,
+   "target_ratio": 0.2677909761823617,
+   "variance": 3.3073339479187687,
+   "volatility": 3.3073339479187687
+  },
+  "jungle": {
+   "avg_delta2": 0.09713458521515725,
+   "coverage": 0.517179403339665,
+   "peak_impact": 134.68777419722068,
+   "target_ratio": 0.3142395532290569,
+   "variance": 6.771418274165954,
+   "volatility": 6.771418274165954
+  },
+  "top": {
+   "avg_delta2": 0.02251576985975312,
+   "coverage": 0.46593191156348907,
+   "peak_impact": 129.2732034356279,
+   "target_ratio": 0.29292895296131155,
+   "variance": 3.5147081211180122,
+   "volatility": 3.5147081211180122
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

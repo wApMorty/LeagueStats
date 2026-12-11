@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Jhin",
+   "Akali",
+   "Chogath",
+   "Yorick"
+  ],
+  "banned": [
+   "Taliyah",
+   "LeeSin",
+   "TahmKench"
+  ],
+  "champion": "Karma",
+  "enemy_lanes": null,
+  "gate": false,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "support",
+  "team": [
+   "Qiyana",
+   "Kaisa",
+   "Taliyah",
+   "Braum",
+   "Sett"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 1.079241189741738,
+  "score_against_team": 0.0,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

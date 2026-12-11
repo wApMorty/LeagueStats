@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Senna"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.02000447236676766,
+   "coverage": 0.4900359892621041,
+   "peak_impact": 181.37566739052806,
+   "target_ratio": 0.2071887419903103,
+   "variance": 3.2887321040827104,
+   "volatility": 3.2887321040827104
+  },
+  "bottom": {
+   "avg_delta2": -0.06801349386863108,
+   "coverage": 0.48170374699318286,
+   "peak_impact": 112.55526879559717,
+   "target_ratio": 0.29560290945436757,
+   "variance": 11.93513894431344,
+   "volatility": 11.93513894431344
+  },
+  "support": {
+   "avg_delta2": -0.00799786514521836,
+   "coverage": 0.4844765174095281,
+   "peak_impact": 86.28425752739986,
+   "target_ratio": 0.211691249658055,
+   "variance": 2.3764767757800533,
+   "volatility": 2.3764767757800533
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

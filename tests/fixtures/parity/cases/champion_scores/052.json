@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Maokai"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.027418008769353425,
+   "coverage": 0.5752396074775534,
+   "peak_impact": 270.5134510222716,
+   "target_ratio": 0.2185631837797175,
+   "variance": 3.5840296157877245,
+   "volatility": 3.5840296157877245
+  },
+  "jungle": {
+   "avg_delta2": 0.02463647480432819,
+   "coverage": 0.4917980575008342,
+   "peak_impact": 150.75033415143838,
+   "target_ratio": 0.32725283725276316,
+   "variance": 10.607341691588068,
+   "volatility": 10.607341691588068
+  },
+  "support": {
+   "avg_delta2": 0.09369513005269973,
+   "coverage": 0.5692172098214714,
+   "peak_impact": 130.70346936219056,
+   "target_ratio": 0.29270997122951603,
+   "variance": 5.11660406814744,
+   "volatility": 5.11660406814744
+  },
+  "top": {
+   "avg_delta2": -0.08297069180850951,
+   "coverage": 0.5255297586440935,
+   "peak_impact": 129.6408467797425,
+   "target_ratio": 0.3341765144915322,
+   "variance": 12.30870047508604,
+   "volatility": 12.30870047508604
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

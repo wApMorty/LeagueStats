@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Vladimir"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.020032737948863746,
+   "coverage": 0.5193992350094297,
+   "peak_impact": 283.3952024779376,
+   "target_ratio": 0.1986499678152789,
+   "variance": 3.3702201595156294,
+   "volatility": 3.3702201595156294
+  },
+  "bottom": {
+   "avg_delta2": 0.05668640660561463,
+   "coverage": 0.5246764554328242,
+   "peak_impact": 129.73023939836145,
+   "target_ratio": 0.34152190343853656,
+   "variance": 16.30929691570881,
+   "volatility": 16.30929691570881
+  },
+  "middle": {
+   "avg_delta2": 0.075696758058471,
+   "coverage": 0.5599247976443075,
+   "peak_impact": 126.67046682554466,
+   "target_ratio": 0.25131629312873616,
+   "variance": 3.7490628720745285,
+   "volatility": 3.7490628720745285
+  },
+  "top": {
+   "avg_delta2": -0.05605947030863677,
+   "coverage": 0.4498265835716169,
+   "peak_impact": 102.23597886214046,
+   "target_ratio": 0.2640574717318754,
+   "variance": 7.032987152245345,
+   "volatility": 7.032987152245345
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

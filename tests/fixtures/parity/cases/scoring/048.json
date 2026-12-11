@@ -1,0 +1,29 @@
+{
+ "input": {
+  "allies": [
+   "Zoe",
+   "Graves",
+   "Olaf",
+   "Kaisa"
+  ],
+  "banned": [],
+  "champion": "Leona",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "support",
+  "player_lane": "support",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": 0.09019424894413909,
+  "avg_winrate": 53.39595859159945,
+  "final_score": -0.013814149226832037,
+  "score_against_team": 0.06133205852092427,
+  "synergy_bonus": -0.05043369647500424
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

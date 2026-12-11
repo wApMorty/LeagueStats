@@ -1,0 +1,43 @@
+{
+ "input": {
+  "champion": "Anivia"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.09821287143907524,
+   "coverage": 0.4734164272139342,
+   "peak_impact": 268.44176175760896,
+   "target_ratio": 0.1951509770370709,
+   "variance": 3.6000267704206905,
+   "volatility": 3.6000267704206905
+  },
+  "middle": {
+   "avg_delta2": -0.07322930115341592,
+   "coverage": 0.5418130908496306,
+   "peak_impact": 94.26637468405455,
+   "target_ratio": 0.18998436713293115,
+   "variance": 4.220126871118013,
+   "volatility": 4.220126871118013
+  },
+  "support": {
+   "avg_delta2": -0.4072950993290913,
+   "coverage": 0.37113217966802076,
+   "peak_impact": 115.0491922170251,
+   "target_ratio": 0.24083513461616282,
+   "variance": 11.216976891984864,
+   "volatility": 11.216976891984864
+  },
+  "top": {
+   "avg_delta2": -0.015224991597323179,
+   "coverage": 0.5031215189257836,
+   "peak_impact": 133.48485901756442,
+   "target_ratio": 0.29761815598163205,
+   "variance": 12.816882000730194,
+   "volatility": 12.816882000730194
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

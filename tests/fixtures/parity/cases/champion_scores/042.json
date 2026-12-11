@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Karma"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.04080699386684856,
+   "coverage": 0.4633108013776911,
+   "peak_impact": 94.28672930717944,
+   "target_ratio": 0.22188421891562565,
+   "variance": 2.171828327617181,
+   "volatility": 2.171828327617181
+  },
+  "support": {
+   "avg_delta2": -0.04080699386684856,
+   "coverage": 0.4633108013776911,
+   "peak_impact": 94.28672930717944,
+   "target_ratio": 0.22188421891562565,
+   "variance": 2.171828327617181,
+   "volatility": 2.171828327617181
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "input": {
+  "allies": [
+   "Elise",
+   "Ambessa",
+   "Twitch",
+   "Sona"
+  ],
+  "banned": [],
+  "champion": "Nasus",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "middle",
+  "team": []
+ },
+ "output": {
+  "avg_delta2": -0.024895782715875083,
+  "avg_winrate": 52.135410024824886,
+  "final_score": 0.4238153664367494,
+  "score_against_team": -0.016929131599885405,
+  "synergy_bonus": 0.3008677243984589
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

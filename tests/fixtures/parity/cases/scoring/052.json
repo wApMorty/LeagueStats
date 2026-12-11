@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   "JarvanIV",
+   "Vayne",
+   "Lissandra",
+   "Blitzcrank"
+  ],
+  "banned": [
+   "Smolder",
+   "Yorick"
+  ],
+  "champion": "Riven",
+  "enemy_lanes": null,
+  "gate": true,
+  "kind": "score",
+  "lane": "top",
+  "player_lane": "top",
+  "team": [
+   "Milio",
+   "Kalista",
+   "Zed"
+  ]
+ },
+ "output": {
+  "avg_delta2": -0.04998495721642239,
+  "avg_winrate": 51.27278353429336,
+  "final_score": 6.305858413477097,
+  "score_against_team": 6.593616795000424,
+  "synergy_bonus": -0.1118957585375802
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

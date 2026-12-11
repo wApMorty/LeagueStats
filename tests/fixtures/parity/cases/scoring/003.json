@@ -1,0 +1,39 @@
+{
+ "input": {
+  "allies": [
+   "Kaisa",
+   "Hecarim",
+   "Yasuo",
+   "Olaf"
+  ],
+  "banned": [],
+  "champion": "Nautilus",
+  "enemy_lanes": {
+   "Evelynn": "middle",
+   "Jhin": "support",
+   "Warwick": "support",
+   "Xerath": "jungle"
+  },
+  "gate": false,
+  "kind": "score",
+  "lane": "middle",
+  "player_lane": "support",
+  "team": [
+   "Evelynn",
+   "Jhin",
+   "Xerath",
+   "Warwick"
+  ]
+ },
+ "output": {
+  "avg_delta2": 0.0,
+  "avg_winrate": 0.0,
+  "final_score": 0.9383786162650914,
+  "score_against_team": 0.6459640575817605,
+  "synergy_bonus": 0.0
+ },
+ "probe": "scoring",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

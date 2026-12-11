@@ -1,0 +1,27 @@
+{
+ "input": {
+  "champion": "Renekton"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": -0.03736421335220552,
+   "coverage": 0.5483543017684294,
+   "peak_impact": 81.81364357307407,
+   "target_ratio": 0.17659792454153894,
+   "variance": 2.6838573623836663,
+   "volatility": 2.6838573623836663
+  },
+  "top": {
+   "avg_delta2": -0.03736421335220552,
+   "coverage": 0.5483543017684294,
+   "peak_impact": 81.81364357307407,
+   "target_ratio": 0.17659792454153894,
+   "variance": 2.6838573623836663,
+   "volatility": 2.6838573623836663
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

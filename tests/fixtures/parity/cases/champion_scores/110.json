@@ -1,0 +1,35 @@
+{
+ "input": {
+  "champion": "Zyra"
+ },
+ "output": {
+  "all": {
+   "avg_delta2": 0.0627157455664326,
+   "coverage": 0.4995056278719148,
+   "peak_impact": 195.58586023265167,
+   "target_ratio": 0.23992009605661013,
+   "variance": 2.7674223036253203,
+   "volatility": 2.7674223036253203
+  },
+  "jungle": {
+   "avg_delta2": 0.04114580133976665,
+   "coverage": 0.529470868973047,
+   "peak_impact": 108.67168839249868,
+   "target_ratio": 0.24861987848563852,
+   "variance": 4.805530500643793,
+   "volatility": 4.805530500643793
+  },
+  "support": {
+   "avg_delta2": 0.0957247901554547,
+   "coverage": 0.5218771781504612,
+   "peak_impact": 150.7699466104199,
+   "target_ratio": 0.3278996521185164,
+   "variance": 4.36526729544341,
+   "volatility": 4.36526729544341
+  }
+ },
+ "probe": "champion_scores",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
