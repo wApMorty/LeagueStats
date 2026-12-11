@@ -1,0 +1,86 @@
+{
+ "input": {
+  "allies": [
+   [
+    "JarvanIV",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Hwei",
+   "Leblanc",
+   "Vladimir",
+   "Galio",
+   "Katarina",
+   "Lux",
+   "Ekko"
+  ],
+  "enemies": [
+   [
+    "Milio",
+    "middle"
+   ],
+   [
+    "Kalista",
+    "bottom"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": [
+   "Zeri",
+   "Kennen",
+   "Gnar"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Ekko",
+   "exposure": -0.06563033145688654,
+   "known": 0.0541555327089702,
+   "total": -0.011474798747916341
+  },
+  {
+   "champion": "Vladimir",
+   "exposure": -0.08406554473823288,
+   "known": 0.03992919647561365,
+   "total": -0.04413634826261923
+  },
+  {
+   "champion": "Katarina",
+   "exposure": -0.1018383780823802,
+   "known": 0.026818867272624405,
+   "total": -0.07501951080975579
+  },
+  {
+   "champion": "Leblanc",
+   "exposure": -0.10048365085354274,
+   "known": 0.001963901300371335,
+   "total": -0.09851974955317142
+  },
+  {
+   "champion": "Hwei",
+   "exposure": -0.08587404904216947,
+   "known": -0.021639944032296816,
+   "total": -0.10751399307446628
+  },
+  {
+   "champion": "Galio",
+   "exposure": -0.10726108232968029,
+   "known": -0.05379962139801986,
+   "total": -0.16106070372770015
+  },
+  {
+   "champion": "Lux",
+   "exposure": -0.11826084138180842,
+   "known": -0.06484032649144031,
+   "total": -0.18310116787324873
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

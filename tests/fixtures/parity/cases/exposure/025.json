@@ -1,0 +1,97 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Ivern",
+    "jungle"
+   ],
+   [
+    "Zilean",
+    "support"
+   ],
+   [
+    "Ezreal",
+    "bottom"
+   ],
+   [
+    "Olaf",
+    "top"
+   ],
+   [
+    "Katarina",
+    "middle"
+   ]
+  ],
+  "candidates": [
+   "Morgana",
+   "Lux",
+   "Sona",
+   "Senna",
+   "Janna",
+   "Rell"
+  ],
+  "enemies": [
+   [
+    "LeeSin",
+    null
+   ],
+   [
+    "Shen",
+    null
+   ],
+   [
+    "Karthus",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": [
+   "Malzahar"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Sona",
+   "exposure": -0.12298643168661794,
+   "known": 0.14450783862865269,
+   "total": 0.02152140694203475
+  },
+  {
+   "champion": "Janna",
+   "exposure": -0.0897986866196292,
+   "known": 0.08919507193998888,
+   "total": -0.0006036146796403186
+  },
+  {
+   "champion": "Rell",
+   "exposure": -0.15980039957286535,
+   "known": 0.13771516118627497,
+   "total": -0.022085238386590378
+  },
+  {
+   "champion": "Senna",
+   "exposure": -0.20110298951123567,
+   "known": 0.03267357634363566,
+   "total": -0.16842941316760002
+  },
+  {
+   "champion": "Morgana",
+   "exposure": -0.29455965810654683,
+   "known": -0.06111364249507619,
+   "total": -0.355673300601623
+  },
+  {
+   "champion": "Lux",
+   "exposure": -0.28798223496355674,
+   "known": -0.07549877489894703,
+   "total": -0.36348100986250376
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

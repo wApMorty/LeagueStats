@@ -1,0 +1,113 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Jhin",
+    "bottom"
+   ],
+   [
+    "Nami",
+    null
+   ],
+   [
+    "MonkeyKing",
+    "jungle"
+   ],
+   [
+    "Locke",
+    "middle"
+   ]
+  ],
+  "candidates": [
+   "Janna",
+   "Velkoz",
+   "Sona",
+   "Blitzcrank",
+   "Yuumi",
+   "Nautilus",
+   "Senna",
+   "Seraphine",
+   "Alistar",
+   "TahmKench"
+  ],
+  "enemies": [
+   [
+    "Tristana",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": [
+   "Renekton"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Senna",
+   "exposure": -0.18691953569341835,
+   "known": 0.10237007762350267,
+   "total": -0.08454945806991568
+  },
+  {
+   "champion": "Janna",
+   "exposure": -0.08946305222655461,
+   "known": -0.0020779640143874876,
+   "total": -0.0915410162409421
+  },
+  {
+   "champion": "Sona",
+   "exposure": -0.11400596482307424,
+   "known": 0.016068007758032257,
+   "total": -0.09793795706504198
+  },
+  {
+   "champion": "Velkoz",
+   "exposure": -0.2236640403712103,
+   "known": 0.09740105961127103,
+   "total": -0.12626298075993925
+  },
+  {
+   "champion": "Seraphine",
+   "exposure": -0.2030041194491255,
+   "known": 0.06384740321554254,
+   "total": -0.13915671623358294
+  },
+  {
+   "champion": "Alistar",
+   "exposure": -0.16437492901942707,
+   "known": -0.0009178169712174668,
+   "total": -0.16529274599064453
+  },
+  {
+   "champion": "Blitzcrank",
+   "exposure": -0.2082661566345978,
+   "known": -0.0036274233832690175,
+   "total": -0.21189358001786682
+  },
+  {
+   "champion": "TahmKench",
+   "exposure": -0.20924248597930625,
+   "known": -0.011206827567184217,
+   "total": -0.22044931354649047
+  },
+  {
+   "champion": "Nautilus",
+   "exposure": -0.2270468937742356,
+   "known": -0.08538805274352129,
+   "total": -0.3124349465177569
+  },
+  {
+   "champion": "Yuumi",
+   "exposure": -0.23468063422795715,
+   "known": -0.1731421390742501,
+   "total": -0.4078227733022073
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

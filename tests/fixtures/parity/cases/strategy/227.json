@@ -1,0 +1,36 @@
+{
+ "input": {
+  "custom": [
+   {
+    "duel": 2.0,
+    "force": 0.5,
+    "mastery": 0.0,
+    "name": "Mine",
+    "other": 1.5,
+    "search": true,
+    "synergy": 1.0
+   },
+   {
+    "duel": 1,
+    "force": 1,
+    "mastery": 1,
+    "name": "Tout",
+    "other": 1,
+    "synergy": 1
+   }
+  ],
+  "part": "all"
+ },
+ "output": [
+  "Simple",
+  "Counter",
+  "Complet",
+  "Arbre",
+  "Mine",
+  "Tout"
+ ],
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

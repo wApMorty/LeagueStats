@@ -1,0 +1,89 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Ahri",
+    "middle"
+   ],
+   [
+    "Morgana",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "Sion",
+   "Nasus",
+   "Darius",
+   "Olaf",
+   "Pantheon",
+   "Volibear",
+   "SION",
+   "Ahri"
+  ],
+  "enemies": [
+   [
+    "Zilean",
+    "jungle"
+   ],
+   [
+    "Sylas",
+    "bottom"
+   ],
+   [
+    "Zeri",
+    "support"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": [
+   "Yuumi",
+   "Senna",
+   "Yunara"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Pantheon",
+   "exposure": -0.09675488377207343,
+   "known": -0.0535234975495644,
+   "total": -0.15027838132163784
+  },
+  {
+   "champion": "Nasus",
+   "exposure": -0.12576957668634112,
+   "known": -0.03540779677641524,
+   "total": -0.16117737346275635
+  },
+  {
+   "champion": "Sion",
+   "exposure": -0.13523663657894422,
+   "known": -0.03663826955303561,
+   "total": -0.17187490613197984
+  },
+  {
+   "champion": "Volibear",
+   "exposure": -0.1578984204834049,
+   "known": -0.02163322175252714,
+   "total": -0.17953164223593204
+  },
+  {
+   "champion": "Olaf",
+   "exposure": -0.11061047597516391,
+   "known": -0.06981241193873511,
+   "total": -0.18042288791389902
+  },
+  {
+   "champion": "Darius",
+   "exposure": -0.12356860675113354,
+   "known": -0.05734987305919884,
+   "total": -0.18091847981033238
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

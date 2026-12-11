@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Ezreal",
+    "bottom"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    -3.5570322789243463,
+    -0.11809347166028829,
+    -0.10700969417876341
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    -0.11809347166028829
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": -0.11809347166028829,
+  "win_probability": 0.4705108955431669
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

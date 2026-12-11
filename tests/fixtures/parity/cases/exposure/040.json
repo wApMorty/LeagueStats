@@ -1,0 +1,93 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Caitlyn",
+    "bottom"
+   ],
+   [
+    "Leona",
+    "support"
+   ],
+   [
+    "Sion",
+    "top"
+   ]
+  ],
+  "candidates": [
+   "Leona",
+   "Lux",
+   "Nami",
+   "Braum",
+   "Pantheon",
+   "Seraphine",
+   "Lulu",
+   "Neeko"
+  ],
+  "enemies": [
+   [
+    "Nautilus",
+    null
+   ],
+   [
+    "Garen",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": [
+   "TahmKench"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Braum",
+   "exposure": -0.1841893532836184,
+   "known": 0.15331229759806814,
+   "total": -0.03087705568555027
+  },
+  {
+   "champion": "Nami",
+   "exposure": -0.1205202255868782,
+   "known": -0.004351807681858548,
+   "total": -0.12487203326873675
+  },
+  {
+   "champion": "Lulu",
+   "exposure": -0.14072235424079085,
+   "known": -0.056414055356678636,
+   "total": -0.19713640959746948
+  },
+  {
+   "champion": "Seraphine",
+   "exposure": -0.2183694846854385,
+   "known": -0.01546693761569334,
+   "total": -0.23383642230113183
+  },
+  {
+   "champion": "Neeko",
+   "exposure": -0.17538317264276215,
+   "known": -0.0700342115518467,
+   "total": -0.24541738419460885
+  },
+  {
+   "champion": "Pantheon",
+   "exposure": -0.16013672686551858,
+   "known": -0.11006682470556965,
+   "total": -0.2702035515710882
+  },
+  {
+   "champion": "Lux",
+   "exposure": -0.2922159048690328,
+   "known": 0.004917643180791177,
+   "total": -0.28729826168824163
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

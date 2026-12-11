@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Thresh",
+    null
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    1.0119495728430437,
+    0.03359672581838905,
+    0.0
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    0.03359672581838905
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": 0.03359672581838905,
+  "win_probability": 0.5083983915027659
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

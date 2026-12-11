@@ -85,3 +85,44 @@ pub const SYNERGIES_ENABLED: bool = true;
 /// (`synergy_config.USE_WEIGHTED_AVERAGE`) Moyenne des synergies pondérée par le pickrate et la
 /// confiance (sinon moyenne simple).
 pub const USE_WEIGHTED_AVERAGE: bool = true;
+
+/// (`analysis_config.K_INTRINSIC`) Poids de la force intrinsèque d'un champion (SPEC-43) dans le
+/// logit de draft.
+pub const K_INTRINSIC: f64 = 0.83;
+
+/// (`analysis_config.BLINDABILITY_MAIN_SHARE`) Part des parties d'un champion sur un poste pour
+/// l'y ranger (poste principal).
+pub const BLINDABILITY_MAIN_SHARE: f64 = 0.5;
+
+/// (`analysis_config.BLINDABILITY_MIN_GAMES`) Somme des `games` des matchups d'un champion sur un
+/// poste en dessous de laquelle le couple (champion, poste) n'entre pas dans les tirages.
+pub const BLINDABILITY_MIN_GAMES: i64 = 15_000;
+
+/// (`analysis_config.MASTERY_QUEUE_IDS`) Files de jeu dont les parties comptent pour la maîtrise
+/// personnelle (`SoloQ` seule).
+pub const MASTERY_QUEUE_IDS: &[i64] = &[420];
+
+/// (`analysis_config.MASTERY_LOGIT_PER_POINT`) Log-odds d'un point d'impact ΔP rétréci ; va avec
+/// [`MASTERY_K`].
+pub const MASTERY_LOGIT_PER_POINT: f64 = 0.0717;
+
+/// (`analysis_config.MASTERY_K`) Rétrécissement de la population pour la maîtrise personnelle.
+pub const MASTERY_K: f64 = 42.4;
+
+/// (`pool_stats_config.POOL_SWIPE_MIN_POPULARITY`) Part minimale des parties d'une lane pour qu'un
+/// champion compte parmi ses adversaires.
+pub const POOL_SWIPE_MIN_POPULARITY: f64 = 0.01;
+
+/// (`pool_stats_config.POOL_BLIND_DRAWS`) Tirages du blind : le pire duel sur 7 adversaires tirés
+/// selon la popularité.
+pub const POOL_BLIND_DRAWS: i32 = 7;
+
+/// (`draft_config.STRATEGY_DEFAULT`) Stratégie active quand aucune n'est choisie, et repli d'une
+/// stratégie inconnue.
+pub const STRATEGY_DEFAULT: &str = "Arbre";
+
+/// (`draft_config.STRATEGY_WEIGHT_MAX`) Poids maximal d'un terme de stratégie.
+pub const STRATEGY_WEIGHT_MAX: f64 = 3.0;
+
+/// (`draft_config.STRATEGY_NAME_MAX`) Longueur maximale d'un nom de stratégie, en caractères.
+pub const STRATEGY_NAME_MAX: usize = 14;

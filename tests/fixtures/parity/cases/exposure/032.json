@@ -1,0 +1,75 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Brand",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "Graves",
+   "Briar",
+   "Shyvana",
+   "Kayn",
+   "XinZhao"
+  ],
+  "enemies": [
+   [
+    "Warwick",
+    null
+   ],
+   [
+    "Sivir",
+    null
+   ],
+   [
+    "Volibear",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": [
+   "Leona",
+   "Illaoi"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Graves",
+   "exposure": -0.16802642865186418,
+   "known": 0.04670501827231715,
+   "total": -0.12132141037954702
+  },
+  {
+   "champion": "XinZhao",
+   "exposure": -0.14966135134192704,
+   "known": 0.007673558625069586,
+   "total": -0.14198779271685746
+  },
+  {
+   "champion": "Shyvana",
+   "exposure": -0.24541816848011933,
+   "known": 0.06492853030525784,
+   "total": -0.18048963817486147
+  },
+  {
+   "champion": "Briar",
+   "exposure": -0.2129333312609138,
+   "known": 0.021351438173292773,
+   "total": -0.19158189308762102
+  },
+  {
+   "champion": "Kayn",
+   "exposure": -0.22532542602881855,
+   "known": 0.01533441198777533,
+   "total": -0.20999101404104323
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

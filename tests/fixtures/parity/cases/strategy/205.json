@@ -1,0 +1,20 @@
+{
+ "input": {
+  "part": "validate",
+  "raw": {
+   "duel": 1,
+   "force": 1,
+   "mastery": 1,
+   "name": 123,
+   "other": 1,
+   "synergy": 1
+  }
+ },
+ "output": {
+  "error": "le nom de la stratégie doit être du texte"
+ },
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

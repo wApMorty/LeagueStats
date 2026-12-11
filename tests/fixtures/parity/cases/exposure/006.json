@@ -1,0 +1,111 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Samira",
+    "bottom"
+   ],
+   [
+    "Kayn",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Zaahen",
+   "KSante",
+   "Pantheon",
+   "Gwen",
+   "Shen",
+   "Teemo",
+   "Akali",
+   "Yone",
+   "Volibear",
+   "ZAAHEN"
+  ],
+  "enemies": [
+   [
+    "Velkoz",
+    null
+   ],
+   [
+    "AurelionSol",
+    null
+   ],
+   [
+    "Evelynn",
+    null
+   ],
+   [
+    "Pantheon",
+    null
+   ],
+   [
+    "Vayne",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": [
+   "MonkeyKing",
+   "Kayle",
+   "Milio"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Shen",
+   "exposure": -0.13864599024165208,
+   "known": 0.049242594048534594,
+   "total": -0.08940339619311749
+  },
+  {
+   "champion": "Gwen",
+   "exposure": -0.1832155457629745,
+   "known": 0.06157555676702329,
+   "total": -0.12163998899595121
+  },
+  {
+   "champion": "Zaahen",
+   "exposure": -0.1491535841158088,
+   "known": -0.006652491312605477,
+   "total": -0.1558060754284143
+  },
+  {
+   "champion": "Teemo",
+   "exposure": -0.2770235806290701,
+   "known": 0.11581877932131308,
+   "total": -0.16120480130775705
+  },
+  {
+   "champion": "Akali",
+   "exposure": -0.2184858125635686,
+   "known": -0.008187338053694619,
+   "total": -0.22667315061726323
+  },
+  {
+   "champion": "Yone",
+   "exposure": -0.24305018721016247,
+   "known": -0.005780345282194656,
+   "total": -0.24883053249235712
+  },
+  {
+   "champion": "Volibear",
+   "exposure": -0.25556180489175984,
+   "known": -0.06368598784058674,
+   "total": -0.3192477927323466
+  },
+  {
+   "champion": "KSante",
+   "exposure": -0.13635181655621043,
+   "known": -0.18901661938845557,
+   "total": -0.325368435944666
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

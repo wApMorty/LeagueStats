@@ -1,0 +1,65 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Yunara",
+    "bottom"
+   ],
+   [
+    "Viego",
+    "jungle"
+   ],
+   [
+    "Yasuo",
+    "middle"
+   ],
+   [
+    "Syndra",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "Twitch",
+   "Smolder",
+   "Corki",
+   "Kalista",
+   "Yunara"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Smolder",
+   "exposure": -0.21535851972949824,
+   "known": 0.06657198739105172,
+   "total": -0.14878653233844652
+  },
+  {
+   "champion": "Kalista",
+   "exposure": -0.14931192962453407,
+   "known": -0.016061796978585254,
+   "total": -0.16537372660311933
+  },
+  {
+   "champion": "Corki",
+   "exposure": -0.1274137872140081,
+   "known": -0.09770477300621501,
+   "total": -0.22511856022022309
+  },
+  {
+   "champion": "Twitch",
+   "exposure": -0.22352153412841486,
+   "known": -0.033316227918629364,
+   "total": -0.2568377620470442
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

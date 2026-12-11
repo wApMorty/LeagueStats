@@ -1,0 +1,78 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Yasuo",
+    "middle"
+   ],
+   [
+    "Elise",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "JarvanIV",
+   "Talon",
+   "Elise",
+   "Graves",
+   "Viego",
+   "Briar",
+   "LeeSin"
+  ],
+  "enemies": [
+   [
+    "Lillia",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": [
+   "Irelia"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Talon",
+   "exposure": -0.09881477277266618,
+   "known": 0.027401488487209105,
+   "total": -0.07141328428545707
+  },
+  {
+   "champion": "JarvanIV",
+   "exposure": -0.15665210711371036,
+   "known": 0.039440916249194664,
+   "total": -0.1172111908645157
+  },
+  {
+   "champion": "Viego",
+   "exposure": -0.20117653301238644,
+   "known": 0.011358636344370638,
+   "total": -0.1898178966680158
+  },
+  {
+   "champion": "LeeSin",
+   "exposure": -0.1285341536463325,
+   "known": -0.0635080496575665,
+   "total": -0.19204220330389898
+  },
+  {
+   "champion": "Briar",
+   "exposure": -0.22329512506559296,
+   "known": -0.004152358474165056,
+   "total": -0.22744748353975802
+  },
+  {
+   "champion": "Graves",
+   "exposure": -0.16481077781530382,
+   "known": -0.06590734991342219,
+   "total": -0.23071812772872602
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

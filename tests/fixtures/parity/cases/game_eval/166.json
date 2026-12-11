@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "MissFortune",
+    "bottom"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    1.422693920669012,
+    0.04723343816621119,
+    0.004798556661636409
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    0.04723343816621119
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": 0.04723343816621119,
+  "win_probability": 0.5118061646626657
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

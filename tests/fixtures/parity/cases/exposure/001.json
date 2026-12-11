@@ -1,0 +1,114 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Yone",
+    "middle"
+   ],
+   [
+    "Smolder",
+    "bottom"
+   ],
+   [
+    "Karthus",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "KSante",
+   "DrMundo",
+   "Gnar",
+   "Darius",
+   "Sett",
+   "Ambessa",
+   "Fiora",
+   "Gwen",
+   "Mordekaiser",
+   "Olaf",
+   "KSANTE",
+   "Yone"
+  ],
+  "enemies": [
+   [
+    "Thresh",
+    null
+   ],
+   [
+    "Ivern",
+    "top"
+   ],
+   [
+    "Samira",
+    "jungle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": [
+   "Velkoz",
+   "KSante"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Darius",
+   "exposure": -0.0872444825241464,
+   "known": 0.08935745153598977,
+   "total": 0.002112969011843366
+  },
+  {
+   "champion": "Sett",
+   "exposure": -0.10534779769955072,
+   "known": 0.1058011794925384,
+   "total": 0.0004533817929876782
+  },
+  {
+   "champion": "Fiora",
+   "exposure": -0.07576835248911559,
+   "known": 0.04377184945628049,
+   "total": -0.031996503032835105
+  },
+  {
+   "champion": "Mordekaiser",
+   "exposure": -0.09972175660001861,
+   "known": 0.055218746585722144,
+   "total": -0.04450301001429647
+  },
+  {
+   "champion": "Olaf",
+   "exposure": -0.10093452642993209,
+   "known": 0.0413138430094656,
+   "total": -0.05962068342046649
+  },
+  {
+   "champion": "DrMundo",
+   "exposure": -0.0958227363297591,
+   "known": 0.03136314992669496,
+   "total": -0.06445958640306415
+  },
+  {
+   "champion": "Gwen",
+   "exposure": -0.07183709460171238,
+   "known": 0.005517939995222695,
+   "total": -0.06631915460648968
+  },
+  {
+   "champion": "Gnar",
+   "exposure": -0.056507854697861626,
+   "known": -0.08026784392208317,
+   "total": -0.1367756986199448
+  },
+  {
+   "champion": "Ambessa",
+   "exposure": -0.06229774135150988,
+   "known": -0.07837698086229174,
+   "total": -0.14067472221380162
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

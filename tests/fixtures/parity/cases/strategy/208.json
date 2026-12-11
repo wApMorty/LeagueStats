@@ -1,0 +1,20 @@
+{
+ "input": {
+  "part": "validate",
+  "raw": {
+   "duel": 1,
+   "force": 1,
+   "mastery": 1,
+   "name": "arbre",
+   "other": 1,
+   "synergy": 1
+  }
+ },
+ "output": {
+  "error": "« arbre » est le nom d'une stratégie de base"
+ },
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

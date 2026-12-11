@@ -1,0 +1,64 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Jhin",
+    null
+   ],
+   [
+    "Pyke",
+    "support"
+   ],
+   [
+    "Lissandra",
+    "middle"
+   ],
+   [
+    "Malphite",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Soraka",
+   "Rakan",
+   "Lulu",
+   "Morgana"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Soraka",
+   "exposure": -0.14536780576739627,
+   "known": -0.007470454274083306,
+   "total": -0.15283826004147957
+  },
+  {
+   "champion": "Rakan",
+   "exposure": -0.1863665812864213,
+   "known": -0.013381527349835503,
+   "total": -0.1997481086362568
+  },
+  {
+   "champion": "Lulu",
+   "exposure": -0.14224165008647394,
+   "known": -0.11808024094431363,
+   "total": -0.26032189103078757
+  },
+  {
+   "champion": "Morgana",
+   "exposure": -0.3042098143938734,
+   "known": -0.05462090740732315,
+   "total": -0.3588307218011966
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Yuumi",
+    null
+   ],
+   [
+    "Evelynn",
+    null
+   ],
+   [
+    "Jinx",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "Rell",
+   "Nautilus",
+   "Xerath",
+   "Pantheon",
+   "Leona",
+   "Thresh",
+   "Pyke",
+   "Sona"
+  ],
+  "enemies": [
+   [
+    "Locke",
+    "bottom"
+   ],
+   [
+    "Soraka",
+    "support"
+   ],
+   [
+    "Twitch",
+    "jungle"
+   ],
+   [
+    "Udyr",
+    "top"
+   ],
+   [
+    "Darius",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": [
+   "Maokai",
+   "Aatrox",
+   "Jinx"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Rell",
+   "exposure": -0.028888712694991936,
+   "known": 0.09392937983385236,
+   "total": 0.06504066713886042
+  },
+  {
+   "champion": "Thresh",
+   "exposure": -0.020534659136395163,
+   "known": 0.08189257477235992,
+   "total": 0.06135791563596476
+  },
+  {
+   "champion": "Leona",
+   "exposure": -0.02527516245410825,
+   "known": 0.0013317903072186644,
+   "total": -0.023943372146889588
+  },
+  {
+   "champion": "Nautilus",
+   "exposure": -0.027756427677933973,
+   "known": 0.0012951784954914206,
+   "total": -0.026461249182442553
+  },
+  {
+   "champion": "Sona",
+   "exposure": -0.022878706474041045,
+   "known": -0.02897030437493655,
+   "total": -0.0518490108489776
+  },
+  {
+   "champion": "Pyke",
+   "exposure": -0.027635389888581663,
+   "known": -0.06804280119380865,
+   "total": -0.09567819108239031
+  },
+  {
+   "champion": "Pantheon",
+   "exposure": -0.02824548331650681,
+   "known": -0.1270739268311273,
+   "total": -0.15531941014763412
+  },
+  {
+   "champion": "Xerath",
+   "exposure": -0.034071622825876835,
+   "known": -0.17676063106451984,
+   "total": -0.21083225389039667
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

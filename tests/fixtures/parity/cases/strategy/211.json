@@ -1,0 +1,20 @@
+{
+ "input": {
+  "part": "validate",
+  "raw": {
+   "duel": 1,
+   "force": true,
+   "mastery": 1,
+   "name": "Booleen",
+   "other": 1,
+   "synergy": 1
+  }
+ },
+ "output": {
+  "error": "le poids « force » doit être un nombre"
+ },
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

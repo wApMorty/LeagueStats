@@ -1,0 +1,79 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Naafiri",
+    "jungle"
+   ],
+   [
+    "Kennen",
+    "bottom"
+   ],
+   [
+    "Syndra",
+    "middle"
+   ],
+   [
+    "Karma",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "Lillia",
+   "Graves",
+   "Jayce",
+   "Naafiri"
+  ],
+  "enemies": [
+   [
+    "Zed",
+    null
+   ],
+   [
+    "Ivern",
+    "jungle"
+   ],
+   [
+    "Aphelios",
+    "middle"
+   ],
+   [
+    "Alistar",
+    null
+   ],
+   [
+    "Kayn",
+    "top"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Graves",
+   "exposure": -0.05941520931338061,
+   "known": 0.08835483806339241,
+   "total": 0.028939628750011798
+  },
+  {
+   "champion": "Lillia",
+   "exposure": -0.08743342517298357,
+   "known": -0.007403240637318007,
+   "total": -0.09483666581030158
+  },
+  {
+   "champion": "Jayce",
+   "exposure": -0.035943641536124074,
+   "known": -0.12738381505715834,
+   "total": -0.1633274565932824
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

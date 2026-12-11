@@ -1,0 +1,68 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Rakan",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "Sylas",
+   "Shyvana",
+   "Hecarim",
+   "Chogath",
+   "Jayce"
+  ],
+  "enemies": [
+   [
+    "Bard",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": [
+   "Annie",
+   "Pyke",
+   "Urgot"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Hecarim",
+   "exposure": -0.13442872409795714,
+   "known": -0.020313289182209315,
+   "total": -0.15474201328016646
+  },
+  {
+   "champion": "Shyvana",
+   "exposure": -0.24258755012575217,
+   "known": 0.06331956239811182,
+   "total": -0.17926798772764035
+  },
+  {
+   "champion": "Sylas",
+   "exposure": -0.17995023250047243,
+   "known": -0.002449831792349949,
+   "total": -0.18240006429282238
+  },
+  {
+   "champion": "Chogath",
+   "exposure": -0.23144354519466753,
+   "known": 0.014081336251164884,
+   "total": -0.21736220894350264
+  },
+  {
+   "champion": "Jayce",
+   "exposure": -0.1174563557196494,
+   "known": -0.14057945862604218,
+   "total": -0.25803581434569156
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Lulu",
+    "support"
+   ],
+   [
+    "Zac",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Zyra",
+   "Thresh",
+   "Lulu",
+   "TahmKench",
+   "Blitzcrank",
+   "Sona"
+  ],
+  "enemies": [
+   [
+    "Vladimir",
+    null
+   ],
+   [
+    "Blitzcrank",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": [
+   "TwistedFate",
+   "Maokai"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Sona",
+   "exposure": -0.12099644818781137,
+   "known": 0.08775940939317445,
+   "total": -0.03323703879463692
+  },
+  {
+   "champion": "Thresh",
+   "exposure": -0.15477679816666076,
+   "known": 0.005986690652990636,
+   "total": -0.14879010751367014
+  },
+  {
+   "champion": "TahmKench",
+   "exposure": -0.21829450127523808,
+   "known": 0.00466271848493237,
+   "total": -0.2136317827903057
+  },
+  {
+   "champion": "Zyra",
+   "exposure": -0.21241701510935027,
+   "known": -0.0658546637778206,
+   "total": -0.27827167888717086
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

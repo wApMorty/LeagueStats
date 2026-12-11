@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Rell",
+    "support"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    1.3646602914949781,
+    0.04530672167763327,
+    0.01549914921105393
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    0.04530672167763327
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": 0.04530672167763327,
+  "win_probability": 0.5113247432948823
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

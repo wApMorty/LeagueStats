@@ -1,0 +1,73 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Jhin",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "Rakan",
+   "Zyra",
+   "Soraka",
+   "Alistar",
+   "Lulu",
+   "Bard",
+   "Thresh"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Bard",
+   "exposure": -0.115990999436209,
+   "known": 0.016290541524901607,
+   "total": -0.09970045791130738
+  },
+  {
+   "champion": "Zyra",
+   "exposure": -0.21579583141160624,
+   "known": 0.085261019505307,
+   "total": -0.13053481190629923
+  },
+  {
+   "champion": "Soraka",
+   "exposure": -0.14378042632403365,
+   "known": 0.006531491319056559,
+   "total": -0.1372489350049771
+  },
+  {
+   "champion": "Alistar",
+   "exposure": -0.16084342247365202,
+   "known": -7.3932074252736416e-06,
+   "total": -0.16085081568107729
+  },
+  {
+   "champion": "Thresh",
+   "exposure": -0.15225925443291885,
+   "known": -0.046466569732960115,
+   "total": -0.19872582416587897
+  },
+  {
+   "champion": "Rakan",
+   "exposure": -0.19008580544434933,
+   "known": -0.045495937482427515,
+   "total": -0.23558174292677686
+  },
+  {
+   "champion": "Lulu",
+   "exposure": -0.14173540899816486,
+   "known": -0.13808866771040315,
+   "total": -0.279824076708568
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

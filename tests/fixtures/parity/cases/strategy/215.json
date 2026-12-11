@@ -1,0 +1,88 @@
+{
+ "input": {
+  "part": "parse",
+  "raw": [
+   {
+    "duel": 2.0,
+    "force": 0.5,
+    "mastery": 0.0,
+    "name": "Mine",
+    "other": 1.5,
+    "search": true,
+    "synergy": 1.0
+   },
+   {
+    "duel": 1,
+    "force": 1,
+    "mastery": 1,
+    "name": "Tout",
+    "other": 1,
+    "synergy": 1
+   },
+   {
+    "duel": 1,
+    "force": 1,
+    "mastery": 1,
+    "name": "MINE",
+    "other": 1,
+    "synergy": 1
+   },
+   "pas un dict",
+   {
+    "duel": 1,
+    "force": 1,
+    "mastery": 1,
+    "name": "Simple",
+    "other": 1,
+    "synergy": 1
+   },
+   {
+    "name": "Invalide"
+   },
+   {
+    "duel": 2,
+    "force": 1,
+    "mastery": 3,
+    "name": "Ok",
+    "other": 0.5,
+    "synergy": 0
+   }
+  ]
+ },
+ "output": [
+  {
+   "calibrated": false,
+   "duel": 2.0,
+   "force": 0.5,
+   "mastery": 0.0,
+   "name": "Mine",
+   "other": 1.5,
+   "search": true,
+   "synergy": 1.0
+  },
+  {
+   "calibrated": true,
+   "duel": 1.0,
+   "force": 1.0,
+   "mastery": 1.0,
+   "name": "Tout",
+   "other": 1.0,
+   "search": false,
+   "synergy": 1.0
+  },
+  {
+   "calibrated": false,
+   "duel": 2.0,
+   "force": 1.0,
+   "mastery": 3.0,
+   "name": "Ok",
+   "other": 0.5,
+   "search": false,
+   "synergy": 0.0
+  }
+ ],
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "input": {
+  "part": "validate",
+  "raw": {
+   "duel": 1,
+   "force": 1,
+   "name": "Manque",
+   "other": 1,
+   "synergy": 1
+  }
+ },
+ "output": {
+  "error": "le poids « mastery » est absent"
+ },
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

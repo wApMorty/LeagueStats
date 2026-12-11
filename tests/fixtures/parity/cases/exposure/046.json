@@ -1,0 +1,81 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Elise",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Camille",
+   "Garen",
+   "Malphite",
+   "Zaahen",
+   "Nasus",
+   "CAMILLE"
+  ],
+  "enemies": [
+   [
+    "Caitlyn",
+    "support"
+   ],
+   [
+    "Thresh",
+    "middle"
+   ],
+   [
+    "MasterYi",
+    "jungle"
+   ],
+   [
+    "Galio",
+    "bottom"
+   ],
+   [
+    "Ambessa",
+    "top"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Camille",
+   "exposure": 0.0,
+   "known": 0.17356924018522504,
+   "total": 0.17356924018522504
+  },
+  {
+   "champion": "Zaahen",
+   "exposure": 0.0,
+   "known": 0.07742537503309091,
+   "total": 0.07742537503309091
+  },
+  {
+   "champion": "Malphite",
+   "exposure": 0.0,
+   "known": 0.0520472886621546,
+   "total": 0.0520472886621546
+  },
+  {
+   "champion": "Garen",
+   "exposure": 0.0,
+   "known": -0.015474035976216657,
+   "total": -0.015474035976216657
+  },
+  {
+   "champion": "Nasus",
+   "exposure": 0.0,
+   "known": -0.12876644784884161,
+   "total": -0.12876644784884161
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

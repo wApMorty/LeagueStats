@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Kayn",
+    "jungle"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    0.24689453568402797,
+    0.00819689858470973,
+    0.02095775182314576
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    0.00819689858470973
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": 0.00819689858470973,
+  "win_probability": 0.50204921317245
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

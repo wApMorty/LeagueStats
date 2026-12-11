@@ -1,0 +1,108 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Twitch",
+    "bottom"
+   ],
+   [
+    "JarvanIV",
+    "jungle"
+   ],
+   [
+    "Viktor",
+    "middle"
+   ],
+   [
+    "Kennen",
+    null
+   ]
+  ],
+  "candidates": [
+   "Ezreal",
+   "Xayah",
+   "Lucian",
+   "Jhin",
+   "Smolder",
+   "Kaisa",
+   "Caitlyn",
+   "Draven",
+   "MissFortune",
+   "Twitch"
+  ],
+  "enemies": [
+   [
+    "Tristana",
+    "middle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": [
+   "Ryze",
+   "Sivir"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Lucian",
+   "exposure": -0.10856805939675604,
+   "known": 0.037433545194260315,
+   "total": -0.07113451420249572
+  },
+  {
+   "champion": "Draven",
+   "exposure": -0.09890349866186116,
+   "known": -7.574487973226684e-05,
+   "total": -0.09897924354159342
+  },
+  {
+   "champion": "Kaisa",
+   "exposure": -0.20424206741721657,
+   "known": 0.07809646676659744,
+   "total": -0.12614560065061914
+  },
+  {
+   "champion": "Xayah",
+   "exposure": -0.17542107097951518,
+   "known": 0.03316910460783928,
+   "total": -0.1422519663716759
+  },
+  {
+   "champion": "Smolder",
+   "exposure": -0.17817737819145926,
+   "known": 0.009819877571277127,
+   "total": -0.16835750062018212
+  },
+  {
+   "champion": "MissFortune",
+   "exposure": -0.22292584598090745,
+   "known": 0.03501204790376775,
+   "total": -0.1879137980771397
+  },
+  {
+   "champion": "Jhin",
+   "exposure": -0.1716908532776405,
+   "known": -0.02529287426001566,
+   "total": -0.19698372753765617
+  },
+  {
+   "champion": "Ezreal",
+   "exposure": -0.14563319756292548,
+   "known": -0.09740469082144233,
+   "total": -0.2430378883843678
+  },
+  {
+   "champion": "Caitlyn",
+   "exposure": -0.20946671509068734,
+   "known": -0.03625121047102779,
+   "total": -0.24571792556171512
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

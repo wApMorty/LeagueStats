@@ -47,12 +47,30 @@ Sondes :
 - `calibration` : trois jeux de prédictions labellisées (toutes, `spec43-v1`, `spec13-v1`) et un
   jeu dégénéré ; sortie `buckets`, `brier`, `suggest_scale`, `auc`, `scale_interval` (0,9 ; 200 ; graine 0).
 
+- `game_eval` (SPEC-64 §4.5, tâche 333) : 200 drafts tirés des `predictions` (`random.Random(0)`),
+  équipes partielles, postes parfois inconnus ; entrée `{k_matchup, k_synergy, allies, enemies}`
+  (`[nom, poste ou null]`, les K lus dans `db_meta` et passés au cas), sortie `team_logit`,
+  `win_probability`, `contributions` de chaque champion dans l'ordre, `duels` (`duel_points`,
+  `matchup_logit`, `has_matchup_data` de chaque paire allié/ennemi), `synergies` (`synergy_points`,
+  `synergy_logit` des paires de chaque camp), `champions` (`strength_points`, `intrinsic_logit`,
+  `draw_points`).
+- `mastery` : entrées synthétiques à graine fixe (3 joueurs, 12 champions, 300 parties) ; un cas par
+  fonction pure (`part` : `shrink_k`, `masteries`, `term`, `win_points`, `ci95`, `decide`,
+  `leave_one_out`, `matchup`, `logistic` avec bootstrap à 200 tirages).
+- `strategy` : `part: draft` (mêmes drafts que `game_eval`, quatre stratégies système et deux perso
+  passées dans l'entrée), `validate` (15 dicts dont les invalides, sortie `{ok}` ou `{error}`),
+  `parse` et `find`.
+- `exposure` : `lane_popularity`, `d_scores` sur 50 états de draft, `exposure_tree` sur chaque pool de
+  `pools.json` (noms ramenés à ceux de la base) et sa lane dominante. Les tris du Python départagent
+  déjà les égalités par nom sans casse : aucun tri secondaire n'est ajouté ici.
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
 """
 
 import json
+import math
 import random
 import sqlite3
 import sys
@@ -61,7 +79,17 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-from src.analysis import calibration, champion_scores, scoring, shrink
+from src.analysis import (
+    calibration,
+    champion_scores,
+    exposure,
+    game_eval,
+    mastery,
+    pool_value,
+    scoring,
+    shrink,
+)
+from src.analysis import strategy as strategy_module
 from src.champion_name_normalization import (
     denormalize_champion_name_from_url,
     normalize_champion_name_for_onetricks,
@@ -583,6 +611,466 @@ def _calibration_output(rows: list[list[Any]]) -> dict[str, Any]:
     }
 
 
+EVAL_DRAFTS = 200
+EXPOSURE_STATES = 50
+MASTERY_SEED = 64
+MASTERY_BOOTSTRAP = 200
+MASTERY_CHAMPIONS = [
+    "Aatrox",
+    "Ahri",
+    "Annie",
+    "Ashe",
+    "Brand",
+    "Camille",
+    "Darius",
+    "Ezreal",
+    "Garen",
+    "Jinx",
+    "Lux",
+    "Yasuo",
+]
+MASTERY_OPPONENTS = MASTERY_CHAMPIONS[:6]
+MASTERY_PLAYERS = ("p1", "p2", "p3")
+MASTERY_GAMES_PER_PLAYER = 100
+CUSTOM_STRATEGIES: list[dict[str, Any]] = [
+    {
+        "name": "Mine",
+        "force": 0.5,
+        "duel": 2.0,
+        "other": 1.5,
+        "synergy": 1.0,
+        "mastery": 0.0,
+        "search": True,
+    },
+    {"name": "Tout", "force": 1, "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+]
+# Dicts de validation : les cinq premiers sont valides, les autres échouent chacun pour une raison.
+STRATEGY_VALIDATION: list[dict[str, Any]] = [
+    {"name": "Ok", "force": 1, "duel": 2, "other": 0.5, "synergy": 0, "mastery": 3},
+    {"name": "  Espaces  ", "force": 1, "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+    {
+        "name": "Cherche",
+        "force": 1,
+        "duel": 1,
+        "other": 1,
+        "synergy": 1,
+        "mastery": 1,
+        "search": True,
+    },
+    {"name": "Oui", "force": 1, "duel": 1, "other": 1, "synergy": 1, "mastery": 1, "search": "yes"},
+    {"name": "Un seul", "force": 0, "duel": 0, "other": 0, "synergy": 0.25, "mastery": 0},
+    {"name": 123, "force": 1, "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+    {"name": "   ", "force": 1, "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+    {
+        "name": "Un nom beaucoup trop long",
+        "force": 1,
+        "duel": 1,
+        "other": 1,
+        "synergy": 1,
+        "mastery": 1,
+    },
+    {"name": "arbre", "force": 1, "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+    {"name": "Manque", "force": 1, "duel": 1, "other": 1, "synergy": 1},
+    {"name": "Nul", "force": 1, "duel": 1, "other": None, "synergy": 1, "mastery": 1},
+    {"name": "Booleen", "force": True, "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+    {"name": "Texte", "force": "1", "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+    {"name": "Trop", "force": 1, "duel": 3.5, "other": 1, "synergy": 1, "mastery": 1},
+    {"name": "Zeros", "force": 0, "duel": 0, "other": 0, "synergy": 0, "mastery": 0},
+]
+
+
+def _eval_drafts(conn: sqlite3.Connection, names: dict[int, str]) -> list[dict[str, Any]]:
+    """Drafts partiels tirés des prédictions : `{allies, enemies}` en `[nom, poste ou None]`.
+
+    Les alliés gardent les postes de la prédiction (inconnus si absents), les ennemis reçoivent des
+    postes distincts tirés au sort sept fois sur dix ; un poste sur sept est masqué.
+    """
+    predictions = [
+        row
+        for row in conn.execute(
+            "SELECT ally_champions, ally_lanes, enemy_champions FROM predictions ORDER BY rowid"
+        )
+        if row[0] and row[2]
+    ]
+    rng = random.Random(0)
+    drafts = []
+    for _ in range(EVAL_DRAFTS):
+        ally_csv, lanes_csv, enemy_csv = predictions[rng.randrange(len(predictions))]
+        allies = [names[int(c)] for c in ally_csv.split(",") if c]
+        enemies = [names[int(c)] for c in enemy_csv.split(",") if c]
+        roles = lanes_csv.split(",") if lanes_csv else []
+        ally_lanes = roles if len(roles) == len(allies) else [None] * len(allies)
+        enemy_lanes = (
+            rng.sample(LANES, len(enemies))
+            if rng.random() < 0.7 and len(enemies) <= len(LANES)
+            else [None] * len(enemies)
+        )
+        n_allies = rng.randrange(1, len(allies) + 1)
+        n_enemies = rng.randrange(len(enemies) + 1)
+
+        def placed(name: str, lane: str | None) -> list[Any]:
+            return [name, None if rng.random() < 1 / 7 else lane]
+
+        drafts.append(
+            {
+                "allies": [placed(n, lane) for n, lane in zip(allies, ally_lanes)][:n_allies],
+                "enemies": [placed(n, lane) for n, lane in zip(enemies, enemy_lanes)][:n_enemies],
+            }
+        )
+    return drafts
+
+
+def _evaluator(db: Database) -> tuple[game_eval.GameEvaluator, dict[str, float]]:
+    """`GameEvaluator` de `db` et ses K de shrink (`db_meta`), passés dans l'entrée des cas."""
+    evaluator = game_eval.GameEvaluator(db)
+    return evaluator, {
+        "k_matchup": shrink.read_shrink_k(db, "matchups"),
+        "k_synergy": shrink.read_shrink_k(db, "synergies"),
+    }
+
+
+def _game_eval_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `game_eval` : termes, contributions et probabilité de chaque draft."""
+    db = _memory_database(conn)
+    evaluator, ks = _evaluator(db)
+    for draft in _eval_drafts(conn, db.get_all_champion_names()):
+        allies = [tuple(p) for p in draft["allies"]]
+        enemies = [tuple(p) for p in draft["enemies"]]
+        logit = evaluator.team_logit(allies, enemies)
+        output = {
+            "team_logit": logit,
+            "win_probability": evaluator.win_probability(allies, enemies),
+            "contributions": {
+                "allies": [
+                    evaluator.contribution(c, allies[:i], enemies) for i, c in enumerate(allies)
+                ],
+                "enemies": [
+                    evaluator.contribution(c, enemies[:i], ()) for i, c in enumerate(enemies)
+                ],
+            },
+            "duels": [
+                [
+                    evaluator.duel_points(a, e),
+                    evaluator.matchup_logit(a, e),
+                    evaluator.has_matchup_data(a, e),
+                ]
+                for a in allies
+                for e in enemies
+            ],
+            "synergies": [
+                [
+                    evaluator.synergy_points(team[i], team[j]),
+                    evaluator.synergy_logit(team[i], team[j]),
+                ]
+                for team in (allies, enemies)
+                for i in range(len(team))
+                for j in range(i + 1, len(team))
+            ],
+            "champions": [
+                [
+                    evaluator.strength_points(c),
+                    evaluator.intrinsic_logit(c),
+                    evaluator.draw_points(c),
+                ]
+                for c in (*allies, *enemies)
+            ],
+        }
+        yield {**ks, **draft}, output
+
+
+def _mastery_data() -> list[dict[str, Any]]:
+    """Parties synthétiques : `{player, champion, opponent, delta, y, x}`, graine `MASTERY_SEED`."""
+    rng = random.Random(MASTERY_SEED)
+    effects = {name: rng.gauss(0, 2) for name in MASTERY_CHAMPIONS}
+    rows = []
+    for player in MASTERY_PLAYERS:
+        level = rng.gauss(0, 1)
+        for _ in range(MASTERY_GAMES_PER_PLAYER):
+            champion = MASTERY_CHAMPIONS[min(int(rng.random() ** 2 * len(MASTERY_CHAMPIONS)), 11)]
+            x1, x2 = round(rng.gauss(0, 1), 4), round(rng.gauss(0, 1), 4)
+            p = 1 / (1 + math.exp(-(0.3 * x1 - 0.2 * x2 + 0.1 * level)))
+            rows.append(
+                {
+                    "player": player,
+                    "champion": champion,
+                    "opponent": None if rng.random() < 0.1 else rng.choice(MASTERY_OPPONENTS),
+                    "delta": round(level + effects[champion] + rng.gauss(0, 6), 3),
+                    "y": 1 if rng.random() < p else 0,
+                    "x": [1.0, x1, x2],
+                }
+            )
+    return rows
+
+
+def _groups(rows: list[dict[str, Any]], key: str) -> dict[str, list[float]]:
+    """Valeurs `delta` groupées par `key`, dans l'ordre d'apparition."""
+    groups: dict[str, list[float]] = {}
+    for row in rows:
+        if row[key] is not None:
+            groups.setdefault(row[key], []).append(row["delta"])
+    return groups
+
+
+def _mastery_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `mastery` : une partie du module par cas (fonctions pures, parties synthétiques)."""
+    rows = _mastery_data()
+    k = analysis_config.MASTERY_K
+    by_player = {p: [r for r in rows if r["player"] == p] for p in MASTERY_PLAYERS}
+    games = [[r["champion"], r["delta"]] for r in rows]
+    own = [[r["champion"], r["delta"]] for r in by_player["p1"]]
+
+    # shrink_k : un groupe par champion (liste de listes), par joueur et regroupé.
+    player_groups = [list(_groups(by_player[p], "champion").values()) for p in MASTERY_PLAYERS]
+    degenerate = [
+        [[1.0, 2.0, 4.0]],
+        [],
+        [[], [1.0, 2.0]],
+        [[1.0], [2.0], [3.0]],
+        [[5.0, 5.0], [5.0, 5.0]],
+    ]
+    for label, players in (("synthetique", player_groups), ("limites", degenerate)):
+        dicts = [{str(i): v for i, v in enumerate(groups)} for groups in players]
+        yield {"part": "shrink_k", "set": label, "players": players}, {
+            "per_player": [mastery.shrink_k(d) for d in dicts],
+            "pooled": mastery.pooled_shrink_k(dicts),
+        }
+
+    norms = {"Aatrox": 1.5, "Ahri": -2.0, "Jinx": 0.25}
+    for label, selection, norm in (
+        ("tous", games, None),
+        ("normes", games, norms),
+        ("un joueur", own, None),
+        ("vide", [], None),
+    ):
+        table = mastery.masteries([tuple(g) for g in selection], k, norm)
+        yield {"part": "masteries", "set": label, "games": selection, "k": k, "norms": norm}, {
+            name: {
+                "champion": m.champion,
+                "games": m.games,
+                "raw_points": m.raw_points,
+                "points": m.points,
+            }
+            for name, m in table.items()
+        }
+    term = mastery.MasteryTerm(mastery.masteries([tuple(g) for g in games], k))
+    probes = [*MASTERY_CHAMPIONS, "aatrox", "YASUO", "Inconnu"]
+    yield {"part": "term", "games": games, "names": probes}, {
+        name: {"logit": term.logit(name), "points": term.points(name), "games": term.games(name)}
+        for name in probes
+    }
+
+    terms = [-3.0, -0.5, 0.0, 0.01, 2.5]
+    probabilities = [0.2, 0.5, 0.73]
+    yield {"part": "win_points", "terms": terms, "probabilities": probabilities}, {
+        "win_points": [mastery.to_win_points(t) for t in terms],
+        "with_term": [[mastery.with_term(p, t) for t in terms] for p in probabilities],
+    }
+
+    # Régression logistique et bootstrap par joueur.
+    players = [r["player"] for r in rows]
+    xs = [r["x"] for r in rows]
+    ys = [r["y"] for r in rows]
+    coef = mastery.fit_logistic(xs, ys)
+    seed = analysis_config.MASTERY_STUDY_SEED
+    boot = mastery.player_bootstrap(players, xs, ys, coef, MASTERY_BOOTSTRAP, seed)
+    deltas = [r["delta"] for r in rows]
+    means = mastery.player_mean_bootstrap(players, deltas, MASTERY_BOOTSTRAP, seed)
+    yield {
+        "part": "logistic",
+        "players": players,
+        "xs": xs,
+        "ys": ys,
+        "values": deltas,
+        "resamples": MASTERY_BOOTSTRAP,
+        "seed": seed,
+    }, {
+        "coef": coef,
+        "predictions": [mastery.predict_logistic(coef, x) for x in xs[:5]],
+        "bootstrap": boot,
+        "cis": [list(mastery.ci95([b[i] for b in boot])) for i in range(len(coef))],
+        "means": means,
+        "mean_ci": list(mastery.ci95(means)),
+    }
+    for size in (1, 2, 40, 200):
+        samples = [round(math.sin(i * 1.7) * 3, 6) for i in range(size)]
+        yield {"part": "ci95", "samples": samples}, list(mastery.ci95(samples))
+    decisions = [
+        ([[0.1, 0.4], [-0.5, -0.1]], [0.01, 0.3]),
+        ([[-0.1, 0.4]], [0.01, 0.3]),
+        ([[0.1, 0.4]], [-0.01, 0.3]),
+        ([], [0.0, 0.3]),
+        ([], [0.0001, 0.3]),
+    ]
+    for coef_cis, gain in decisions:
+        yield {"part": "decide", "coef_cis": coef_cis, "gain_ci": gain}, mastery.decide(
+            [tuple(c) for c in coef_cis], tuple(gain)
+        )
+
+    for label, norm in (("sans normes", None), ("normes", norms)):
+        yield {"part": "leave_one_out", "set": label, "games": own, "k": k, "norms": norm}, (
+            mastery.leave_one_out_points([tuple(g) for g in own], k, norm)
+        )
+
+    # Maîtrise par matchup : une case (joueur, champion) = adversaire -> valeurs.
+    cells = []
+    for player in MASTERY_PLAYERS:
+        for champion in MASTERY_CHAMPIONS:
+            cell = _groups([r for r in by_player[player] if r["champion"] == champion], "opponent")
+            if cell:
+                cells.append(list(cell.values()))
+    k2 = mastery.matchup_shrink_k([{str(i): v for i, v in enumerate(c)} for c in cells])
+    matchup_games = [(r["champion"], r["opponent"], r["delta"]) for r in by_player["p2"]]
+    deviations = mastery.matchup_deviations(matchup_games, k2)
+    yield {
+        "part": "matchup",
+        "cells": cells,
+        "games": [list(g) for g in matchup_games],
+        "k2": k2,
+    }, {
+        "k2": k2,
+        "leave_one_out": mastery.leave_one_out_matchup_deviation(matchup_games, k2),
+        "deviations": [
+            [champion, opponent, games_n, gap]
+            for (champion, opponent), (games_n, gap) in sorted(deviations.items())
+        ],
+    }
+
+
+def _strategy_dict(strategy: strategy_module.Strategy) -> dict[str, Any]:
+    """Forme persistée d'une stratégie, avec son indicateur `calibrated`."""
+    return {**strategy_module.strategy_to_dict(strategy), "calibrated": strategy.is_calibrated}
+
+
+def _strategy_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `strategy` : classement pondéré des drafts, validation, lecture et recherche."""
+    db = _memory_database(conn)
+    evaluator, ks = _evaluator(db)
+    custom = [strategy_module.strategy_from_dict(raw) for raw in CUSTOM_STRATEGIES]
+    strategies = strategy_module.all_strategies(custom)
+    for draft in _eval_drafts(conn, db.get_all_champion_names()):
+        allies = [tuple(p) for p in draft["allies"]]
+        enemies = [tuple(p) for p in draft["enemies"]]
+        output = {}
+        for strategy in strategies:
+            weighted = strategy_module.WeightedEvaluator(evaluator, strategy)
+            logit = weighted.team_logit(allies, enemies)
+            output[strategy.name] = {
+                "calibrated": strategy.is_calibrated,
+                "team_logit": logit,
+                "probability": weighted.probability(logit),
+                "contributions": {
+                    "allies": [
+                        weighted.contribution(c, allies[:i], enemies) for i, c in enumerate(allies)
+                    ],
+                    "enemies": [
+                        weighted.contribution(c, enemies[:i], ()) for i, c in enumerate(enemies)
+                    ],
+                },
+                "parts": {
+                    "allies": [
+                        weighted.parts(c, allies[:i], enemies) for i, c in enumerate(allies)
+                    ],
+                    "enemies": [weighted.parts(c, enemies[:i], ()) for i, c in enumerate(enemies)],
+                },
+                "draw_correction": {
+                    "allies": [weighted.draw_correction(c, enemies) for c in allies],
+                    "enemies": [weighted.draw_correction(c, allies) for c in enemies],
+                },
+            }
+        yield {"part": "draft", **ks, **draft, "custom": CUSTOM_STRATEGIES}, output
+    for raw in STRATEGY_VALIDATION:
+        try:
+            result: dict[str, Any] = {"ok": _strategy_dict(strategy_module.strategy_from_dict(raw))}
+        except ValueError as error:
+            result = {"error": str(error)}
+        yield {"part": "validate", "raw": raw}, result
+    entries = [
+        *CUSTOM_STRATEGIES,
+        {"name": "MINE", "force": 1, "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+        "pas un dict",
+        {"name": "Simple", "force": 1, "duel": 1, "other": 1, "synergy": 1, "mastery": 1},
+        {"name": "Invalide"},
+        STRATEGY_VALIDATION[0],
+    ]
+    for raw in (entries, "pas une liste", None, []):
+        yield {"part": "parse", "raw": raw}, [
+            _strategy_dict(s) for s in strategy_module.parse_strategies(raw)
+        ]
+    for name in ("complet", "COUNTER", "Arbre", None, "inconnu", "mine", "TOUT", 3):
+        found = strategy_module.find_strategy(name, custom)
+        yield {"part": "find", "name": name, "custom": CUSTOM_STRATEGIES}, {
+            **_strategy_dict(found),
+            "system": found.system,
+            "tree": found.tree,
+        }
+    yield {"part": "all", "custom": CUSTOM_STRATEGIES}, [
+        s.name for s in strategy_module.all_strategies(custom)
+    ]
+
+
+def _choices_json(choices: Iterable[Any]) -> list[list[Any]]:
+    """Choix d'un arbre en `[nom, valeur]`."""
+    return [[c.champion, c.value] for c in choices]
+
+
+def _exposure_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `exposure` : popularité, scores D de 50 états de draft, arbres des pools."""
+    db = _memory_database(conn)
+    evaluator, ks = _evaluator(db)
+    names = db.get_all_champion_names()
+    popularity = exposure.lane_popularity(db)
+    yield {"part": "popularity"}, {
+        lane: [[name, share] for name, share in pool] for lane, pool in popularity.items()
+    }
+    rng = random.Random(0)
+    all_names = sorted(names.values())
+    drafts = _eval_drafts(conn, names)
+    for index in range(EXPOSURE_STATES):
+        draft = drafts[index]
+        lane = LANES[index % len(LANES)]
+        pool = [name for name, _ in popularity[lane]]
+        candidates = rng.sample(pool[:30], rng.randrange(4, 11))
+        if index % 5 == 0:
+            candidates.append(candidates[0].upper())  # doublon à la casse près
+        if index % 7 == 0 and draft["allies"]:
+            candidates.append(draft["allies"][0][0])  # déjà posé : écarté
+        state = {
+            "lane": lane,
+            "candidates": candidates,
+            "unavailable": rng.sample(all_names, rng.randrange(4)),
+            "allies": [list(p) for p in draft["allies"]],
+            "enemies": [list(p) for p in draft["enemies"]],
+        }
+        scores = exposure.d_scores(
+            evaluator,
+            lane,
+            candidates,
+            [tuple(p) for p in state["allies"]],
+            [tuple(p) for p in state["enemies"]],
+            state["unavailable"],
+            popularity,
+        )
+        yield {"part": "d_scores", **ks, **state}, [
+            {"champion": s.champion, "known": s.known, "exposure": s.exposure, "total": s.total}
+            for s in scores
+        ]
+    canonical = {name.lower(): name for name in names.values()}
+    pools = json.loads((PARITY_DB.parent / "pools.json").read_text(encoding="utf-8"))
+    for pool in pools:
+        pool = [canonical[name.lower()] for name in pool]
+        lane = pool_value.dominant_lane(db, pool)
+        if lane is None:
+            continue
+        tree = exposure.exposure_tree(evaluator, lane, pool, popularity)
+        yield {"part": "tree", **ks, "lane": lane, "pool": pool}, {
+            "lane": tree.lane,
+            "blind": _choices_json(tree.blind),
+            "counters": [
+                [enemy, share, _choices_json(rows)] for enemy, share, rows in tree.counters
+            ],
+        }
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -595,6 +1083,10 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_scores": _champion_scores_probe,
     "scoring": _scoring_probe,
     "calibration": _calibration_probe,
+    "game_eval": _game_eval_probe,
+    "mastery": _mastery_probe,
+    "strategy": _strategy_probe,
+    "exposure": _exposure_probe,
 }
 
 

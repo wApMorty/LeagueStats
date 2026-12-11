@@ -1,0 +1,76 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Xerath",
+    "support"
+   ],
+   [
+    "Jhin",
+    "bottom"
+   ],
+   [
+    "JarvanIV",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "MissFortune",
+   "Twitch",
+   "Caitlyn",
+   "Yunara"
+  ],
+  "enemies": [
+   [
+    "Kaisa",
+    "middle"
+   ],
+   [
+    "Swain",
+    null
+   ],
+   [
+    "Talon",
+    "top"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": [
+   "Ekko",
+   "Gnar"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Yunara",
+   "exposure": -0.10825632723570582,
+   "known": 0.07524656517369631,
+   "total": -0.03300976206200951
+  },
+  {
+   "champion": "Twitch",
+   "exposure": -0.16078620216627976,
+   "known": 0.028466616780969636,
+   "total": -0.13231958538531013
+  },
+  {
+   "champion": "Caitlyn",
+   "exposure": -0.166169723839444,
+   "known": 0.0077445372268274745,
+   "total": -0.15842518661261654
+  },
+  {
+   "champion": "MissFortune",
+   "exposure": -0.17804468751720637,
+   "known": -0.025711297999732565,
+   "total": -0.20375598551693894
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

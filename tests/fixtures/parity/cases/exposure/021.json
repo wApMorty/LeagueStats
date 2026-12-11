@@ -1,0 +1,107 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Senna",
+    "support"
+   ],
+   [
+    "Ezreal",
+    null
+   ],
+   [
+    "Talon",
+    "jungle"
+   ],
+   [
+    "Galio",
+    "middle"
+   ]
+  ],
+  "candidates": [
+   "KSante",
+   "Aatrox",
+   "Sett",
+   "Camille",
+   "Olaf",
+   "Fiora",
+   "Sion",
+   "Renekton",
+   "Teemo",
+   "KSANTE"
+  ],
+  "enemies": [
+   [
+    "Yasuo",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": [
+   "Bard"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Camille",
+   "exposure": -0.10821050040405142,
+   "known": 0.04686017182197373,
+   "total": -0.06135032858207769
+  },
+  {
+   "champion": "Fiora",
+   "exposure": -0.180071238585947,
+   "known": 0.059764005235423266,
+   "total": -0.12030723335052373
+  },
+  {
+   "champion": "Sion",
+   "exposure": -0.2207583474795354,
+   "known": 0.05953040190116011,
+   "total": -0.1612279455783753
+  },
+  {
+   "champion": "Aatrox",
+   "exposure": -0.159601411784338,
+   "known": -0.011791071284749727,
+   "total": -0.17139248306908775
+  },
+  {
+   "champion": "Renekton",
+   "exposure": -0.1892457379229564,
+   "known": -0.001771755536390275,
+   "total": -0.19101749345934668
+  },
+  {
+   "champion": "Olaf",
+   "exposure": -0.20011877946713494,
+   "known": 0.004139156149520962,
+   "total": -0.19597962331761398
+  },
+  {
+   "champion": "KSante",
+   "exposure": -0.14059431548958426,
+   "known": -0.08990104161546442,
+   "total": -0.23049535710504868
+  },
+  {
+   "champion": "Sett",
+   "exposure": -0.23159668875512418,
+   "known": -0.0012387294705903046,
+   "total": -0.2328354182257145
+  },
+  {
+   "champion": "Teemo",
+   "exposure": -0.24888095622183634,
+   "known": 0.004610367869000263,
+   "total": -0.24427058835283608
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

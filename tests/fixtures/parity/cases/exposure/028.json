@@ -1,0 +1,88 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Lucian",
+    null
+   ],
+   [
+    "Locke",
+    "middle"
+   ],
+   [
+    "Senna",
+    null
+   ],
+   [
+    "JarvanIV",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Veigar",
+   "Hwei",
+   "Diana",
+   "Syndra",
+   "Yasuo",
+   "Orianna",
+   "Viktor"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": [
+   "Gragas",
+   "Ryze"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Veigar",
+   "exposure": -0.2232511859584096,
+   "known": 0.04117369608494357,
+   "total": -0.18207748987346603
+  },
+  {
+   "champion": "Diana",
+   "exposure": -0.19833120858695769,
+   "known": 0.013765311990824147,
+   "total": -0.18456589659613354
+  },
+  {
+   "champion": "Hwei",
+   "exposure": -0.19776687546971092,
+   "known": -0.0005074342503364126,
+   "total": -0.19827430972004734
+  },
+  {
+   "champion": "Viktor",
+   "exposure": -0.1844690274235377,
+   "known": -0.01927942641829778,
+   "total": -0.2037484538418355
+  },
+  {
+   "champion": "Orianna",
+   "exposure": -0.10983899572446193,
+   "known": -0.10677666905739247,
+   "total": -0.2166156647818544
+  },
+  {
+   "champion": "Syndra",
+   "exposure": -0.19602291030025148,
+   "known": -0.029418271906950857,
+   "total": -0.22544118220720233
+  },
+  {
+   "champion": "Yasuo",
+   "exposure": -0.27076733319745555,
+   "known": -0.07560994754009252,
+   "total": -0.3463772807375481
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

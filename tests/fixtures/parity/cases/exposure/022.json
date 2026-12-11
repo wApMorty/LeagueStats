@@ -1,0 +1,118 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Tristana",
+    "bottom"
+   ],
+   [
+    "Ivern",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Rengar",
+   "Qiyana",
+   "XinZhao",
+   "Warwick",
+   "Vi",
+   "Ekko",
+   "Khazix",
+   "Graves",
+   "Briar",
+   "Hecarim",
+   "Tristana"
+  ],
+  "enemies": [
+   [
+    "Shyvana",
+    null
+   ],
+   [
+    "Karthus",
+    null
+   ],
+   [
+    "Yone",
+    null
+   ],
+   [
+    "Alistar",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": [
+   "Akshan"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Ekko",
+   "exposure": -0.13065499010886664,
+   "known": 0.016204410899352116,
+   "total": -0.11445057920951451
+  },
+  {
+   "champion": "Hecarim",
+   "exposure": -0.13416054117977824,
+   "known": -0.04070922484671105,
+   "total": -0.1748697660264893
+  },
+  {
+   "champion": "XinZhao",
+   "exposure": -0.1489260415354819,
+   "known": -0.030289428518889185,
+   "total": -0.17921547005437108
+  },
+  {
+   "champion": "Warwick",
+   "exposure": -0.229951886845885,
+   "known": 0.04790391930417405,
+   "total": -0.18204796754171093
+  },
+  {
+   "champion": "Qiyana",
+   "exposure": -0.11521359232946561,
+   "known": -0.08663633031661518,
+   "total": -0.2018499226460808
+  },
+  {
+   "champion": "Briar",
+   "exposure": -0.22089457957164793,
+   "known": 0.012764322372233508,
+   "total": -0.20813025719941441
+  },
+  {
+   "champion": "Graves",
+   "exposure": -0.16602886036182316,
+   "known": -0.04768710012106784,
+   "total": -0.213715960482891
+  },
+  {
+   "champion": "Vi",
+   "exposure": -0.19058899811938762,
+   "known": -0.09203037852390294,
+   "total": -0.28261937664329057
+  },
+  {
+   "champion": "Khazix",
+   "exposure": -0.20548587830984655,
+   "known": -0.10561610530573784,
+   "total": -0.3111019836155844
+  },
+  {
+   "champion": "Rengar",
+   "exposure": -0.17840959295889663,
+   "known": -0.13314293679120254,
+   "total": -0.31155252975009917
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

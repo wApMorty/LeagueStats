@@ -1,0 +1,90 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Jinx",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "KogMaw",
+   "Caitlyn",
+   "Kalista",
+   "Aphelios",
+   "Samira",
+   "Xayah"
+  ],
+  "enemies": [
+   [
+    "Vi",
+    "support"
+   ],
+   [
+    "Twitch",
+    "top"
+   ],
+   [
+    "Lulu",
+    "jungle"
+   ],
+   [
+    "Gragas",
+    "bottom"
+   ],
+   [
+    "Locke",
+    "middle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": [
+   "Rumble",
+   "Chogath"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Samira",
+   "exposure": 0.0,
+   "known": 0.116789914372211,
+   "total": 0.116789914372211
+  },
+  {
+   "champion": "Xayah",
+   "exposure": 0.0,
+   "known": 0.07504531607059996,
+   "total": 0.07504531607059996
+  },
+  {
+   "champion": "KogMaw",
+   "exposure": 0.0,
+   "known": 0.049728553067878024,
+   "total": 0.049728553067878024
+  },
+  {
+   "champion": "Caitlyn",
+   "exposure": 0.0,
+   "known": -0.00510894341364492,
+   "total": -0.00510894341364492
+  },
+  {
+   "champion": "Aphelios",
+   "exposure": 0.0,
+   "known": -0.015394783806163145,
+   "total": -0.015394783806163145
+  },
+  {
+   "champion": "Kalista",
+   "exposure": 0.0,
+   "known": -0.10804409832890753,
+   "total": -0.10804409832890753
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

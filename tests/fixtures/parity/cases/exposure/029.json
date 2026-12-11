@@ -1,0 +1,104 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Darius",
+    "jungle"
+   ],
+   [
+    "Ashe",
+    null
+   ],
+   [
+    "Janna",
+    "support"
+   ],
+   [
+    "Irelia",
+    "top"
+   ],
+   [
+    "Akali",
+    "middle"
+   ]
+  ],
+  "candidates": [
+   "Zeri",
+   "Kalista",
+   "Vayne",
+   "Kaisa",
+   "Jhin",
+   "KogMaw",
+   "Aphelios",
+   "Ashe",
+   "Darius"
+  ],
+  "enemies": [
+   [
+    "Ekko",
+    "top"
+   ],
+   [
+    "Rengar",
+    "bottom"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": [
+   "Aurora",
+   "Rammus",
+   "Ivern"
+  ]
+ },
+ "output": [
+  {
+   "champion": "KogMaw",
+   "exposure": -0.07862178264396819,
+   "known": 0.08803406725645968,
+   "total": 0.009412284612491495
+  },
+  {
+   "champion": "Kalista",
+   "exposure": -0.08707614802781496,
+   "known": 0.05470615515103645,
+   "total": -0.03236999287677852
+  },
+  {
+   "champion": "Aphelios",
+   "exposure": -0.05881058129383118,
+   "known": -0.027449851311504403,
+   "total": -0.08626043260533559
+  },
+  {
+   "champion": "Kaisa",
+   "exposure": -0.10855816821171238,
+   "known": -0.014933346201403032,
+   "total": -0.12349151441311541
+  },
+  {
+   "champion": "Jhin",
+   "exposure": -0.08793199323801762,
+   "known": -0.041349447101346345,
+   "total": -0.12928144033936395
+  },
+  {
+   "champion": "Vayne",
+   "exposure": -0.10890014087539646,
+   "known": -0.07098838487234761,
+   "total": -0.17988852574774405
+  },
+  {
+   "champion": "Zeri",
+   "exposure": -0.07039132464754178,
+   "known": -0.1454013463240565,
+   "total": -0.21579267097159827
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

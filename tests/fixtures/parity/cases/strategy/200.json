@@ -1,0 +1,29 @@
+{
+ "input": {
+  "part": "validate",
+  "raw": {
+   "duel": 2,
+   "force": 1,
+   "mastery": 3,
+   "name": "Ok",
+   "other": 0.5,
+   "synergy": 0
+  }
+ },
+ "output": {
+  "ok": {
+   "calibrated": false,
+   "duel": 2.0,
+   "force": 1.0,
+   "mastery": 3.0,
+   "name": "Ok",
+   "other": 0.5,
+   "search": false,
+   "synergy": 0.0
+  }
+ },
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

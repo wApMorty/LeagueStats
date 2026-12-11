@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Jhin",
+    "bottom"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    0.17413378744350183,
+    0.00578124174312426,
+    -0.006577396819063912
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    0.00578124174312426
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": 0.00578124174312426,
+  "win_probability": 0.501445306410273
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

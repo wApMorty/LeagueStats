@@ -1,0 +1,71 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Ezreal",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "Corki",
+   "Tristana",
+   "Aphelios",
+   "Vayne"
+  ],
+  "enemies": [
+   [
+    "Milio",
+    "middle"
+   ],
+   [
+    "Caitlyn",
+    null
+   ],
+   [
+    "Khazix",
+    "top"
+   ],
+   [
+    "Ekko",
+    "jungle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": [
+   "Tryndamere"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Aphelios",
+   "exposure": -0.06362110256640542,
+   "known": 0.07050724925103105,
+   "total": 0.00688614668462563
+  },
+  {
+   "champion": "Tristana",
+   "exposure": -0.09962709898881789,
+   "known": -0.03748746963840023,
+   "total": -0.1371145686272181
+  },
+  {
+   "champion": "Corki",
+   "exposure": -0.04440679165158641,
+   "known": -0.10873284384884191,
+   "total": -0.1531396355004283
+  },
+  {
+   "champion": "Vayne",
+   "exposure": -0.11791324629959021,
+   "known": -0.11280647597389619,
+   "total": -0.23071972227348642
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Aurora",
+    null
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    0.8030290573422931,
+    0.02666056470376413,
+    0.0
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    0.02666056470376413
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": 0.02666056470376413,
+  "win_probability": 0.5066647464134081
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

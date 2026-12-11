@@ -1,0 +1,20 @@
+{
+ "input": {
+  "part": "validate",
+  "raw": {
+   "duel": 0,
+   "force": 0,
+   "mastery": 0,
+   "name": "Zeros",
+   "other": 0,
+   "synergy": 0
+  }
+ },
+ "output": {
+  "error": "au moins un poids doit être non nul"
+ },
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

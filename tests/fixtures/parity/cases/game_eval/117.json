@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Hwei",
+    "support"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    0.5228537259890942,
+    0.017358743702837926,
+    0.09809365092912783
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    0.017358743702837926
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": 0.017358743702837926,
+  "win_probability": 0.5043395769573157
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

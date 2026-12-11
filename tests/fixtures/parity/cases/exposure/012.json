@@ -1,0 +1,123 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Kaisa",
+    null
+   ],
+   [
+    "Aurora",
+    "middle"
+   ],
+   [
+    "MasterYi",
+    "jungle"
+   ],
+   [
+    "Alistar",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "JarvanIV",
+   "Warwick",
+   "Jayce",
+   "Elise",
+   "Nocturne",
+   "Rengar",
+   "Chogath",
+   "XinZhao",
+   "Ekko",
+   "Khazix"
+  ],
+  "enemies": [
+   [
+    "Ahri",
+    "support"
+   ],
+   [
+    "Yunara",
+    "jungle"
+   ],
+   [
+    "Leblanc",
+    "middle"
+   ],
+   [
+    "Aatrox",
+    "bottom"
+   ],
+   [
+    "Chogath",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": [
+   "KSante"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Rengar",
+   "exposure": -0.027070463400657566,
+   "known": 0.06059652566887735,
+   "total": 0.03352606226821978
+  },
+  {
+   "champion": "Elise",
+   "exposure": -0.016759013304827302,
+   "known": 0.040440030315916774,
+   "total": 0.023681017011089472
+  },
+  {
+   "champion": "JarvanIV",
+   "exposure": -0.014968205463730126,
+   "known": 0.032495502293617716,
+   "total": 0.01752729682988759
+  },
+  {
+   "champion": "Ekko",
+   "exposure": -0.014308244327655166,
+   "known": -0.0030476150007822975,
+   "total": -0.017355859328437463
+  },
+  {
+   "champion": "Jayce",
+   "exposure": -0.017831913746522265,
+   "known": -0.022254517350042143,
+   "total": -0.04008643109656441
+  },
+  {
+   "champion": "Khazix",
+   "exposure": -0.016585074531825297,
+   "known": -0.04010405323386832,
+   "total": -0.05668912776569362
+  },
+  {
+   "champion": "XinZhao",
+   "exposure": -0.02026686727785753,
+   "known": -0.03983857521041782,
+   "total": -0.06010544248827535
+  },
+  {
+   "champion": "Warwick",
+   "exposure": -0.019059792957375105,
+   "known": -0.052059515580286216,
+   "total": -0.07111930853766132
+  },
+  {
+   "champion": "Nocturne",
+   "exposure": -0.03138953842196417,
+   "known": -0.08029468347041593,
+   "total": -0.1116842218923801
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

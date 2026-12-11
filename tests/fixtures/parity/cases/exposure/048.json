@@ -1,0 +1,60 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Tristana",
+    "bottom"
+   ],
+   [
+    "Sylas",
+    "jungle"
+   ],
+   [
+    "Nautilus",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "Zoe",
+   "Yone",
+   "Xerath",
+   "Zed"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Zed",
+   "exposure": -0.1618616476558478,
+   "known": 0.016811591832888866,
+   "total": -0.14505005582295893
+  },
+  {
+   "champion": "Xerath",
+   "exposure": -0.2624722749718744,
+   "known": 0.05927134990811981,
+   "total": -0.20320092506375462
+  },
+  {
+   "champion": "Zoe",
+   "exposure": -0.1603128237372797,
+   "known": -0.05010074192641694,
+   "total": -0.21041356566369665
+  },
+  {
+   "champion": "Yone",
+   "exposure": -0.2409274497283574,
+   "known": -0.024064003733902536,
+   "total": -0.26499145346225994
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

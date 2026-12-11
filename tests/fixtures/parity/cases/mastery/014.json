@@ -1,0 +1,20 @@
+{
+ "input": {
+  "coef_cis": [
+   [
+    -0.1,
+    0.4
+   ]
+  ],
+  "gain_ci": [
+   0.01,
+   0.3
+  ],
+  "part": "decide"
+ },
+ "output": false,
+ "probe": "mastery",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

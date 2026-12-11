@@ -1,0 +1,102 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Elise",
+    null
+   ],
+   [
+    "Nautilus",
+    "support"
+   ],
+   [
+    "Malzahar",
+    "middle"
+   ],
+   [
+    "Akali",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "Braum",
+   "Leona",
+   "Janna",
+   "Pyke",
+   "Rell",
+   "Sona",
+   "Yuumi",
+   "Soraka",
+   "Elise"
+  ],
+  "enemies": [
+   [
+    "Caitlyn",
+    "bottom"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": [
+   "Mel",
+   "Smolder",
+   "Yorick"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Sona",
+   "exposure": -0.10337885925142229,
+   "known": 0.07190775012803104,
+   "total": -0.03147110912339125
+  },
+  {
+   "champion": "Janna",
+   "exposure": -0.07325540363097453,
+   "known": 0.025035041708767507,
+   "total": -0.04822036192220702
+  },
+  {
+   "champion": "Rell",
+   "exposure": -0.11722087684222508,
+   "known": 0.05960083156051017,
+   "total": -0.05762004528171491
+  },
+  {
+   "champion": "Soraka",
+   "exposure": -0.12193944743601784,
+   "known": 0.03076062883801856,
+   "total": -0.09117881859799928
+  },
+  {
+   "champion": "Leona",
+   "exposure": -0.16786268297322368,
+   "known": 0.05613652510718634,
+   "total": -0.11172615786603735
+  },
+  {
+   "champion": "Pyke",
+   "exposure": -0.13168805302891445,
+   "known": -0.0032506403175884516,
+   "total": -0.1349386933465029
+  },
+  {
+   "champion": "Braum",
+   "exposure": -0.1396523367009495,
+   "known": -0.02201098504231392,
+   "total": -0.16166332174326342
+  },
+  {
+   "champion": "Yuumi",
+   "exposure": -0.1594652805295326,
+   "known": -0.08697787196059992,
+   "total": -0.24644315249013252
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

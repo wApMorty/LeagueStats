@@ -1,0 +1,120 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Brand",
+    "bottom"
+   ],
+   [
+    "Syndra",
+    "middle"
+   ],
+   [
+    "Shyvana",
+    "jungle"
+   ],
+   [
+    "Nami",
+    null
+   ],
+   [
+    "Olaf",
+    "top"
+   ]
+  ],
+  "candidates": [
+   "Sion",
+   "Akali",
+   "Ornn",
+   "Volibear",
+   "Teemo",
+   "Malphite",
+   "Yone",
+   "Garen",
+   "Yasuo",
+   "Aatrox",
+   "SION"
+  ],
+  "enemies": [
+   [
+    "Warwick",
+    "top"
+   ],
+   [
+    "Sivir",
+    "support"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Teemo",
+   "exposure": -0.11326544531220745,
+   "known": 0.09324143041785965,
+   "total": -0.020024014894347797
+  },
+  {
+   "champion": "Garen",
+   "exposure": -0.09170206145626959,
+   "known": 0.0701472779094855,
+   "total": -0.021554783546784098
+  },
+  {
+   "champion": "Ornn",
+   "exposure": -0.05069904858440588,
+   "known": -0.018641029851198164,
+   "total": -0.06934007843560405
+  },
+  {
+   "champion": "Volibear",
+   "exposure": -0.08817520227889458,
+   "known": -0.009150165956965429,
+   "total": -0.09732536823586001
+  },
+  {
+   "champion": "Malphite",
+   "exposure": -0.10443899529081115,
+   "known": -0.01090317470592057,
+   "total": -0.11534216999673172
+  },
+  {
+   "champion": "Sion",
+   "exposure": -0.07859623986059248,
+   "known": -0.03855649046377466,
+   "total": -0.11715273032436715
+  },
+  {
+   "champion": "Akali",
+   "exposure": -0.09776711548576292,
+   "known": -0.03928037656381741,
+   "total": -0.13704749204958033
+  },
+  {
+   "champion": "Aatrox",
+   "exposure": -0.06354229597281683,
+   "known": -0.07860612306954518,
+   "total": -0.142148419042362
+  },
+  {
+   "champion": "Yasuo",
+   "exposure": -0.07672466179354988,
+   "known": -0.06801333952249604,
+   "total": -0.14473800131604592
+  },
+  {
+   "champion": "Yone",
+   "exposure": -0.10261318031983854,
+   "known": -0.04462296113823217,
+   "total": -0.1472361414580707
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

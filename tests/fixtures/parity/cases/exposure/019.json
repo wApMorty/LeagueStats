@@ -1,0 +1,72 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Aphelios",
+    null
+   ],
+   [
+    "Diana",
+    null
+   ],
+   [
+    "Vi",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Lucian",
+   "Ezreal",
+   "Samira",
+   "Ashe"
+  ],
+  "enemies": [
+   [
+    "Zed",
+    "top"
+   ],
+   [
+    "LeeSin",
+    "support"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": [
+   "Rengar",
+   "Illaoi"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Ashe",
+   "exposure": -0.14576762714933011,
+   "known": -0.016221543684730652,
+   "total": -0.16198917083406078
+  },
+  {
+   "champion": "Lucian",
+   "exposure": -0.07440727049407804,
+   "known": -0.097834999140545,
+   "total": -0.17224226963462302
+  },
+  {
+   "champion": "Samira",
+   "exposure": -0.1932045893714182,
+   "known": -0.006163921396332755,
+   "total": -0.19936851076775097
+  },
+  {
+   "champion": "Ezreal",
+   "exposure": -0.11106782563834203,
+   "known": -0.13511632913365726,
+   "total": -0.2461841547719993
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

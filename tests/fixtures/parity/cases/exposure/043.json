@@ -1,0 +1,83 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Tristana",
+    "middle"
+   ],
+   [
+    "Seraphine",
+    null
+   ],
+   [
+    "Shaco",
+    null
+   ],
+   [
+    "Corki",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "Locke",
+   "Kassadin",
+   "Hwei",
+   "Zed",
+   "Yasuo",
+   "Lux",
+   "Tristana"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": [
+   "Yunara",
+   "Cassiopeia",
+   "Blitzcrank"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Kassadin",
+   "exposure": -0.16536753073748225,
+   "known": 0.027605927095984698,
+   "total": -0.13776160364149756
+  },
+  {
+   "champion": "Hwei",
+   "exposure": -0.20989078546308512,
+   "known": 0.031699676776931855,
+   "total": -0.17819110868615326
+  },
+  {
+   "champion": "Zed",
+   "exposure": -0.17025420869132032,
+   "known": -0.032954441185900796,
+   "total": -0.20320864987722112
+  },
+  {
+   "champion": "Lux",
+   "exposure": -0.2406543239266602,
+   "known": 0.01673021260795974,
+   "total": -0.22392411131870046
+  },
+  {
+   "champion": "Locke",
+   "exposure": -0.2331325130806615,
+   "known": -0.06730448767601577,
+   "total": -0.30043700075667723
+  },
+  {
+   "champion": "Yasuo",
+   "exposure": -0.2648469230942802,
+   "known": -0.04919071397030177,
+   "total": -0.314037637064582
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

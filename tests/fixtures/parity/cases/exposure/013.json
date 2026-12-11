@@ -1,0 +1,123 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Sona",
+    "support"
+   ],
+   [
+    "Kaisa",
+    "bottom"
+   ],
+   [
+    "Qiyana",
+    null
+   ],
+   [
+    "Smolder",
+    "middle"
+   ]
+  ],
+  "candidates": [
+   "Vladimir",
+   "Vex",
+   "Leblanc",
+   "Annie",
+   "Sylas",
+   "Orianna",
+   "Fizz",
+   "Hwei",
+   "Lux"
+  ],
+  "enemies": [
+   [
+    "Yuumi",
+    null
+   ],
+   [
+    "Rammus",
+    null
+   ],
+   [
+    "Malzahar",
+    null
+   ],
+   [
+    "Yunara",
+    null
+   ],
+   [
+    "Sett",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": [
+   "Camille",
+   "Milio"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Annie",
+   "exposure": -0.1865392407208843,
+   "known": 0.09442791901539503,
+   "total": -0.09211132170548926
+  },
+  {
+   "champion": "Hwei",
+   "exposure": -0.21146205524528638,
+   "known": 0.11792669664959056,
+   "total": -0.09353535859569583
+  },
+  {
+   "champion": "Fizz",
+   "exposure": -0.257502116762616,
+   "known": 0.09504761110939701,
+   "total": -0.16245450565321895
+  },
+  {
+   "champion": "Orianna",
+   "exposure": -0.1360122309179594,
+   "known": -0.04600484059106796,
+   "total": -0.18201707150902735
+  },
+  {
+   "champion": "Vex",
+   "exposure": -0.2360146672451615,
+   "known": -0.010529466190152811,
+   "total": -0.24654413343531434
+  },
+  {
+   "champion": "Lux",
+   "exposure": -0.23755987115358618,
+   "known": -0.013302172174471525,
+   "total": -0.2508620433280577
+  },
+  {
+   "champion": "Leblanc",
+   "exposure": -0.1992418220979055,
+   "known": -0.06749272237820311,
+   "total": -0.2667345444761086
+  },
+  {
+   "champion": "Sylas",
+   "exposure": -0.19221594746770435,
+   "known": -0.09950286636212284,
+   "total": -0.2917188138298272
+  },
+  {
+   "champion": "Vladimir",
+   "exposure": -0.16746281246799471,
+   "known": -0.13380183056655917,
+   "total": -0.3012646430345539
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

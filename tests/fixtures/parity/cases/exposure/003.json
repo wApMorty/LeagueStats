@@ -1,0 +1,78 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Taliyah",
+    "jungle"
+   ],
+   [
+    "Nautilus",
+    "support"
+   ],
+   [
+    "Kaisa",
+    "bottom"
+   ],
+   [
+    "Ahri",
+    "middle"
+   ],
+   [
+    "Garen",
+    null
+   ]
+  ],
+  "candidates": [
+   "Kassadin",
+   "Viktor",
+   "Aurora",
+   "Taliyah"
+  ],
+  "enemies": [
+   [
+    "Belveth",
+    "top"
+   ],
+   [
+    "Sivir",
+    "support"
+   ],
+   [
+    "Olaf",
+    "bottom"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": [
+   "Shaco",
+   "Twitch"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Viktor",
+   "exposure": -0.1238050572471707,
+   "known": 0.045963738154389346,
+   "total": -0.07784131909278136
+  },
+  {
+   "champion": "Kassadin",
+   "exposure": -0.10758791451142247,
+   "known": -0.008109302901906156,
+   "total": -0.11569721741332863
+  },
+  {
+   "champion": "Aurora",
+   "exposure": -0.08335997208637799,
+   "known": -0.04418237360481127,
+   "total": -0.12754234569118927
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

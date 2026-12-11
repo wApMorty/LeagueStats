@@ -1,0 +1,84 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Janna",
+    "support"
+   ],
+   [
+    "Kassadin",
+    "middle"
+   ]
+  ],
+  "candidates": [
+   "Caitlyn",
+   "Zeri",
+   "Draven",
+   "Aphelios",
+   "Xayah",
+   "Lucian",
+   "Kaisa",
+   "MissFortune"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Draven",
+   "exposure": -0.11840844129130237,
+   "known": 0.02676076582509101,
+   "total": -0.09164767546621136
+  },
+  {
+   "champion": "Zeri",
+   "exposure": -0.15361130950850627,
+   "known": 0.04332613525910293,
+   "total": -0.11028517424940334
+  },
+  {
+   "champion": "Aphelios",
+   "exposure": -0.12276001906143418,
+   "known": -0.0029982306021987272,
+   "total": -0.12575824966363292
+  },
+  {
+   "champion": "Lucian",
+   "exposure": -0.1281584763725927,
+   "known": -0.03747058066920056,
+   "total": -0.16562905704179326
+  },
+  {
+   "champion": "Xayah",
+   "exposure": -0.20391301074285967,
+   "known": 0.01418142645735493,
+   "total": -0.18973158428550474
+  },
+  {
+   "champion": "Kaisa",
+   "exposure": -0.22994517866286748,
+   "known": -0.02315001018140065,
+   "total": -0.2530951888442681
+  },
+  {
+   "champion": "Caitlyn",
+   "exposure": -0.23537129042153646,
+   "known": -0.022161543523572257,
+   "total": -0.25753283394510873
+  },
+  {
+   "champion": "MissFortune",
+   "exposure": -0.2525883271275323,
+   "known": -0.03098522970428987,
+   "total": -0.28357355683182217
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

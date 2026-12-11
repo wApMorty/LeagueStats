@@ -1,0 +1,102 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Lulu",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "XinZhao",
+   "JarvanIV",
+   "Kayn",
+   "Shaco",
+   "Sylas",
+   "Evelynn",
+   "MonkeyKing",
+   "Nocturne",
+   "Hecarim"
+  ],
+  "enemies": [
+   [
+    "Xerath",
+    "middle"
+   ],
+   [
+    "Akshan",
+    "jungle"
+   ],
+   [
+    "Sylas",
+    null
+   ],
+   [
+    "Twitch",
+    "support"
+   ],
+   [
+    "Sett",
+    "bottom"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "JarvanIV",
+   "exposure": -0.014658090224300762,
+   "known": 0.08289838696064296,
+   "total": 0.0682402967363422
+  },
+  {
+   "champion": "Nocturne",
+   "exposure": -0.033362889274321954,
+   "known": 0.09563906488915748,
+   "total": 0.062276175614835526
+  },
+  {
+   "champion": "Shaco",
+   "exposure": -0.032074800518426434,
+   "known": 0.08137784729797472,
+   "total": 0.04930304677954828
+  },
+  {
+   "champion": "Evelynn",
+   "exposure": -0.023146549889570794,
+   "known": 0.07164330131385961,
+   "total": 0.04849675142428882
+  },
+  {
+   "champion": "MonkeyKing",
+   "exposure": -0.02723486502569245,
+   "known": 0.06913884909767877,
+   "total": 0.041903984071986325
+  },
+  {
+   "champion": "XinZhao",
+   "exposure": -0.023458113242133323,
+   "known": 0.0568507843197494,
+   "total": 0.03339267107761608
+  },
+  {
+   "champion": "Kayn",
+   "exposure": -0.03905804749971196,
+   "known": -0.007743304425771122,
+   "total": -0.04680135192548308
+  },
+  {
+   "champion": "Hecarim",
+   "exposure": -0.021104736249286618,
+   "known": -0.034632664735784406,
+   "total": -0.055737400985071024
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

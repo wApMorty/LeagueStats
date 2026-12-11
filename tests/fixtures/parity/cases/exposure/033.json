@@ -1,0 +1,57 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Briar",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Fizz",
+   "Taliyah",
+   "Annie",
+   "Lissandra"
+  ],
+  "enemies": [
+   [
+    "MonkeyKing",
+    "jungle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Annie",
+   "exposure": -0.16541763287176375,
+   "known": 0.06060301358309345,
+   "total": -0.10481461928867031
+  },
+  {
+   "champion": "Taliyah",
+   "exposure": -0.15562872503118833,
+   "known": 0.013967157251598663,
+   "total": -0.14166156777958966
+  },
+  {
+   "champion": "Lissandra",
+   "exposure": -0.1807477404572638,
+   "known": 0.017413018066078173,
+   "total": -0.16333472239118563
+  },
+  {
+   "champion": "Fizz",
+   "exposure": -0.2129750023412335,
+   "known": -0.0103542071012905,
+   "total": -0.22332920944252402
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

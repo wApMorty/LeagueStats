@@ -1,0 +1,29 @@
+{
+ "input": {
+  "part": "validate",
+  "raw": {
+   "duel": 0,
+   "force": 0,
+   "mastery": 0,
+   "name": "Un seul",
+   "other": 0,
+   "synergy": 0.25
+  }
+ },
+ "output": {
+  "ok": {
+   "calibrated": false,
+   "duel": 0.0,
+   "force": 0.0,
+   "mastery": 0.0,
+   "name": "Un seul",
+   "other": 0.0,
+   "search": false,
+   "synergy": 0.25
+  }
+ },
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

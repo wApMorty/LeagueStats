@@ -1,0 +1,90 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Ashe",
+    "bottom"
+   ],
+   [
+    "Seraphine",
+    "support"
+   ],
+   [
+    "Malphite",
+    "jungle"
+   ],
+   [
+    "Sylas",
+    "middle"
+   ],
+   [
+    "Shen",
+    "top"
+   ]
+  ],
+  "candidates": [
+   "Pantheon",
+   "DrMundo",
+   "Yone",
+   "Zaahen",
+   "PANTHEON"
+  ],
+  "enemies": [
+   [
+    "Viego",
+    null
+   ],
+   [
+    "Aphelios",
+    null
+   ],
+   [
+    "Darius",
+    null
+   ],
+   [
+    "Lux",
+    null
+   ],
+   [
+    "Swain",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Zaahen",
+   "exposure": -0.1550583656749043,
+   "known": 0.11726333649217428,
+   "total": -0.03779502918273002
+  },
+  {
+   "champion": "Pantheon",
+   "exposure": -0.13916002557246476,
+   "known": 0.006315116165428003,
+   "total": -0.13284490940703675
+  },
+  {
+   "champion": "DrMundo",
+   "exposure": -0.2754971072441039,
+   "known": 0.10638355153178283,
+   "total": -0.1691135557123211
+  },
+  {
+   "champion": "Yone",
+   "exposure": -0.2461656370881995,
+   "known": 0.02158591272195675,
+   "total": -0.22457972436624274
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

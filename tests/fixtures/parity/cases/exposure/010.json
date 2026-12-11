@@ -1,0 +1,107 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Katarina",
+    "bottom"
+   ],
+   [
+    "Morgana",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "Zilean",
+   "Pyke",
+   "Milio",
+   "Janna",
+   "Seraphine",
+   "Lux",
+   "Karma",
+   "Blitzcrank"
+  ],
+  "enemies": [
+   [
+    "Maokai",
+    null
+   ],
+   [
+    "Qiyana",
+    null
+   ],
+   [
+    "Aatrox",
+    null
+   ],
+   [
+    "Udyr",
+    null
+   ],
+   [
+    "Samira",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": [
+   "Annie"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Janna",
+   "exposure": -0.0860827457812209,
+   "known": 0.0364812043145258,
+   "total": -0.0496015414666951
+  },
+  {
+   "champion": "Zilean",
+   "exposure": -0.17834086237443755,
+   "known": 0.09797590057152668,
+   "total": -0.08036496180291088
+  },
+  {
+   "champion": "Milio",
+   "exposure": -0.1601286681068599,
+   "known": 0.010978821178286212,
+   "total": -0.1491498469285737
+  },
+  {
+   "champion": "Blitzcrank",
+   "exposure": -0.20638636120557255,
+   "known": 0.04719978490042223,
+   "total": -0.15918657630515032
+  },
+  {
+   "champion": "Seraphine",
+   "exposure": -0.21134401124057545,
+   "known": -0.038107760230425475,
+   "total": -0.24945177147100092
+  },
+  {
+   "champion": "Pyke",
+   "exposure": -0.18428582281447065,
+   "known": -0.0948762548833111,
+   "total": -0.27916207769778173
+  },
+  {
+   "champion": "Karma",
+   "exposure": -0.16392766444497486,
+   "known": -0.11647961595148414,
+   "total": -0.280407280396459
+  },
+  {
+   "champion": "Lux",
+   "exposure": -0.2901476585259328,
+   "known": -0.12598002106565528,
+   "total": -0.41612767959158803
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Kalista",
+    "bottom"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    -0.8033254089686324,
+    -0.026670403577758593,
+    0.0007625874582420256
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    -0.026670403577758593
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": -0.026670403577758593,
+  "win_probability": 0.49333279430528604
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

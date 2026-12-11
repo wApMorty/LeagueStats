@@ -1,0 +1,109 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Zed",
+    "middle"
+   ],
+   [
+    "Twitch",
+    null
+   ],
+   [
+    "Pyke",
+    "support"
+   ],
+   [
+    "Ornn",
+    "top"
+   ]
+  ],
+  "candidates": [
+   "Seraphine",
+   "Senna",
+   "Zilean",
+   "Karma",
+   "Milio",
+   "Yuumi",
+   "Lulu",
+   "Nami",
+   "Leona",
+   "Zed"
+  ],
+  "enemies": [
+   [
+    "Aphelios",
+    "middle"
+   ],
+   [
+    "Lulu",
+    "support"
+   ],
+   [
+    "Hecarim",
+    "bottom"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "d_scores",
+  "unavailable": [
+   "AurelionSol"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Leona",
+   "exposure": -0.058681389558879485,
+   "known": 0.11209626235994695,
+   "total": 0.053414872801067464
+  },
+  {
+   "champion": "Zilean",
+   "exposure": -0.05380880191856305,
+   "known": 0.05623031901685464,
+   "total": 0.002421517098291588
+  },
+  {
+   "champion": "Nami",
+   "exposure": -0.0422676294342039,
+   "known": 0.03340597948400194,
+   "total": -0.008861649950201965
+  },
+  {
+   "champion": "Senna",
+   "exposure": -0.07194986149506422,
+   "known": 0.04720627194403865,
+   "total": -0.02474358955102557
+  },
+  {
+   "champion": "Seraphine",
+   "exposure": -0.060241881978050915,
+   "known": 0.004051130349451897,
+   "total": -0.05619075162859902
+  },
+  {
+   "champion": "Milio",
+   "exposure": -0.04973962067311008,
+   "known": -0.07509777322680052,
+   "total": -0.1248373938999106
+  },
+  {
+   "champion": "Yuumi",
+   "exposure": -0.06139735553792683,
+   "known": -0.07326310741104121,
+   "total": -0.13466046294896805
+  },
+  {
+   "champion": "Karma",
+   "exposure": -0.037998986757149085,
+   "known": -0.16123348788679012,
+   "total": -0.1992324746439392
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "KogMaw",
+    "middle"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    -0.16578393070048492,
+    -0.0055040264992560995,
+    -0.021129488670371333
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    -0.0055040264992560995
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": -0.0055040264992560995,
+  "win_probability": 0.4986239968489395
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

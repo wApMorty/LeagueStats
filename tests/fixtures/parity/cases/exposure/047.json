@@ -1,0 +1,86 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Tristana",
+    "bottom"
+   ],
+   [
+    "Ivern",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Hecarim",
+   "Taliyah",
+   "Rengar",
+   "Kayn",
+   "Graves",
+   "Lillia",
+   "Chogath",
+   "Khazix"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": [
+   "Yuumi"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Taliyah",
+   "exposure": -0.17879269944210816,
+   "known": 0.035796043240146465,
+   "total": -0.1429966562019617
+  },
+  {
+   "champion": "Kayn",
+   "exposure": -0.2200879246357772,
+   "known": 0.05835782056245317,
+   "total": -0.16173010407332403
+  },
+  {
+   "champion": "Chogath",
+   "exposure": -0.2320156907965861,
+   "known": 0.06884809632747826,
+   "total": -0.16316759446910784
+  },
+  {
+   "champion": "Hecarim",
+   "exposure": -0.1336884955599192,
+   "known": -0.05321903490558777,
+   "total": -0.18690753046550698
+  },
+  {
+   "champion": "Lillia",
+   "exposure": -0.2563172979359297,
+   "known": 0.054433159935492845,
+   "total": -0.20188413800043686
+  },
+  {
+   "champion": "Graves",
+   "exposure": -0.161828915780685,
+   "known": -0.04074863990982042,
+   "total": -0.20257755569050542
+  },
+  {
+   "champion": "Rengar",
+   "exposure": -0.17850468464842278,
+   "known": -0.0905624417382073,
+   "total": -0.2690671263866301
+  },
+  {
+   "champion": "Khazix",
+   "exposure": -0.19352027459452092,
+   "known": -0.08312898862880089,
+   "total": -0.27664926322332184
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

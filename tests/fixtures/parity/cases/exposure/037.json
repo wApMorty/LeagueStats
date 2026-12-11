@@ -1,0 +1,85 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Ezreal",
+    null
+   ]
+  ],
+  "candidates": [
+   "Talon",
+   "XinZhao",
+   "Nocturne",
+   "Qiyana",
+   "Kayn",
+   "Chogath",
+   "Shaco"
+  ],
+  "enemies": [
+   [
+    "Milio",
+    null
+   ],
+   [
+    "Caitlyn",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": [
+   "Akali",
+   "Fizz"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Talon",
+   "exposure": -0.09604914299845813,
+   "known": 0.04428866555835501,
+   "total": -0.05176047744010311
+  },
+  {
+   "champion": "XinZhao",
+   "exposure": -0.15108058798148163,
+   "known": 0.09112218280078749,
+   "total": -0.059958405180694146
+  },
+  {
+   "champion": "Chogath",
+   "exposure": -0.2348430743159976,
+   "known": 0.05895961583570018,
+   "total": -0.1758834584802974
+  },
+  {
+   "champion": "Qiyana",
+   "exposure": -0.10957202775138784,
+   "known": -0.07436873286673683,
+   "total": -0.18394076061812467
+  },
+  {
+   "champion": "Shaco",
+   "exposure": -0.23649118990257217,
+   "known": 0.03179671313753752,
+   "total": -0.20469447676503466
+  },
+  {
+   "champion": "Nocturne",
+   "exposure": -0.22060305803561206,
+   "known": -0.0600369460059306,
+   "total": -0.28064000404154266
+  },
+  {
+   "champion": "Kayn",
+   "exposure": -0.22365456367562206,
+   "known": -0.07555114186920081,
+   "total": -0.29920570554482284
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Rakan",
+    "support"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9
+ },
+ "output": {
+  "champions": [
+   [
+    0.9794327649063703,
+    0.03251716779489149,
+    0.014922760847851813
+   ]
+  ],
+  "contributions": {
+   "allies": [
+    0.03251716779489149
+   ],
+   "enemies": []
+  },
+  "duels": [],
+  "synergies": [],
+  "team_logit": 0.03251716779489149,
+  "win_probability": 0.5081285757212419
+ },
+ "probe": "game_eval",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

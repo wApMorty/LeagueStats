@@ -1,0 +1,90 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Pantheon",
+    "jungle"
+   ],
+   [
+    "Zyra",
+    "support"
+   ],
+   [
+    "Xayah",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "MonkeyKing",
+   "MasterYi",
+   "Zed",
+   "Taliyah",
+   "Graves",
+   "Briar",
+   "Khazix",
+   "Nocturne"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "d_scores",
+  "unavailable": [
+   "Malzahar"
+  ]
+ },
+ "output": [
+  {
+   "champion": "MonkeyKing",
+   "exposure": -0.21558295548781498,
+   "known": 0.07069566336409532,
+   "total": -0.14488729212371965
+  },
+  {
+   "champion": "Taliyah",
+   "exposure": -0.1800884882369269,
+   "known": -0.01365909115772689,
+   "total": -0.1937475793946538
+  },
+  {
+   "champion": "Briar",
+   "exposure": -0.2174287627500764,
+   "known": 0.023278294059090134,
+   "total": -0.19415046869098626
+  },
+  {
+   "champion": "Khazix",
+   "exposure": -0.2041368696920226,
+   "known": -0.0038383198763315366,
+   "total": -0.20797518956835415
+  },
+  {
+   "champion": "Graves",
+   "exposure": -0.16729184610286588,
+   "known": -0.06654834683155603,
+   "total": -0.2338401929344219
+  },
+  {
+   "champion": "MasterYi",
+   "exposure": -0.2510836397390135,
+   "known": 0.005239803125815526,
+   "total": -0.24584383661319797
+  },
+  {
+   "champion": "Zed",
+   "exposure": -0.15102958275706688,
+   "known": -0.10171484568048542,
+   "total": -0.2527444284375523
+  },
+  {
+   "champion": "Nocturne",
+   "exposure": -0.232467287476404,
+   "known": -0.058063741771408925,
+   "total": -0.29053102924781293
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

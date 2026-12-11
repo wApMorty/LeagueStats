@@ -1,0 +1,90 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Braum",
+    "support"
+   ],
+   [
+    "Ashe",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "Vayne",
+   "Jhin",
+   "Varus",
+   "MissFortune",
+   "Jinx",
+   "Yunara"
+  ],
+  "enemies": [
+   [
+    "Kaisa",
+    null
+   ],
+   [
+    "Viktor",
+    null
+   ],
+   [
+    "LeeSin",
+    null
+   ],
+   [
+    "Pantheon",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": [
+   "Neeko",
+   "Poppy"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Yunara",
+   "exposure": -0.14601172105006352,
+   "known": 0.19858417488557928,
+   "total": 0.05257245383551576
+  },
+  {
+   "champion": "Jinx",
+   "exposure": -0.23132974006831547,
+   "known": 0.13682172111210103,
+   "total": -0.09450801895621444
+  },
+  {
+   "champion": "Varus",
+   "exposure": -0.13695008303225067,
+   "known": 0.03519650125219654,
+   "total": -0.10175358178005414
+  },
+  {
+   "champion": "MissFortune",
+   "exposure": -0.25481105476305693,
+   "known": -0.03274561148661621,
+   "total": -0.28755666624967313
+  },
+  {
+   "champion": "Vayne",
+   "exposure": -0.2320121584633406,
+   "known": -0.05994859938596794,
+   "total": -0.2919607578493085
+  },
+  {
+   "champion": "Jhin",
+   "exposure": -0.14412080875246902,
+   "known": -0.1522591255151265,
+   "total": -0.2963799342675955
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

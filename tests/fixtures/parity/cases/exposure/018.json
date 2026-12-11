@@ -1,0 +1,108 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Hecarim",
+    "jungle"
+   ],
+   [
+    "Kaisa",
+    "bottom"
+   ],
+   [
+    "Zilean",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "Akali",
+   "Fizz",
+   "Yone",
+   "Kassadin",
+   "Zoe",
+   "Syndra",
+   "Hwei",
+   "Ahri",
+   "Malzahar"
+  ],
+  "enemies": [
+   [
+    "Viktor",
+    null
+   ],
+   [
+    "Udyr",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": [
+   "Xerath",
+   "Darius",
+   "Kindred"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Kassadin",
+   "exposure": -0.17428678722753743,
+   "known": 0.05751541070149314,
+   "total": -0.1167713765260443
+  },
+  {
+   "champion": "Ahri",
+   "exposure": -0.1603156141574725,
+   "known": 0.03748228589224704,
+   "total": -0.12283332826522547
+  },
+  {
+   "champion": "Zoe",
+   "exposure": -0.16536681306847606,
+   "known": 0.029771578167138234,
+   "total": -0.13559523490133782
+  },
+  {
+   "champion": "Syndra",
+   "exposure": -0.2079710875412144,
+   "known": 0.06733135018447768,
+   "total": -0.14063973735673674
+  },
+  {
+   "champion": "Hwei",
+   "exposure": -0.2078989941154573,
+   "known": 0.06080831142014812,
+   "total": -0.14709068269530917
+  },
+  {
+   "champion": "Yone",
+   "exposure": -0.24230106437381932,
+   "known": 0.013500156647987606,
+   "total": -0.22880090772583173
+  },
+  {
+   "champion": "Akali",
+   "exposure": -0.2668066823734534,
+   "known": 0.00997199155242368,
+   "total": -0.2568346908210297
+  },
+  {
+   "champion": "Fizz",
+   "exposure": -0.2549232933374678,
+   "known": -0.018972565873763156,
+   "total": -0.273895859211231
+  },
+  {
+   "champion": "Malzahar",
+   "exposure": -0.2696520436000841,
+   "known": -0.15232537789691025,
+   "total": -0.42197742149699435
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

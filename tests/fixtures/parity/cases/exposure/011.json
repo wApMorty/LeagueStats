@@ -1,0 +1,94 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Senna",
+    "support"
+   ],
+   [
+    "Qiyana",
+    null
+   ],
+   [
+    "Vi",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Teemo",
+   "Sett",
+   "Fiora",
+   "Malphite",
+   "Zaahen",
+   "Gwen",
+   "Jax",
+   "Olaf",
+   "TEEMO"
+  ],
+  "enemies": [
+   [
+    "Kalista",
+    "support"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Teemo",
+   "exposure": -0.23561573317401613,
+   "known": 0.1030979694912038,
+   "total": -0.13251776368281232
+  },
+  {
+   "champion": "Zaahen",
+   "exposure": -0.1190854680490823,
+   "known": -0.019915115226272116,
+   "total": -0.13900058327535442
+  },
+  {
+   "champion": "Gwen",
+   "exposure": -0.16087677950148163,
+   "known": 0.004285516540528101,
+   "total": -0.15659126296095352
+  },
+  {
+   "champion": "Fiora",
+   "exposure": -0.15345068262785302,
+   "known": -0.024003463813397827,
+   "total": -0.17745414644125085
+  },
+  {
+   "champion": "Sett",
+   "exposure": -0.19873973925617056,
+   "known": -0.004918854221925,
+   "total": -0.20365859347809556
+  },
+  {
+   "champion": "Malphite",
+   "exposure": -0.2474307723580453,
+   "known": 0.023224256527496108,
+   "total": -0.2242065158305492
+  },
+  {
+   "champion": "Olaf",
+   "exposure": -0.1709845056730049,
+   "known": -0.09076035589643355,
+   "total": -0.26174486156943844
+  },
+  {
+   "champion": "Jax",
+   "exposure": -0.21587513651049262,
+   "known": -0.04893779880122345,
+   "total": -0.26481293531171607
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

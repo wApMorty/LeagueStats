@@ -1,0 +1,80 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Samira",
+    "bottom"
+   ]
+  ],
+  "candidates": [
+   "Sylas",
+   "Locke",
+   "Zoe",
+   "Ekko",
+   "Diana"
+  ],
+  "enemies": [
+   [
+    "Velkoz",
+    "bottom"
+   ],
+   [
+    "AurelionSol",
+    "top"
+   ],
+   [
+    "Evelynn",
+    "jungle"
+   ],
+   [
+    "Pantheon",
+    "support"
+   ],
+   [
+    "Vayne",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "d_scores",
+  "unavailable": []
+ },
+ "output": [
+  {
+   "champion": "Ekko",
+   "exposure": -0.09146352009493433,
+   "known": 0.07676595616488167,
+   "total": -0.014697563930052657
+  },
+  {
+   "champion": "Zoe",
+   "exposure": -0.063017579743294,
+   "known": 0.004533625122291566,
+   "total": -0.058483954621002435
+  },
+  {
+   "champion": "Diana",
+   "exposure": -0.09409293411768228,
+   "known": -0.025839531369102834,
+   "total": -0.11993246548678511
+  },
+  {
+   "champion": "Locke",
+   "exposure": -0.12275313896352505,
+   "known": -0.018447089473137123,
+   "total": -0.14120022843666216
+  },
+  {
+   "champion": "Sylas",
+   "exposure": -0.07741082999088293,
+   "known": -0.09554400864264766,
+   "total": -0.1729548386335306
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

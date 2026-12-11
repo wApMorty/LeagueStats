@@ -1,0 +1,382 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Samira",
+    "bottom"
+   ]
+  ],
+  "custom": [
+   {
+    "duel": 2.0,
+    "force": 0.5,
+    "mastery": 0.0,
+    "name": "Mine",
+    "other": 1.5,
+    "search": true,
+    "synergy": 1.0
+   },
+   {
+    "duel": 1,
+    "force": 1,
+    "mastery": 1,
+    "name": "Tout",
+    "other": 1,
+    "synergy": 1
+   }
+  ],
+  "enemies": [
+   [
+    "Draven",
+    null
+   ],
+   [
+    "Amumu",
+    null
+   ],
+   [
+    "Yasuo",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "part": "draft"
+ },
+ "output": {
+  "Arbre": {
+   "calibrated": false,
+   "contributions": {
+    "allies": [
+     0.014508999165973924
+    ],
+    "enemies": [
+     -0.007205421132634598,
+     0.050119561481942965,
+     -0.01847101167060529
+    ]
+   },
+   "draw_correction": {
+    "allies": [
+     -0.0
+    ],
+    "enemies": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "parts": {
+    "allies": [
+     {
+      "duel": 0.0,
+      "force": 0.014508999165973924,
+      "other": 0.0,
+      "synergy": 0.0
+     }
+    ],
+    "enemies": [
+     {
+      "duel": 0.0,
+      "force": -0.007205421132634598,
+      "other": 0.0,
+      "synergy": 0.0
+     },
+     {
+      "duel": 0.0,
+      "force": 0.050119561481942965,
+      "other": 0.0,
+      "synergy": -0.0
+     },
+     {
+      "duel": 0.0,
+      "force": -0.01847101167060529,
+      "other": 0.0,
+      "synergy": -0.0
+     }
+    ]
+   },
+   "probability": 0.4975164880459648,
+   "team_logit": -0.009934129512729154
+  },
+  "Complet": {
+   "calibrated": true,
+   "contributions": {
+    "allies": [
+     0.049904310898449315
+    ],
+    "enemies": [
+     -0.007205421132634598,
+     0.04564413960326629,
+     -0.04952937433078688
+    ]
+   },
+   "draw_correction": {
+    "allies": [
+     -0.0
+    ],
+    "enemies": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "parts": {
+    "allies": [
+     {
+      "duel": 0.0,
+      "force": 0.014508999165973924,
+      "other": 0.03539531173247539,
+      "synergy": 0.0
+     }
+    ],
+    "enemies": [
+     {
+      "duel": 0.0,
+      "force": -0.007205421132634598,
+      "other": 0.0,
+      "synergy": 0.0
+     },
+     {
+      "duel": 0.0,
+      "force": 0.050119561481942965,
+      "other": 0.0,
+      "synergy": -0.004475421878676675
+     },
+     {
+      "duel": 0.0,
+      "force": -0.01847101167060529,
+      "other": 0.0,
+      "synergy": -0.03105836266018159
+     }
+    ]
+   },
+   "probability": 0.5152440158474523,
+   "team_logit": 0.060994966758604496
+  },
+  "Counter": {
+   "calibrated": false,
+   "contributions": {
+    "allies": [
+     0.04264981131546235
+    ],
+    "enemies": [
+     -0.003602710566317299,
+     0.025059780740971482,
+     -0.009235505835302645
+    ]
+   },
+   "draw_correction": {
+    "allies": [
+     -0.0
+    ],
+    "enemies": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "parts": {
+    "allies": [
+     {
+      "duel": 0.0,
+      "force": 0.007254499582986962,
+      "other": 0.03539531173247539,
+      "synergy": 0.0
+     }
+    ],
+    "enemies": [
+     {
+      "duel": 0.0,
+      "force": -0.003602710566317299,
+      "other": 0.0,
+      "synergy": 0.0
+     },
+     {
+      "duel": 0.0,
+      "force": 0.025059780740971482,
+      "other": 0.0,
+      "synergy": -0.0
+     },
+     {
+      "duel": 0.0,
+      "force": -0.009235505835302645,
+      "other": 0.0,
+      "synergy": -0.0
+     }
+    ]
+   },
+   "probability": 0.5076064748639705,
+   "team_logit": 0.030428246976110816
+  },
+  "Mine": {
+   "calibrated": false,
+   "contributions": {
+    "allies": [
+     0.06034746718170005
+    ],
+    "enemies": [
+     -0.003602710566317299,
+     0.02058435886229481,
+     -0.040293868495484234
+    ]
+   },
+   "draw_correction": {
+    "allies": [
+     -0.0
+    ],
+    "enemies": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "parts": {
+    "allies": [
+     {
+      "duel": 0.0,
+      "force": 0.007254499582986962,
+      "other": 0.053092967598713084,
+      "synergy": 0.0
+     }
+    ],
+    "enemies": [
+     {
+      "duel": 0.0,
+      "force": -0.003602710566317299,
+      "other": 0.0,
+      "synergy": 0.0
+     },
+     {
+      "duel": 0.0,
+      "force": 0.025059780740971482,
+      "other": 0.0,
+      "synergy": -0.004475421878676675
+     },
+     {
+      "duel": 0.0,
+      "force": -0.009235505835302645,
+      "other": 0.0,
+      "synergy": -0.03105836266018159
+     }
+    ]
+   },
+   "probability": 0.5209027318476103,
+   "team_logit": 0.08365968738120677
+  },
+  "Simple": {
+   "calibrated": false,
+   "contributions": {
+    "allies": [
+     0.049904310898449315
+    ],
+    "enemies": [
+     -0.007205421132634598,
+     0.050119561481942965,
+     -0.01847101167060529
+    ]
+   },
+   "draw_correction": {
+    "allies": [
+     -0.0
+    ],
+    "enemies": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "parts": {
+    "allies": [
+     {
+      "duel": 0.0,
+      "force": 0.014508999165973924,
+      "other": 0.03539531173247539,
+      "synergy": 0.0
+     }
+    ],
+    "enemies": [
+     {
+      "duel": 0.0,
+      "force": -0.007205421132634598,
+      "other": 0.0,
+      "synergy": 0.0
+     },
+     {
+      "duel": 0.0,
+      "force": 0.050119561481942965,
+      "other": 0.0,
+      "synergy": -0.0
+     },
+     {
+      "duel": 0.0,
+      "force": -0.01847101167060529,
+      "other": 0.0,
+      "synergy": -0.0
+     }
+    ]
+   },
+   "probability": 0.5063649517070934,
+   "team_logit": 0.025461182219746234
+  },
+  "Tout": {
+   "calibrated": true,
+   "contributions": {
+    "allies": [
+     0.049904310898449315
+    ],
+    "enemies": [
+     -0.007205421132634598,
+     0.04564413960326629,
+     -0.04952937433078688
+    ]
+   },
+   "draw_correction": {
+    "allies": [
+     -0.0
+    ],
+    "enemies": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "parts": {
+    "allies": [
+     {
+      "duel": 0.0,
+      "force": 0.014508999165973924,
+      "other": 0.03539531173247539,
+      "synergy": 0.0
+     }
+    ],
+    "enemies": [
+     {
+      "duel": 0.0,
+      "force": -0.007205421132634598,
+      "other": 0.0,
+      "synergy": 0.0
+     },
+     {
+      "duel": 0.0,
+      "force": 0.050119561481942965,
+      "other": 0.0,
+      "synergy": -0.004475421878676675
+     },
+     {
+      "duel": 0.0,
+      "force": -0.01847101167060529,
+      "other": 0.0,
+      "synergy": -0.03105836266018159
+     }
+    ]
+   },
+   "probability": 0.5152440158474523,
+   "team_logit": 0.060994966758604496
+  }
+ },
+ "probe": "strategy",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

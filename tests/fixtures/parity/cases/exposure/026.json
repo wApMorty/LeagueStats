@@ -1,0 +1,95 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Syndra",
+    "middle"
+   ],
+   [
+    "Olaf",
+    "top"
+   ],
+   [
+    "Nilah",
+    "bottom"
+   ],
+   [
+    "Nocturne",
+    "jungle"
+   ]
+  ],
+  "candidates": [
+   "Olaf",
+   "Gnar",
+   "Zaahen",
+   "Akali",
+   "Malphite",
+   "Yone",
+   "Volibear",
+   "OLAF"
+  ],
+  "enemies": [
+   [
+    "Taliyah",
+    null
+   ],
+   [
+    "Fiora",
+    null
+   ],
+   [
+    "Brand",
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": [
+   "MonkeyKing"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Zaahen",
+   "exposure": -0.15156555279715633,
+   "known": 0.03882232721689933,
+   "total": -0.11274322558025701
+  },
+  {
+   "champion": "Gnar",
+   "exposure": -0.16312537071396094,
+   "known": 0.02837674209712037,
+   "total": -0.13474862861684056
+  },
+  {
+   "champion": "Akali",
+   "exposure": -0.22227659955238913,
+   "known": -0.03242587407412648,
+   "total": -0.2547024736265156
+  },
+  {
+   "champion": "Malphite",
+   "exposure": -0.2805623985390709,
+   "known": 0.01750400486240903,
+   "total": -0.26305839367666184
+  },
+  {
+   "champion": "Volibear",
+   "exposure": -0.253230295428993,
+   "known": -0.03056800363374778,
+   "total": -0.2837982990627408
+  },
+  {
+   "champion": "Yone",
+   "exposure": -0.2409369778104719,
+   "known": -0.07976354845472644,
+   "total": -0.32070052626519835
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

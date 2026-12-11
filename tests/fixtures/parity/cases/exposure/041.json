@@ -1,0 +1,102 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Zed",
+    "middle"
+   ],
+   [
+    "Jax",
+    "jungle"
+   ],
+   [
+    "Leona",
+    "support"
+   ],
+   [
+    "Jhin",
+    "bottom"
+   ],
+   [
+    "Olaf",
+    "top"
+   ]
+  ],
+  "candidates": [
+   "Malphite",
+   "Mordekaiser",
+   "KSante",
+   "Zaahen",
+   "Gangplank",
+   "Yasuo",
+   "Gnar",
+   "Garen",
+   "Pantheon",
+   "MALPHITE"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "d_scores",
+  "unavailable": [
+   "Shen",
+   "Mordekaiser",
+   "Morgana"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Zaahen",
+   "exposure": -0.14950542809470835,
+   "known": 0.053127976770382855,
+   "total": -0.09637745132432549
+  },
+  {
+   "champion": "Pantheon",
+   "exposure": -0.16322146463754184,
+   "known": 0.018661908374700754,
+   "total": -0.1445595562628411
+  },
+  {
+   "champion": "Gangplank",
+   "exposure": -0.1974363223315448,
+   "known": 0.05088151841019563,
+   "total": -0.14655480392134917
+  },
+  {
+   "champion": "KSante",
+   "exposure": -0.14789022319109135,
+   "known": -0.026630789291229175,
+   "total": -0.17452101248232052
+  },
+  {
+   "champion": "Gnar",
+   "exposure": -0.1679441179275032,
+   "known": -0.020284752549936266,
+   "total": -0.18822887047743947
+  },
+  {
+   "champion": "Malphite",
+   "exposure": -0.26803051636261244,
+   "known": 0.04996971220955932,
+   "total": -0.21806080415305312
+  },
+  {
+   "champion": "Garen",
+   "exposure": -0.24900182501077425,
+   "known": -0.011780926004059597,
+   "total": -0.26078275101483384
+  },
+  {
+   "champion": "Yasuo",
+   "exposure": -0.20492361567440526,
+   "known": -0.17264116167953916,
+   "total": -0.37756477735394445
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "input": {
+  "allies": [
+   [
+    "Rakan",
+    "support"
+   ]
+  ],
+  "candidates": [
+   "KogMaw",
+   "Kaisa",
+   "Twitch",
+   "Ezreal",
+   "Aphelios",
+   "Jhin",
+   "MissFortune",
+   "Yunara"
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "d_scores",
+  "unavailable": [
+   "Singed"
+  ]
+ },
+ "output": [
+  {
+   "champion": "KogMaw",
+   "exposure": -0.1450049548554476,
+   "known": 0.09226241664363699,
+   "total": -0.0527425382118106
+  },
+  {
+   "champion": "Aphelios",
+   "exposure": -0.12281106380620986,
+   "known": -0.020069004208134632,
+   "total": -0.1428800680143445
+  },
+  {
+   "champion": "Twitch",
+   "exposure": -0.22608096863225413,
+   "known": 0.04729458239648914,
+   "total": -0.17878638623576498
+  },
+  {
+   "champion": "Yunara",
+   "exposure": -0.14433774864584387,
+   "known": -0.05357447728228678,
+   "total": -0.19791222592813065
+  },
+  {
+   "champion": "MissFortune",
+   "exposure": -0.25273681306561024,
+   "known": 0.04123564070664217,
+   "total": -0.21150117235896806
+  },
+  {
+   "champion": "Jhin",
+   "exposure": -0.1941847201855884,
+   "known": -0.07151805829965314,
+   "total": -0.26570277848524154
+  },
+  {
+   "champion": "Kaisa",
+   "exposure": -0.22246156417636082,
+   "known": -0.058232131405941454,
+   "total": -0.2806936955823023
+  },
+  {
+   "champion": "Ezreal",
+   "exposure": -0.16867757680997658,
+   "known": -0.15666168087556692,
+   "total": -0.3253392576855435
+  }
+ ],
+ "probe": "exposure",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
