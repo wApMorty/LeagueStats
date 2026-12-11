@@ -1,0 +1,69 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT strftime('%Y-%m-%d %H:%M:%S', captured_ms / 1000, 'unixepoch') AS \"captured!: String\", queue, tier, division, lp FROM rank_snapshots WHERE account_id = ? ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "captured!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "queue",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "queue"
+          }
+        }
+      },
+      {
+        "name": "tier",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "tier"
+          }
+        }
+      },
+      {
+        "name": "division",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "division"
+          }
+        }
+      },
+      {
+        "name": "lp",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "lp"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "6d97d0aa96fdb5f9544d35c7b7621c66d24a1926bf984106c1e9a830cf588821"
+}

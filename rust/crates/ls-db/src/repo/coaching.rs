@@ -403,3 +403,383 @@ pub async fn store_game_analysis(
     tx.commit().await?;
     Ok(())
 }
+
+// ---------- suivi dans le temps (`coaching/progression.py`, `goals.py`, `report.py`) ----------
+
+/// Ligne de métrique du joueur dans l'historique (`CoachingRepository.player_history`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct HistoryRow {
+    /// Partie.
+    pub game_id: i64,
+    /// Création de la partie, en ms depuis l'époque Unix (UTC).
+    pub created_ms: i64,
+    /// Poste du joueur dans la partie.
+    pub role: Option<String>,
+    /// Champion joué.
+    pub champion_id: Option<i64>,
+    /// Clé de la métrique.
+    pub metric: String,
+    /// Valeur mesurée.
+    pub value: f64,
+    /// Moyenne de la norme du poste.
+    pub norm_mean: Option<f64>,
+    /// Taille de la norme.
+    pub norm_n: Option<i64>,
+    /// Z face à la norme.
+    pub z_norm: Option<f64>,
+    /// Moyenne de l'objectif `OneTricks`.
+    pub objective_value: Option<f64>,
+    /// Z face à l'objectif.
+    pub z_objective: Option<f64>,
+}
+
+/// Lignes du joueur sur ses `limit` dernières parties (du `role` donné, du compte `account_id`
+/// donné ; `None` : sans filtre), de la plus récente à la plus ancienne partie.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn player_history(
+    db: &Db,
+    account_id: Option<i64>,
+    role: Option<&str>,
+    limit: i64,
+) -> Result<Vec<HistoryRow>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT m.game_id, g.created_ms, m.role, m.champion_id, m.metric, m.value, \
+                m.norm_mean, m.norm_n, m.z_norm, m.objective_value, m.z_objective \
+         FROM game_metrics m JOIN games g ON g.id = m.game_id \
+         WHERE m.is_player = 1 AND (? IS NULL OR m.role = ?) \
+           AND m.game_id IN ( \
+               SELECT g2.id FROM games g2 \
+               WHERE EXISTS (SELECT 1 FROM game_metrics m2 \
+                             WHERE m2.game_id = g2.id AND m2.is_player = 1 \
+                               AND (? IS NULL OR m2.role = ?)) \
+                 AND (? IS NULL OR g2.account_id = ?) \
+               ORDER BY g2.created_ms DESC, g2.id DESC LIMIT ?) \
+         ORDER BY g.created_ms DESC, m.game_id DESC, m.metric",
+        role,
+        role,
+        role,
+        role,
+        account_id,
+        account_id,
+        limit
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| HistoryRow {
+            game_id: r.game_id,
+            created_ms: r.created_ms,
+            role: r.role,
+            champion_id: r.champion_id,
+            metric: r.metric,
+            value: r.value,
+            norm_mean: r.norm_mean,
+            norm_n: r.norm_n,
+            z_norm: r.z_norm,
+            objective_value: r.objective_value,
+            z_objective: r.z_objective,
+        })
+        .collect())
+}
+
+/// Nombre de parties analysées par poste du joueur, par poste croissant (`player_roles`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn player_roles(db: &Db, account_id: Option<i64>) -> Result<Vec<(String, i64)>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT m.role AS \"role!: String\", COUNT(DISTINCT m.game_id) AS \"n!: i64\" \
+         FROM game_metrics m JOIN games g ON g.id = m.game_id \
+         WHERE m.is_player = 1 AND m.role IS NOT NULL AND (? IS NULL OR g.account_id = ?) \
+         GROUP BY m.role ORDER BY m.role",
+        account_id,
+        account_id
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows.into_iter().map(|r| (r.role, r.n)).collect())
+}
+
+/// Le compte de la partie capturée la plus récente, à défaut celui du dernier relevé de rang
+/// (`last_account`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn last_account(db: &Db) -> Result<Option<i64>, DbError> {
+    let row =
+        sqlx::query!("SELECT account_id FROM games ORDER BY created_ms DESC, id DESC LIMIT 1")
+            .fetch_optional(db.pool())
+            .await?;
+    match row {
+        Some(r) => Ok(Some(r.account_id)),
+        None => super::ranks::rank_account(db).await,
+    }
+}
+
+/// Le compte joué : `connected` (celui du client), à défaut le dernier vu en base
+/// (`CoachingRepository.played`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn played_account(db: &Db, connected: Option<i64>) -> Result<Option<i64>, DbError> {
+    match connected {
+        Some(account) => Ok(Some(account)),
+        None => last_account(db).await,
+    }
+}
+
+/// Impact d'un événement sur la win chance du joueur (`CoachingRepository.player_impact`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct PlayerImpactRow {
+    /// Partie.
+    pub game_id: i64,
+    /// Type d'événement.
+    pub event_type: String,
+    /// Variation de probabilité de victoire.
+    pub delta_p: f64,
+}
+
+/// Impacts du joueur sur ses `limit` dernières parties avec impact, de la plus récente à la plus
+/// ancienne.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn player_impact(
+    db: &Db,
+    account_id: Option<i64>,
+    limit: i64,
+) -> Result<Vec<PlayerImpactRow>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT i.game_id, i.event_type, i.delta_p \
+         FROM game_impacts i JOIN games g \
+           ON g.id = i.game_id AND i.participant_id = g.participant_id \
+         WHERE i.game_id IN ( \
+             SELECT g2.id FROM games g2 \
+             WHERE EXISTS (SELECT 1 FROM game_impacts i2 WHERE i2.game_id = g2.id) \
+               AND (? IS NULL OR g2.account_id = ?) \
+             ORDER BY g2.created_ms DESC, g2.id DESC LIMIT ?) \
+         ORDER BY g.created_ms DESC, g.id DESC, i.event_ms, i.rowid",
+        account_id,
+        account_id,
+        limit
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| PlayerImpactRow {
+            game_id: r.game_id,
+            event_type: r.event_type,
+            delta_p: r.delta_p,
+        })
+        .collect())
+}
+
+// ---------- axes de travail ----------
+
+/// Axes de statut `status` (`None` : tous), par identifiant (`CoachingRepository.goals`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn goals(db: &Db, status: Option<&str>) -> Result<Vec<CoachingGoalRow>, DbError> {
+    Ok(sqlx::query_as!(
+        CoachingGoalRow,
+        "SELECT id, metric, role, target, origin, status, reference, started_ms, acquired_ms \
+         FROM coaching_goals WHERE (? IS NULL OR status = ?) ORDER BY id",
+        status,
+        status
+    )
+    .fetch_all(db.pool())
+    .await?)
+}
+
+/// Crée un axe actif, démarré maintenant (`insert_goal`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn insert_goal(
+    db: &Db,
+    metric: &str,
+    role: &str,
+    target: f64,
+    origin: &str,
+    reference: &str,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO coaching_goals (metric, role, target, origin, status, started_ms, reference) \
+         VALUES (?, ?, ?, ?, 'active', CAST(strftime('%s', 'now') AS INTEGER) * 1000, ?)",
+        metric,
+        role,
+        target,
+        origin,
+        reference
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
+/// Change le statut d'un axe ; `acquired` date l'acquisition de maintenant (`set_goal_status`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn set_goal_status(db: &Db, goal_id: i64, status: &str) -> Result<(), DbError> {
+    sqlx::query!(
+        "UPDATE coaching_goals SET status = ?, \
+         acquired_ms = CASE WHEN ? = 'acquired' \
+                       THEN CAST(strftime('%s', 'now') AS INTEGER) * 1000 END \
+         WHERE id = ?",
+        status,
+        status,
+        goal_id
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
+/// Enregistre le verdict d'un axe sur une partie, sans écraser un verdict existant
+/// (`insert_verdict`, `INSERT OR IGNORE`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn insert_verdict(
+    db: &Db,
+    goal_id: i64,
+    game_id: i64,
+    value: f64,
+    held: bool,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT OR IGNORE INTO goal_verdicts (goal_id, game_id, value, held) VALUES (?, ?, ?, ?)",
+        goal_id,
+        game_id,
+        value,
+        held
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
+/// Verdicts de l'axe sur les parties du compte `account_id` (`None` : tous), du plus récent au plus
+/// ancien, `limit` au plus (`verdicts`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn verdicts(
+    db: &Db,
+    account_id: Option<i64>,
+    goal_id: i64,
+    limit: i64,
+) -> Result<Vec<bool>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT v.held AS \"held: bool\" FROM goal_verdicts v JOIN games g ON g.id = v.game_id \
+         WHERE v.goal_id = ? AND (? IS NULL OR g.account_id = ?) \
+         ORDER BY g.created_ms DESC, g.id DESC LIMIT ?",
+        goal_id,
+        account_id,
+        account_id,
+        limit
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows.into_iter().map(|r| r.held).collect())
+}
+
+// ---------- écran Résultats ----------
+
+/// Partie de l'écran Résultats (`CoachingRepository.result_games`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct ResultGame {
+    /// Partie.
+    pub game_id: i64,
+    /// Création de la partie, en ms depuis l'époque Unix (UTC).
+    pub created_ms: i64,
+    /// Durée en secondes, si connue.
+    pub duration_s: Option<i64>,
+    /// Victoire du joueur.
+    pub win: bool,
+    /// Écart d'or à 15 min, si la métrique existe.
+    pub gold_diff_15: Option<f64>,
+    /// Champion joué.
+    pub champion_id: i64,
+    /// Champion recommandé par la prédiction liée, si elle existe.
+    pub recommended_champion_id: Option<i64>,
+    /// Champion choisi, d'après la prédiction liée.
+    pub picked_champion_id: Option<i64>,
+}
+
+/// Issue et champion du joueur, lus dans le brut ; `None` si le brut est illisible ou incomplet.
+fn win_and_champion(raw: &str, participant_id: Option<i64>) -> Option<(bool, i64)> {
+    let participant_id = participant_id?;
+    let game: serde_json::Value = serde_json::from_str(raw).ok()?;
+    let me = game.get("participants")?.as_array()?.iter().find(|p| {
+        p.get("participantId").and_then(serde_json::Value::as_i64) == Some(participant_id)
+    })?;
+    let win = me.get("stats")?.get("win")?.as_bool()?;
+    Some((win, me.get("championId")?.as_i64()?))
+}
+
+/// Parties du compte des files `queue_ids`, de la plus ancienne à la plus récente. L'issue et le
+/// champion se lisent dans le brut ; une partie au brut illisible est ignorée.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture), zstd ou UTF-8 invalide à la décompression d'un brut.
+pub async fn result_games(
+    db: &Db,
+    account_id: Option<i64>,
+    queue_ids: &[i64],
+) -> Result<Vec<ResultGame>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT g.id, g.queue_id, g.created_ms, g.duration_s, g.participant_id, g.raw_game, \
+                m.value AS \"gold: f64\", p.recommended_champion_id, p.picked_champion_id \
+         FROM games g \
+         LEFT JOIN game_metrics m \
+           ON m.game_id = g.id AND m.is_player = 1 AND m.metric = ? \
+         LEFT JOIN predictions p ON p.game_id = g.id \
+         WHERE (? IS NULL OR g.account_id = ?) \
+         ORDER BY g.created_ms, g.id",
+        "gold_diff_15",
+        account_id,
+        account_id
+    )
+    .fetch_all(db.pool())
+    .await?;
+    let mut games = Vec::new();
+    for row in rows {
+        if !queue_ids.contains(&row.queue_id) {
+            continue;
+        }
+        let Some((win, champion_id)) =
+            win_and_champion(&decompress(&row.raw_game)?, row.participant_id)
+        else {
+            continue;
+        };
+        games.push(ResultGame {
+            game_id: row.id,
+            created_ms: row.created_ms,
+            duration_s: row.duration_s,
+            win,
+            gold_diff_15: row.gold,
+            champion_id,
+            recommended_champion_id: row.recommended_champion_id,
+            picked_champion_id: row.picked_champion_id,
+        });
+    }
+    Ok(games)
+}

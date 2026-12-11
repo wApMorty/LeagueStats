@@ -1,0 +1,36 @@
+{
+ "input": {
+  "part": "lp_changes",
+  "snapshots": [
+   [
+    "2026-11-01 10:30:00",
+    "RANKED_SOLO_5x5",
+    "DIAMOND",
+    "I",
+    33
+   ]
+  ]
+ },
+ "output": [
+  [
+   "RANKED_SOLO_5x5",
+   [
+    "2026-11-01 10:30:00",
+    "DIAMOND",
+    "I",
+    33
+   ],
+   [
+    "2026-11-01 10:30:00",
+    "DIAMOND",
+    "I",
+    33
+   ],
+   0
+  ]
+ ],
+ "probe": "progression",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

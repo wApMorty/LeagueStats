@@ -1,0 +1,33 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT m.role AS \"role!: String\", COUNT(DISTINCT m.game_id) AS \"n!: i64\" FROM game_metrics m JOIN games g ON g.id = m.game_id WHERE m.is_player = 1 AND m.role IS NOT NULL AND (? IS NULL OR g.account_id = ?) GROUP BY m.role ORDER BY m.role",
+  "describe": {
+    "columns": [
+      {
+        "name": "role!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "8828174e6155c18ca21dcb081b77158cc8776fb274ccfb60f9a275952833850c"
+}

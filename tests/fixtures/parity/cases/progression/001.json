@@ -1,0 +1,231 @@
+{
+ "input": {
+  "objectives": {
+   "bottom": {
+    "cs_per_min": [
+     8.049999999999999,
+     1.035,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "deaths_per_10": [
+     2.9899999999999998,
+     0.9199999999999999,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "gold_diff_15": [
+     172.5,
+     690.0,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "kill_participation": [
+     0.6325,
+     0.13799999999999998,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "xp_diff_15": [
+     114.99999999999999,
+     459.99999999999994,
+     80,
+     "OneTricks Test bottom n=80"
+    ]
+   },
+   "jungle": {
+    "cs_per_min": [
+     7.3500000000000005,
+     0.9450000000000001,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "deaths_per_10": [
+     2.7300000000000004,
+     0.8400000000000001,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "gold_diff_15": [
+     157.5,
+     630.0,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "kill_participation": [
+     0.5775000000000001,
+     0.126,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "xp_diff_15": [
+     105.0,
+     420.0,
+     80,
+     "OneTricks Test jungle n=80"
+    ]
+   },
+   "middle": {
+    "cs_per_min": [
+     7.700000000000001,
+     0.9900000000000001,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "deaths_per_10": [
+     2.8600000000000003,
+     0.8800000000000001,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "gold_diff_15": [
+     165.0,
+     660.0,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "kill_participation": [
+     0.6050000000000001,
+     0.132,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "xp_diff_15": [
+     110.00000000000001,
+     440.00000000000006,
+     80,
+     "OneTricks Test middle n=80"
+    ]
+   },
+   "support": {
+    "cs_per_min": [
+     8.4,
+     1.08,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "deaths_per_10": [
+     3.12,
+     0.96,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "gold_diff_15": [
+     180.0,
+     720.0,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "kill_participation": [
+     0.66,
+     0.144,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "xp_diff_15": [
+     120.0,
+     480.0,
+     80,
+     "OneTricks Test support n=80"
+    ]
+   },
+   "top": {
+    "cs_per_min": [
+     7.0,
+     0.9,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "deaths_per_10": [
+     2.6,
+     0.8,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "gold_diff_15": [
+     150.0,
+     600.0,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "kill_participation": [
+     0.55,
+     0.12,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "xp_diff_15": [
+     100.0,
+     null,
+     20,
+     "OneTricks Test top n=20"
+    ]
+   }
+  },
+  "part": "history",
+  "role": "jungle",
+  "skip_modulus": 4
+ },
+ "output": {
+  "objective_gaps": [],
+  "patterns": [],
+  "profile": [],
+  "rows": 0,
+  "targets": {
+   "cs_10": [
+    null,
+    null
+   ],
+   "cs_per_min": [
+    null,
+    null
+   ],
+   "deaths_before_14": [
+    null,
+    null
+   ],
+   "deaths_per_10": [
+    null,
+    null
+   ],
+   "gold_diff_15": [
+    null,
+    null
+   ],
+   "kill_participation": [
+    null,
+    null
+   ],
+   "objective_presence": [
+    null,
+    null
+   ],
+   "solo_deaths": [
+    null,
+    null
+   ],
+   "structure_damage_per_min": [
+    null,
+    null
+   ],
+   "untraded_deaths_14": [
+    null,
+    null
+   ],
+   "xp_diff_15": [
+    null,
+    null
+   ]
+  },
+  "trends": [],
+  "window_gaps": {
+   "10": [],
+   "20": [],
+   "40": []
+  }
+ },
+ "probe": "progression",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

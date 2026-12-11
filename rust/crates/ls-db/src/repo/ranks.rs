@@ -80,3 +80,110 @@ pub async fn list_rank_snapshots(db: &Db) -> Result<Vec<RankSnapshotRow>, DbErro
     .fetch_all(db.pool())
     .await?)
 }
+
+/// Relevé de rang lu pour le bilan : capture formatée `YYYY-MM-DD HH:MM:SS` (UTC), comme le
+/// `captured_utc` du Python.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RankShot {
+    /// Capture, `YYYY-MM-DD HH:MM:SS` en UTC.
+    pub captured: String,
+    /// File.
+    pub queue: String,
+    /// Palier.
+    pub tier: String,
+    /// Division, si le palier en a une.
+    pub division: Option<String>,
+    /// Points de ligue.
+    pub lp: i64,
+}
+
+/// Relevés du compte `account_id`, du plus ancien au plus récent ; vide sans compte
+/// (`CoachingRepository.rank_snapshots`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn rank_snapshots(db: &Db, account_id: Option<i64>) -> Result<Vec<RankShot>, DbError> {
+    let Some(account_id) = account_id else {
+        return Ok(Vec::new());
+    };
+    let rows = sqlx::query!(
+        "SELECT strftime('%Y-%m-%d %H:%M:%S', captured_ms / 1000, 'unixepoch') AS \"captured!: String\", \
+                queue, tier, division, lp \
+         FROM rank_snapshots WHERE account_id = ? ORDER BY id",
+        account_id
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| RankShot {
+            captured: r.captured,
+            queue: r.queue,
+            tier: r.tier,
+            division: r.division,
+            lp: r.lp,
+        })
+        .collect())
+}
+
+/// Compte du relevé le plus récent (`CoachingRepository.rank_account`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn rank_account(db: &Db) -> Result<Option<i64>, DbError> {
+    let row = sqlx::query!("SELECT account_id FROM rank_snapshots ORDER BY id DESC LIMIT 1")
+        .fetch_optional(db.pool())
+        .await?;
+    Ok(row.map(|r| r.account_id))
+}
+
+/// Relevé pris à l'instant, à insérer par [`insert_rank_snapshot`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NewRankSnapshot<'a> {
+    /// Compte joueur.
+    pub account_id: i64,
+    /// File.
+    pub queue: &'a str,
+    /// Palier.
+    pub tier: &'a str,
+    /// Division.
+    pub division: Option<&'a str>,
+    /// Points de ligue.
+    pub lp: i64,
+    /// Victoires.
+    pub wins: Option<i64>,
+    /// Défaites.
+    pub losses: Option<i64>,
+    /// Variation de points.
+    pub lp_delta: Option<i64>,
+    /// Partie qui a produit le relevé.
+    pub game_id: Option<i64>,
+}
+
+/// Insère un relevé daté de maintenant ; `false` si la partie en a déjà un
+/// (`insert_rank_snapshot`, `INSERT OR IGNORE`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn insert_rank_snapshot(db: &Db, shot: &NewRankSnapshot<'_>) -> Result<bool, DbError> {
+    let result = sqlx::query!(
+        "INSERT OR IGNORE INTO rank_snapshots \
+         (account_id, captured_ms, queue, tier, division, lp, wins, losses, lp_delta, game_id) \
+         VALUES (?, CAST(strftime('%s', 'now') AS INTEGER) * 1000, ?, ?, ?, ?, ?, ?, ?, ?)",
+        shot.account_id,
+        shot.queue,
+        shot.tier,
+        shot.division,
+        shot.lp,
+        shot.wins,
+        shot.losses,
+        shot.lp_delta,
+        shot.game_id,
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(result.rows_affected() > 0)
+}

@@ -1,0 +1,129 @@
+{
+ "input": {
+  "part": "lp_changes",
+  "snapshots": [
+   [
+    "2026-11-01 10:30:00",
+    "RANKED_FLEX_SR",
+    "GRANDMASTER",
+    null,
+    51
+   ],
+   [
+    "2026-11-02 11:30:00",
+    "RANKED_FLEX_SR",
+    "PLATINUM",
+    "I",
+    74
+   ],
+   [
+    "2026-11-03 12:30:00",
+    "RANKED_SOLO_5x5",
+    "GOLD",
+    null,
+    36
+   ],
+   [
+    "2026-11-04 13:30:00",
+    "RANKED_FLEX_SR",
+    "SILVER",
+    "IV",
+    68
+   ],
+   [
+    "2026-11-05 14:30:00",
+    "RANKED_SOLO_5x5",
+    "CHALLENGER",
+    null,
+    39
+   ],
+   [
+    "2026-11-06 15:30:00",
+    "RANKED_FLEX_SR",
+    "BRONZE",
+    "IV",
+    60
+   ],
+   [
+    "2026-11-07 16:30:00",
+    "RANKED_SOLO_5x5",
+    "GRANDMASTER",
+    null,
+    45
+   ],
+   [
+    "2026-11-08 17:30:00",
+    "RANKED_SOLO_5x5",
+    "DIAMOND",
+    "II",
+    70
+   ],
+   [
+    "2026-11-09 18:30:00",
+    "RANKED_FLEX_SR",
+    "MASTER",
+    null,
+    66
+   ],
+   [
+    "2026-11-10 19:30:00",
+    "RANKED_SOLO_5x5",
+    "PLATINUM",
+    "IV",
+    11
+   ],
+   [
+    "2026-11-11 10:30:00",
+    "RANKED_FLEX_SR",
+    "DIAMOND",
+    "IV",
+    42
+   ],
+   [
+    "2026-11-12 11:30:00",
+    "RANKED_SOLO_5x5",
+    "GOLD",
+    "II",
+    24
+   ]
+  ]
+ },
+ "output": [
+  [
+   "RANKED_FLEX_SR",
+   [
+    "2026-11-01 10:30:00",
+    "GRANDMASTER",
+    null,
+    51
+   ],
+   [
+    "2026-11-11 10:30:00",
+    "DIAMOND",
+    "IV",
+    42
+   ],
+   -809
+  ],
+  [
+   "RANKED_SOLO_5x5",
+   [
+    "2026-11-03 12:30:00",
+    "GOLD",
+    null,
+    36
+   ],
+   [
+    "2026-11-12 11:30:00",
+    "GOLD",
+    "II",
+    24
+   ],
+   188
+  ]
+ ],
+ "probe": "progression",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -149,3 +149,49 @@ pub const GRID: [(Role, &[(&str, i64)]); 5] = [
         ],
     ),
 ];
+
+/// (`CoachingConfig.RECURRENCE_WINDOW`) Parties récentes lues par les schémas, l'écart à l'objectif
+/// et les tendances.
+pub const RECURRENCE_WINDOW: usize = 10;
+
+/// (`CoachingConfig.RECURRENCE_ALPHA`) Seuil α du test binomial des schémas, comme SPEC-15 §3.2.1.
+pub const RECURRENCE_ALPHA: f64 = 0.05;
+
+/// (`CoachingConfig.TREND_MIN_T`) Écart / erreur type au-delà duquel une tendance est conclue.
+pub const TREND_MIN_T: f64 = 2.0;
+
+/// (`CoachingConfig.MAX_ACTIVE_GOALS`) Axes de travail actifs au plus.
+pub const MAX_ACTIVE_GOALS: usize = 2;
+
+/// (`CoachingConfig.GOAL_WINDOW`) Dernières parties sur lesquelles un axe est jugé acquis.
+pub const GOAL_WINDOW: usize = 5;
+
+/// (`CoachingConfig.GOAL_HOLD`) Parties tenues sur `GOAL_WINDOW` pour acquérir un axe.
+pub const GOAL_HOLD: usize = 4;
+
+/// (`CoachingConfig.GOAL_FIXED_TARGETS`) Cible fixe d'un axe, sans norme du moment (référence
+/// `fixed`). Validée par @pj35 le 2026-10-20 (SPEC-36 §1 : 64 % de victoires à 0 mort sans
+/// contrepartie, 54 % à 1, 27 % à 2+).
+pub const GOAL_FIXED_TARGETS: [(&str, f64); 1] = [("untraded_deaths_14", 1.0)];
+
+/// (`CoachingConfig.RANKED_QUEUES`) Files classées : `SoloQ` et Flex (`queueType` du classement).
+pub const RANKED_QUEUES: [&str; 2] = ["RANKED_SOLO_5x5", "RANKED_FLEX_SR"];
+
+/// (`CoachingConfig.QUEUE_NAMES`) Nom affiché de chaque file capturée (`queueId`).
+pub const QUEUE_NAMES: [(i64, &str); 2] = [(420, "SoloQ"), (440, "Flex")];
+
+/// (`CoachingConfig.RESULTS_SESSION_GAP_MIN`) Pause qui ouvre une session, en minutes
+/// (`docs/AUDIT_2026_11.md` §3.2 : 90 min de pause).
+pub const RESULTS_SESSION_GAP_MIN: i64 = 90;
+
+/// (`CoachingConfig.RESULTS_GOLD_BAND`) Écart d'or à 15 min, en points, au-delà duquel c'est une
+/// avance ou un retard (audit §3.2).
+pub const RESULTS_GOLD_BAND: i64 = 500;
+
+/// (`CoachingConfig.RESULTS_DURATION_BOUNDS_MIN`) Bornes de durée en minutes : moins de 25, de 25 à
+/// 32, 32 et plus (audit §3.2).
+pub const RESULTS_DURATION_BOUNDS_MIN: (i64, i64) = (25, 32);
+
+/// (`CoachingConfig.RESULTS_SESSION_RANKS`) Rangs de session : 1 à 3, 4 et plus, 6 et plus
+/// (audit §3.2).
+pub const RESULTS_SESSION_RANKS: (i64, i64) = (4, 6);

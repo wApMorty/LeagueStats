@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT v.held AS \"held: bool\" FROM goal_verdicts v JOIN games g ON g.id = v.game_id WHERE v.goal_id = ? AND (? IS NULL OR g.account_id = ?) ORDER BY g.created_ms DESC, g.id DESC LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "held: bool",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "goal_verdicts",
+            "name": "held"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8769d1c239effc07e46526a8a6bc8aab5212d3fa1c9b608ade3b19e738df2ab7"
+}

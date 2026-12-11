@@ -1,0 +1,116 @@
+{
+ "input": {
+  "games": [],
+  "name": "empty",
+  "nows": [
+   1789999400,
+   1790000000,
+   1790005399,
+   1790005400,
+   1790005401,
+   1790086400
+  ],
+  "part": "synthetic"
+ },
+ "output": {
+  "adherence": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "by_duration": [
+   [
+    "< 25 min",
+    0,
+    0
+   ],
+   [
+    "25 à 32 min",
+    0,
+    0
+   ],
+   [
+    "32 min et +",
+    0,
+    0
+   ]
+  ],
+  "by_gold": [
+   [
+    "Avance > 500",
+    0,
+    0
+   ],
+   [
+    "Égalité ±500",
+    0,
+    0
+   ],
+   [
+    "Retard > 500",
+    0,
+    0
+   ]
+  ],
+  "by_session_rank": [
+   [
+    "Parties 1 à 3",
+    0,
+    0
+   ],
+   [
+    "Parties 4+",
+    0,
+    0
+   ],
+   [
+    "dont 6+",
+    0,
+    0
+   ]
+  ],
+  "current": [
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   }
+  ],
+  "sessions": [],
+  "sessions_30": []
+ },
+ "probe": "results",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

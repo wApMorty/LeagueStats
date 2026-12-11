@@ -1,0 +1,135 @@
+{
+ "input": {
+  "games": [
+   {
+    "champion_id": 2,
+    "created": "2026-11-01 18:00:00",
+    "duration_s": 1499,
+    "game_id": 1000,
+    "gold_diff_15": null,
+    "picked_champion_id": 3,
+    "recommended_champion_id": 1,
+    "win": true
+   }
+  ],
+  "name": "one",
+  "nows": [
+   1793556899,
+   1793557499,
+   1793562898,
+   1793562899,
+   1793562900,
+   1793643899
+  ],
+  "part": "synthetic"
+ },
+ "output": {
+  "adherence": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "by_duration": [
+   [
+    "< 25 min",
+    1,
+    1
+   ],
+   [
+    "25 à 32 min",
+    0,
+    0
+   ],
+   [
+    "32 min et +",
+    0,
+    0
+   ]
+  ],
+  "by_gold": [
+   [
+    "Avance > 500",
+    0,
+    0
+   ],
+   [
+    "Égalité ±500",
+    0,
+    0
+   ],
+   [
+    "Retard > 500",
+    0,
+    0
+   ]
+  ],
+  "by_session_rank": [
+   [
+    "Parties 1 à 3",
+    1,
+    1
+   ],
+   [
+    "Parties 4+",
+    0,
+    0
+   ],
+   [
+    "dont 6+",
+    0,
+    0
+   ]
+  ],
+  "current": [
+   {
+    "games": 1,
+    "losses": 0,
+    "wins": 1
+   },
+   {
+    "games": 1,
+    "losses": 0,
+    "wins": 1
+   },
+   {
+    "games": 1,
+    "losses": 0,
+    "wins": 1
+   },
+   {
+    "games": 1,
+    "losses": 0,
+    "wins": 1
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   }
+  ],
+  "sessions": [
+   [
+    1000
+   ]
+  ],
+  "sessions_30": [
+   [
+    1000
+   ]
+  ]
+ },
+ "probe": "results",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

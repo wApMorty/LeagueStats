@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO coaching_goals (metric, role, target, origin, status, started_ms, reference) VALUES (?, ?, ?, ?, 'active', CAST(strftime('%s', 'now') AS INTEGER) * 1000, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "c5e92326941ea9937a927f478871857e98d68b0276531012d2193f44e9f37789"
+}

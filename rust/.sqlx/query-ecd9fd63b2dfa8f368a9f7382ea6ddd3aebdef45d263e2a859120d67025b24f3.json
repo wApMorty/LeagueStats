@@ -1,0 +1,122 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT g.id, g.queue_id, g.created_ms, g.duration_s, g.participant_id, g.raw_game, m.value AS \"gold: f64\", p.recommended_champion_id, p.picked_champion_id FROM games g LEFT JOIN game_metrics m ON m.game_id = g.id AND m.is_player = 1 AND m.metric = ? LEFT JOIN predictions p ON p.game_id = g.id WHERE (? IS NULL OR g.account_id = ?) ORDER BY g.created_ms, g.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "queue_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "queue_id"
+          }
+        }
+      },
+      {
+        "name": "created_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "created_ms"
+          }
+        }
+      },
+      {
+        "name": "duration_s",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "duration_s"
+          }
+        }
+      },
+      {
+        "name": "participant_id",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "participant_id"
+          }
+        }
+      },
+      {
+        "name": "raw_game",
+        "ordinal": 5,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_game"
+          }
+        }
+      },
+      {
+        "name": "gold: f64",
+        "ordinal": 6,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "value"
+          }
+        }
+      },
+      {
+        "name": "recommended_champion_id",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "recommended_champion_id"
+          }
+        }
+      },
+      {
+        "name": "picked_champion_id",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "picked_champion_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "ecd9fd63b2dfa8f368a9f7382ea6ddd3aebdef45d263e2a859120d67025b24f3"
+}

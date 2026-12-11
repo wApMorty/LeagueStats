@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT i.game_id, i.event_type, i.delta_p FROM game_impacts i JOIN games g ON g.id = i.game_id AND i.participant_id = g.participant_id WHERE i.game_id IN ( SELECT g2.id FROM games g2 WHERE EXISTS (SELECT 1 FROM game_impacts i2 WHERE i2.game_id = g2.id) AND (? IS NULL OR g2.account_id = ?) ORDER BY g2.created_ms DESC, g2.id DESC LIMIT ?) ORDER BY g.created_ms DESC, g.id DESC, i.event_ms, i.rowid",
+  "describe": {
+    "columns": [
+      {
+        "name": "game_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "game_id"
+          }
+        }
+      },
+      {
+        "name": "event_type",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "event_type"
+          }
+        }
+      },
+      {
+        "name": "delta_p",
+        "ordinal": 2,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_impacts",
+            "name": "delta_p"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f2658627dad7d8d58c09787912c7c54e0a69e2b97c0c4a6e231d49ccc2427574"
+}

@@ -1,0 +1,122 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, metric, role, target, origin, status, reference, started_ms, acquired_ms FROM coaching_goals WHERE (? IS NULL OR status = ?) ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "metric",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "metric"
+          }
+        }
+      },
+      {
+        "name": "role",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "target",
+        "ordinal": 3,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "target"
+          }
+        }
+      },
+      {
+        "name": "origin",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "origin"
+          }
+        }
+      },
+      {
+        "name": "status",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "name": "reference",
+        "ordinal": 6,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "reference"
+          }
+        }
+      },
+      {
+        "name": "started_ms",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "started_ms"
+          }
+        }
+      },
+      {
+        "name": "acquired_ms",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "acquired_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "e75e6b727d534c38149646047565fc9246ec500d054ee195748a2e94fbda7d0c"
+}

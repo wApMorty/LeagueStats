@@ -111,6 +111,18 @@ Sondes :
   entrée (`objectives` par poste, aucun pour un champion multiple de `skip_modulus`). Sortie : les
   analyses, les lignes du joueur de `game_metrics`, un résumé des lignes des autres participants
   (nombre et somme par participant) et `game_findings`.
+- `progression` (tâche 339) : `coaching/progression.py` et les pures de `goals.py` sur l'historique
+  des 40 parties après `analyze_pending` (mêmes objectifs synthétiques que `coaching_findings`).
+  `part: history` (un cas par poste ; entrée `{role, objectives, skip_modulus}`) : `patterns`,
+  `profile`, `objective_gaps`, `trends`, `window_gaps` (10, 20 et 40 parties), `_target` et
+  `_objective_value` de chaque métrique de la grille ; `part: lower_tail` ; `part: lp_scale` ;
+  `part: lp_changes` (photos synthétiques à graine fixe) ; `part: scenario` : un script d'étapes
+  (`propose`, `set_goal`, `judge_all`, `review`...) rejoué sur une copie en mémoire avec les tables
+  des axes, des rangs et des impacts, sortie le résultat de chaque étape, les axes et les verdicts.
+- `results` : `coaching/results.py` sur des parties synthétiques à graine fixe (`part: synthetic` :
+  sessions, session en cours à plusieurs instants, bandes d'or, de durée, rangs de session,
+  adhérence) et `part: repo` (`CoachingRepository.result_games` sur les 40 parties, prédictions
+  liées tirées à graine fixe).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -125,6 +137,7 @@ import math
 import random
 import sqlite3
 import sys
+from datetime import datetime, timezone
 from collections.abc import Callable, Iterable
 from pathlib import Path
 from types import SimpleNamespace
@@ -160,7 +173,11 @@ from src.champion_name_normalization import (
 )
 from src.coaching import findings as co_findings
 from src.coaching import grid as co_grid
+from src.coaching import goals as co_goals
 from src.coaching import metrics as co_metrics
+from src.coaching import progression as co_progression
+from src.coaching import report as co_report
+from src.coaching import results as co_results
 from src.coaching.metrics import ROLES, participant_roles
 from src.config_constants import (
     analysis_config,
@@ -2592,6 +2609,402 @@ def _coaching_findings_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ..
     }
 
 
+_GOALS_DDL = (
+    """CREATE TABLE coaching_goals (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, metric TEXT NOT NULL, role TEXT NOT NULL,
+        target REAL NOT NULL, origin TEXT NOT NULL, status TEXT NOT NULL, started_utc TEXT NOT NULL,
+        acquired_utc TEXT, reference TEXT NOT NULL DEFAULT 'norm')""",
+    """CREATE TABLE goal_verdicts (
+        goal_id INTEGER NOT NULL, game_id INTEGER NOT NULL, value REAL NOT NULL,
+        held INTEGER NOT NULL, PRIMARY KEY (goal_id, game_id))""",
+    """CREATE TABLE rank_snapshots (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, captured_utc TEXT NOT NULL, queue TEXT NOT NULL,
+        tier TEXT NOT NULL, division TEXT, lp INTEGER NOT NULL, wins INTEGER, losses INTEGER,
+        lp_delta INTEGER, game_id INTEGER, puuid TEXT)""",
+    """CREATE TABLE game_impact (
+        game_id INTEGER NOT NULL, participant_id INTEGER NOT NULL, event_time_ms INTEGER NOT NULL,
+        event_type TEXT NOT NULL, delta_p REAL NOT NULL, model_version TEXT NOT NULL)""",
+    "DROP TABLE predictions",
+    """CREATE TABLE predictions (
+        game_id INTEGER, recommended_champion_id INTEGER, picked_champion_id INTEGER)""",
+)
+
+
+def _analyzed_memory(conn: sqlite3.Connection, merged_puuid: str | None = None):
+    """Copie en mémoire de `parity.db` avec les tables du coach, les 40 parties analysées par
+    `analyze_pending` (objectifs de `_objective_table`), toutes au compte `merged_puuid` s'il est
+    donné. Rend `(mémoire, db, analyses, table)`."""
+    memory = sqlite3.connect(":memory:")
+    conn.backup(memory)
+    for ddl in _FINDINGS_DDL + _GOALS_DDL:
+        memory.execute(ddl)
+    if merged_puuid:
+        memory.execute("UPDATE game_records SET puuid = ?", (merged_puuid,))
+    db = SimpleNamespace(connection=memory)
+    table = _objective_table()
+
+    def objective(champion_id: int, role: str) -> dict[str, co_grid.Reference]:
+        if champion_id % COACHING_SKIP_MODULUS == 0:
+            return {}
+        return {m: co_grid.Reference(v[0], v[1], v[2], v[3]) for m, v in table[role].items()}
+
+    return memory, db, co_findings.analyze_pending(db, objective), table
+
+
+def _pattern_json(p: co_progression.Pattern) -> list[Any]:
+    return [p.metric, p.polarity, p.count, p.games, p.p_value]
+
+
+def _window_gap_json(g: co_progression.WindowGap) -> dict[str, Any]:
+    return {
+        "metric": g.metric,
+        "mean_z": g.mean_z,
+        "zs": g.zs,
+        "game_ids": g.game_ids,
+        "mean_value": g.mean_value,
+        "mean_norm": g.mean_norm,
+        "objective": g.objective,
+    }
+
+
+def _trend_json(t: co_progression.Trend) -> list[Any]:
+    return [t.metric, t.before, t.after, t.t, t.games, t.verdict]
+
+
+def _lp_snapshots(rng: random.Random, count: int) -> list[list[Any]]:
+    """`count` photos `[captured_utc, queue, tier, division, lp]` dans l'ordre chronologique."""
+    shots = []
+    for index in range(count):
+        tier = rng.choice(co_progression.TIERS)
+        division = (
+            None
+            if tier in ("MASTER", "GRANDMASTER", "CHALLENGER")
+            else rng.choice([*co_progression.DIVISIONS, None])
+        )
+        shots.append(
+            [
+                f"2026-11-{1 + index:02d} 1{index % 10}:30:00",
+                rng.choice(["RANKED_SOLO_5x5", "RANKED_FLEX_SR"]),
+                tier,
+                division,
+                rng.randrange(0, 100),
+            ]
+        )
+    return shots
+
+
+def _goal_json(goal: dict[str, Any]) -> list[Any]:
+    return [
+        goal["id"],
+        goal["metric"],
+        goal["role"],
+        goal["target"],
+        goal["origin"],
+        goal["status"],
+        goal["reference"],
+    ]
+
+
+def _scenario_extras(
+    rng: random.Random, memory: sqlite3.Connection
+) -> tuple[list[list[Any]], list[list[Any]]]:
+    """Photos de rang (deux comptes, le dernier relevé au compte joué) et impacts de 25 parties."""
+    accounts = [
+        row[0] for row in memory.execute("SELECT DISTINCT puuid FROM game_records ORDER BY puuid")
+    ]
+    shots = [[*shot, "p9999"] for shot in _lp_snapshots(rng, 3)]
+    shots += [[*shot, accounts[-1]] for shot in _lp_snapshots(rng, 7)]
+    kinds = ["kill", "death", "lost_tower", "levels", "respawn", "lost_dragon", "assist"]
+    impacts = []
+    games = memory.execute(
+        "SELECT game_id, player_participant_id FROM game_records ORDER BY game_creation_utc LIMIT 25"
+    ).fetchall()
+    for game_id, pid in games:
+        for index in range(rng.randrange(3, 7)):
+            impacts.append(
+                [
+                    game_id,
+                    pid,
+                    60_000 * (index + 1) + rng.randrange(0, 1000),
+                    rng.choice(kinds),
+                    round(rng.uniform(-0.04, 0.04), 5),
+                    "wp-test+c3",
+                ]
+            )
+    return shots, impacts
+
+
+def _run_step(
+    step: dict[str, Any],
+    db: SimpleNamespace,
+    repo: CoachingRepository,
+    analyses: list[co_findings.GameAnalysis],
+    extras: tuple[list[list[Any]], list[list[Any]]],
+) -> Any:
+    """Une étape du script du scénario de `progression`."""
+    op = step["op"]
+    if op == "propose":
+        return co_goals.propose(repo, step["role"])
+    if op == "next_proposal":
+        proposal = co_goals.next_proposal(repo, step["role"])
+        return list(proposal) if proposal else None
+    if op == "set_goal":
+        return co_goals.set_goal(
+            repo, step["metric"], step["role"], step["origin"], step["reference"]
+        )
+    if op == "judge_all":
+        return [line for analysis in analyses for line in co_goals.judge(repo, analysis)]
+    if op == "reminder":
+        return co_goals.draft_reminder(db)
+    if op == "load_extras":
+        shots, impacts = extras
+        db.connection.executemany(
+            "INSERT INTO rank_snapshots (captured_utc, queue, tier, division, lp, puuid) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            shots,
+        )
+        db.connection.executemany("INSERT INTO game_impact VALUES (?, ?, ?, ?, ?, ?)", impacts)
+        db.connection.commit()
+        return len(shots) + len(impacts)
+    if op == "mutate":
+        # le jeu de 40 parties n'a ni schéma négatif ni tendance : on en fabrique sur les lignes du joueur
+        for metric, z in step["z"]:
+            db.connection.execute(
+                "UPDATE game_metrics SET z_norm = ? WHERE is_player = 1 AND metric = ?", (z, metric)
+            )
+        for metric, first, delta in step["ramps"]:
+            games = db.connection.execute(
+                "SELECT m.game_id FROM game_metrics m JOIN game_records g ON g.game_id = m.game_id "
+                "WHERE m.is_player = 1 AND m.metric = ? ORDER BY g.game_creation_utc, m.game_id",
+                (metric,),
+            ).fetchall()
+            for index, (game_id,) in enumerate(games):
+                db.connection.execute(
+                    "UPDATE game_metrics SET value = ? "
+                    "WHERE is_player = 1 AND metric = ? AND game_id = ?",
+                    (first + delta * index, metric, game_id),
+                )
+        db.connection.commit()
+        return len(step["z"]) + len(step["ramps"])
+    if op == "review":
+        return co_report.review(db)
+    raise ValueError(op)
+
+
+def _scenario_steps(main: str) -> list[dict[str, Any]]:
+    """Script du scénario : axes proposés, posés, refusés, jugés, rappelés, puis deux bilans."""
+
+    def goal(metric: str, reference: str = "norm", origin: str = "player") -> dict[str, Any]:
+        return {
+            "op": "set_goal",
+            "metric": metric,
+            "role": main,
+            "origin": origin,
+            "reference": reference,
+        }
+
+    return [
+        {"op": "next_proposal", "role": main},
+        {"op": "propose", "role": main},
+        goal("bogus"),
+        goal("untraded_deaths_14"),
+        goal("untraded_deaths_14"),
+        goal("solo_deaths", "objective"),
+        goal("gold_diff_15", "objective"),
+        goal("cs_10"),
+        {"op": "next_proposal", "role": main},
+        {"op": "judge_all"},
+        {"op": "reminder"},
+        {
+            "op": "mutate",
+            "z": [["xp_diff_15", -2.0], ["deaths_before_14", -1.5]],
+            "ramps": [
+                ["deaths_per_10", 1.0, 0.2],
+                ["damage_per_min", 900.0, -12.0],
+                ["cs_10", 60.0, 0.9],
+            ],
+        },
+        {"op": "review"},
+        {"op": "load_extras"},
+        {"op": "review"},
+        {"op": "propose", "role": main},
+        {"op": "review"},
+    ]
+
+
+def _progression_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `progression` : voir l'en-tête du fichier."""
+    memory, db, analyses, table = _analyzed_memory(conn)
+    repo = CoachingRepository(db)
+    header = {"objectives": table, "skip_modulus": COACHING_SKIP_MODULUS}
+    for role in co_metrics.ROLES:
+        history = repo.player_history(role)
+        metrics = list(co_grid.GRID[role])
+        yield {"part": "history", "role": role, **header}, {
+            "rows": len(history),
+            "patterns": [_pattern_json(p) for p in co_progression.patterns(history, role)],
+            "profile": [list(r) for r in co_progression.profile(history, role)],
+            "objective_gaps": [list(r) for r in co_progression.objective_gaps(history, role)],
+            "trends": [_trend_json(t) for t in co_progression.trends(history, role)],
+            "window_gaps": {
+                str(size): [
+                    _window_gap_json(g) for g in co_progression.window_gaps(history, role, size)
+                ]
+                for size in (10, 20, 40)
+            },
+            "targets": {
+                metric: [
+                    co_goals._target(history, metric),
+                    co_goals._objective_value(history, metric),
+                ]
+                for metric in metrics
+            },
+        }
+    points = [-8.0, -4.5, -3.0, -1.96, -1.0, -0.5, -1e-9, 0.0, 0.1, 0.5, 1.0, 1.96, 3.0, 6.0, 8.0]
+    yield {"part": "lower_tail", "values": points}, [co_progression.lower_tail(z) for z in points]
+    cases = [
+        [tier, division, lp]
+        for tier in [*co_progression.TIERS, "UNRANKED"]
+        for division in [*co_progression.DIVISIONS, None, "X"]
+        for lp in (0, 75, 100)
+    ]
+    yield {"part": "lp_scale", "cases": cases}, [co_progression.lp_scale(*c) for c in cases]
+    rng = random.Random(COACHING_SEED)
+    for shots in ([], _lp_snapshots(rng, 1), _lp_snapshots(rng, 12), _lp_snapshots(rng, 25)):
+        changes = co_progression.lp_changes([tuple(s) for s in shots])
+        yield {"part": "lp_changes", "snapshots": shots}, [
+            [queue, list(first), list(last), delta]
+            for queue, (first, last, delta) in changes.items()
+        ]
+    # scénario sur une copie neuve, toutes les parties au compte le plus actif (sinon le compte joué
+    # n'a que 5 parties et la norme reste en construction)
+    merged = max(
+        (row[0] for row in memory.execute("SELECT DISTINCT puuid FROM game_records")),
+        key=lambda puuid: memory.execute(
+            "SELECT count(*) FROM game_records WHERE puuid = ?", (puuid,)
+        ).fetchone()[0],
+    )
+    memory, db, analyses, _table = _analyzed_memory(conn, merged)
+    played = CoachingRepository.played(db)
+    roles = played.player_roles()
+    main = max(roles, key=roles.get)
+    extras = _scenario_extras(random.Random(COACHING_SEED + 1), memory)
+    steps = _scenario_steps(main)
+    results = [_run_step(step, db, played, analyses, extras) for step in steps]
+    cursor = memory.cursor()
+    yield {
+        "part": "scenario",
+        "main": main,
+        "merged_puuid": merged,
+        "steps": steps,
+        "snapshots": extras[0],
+        "impacts": extras[1],
+        **header,
+    }, {
+        "results": results,
+        "goals": [_goal_json(g) for g in played.goals(None)],
+        "verdicts": [
+            list(row)
+            for row in cursor.execute(
+                "SELECT goal_id, game_id, value, held FROM goal_verdicts ORDER BY goal_id, game_id"
+            )
+        ],
+    }
+
+
+def _result_game(rng: random.Random, game_id: int, start: datetime) -> dict[str, Any]:
+    """Une partie synthétique de `result_games` : durée, écart d'or et ids parfois absents."""
+    duration = rng.choice([None, 0, 1499, 1500, 1501, 1919, 1920, 1921, rng.randrange(900, 3000)])
+    gold = rng.choice([None, -500, -501, 500, 501, 0, rng.randrange(-2000, 2000)])
+    return {
+        "game_id": game_id,
+        "created": start.strftime("%Y-%m-%d %H:%M:%S"),
+        "duration_s": duration,
+        "win": rng.random() < 0.5,
+        "gold_diff_15": gold,
+        "champion_id": rng.randrange(1, 10),
+        "recommended_champion_id": rng.choice([None, 1, 2, 3]),
+        "picked_champion_id": rng.choice([None, 1, 2, 3]),
+    }
+
+
+def _synthetic_results(rng: random.Random, count: int) -> list[dict[str, Any]]:
+    """`count` parties dont les pauses valent 20 min, 5400 s pile, 5401 s ou plus d'une demi-journée."""
+    games = []
+    clock = datetime(2026, 11, 1, 18, 0, 0, tzinfo=timezone.utc)
+    for index in range(count):
+        game = _result_game(rng, 1000 + index, clock)
+        games.append(game)
+        end = (game["duration_s"] or 0) + rng.choice([1200, 5400, 5401, 40000, 600])
+        clock = datetime.fromtimestamp(clock.timestamp() + end, tz=timezone.utc)
+    return games
+
+
+def _results_outputs(games: list[dict[str, Any]], nows: list[int]) -> dict[str, Any]:
+    """Toutes les fonctions de `results.py` sur `games`, pour chaque instant de `nows`."""
+    gap = co_results.coaching_config.RESULTS_SESSION_GAP_MIN
+    return {
+        "sessions": [[g["game_id"] for g in s] for s in co_results.sessions(games, gap)],
+        "sessions_30": [[g["game_id"] for g in s] for s in co_results.sessions(games, 30)],
+        "current": [
+            co_results.current_session(games, datetime.fromtimestamp(n, tz=timezone.utc), gap)
+            for n in nows
+        ],
+        "by_gold": [list(r) for r in co_results.by_gold(games)],
+        "by_duration": [list(r) for r in co_results.by_duration(games)],
+        "by_session_rank": [list(r) for r in co_results.by_session_rank(games)],
+        "adherence": [list(r) for r in co_results.adherence(games)],
+    }
+
+
+def _results_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `results` : voir l'en-tête du fichier."""
+    rng = random.Random(COACHING_SEED)
+    sets = {
+        "random_60": _synthetic_results(rng, 60),
+        "random_9": _synthetic_results(rng, 9),
+        "one": _synthetic_results(rng, 1),
+        "empty": [],
+    }
+    for name, games in sets.items():
+        ends = [
+            int(datetime.fromisoformat(g["created"]).replace(tzinfo=timezone.utc).timestamp())
+            + (g["duration_s"] or 0)
+            for g in games
+        ]
+        last = ends[-1] if ends else 1_790_000_000
+        nows = [last - 600, last, last + 5399, last + 5400, last + 5401, last + 86_400]
+        yield {"part": "synthetic", "name": name, "games": games, "nows": nows}, _results_outputs(
+            games, nows
+        )
+    memory, db, analyses, _table = _analyzed_memory(conn)
+    played = [(a.game_id, a.champion_id) for a in analyses]
+    links = []
+    for index, (game_id, champion) in enumerate(played):
+        if index % 5 == 4:
+            continue  # une partie sur cinq sans prédiction liée
+        recommended = rng.choice([None, champion, champion + 1])
+        picked = rng.choice([None, champion, champion + 2])
+        links.append([game_id, recommended, picked])
+    memory.executemany("INSERT INTO predictions VALUES (?, ?, ?)", links)
+    memory.commit()
+    for queues in ((420, 440), (420,), (450,)):
+        rows = CoachingRepository(db).result_games(queues)
+        yield {"part": "repo", "queues": list(queues), "predictions": links}, [
+            [
+                r["game_id"],
+                int(datetime.fromisoformat(r["created"]).replace(tzinfo=timezone.utc).timestamp()),
+                r["duration_s"],
+                r["win"],
+                r["gold_diff_15"],
+                r["champion_id"],
+                r["recommended_champion_id"],
+                r["picked_champion_id"],
+            ]
+            for r in rows
+        ]
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -2622,6 +3035,8 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "coaching_metrics": _coaching_metrics_probe,
     "grid": _grid_probe,
     "coaching_findings": _coaching_findings_probe,
+    "progression": _progression_probe,
+    "results": _results_probe,
 }
 
 

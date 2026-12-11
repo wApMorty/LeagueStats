@@ -1,0 +1,146 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT m.game_id, g.created_ms, m.role, m.champion_id, m.metric, m.value, m.norm_mean, m.norm_n, m.z_norm, m.objective_value, m.z_objective FROM game_metrics m JOIN games g ON g.id = m.game_id WHERE m.is_player = 1 AND (? IS NULL OR m.role = ?) AND m.game_id IN ( SELECT g2.id FROM games g2 WHERE EXISTS (SELECT 1 FROM game_metrics m2 WHERE m2.game_id = g2.id AND m2.is_player = 1 AND (? IS NULL OR m2.role = ?)) AND (? IS NULL OR g2.account_id = ?) ORDER BY g2.created_ms DESC, g2.id DESC LIMIT ?) ORDER BY g.created_ms DESC, m.game_id DESC, m.metric",
+  "describe": {
+    "columns": [
+      {
+        "name": "game_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "game_id"
+          }
+        }
+      },
+      {
+        "name": "created_ms",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "created_ms"
+          }
+        }
+      },
+      {
+        "name": "role",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "role"
+          }
+        }
+      },
+      {
+        "name": "champion_id",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "champion_id"
+          }
+        }
+      },
+      {
+        "name": "metric",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "metric"
+          }
+        }
+      },
+      {
+        "name": "value",
+        "ordinal": 5,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "value"
+          }
+        }
+      },
+      {
+        "name": "norm_mean",
+        "ordinal": 6,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "norm_mean"
+          }
+        }
+      },
+      {
+        "name": "norm_n",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "norm_n"
+          }
+        }
+      },
+      {
+        "name": "z_norm",
+        "ordinal": 8,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "z_norm"
+          }
+        }
+      },
+      {
+        "name": "objective_value",
+        "ordinal": 9,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "objective_value"
+          }
+        }
+      },
+      {
+        "name": "z_objective",
+        "ordinal": 10,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "z_objective"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "a871ac2b8f18922bfbcab80cad8799c446d18b2ef0cefe5b21795caf796521b9"
+}

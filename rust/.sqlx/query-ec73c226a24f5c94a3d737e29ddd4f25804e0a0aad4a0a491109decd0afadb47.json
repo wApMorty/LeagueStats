@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT OR IGNORE INTO rank_snapshots (account_id, captured_ms, queue, tier, division, lp, wins, losses, lp_delta, game_id) VALUES (?, CAST(strftime('%s', 'now') AS INTEGER) * 1000, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "ec73c226a24f5c94a3d737e29ddd4f25804e0a0aad4a0a491109decd0afadb47"
+}

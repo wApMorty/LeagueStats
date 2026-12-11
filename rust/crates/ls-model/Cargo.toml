@@ -11,6 +11,7 @@ workspace = true
 [dependencies]
 ls-domain = { workspace = true }
 ls-db = { workspace = true }
+libm = { workspace = true }
 rand_mt = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }

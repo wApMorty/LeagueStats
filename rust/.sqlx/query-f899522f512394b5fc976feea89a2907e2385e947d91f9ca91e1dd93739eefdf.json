@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE coaching_goals SET status = ?, acquired_ms = CASE WHEN ? = 'acquired' THEN CAST(strftime('%s', 'now') AS INTEGER) * 1000 END WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "f899522f512394b5fc976feea89a2907e2385e947d91f9ca91e1dd93739eefdf"
+}

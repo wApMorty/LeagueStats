@@ -1,0 +1,253 @@
+{
+ "input": {
+  "games": [
+   {
+    "champion_id": 7,
+    "created": "2026-11-01 18:00:00",
+    "duration_s": 2620,
+    "game_id": 1000,
+    "gold_diff_15": null,
+    "picked_champion_id": null,
+    "recommended_champion_id": null,
+    "win": true
+   },
+   {
+    "champion_id": 1,
+    "created": "2026-11-02 05:50:20",
+    "duration_s": 0,
+    "game_id": 1001,
+    "gold_diff_15": -300,
+    "picked_champion_id": 3,
+    "recommended_champion_id": 3,
+    "win": true
+   },
+   {
+    "champion_id": 5,
+    "created": "2026-11-02 16:57:00",
+    "duration_s": 1921,
+    "game_id": 1002,
+    "gold_diff_15": 1765,
+    "picked_champion_id": 2,
+    "recommended_champion_id": null,
+    "win": false
+   },
+   {
+    "champion_id": 3,
+    "created": "2026-11-02 17:49:01",
+    "duration_s": 1919,
+    "game_id": 1003,
+    "gold_diff_15": null,
+    "picked_champion_id": 1,
+    "recommended_champion_id": null,
+    "win": true
+   },
+   {
+    "champion_id": 2,
+    "created": "2026-11-02 19:51:01",
+    "duration_s": 1499,
+    "game_id": 1004,
+    "gold_diff_15": null,
+    "picked_champion_id": 2,
+    "recommended_champion_id": null,
+    "win": true
+   },
+   {
+    "champion_id": 2,
+    "created": "2026-11-02 21:46:01",
+    "duration_s": 1500,
+    "game_id": 1005,
+    "gold_diff_15": -500,
+    "picked_champion_id": 2,
+    "recommended_champion_id": 3,
+    "win": true
+   },
+   {
+    "champion_id": 8,
+    "created": "2026-11-02 23:41:02",
+    "duration_s": null,
+    "game_id": 1006,
+    "gold_diff_15": -500,
+    "picked_champion_id": 2,
+    "recommended_champion_id": 2,
+    "win": true
+   },
+   {
+    "champion_id": 5,
+    "created": "2026-11-02 23:51:02",
+    "duration_s": 1499,
+    "game_id": 1007,
+    "gold_diff_15": null,
+    "picked_champion_id": 3,
+    "recommended_champion_id": 1,
+    "win": true
+   },
+   {
+    "champion_id": 3,
+    "created": "2026-11-03 01:46:01",
+    "duration_s": 1500,
+    "game_id": 1008,
+    "gold_diff_15": 501,
+    "picked_champion_id": 2,
+    "recommended_champion_id": 2,
+    "win": true
+   }
+  ],
+  "name": "random_9",
+  "nows": [
+   1793671261,
+   1793671861,
+   1793677260,
+   1793677261,
+   1793677262,
+   1793758261
+  ],
+  "part": "synthetic"
+ },
+ "output": {
+  "adherence": [
+   [
+    3,
+    3
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "by_duration": [
+   [
+    "< 25 min",
+    3,
+    3
+   ],
+   [
+    "25 à 32 min",
+    3,
+    3
+   ],
+   [
+    "32 min et +",
+    2,
+    1
+   ]
+  ],
+  "by_gold": [
+   [
+    "Avance > 500",
+    2,
+    1
+   ],
+   [
+    "Égalité ±500",
+    3,
+    3
+   ],
+   [
+    "Retard > 500",
+    0,
+    0
+   ]
+  ],
+  "by_session_rank": [
+   [
+    "Parties 1 à 3",
+    9,
+    8
+   ],
+   [
+    "Parties 4+",
+    0,
+    0
+   ],
+   [
+    "dont 6+",
+    0,
+    0
+   ]
+  ],
+  "current": [
+   {
+    "games": 3,
+    "losses": 0,
+    "wins": 3
+   },
+   {
+    "games": 3,
+    "losses": 0,
+    "wins": 3
+   },
+   {
+    "games": 3,
+    "losses": 0,
+    "wins": 3
+   },
+   {
+    "games": 3,
+    "losses": 0,
+    "wins": 3
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   },
+   {
+    "games": 0,
+    "losses": 0,
+    "wins": 0
+   }
+  ],
+  "sessions": [
+   [
+    1000
+   ],
+   [
+    1001
+   ],
+   [
+    1002,
+    1003
+   ],
+   [
+    1004
+   ],
+   [
+    1005
+   ],
+   [
+    1006,
+    1007,
+    1008
+   ]
+  ],
+  "sessions_30": [
+   [
+    1000
+   ],
+   [
+    1001
+   ],
+   [
+    1002,
+    1003
+   ],
+   [
+    1004
+   ],
+   [
+    1005
+   ],
+   [
+    1006,
+    1007
+   ],
+   [
+    1008
+   ]
+  ]
+ },
+ "probe": "results",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
