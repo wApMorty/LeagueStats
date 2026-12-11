@@ -124,6 +124,17 @@ Sondes :
   adhérence) et `part: repo` (`CoachingRepository.result_games` sur les 40 parties, prédictions
   liées tirées à graine fixe).
 
+- `draft_parse` (SPEC-65 §4.4, tâche 342) : `DraftStateParser.parse` et les prédicats de `phases.py`.
+  Entrée `{session, forced_roles}` (session LCU de champ select, postes forcés `{championId: poste}`) ;
+  sortie `state` (tous les champs de `DraftState`, clés de cartes en chaînes, ensembles triés),
+  `player_champion` (id ou `null`), `forced_roles` après purge et `phases` (les sept prédicats, les deux
+  à deux états contre un `DraftState` vide). Les distributions de postes ne sont pas dans l'entrée : le
+  Rust les relit de `parity.db` (`get_all_champion_lane_distributions` sur la copie mémoire). Cas : les
+  5 sessions de `tests/fixtures/lcu_forms/`, 5 sessions reprises à la main des tests de
+  `tests/regression/` (cellule 0 en acteur, bans simultanés, sans action) et 40 sessions synthétiques
+  tirées des prédictions (préfixes de picks de 0 à 10, deux côtés, poste forcé sur un champion présent
+  et un absent, postes assignés ou non, échanges, minuteur).
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
@@ -188,7 +199,11 @@ from src.config_constants import (
 from src.config_winprob import winprob_config
 from src.db import Database
 from src.data_quality import check_completeness
+from src.draft import phases as draft_phases
+from src.draft.state import DraftState
+from src.draft.state_parser import DraftStateParser
 from src.lane_discovery import select_lanes
+from src.lcu_client import LCUClient
 from src.parser import _one_per_opponent
 from src.repositories.coaching import CoachingRepository
 from src.winprob import crawl as wp_crawl
@@ -3005,6 +3020,280 @@ def _results_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
         ]
 
 
+FORM_SESSION_FILES = (
+    "session_ban",
+    "session_ban_simultane",
+    "session_pick",
+    "session_swaps",
+    "session_swaps_sent",
+)
+DRAFT_PARSE_SYNTHETIC = 40
+# Cellules dans l'ordre des picks d'une draft classée : bleu 0 ; rouge 5, 6 ; bleu 1, 2 ; rouge 7, 8 ;
+# bleu 3, 4 ; rouge 9.
+PICK_ORDER_CELLS = (0, 5, 6, 1, 2, 7, 8, 3, 4, 9)
+LCU_POSITIONS = {
+    "top": "top",
+    "jungle": "jungle",
+    "middle": "middle",
+    "bottom": "bottom",
+    "support": "utility",
+}
+
+
+def _regression_sessions() -> list[dict[str, Any]]:
+    """Sessions de `tests/regression/test_regression_current_actor_cell_zero.py`, reprises à la main."""
+
+    def session(actions: list[list[dict[str, Any]]], local_cell: int = 0) -> dict[str, Any]:
+        return {
+            "timer": {"phase": "BAN_PICK"},
+            "localPlayerCellId": local_cell,
+            "myTeam": [{"cellId": 0}, {"cellId": 1}],
+            "theirTeam": [{"cellId": 5}],
+            "actions": actions,
+        }
+
+    def action(kind: str, cell: int, completed: bool, in_progress: bool) -> dict[str, Any]:
+        return {
+            "type": kind,
+            "actorCellId": cell,
+            "completed": completed,
+            "isInProgress": in_progress,
+        }
+
+    return [
+        session(
+            [
+                [action("pick", 0, False, True)],
+                [action("pick", 5, False, False)],
+            ]
+        ),
+        session([[action("ban", 0, False, True)]]),
+        session(
+            [
+                [
+                    action("ban", 0, False, True),
+                    action("ban", 5, False, True),
+                    action("ban", 1, True, False),
+                ]
+            ]
+        ),
+        session([]),
+        session([[action("pick", 0, False, True)]], local_cell=5),
+    ]
+
+
+def _synthetic_session(
+    ally: list[int],
+    lanes: list[str],
+    enemy: list[int],
+    options: dict[str, Any],
+) -> dict[str, Any]:
+    """Session de champ select d'une draft déroulée jusqu'au `picked`-ième pick.
+
+    `side` : camp du joueur (`blue` : cellules 0 à 4, `red` : 5 à 9) ; `local` : sa place parmi les
+    alliés ; `blind` : aucun poste assigné ; `bans` : les 10 bans, posés `ban_stage` d'entre eux
+    (les autres en cours) ; `swaps`, `timer` : échanges et minuteur de la session.
+    """
+    mine = list(range(5)) if options["side"] == "blue" else list(range(5, 10))
+    theirs = list(range(5, 10)) if options["side"] == "blue" else list(range(5))
+    champion_of = dict(zip(mine, ally)) | dict(zip(theirs, enemy))
+    picked = options["picked"]
+    locked = set(PICK_ORDER_CELLS[:picked])
+
+    actions: list[list[dict[str, Any]]] = []
+    bans = options["bans"]
+    if bans:
+        ban_cells = list(range(10))
+        actions.append(
+            [
+                {
+                    "actorCellId": cell,
+                    "championId": ban if i < options["ban_stage"] else 0,
+                    "completed": i < options["ban_stage"],
+                    "id": i,
+                    "isAllyAction": cell in mine,
+                    "isInProgress": picked == 0 and i >= options["ban_stage"],
+                    "pickTurn": 0,
+                    "type": "ban",
+                }
+                for i, (cell, ban) in enumerate(zip(ban_cells, bans))
+            ]
+        )
+    for index, cell in enumerate(PICK_ORDER_CELLS):
+        completed = index < picked
+        hovering = index == picked and options["hover"]
+        actions.append(
+            [
+                {
+                    "actorCellId": cell,
+                    "championId": champion_of[cell] if completed or hovering else 0,
+                    "completed": completed,
+                    "id": 10 + index,
+                    "isAllyAction": cell in mine,
+                    "isInProgress": index == picked and options["ban_stage"] >= 10,
+                    "pickTurn": 0,
+                    "type": "pick",
+                }
+            ]
+        )
+
+    def player(cell: int, lane: str | None) -> dict[str, Any]:
+        entry = {
+            "cellId": cell,
+            "championId": champion_of[cell] if cell in locked else 0,
+            "championPickIntent": 0,
+            "selectedSkinId": champion_of[cell] * 1000 if cell in locked else 0,
+            "assignedPosition": "",
+        }
+        if lane is not None and not options["blind"]:
+            entry["assignedPosition"] = LCU_POSITIONS[lane]
+        return entry
+
+    session: dict[str, Any] = {
+        "actions": actions,
+        "localPlayerCellId": mine[options["local"]],
+        "myTeam": [player(cell, lane) for cell, lane in zip(mine, lanes)],
+        "theirTeam": [player(cell, None) for cell in theirs],
+        "timer": {"phase": "BAN_PICK" if picked < 10 else "FINALIZATION"},
+    }
+    if options["timer"]:
+        session["timer"] |= {"adjustedTimeLeftInPhase": 21500, "totalTimeInPhase": 30000}
+    if options["swaps"]:
+        session["pickOrderSwaps"] = [{"id": 1, "cellId": mine[1], "state": "AVAILABLE"}]
+        session["positionSwaps"] = [{"id": 2, "cellId": mine[3], "state": "SENT"}]
+    return session
+
+
+def _state_json(state: DraftState) -> dict[str, Any]:
+    """Tous les champs de `DraftState`, cartes à clés en chaînes, ensembles triés."""
+
+    def keyed(values: dict[Any, Any]) -> dict[str, Any]:
+        return {str(key): value for key, value in values.items()}
+
+    def cell(c: Any) -> dict[str, Any]:
+        return {
+            "cell_id": c.cell_id,
+            "champion_id": c.champion_id,
+            "hover_id": c.hover_id,
+            "position": c.position,
+            "skin_id": c.skin_id,
+        }
+
+    return {
+        "phase": state.phase,
+        "ally_picks": state.ally_picks,
+        "enemy_picks": state.enemy_picks,
+        "ally_bans": state.ally_bans,
+        "enemy_bans": state.enemy_bans,
+        "current_actor": state.current_actor,
+        "acting_cells": sorted(state.acting_cells),
+        "local_player_cell_id": state.local_player_cell_id,
+        "ally_positions": keyed(state.ally_positions),
+        "inferred_roles": keyed(state.inferred_roles),
+        "role_confidence": keyed(state.role_confidence),
+        "role_source": keyed(state.role_source),
+        "remaining_picks": [
+            {"is_ally": t.is_ally, "is_local_player": t.is_local_player}
+            for t in state.remaining_picks
+        ],
+        "ally_cells": [cell(c) for c in state.ally_cells],
+        "enemy_cells": [cell(c) for c in state.enemy_cells],
+        "time_left_ms": state.time_left_ms,
+        "time_total_ms": state.time_total_ms,
+        "my_ban_id": state.my_ban_id,
+        "my_ban_hover_id": state.my_ban_hover_id,
+        "pick_order": keyed(state.pick_order),
+        "swaps": [
+            {"kind": s.kind, "id": s.id, "cell_id": s.cell_id, "state": s.state}
+            for s in state.swaps
+        ],
+    }
+
+
+def _draft_parse_case(
+    parser: DraftStateParser,
+    distributions: dict[int, dict[str, float]],
+    session: dict[str, Any],
+    forced: dict[int, str],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Entrée et sortie de `parse` et des prédicats de phase sur une session."""
+    purged = dict(forced)
+    state, player_champion = parser.parse(copy.deepcopy(session), purged, distributions)
+    empty = DraftState()
+    output = {
+        "state": _state_json(state),
+        "player_champion": player_champion,
+        "forced_roles": {str(k): v for k, v in purged.items()},
+        "phases": {
+            "is_draft_complete": draft_phases.is_draft_complete(state),
+            "is_player_turn": draft_phases.is_player_turn(state),
+            "is_ban_phase": draft_phases.is_ban_phase(state),
+            "is_player_ban_turn": draft_phases.is_player_ban_turn(state),
+            "should_show_bans": draft_phases.should_show_bans(state),
+            "has_draft_changed_vs_empty": draft_phases.has_draft_changed(state, empty),
+            "enemy_picks_changed_vs_empty": draft_phases.enemy_picks_changed(state, empty),
+        },
+    }
+    return {"session": session, "forced_roles": {str(k): v for k, v in forced.items()}}, output
+
+
+def _draft_parse_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `draft_parse` : sessions LCU enregistrées, reprises des tests et synthétiques."""
+    distributions = _memory_database(conn).get_all_champion_lane_distributions()
+    parser = DraftStateParser(
+        SimpleNamespace(
+            get_assigned_positions=lambda data: LCUClient.get_assigned_positions(None, data)
+        ),
+        lambda champion_id: champion_id,
+    )
+    for name in FORM_SESSION_FILES:
+        path = PROJECT_ROOT / "tests" / "fixtures" / "lcu_forms" / f"{name}.json"
+        yield _draft_parse_case(parser, distributions, json.loads(path.read_text("utf-8")), {})
+    for session in _regression_sessions():
+        yield _draft_parse_case(parser, distributions, session, {})
+
+    predictions = conn.execute(
+        "SELECT ally_champions, ally_lanes, enemy_champions FROM predictions "
+        "WHERE ally_lanes IS NOT NULL ORDER BY rowid"
+    ).fetchall()
+    for i in range(DRAFT_PARSE_SYNTHETIC):
+        row = predictions[(i * 11 + 3) % len(predictions)]
+        other = predictions[(i * 11 + 4) % len(predictions)]
+        ally = [int(c) for c in row[0].split(",")]
+        lanes = row[1].split(",")
+        enemy = [int(c) for c in row[2].split(",")]
+        picked = i % 11
+        options = {
+            "side": "blue" if (i // 2) % 2 == 0 else "red",
+            "local": (i * 3) % 5,
+            "picked": picked,
+            "blind": i % 7 == 0,
+            "hover": i % 3 != 0,
+            "bans": (
+                ([int(c) for c in other[0].split(",")] + [int(c) for c in other[2].split(",")])
+                if i % 5 != 4
+                else []
+            ),
+            "ban_stage": 10 if picked > 0 else (i * 2) % 11,
+            "swaps": i % 9 == 0,
+            "timer": i % 3 == 0,
+        }
+        session = _synthetic_session(ally, lanes, enemy, options)
+        forced: dict[int, str] = {}
+        if i % 4 == 1:
+            # Un poste forcé sur un champion de la draft (si un pick est posé) et un autre absent.
+            drafted = [
+                a["championId"]
+                for action_set in session["actions"]
+                for a in action_set
+                if a["type"] == "pick" and a["completed"]
+            ]
+            if drafted:
+                forced[drafted[0]] = "support"
+            forced[999999] = "top"
+        yield _draft_parse_case(parser, distributions, session, forced)
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -3037,6 +3326,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "coaching_findings": _coaching_findings_probe,
     "progression": _progression_probe,
     "results": _results_probe,
+    "draft_parse": _draft_parse_probe,
 }
 
 

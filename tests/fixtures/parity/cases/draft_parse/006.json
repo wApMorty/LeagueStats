@@ -1,0 +1,99 @@
+{
+ "input": {
+  "forced_roles": {},
+  "session": {
+   "actions": [
+    [
+     {
+      "actorCellId": 0,
+      "completed": false,
+      "isInProgress": true,
+      "type": "ban"
+     }
+    ]
+   ],
+   "localPlayerCellId": 0,
+   "myTeam": [
+    {
+     "cellId": 0
+    },
+    {
+     "cellId": 1
+    }
+   ],
+   "theirTeam": [
+    {
+     "cellId": 5
+    }
+   ],
+   "timer": {
+    "phase": "BAN_PICK"
+   }
+  }
+ },
+ "output": {
+  "forced_roles": {},
+  "phases": {
+   "enemy_picks_changed_vs_empty": false,
+   "has_draft_changed_vs_empty": true,
+   "is_ban_phase": true,
+   "is_draft_complete": false,
+   "is_player_ban_turn": true,
+   "is_player_turn": true,
+   "should_show_bans": true
+  },
+  "player_champion": null,
+  "state": {
+   "acting_cells": [
+    0
+   ],
+   "ally_bans": [],
+   "ally_cells": [
+    {
+     "cell_id": 0,
+     "champion_id": 0,
+     "hover_id": 0,
+     "position": null,
+     "skin_id": 0
+    },
+    {
+     "cell_id": 1,
+     "champion_id": 0,
+     "hover_id": 0,
+     "position": null,
+     "skin_id": 0
+    }
+   ],
+   "ally_picks": [],
+   "ally_positions": {},
+   "current_actor": 0,
+   "enemy_bans": [],
+   "enemy_cells": [
+    {
+     "cell_id": 5,
+     "champion_id": 0,
+     "hover_id": 0,
+     "position": null,
+     "skin_id": 0
+    }
+   ],
+   "enemy_picks": [],
+   "inferred_roles": {},
+   "local_player_cell_id": 0,
+   "my_ban_hover_id": 0,
+   "my_ban_id": 0,
+   "phase": "BAN_PICK",
+   "pick_order": {},
+   "remaining_picks": [],
+   "role_confidence": {},
+   "role_source": {},
+   "swaps": [],
+   "time_left_ms": null,
+   "time_total_ms": null
+  }
+ },
+ "probe": "draft_parse",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -172,7 +172,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
-| 342 | État : `DraftState`, phases, `parse_session`, rôles, pool et préférences en lecture ; sonde `draft_parse` | 5 | SPEC-64 | ⬜ |
+| 342 | État : `DraftState`, phases, `parse_session`, rôles, pool et préférences en lecture ; sonde `draft_parse` | 5 | SPEC-64 | ✅ 50 cas `draft_parse` (sessions `lcu_forms`, régression cellule 0, 40 synthétiques) |
 | 343 | Moteur : scoring, `DraftSearch`, `Context`, `recommend` ; sonde `draft_recommend` sur le corpus | 5 | 342 | ⬜ |
 | 344 | Bans : conseil de ban, cache `pool_bans`, migration, recalcul après scrape ; sonde `draft_bans` | 3 | 343 | ⬜ |
 | 345 | Fin de draft : analyse finale, vérification des postes, rapprochement des prédictions, avis de calibration ; sonde `final_analysis` | 5 | 343 | ⬜ |

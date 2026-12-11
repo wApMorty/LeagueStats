@@ -1435,6 +1435,12 @@ dependencies = [
  "ls-db",
  "ls-domain",
  "ls-model",
+ "ls-parity",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

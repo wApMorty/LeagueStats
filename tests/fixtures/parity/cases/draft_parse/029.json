@@ -1,0 +1,384 @@
+{
+ "input": {
+  "forced_roles": {},
+  "session": {
+   "actions": [
+    [
+     {
+      "actorCellId": 0,
+      "championId": 62,
+      "completed": true,
+      "id": 10,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 5,
+      "championId": 91,
+      "completed": true,
+      "id": 11,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 6,
+      "championId": 910,
+      "completed": true,
+      "id": 12,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 1,
+      "championId": 7,
+      "completed": true,
+      "id": 13,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 2,
+      "championId": 147,
+      "completed": true,
+      "id": 14,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 7,
+      "championId": 117,
+      "completed": true,
+      "id": 15,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 8,
+      "championId": 134,
+      "completed": true,
+      "id": 16,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 3,
+      "championId": 90,
+      "completed": true,
+      "id": 17,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 4,
+      "championId": 92,
+      "completed": false,
+      "id": 18,
+      "isAllyAction": false,
+      "isInProgress": true,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 9,
+      "championId": 0,
+      "completed": false,
+      "id": 19,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ]
+   ],
+   "localPlayerCellId": 7,
+   "myTeam": [
+    {
+     "assignedPosition": "jungle",
+     "cellId": 5,
+     "championId": 91,
+     "championPickIntent": 0,
+     "selectedSkinId": 91000
+    },
+    {
+     "assignedPosition": "middle",
+     "cellId": 6,
+     "championId": 910,
+     "championPickIntent": 0,
+     "selectedSkinId": 910000
+    },
+    {
+     "assignedPosition": "utility",
+     "cellId": 7,
+     "championId": 117,
+     "championPickIntent": 0,
+     "selectedSkinId": 117000
+    },
+    {
+     "assignedPosition": "bottom",
+     "cellId": 8,
+     "championId": 134,
+     "championPickIntent": 0,
+     "selectedSkinId": 134000
+    },
+    {
+     "assignedPosition": "top",
+     "cellId": 9,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    }
+   ],
+   "theirTeam": [
+    {
+     "assignedPosition": "",
+     "cellId": 0,
+     "championId": 62,
+     "championPickIntent": 0,
+     "selectedSkinId": 62000
+    },
+    {
+     "assignedPosition": "",
+     "cellId": 1,
+     "championId": 7,
+     "championPickIntent": 0,
+     "selectedSkinId": 7000
+    },
+    {
+     "assignedPosition": "",
+     "cellId": 2,
+     "championId": 147,
+     "championPickIntent": 0,
+     "selectedSkinId": 147000
+    },
+    {
+     "assignedPosition": "",
+     "cellId": 3,
+     "championId": 90,
+     "championPickIntent": 0,
+     "selectedSkinId": 90000
+    },
+    {
+     "assignedPosition": "",
+     "cellId": 4,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    }
+   ],
+   "timer": {
+    "phase": "BAN_PICK"
+   }
+  }
+ },
+ "output": {
+  "forced_roles": {},
+  "phases": {
+   "enemy_picks_changed_vs_empty": true,
+   "has_draft_changed_vs_empty": true,
+   "is_ban_phase": false,
+   "is_draft_complete": false,
+   "is_player_ban_turn": false,
+   "is_player_turn": false,
+   "should_show_bans": true
+  },
+  "player_champion": 117,
+  "state": {
+   "acting_cells": [
+    4
+   ],
+   "ally_bans": [],
+   "ally_cells": [
+    {
+     "cell_id": 5,
+     "champion_id": 91,
+     "hover_id": 0,
+     "position": "jungle",
+     "skin_id": 91000
+    },
+    {
+     "cell_id": 6,
+     "champion_id": 910,
+     "hover_id": 0,
+     "position": "middle",
+     "skin_id": 910000
+    },
+    {
+     "cell_id": 7,
+     "champion_id": 117,
+     "hover_id": 0,
+     "position": "support",
+     "skin_id": 117000
+    },
+    {
+     "cell_id": 8,
+     "champion_id": 134,
+     "hover_id": 0,
+     "position": "bottom",
+     "skin_id": 134000
+    },
+    {
+     "cell_id": 9,
+     "champion_id": 0,
+     "hover_id": 0,
+     "position": "top",
+     "skin_id": 0
+    }
+   ],
+   "ally_picks": [
+    91,
+    910,
+    117,
+    134
+   ],
+   "ally_positions": {
+    "5": "jungle",
+    "6": "middle",
+    "7": "support",
+    "8": "bottom",
+    "9": "top"
+   },
+   "current_actor": 4,
+   "enemy_bans": [],
+   "enemy_cells": [
+    {
+     "cell_id": 0,
+     "champion_id": 62,
+     "hover_id": 0,
+     "position": null,
+     "skin_id": 62000
+    },
+    {
+     "cell_id": 1,
+     "champion_id": 7,
+     "hover_id": 0,
+     "position": null,
+     "skin_id": 7000
+    },
+    {
+     "cell_id": 2,
+     "champion_id": 147,
+     "hover_id": 0,
+     "position": null,
+     "skin_id": 147000
+    },
+    {
+     "cell_id": 3,
+     "champion_id": 90,
+     "hover_id": 0,
+     "position": null,
+     "skin_id": 90000
+    },
+    {
+     "cell_id": 4,
+     "champion_id": 0,
+     "hover_id": 92,
+     "position": null,
+     "skin_id": 0
+    }
+   ],
+   "enemy_picks": [
+    62,
+    7,
+    147,
+    90
+   ],
+   "inferred_roles": {
+    "117": "support",
+    "134": "bottom",
+    "147": "support",
+    "62": "jungle",
+    "7": "middle",
+    "90": "top",
+    "91": "jungle",
+    "910": "middle"
+   },
+   "local_player_cell_id": 7,
+   "my_ban_hover_id": 0,
+   "my_ban_id": 0,
+   "phase": "BAN_PICK",
+   "pick_order": {
+    "0": 1,
+    "1": 4,
+    "2": 5,
+    "3": 8,
+    "4": 9,
+    "5": 2,
+    "6": 3,
+    "7": 6,
+    "8": 7,
+    "9": 10
+   },
+   "remaining_picks": [
+    {
+     "is_ally": false,
+     "is_local_player": false
+    },
+    {
+     "is_ally": true,
+     "is_local_player": false
+    }
+   ],
+   "role_confidence": {
+    "117": 1.0,
+    "134": 1.0,
+    "147": 0.9166596345622143,
+    "62": 0.9550674489744747,
+    "7": 0.7372997711670484,
+    "90": 0.6521739130434787,
+    "91": 1.0,
+    "910": 1.0
+   },
+   "role_source": {
+    "117": "lcu",
+    "134": "lcu",
+    "147": "inferred",
+    "62": "inferred",
+    "7": "inferred",
+    "90": "inferred",
+    "91": "lcu",
+    "910": "lcu"
+   },
+   "swaps": [],
+   "time_left_ms": null,
+   "time_total_ms": null
+  }
+ },
+ "probe": "draft_parse",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
