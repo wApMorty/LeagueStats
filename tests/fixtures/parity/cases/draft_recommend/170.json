@@ -1,0 +1,2365 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "mastery_games": [
+   [
+    "Riven",
+    -22.921760381740604
+   ],
+   [
+    "Riven",
+    5.39521239368765
+   ],
+   [
+    "Riven",
+    24.947763590026334
+   ],
+   [
+    "Riven",
+    25.41181490247444
+   ],
+   [
+    "Riven",
+    -19.580148438487516
+   ],
+   [
+    "Riven",
+    29.74510624023599
+   ],
+   [
+    "Riven",
+    -10.710491454427029
+   ],
+   [
+    "Riven",
+    -19.54203433970189
+   ],
+   [
+    "Riven",
+    -21.71099971329097
+   ],
+   [
+    "Kennen",
+    28.701340619107626
+   ],
+   [
+    "Kennen",
+    20.081676793304887
+   ],
+   [
+    "Kennen",
+    15.87471215867972
+   ],
+   [
+    "Kennen",
+    7.167972139256008
+   ],
+   [
+    "Kennen",
+    -18.38630684897042
+   ],
+   [
+    "Kennen",
+    -23.648779311471507
+   ]
+  ],
+  "pool": [
+   799,
+   83,
+   2,
+   85,
+   92
+  ],
+  "sessions": [
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 0
+     },
+     {
+      "cellId": 1,
+      "championId": 0
+     },
+     {
+      "cellId": 2,
+      "championId": 0
+     },
+     {
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 0
+     },
+     {
+      "cellId": 2,
+      "championId": 0
+     },
+     {
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 497,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 497
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 0
+     },
+     {
+      "cellId": 2,
+      "championId": 0
+     },
+     {
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 497,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 62,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 497
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 62
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 0
+     },
+     {
+      "cellId": 2,
+      "championId": 0
+     },
+     {
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 497,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 62,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 64,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 497
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 62
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 64
+     },
+     {
+      "cellId": 2,
+      "championId": 0
+     },
+     {
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 497,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 62,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 64,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 112,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 497
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 62
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 64
+     },
+     {
+      "cellId": 2,
+      "championId": 112
+     },
+     {
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 497,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 62,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 64,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 112,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 893,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 497
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 62
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 893
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 64
+     },
+     {
+      "cellId": 2,
+      "championId": 112
+     },
+     {
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 497,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 62,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 64,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 112,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 893,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 236,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 497
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 62
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 893
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 236
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 64
+     },
+     {
+      "cellId": 2,
+      "championId": 112
+     },
+     {
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 497,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 62,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 64,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 112,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 893,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 236,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 23,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 497
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 62
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 893
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 236
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 64
+     },
+     {
+      "cellId": 2,
+      "championId": 112
+     },
+     {
+      "cellId": 3,
+      "championId": 23
+     },
+     {
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   },
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 432,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 497,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 62,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 64,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 112,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 893,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 236,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 23,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 805,
+       "completed": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 9,
+    "myTeam": [
+     {
+      "assignedPosition": "utility",
+      "cellId": 5,
+      "championId": 497
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 6,
+      "championId": 62
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 7,
+      "championId": 893
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 8,
+      "championId": 236
+     },
+     {
+      "assignedPosition": "top",
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 0,
+      "championId": 432
+     },
+     {
+      "cellId": 1,
+      "championId": 64
+     },
+     {
+      "cellId": 2,
+      "championId": 112
+     },
+     {
+      "cellId": 3,
+      "championId": 23
+     },
+     {
+      "cellId": 4,
+      "championId": 805
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   }
+  ],
+  "strategy": "Arbre"
+ },
+ "output": [
+  {
+   "base_probability": null,
+   "direct_counter": null,
+   "exposure": null,
+   "games_by_champion": {},
+   "parts": {},
+   "player_lane": null,
+   "results": [],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.509779134151405,
+   "direct_counter": null,
+   "exposure": {
+    "2": [
+     0.17709158862043717,
+     -4.3134940622225395
+    ],
+    "799": [
+     -1.465229691350023,
+     -3.3523999000828084
+    ],
+    "83": [
+     -1.1561263744497507,
+     -6.123269113284979
+    ],
+    "85": [
+     0.16076603844822346,
+     -3.255591397322849
+    ],
+    "92": [
+     -0.33875699339400156,
+     -3.6323348671779945
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": 0.0,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": 0.0,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": 0.0,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.0,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": 0.0,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5114384890640201,
+     "win_probability": 0.5182276071442491
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5070154946266945,
+     "win_probability": 0.49779548571054755
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5092070305489941,
+     "win_probability": 0.5112358292557696
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.4927213781049088,
+     "win_probability": 0.4933391386495354
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5020326603135644,
+     "win_probability": 0.4972482283163456
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.5105552316833573,
+   "direct_counter": null,
+   "exposure": {
+    "2": [
+     0.5780313651305158,
+     -4.3134940622225395
+    ],
+    "799": [
+     -1.081452115949627,
+     -3.3523999000828084
+    ],
+    "83": [
+     -1.1715472116541337,
+     -6.123269113284979
+    ],
+    "85": [
+     0.1028457312064468,
+     -3.255591397322849
+    ],
+    "92": [
+     -1.0978159051060643,
+     -3.6323348671779945
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": 0.0,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": 0.0,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": 0.0,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.0,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": 0.0,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5122144732572772,
+     "win_probability": 0.5184245537759755
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5099831631928654,
+     "win_probability": 0.516018304242707
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.4934976492218174,
+     "win_probability": 0.49795546000696894
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5077917429641851,
+     "win_probability": 0.4909805667431161
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5028090606832374,
+     "win_probability": 0.4978703401688656
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.5124002977713343,
+   "direct_counter": null,
+   "exposure": {
+    "2": [
+     1.104776550465314,
+     -4.3280716983214065
+    ],
+    "799": [
+     -1.2394521392739444,
+     -3.3644933280813416
+    ],
+    "83": [
+     -0.9243012220545521,
+     -6.12670729270568
+    ],
+    "85": [
+     0.6630038523872228,
+     -3.256454079323856
+    ],
+    "92": [
+     -0.7988316973054521,
+     -3.6414599980081785
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": 0.0,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": 0.0,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": 0.0,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.0,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": 0.0,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5272575082169079,
+     "win_probability": 0.5258578198633884
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5250312018435136,
+     "win_probability": 0.5231223173729753
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5228441134665182,
+     "win_probability": 0.49581665375071415
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5085640996354353,
+     "win_probability": 0.49822064399996546
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5178691314389574,
+     "win_probability": 0.5021899057299402
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.5066021899158237,
+   "direct_counter": null,
+   "exposure": {
+    "2": [
+     1.0194814173200228,
+     -3.5617399724028385
+    ],
+    "799": [
+     -1.5225722593543434,
+     -2.7396785001063018
+    ],
+    "83": [
+     -1.814909869977832,
+     -5.186820532004555
+    ],
+    "85": [
+     0.7557717996875435,
+     -2.8060784050576384
+    ],
+    "92": [
+     -0.022440982100135898,
+     -2.9957208488101905
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": 0.0,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": 0.0,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": 0.0,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.0,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": 0.0,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5288476389976967,
+     "win_probability": 0.5209961540649387
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5266220978592103,
+     "win_probability": 0.5164792466070066
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5244356996785366,
+     "win_probability": 0.49778089023222755
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5101586924578374,
+     "win_probability": 0.4895885039750694
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5194620603940638,
+     "win_probability": 0.487479259949648
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.49137598843996916,
+   "direct_counter": null,
+   "exposure": {
+    "2": [
+     1.004762446609131,
+     -2.653027690445348
+    ],
+    "799": [
+     -1.0853669008582256,
+     -2.1610765608513716
+    ],
+    "83": [
+     -2.0901972571200744,
+     -4.264334883773352
+    ],
+    "85": [
+     0.8962134589185822,
+     -2.3529023628576953
+    ],
+    "92": [
+     0.09022199502336514,
+     -2.4313700044592492
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": 0.0,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": 0.0,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": 0.0,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.0,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": 0.0,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5356577339930765,
+     "win_probability": 0.5071853739753512
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5334359813843574,
+     "win_probability": 0.5011105249795933
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5312530418723224,
+     "win_probability": 0.48368585892236665
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5169922021832294,
+     "win_probability": 0.47874742818326055
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5262862983812024,
+     "win_probability": 0.46952991905835656
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.5104126743965782,
+   "direct_counter": null,
+   "exposure": {
+    "2": [
+     0.5843368618590361,
+     -2.653027690445348
+    ],
+    "799": [
+     -1.1206982663947596,
+     -2.1610765608513716
+    ],
+    "83": [
+     -1.6033943346990487,
+     -4.264334883773352
+    ],
+    "85": [
+     0.4881767095283651,
+     -2.3529023628576953
+    ],
+    "92": [
+     0.2767310130184386,
+     -2.4313700044592492
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": 0.0,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": 0.0,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": 0.0,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.0,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": 0.0,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5542922452747793,
+     "win_probability": 0.52212927725611
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5520850976053305,
+     "win_probability": 0.5159388289874295
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5499157920293366,
+     "win_probability": 0.5045841018691116
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5357265375437422,
+     "win_probability": 0.49742019957367695
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5449774235501296,
+     "win_probability": 0.4934062634610082
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.4872887288721901,
+   "direct_counter": null,
+   "exposure": {
+    "2": [
+     0.8093155396700413,
+     -2.6056607584477365
+    ],
+    "799": [
+     -1.5576770453998856,
+     -2.1131917164967984
+    ],
+    "83": [
+     -1.847530354570981,
+     -4.290268051587715
+    ],
+    "85": [
+     1.1609601132370084,
+     -2.3623803758791198
+    ],
+    "92": [
+     0.24721988352154334,
+     -2.4435612854015574
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": 0.0,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": 0.0,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": 0.0,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.0,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": 0.0,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5467507646031986,
+     "win_probability": 0.5057450657086637
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5445369583124517,
+     "win_probability": 0.4950664282250522
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.542361398922539,
+     "win_probability": 0.4811698300353511
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5281383406703829,
+     "win_probability": 0.4699552730124079
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5374098680464252,
+     "win_probability": 0.46787771771976516
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.48989866224285317,
+   "direct_counter": 23,
+   "exposure": {
+    "2": [
+     -2.206679939261452,
+     -0.7948765390004331
+    ],
+    "799": [
+     -2.5216337572371184,
+     -0.4276368825065435
+    ],
+    "83": [
+     -3.9844023251283778,
+     -1.125309630807253
+    ],
+    "85": [
+     1.403773672768771,
+     -0.6723440735400321
+    ],
+    "92": [
+     -0.008684200340908221,
+     -0.577485589320903
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": -3.0138425099549506,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": -0.9654736219052606,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": -2.1431826182758296,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.24297195054012732,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": -0.2559038641017253,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5442027138817549,
+     "win_probability": 0.5107846825114737
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5348613373025232,
+     "win_probability": 0.4812219934377071
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5141941319911968,
+     "win_probability": 0.4629424724103338
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.508693649106515,
+     "win_probability": 0.46754824368904313
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5109027087635457,
+     "win_probability": 0.4491758842420796
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "base_probability": 0.49004003904728105,
+   "direct_counter": 23,
+   "exposure": {
+    "2": [
+     -2.4923116968621373,
+     0.0
+    ],
+    "799": [
+     -1.7572590745754346,
+     0.0
+    ],
+    "83": [
+     -3.8778155801064695,
+     0.0
+    ],
+    "85": [
+     1.3479122385030684,
+     0.0
+    ],
+    "92": [
+     0.3468624295174916,
+     0.0
+    ]
+   },
+   "games_by_champion": {
+    "2": 363935,
+    "799": 446768,
+    "83": 282231,
+    "85": 197979,
+    "92": 265063
+   },
+   "parts": {
+    "2": {
+     "duel": -3.0138425099549506,
+     "force": -0.057230971812338716
+    },
+    "799": {
+     "duel": -0.9654736219052606,
+     "force": -1.705290083870492
+    },
+    "83": {
+     "duel": -2.1431826182758296,
+     "force": -0.7747089813844477
+    },
+    "85": {
+     "duel": 0.24297195054012732,
+     "force": 0.1660097696894458
+    },
+    "92": {
+     "duel": -0.2559038641017253,
+     "force": -0.2764398135967683
+    }
+   },
+   "player_lane": "top",
+   "results": [
+    {
+     "champion": 85,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.529122908136617,
+     "win_probability": 0.5103672654082496
+    },
+    {
+     "champion": 92,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.5197452153343557,
+     "win_probability": 0.48491469283893635
+    },
+    {
+     "champion": 799,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.49903544459895427,
+     "win_probability": 0.47070732903552237
+    },
+    {
+     "champion": 2,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.49353238268556726,
+     "win_probability": 0.46483947769671635
+    },
+    {
+     "champion": 83,
+     "lane": "top",
+     "personal_points": 0.0,
+     "reply": null,
+     "score": 0.4957420367647868,
+     "win_probability": 0.4503775668430052
+    }
+   ],
+   "skipped": []
+  }
+ ],
+ "probe": "draft_recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "mastery_games": [
+   [
+    "Kennen",
+    29.032768409201765
+   ],
+   [
+    "Kennen",
+    24.662519717757043
+   ],
+   [
+    "Kennen",
+    14.766636478055325
+   ],
+   [
+    "Kennen",
+    20.14019167128719
+   ],
+   [
+    "Kennen",
+    -28.386661266406158
+   ],
+   [
+    "Kennen",
+    15.781210133152847
+   ],
+   [
+    "Kennen",
+    -23.373396113085203
+   ],
+   [
+    "Kennen",
+    -6.720286656700463
+   ],
+   [
+    "Kennen",
+    -0.5683650271284542
+   ],
+   [
+    "Kennen",
+    -15.059095502940409
+   ],
+   [
+    "Kennen",
+    2.746928928683829
+   ],
+   [
+    "Kennen",
+    -2.6617777554606548
+   ],
+   [
+    "Kennen",
+    -28.171396358605865
+   ],
+   [
+    "Kennen",
+    -12.758234413086104
+   ],
+   [
+    "Yorick",
+    27.903291638399928
+   ],
+   [
+    "Yorick",
+    15.993267920110448
+   ],
+   [
+    "Yorick",
+    18.165816787931064
+   ],
+   [
+    "Yorick",
+    -11.786152166330922
+   ],
+   [
+    "Yorick",
+    -25.966990405371366
+   ],
+   [
+    "Yorick",
+    4.916958819237834
+   ],
+   [
+    "Yorick",
+    8.22349202446798
+   ],
+   [
+    "Yorick",
+    8.404620978073822
+   ],
+   [
+    "Yorick",
+    10.22334691307011
+   ],
+   [
+    "Yorick",
+    13.221197149929324
+   ],
+   [
+    "Yorick",
+    11.799050738987937
+   ]
+  ],
+  "pool": [
+   799,
+   83,
+   2,
+   85,
+   92
+  ],
+  "sessions": [
+   {
+    "actions": [
+     [
+      {
+       "actorCellId": 0,
+       "championId": 0,
+       "completed": false,
+       "isInProgress": true,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 5,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 6,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 1,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 2,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 7,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 8,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 3,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 4,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ],
+     [
+      {
+       "actorCellId": 9,
+       "championId": 0,
+       "completed": false,
+       "type": "pick"
+      }
+     ]
+    ],
+    "localPlayerCellId": 0,
+    "myTeam": [
+     {
+      "assignedPosition": "top",
+      "cellId": 0,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "bottom",
+      "cellId": 1,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "middle",
+      "cellId": 2,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "utility",
+      "cellId": 3,
+      "championId": 0
+     },
+     {
+      "assignedPosition": "jungle",
+      "cellId": 4,
+      "championId": 0
+     }
+    ],
+    "theirTeam": [
+     {
+      "cellId": 5,
+      "championId": 0
+     },
+     {
+      "cellId": 6,
+      "championId": 0
+     },
+     {
+      "cellId": 7,
+      "championId": 0
+     },
+     {
+      "cellId": 8,
+      "championId": 0
+     },
+     {
+      "cellId": 9,
+      "championId": 0
+     }
+    ],
+    "timer": {
+     "phase": "BAN_PICK"
+    }
+   }
+  ],
+  "strategy": "Arbre"
+ },
+ "output": [
+  {
+   "base_probability": null,
+   "direct_counter": null,
+   "exposure": null,
+   "games_by_champion": {},
+   "parts": {},
+   "player_lane": null,
+   "results": [],
+   "skipped": []
+  }
+ ],
+ "probe": "draft_recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -12,8 +12,8 @@ use ls_db::legacy::{LegacySource, Scope, import};
 use ls_domain::{ChampionId, Role};
 use ls_draft::parse::parse_session;
 use ls_draft::phases;
-use ls_draft::pool::lane_distributions;
 use ls_draft::state::DraftState;
+use ls_model::MatchupMatrix;
 use ls_parity::{cases, check_output};
 use serde_json::{Value, json};
 
@@ -49,7 +49,10 @@ async fn imported() -> Db {
 
 #[tokio::test]
 async fn draft_parse() {
-    let distributions = lane_distributions(&imported().await).await.unwrap();
+    let distributions = MatchupMatrix::load(&imported().await)
+        .await
+        .unwrap()
+        .lane_distributions();
     let all = cases("draft_parse");
     assert!(!all.is_empty(), "aucun cas dans cases/draft_parse");
     let mut ecarts = Vec::new();

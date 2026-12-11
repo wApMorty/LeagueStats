@@ -135,6 +135,20 @@ Sondes :
   tirées des prédictions (préfixes de picks de 0 à 10, deux côtés, poste forcé sur un champion présent
   et un absent, postes assignés ou non, échanges, minuteur).
 
+- `draft_recommend` (SPEC-65 §4.4, tâche 343) : `DraftStateParser.parse` puis `DraftRecommender._provide`
+  sur chaque préfixe d'une draft. Un cas = une draft : entrée `{k_matchup, k_synergy, pool, strategy,
+  mastery_games, sessions}` (`pool` en identifiants dans l'ordre du pool, `strategy` par nom,
+  `mastery_games` en `[nom, points]`, `sessions` = les sessions LCU des préfixes de 0 à 10 picks
+  verrouillés dans l'ordre des slots B1 R1 R2 B2 B3 R3 R4 B4 B5 R5, ceux où le joueur local a encore
+  un pick à jouer), sortie = une liste par préfixe
+  (`player_lane`, `direct_counter`, `results`, `parts`, `exposure`, `games_by_champion`, `skipped`,
+  `base_probability`), tous les champions en identifiants. Corpus de `parity.db` : les prédictions à 5
+  alliés, 5 ennemis et 5 postes alliés distincts ; côté bleu pour un `rowid` pair, rouge sinon ; joueur
+  local = la cellule du `picked_champion_id` s'il est allié, sinon celle du poste `top` ; pool = le
+  premier pool de `pools.json` de ce poste, sinon `CHAMPIONS_BY_ROLE` ; stratégie de la prédiction
+  (inconnue : celle par défaut) ; maîtrise tirée de `random.Random(rowid)`. `_draft_recommend_case`
+  produit un cas depuis la description d'une draft : la tâche 348 s'en sert pour le corpus du crawl.
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
@@ -177,6 +191,7 @@ from src.analysis import (
 )
 from src.analysis.ban_recommendations import BanRecommender
 from src.analysis import strategy as strategy_module
+from src.analysis.matchup_cache import MatchupCache
 from src.champion_name_normalization import (
     denormalize_champion_name_from_url,
     normalize_champion_name_for_onetricks,
@@ -193,13 +208,18 @@ from src.coaching.metrics import ROLES, participant_roles
 from src.config_constants import (
     analysis_config,
     data_quality_config,
+    draft_config,
     game_plan_config,
     scraping_config,
 )
 from src.config_winprob import winprob_config
+from src.constants import CHAMPIONS_BY_ROLE
 from src.db import Database
 from src.data_quality import check_completeness
 from src.draft import phases as draft_phases
+from src.draft.recommendations import DraftRecommender
+from src.draft.search import CandidatePool, DraftSearch
+from src.draft.snapshot import Analysis
 from src.draft.state import DraftState
 from src.draft.state_parser import DraftStateParser
 from src.lane_discovery import select_lanes
@@ -3294,6 +3314,234 @@ def _draft_parse_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
         yield _draft_parse_case(parser, distributions, session, forced)
 
 
+DRAFT_RECOMMEND_PREFIXES = range(11)  # picks verrouillés : de 0 à 10
+POOL_LANE_KEYS = {
+    "top": "top",
+    "jungle": "jungle",
+    "middle": "mid",
+    "bottom": "adc",
+    "support": "support",
+}
+
+
+class _RecommendEnv:
+    """Ce que partagent les drafts de `draft_recommend` : base, évaluateur, popularité, noms."""
+
+    def __init__(self, conn: sqlite3.Connection) -> None:
+        self.db = _memory_database(conn)
+        self.evaluator, self.ks = _evaluator(self.db)
+        self.distributions = self.db.get_all_champion_lane_distributions()
+        self.names = self.db.get_all_champion_names()  # id -> nom
+        self.ids = {name: champion_id for champion_id, name in self.names.items()}
+        self.canonical = {name.lower(): name for name in self.names.values()}
+        self.popularity = exposure.lane_popularity(self.db)
+        self.candidates = CandidatePool(self.db, draft_config.SEARCH_TOP_N)
+        self.cache = MatchupCache(self.db)
+        self.parser = DraftStateParser(
+            SimpleNamespace(
+                get_assigned_positions=lambda data: LCUClient.get_assigned_positions(None, data)
+            ),
+            lambda champion_id: champion_id,
+        )
+
+    def pool_names(self, names: list[str]) -> list[str]:
+        """Noms de la base d'un pool ; un nom que la base ne connaît pas est écarté."""
+        return [self.canonical[n.lower()] for n in names if n.lower() in self.canonical]
+
+    def monitor(
+        self, pool: list[str], strategy: strategy_module.Strategy, term: mastery.MasteryTerm
+    ) -> SimpleNamespace:
+        """Le moniteur minimal que lit `DraftRecommender._provide` (jamais `src/`)."""
+        search_evaluator = (
+            self.evaluator
+            if strategy.is_calibrated
+            else strategy_module.WeightedEvaluator(self.evaluator, strategy)
+        )
+        return SimpleNamespace(
+            verbose=False,
+            current_pool=pool,
+            assistant=SimpleNamespace(get_matchups_for_draft=self.cache.get_matchups_for_draft),
+            _get_display_name=lambda champion_id: self.names.get(
+                champion_id, f"Champion{champion_id}"
+            ),
+            champion_id_to_name=self.names,
+            evaluator=self.evaluator,
+            search=DraftSearch(search_evaluator, self.candidates),
+            mastery=term,
+            strategy=strategy,
+            lane_popularity=lambda: self.popularity,
+            auto_hover=False,
+            auto_ban_hover=False,
+            last_recommendation=None,
+            adherence=None,
+            _is_ban_phase=draft_phases.is_ban_phase,
+        )
+
+
+def _recommend_session(draft: dict[str, Any], picked: int) -> dict[str, Any]:
+    """Session LCU lue par `DraftStateParser` : la draft déroulée jusqu'au `picked`-ième pick.
+
+    Réduite aux champs que lit le parseur. `draft` : `ally`, `lanes`, `enemy` (identifiants),
+    `side` (`blue` : cellules 0 à 4), `local` (rang parmi les alliés), `bans` (identifiants, vide
+    ou 10 bans posés).
+    """
+    blue = draft["side"] == "blue"
+    mine = list(range(5)) if blue else list(range(5, 10))
+    theirs = list(range(5, 10)) if blue else list(range(5))
+    champion_of = dict(zip(mine, draft["ally"])) | dict(zip(theirs, draft["enemy"]))
+    locked = set(PICK_ORDER_CELLS[:picked])
+    actions: list[list[dict[str, Any]]] = []
+    if draft["bans"]:
+        actions.append(
+            [
+                {"actorCellId": cell, "championId": ban, "completed": True, "type": "ban"}
+                for cell, ban in zip(range(10), draft["bans"])
+            ]
+        )
+    for index, cell in enumerate(PICK_ORDER_CELLS):
+        done = index < picked
+        action = {
+            "actorCellId": cell,
+            "championId": champion_of[cell] if done else 0,
+            "completed": done,
+            "type": "pick",
+        }
+        if index == picked:
+            action["isInProgress"] = True
+        actions.append([action])
+
+    def player(cell: int, lane: str | None) -> dict[str, Any]:
+        entry: dict[str, Any] = {
+            "cellId": cell,
+            "championId": champion_of[cell] if cell in locked else 0,
+        }
+        if lane is not None:
+            entry["assignedPosition"] = LCU_POSITIONS[lane]
+        return entry
+
+    return {
+        "actions": actions,
+        "localPlayerCellId": mine[draft["local"]],
+        "myTeam": [player(cell, lane) for cell, lane in zip(mine, draft["lanes"])],
+        "theirTeam": [player(cell, None) for cell in theirs],
+        "timer": {"phase": "BAN_PICK" if picked < 10 else "FINALIZATION"},
+    }
+
+
+def _recommendation_json(analysis: Analysis, ids: dict[str, int]) -> dict[str, Any]:
+    """`Analysis` en JSON : champions en identifiants, cartes à clés en chaînes."""
+
+    def placed(value: Any) -> Any:
+        return None if value is None else [ids[value[0]], value[1]]
+
+    return {
+        "player_lane": analysis.player_lane,
+        "direct_counter": None if analysis.direct_counter is None else ids[analysis.direct_counter],
+        "results": [
+            {
+                "champion": ids[r.champion],
+                "lane": r.lane,
+                "win_probability": r.win_probability,
+                "reply": placed(r.reply),
+                "personal_points": r.personal_points,
+                "score": r.score,
+            }
+            for r in analysis.results
+        ],
+        "parts": {str(ids[name]): terms for name, terms in analysis.parts.items()},
+        "exposure": (
+            None
+            if analysis.exposure is None
+            else {str(ids[name]): list(pair) for name, pair in analysis.exposure.items()}
+        ),
+        "games_by_champion": {str(ids[n]): g for n, g in analysis.games_by_champion.items()},
+        "skipped": [[ids[name], games] for name, games in analysis.skipped],
+        "base_probability": analysis.base_probability,
+    }
+
+
+def _draft_recommend_case(
+    env: _RecommendEnv, draft: dict[str, Any]
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Entrée et sortie d'une draft déroulée pick par pick.
+
+    `draft` : `ally`, `lanes`, `enemy`, `side`, `local`, `bans` (identifiants), `pool` (noms de la
+    base, dans l'ordre), `strategy` (nom ; inconnu : stratégie par défaut), `mastery_games`
+    (`[nom, points]`). C'est la description qu'un autre corpus (le crawl, tâche 348) fournit.
+    """
+    strategy = strategy_module.find_strategy(draft["strategy"], ())
+    term = mastery.MasteryTerm(
+        mastery.masteries(
+            [(name, points) for name, points in draft["mastery_games"]],
+            analysis_config.MASTERY_K,
+        )
+    )
+    recommender = DraftRecommender(env.monitor(draft["pool"], strategy, term))
+    sessions = []
+    outputs = []
+    for picked in DRAFT_RECOMMEND_PREFIXES:
+        session = _recommend_session(draft, picked)
+        state, _ = env.parser.parse(copy.deepcopy(session), {}, env.distributions)
+        if not any(turn.is_local_player for turn in state.remaining_picks):
+            continue  # mon pick est joué : plus rien à classer, et le corpus resterait trop gros
+        sessions.append(session)
+        analysis = Analysis()
+        _silently(recommender._provide, state, analysis)
+        outputs.append(_recommendation_json(analysis, env.ids))
+    case_input = {
+        **env.ks,
+        "pool": [env.ids[name] for name in draft["pool"]],
+        "strategy": strategy.name,
+        "mastery_games": draft["mastery_games"],
+        "sessions": sessions,
+    }
+    return case_input, outputs
+
+
+def _mastery_games(rng: random.Random, pool: list[str]) -> list[list[Any]]:
+    """Ma maîtrise simulée : la moitié du pool, 3 à 15 parties de points dans [-30, 30]."""
+    games = []
+    for name in rng.sample(pool, len(pool) // 2):
+        games += [[name, rng.uniform(-30, 30)] for _ in range(rng.randint(3, 15))]
+    return games
+
+
+def _draft_recommend_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `draft_recommend` : les prédictions complètes de `parity.db`, déroulées pick par pick."""
+    env = _RecommendEnv(conn)
+    named = _named_pools(env.db)
+    rows = conn.execute(
+        "SELECT rowid, ally_champions, ally_lanes, enemy_champions, strategy, picked_champion_id "
+        "FROM predictions ORDER BY rowid"
+    ).fetchall()
+    for rowid, ally_csv, lanes_csv, enemy_csv, strategy_name, picked in rows:
+        ally = [int(c) for c in (ally_csv or "").split(",") if c]
+        enemy = [int(c) for c in (enemy_csv or "").split(",") if c]
+        lanes = [lane for lane in (lanes_csv or "").split(",") if lane]
+        if len(ally) != 5 or len(enemy) != 5 or len(set(lanes)) != 5 or set(lanes) - set(LANES):
+            continue
+        if picked in ally:
+            local = ally.index(picked)
+        else:
+            local = lanes.index("top")
+        local_lane = lanes[local]
+        pool = next((p for p, lane in named if lane == local_lane), None)
+        if pool is None:
+            pool = env.pool_names(CHAMPIONS_BY_ROLE[POOL_LANE_KEYS[local_lane]])
+        draft = {
+            "ally": ally,
+            "lanes": lanes,
+            "enemy": enemy,
+            "side": "blue" if rowid % 2 == 0 else "red",
+            "local": local,
+            "bans": [],
+            "pool": pool,
+            "strategy": strategy_name or None,
+            "mastery_games": _mastery_games(random.Random(rowid), pool),
+        }
+        yield _draft_recommend_case(env, draft)
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -3327,6 +3575,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "progression": _progression_probe,
     "results": _results_probe,
     "draft_parse": _draft_parse_probe,
+    "draft_recommend": _draft_recommend_probe,
 }
 
 

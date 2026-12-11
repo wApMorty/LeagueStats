@@ -8,16 +8,13 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ls_db::Db;
 use ls_db::repo::pools::{list_pool_champions, list_pools, list_role_pools};
-use ls_db::repo::reference::{
-    ChampionRoleRow, MatchupRow, list_champion_roles, list_champions, list_matchups,
-};
+use ls_db::repo::reference::{MatchupRow, list_champions, list_matchups};
 use ls_db::repo::settings::{list_settings, list_strategies};
 use ls_domain::{ChampionId, Role};
 use ls_model::strategy::{Strategy, find_strategy, parse_strategies};
 use serde_json::{Value, json};
 
 use crate::error::DraftError;
-use crate::roles::LaneDistributions;
 
 /// Un pool de champions, dans l'ordre de la liste.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -238,59 +235,6 @@ pub async fn load_prefs(db: &Db) -> Result<Prefs, DraftError> {
     })
 }
 
-/// Parts de poste par champion (`get_all_champion_lane_distributions`) : `champion_roles`, puis,
-/// pour un champion qui n'y figure pas, son volume de parties en matchups ramené à 100 %.
-///
-/// # Errors
-///
-/// Erreur de lecture de la base.
-pub async fn lane_distributions(db: &Db) -> Result<LaneDistributions, DraftError> {
-    Ok(distributions_from_rows(
-        &list_champion_roles(db).await?,
-        &list_matchups(db).await?,
-    ))
-}
-
-fn distributions_from_rows(
-    roles: &[ChampionRoleRow],
-    matchups: &[MatchupRow],
-) -> LaneDistributions {
-    let mut distributions = LaneDistributions::new();
-    for row in roles {
-        if let (Ok(id), Ok(role)) = (u32::try_from(row.champion_id), row.role.parse::<Role>()) {
-            distributions
-                .entry(ChampionId(id))
-                .or_default()
-                .insert(role, row.share);
-        }
-    }
-    let mut games: BTreeMap<ChampionId, BTreeMap<Role, i64>> = BTreeMap::new();
-    for row in matchups {
-        if let (Ok(id), Ok(role)) = (u32::try_from(row.champion_id), row.role.parse::<Role>()) {
-            *games
-                .entry(ChampionId(id))
-                .or_default()
-                .entry(role)
-                .or_insert(0) += row.games;
-        }
-    }
-    for (champion, by_role) in games {
-        if distributions.contains_key(&champion) {
-            continue; // `champion_roles` a des données réelles, on ne les écrase pas
-        }
-        let total: i64 = by_role.values().sum();
-        if total != 0 {
-            #[allow(clippy::cast_precision_loss)]
-            let share = by_role
-                .into_iter()
-                .map(|(role, n)| (role, (n as f64 / total as f64) * 100.0))
-                .collect();
-            distributions.insert(champion, share);
-        }
-    }
-    distributions
-}
-
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
@@ -460,27 +404,5 @@ mod tests {
             .await
             .unwrap();
         assert!(!vide.auto_hover);
-    }
-
-    #[tokio::test]
-    async fn distributions_avec_repli_sur_les_parties() {
-        let db = base().await;
-        let mut tx = db.begin().await.unwrap();
-        ls_db::repo::reference::insert_champion_roles(
-            &mut tx,
-            &[ChampionRoleRow {
-                champion_id: 3,
-                role: "middle".to_owned(),
-                share: 80.0,
-            }],
-        )
-        .await
-        .unwrap();
-        tx.commit().await.unwrap();
-        let d = lane_distributions(&db).await.unwrap();
-        // Zed a des données réelles : ses matchups ne comptent pas.
-        assert_eq!(d[&ChampionId(3)], BTreeMap::from([(Role::Middle, 80.0)]));
-        // Ahri n'en a pas : 100 % de ses parties sont au mid.
-        assert_eq!(d[&ChampionId(1)], BTreeMap::from([(Role::Middle, 100.0)]));
     }
 }
