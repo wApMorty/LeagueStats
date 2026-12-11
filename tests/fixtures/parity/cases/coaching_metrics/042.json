@@ -1,0 +1,30 @@
+{
+ "input": {
+  "game_edits": [
+   [
+    [
+     "participants",
+     3,
+     "stats",
+     "kills"
+    ],
+    {
+     "__delete__": true
+    }
+   ]
+  ],
+  "game_id": 8061403333,
+  "name": "missing_stat",
+  "no_eog": false,
+  "part": "edited",
+  "timeline_edits": [],
+  "truncate_frames": null
+ },
+ "output": {
+  "error": "missing"
+ },
+ "probe": "coaching_metrics",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

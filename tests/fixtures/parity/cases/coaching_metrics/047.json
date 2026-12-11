@@ -1,0 +1,30 @@
+{
+ "input": {
+  "game_edits": [],
+  "game_id": 8061403333,
+  "name": "missing_frame",
+  "no_eog": false,
+  "part": "edited",
+  "timeline_edits": [
+   [
+    [
+     "frames",
+     15,
+     "participantFrames",
+     "3"
+    ],
+    {
+     "__delete__": true
+    }
+   ]
+  ],
+  "truncate_frames": null
+ },
+ "output": {
+  "error": "missing"
+ },
+ "probe": "coaching_metrics",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

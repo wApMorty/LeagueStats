@@ -106,7 +106,8 @@ pub struct Timeline {
     pub frames: Vec<Frame>,
 }
 
-/// Statistiques d'un participant lues par le modèle.
+/// Statistiques d'un participant lues par le modèle. Les compteurs des métriques du coach sont
+/// optionnels : le Python levait `KeyError` s'ils manquaient, ce que `compute_metrics` rend en erreur.
 #[derive(Debug, Clone, Default, PartialEq, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ParticipantStats {
@@ -116,6 +117,39 @@ pub struct ParticipantStats {
     /// Partie écourtée par un vote de reddition précoce (remake).
     #[serde(default)]
     pub game_ended_in_early_surrender: bool,
+    /// Victoire du participant (lue pour le joueur seulement).
+    #[serde(default)]
+    pub win: Option<bool>,
+    /// Éliminations (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub kills: Option<f64>,
+    /// Morts (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub deaths: Option<f64>,
+    /// Assistances (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub assists: Option<f64>,
+    /// Dégâts infligés aux champions (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub total_damage_dealt_to_champions: Option<f64>,
+    /// Dégâts infligés aux tourelles (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub damage_dealt_to_turrets: Option<f64>,
+    /// Sbires tués (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub total_minions_killed: Option<f64>,
+    /// Monstres neutres tués (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub neutral_minions_killed: Option<f64>,
+    /// Score de vision (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub vision_score: Option<f64>,
+    /// Balises détruites (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub wards_killed: Option<f64>,
+    /// Balises de contrôle achetées (lu par les métriques du coach ; absent : `None`, que le Python lisait par `[...]`).
+    #[serde(default)]
+    pub vision_wards_bought_in_game: Option<f64>,
 }
 
 /// Participant de `games/{id}`.

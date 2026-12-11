@@ -95,6 +95,23 @@ Sondes :
   d'images, taux de victoire bleue, 1e-9), `fit` (`mean`, `scale`, `weights` des modèles `model` et
   `gold`, 1e-6), `evaluate` et `cross_validate` (Brier et écart par décile, 1e-4).
 
+- `coaching_metrics` (tâche 338) : `coaching/metrics.py` sur les 40 parties personnelles. `part: game`
+  (entrée `{game_id}`) : `compute_metrics` avec écran de fin (`with_eog`, une partie sur
+  `COACHING_NO_EOG_EVERY` pour `without_eog`) et sans timeline (`no_timeline`), en colonnes (par
+  participant : équipe, poste, champion, valeurs dans l'ordre de `METRICS`, `null` si omise), et
+  `death_trades` à 14 et 25 min ; `part: edited` (entrée `{game_id, game_edits, timeline_edits,
+  truncate_frames, no_eog}`) : parties modifiées (remake, durée nulle, compteur absent, timeline
+  tronquée, postes ambigus, image manquante), sortie `{rows}` ou `{error}` ; `part: format` :
+  `format_value` de chaque métrique sur des valeurs limites.
+- `grid` : `reference_from`, `norm_reference`, `z_score` sur des valeurs tirées (`part: reference`),
+  `objective_from_history` sur des historiques OneTricks synthétiques à graine fixe, parties mal
+  formées comprises (`part: objective`, un cas par historique, les cinq postes).
+- `coaching_findings` : `analyze_pending` sur les 40 parties dans l'ordre, tables `game_metrics` et
+  `game_findings` en mémoire (DDL de la migration a4d2e9c7b813), objectifs synthétiques fixes en
+  entrée (`objectives` par poste, aucun pour un champion multiple de `skip_modulus`). Sortie : les
+  analyses, les lignes du joueur de `game_metrics`, un résumé des lignes des autres participants
+  (nombre et somme par participant) et `game_findings`.
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
@@ -141,6 +158,9 @@ from src.champion_name_normalization import (
     normalize_champion_name_for_onetricks,
     normalize_champion_name_for_url,
 )
+from src.coaching import findings as co_findings
+from src.coaching import grid as co_grid
+from src.coaching import metrics as co_metrics
 from src.coaching.metrics import ROLES, participant_roles
 from src.config_constants import (
     analysis_config,
@@ -153,6 +173,7 @@ from src.db import Database
 from src.data_quality import check_completeness
 from src.lane_discovery import select_lanes
 from src.parser import _one_per_opponent
+from src.repositories.coaching import CoachingRepository
 from src.winprob import crawl as wp_crawl
 from src.winprob import draft as wp_draft
 from src.winprob import form as wp_form
@@ -2216,6 +2237,361 @@ def _winprob_fit_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
     yield from _fit_cases(FIT_REDUCED_MAX_ROWS)
 
 
+COACHING_NO_EOG_EVERY = 4  # `without_eog` : une partie sur 4 (taille des fixtures)
+COACHING_TRADE_MINUTES = (14, 25)
+COACHING_SEED = 0
+COACHING_FORMAT_VALUES = (
+    0.0, -0.0, 0.5, 1.5, 2.5, -0.4, 0.4999, 12.345, -3.7, 1234.5, 0.125, 0.07, 0.995, 99.5, 1e6,
+    -250.5, 0.3333333,
+)  # fmt: skip
+# Parties modifiées de `part: edited` : (nom, modifications du brut, de la timeline, images gardées,
+# sans écran de fin). Une modification est `[chemin, valeur]` ou `[chemin, {"__delete__": true}]`.
+_DELETE = {"__delete__": True}
+COACHING_EDITS: dict[str, dict[str, Any]] = {
+    "remake": {"game": [[["participants", 0, "stats", "gameEndedInEarlySurrender"], True]]},
+    "no_duration": {"game": [[["gameDuration"], 0]]},
+    "missing_stat": {"game": [[["participants", 3, "stats", "kills"], _DELETE]]},
+    "short_timeline": {"frames": 12},
+    "one_frame": {"frames": 1},
+    "no_frames": {"frames": 0},
+    "ambiguous_roles": {
+        "no_eog": True,
+        "game": [
+            edit
+            for i in range(10)
+            for edit in (
+                [["participants", i, "stats", "roleBoundItem"], 0],
+                [["participants", i, "spell1Id"], 1],
+                [["participants", i, "spell2Id"], 2],
+            )
+        ],
+    },
+    "missing_frame": {"timeline": [[["frames", 15, "participantFrames", "3"], _DELETE]]},
+    "no_kills_no_damage": {
+        "game": [
+            edit
+            for i in range(5)
+            for edit in (
+                [["participants", i, "stats", "kills"], 0],
+                [["participants", i, "stats", "assists"], 0],
+                [["participants", i, "stats", "totalDamageDealtToChampions"], 0],
+            )
+        ]
+    },
+}
+
+
+def _apply_edits(data: Any, edits: list[list[Any]]) -> None:
+    """Applique `[chemin, valeur]` à `data` (`{"__delete__": true}` supprime la clé)."""
+    for path, value in edits:
+        node = data
+        for key in path[:-1]:
+            node = node[key]
+        if value == _DELETE:
+            del node[path[-1]]
+        else:
+            node[path[-1]] = value
+
+
+def _metric_columns(rows: list[Any]) -> dict[str, Any]:
+    """Lignes de métriques en colonnes : par participant `[id, équipe, poste, champion, valeurs]`,
+    les valeurs dans l'ordre de `METRICS` (`null` si omise)."""
+    by_pid: dict[int, list[Any]] = {}
+    for r in rows:
+        entry = by_pid.setdefault(r.participant_id, [r.team_id, r.role, r.champion_id, {}])
+        entry[3][r.metric] = r.value
+    return {
+        "n": len(rows),
+        "names": (
+            [r.metric for r in rows if r.participant_id == rows[0].participant_id] if rows else []
+        ),
+        "participants": [
+            [pid, team, role, champion, [values.get(m) for m in co_metrics.METRICS]]
+            for pid, (team, role, champion, values) in by_pid.items()
+        ],
+    }
+
+
+def _trades_json(game: dict[str, Any], timeline: dict[str, Any], minute: int) -> dict[str, Any]:
+    """`death_trades` de chaque participant : `[instant de la mort, instant de l'échange, type]`."""
+    return {
+        str(p["participantId"]): [
+            [
+                t.death["timestamp"],
+                t.trade["timestamp"] if t.trade else None,
+                t.trade["type"] if t.trade else None,
+            ]
+            for t in co_metrics.death_trades(game, timeline, p["participantId"], minute)
+        ]
+        for p in game["participants"]
+    }
+
+
+def _coaching_metrics_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `coaching_metrics` : voir l'en-tête du fichier."""
+    personal = _personal_games(conn)
+    for index, g in enumerate(personal):
+        game, timeline = g["game"], g["timeline"]
+        eog = json.loads(g["raw_eog"]) if g["raw_eog"] else None
+        output: dict[str, Any] = {
+            "with_eog": _metric_columns(co_metrics.compute_metrics(game, timeline, eog)),
+            "no_timeline": _metric_columns(co_metrics.compute_metrics(game, None, eog)),
+            "death_trades": {
+                str(minute): _trades_json(game, timeline, minute)
+                for minute in COACHING_TRADE_MINUTES
+            },
+        }
+        if index % COACHING_NO_EOG_EVERY == 0:
+            output["without_eog"] = _metric_columns(co_metrics.compute_metrics(game, timeline))
+        yield {"part": "game", "game_id": g["game_id"]}, output
+    base = personal[1]
+    for name, spec in COACHING_EDITS.items():
+        game, timeline = copy.deepcopy(base["game"]), copy.deepcopy(base["timeline"])
+        eog = None if spec.get("no_eog") or not base["raw_eog"] else json.loads(base["raw_eog"])
+        _apply_edits(game, spec.get("game", []))
+        _apply_edits(timeline, spec.get("timeline", []))
+        if "frames" in spec:
+            timeline["frames"] = timeline["frames"][: spec["frames"]]
+        try:
+            output = {"rows": _metric_columns(co_metrics.compute_metrics(game, timeline, eog))}
+        except (KeyError, TypeError):
+            output = {"error": "missing"}
+        yield {
+            "part": "edited",
+            "name": name,
+            "game_id": base["game_id"],
+            "game_edits": spec.get("game", []),
+            "timeline_edits": spec.get("timeline", []),
+            "truncate_frames": spec.get("frames"),
+            "no_eog": bool(spec.get("no_eog")),
+        }, output
+    yield {"part": "format", "values": list(COACHING_FORMAT_VALUES)}, {
+        name: [co_metrics.format_value(name, v) for v in COACHING_FORMAT_VALUES]
+        for name in co_metrics.METRICS
+    }
+
+
+def _reference_json(ref: co_grid.Reference | None) -> dict[str, Any] | None:
+    """Référence en objet `{mean, sd, n, source}` (`null` sans référence)."""
+    if ref is None:
+        return None
+    return {"mean": float(ref.mean), "sd": ref.sd, "n": ref.n, "source": ref.source}
+
+
+def _onetricks_game(rng: random.Random, role: str) -> dict[str, Any]:
+    """Une partie de `matchHistory` bien formée (champs lus par `objective_from_history`)."""
+    duration = rng.randrange(1200, 2400)
+    team_kills = rng.randrange(8, 45)
+    return {
+        "gameRoles": {
+            "playerRole": role,
+            "gd15": rng.randrange(-900, 900),
+            "exp15": rng.randrange(-700, 700),
+        },
+        "details": {
+            "gameDuration": duration,
+            "teamKills": team_kills,
+            "playerData": {
+                "stats": {
+                    "cs": rng.randrange(120, 400),
+                    "deaths": rng.randrange(0, 11),
+                    "kills": rng.randrange(0, team_kills // 2 + 1),
+                    "assists": rng.randrange(0, 15),
+                }
+            },
+        },
+    }
+
+
+def _onetricks_history(
+    rng: random.Random, roles: tuple[str, ...], count: int, malformed: bool
+) -> list[dict[str, Any]]:
+    """`count` parties tirées parmi `roles` ; avec `malformed`, des parties à champs absents, nuls,
+    de durée nulle ou sans kill d'équipe (les cas que les deux côtés ignorent)."""
+    history = [_onetricks_game(rng, rng.choice(roles)) for _ in range(count)]
+    if not malformed:
+        return history
+    for i in range(0, count, 7):
+        game = history[i]
+        kind = (i // 7) % 7
+        if kind == 0:
+            game["details"]["gameDuration"] = 0
+        elif kind == 1:
+            game["details"]["teamKills"] = 0
+        elif kind == 2:
+            del game["details"]["playerData"]
+        elif kind == 3:
+            game["gameRoles"]["gd15"] = None
+        elif kind == 4:
+            game["gameRoles"] = None
+        elif kind == 5:
+            game["details"]["playerData"]["stats"]["cs"] = "n/a"
+        else:
+            del game["details"]
+    history.insert(3, {})
+    history.insert(9, {"gameRoles": {"playerRole": "top"}})
+    return history
+
+
+def _grid_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `grid` : voir l'en-tête du fichier."""
+    rng = random.Random(COACHING_SEED)
+    for size in (0, 1, 2, 3, 5, 15, 40):
+        values = [round(rng.gauss(300, 250), 3) for _ in range(size)]
+        yield {"part": "reference", "values": values}, {
+            "from": _reference_json(co_grid.reference_from(values, "test")),
+            "norm": {
+                name: _reference_json(co_grid.norm_reference(name, values))
+                for name in ("cs_per_min", "gold_diff_15", "xp_diff_15")
+            },
+        }
+    # z-scores : référence normale, sans écart-type, d'écart-type nul, absente ; sens des deux signes
+    refs = [
+        co_grid.Reference(10.0, 2.5, 20),
+        co_grid.Reference(10.0, None, 1),
+        co_grid.Reference(10.0, 0.0, 5),
+        None,
+    ]
+    points = [-3.0, 0.0, 7.5, 10.0, 12.5, 25.0]
+    yield {
+        "part": "z",
+        "refs": [_reference_json(r) for r in refs],
+        "values": points,
+    }, [[[co_grid.z_score(v, r, sense) for v in points] for sense in (1, -1)] for r in refs]
+    histories = {
+        "all_roles": _onetricks_history(rng, ("top", "jungle", "mid", "bot", "supp"), 400, False),
+        "malformed": _onetricks_history(rng, ("top", "mid", "supp"), 160, True),
+        "few": _onetricks_history(rng, ("top", "jungle", "mid", "bot", "supp"), 40, False),
+    }
+    boundary = [_onetricks_game(rng, "top") for _ in range(20)]
+    del boundary[3]["details"]["playerData"]["stats"]["deaths"]  # 19 valeurs : sous le seuil
+    histories["boundary"] = boundary
+    for name, history in histories.items():
+        yield {"part": "objective", "name": name, "history": history}, {
+            lane: {
+                metric: _reference_json(ref)
+                for metric, ref in co_grid.objective_from_history(
+                    history, lane, f"OneTricks {name}"
+                ).items()
+            }
+            for lane in co_metrics.ROLES
+        }
+
+
+COACHING_SKIP_MODULUS = 4
+_FINDINGS_DDL = (
+    """CREATE TABLE game_metrics (
+        game_id INTEGER NOT NULL, participant_id INTEGER NOT NULL, metric TEXT NOT NULL,
+        is_player INTEGER NOT NULL DEFAULT 0, role TEXT, champion_id INTEGER, value REAL NOT NULL,
+        norm_mean REAL, norm_sd REAL, norm_n INTEGER, z_norm REAL, objective_value REAL,
+        objective_sd REAL, objective_source TEXT, z_objective REAL, grid_version INTEGER,
+        PRIMARY KEY (game_id, participant_id, metric))""",
+    """CREATE TABLE game_findings (
+        game_id INTEGER NOT NULL, metric TEXT NOT NULL, polarity TEXT NOT NULL, z REAL NOT NULL,
+        reference TEXT NOT NULL, rank INTEGER NOT NULL, PRIMARY KEY (game_id, metric))""",
+)
+
+
+def _objective_table() -> dict[str, dict[str, list[Any]]]:
+    """Objectifs synthétiques fixes : par poste et métrique, `[moyenne, écart-type, n, source]`."""
+    base = {
+        "cs_per_min": (7.0, 0.9),
+        "deaths_per_10": (2.6, 0.8),
+        "kill_participation": (0.55, 0.12),
+        "gold_diff_15": (150.0, 600.0),
+        "xp_diff_15": (100.0, 400.0),
+    }
+    table: dict[str, dict[str, list[Any]]] = {}
+    for index, role in enumerate(co_metrics.ROLES):
+        scale = 1 + 0.05 * index
+        table[role] = {
+            metric: [mean * scale, sd * scale, 80, f"OneTricks Test {role} n=80"]
+            for metric, (mean, sd) in base.items()
+        }
+    table["top"]["xp_diff_15"] = [100.0, None, 20, "OneTricks Test top n=20"]
+    return table
+
+
+def _finding_json(f: co_findings.Finding) -> dict[str, Any]:
+    return {
+        "metric": f.metric,
+        "value": f.value,
+        "z": f.z,
+        "reference": f.reference,
+        "weight": f.weight,
+        "norm": _reference_json(f.norm),
+        "objective": _reference_json(f.objective),
+    }
+
+
+def _analysis_json(a: co_findings.GameAnalysis) -> dict[str, Any]:
+    return {
+        "game_id": a.game_id,
+        "queue_id": a.queue_id,
+        "duration_s": a.duration_s,
+        "win": a.win,
+        "role": a.role,
+        "champion_id": a.champion_id,
+        "opponent_champion_id": a.opponent_champion_id,
+        "values": a.values,
+        "norm_n": a.norm_n,
+        "objective_z": a.objective_z,
+        "negatives": [_finding_json(f) for f in a.negatives],
+        "positives": [_finding_json(f) for f in a.positives],
+    }
+
+
+def _coaching_findings_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `coaching_findings` : voir l'en-tête du fichier."""
+    memory = sqlite3.connect(":memory:")
+    conn.backup(memory)
+    for ddl in _FINDINGS_DDL:
+        memory.execute(ddl)
+    db = SimpleNamespace(connection=memory)
+    table = _objective_table()
+
+    def objective(champion_id: int, role: str) -> dict[str, co_grid.Reference]:
+        if champion_id % COACHING_SKIP_MODULUS == 0:
+            return {}
+        return {m: co_grid.Reference(v[0], v[1], v[2], v[3]) for m, v in table[role].items()}
+
+    analyses = co_findings.analyze_pending(db, objective)
+    again = co_findings.analyze_pending(db, objective)
+    cursor = memory.cursor()
+    metrics = [
+        list(row)
+        for row in cursor.execute(
+            "SELECT game_id, participant_id, metric, is_player, role, champion_id, value, norm_mean, "
+            "norm_sd, norm_n, z_norm, objective_value, objective_sd, objective_source, "
+            "z_objective, grid_version FROM game_metrics ORDER BY game_id, participant_id, metric"
+        )
+    ]
+    others = [
+        list(row)
+        for row in cursor.execute(
+            "SELECT game_id, participant_id, role, champion_id, count(*), sum(value) FROM game_metrics "
+            "WHERE is_player = 0 GROUP BY game_id, participant_id ORDER BY game_id, participant_id"
+        )
+    ]
+    findings = [
+        list(row)
+        for row in cursor.execute(
+            "SELECT game_id, metric, polarity, z, reference, rank FROM game_findings "
+            "ORDER BY game_id, metric"
+        )
+    ]
+    yield {
+        "objectives": table,
+        "skip_modulus": COACHING_SKIP_MODULUS,
+    }, {
+        "analyses": [_analysis_json(a) for a in analyses],
+        "again": len(again),
+        "player_rows": [row for row in metrics if row[3] == 1],
+        "others": others,
+        "findings": findings,
+    }
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -2243,6 +2619,9 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "impact": _impact_probe,
     "lane_indices": _lane_indices_probe,
     "winprob_fit": _winprob_fit_probe,
+    "coaching_metrics": _coaching_metrics_probe,
+    "grid": _grid_probe,
+    "coaching_findings": _coaching_findings_probe,
 }
 
 

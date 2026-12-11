@@ -1,0 +1,122 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, queue_id, created_ms, duration_s, account_id, participant_id, raw_game, raw_timeline, raw_eog FROM games WHERE id NOT IN (SELECT DISTINCT game_id FROM game_metrics) ORDER BY created_ms, id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "queue_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "queue_id"
+          }
+        }
+      },
+      {
+        "name": "created_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "created_ms"
+          }
+        }
+      },
+      {
+        "name": "duration_s",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "duration_s"
+          }
+        }
+      },
+      {
+        "name": "account_id",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "account_id"
+          }
+        }
+      },
+      {
+        "name": "participant_id",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "participant_id"
+          }
+        }
+      },
+      {
+        "name": "raw_game",
+        "ordinal": 6,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_game"
+          }
+        }
+      },
+      {
+        "name": "raw_timeline",
+        "ordinal": 7,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_timeline"
+          }
+        }
+      },
+      {
+        "name": "raw_eog",
+        "ordinal": 8,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_eog"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "a227dcab4cc4f776ce440004e0b90136ce36f4276cc80f9c86cf0a17d0a76eeb"
+}

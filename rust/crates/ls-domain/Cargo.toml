@@ -9,6 +9,7 @@ publish = false
 workspace = true
 
 [dependencies]
+serde = { workspace = true, features = ["derive"] }
 
 [dev-dependencies]
 ls-parity = { workspace = true }

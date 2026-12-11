@@ -1,0 +1,112 @@
+{
+ "input": {
+  "part": "z",
+  "refs": [
+   {
+    "mean": 10.0,
+    "n": 20,
+    "sd": 2.5,
+    "source": ""
+   },
+   {
+    "mean": 10.0,
+    "n": 1,
+    "sd": null,
+    "source": ""
+   },
+   {
+    "mean": 10.0,
+    "n": 5,
+    "sd": 0.0,
+    "source": ""
+   },
+   null
+  ],
+  "values": [
+   -3.0,
+   0.0,
+   7.5,
+   10.0,
+   12.5,
+   25.0
+  ]
+ },
+ "output": [
+  [
+   [
+    -5.2,
+    -4.0,
+    -1.0,
+    0.0,
+    1.0,
+    6.0
+   ],
+   [
+    5.2,
+    4.0,
+    1.0,
+    -0.0,
+    -1.0,
+    -6.0
+   ]
+  ],
+  [
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  [
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  [
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ]
+ ],
+ "probe": "grid",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,11 +1,14 @@
-//! Dépôt du coaching (`0002_personal.sql`) : `coaching_goals`, `goal_verdicts`, `game_findings`, et
-//! le rattrapage des impacts de win chance (`games_without_impact`, `replace_game_impacts`).
+//! Dépôt du coaching (`0002_personal.sql`) : `coaching_goals`, `goal_verdicts`, `game_findings`, le
+//! rattrapage des impacts de win chance (`games_without_impact`, `replace_game_impacts`) et celui de
+//! l'analyse des parties (`unanalyzed_games`, `norm_values`, `store_game_analysis`).
 //!
 //! Les `insert_*` écrivent dans une connexion fournie ; les `list_*` relisent, triés par clé.
 
 use sqlx::SqliteConnection;
 
-use super::games::{GameImpactRow, decompress, insert_game_impacts};
+use super::games::{
+    GameImpactRow, GameMetricRow, decompress, insert_game_impacts, insert_game_metrics,
+};
 use crate::{Db, DbError};
 
 /// Ligne de `coaching_goals` : objectif de progression.
@@ -249,6 +252,154 @@ pub async fn replace_game_impacts(
         .execute(&mut *tx)
         .await?;
     insert_game_impacts(&mut tx, rows).await?;
+    tx.commit().await?;
+    Ok(())
+}
+
+/// Partie capturée dont l'analyse est à faire : bruts décompressés (`unanalyzed_games`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AnalysisRecord {
+    /// Identifiant de la partie.
+    pub game_id: i64,
+    /// File de jeu.
+    pub queue_id: i64,
+    /// Création de la partie, en ms depuis l'époque Unix (UTC).
+    pub created_ms: i64,
+    /// Durée en secondes, si connue.
+    pub duration_s: Option<i64>,
+    /// Compte joueur de la partie.
+    pub account_id: i64,
+    /// Participant du joueur, si connu.
+    pub participant_id: Option<i64>,
+    /// Détail de la partie (JSON).
+    pub game: String,
+    /// Timeline (JSON), si capturée.
+    pub timeline: Option<String>,
+    /// Écran de fin (JSON), s'il a été capturé.
+    pub eog: Option<String>,
+}
+
+/// Parties capturées sans aucune ligne de métriques, de la plus ancienne à la plus récente
+/// (`CoachingRepository.unanalyzed_games`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture), zstd ou UTF-8 invalide à la décompression d'un brut.
+pub async fn unanalyzed_games(db: &Db) -> Result<Vec<AnalysisRecord>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT id, queue_id, created_ms, duration_s, account_id, participant_id, raw_game, \
+                raw_timeline, raw_eog \
+         FROM games \
+         WHERE id NOT IN (SELECT DISTINCT game_id FROM game_metrics) \
+         ORDER BY created_ms, id"
+    )
+    .fetch_all(db.pool())
+    .await?;
+    rows.into_iter()
+        .map(|row| {
+            Ok(AnalysisRecord {
+                game_id: row.id,
+                queue_id: row.queue_id,
+                created_ms: row.created_ms,
+                duration_s: row.duration_s,
+                account_id: row.account_id,
+                participant_id: row.participant_id,
+                game: decompress(&row.raw_game)?,
+                timeline: row.raw_timeline.as_deref().map(decompress).transpose()?,
+                eog: row.raw_eog.as_deref().map(decompress).transpose()?,
+            })
+        })
+        .collect()
+}
+
+/// Vrai si une ligne du joueur porte une autre version de grille que `grid_version`
+/// (`has_stale_analysis`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn has_stale_analysis(db: &Db, grid_version: i64) -> Result<bool, DbError> {
+    let row = sqlx::query!(
+        "SELECT 1 AS \"one!: i64\" FROM game_metrics WHERE is_player = 1 AND grid_version != ? LIMIT 1",
+        grid_version
+    )
+    .fetch_optional(db.pool())
+    .await?;
+    Ok(row.is_some())
+}
+
+/// Vide `game_findings` et `game_metrics`, recalculables ; les objectifs et leurs verdicts restent
+/// (`clear_analysis`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion) ; la transaction est alors annulée.
+pub async fn clear_analysis(db: &Db) -> Result<(), DbError> {
+    let mut tx = db.begin().await?;
+    sqlx::query!("DELETE FROM game_findings")
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query!("DELETE FROM game_metrics")
+        .execute(&mut *tx)
+        .await?;
+    tx.commit().await?;
+    Ok(())
+}
+
+/// Valeurs des autres joueurs du poste `role`, sur les `window` parties du compte `account_id`
+/// précédant `before_ms` (SPEC-57 : une partie est comparée aux lobbys de son compte), triées par
+/// partie puis participant.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn norm_values(
+    db: &Db,
+    role: &str,
+    metric: &str,
+    before_ms: i64,
+    window: i64,
+    account_id: i64,
+) -> Result<Vec<f64>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT m.value AS \"value!: f64\" FROM game_metrics m \
+         WHERE m.is_player = 0 AND m.role = ? AND m.metric = ? \
+           AND m.game_id IN ( \
+               SELECT id FROM games WHERE created_ms < ? AND account_id = ? \
+               ORDER BY created_ms DESC, id DESC LIMIT ?) \
+         ORDER BY m.game_id, m.participant_id",
+        role,
+        metric,
+        before_ms,
+        account_id,
+        window
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows.into_iter().map(|row| row.value).collect())
+}
+
+/// Écrit, dans une transaction, les métriques et les constats d'une partie, en remplaçant ceux
+/// qu'elle aurait déjà (`insert_metrics` et `insert_findings`, `INSERT OR REPLACE` du Python).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion) ; la transaction est alors annulée.
+pub async fn store_game_analysis(
+    db: &Db,
+    game_id: i64,
+    metrics: &[GameMetricRow],
+    findings: &[GameFindingRow],
+) -> Result<(), DbError> {
+    let mut tx = db.begin().await?;
+    sqlx::query!("DELETE FROM game_findings WHERE game_id = ?", game_id)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query!("DELETE FROM game_metrics WHERE game_id = ?", game_id)
+        .execute(&mut *tx)
+        .await?;
+    insert_game_metrics(&mut tx, metrics).await?;
+    insert_game_findings(&mut tx, findings).await?;
     tx.commit().await?;
     Ok(())
 }

@@ -1,0 +1,40 @@
+{
+ "input": {
+  "part": "reference",
+  "values": [
+   535.429
+  ]
+ },
+ "output": {
+  "from": {
+   "mean": 535.429,
+   "n": 1,
+   "sd": null,
+   "source": "test"
+  },
+  "norm": {
+   "cs_per_min": {
+    "mean": 535.429,
+    "n": 1,
+    "sd": null,
+    "source": ""
+   },
+   "gold_diff_15": {
+    "mean": 0.0,
+    "n": 1,
+    "sd": null,
+    "source": ""
+   },
+   "xp_diff_15": {
+    "mean": 0.0,
+    "n": 1,
+    "sd": null,
+    "source": ""
+   }
+  }
+ },
+ "probe": "grid",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "input": {
+  "game_edits": [
+   [
+    [
+     "participants",
+     0,
+     "stats",
+     "gameEndedInEarlySurrender"
+    ],
+    true
+   ]
+  ],
+  "game_id": 8061403333,
+  "name": "remake",
+  "no_eog": false,
+  "part": "edited",
+  "timeline_edits": [],
+  "truncate_frames": null
+ },
+ "output": {
+  "rows": {
+   "n": 0,
+   "names": [],
+   "participants": []
+  }
+ },
+ "probe": "coaching_metrics",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

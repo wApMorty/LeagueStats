@@ -73,3 +73,7 @@ pub const LOLALYTICS_BASE_URL: &str = "https://lolalytics.com";
 
 /// URL de l'API `mega` de Lolalytics (`ep=build-team`, coéquipiers par poste allié).
 pub const LOLALYTICS_API_URL: &str = "https://a1.lolalytics.com/mega/";
+
+/// Page d'un champion chez `OneTricks` (`ONETRICKS_BUILD_URL`) ; `{}` reçoit le nom normalisé par
+/// `champion_name::normalize_for_onetricks`.
+pub const ONETRICKS_BUILD_URL: &str = "https://www.onetricks.gg/champions/builds/{}";

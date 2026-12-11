@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT m.value AS \"value!: f64\" FROM game_metrics m WHERE m.is_player = 0 AND m.role = ? AND m.metric = ? AND m.game_id IN ( SELECT id FROM games WHERE created_ms < ? AND account_id = ? ORDER BY created_ms DESC, id DESC LIMIT ?) ORDER BY m.game_id, m.participant_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "value!: f64",
+        "ordinal": 0,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "value"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "33504ddf0fad5e838cc472e489bc4c33e3683ed14536eac1bcb205c6d1e80c4a"
+}

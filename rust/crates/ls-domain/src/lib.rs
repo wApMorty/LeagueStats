@@ -2,6 +2,7 @@
 
 pub mod champion_name;
 pub mod config;
+pub mod onetricks;
 pub mod role;
 
 pub use role::{ChampionId, Role, UnknownRole};
