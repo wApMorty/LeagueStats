@@ -64,3 +64,11 @@ ls-lcu = { path = "crates/ls-lcu" }
 ls-ui = { path = "crates/ls-ui" }
 ls-app = { path = "crates/ls-app" }
 ls-parity = { path = "crates/ls-parity" }
+
+# Les tests de parité de la recommandation déroulent ~5 300 préfixes : le moteur et le modèle
+# s'exécutent optimisés même en debug (le reste du workspace reste en opt-level 0).
+[profile.dev.package.ls-model]
+opt-level = 3
+
+[profile.dev.package.ls-draft]
+opt-level = 3

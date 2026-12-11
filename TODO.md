@@ -178,7 +178,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 345 | Fin de draft : analyse finale, vérification des postes, rapprochement des prédictions, avis de calibration ; sonde `final_analysis` | 5 | 343 | ⬜ |
 | 346 | Conseils et instantané : `snapshot`, place de pick, échange de rôle, duel ; sondes | 3 | 343 | ⬜ |
 | 347 | Loadout : sélection de build, décision de cible ; sondes `loadout_build`, `loadout_target` | 5 | 342, SPEC-64 (338) | ⬜ |
-| 348 | Corpus `crawl_parity.db` dans le dump, bench bloquant, `baseline.py --draft` | 5 | 343 | ⬜ |
+| 348 | Corpus `crawl_parity.db` dans le dump, bench bloquant, `baseline.py --draft` | 5 | 343 | ✅ 219 drafts crawl (1 200 préfixes, 159 avec réponse du vis-à-vis), 697 drafts au total ; p90 `recommend` 0,28 ms Rust contre 14,1 ms Python (seuil 200 ms) |
 | 349 | Clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 2 | 344 à 348 | ⬜ |
 
 ### SPEC-66 — Phase 5 : `ls-lcu` et `ls-live`, boucle du Live Coach

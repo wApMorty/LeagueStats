@@ -3315,6 +3315,7 @@ def _draft_parse_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
 
 
 DRAFT_RECOMMEND_PREFIXES = range(11)  # picks verrouillés : de 0 à 10
+DRAFT_CRAWL_GAMES = 219  # drafts du crawl dans `draft_recommend` (tâche 348)
 POOL_LANE_KEYS = {
     "top": "top",
     "jungle": "jungle",
@@ -3541,6 +3542,68 @@ def _draft_recommend_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]
         }
         yield _draft_recommend_case(env, draft)
 
+    yield from _crawl_recommend_cases(env, named)
+
+
+def _crawl_drafts(env: _RecommendEnv) -> Iterable[dict[str, Any]]:
+    """Les `DRAFT_CRAWL_GAMES` premières parties de `crawl_parity.db` (par `game_id`) qui ont 10
+    participants et 5 postes distincts par équipe, décrites comme une draft de `parity.db`.
+
+    Le rang `i` donne le côté (bleu si pair), la stratégie (les stratégies système tour à tour) et
+    le poste du joueur local (`i` modulo 5 : un joueur au poste `top` joue le premier pick et n'a
+    rien à anticiper). Les bans sont ceux du JSON brut, sans les `-1` (pas de ban).
+    """
+    rank = 0
+    for game_id, data in _crawl_games().items():
+        game = data["game"]
+        participants = game["participants"]
+        roles = co_metrics.participant_roles(game)
+        by_team: dict[int, dict[str, int]] = {100: {}, 200: {}}
+        for p in participants:
+            by_team.setdefault(p["teamId"], {})[roles[p["participantId"]]] = p["championId"]
+        if len(participants) != 10 or any(set(team) != set(LANES) for team in by_team.values()):
+            continue
+        if any(p["championId"] not in env.names for p in participants):
+            continue
+        blue = rank % 2 == 0
+        ally, enemy = by_team[100 if blue else 200], by_team[200 if blue else 100]
+        yield {
+            "game_id": game_id,
+            "ally": [ally[lane] for lane in LANES],
+            "lanes": list(LANES),
+            "enemy": [enemy[lane] for lane in LANES],
+            "side": "blue" if blue else "red",
+            "local": rank % len(LANES),
+            "bans": [
+                ban["championId"]
+                for team in sorted(game["teams"], key=lambda t: t["teamId"])
+                for ban in team.get("bans") or []
+                if ban["championId"] > 0
+            ],
+            "strategy": strategy_module.SYSTEM_STRATEGIES[
+                rank % len(strategy_module.SYSTEM_STRATEGIES)
+            ].name,
+        }
+        rank += 1
+        if rank == DRAFT_CRAWL_GAMES:
+            return
+
+
+def _crawl_recommend_cases(
+    env: _RecommendEnv, named: list[tuple[list[str], str | None]]
+) -> Iterable[tuple[Any, ...]]:
+    """Cas `crawl_NNN` de `draft_recommend` : les drafts de `crawl_parity.db` (tâche 348)."""
+    for draft in _crawl_drafts(env):
+        game_id = draft.pop("game_id")
+        local_lane = draft["lanes"][draft["local"]]
+        pool = next((p for p, lane in named if lane == local_lane), None)
+        if pool is None:
+            pool = env.pool_names(CHAMPIONS_BY_ROLE[POOL_LANE_KEYS[local_lane]])
+        draft["pool"] = pool
+        draft["mastery_games"] = _mastery_games(random.Random(game_id), pool)
+        case_input, output = _draft_recommend_case(env, draft)
+        yield case_input, output, TOLERANCE, "crawl_"
+
 
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
@@ -3592,18 +3655,20 @@ def dump_probe(name: str, conn: sqlite3.Connection) -> int:
         for old in target.glob("*.json"):
             old.unlink()
     target.mkdir(parents=True, exist_ok=True)
-    count = 0
+    counts: dict[str, int] = {}
     for item in PROBES[name](conn):
-        case_input, case_output, *tolerance = item
+        case_input, case_output, *rest = item  # rest : tolérance, puis préfixe du nom du fichier
+        prefix = rest[1] if len(rest) > 1 else ""
         case = {
             "probe": name,
             "input": case_input,
             "output": case_output,
-            "tolerance": tolerance[0] if tolerance else TOLERANCE,
+            "tolerance": rest[0] if rest else TOLERANCE,
         }
-        (target / f"{count:03d}.json").write_bytes(_encode(case))
-        count += 1
-    return count
+        index = counts.get(prefix, 0)
+        (target / f"{prefix}{index:03d}.json").write_bytes(_encode(case))
+        counts[prefix] = index + 1
+    return sum(counts.values())
 
 
 def main(probe: str | None = None) -> None:

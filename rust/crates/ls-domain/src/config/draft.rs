@@ -21,3 +21,7 @@ pub const SEARCH_TOP_N: usize = 8;
 /// (`draft_config.DEFAULT_SYNERGY_WEIGHT`) Mélange matchup/synergie du `DraftScorer` : 0 = matchups
 /// seuls, 1 = synergies seules.
 pub const DEFAULT_SYNERGY_WEIGHT: f64 = 0.5;
+
+/// (SPEC-65 §2, critère 5) Plafond du 90e centile de `recommend`, en ms, sur le corpus de la sonde
+/// `draft_recommend` : le bench `ls-draft/tests/bench.rs` échoue au-delà.
+pub const DRAFT_RECOMMEND_P90_MS: f64 = 200.0;

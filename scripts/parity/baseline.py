@@ -162,9 +162,55 @@ def model_timings() -> Dict[str, Any]:
     }
 
 
+def draft_timings() -> List[float]:
+    """Durées en ms de `DraftRecommender._provide` sur chaque préfixe des cas de la sonde
+    `draft_recommend` (SPEC-65 §4.5), relus des JSON : le moniteur est construit une fois par draft
+    et la lecture de la session reste hors chrono, comme dans `ls-draft/tests/bench.rs`."""
+    import copy
+    import json
+    import sqlite3
+    import time
+
+    sys.path.insert(0, str(FIXTURES.parents[2]))  # `python scripts/parity/baseline.py --draft`
+    from scripts.parity import dump
+    from src.analysis import mastery, strategy as strategy_module
+    from src.config_constants import analysis_config
+    from src.draft.recommendations import Analysis, DraftRecommender
+
+    source = sqlite3.connect(f"file:{(FIXTURES / 'parity.db').as_posix()}?mode=ro", uri=True)
+    env = dump._RecommendEnv(source)
+    times: List[float] = []
+    for path in sorted((FIXTURES / "cases" / "draft_recommend").glob("*.json")):
+        case = json.loads(path.read_text(encoding="utf-8"))["input"]
+        term = mastery.MasteryTerm(
+            mastery.masteries(
+                [(name, points) for name, points in case["mastery_games"]],
+                analysis_config.MASTERY_K,
+            )
+        )
+        strategy = strategy_module.find_strategy(case["strategy"], ())
+        pool = [env.names[champion_id] for champion_id in case["pool"]]
+        recommender = DraftRecommender(env.monitor(pool, strategy, term))
+        for session in case["sessions"]:
+            state, _ = env.parser.parse(copy.deepcopy(session), {}, env.distributions)
+            analysis = Analysis()
+            start = time.perf_counter()
+            dump._silently(recommender._provide, state, analysis)
+            times.append((time.perf_counter() - start) * 1000)
+    return times
+
+
 def main() -> int:
     """Lit les journaux du monitor (lecture seule) et imprime le tableau Markdown ; avec `--model`,
-    imprime les chronos du modèle (SPEC-64 §4.8)."""
+    imprime les chronos du modèle (SPEC-64 §4.8), avec `--draft` ceux de la recommandation
+    (SPEC-65 §4.5)."""
+    if "--draft" in sys.argv[1:]:
+        times = draft_timings()
+        print(
+            f"[DATA] recommend : {len(times)} préfixes, médiane {statistics.median(times):.2f} ms, "
+            f"p90 {_p90(times):.2f} ms, max {max(times):.2f} ms"
+        )
+        return 0
     if "--model" in sys.argv[1:]:
         t = model_timings()
         print(f"[DATA] chargement de l'évaluateur : {t['load_s'] * 1000:.1f} ms")
