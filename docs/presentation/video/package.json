@@ -8,10 +8,10 @@
     "gif": "remotion render Hero out/hero.mp4 && ffmpeg -v error -y -i out/hero.mp4 -vf \"fps=10,split[a][b];[a]palettegen=stats_mode=diff:max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle\" ../../images/hero.gif"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.531",
+    "@remotion/cli": "4.0.542",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "remotion": "4.0.531"
+    "remotion": "4.0.542"
   },
   "devDependencies": {
     "@types/react": "18.3.12",
