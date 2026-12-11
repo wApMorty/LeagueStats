@@ -90,6 +90,11 @@ pour les flottants. Un écart est soit un bug Rust, soit un bug Python document�
 - Phase 1 livrée le 2026-12-09 (SPEC-62) : `ls-db` (24 tables STRICT, migrations `sqlx` hors ligne),
   importeur `legacy`. Import à blanc de la vraie base sans perte ni avertissement, bruts de parties
   compressés ×8 par zstd ([IMPORT_DRY_RUN.md](../migration/IMPORT_DRY_RUN.md)).
+- Phase 3 implémentée le 2026-12-11 (SPEC-64) : `ls-model` porte analysis, winprob et coaching,
+  égal au Python sur les sondes de parité (1e-9 ; entraînement au bit près). `crawl.db` devient un
+  fichier Rust séparé (bruts zstd), `ls-train` entraîne en 0,54 s contre 21 s, `ls-update` refait
+  les recalculs après scrape ([BASELINE.md](../migration/BASELINE.md), « Phase 3 »). Reste l'import
+  à blanc de la vraie base et le recalcul du coaching qui la vérifie.
 
 - Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
 - Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.

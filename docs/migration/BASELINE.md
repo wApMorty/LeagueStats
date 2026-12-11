@@ -70,3 +70,19 @@ besoin (phase 2 pour le pipeline, phase 6 pour le client). Seule trace existante
 | Python, Firefox + Selenium (délais fixes de 2 s + 2 s, puis défilement) | non chronométré seul ; scrape complet 109 à 163 min (`TODO.md`, 3.5) |
 | Chrome headless, CDP, défilement des 5 lignes | 15,3 s |
 | GET HTTP seul (état Qwik) | 0,23 s |
+
+## Phase 3 : modèle (SPEC-64 §4.8)
+
+Mesuré le 2026-12-11, même machine, mêmes entrées (fixtures de parité) : Rust par
+`cargo test --release -p ls-model --test bench -- --ignored --nocapture`, Python par
+`python -m scripts.parity.baseline --model`. Draft : Aatrox, Vi, Ahri, Jinx, Thresh contre Darius,
+Graves, Yasuo, Ezreal, Lulu (logit 0,234520 des deux côtés, K de shrink 1552 et 5854,9).
+
+| Mesure | Python | Rust (release) | Gain |
+|---|---|---|---|
+| Chargement de l'évaluateur (`parity.db`, médiane de 5) | 516 ms | 231 ms | ×2,2 |
+| Évaluation d'une draft complète (`team_logit`, médiane de 1 000) | 18,4 µs | 2,6 µs | ×7 |
+| Entraînement complet sur `crawl_parity.db` (500 parties, 11 976 images ; 2 modèles et validation croisée à 5 blocs) | 21,0 s | 0,54 s | ×39 |
+
+L'évaluation d'une draft n'est plus un coût : le seuil de fluidité se joue en phase 4 sur la
+recherche, qui en enchaîne des milliers.

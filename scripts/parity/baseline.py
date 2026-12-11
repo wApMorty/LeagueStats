@@ -105,8 +105,72 @@ def render(data: Dict[str, Any], log_files: Optional[List[str]] = None) -> str:
     return "\n".join(out)
 
 
+FIXTURES = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "parity"
+# Draft du bench de la phase 3 (SPEC-64 §4.8), même liste que `rust/crates/ls-model/tests/bench.rs`.
+BENCH_ALLIES = [
+    ("Aatrox", "top"),
+    ("Vi", "jungle"),
+    ("Ahri", "middle"),
+    ("Jinx", "bottom"),
+    ("Thresh", "support"),
+]
+BENCH_ENEMIES = [
+    ("Darius", "top"),
+    ("Graves", "jungle"),
+    ("Yasuo", "middle"),
+    ("Ezreal", "bottom"),
+    ("Lulu", "support"),
+]
+LOAD_RUNS, EVAL_RUNS = 5, 1000
+
+
+def model_timings() -> Dict[str, Any]:
+    """Chronos du modèle sur les fixtures de parité (lecture seule) : chargement de l'évaluateur,
+    évaluation d'une draft complète (médianes, en s) et entraînement sur `crawl_parity.db`."""
+    import contextlib
+    import io
+    import sqlite3
+    import time
+
+    from scripts.parity.dump import _memory_database
+    from src.analysis.game_eval import GameEvaluator
+    from src.config_constants import scraping_config
+    from src.winprob import train
+
+    source = sqlite3.connect(f"file:{(FIXTURES / 'parity.db').as_posix()}?mode=ro", uri=True)
+    db = _memory_database(source)
+    loads = []
+    for _ in range(LOAD_RUNS):
+        start = time.perf_counter()
+        evaluator = GameEvaluator(db)
+        evaluator.warm(scraping_config.LANES)
+        loads.append(time.perf_counter() - start)
+    evals, logit = [], 0.0
+    for _ in range(EVAL_RUNS):
+        start = time.perf_counter()
+        logit = evaluator.team_logit(BENCH_ALLIES, BENCH_ENEMIES)
+        evals.append(time.perf_counter() - start)
+    start = time.perf_counter()
+    with contextlib.redirect_stdout(io.StringIO()):
+        train.report(FIXTURES / "crawl_parity.db")
+    training = time.perf_counter() - start
+    return {
+        "load_s": statistics.median(loads),
+        "eval_s": statistics.median(evals),
+        "logit": logit,
+        "train_s": training,
+    }
+
+
 def main() -> int:
-    """Lit les journaux du monitor (lecture seule) et imprime le tableau Markdown."""
+    """Lit les journaux du monitor (lecture seule) et imprime le tableau Markdown ; avec `--model`,
+    imprime les chronos du modèle (SPEC-64 §4.8)."""
+    if "--model" in sys.argv[1:]:
+        t = model_timings()
+        print(f"[DATA] chargement de l'évaluateur : {t['load_s'] * 1000:.1f} ms")
+        print(f"[DATA] évaluation d'une draft : {t['eval_s'] * 1e6:.1f} µs, logit {t['logit']:.6f}")
+        print(f"[DATA] entraînement sur crawl_parity.db : {t['train_s']:.1f} s")
+        return 0
     files = sorted(LOG_DIR.glob(LOG_GLOB)) if LOG_DIR.is_dir() else []
     if not files:
         print(f"[ERREUR] Aucun fichier {LOG_GLOB} dans {LOG_DIR}")
