@@ -1,0 +1,52 @@
+{
+ "input": {
+  "ally_team": [],
+  "banned": [
+   "Belveth",
+   "Sona"
+  ],
+  "enemy_team": [
+   "Nami",
+   "Rengar"
+  ],
+  "gate": true,
+  "lane": "bottom",
+  "part": "recommendations",
+  "pool": [
+   "Ezreal",
+   "Sivir",
+   "Jhin",
+   "Caitlyn",
+   "Tristana"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Caitlyn",
+    -0.3629780842569652
+   ],
+   [
+    "Jhin",
+    -0.4700574852720407
+   ],
+   [
+    "Ezreal",
+    -0.4807350267759969
+   ],
+   [
+    "Tristana",
+    -0.5972891631429111
+   ],
+   [
+    "Sivir",
+    -1.115058224938098
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

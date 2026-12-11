@@ -1,0 +1,53 @@
+{
+ "input": {
+  "ally_team": [
+   "AurelionSol",
+   "Tristana"
+  ],
+  "banned": [
+   "Leona",
+   "Fiora"
+  ],
+  "enemy_team": [
+   "Akshan",
+   "Senna",
+   "Caitlyn",
+   "MonkeyKing"
+  ],
+  "gate": true,
+  "lane": "bottom",
+  "part": "recommendations",
+  "pool": [
+   "Xayah",
+   "Jinx",
+   "Sivir",
+   "Tristana",
+   "Kaisa"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Kaisa",
+    -0.2619811165752939
+   ],
+   [
+    "Jinx",
+    -0.6568604419288582
+   ],
+   [
+    "Xayah",
+    -1.2791718652995443
+   ],
+   [
+    "Sivir",
+    -1.3632079354687299
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

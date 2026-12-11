@@ -1,0 +1,82 @@
+{
+ "input": {
+  "gate": false,
+  "part": "team",
+  "team1": [
+   "Xerath",
+   "Brand",
+   "Graves",
+   "Jhin",
+   "Garen"
+  ],
+  "team2": [
+   "TwistedFate",
+   "Kindred",
+   "Thresh",
+   "Yorick",
+   "Ezreal"
+  ]
+ },
+ "output": {
+  "advantages": [
+   [
+    [
+     "Xerath",
+     0.5176432951574772
+    ],
+    [
+     "Brand",
+     -1.2168804599694327
+    ],
+    [
+     "Graves",
+     -0.456673466326013
+    ],
+    [
+     "Jhin",
+     0.04500251360195495
+    ],
+    [
+     "Garen",
+     -0.4636707364113535
+    ]
+   ],
+   [
+    [
+     "TwistedFate",
+     -0.032175680459517464
+    ],
+    [
+     "Kindred",
+     -0.06046652807925046
+    ],
+    [
+     "Thresh",
+     0.36797764988825143
+    ],
+    [
+     "Yorick",
+     0.3857818327731244
+    ],
+    [
+     "Ezreal",
+     0.7978732788785359
+    ]
+   ]
+  ],
+  "confidence": "small",
+  "diff": -3.036141344539999,
+  "normalized": [
+   48.48192932773,
+   51.51807067227
+  ],
+  "raw": [
+   48.42594145313372,
+   51.45857660261895
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

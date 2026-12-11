@@ -1,0 +1,82 @@
+{
+ "input": {
+  "gate": false,
+  "part": "team",
+  "team1": [
+   "Fiddlesticks",
+   "Yasuo",
+   "Ezreal",
+   "XinZhao",
+   "Tryndamere"
+  ],
+  "team2": [
+   "Caitlyn",
+   "Khazix",
+   "Taliyah",
+   "Milio",
+   "Singed"
+  ]
+ },
+ "output": {
+  "advantages": [
+   [
+    [
+     "Fiddlesticks",
+     -0.589250962144261
+    ],
+    [
+     "Yasuo",
+     -1.8085497075942647
+    ],
+    [
+     "Ezreal",
+     0.34019074384024073
+    ],
+    [
+     "XinZhao",
+     0.3354733142195143
+    ],
+    [
+     "Tryndamere",
+     -0.8971161628693658
+    ]
+   ],
+   [
+    [
+     "Caitlyn",
+     -0.9661856806764679
+    ],
+    [
+     "Khazix",
+     0.5223247090543448
+    ],
+    [
+     "Taliyah",
+     2.0119955957545455
+    ],
+    [
+     "Milio",
+     -0.3739272889493994
+    ],
+    [
+     "Singed",
+     1.7211351701144184
+    ]
+   ]
+  ],
+  "confidence": "moderate",
+  "diff": -5.512630339392132,
+  "normalized": [
+   47.243684830303934,
+   52.756315169696066
+  ],
+  "raw": [
+   47.383140511046825,
+   52.91204323942439
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

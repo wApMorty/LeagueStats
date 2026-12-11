@@ -1,0 +1,15 @@
+{
+ "input": {
+  "part": "dominant",
+  "pool": [
+   "Shen",
+   "Teemo",
+   "Malphite"
+  ]
+ },
+ "output": "top",
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

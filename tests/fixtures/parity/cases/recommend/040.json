@@ -1,0 +1,78 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "trios",
+  "pool": [
+   "Ambessa",
+   "Yorick",
+   "Riven",
+   "Garen"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Garen",
+    "Yorick",
+    "Riven"
+   ],
+   "total_score": 1.1284911156493227
+  },
+  "fixed": {
+   "champions": [
+    "Ambessa",
+    "Riven",
+    "Garen"
+   ],
+   "total_score": 1.0836591410845322
+  },
+  "holistic": [
+   {
+    "blind_strength": 1.0318780622237043,
+    "coverage": 0.9101604822053528,
+    "total_score": 1.1284911156493227,
+    "trio": [
+     "Garen",
+     "Yorick",
+     "Riven"
+    ]
+   },
+   {
+    "blind_strength": 1.0318780622237043,
+    "coverage": 0.9101604822053528,
+    "total_score": 1.0836591410845322,
+    "trio": [
+     "Garen",
+     "Ambessa",
+     "Riven"
+    ]
+   },
+   {
+    "blind_strength": 1.0318780622237043,
+    "coverage": 0.8296331019202553,
+    "total_score": 0.9877794133942795,
+    "trio": [
+     "Garen",
+     "Ambessa",
+     "Yorick"
+    ]
+   },
+   {
+    "blind_strength": -0.33306341005769724,
+    "coverage": 0.48658994380710446,
+    "total_score": 0.041751010417585686,
+    "trio": [
+     "Riven",
+     "Ambessa",
+     "Yorick"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

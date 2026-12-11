@@ -1,0 +1,126 @@
+{
+ "input": {
+  "lane": "top",
+  "part": "tactics",
+  "trio": [
+   "Kennen",
+   "Olaf",
+   "Riven"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 171,
+   "decent": 44,
+   "difficult": [
+    [
+     "Zed",
+     "Olaf",
+     -1.89
+    ],
+    [
+     "Maokai",
+     "Kennen",
+     -1.85
+    ],
+    [
+     "Zoe",
+     "Olaf",
+     -1.35
+    ]
+   ],
+   "excellent": 58,
+   "good": 46,
+   "level": "excellent",
+   "percent": 98.84393063583815,
+   "struggling": 23,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing",
+    "Nilah"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Kennen",
+    "strong": [
+     [
+      "Quinn",
+      7.53
+     ],
+     [
+      "Warwick",
+      5.64
+     ],
+     [
+      "Volibear",
+      5.46
+     ],
+     [
+      "Riven",
+      4.95
+     ],
+     [
+      "Heimerdinger",
+      4.28
+     ]
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "strong": [
+     [
+      "Teemo",
+      6.3
+     ],
+     [
+      "Rammus",
+      5.15
+     ],
+     [
+      "Fiddlesticks",
+      4.9
+     ],
+     [
+      "Malzahar",
+      4.36
+     ],
+     [
+      "Ashe",
+      4.07
+     ]
+    ]
+   },
+   {
+    "champion": "Riven",
+    "strong": [
+     [
+      "Brand",
+      5.24
+     ],
+     [
+      "Naafiri",
+      4.62
+     ],
+     [
+      "Irelia",
+      4.08
+     ],
+     [
+      "Zeri",
+      3.89
+     ],
+     [
+      "Gwen",
+      3.46
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

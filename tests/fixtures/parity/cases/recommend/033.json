@@ -1,0 +1,132 @@
+{
+ "input": {
+  "lane": "middle",
+  "part": "tactics",
+  "trio": [
+   "Vex",
+   "Ahri",
+   "Leblanc"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": false,
+   "covered": 165,
+   "decent": 52,
+   "difficult": [
+    [
+     "Naafiri",
+     "Leblanc",
+     -4.94
+    ],
+    [
+     "Rakan",
+     "Vex",
+     -1.62
+    ],
+    [
+     "DrMundo",
+     "Ahri",
+     -1.3
+    ]
+   ],
+   "excellent": 29,
+   "good": 54,
+   "level": "excellent",
+   "percent": 95.37572254335261,
+   "struggling": 30,
+   "total": 173,
+   "uncovered": [
+    "Swain",
+    "MonkeyKing",
+    "Pantheon",
+    "Ziggs",
+    "Jayce",
+    "Quinn",
+    "Ivern",
+    "Nilah"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Vex",
+    "strong": [
+     [
+      "Rumble",
+      6.06
+     ],
+     [
+      "Yone",
+      4.83
+     ],
+     [
+      "Leblanc",
+      4.27
+     ],
+     [
+      "Qiyana",
+      4.14
+     ],
+     [
+      "XinZhao",
+      3.66
+     ]
+    ]
+   },
+   {
+    "champion": "Ahri",
+    "strong": [
+     [
+      "Briar",
+      4.66
+     ],
+     [
+      "Yone",
+      2.81
+     ],
+     [
+      "Galio",
+      2.79
+     ],
+     [
+      "Belveth",
+      2.6
+     ],
+     [
+      "AurelionSol",
+      2.46
+     ]
+    ]
+   },
+   {
+    "champion": "Leblanc",
+    "strong": [
+     [
+      "Udyr",
+      3.46
+     ],
+     [
+      "Tryndamere",
+      2.75
+     ],
+     [
+      "Viego",
+      2.59
+     ],
+     [
+      "Olaf",
+      2.55
+     ],
+     [
+      "Yone",
+      2.28
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

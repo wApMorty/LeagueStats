@@ -1,0 +1,47 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "trios",
+  "pool": [
+   "Shen",
+   "Teemo",
+   "Malphite"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Malphite",
+    "Shen",
+    "Teemo"
+   ],
+   "total_score": 2.466973537454375
+  },
+  "fixed": {
+   "champions": [
+    "Shen",
+    "Teemo",
+    "Malphite"
+   ],
+   "total_score": 2.466973537454375
+  },
+  "holistic": [
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.466973537454375,
+    "trio": [
+     "Malphite",
+     "Shen",
+     "Teemo"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

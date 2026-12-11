@@ -1,0 +1,128 @@
+{
+ "input": {
+  "lane": "bottom",
+  "part": "tactics",
+  "trio": [
+   "Xayah",
+   "Jinx",
+   "Sivir"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": false,
+   "covered": 169,
+   "decent": 52,
+   "difficult": [
+    [
+     "Viktor",
+     "Jinx",
+     -1.91
+    ],
+    [
+     "Bard",
+     "Xayah",
+     -1.6800000000000002
+    ],
+    [
+     "Talon",
+     "Xayah",
+     -1.68
+    ]
+   ],
+   "excellent": 31,
+   "good": 47,
+   "level": "excellent",
+   "percent": 97.6878612716763,
+   "struggling": 39,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing",
+    "Quinn",
+    "Ivern",
+    "Nilah"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Xayah",
+    "strong": [
+     [
+      "Samira",
+      4.69
+     ],
+     [
+      "TahmKench",
+      3.81
+     ],
+     [
+      "MasterYi",
+      3.26
+     ],
+     [
+      "AurelionSol",
+      3.19
+     ],
+     [
+      "Galio",
+      3.11
+     ]
+    ]
+   },
+   {
+    "champion": "Jinx",
+    "strong": [
+     [
+      "Cassiopeia",
+      3.62
+     ],
+     [
+      "Malzahar",
+      3.22
+     ],
+     [
+      "Brand",
+      3.14
+     ],
+     [
+      "Heimerdinger",
+      3.07
+     ],
+     [
+      "Samira",
+      2.64
+     ]
+    ]
+   },
+   {
+    "champion": "Sivir",
+    "strong": [
+     [
+      "Rammus",
+      5.77
+     ],
+     [
+      "Briar",
+      3.9399999999999995
+     ],
+     [
+      "Leona",
+      3.93
+     ],
+     [
+      "Heimerdinger",
+      3.68
+     ],
+     [
+      "Vex",
+      3.6400000000000006
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

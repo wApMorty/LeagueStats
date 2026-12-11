@@ -1,0 +1,53 @@
+{
+ "input": {
+  "ally_team": [
+   "Quinn"
+  ],
+  "banned": [
+   "Urgot",
+   "Swain"
+  ],
+  "enemy_team": [
+   "Akshan"
+  ],
+  "gate": true,
+  "lane": "jungle",
+  "part": "recommendations",
+  "pool": [
+   "Zac",
+   "MonkeyKing",
+   "Zyra",
+   "Lillia",
+   "Sejuani"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "MonkeyKing",
+    -0.38582390767295527
+   ],
+   [
+    "Sejuani",
+    -0.45879795334908824
+   ],
+   [
+    "Zac",
+    -0.6914879174943489
+   ],
+   [
+    "Zyra",
+    -0.9017633429735883
+   ],
+   [
+    "Lillia",
+    -0.9119284481631074
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

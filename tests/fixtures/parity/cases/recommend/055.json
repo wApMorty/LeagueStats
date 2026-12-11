@@ -1,0 +1,126 @@
+{
+ "input": {
+  "lane": "top",
+  "part": "tactics",
+  "trio": [
+   "Garen",
+   "Irelia",
+   "Tryndamere"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 171,
+   "decent": 43,
+   "difficult": [
+    [
+     "Heimerdinger",
+     "Irelia",
+     -2.42
+    ],
+    [
+     "RekSai",
+     "Irelia",
+     -2.16
+    ],
+    [
+     "Camille",
+     "Irelia",
+     -1.79
+    ]
+   ],
+   "excellent": 54,
+   "good": 38,
+   "level": "excellent",
+   "percent": 98.84393063583815,
+   "struggling": 36,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing",
+    "Ivern"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Garen",
+    "strong": [
+     [
+      "Jax",
+      4.32
+     ],
+     [
+      "Neeko",
+      3.39
+     ],
+     [
+      "Amumu",
+      3.37
+     ],
+     [
+      "Nasus",
+      3.29
+     ],
+     [
+      "Samira",
+      3.13
+     ]
+    ]
+   },
+   {
+    "champion": "Irelia",
+    "strong": [
+     [
+      "Vladimir",
+      5.93
+     ],
+     [
+      "Yorick",
+      4.63
+     ],
+     [
+      "Teemo",
+      4.29
+     ],
+     [
+      "Quinn",
+      3.6299999999999994
+     ],
+     [
+      "Lux",
+      3.59
+     ]
+    ]
+   },
+   {
+    "champion": "Tryndamere",
+    "strong": [
+     [
+      "Yasuo",
+      4.79
+     ],
+     [
+      "Trundle",
+      4.68
+     ],
+     [
+      "Olaf",
+      4.38
+     ],
+     [
+      "Yorick",
+      4.14
+     ],
+     [
+      "Diana",
+      3.94
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

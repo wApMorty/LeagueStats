@@ -1,0 +1,51 @@
+{
+ "input": {
+  "ally_team": [
+   "Zeri"
+  ],
+  "banned": [
+   "Kennen",
+   "Gnar",
+   "Vex"
+  ],
+  "enemy_team": [
+   "Zac",
+   "Nautilus"
+  ],
+  "gate": false,
+  "lane": "middle",
+  "part": "recommendations",
+  "pool": [
+   "Vex",
+   "Ahri",
+   "Lux",
+   "Lissandra",
+   "Malzahar"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Malzahar",
+    0.25950123111758705
+   ],
+   [
+    "Lux",
+    0.16484032311234742
+   ],
+   [
+    "Ahri",
+    0.11233113128257255
+   ],
+   [
+    "Lissandra",
+    0.09403014405727772
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "input": {
+  "lane": "top",
+  "part": "tactics",
+  "trio": [
+   "Malphite",
+   "Shen",
+   "Teemo"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 170,
+   "decent": 43,
+   "difficult": [
+    [
+     "Zed",
+     "Teemo",
+     -2.91
+    ],
+    [
+     "Shen",
+     "Teemo",
+     -2.17
+    ],
+    [
+     "Anivia",
+     "Teemo",
+     -1.81
+    ]
+   ],
+   "excellent": 54,
+   "good": 44,
+   "level": "excellent",
+   "percent": 98.26589595375722,
+   "struggling": 29,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing",
+    "Ivern",
+    "Nilah"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Malphite",
+    "strong": [
+     [
+      "Vayne",
+      8.33
+     ],
+     [
+      "Tryndamere",
+      4.97
+     ],
+     [
+      "Irelia",
+      4.67
+     ],
+     [
+      "Kayle",
+      4.52
+     ],
+     [
+      "Pantheon",
+      3.64
+     ]
+    ]
+   },
+   {
+    "champion": "Shen",
+    "strong": [
+     [
+      "TahmKench",
+      5.28
+     ],
+     [
+      "Briar",
+      4.31
+     ],
+     [
+      "Karthus",
+      3.4900000000000007
+     ],
+     [
+      "XinZhao",
+      3.3800000000000003
+     ],
+     [
+      "Volibear",
+      3.13
+     ]
+    ]
+   },
+   {
+    "champion": "Teemo",
+    "strong": [
+     [
+      "Vayne",
+      8.13
+     ],
+     [
+      "Illaoi",
+      6.87
+     ],
+     [
+      "Warwick",
+      5.61
+     ],
+     [
+      "Zaahen",
+      4.96
+     ],
+     [
+      "Tryndamere",
+      4.47
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

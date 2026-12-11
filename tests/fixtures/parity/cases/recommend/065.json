@@ -1,0 +1,22 @@
+{
+ "input": {
+  "fixed_has_data": true,
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "keep": 3,
+  "kind": "duo",
+  "lane": "top",
+  "part": "trio_error",
+  "pool": [
+   "Ambessa",
+   "Yorick"
+  ]
+ },
+ "output": {
+  "error": "Champion pool must contain at least 2 champions besides the fixed one"
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "input": {
+  "fixed_has_data": true,
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "keep": 2,
+  "kind": "holistic",
+  "lane": "top",
+  "part": "trio_error",
+  "pool": [
+   "Ambessa",
+   "Yorick",
+   "Olaf",
+   "Kennen"
+  ]
+ },
+ "output": {
+  "error": "Insufficient data: only 2/3 champions viable"
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,479 @@
+{
+ "input": {
+  "analysis": "blind_pick",
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": null,
+  "lane_champions": [
+   "Aatrox",
+   "Ahri",
+   "Akali",
+   "Akshan",
+   "Alistar",
+   "Ambessa",
+   "Amumu",
+   "Anivia",
+   "Annie",
+   "Aphelios",
+   "Ashe",
+   "AurelionSol",
+   "Aurora",
+   "Azir",
+   "Bard",
+   "Belveth",
+   "Blitzcrank",
+   "Brand",
+   "Braum",
+   "Briar",
+   "Caitlyn",
+   "Camille",
+   "Cassiopeia",
+   "Chogath",
+   "Corki",
+   "Darius",
+   "Diana",
+   "DrMundo",
+   "Draven",
+   "Ekko",
+   "Elise",
+   "Evelynn",
+   "Ezreal",
+   "Fiddlesticks",
+   "Fiora",
+   "Fizz",
+   "Galio",
+   "Gangplank",
+   "Garen",
+   "Gnar",
+   "Gragas",
+   "Graves",
+   "Gwen",
+   "Hecarim",
+   "Heimerdinger",
+   "Hwei",
+   "Illaoi",
+   "Irelia",
+   "Ivern",
+   "Janna",
+   "JarvanIV",
+   "Jax",
+   "Jayce",
+   "Jhin",
+   "Jinx",
+   "KSante",
+   "Kaisa",
+   "Kalista",
+   "Karma",
+   "Karthus",
+   "Kassadin",
+   "Katarina",
+   "Kayle",
+   "Kayn",
+   "Kennen",
+   "Khazix",
+   "Kindred",
+   "Kled",
+   "KogMaw",
+   "Leblanc",
+   "LeeSin",
+   "Leona",
+   "Lillia",
+   "Lissandra",
+   "Locke",
+   "Lucian",
+   "Lulu",
+   "Lux",
+   "Malphite",
+   "Malzahar",
+   "Maokai",
+   "MasterYi",
+   "Mel",
+   "Milio",
+   "MissFortune",
+   "MonkeyKing",
+   "Mordekaiser",
+   "Morgana",
+   "Naafiri",
+   "Nami",
+   "Nasus",
+   "Nautilus",
+   "Neeko",
+   "Nidalee",
+   "Nilah",
+   "Nocturne",
+   "Nunu",
+   "Olaf",
+   "Orianna",
+   "Ornn",
+   "Pantheon",
+   "Poppy",
+   "Pyke",
+   "Qiyana",
+   "Quinn",
+   "Rakan",
+   "Rammus",
+   "RekSai",
+   "Rell",
+   "Renata",
+   "Renekton",
+   "Rengar",
+   "Riven",
+   "Rumble",
+   "Ryze",
+   "Samira",
+   "Sejuani",
+   "Senna",
+   "Seraphine",
+   "Sett",
+   "Shaco",
+   "Shen",
+   "Shyvana",
+   "Singed",
+   "Sion",
+   "Sivir",
+   "Skarner",
+   "Smolder",
+   "Sona",
+   "Soraka",
+   "Swain",
+   "Sylas",
+   "Syndra",
+   "TahmKench",
+   "Taliyah",
+   "Talon",
+   "Taric",
+   "Teemo",
+   "Thresh",
+   "Tristana",
+   "Trundle",
+   "Tryndamere",
+   "TwistedFate",
+   "Twitch",
+   "Udyr",
+   "Urgot",
+   "Varus",
+   "Vayne",
+   "Veigar",
+   "Velkoz",
+   "Vex",
+   "Vi",
+   "Viego",
+   "Viktor",
+   "Vladimir",
+   "Volibear",
+   "Warwick",
+   "Xayah",
+   "Xerath",
+   "XinZhao",
+   "Yasuo",
+   "Yone",
+   "Yorick",
+   "Yunara",
+   "Yuumi",
+   "Zaahen",
+   "Zac",
+   "Zed",
+   "Zeri",
+   "Ziggs",
+   "Zilean",
+   "Zoe",
+   "Zyra"
+  ],
+  "part": "tier_list",
+  "pool": [
+   "Orianna",
+   "RekSai",
+   "Ashe",
+   "Kindred",
+   "Swain",
+   "Sion",
+   "Qiyana",
+   "Lux",
+   "Shyvana",
+   "Nautilus",
+   "Velkoz",
+   "KSante",
+   "Soraka",
+   "Fizz",
+   "Lillia",
+   "XinZhao",
+   "Corki",
+   "Kennen",
+   "Taric",
+   "Gangplank",
+   "Malzahar",
+   "Darius",
+   "Braum",
+   "MissFortune",
+   "Shaco",
+   "Inconnu",
+   "Orianna"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Lillia",
+   "metrics": {
+    "avg_performance_norm": 1.0,
+    "final_score": 100.0,
+    "lane_winrate": 53.816179860750935
+   },
+   "score": 100.0,
+   "tier": "S"
+  },
+  {
+   "champion": "Taric",
+   "metrics": {
+    "avg_performance_norm": 0.9901984287983975,
+    "final_score": 99.01984287983974,
+    "lane_winrate": 53.75617485474774
+   },
+   "score": 99.01984287983974,
+   "tier": "S"
+  },
+  {
+   "champion": "Braum",
+   "metrics": {
+    "avg_performance_norm": 0.9040228599329199,
+    "final_score": 90.40228599329198,
+    "lane_winrate": 53.228609893912044
+   },
+   "score": 90.40228599329198,
+   "tier": "S"
+  },
+  {
+   "champion": "Velkoz",
+   "metrics": {
+    "avg_performance_norm": 0.9001838105262967,
+    "final_score": 90.01838105262966,
+    "lane_winrate": 53.20510731682998
+   },
+   "score": 90.01838105262966,
+   "tier": "S"
+  },
+  {
+   "champion": "Fizz",
+   "metrics": {
+    "avg_performance_norm": 0.8913229857018621,
+    "final_score": 89.13229857018621,
+    "lane_winrate": 53.15086153971452
+   },
+   "score": 89.13229857018621,
+   "tier": "S"
+  },
+  {
+   "champion": "Shyvana",
+   "metrics": {
+    "avg_performance_norm": 0.8849261248520444,
+    "final_score": 88.49261248520443,
+    "lane_winrate": 53.11170009653364
+   },
+   "score": 88.49261248520443,
+   "tier": "S"
+  },
+  {
+   "champion": "RekSai",
+   "metrics": {
+    "avg_performance_norm": 0.8671054334838195,
+    "final_score": 86.71054334838195,
+    "lane_winrate": 53.002602211048035
+   },
+   "score": 86.71054334838195,
+   "tier": "S"
+  },
+  {
+   "champion": "Darius",
+   "metrics": {
+    "avg_performance_norm": 0.8613156099408941,
+    "final_score": 86.13156099408941,
+    "lane_winrate": 52.96715703707492
+   },
+   "score": 86.13156099408941,
+   "tier": "S"
+  },
+  {
+   "champion": "MissFortune",
+   "metrics": {
+    "avg_performance_norm": 0.859296354951411,
+    "final_score": 85.9296354951411,
+    "lane_winrate": 52.95479520188812
+   },
+   "score": 85.9296354951411,
+   "tier": "S"
+  },
+  {
+   "champion": "Soraka",
+   "metrics": {
+    "avg_performance_norm": 0.810412474814473,
+    "final_score": 81.0412474814473,
+    "lane_winrate": 52.65552914946207
+   },
+   "score": 81.0412474814473,
+   "tier": "S"
+  },
+  {
+   "champion": "Sion",
+   "metrics": {
+    "avg_performance_norm": 0.7992244429178161,
+    "final_score": 79.92244429178162,
+    "lane_winrate": 52.58703626119809
+   },
+   "score": 79.92244429178162,
+   "tier": "S"
+  },
+  {
+   "champion": "Kindred",
+   "metrics": {
+    "avg_performance_norm": 0.7688320953397992,
+    "final_score": 76.88320953397992,
+    "lane_winrate": 52.400974969456215
+   },
+   "score": 76.88320953397992,
+   "tier": "S"
+  },
+  {
+   "champion": "Gangplank",
+   "metrics": {
+    "avg_performance_norm": 0.7545106733225032,
+    "final_score": 75.45106733225032,
+    "lane_winrate": 52.313299534931836
+   },
+   "score": 75.45106733225032,
+   "tier": "S"
+  },
+  {
+   "champion": "Kennen",
+   "metrics": {
+    "avg_performance_norm": 0.702268428820239,
+    "final_score": 70.2268428820239,
+    "lane_winrate": 51.993473648805924
+   },
+   "score": 70.2268428820239,
+   "tier": "A"
+  },
+  {
+   "champion": "XinZhao",
+   "metrics": {
+    "avg_performance_norm": 0.6852061696470957,
+    "final_score": 68.52061696470957,
+    "lane_winrate": 51.88901886874524
+   },
+   "score": 68.52061696470957,
+   "tier": "A"
+  },
+  {
+   "champion": "Lux",
+   "metrics": {
+    "avg_performance_norm": 0.679998670524354,
+    "final_score": 67.9998670524354,
+    "lane_winrate": 51.85713867222423
+   },
+   "score": 67.9998670524354,
+   "tier": "A"
+  },
+  {
+   "champion": "Malzahar",
+   "metrics": {
+    "avg_performance_norm": 0.6662888366610588,
+    "final_score": 66.62888366610588,
+    "lane_winrate": 51.77320736709477
+   },
+   "score": 66.62888366610588,
+   "tier": "A"
+  },
+  {
+   "champion": "Swain",
+   "metrics": {
+    "avg_performance_norm": 0.6565057876150991,
+    "final_score": 65.65057876150992,
+    "lane_winrate": 51.713315753326114
+   },
+   "score": 65.65057876150992,
+   "tier": "A"
+  },
+  {
+   "champion": "Shaco",
+   "metrics": {
+    "avg_performance_norm": 0.6560351805978245,
+    "final_score": 65.60351805978244,
+    "lane_winrate": 51.71043470738808
+   },
+   "score": 65.60351805978244,
+   "tier": "A"
+  },
+  {
+   "champion": "Ashe",
+   "metrics": {
+    "avg_performance_norm": 0.5708863382500461,
+    "final_score": 57.08863382500461,
+    "lane_winrate": 51.18915534399294
+   },
+   "score": 57.08863382500461,
+   "tier": "A"
+  },
+  {
+   "champion": "Corki",
+   "metrics": {
+    "avg_performance_norm": 0.5643358428542115,
+    "final_score": 56.43358428542115,
+    "lane_winrate": 51.14905335345833
+   },
+   "score": 56.43358428542115,
+   "tier": "A"
+  },
+  {
+   "champion": "Nautilus",
+   "metrics": {
+    "avg_performance_norm": 0.5285625942194687,
+    "final_score": 52.85625942194687,
+    "lane_winrate": 50.93005030232194
+   },
+   "score": 52.85625942194687,
+   "tier": "A"
+  },
+  {
+   "champion": "Orianna",
+   "metrics": {
+    "avg_performance_norm": 0.1681244353982273,
+    "final_score": 16.81244353982273,
+    "lane_winrate": 48.72345572284135
+   },
+   "score": 16.81244353982273,
+   "tier": "C"
+  },
+  {
+   "champion": "Orianna",
+   "metrics": {
+    "avg_performance_norm": 0.1681244353982273,
+    "final_score": 16.81244353982273,
+    "lane_winrate": 48.72345572284135
+   },
+   "score": 16.81244353982273,
+   "tier": "C"
+  },
+  {
+   "champion": "Qiyana",
+   "metrics": {
+    "avg_performance_norm": 0.10703998152389912,
+    "final_score": 10.703998152389913,
+    "lane_winrate": 48.34949802299506
+   },
+   "score": 10.703998152389913,
+   "tier": "C"
+  },
+  {
+   "champion": "KSante",
+   "metrics": {
+    "avg_performance_norm": 0.014036401698606352,
+    "final_score": 1.4036401698606351,
+    "lane_winrate": 47.78013212736978
+   },
+   "score": 1.4036401698606351,
+   "tier": "C"
+  }
+ ],
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

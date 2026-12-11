@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "trios",
+  "pool": [
+   "Janna",
+   "Leona",
+   "Milio",
+   "Braum",
+   "Blitzcrank"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Leona",
+    "Braum",
+    "Blitzcrank"
+   ],
+   "total_score": 2.120470821966823
+  },
+  "fixed": {
+   "champions": [
+    "Janna",
+    "Braum",
+    "Blitzcrank"
+   ],
+   "total_score": 2.042145853388546
+  },
+  "holistic": [
+   {
+    "blind_strength": 1.5586774249349205,
+    "coverage": 0.9849827734746115,
+    "total_score": 2.120470821966823,
+    "trio": [
+     "Leona",
+     "Braum",
+     "Blitzcrank"
+    ]
+   },
+   {
+    "blind_strength": 1.407647843268677,
+    "coverage": 1.0,
+    "total_score": 2.042145853388546,
+    "trio": [
+     "Braum",
+     "Janna",
+     "Blitzcrank"
+    ]
+   },
+   {
+    "blind_strength": 1.5586774249349205,
+    "coverage": 1.0,
+    "total_score": 2.0336946980329382,
+    "trio": [
+     "Leona",
+     "Janna",
+     "Braum"
+    ]
+   },
+   {
+    "blind_strength": 1.5586774249349205,
+    "coverage": 1.0,
+    "total_score": 2.029174466189465,
+    "trio": [
+     "Leona",
+     "Janna",
+     "Blitzcrank"
+    ]
+   },
+   {
+    "blind_strength": 1.5586774249349205,
+    "coverage": 1.0,
+    "total_score": 1.9970348996773393,
+    "trio": [
+     "Leona",
+     "Milio",
+     "Blitzcrank"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

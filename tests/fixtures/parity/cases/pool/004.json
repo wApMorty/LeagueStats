@@ -1,0 +1,17 @@
+{
+ "input": {
+  "part": "dominant",
+  "pool": [
+   "Ezreal",
+   "Sivir",
+   "Jhin",
+   "Caitlyn",
+   "Tristana"
+  ]
+ },
+ "output": "bottom",
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

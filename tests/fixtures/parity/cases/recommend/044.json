@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "trios",
+  "pool": [
+   "Zac",
+   "MonkeyKing",
+   "Zyra",
+   "Lillia",
+   "Sejuani"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Lillia",
+    "MonkeyKing",
+    "Sejuani"
+   ],
+   "total_score": 2.7394000351665095
+  },
+  "fixed": {
+   "champions": [
+    "Zac",
+    "MonkeyKing",
+    "Lillia"
+   ],
+   "total_score": 2.63666419172929
+  },
+  "holistic": [
+   {
+    "blind_strength": 2.1598337978641666,
+    "coverage": 1.0,
+    "total_score": 2.7394000351665095,
+    "trio": [
+     "Lillia",
+     "MonkeyKing",
+     "Sejuani"
+    ]
+   },
+   {
+    "blind_strength": 2.1598337978641666,
+    "coverage": 1.0,
+    "total_score": 2.720076716604063,
+    "trio": [
+     "Lillia",
+     "MonkeyKing",
+     "Zyra"
+    ]
+   },
+   {
+    "blind_strength": 2.1598337978641666,
+    "coverage": 1.0,
+    "total_score": 2.63666419172929,
+    "trio": [
+     "Lillia",
+     "Zac",
+     "MonkeyKing"
+    ]
+   },
+   {
+    "blind_strength": 2.1598337978641666,
+    "coverage": 1.0,
+    "total_score": 2.550411747590547,
+    "trio": [
+     "Lillia",
+     "Zyra",
+     "Sejuani"
+    ]
+   },
+   {
+    "blind_strength": 2.1598337978641666,
+    "coverage": 1.0,
+    "total_score": 2.446431934839864,
+    "trio": [
+     "Lillia",
+     "Zac",
+     "Zyra"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

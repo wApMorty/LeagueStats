@@ -1,0 +1,11 @@
+{
+ "input": {
+  "part": "from_meta",
+  "value": "{\"blue\": \"top\"}"
+ },
+ "output": [],
+ "probe": "pick_order",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

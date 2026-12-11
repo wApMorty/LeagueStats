@@ -1,0 +1,86 @@
+{
+ "input": {
+  "ally_team": [],
+  "banned": [
+   "Braum",
+   "Zaahen",
+   "Ambessa"
+  ],
+  "enemy_team": [],
+  "gate": false,
+  "lane": "top",
+  "part": "recommendations",
+  "pool": [
+   "Ambessa",
+   "Riven",
+   "Malphite",
+   "Tryndamere",
+   "Yorick",
+   "Sion",
+   "Irelia",
+   "Olaf",
+   "Shen",
+   "Aurora",
+   "Gnar",
+   "Kennen",
+   "Ornn"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Malphite",
+    0.07699539843301073
+   ],
+   [
+    "Shen",
+    0.046388159337817925
+   ],
+   [
+    "Kennen",
+    0.03676816480479017
+   ],
+   [
+    "Tryndamere",
+    -0.003027480146705619
+   ],
+   [
+    "Ornn",
+    -0.007034146719187007
+   ],
+   [
+    "Gnar",
+    -0.016660754034941716
+   ],
+   [
+    "Aurora",
+    -0.018824642963738425
+   ],
+   [
+    "Sion",
+    -0.025564134148370332
+   ],
+   [
+    "Riven",
+    -0.03398976567136058
+   ],
+   [
+    "Irelia",
+    -0.04767219091824093
+   ],
+   [
+    "Olaf",
+    -0.056526745808876955
+   ],
+   [
+    "Yorick",
+    -0.08058533811742263
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

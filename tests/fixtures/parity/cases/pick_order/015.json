@@ -1,0 +1,62 @@
+{
+ "input": {
+  "part": "from_meta",
+  "value": "[[\"blue\", \"top\"], [\"red\", \"jungle\"], [\"blue\", \"top\"], [\"red\", \"jungle\"], [\"blue\", \"top\"], [\"red\", \"jungle\"], [\"blue\", \"top\"], [\"red\", \"jungle\"], [\"blue\", \"top\"], [\"red\", \"jungle\"]]"
+ },
+ "output": [
+  [
+   1,
+   "blue",
+   "top"
+  ],
+  [
+   2,
+   "red",
+   "jungle"
+  ],
+  [
+   3,
+   "blue",
+   "top"
+  ],
+  [
+   4,
+   "red",
+   "jungle"
+  ],
+  [
+   5,
+   "blue",
+   "top"
+  ],
+  [
+   6,
+   "red",
+   "jungle"
+  ],
+  [
+   7,
+   "blue",
+   "top"
+  ],
+  [
+   8,
+   "red",
+   "jungle"
+  ],
+  [
+   9,
+   "blue",
+   "top"
+  ],
+  [
+   10,
+   "red",
+   "jungle"
+  ]
+ ],
+ "probe": "pick_order",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

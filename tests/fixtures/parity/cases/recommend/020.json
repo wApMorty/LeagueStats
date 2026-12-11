@@ -1,0 +1,51 @@
+{
+ "input": {
+  "ally_team": [
+   "Kennen",
+   "Elise"
+  ],
+  "banned": [
+   "Viego",
+   "Rumble",
+   "Garen"
+  ],
+  "enemy_team": [
+   "Morgana"
+  ],
+  "gate": false,
+  "lane": "top",
+  "part": "recommendations",
+  "pool": [
+   "Garen",
+   "Shen",
+   "Malphite",
+   "Teemo",
+   "Ornn"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Shen",
+    0.3147044854534209
+   ],
+   [
+    "Teemo",
+    0.252647438828546
+   ],
+   [
+    "Malphite",
+    0.07923116728681956
+   ],
+   [
+    "Ornn",
+    0.05039015578682804
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

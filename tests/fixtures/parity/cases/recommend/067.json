@@ -1,0 +1,82 @@
+{
+ "input": {
+  "gate": true,
+  "part": "team",
+  "team1": [
+   "Udyr",
+   "Nami",
+   "Orianna",
+   "Ashe",
+   "Yorick"
+  ],
+  "team2": [
+   "Twitch",
+   "MonkeyKing",
+   "Nautilus",
+   "Gragas",
+   "Caitlyn"
+  ]
+ },
+ "output": {
+  "advantages": [
+   [
+    [
+     "Udyr",
+     -0.002567885087934041
+    ],
+    [
+     "Nami",
+     -0.9597883838971866
+    ],
+    [
+     "Orianna",
+     0.4990287180370312
+    ],
+    [
+     "Ashe",
+     -0.7975745584122729
+    ],
+    [
+     "Yorick",
+     1.5076427445278373
+    ]
+   ],
+   [
+    [
+     "Twitch",
+     0.667223073139922
+    ],
+    [
+     "MonkeyKing",
+     -0.1449520210342614
+    ],
+    [
+     "Nautilus",
+     0.685351925641009
+    ],
+    [
+     "Gragas",
+     -1.038728302642844
+    ],
+    [
+     "Caitlyn",
+     -0.40459050867787116
+    ]
+   ]
+  ],
+  "confidence": "very_close",
+  "diff": 0.4823794434575035,
+  "normalized": [
+   50.24118972172875,
+   49.75881027827125
+  ],
+  "raw": [
+   50.24673863228004,
+   49.7643059122103
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "input": {
+  "ally_team": [
+   "Fiddlesticks",
+   "Malzahar"
+  ],
+  "banned": [
+   "Ornn",
+   "Rammus"
+  ],
+  "enemy_team": [
+   "Vi",
+   "Yorick"
+  ],
+  "gate": true,
+  "lane": "top",
+  "part": "recommendations",
+  "pool": [
+   "Ornn",
+   "Camille",
+   "Teemo",
+   "Garen",
+   "Malphite"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Teemo",
+    0.43491169452651857
+   ],
+   [
+    "Camille",
+    0.03131437585797148
+   ],
+   [
+    "Garen",
+    -1.0333485196548253
+   ],
+   [
+    "Malphite",
+    -1.9119872821588502
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

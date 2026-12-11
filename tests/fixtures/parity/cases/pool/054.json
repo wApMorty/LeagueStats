@@ -1,0 +1,63 @@
+{
+ "input": {
+  "excluded": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "generate",
+  "pool": [
+   "Vex",
+   "Ahri",
+   "Lux",
+   "Lissandra",
+   "Malzahar"
+  ],
+  "scrapes": 1,
+  "size": 3
+ },
+ "output": {
+  "blind": [
+   [
+    "Ekko",
+    0.6879262261490326
+   ],
+   [
+    "Annie",
+    0.21215382498843227
+   ],
+   [
+    "Vex",
+    -0.2894819578527825
+   ]
+  ],
+  "candidates": 35,
+  "champions": [
+   "Ekko",
+   "Annie",
+   "Vex"
+  ],
+  "counter_share": [
+   [
+    "Ekko",
+    0.5492352499273172
+   ],
+   [
+    "Annie",
+    0.22235955790629486
+   ],
+   [
+    "Vex",
+    0.22840519216638808
+   ]
+  ],
+  "lane": "middle",
+  "per_scrape": [
+   1.8433202961050434
+  ],
+  "score": 1.8433202961050434
+ },
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

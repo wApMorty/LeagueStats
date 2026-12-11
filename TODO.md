@@ -157,7 +157,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 331 | Socle : modules, constantes, `MatchupMatrix`, `derived_values`, `stats.rs` ; sondes `mt_random` | 3 | — | ✅ 22 cas `mt_random` (pool et ensemble de `sample`) |
 | 332 | Cœur : agrégation, shrink, scoring, `champion_scores`, calibration ; sondes `shrink`, `champion_scores` | 5 | 331 | ✅ 415 cas (`shrink` 18, `champion_scores` 173, `scoring` 220, `calibration` 4) |
 | 333 | Évaluation : maîtrise, `GameEvaluator`, stratégies, exposition, anticipation ; sondes `game_eval`, `mastery`, `strategy` | 5 | 332 | ✅ 515 cas (`game_eval` 200, `mastery` 21, `strategy` 228, `exposure` 66) |
-| 334 | Pools et ordre : blindabilité, ordre de pick, pools, trios, bans, recommandations, tier list, équipe, lane restante ; sondes | 5 | 333 | ⬜ |
+| 334 | Pools et ordre : blindabilité, ordre de pick, pools, trios, bans, recommandations, tier list, équipe, lane restante ; sondes | 5 | 333 | ✅ 223 cas (`blindability` 1, `pick_order` 21, `pool` 80, `bans` 34, `recommend` 87) |
 | 335 | `winprob` inférence : état, `WinModel`, forme, impact, draft, live, pending ; sondes `winprob_state`, `winprob_infer`, `form`, `impact` | 5 | 330, 331 | ⬜ |
 | 336 | Crawl : migrations `migrations_crawl`, `CrawlDb`, dépôt, fonctions pures de `crawl.py`, import à blanc ; `lane_indices` et sa sonde | 5 | 330, 335 | ⬜ |
 | 337 | Entraînement : `fit`, `train`, `report`, binaire `ls-train` ; sonde `winprob_fit` | 3 | 335, 336 | ⬜ |

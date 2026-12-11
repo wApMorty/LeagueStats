@@ -1,0 +1,155 @@
+{
+ "input": {
+  "matchups": {
+   "bottom": {
+    "bottom": 1.3269971607954387,
+    "jungle": 1.1301702539626277,
+    "middle": 0.9664449764636327,
+    "support": 1.466323755230715,
+    "top": 0.9388041267770941
+   },
+   "jungle": {
+    "bottom": 1.0385476389854496,
+    "jungle": 1.4521344301547108,
+    "middle": 1.196852318638888,
+    "support": 1.2555441064238124,
+    "top": 1.0443144666195492
+   },
+   "middle": {
+    "bottom": 0.97433030308821,
+    "jungle": 1.3009559946258498,
+    "middle": 1.897603433900838,
+    "support": 1.0598139593476286,
+    "top": 1.0612087411135942
+   },
+   "support": {
+    "bottom": 1.3603564016514096,
+    "jungle": 1.2826166566065629,
+    "middle": 1.0301393313455307,
+    "support": 1.5238835877408616,
+    "top": 0.8195701111711254
+   },
+   "top": {
+    "bottom": 0.9153083752786897,
+    "jungle": 1.1077671813938248,
+    "middle": 0.9927129807183535,
+    "support": 0.9477160984712066,
+    "top": 2.103962674302681
+   }
+  },
+  "part": "line",
+  "set": "matchups seuls",
+  "synergies": {}
+ },
+ "output": {
+  "line": [
+   [
+    1,
+    "blue",
+    "bottom"
+   ],
+   [
+    2,
+    "red",
+    "bottom"
+   ],
+   [
+    3,
+    "red",
+    "support"
+   ],
+   [
+    4,
+    "blue",
+    "jungle"
+   ],
+   [
+    5,
+    "blue",
+    "support"
+   ],
+   [
+    6,
+    "red",
+    "jungle"
+   ],
+   [
+    7,
+    "red",
+    "middle"
+   ],
+   [
+    8,
+    "blue",
+    "top"
+   ],
+   [
+    9,
+    "blue",
+    "middle"
+   ],
+   [
+    10,
+    "red",
+    "top"
+   ]
+  ],
+  "meta": "[[\"blue\", \"bottom\"], [\"red\", \"bottom\"], [\"red\", \"support\"], [\"blue\", \"jungle\"], [\"blue\", \"support\"], [\"red\", \"jungle\"], [\"red\", \"middle\"], [\"blue\", \"top\"], [\"blue\", \"middle\"], [\"red\", \"top\"]]",
+  "roundtrip": [
+   [
+    1,
+    "blue",
+    "bottom"
+   ],
+   [
+    2,
+    "red",
+    "bottom"
+   ],
+   [
+    3,
+    "red",
+    "support"
+   ],
+   [
+    4,
+    "blue",
+    "jungle"
+   ],
+   [
+    5,
+    "blue",
+    "support"
+   ],
+   [
+    6,
+    "red",
+    "jungle"
+   ],
+   [
+    7,
+    "red",
+    "middle"
+   ],
+   [
+    8,
+    "blue",
+    "top"
+   ],
+   [
+    9,
+    "blue",
+    "middle"
+   ],
+   [
+    10,
+    "red",
+    "top"
+   ]
+  ]
+ },
+ "probe": "pick_order",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

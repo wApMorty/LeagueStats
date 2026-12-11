@@ -1,0 +1,17 @@
+{
+ "input": {
+  "part": "dominant",
+  "pool": [
+   "Sejuani",
+   "Ivern",
+   "JarvanIV",
+   "Diana",
+   "Rammus"
+  ]
+ },
+ "output": "jungle",
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

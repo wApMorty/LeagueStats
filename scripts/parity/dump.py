@@ -64,11 +64,30 @@ Sondes :
   `pools.json` (noms ramenés à ceux de la base) et sa lane dominante. Les tris du Python départagent
   déjà les égalités par nom sans casse : aucun tri secondaire n'est ajouté ici.
 
+- `blindability` (tâche 334) : `compute_blindability` sur `parity.db` (matrices des postes et tirages).
+- `pick_order` : `pick_order`, `to_meta`, `from_meta` sur les matrices de `parity.db`, des matrices
+  dégénérées ou tirées au sort, et des valeurs `db_meta` valides ou non.
+- `pool` : pour chaque pool de `pools.json` (noms ramenés à ceux de la base) et sa lane dominante :
+  `dominant_lane` (`part: dominant`), `PoolEvaluator` (`evaluator` : valeurs, `counter_value` avec et
+  sans plancher, `coverage`), `PoolScorer` (`scorer` : blind, `pool_score`, `swap_cards`) et
+  `generate_pool` (`generate`). Les K de `db_meta` sont passés dans l'entrée.
+- `bans` : `BanRecommender._rank_threats` par pool (tri secondaire par nom sur les égalités exactes,
+  décision 5 du plan), avec et sans exclusions.
+- `recommend` : `tier_list` (`generate_tier_list` par poste et type d'analyse), `recommendations`,
+  `trios` (holistique, blind + duo, duo d'un champion fixé), `trio_error` (messages des `ValueError`),
+  `tactics` et `team`. Les fonctions qui impriment (`TrioTacticsReporter.analyze`,
+  `TeamAnalyzer.analyze_teams`) n'ont pas de sortie : la sonde refait leur calcul avec les accesseurs
+  de la base et vérifie qu'il retombe sur ce que la fonction imprime (sortie capturée). La section
+  « WEAK AGAINST » de `analyze` ne s'imprime jamais (bug Python figé, voir `trio_tactics.py`) :
+  elle n'a pas de cas ici, le Rust la corrige et la teste dans `tests/pools.rs`.
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
 """
 
+import contextlib
+import io
 import json
 import math
 import random
@@ -80,15 +99,26 @@ from types import SimpleNamespace
 from typing import Any
 
 from src.analysis import (
+    blindability,
     calibration,
     champion_scores,
     exposure,
     game_eval,
     mastery,
+    pick_order,
+    pool_generator,
+    pool_swipe,
     pool_value,
+    recommendations,
     scoring,
     shrink,
+    team_analysis,
+    tier_list,
+    trio_counterpick,
+    trio_holistic,
+    trio_tactics,
 )
+from src.analysis.ban_recommendations import BanRecommender
 from src.analysis import strategy as strategy_module
 from src.champion_name_normalization import (
     denormalize_champion_name_from_url,
@@ -1071,6 +1101,541 @@ def _exposure_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
         }
 
 
+def _silently(function: Callable[..., Any], *args: Any, **kwargs: Any) -> tuple[Any, list[str]]:
+    """Appelle `function` en capturant ce qu'elle imprime ; rend `(résultat, lignes imprimées)`."""
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        result = function(*args, **kwargs)
+    return result, buffer.getvalue().splitlines()
+
+
+def _named_pools(db: Database) -> list[tuple[list[str], str | None]]:
+    """Pools de `pools.json` (noms de la base) avec leur lane dominante ; sans lane : écarté."""
+    canonical = {name.lower(): name for name in db.get_all_champion_names().values()}
+    pools = json.loads((PARITY_DB.parent / "pools.json").read_text(encoding="utf-8"))
+    named = []
+    for pool in pools:
+        pool = [canonical[name.lower()] for name in pool]
+        lane = pool_value.dominant_lane(db, pool)
+        if lane is not None:
+            named.append((pool, lane))
+    return named
+
+
+def _pool_cases(db: Database) -> list[tuple[list[str], str | None]]:
+    """Les pools et leur lane, plus le premier pool sans lane (toutes lanes agrégées)."""
+    named = _named_pools(db)
+    return [*named, (named[0][0], None)]
+
+
+def _role_matrix(matrix: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
+    """Copie d'une matrice de postes, pour la sérialiser telle quelle."""
+    return {lane: dict(row) for lane, row in matrix.items()}
+
+
+def _blindability_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `blindability` : matrices des postes et tirages de `parity.db`."""
+    result = blindability.compute_blindability(conn)
+    yield {}, {
+        "matchups": _role_matrix(result["matchups"]),
+        "synergies": _role_matrix(result["synergies"]),
+        "draws": {lane: dict(draws) for lane, draws in result["draws"].items()},
+    }
+
+
+def _pick_line(line: list[pick_order.Pick]) -> list[list[Any]]:
+    """Une ligne de picks en `[rang, camp, poste]`."""
+    return [[pick.slot, pick.side, pick.lane] for pick in line]
+
+
+PICK_ORDER_META_VALUES: list[str | None] = [
+    None,
+    "",
+    "pas du json",
+    "null",
+    "[]",
+    '{"blue": "top"}',
+    '[["blue", "top"]]',
+    json.dumps([["blue", "top"], ["red", "jungle"]] * 4 + [["blue", "support"]]),
+    json.dumps([["blue", "top"], ["red", "jungle"]] * 5),
+    json.dumps([["green", "top"]] + [["red", "jungle"]] * 9),
+    json.dumps([["blue", "toplane"]] + [["red", "jungle"]] * 9),
+    json.dumps([["blue", "top", "mid"]] + [["red", "jungle"]] * 9),
+    json.dumps(["blue"] + [["red", "jungle"]] * 9),
+    json.dumps([[1, 2]] + [["red", "jungle"]] * 9),
+]
+
+
+def _pick_order_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `pick_order` : ligne principale, sérialisation et relecture."""
+    real = blindability.compute_blindability(conn)
+    rng = random.Random(5)
+    random_matrices = [
+        {lane: {other: round(rng.uniform(0, 3), 4) for other in LANES} for lane in LANES}
+        for _ in range(4)
+    ]
+    cases = [
+        ("parity.db", _role_matrix(real["matchups"]), _role_matrix(real["synergies"])),
+        ("matchups seuls", _role_matrix(real["matchups"]), {}),
+        ("matchups vides", {}, _role_matrix(real["synergies"])),
+        ("égalité", {"top": {"jungle": 0.0}}, {}),
+        ("une case", {"support": {"top": 1.5}}, {"top": {"support": 0.5}}),
+        ("tirée 1", random_matrices[0], random_matrices[1]),
+        ("tirée 2", random_matrices[2], random_matrices[3]),
+    ]
+    for label, matchups, synergies in cases:
+        line = pick_order.pick_order(matchups, synergies)
+        meta = pick_order.to_meta(line)
+        yield {"part": "line", "set": label, "matchups": matchups, "synergies": synergies}, {
+            "line": _pick_line(line),
+            "meta": meta,
+            "roundtrip": _pick_line(pick_order.from_meta(meta)),
+        }
+    for value in PICK_ORDER_META_VALUES:
+        yield {"part": "from_meta", "value": value}, _pick_line(pick_order.from_meta(value))
+
+
+POOL_GENERATE_SIZE = 3
+
+
+def _pool_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `pool` : lane dominante, valeurs, blind, échanges et générateur de pool."""
+    db = _memory_database(conn)
+    ks = _evaluator(db)[1]
+    draws = blindability.draw_shifts(conn)
+    for pool, lane in _named_pools(db):
+        yield {"part": "dominant", "pool": pool}, lane
+    for index, (pool, lane) in enumerate(_pool_cases(db)):
+        evaluator = pool_value.PoolEvaluator(db, lane)
+        head = pool[:5]
+        single = {name: evaluator.counter_value([name], floor=0.0) for name in pool}
+        yield {"part": "evaluator", **ks, "pool": pool, "lane": lane}, {
+            "enemies": evaluator.enemies,
+            "popularity": evaluator.popularity,
+            "strength": {name: evaluator.strength.get(name.lower(), 0.0) for name in pool},
+            "values": {name: evaluator.values(name) for name in head},
+            "measured": {
+                name: sum(evaluator.measured(name, enemy) for enemy in evaluator.enemies)
+                for name in pool
+            },
+            "counter_value": evaluator.counter_value(pool),
+            "counter_value_floor": evaluator.counter_value(pool, floor=0.0),
+            "counter_value_one": evaluator.counter_value(pool[:1]),
+            "single_floor": single,
+            # `sum()` d'une liste vide rend l'entier 0 : ramené à un flottant.
+            "coverage": float(evaluator.coverage(pool)),
+            "coverage_one": float(evaluator.coverage(pool[:1])),
+        }
+        scorer = pool_swipe.PoolScorer(evaluator, draws.get(lane, {}))
+        enemies = evaluator.enemies
+        for passed, excluded in (([], []), (enemies[:2], enemies[2:3])):
+            cards = pool_swipe.swap_cards(scorer, pool, passed, excluded)
+            yield {
+                "part": "scorer",
+                **ks,
+                "pool": pool,
+                "lane": lane,
+                "passed": passed,
+                "excluded": excluded,
+            }, {
+                "blind": {name: scorer.blind(name) for name in pool},
+                "values": {name: scorer.values(name) for name in head[:2]},
+                "counter_value": scorer.counter_value(pool),
+                "pool_score": pool_swipe.pool_score(scorer, pool),
+                "pool_score_three": pool_swipe.pool_score(scorer, pool[:3]),
+                "pool_score_one": pool_swipe.pool_score(scorer, pool[:1]),
+                "pool_score_empty": pool_swipe.pool_score(scorer, []),
+                "cards": [
+                    {
+                        "incoming": card.incoming,
+                        "outgoing": card.outgoing,
+                        "gain": card.gain,
+                        "counter_gain": card.counter_gain,
+                        "blind_gain": card.blind_gain,
+                        "below_noise": card.below_noise,
+                        "wins": [list(duel) for duel in card.wins],
+                        "losses": [list(duel) for duel in card.losses],
+                    }
+                    for card in cards
+                ],
+            }
+        scrapes, excluded = (2, pool[:1]) if index == 0 else (1, [])
+        generated = pool_generator.generate_pool([scorer] * scrapes, POOL_GENERATE_SIZE, excluded)
+        yield {
+            "part": "generate",
+            **ks,
+            "lane": lane,
+            "pool": pool,
+            "size": POOL_GENERATE_SIZE,
+            "scrapes": scrapes,
+            "excluded": excluded,
+        }, (
+            None
+            if generated is None
+            else {
+                "lane": generated.lane,
+                "champions": list(generated.champions),
+                "score": generated.score,
+                "per_scrape": list(generated.per_scrape),
+                "blind": [list(item) for item in generated.blind],
+                "counter_share": [list(item) for item in generated.counter_share],
+                "candidates": generated.candidates,
+            }
+        )
+    yield {
+        "part": "generate",
+        **ks,
+        "lane": "top",
+        "pool": [],
+        "size": 0,
+        "scrapes": 1,
+        "excluded": [],
+    }, (None)
+
+
+def _bans_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `bans` : toutes les menaces d'un pool, avec et sans exclusions."""
+    db = _memory_database(conn)
+    ks = _evaluator(db)[1]
+    recommender = BanRecommender(db)
+    cases = [*_pool_cases(db), ([], "top")]
+    for pool, lane in cases:
+        enemies = pool_value.PoolEvaluator(db, lane).enemies
+        for exclude in ([], enemies[:2]):
+            threats = recommender._rank_threats(pool, lane, exclude)
+            # Égalité exacte de menace : nom sans casse (décision 5), pas l'ordre de la base.
+            threats = sorted(threats, key=lambda row: (-row[1], row[0].casefold()))
+            yield {"pool": pool, "lane": lane, "exclude": exclude, **ks}, [
+                list(threat) for threat in threats
+            ]
+
+
+def _tactics_expected(
+    db: Database, trio: list[str], lane: str | None
+) -> tuple[dict[str, Any], list[str], list[list[str]]]:
+    """Refait le calcul de `TrioTacticsReporter.analyze` (qui n'imprime que).
+
+    Returns:
+        La sortie attendue, les lignes `STRONG AGAINST` imprimées par champion (sans les noms,
+        départagés autrement sur égalité) et la ligne de couverture.
+    """
+    champions = []
+    printed = []
+    for champion in trio:
+        matchups = db.get_champion_matchups_by_name(champion, lane=lane)
+        valid = [(m.enemy_name, m.delta2) for m in matchups if m.games >= 200]
+        valid.sort(key=lambda row: (-row[1], row[0].casefold()))
+        if not valid:
+            continue
+        champions.append({"champion": champion, "strong": [list(row) for row in valid[:5]]})
+        printed.append([f"({delta2:+.2f} delta2)" for _, delta2 in valid[:5]])
+    all_champions = [name for _, name in sorted(db.get_all_champion_names().items())]
+    covered, uncovered = {}, []
+    for enemy in all_champions:
+        best_counter, best_delta2 = None, -float("inf")
+        for ours in trio:
+            for matchup in db.get_champion_matchups_by_name(ours, lane=lane):
+                if matchup.enemy_name.lower() == enemy.lower():
+                    if matchup.delta2 > best_delta2:
+                        best_delta2, best_counter = matchup.delta2, ours
+                    break
+        if best_counter:
+            covered[enemy] = (best_counter, best_delta2)
+        else:
+            uncovered.append(enemy)
+    percent = len(covered) / len(all_champions) * 100
+    buckets = [d for _, d in covered.values()]
+    struggling = [(e, c, d) for e, (c, d) in covered.items() if d < 0]
+    excellent = sum(d >= 2.0 for d in buckets)
+    expected = {
+        "strong": champions,
+        "coverage": {
+            "total": len(all_champions),
+            "covered": len(covered),
+            "percent": percent,
+            "excellent": excellent,
+            "good": sum(1.0 <= d < 2.0 for d in buckets),
+            "decent": sum(0 <= d < 1.0 for d in buckets),
+            "struggling": len(struggling),
+            "difficult": [list(row) for row in sorted(struggling, key=lambda x: x[2])[:3]],
+            "uncovered": uncovered,
+            "level": (
+                "excellent"
+                if percent >= 85
+                else "good" if percent >= 70 else "decent" if percent >= 50 else "gaps"
+            ),
+            "aggressive": excellent > len(struggling),
+        },
+    }
+    covered_line = f"  - Covered: {len(covered)}/{len(all_champions)} champions ({percent:.1f}%)"
+    return expected, printed, [covered_line]
+
+
+def _check_tactics_printout(lines: list[str], printed: list[list[str]], covered: str) -> None:
+    """Vérifie que `analyze` a imprimé les mêmes deltas et la même couverture que le calcul refait."""
+    sections = []
+    current: list[str] | None = None
+    for line in lines:
+        if line.strip() == "STRONG AGAINST:":
+            current = []
+            sections.append(current)
+        elif current is not None and line.startswith("    - "):
+            current.append(line.rsplit(" ", 2)[-2] + " " + line.rsplit(" ", 1)[-1])
+        else:
+            current = None
+    if sections != printed or covered not in lines:
+        raise SystemExit(
+            f"[ERREUR] tactics : le calcul refait diverge de la sortie imprimée\n{lines}"
+        )
+
+
+def _trio_validators(db: Database, lane: str | None):
+    """`validate_pool` et `validate_champion` des sondes : un champion est viable s'il a des matchups."""
+
+    def stats(champion: str) -> dict[str, Any]:
+        matchups = db.get_champion_matchups_by_name(champion, lane=lane)
+        return {
+            "has_data": bool(matchups),
+            "matchups": len(matchups),
+            "total_games": sum(m.games for m in matchups),
+        }
+
+    def validate_pool(pool: list[str]) -> tuple[list[str], dict[str, Any]]:
+        report = {champion: stats(champion) for champion in pool}
+        return [c for c in pool if report[c]["has_data"]], report
+
+    def validate_champion(champion: str) -> tuple[bool, int, int, float]:
+        found = stats(champion)
+        return found["has_data"], found["matchups"], found["total_games"], 0.0
+
+    return validate_pool, validate_champion
+
+
+def _error_of(function: Callable[[], Any]) -> dict[str, str]:
+    """`{"error": message}` de la `ValueError` levée par `function`."""
+    try:
+        _silently(function)
+    except ValueError as error:
+        return {"error": str(error)}
+    raise SystemExit("[ERREUR] trio_error : aucune erreur levée")
+
+
+def _recommend_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `recommend` : tier list, recommandations, trios, tactique et comparaison d'équipes."""
+    db = _memory_database(conn)
+    ks = _evaluator(db)[1]
+    scorer = scoring.ChampionScorer(db)
+    names = db.get_all_champion_names()
+    all_names = sorted(names.values())
+    rng = random.Random(0)
+
+    # Tier lists : pool tiré parmi les champions du poste, plus un nom inconnu et un doublon.
+    for lane in (None, *LANES):
+        lane_champions = [row[0] for row in db.get_all_champion_scores(lane or "all")]
+        pool = [*rng.sample(lane_champions, min(25, len(lane_champions))), "Inconnu"]
+        pool.append(pool[0])
+        for analysis in ("blind_pick", "counter_pick"):
+            result = tier_list.TierListGenerator(db, scorer).generate_tier_list(
+                pool, analysis, lane
+            )
+            yield {
+                "part": "tier_list",
+                **ks,
+                "lane": lane,
+                "analysis": analysis,
+                "pool": pool,
+                "lane_champions": lane_champions,
+            }, result
+    yield {
+        "part": "tier_list",
+        **ks,
+        "lane": None,
+        "analysis": "inconnu",
+        "pool": [],
+        "lane_champions": [row[0] for row in db.get_all_champion_scores("all")],
+    }, (
+        _error_of(
+            lambda: tier_list.TierListGenerator(db, scorer).generate_tier_list([], "inconnu", None)
+        )
+    )
+
+    # Recommandations d'un pool contre des équipes tirées au sort.
+    minimum = analysis_config.MIN_GAMES_COMPETITIVE
+    for index, (pool, lane) in enumerate(_named_pools(db)):
+        enemy_team = rng.sample(all_names, rng.randrange(5))
+        ally_team = rng.sample(all_names, rng.randrange(3))
+        banned = rng.sample(all_names, 2)
+        if index % 2:
+            banned.append(pool[0])
+        scorer._lane_restante_enabled = index % 2 == 0
+        engine = recommendations.RecommendationEngine(db, scorer)
+        scores, _ = _silently(
+            engine.calculate_and_display_recommendations,
+            enemy_team,
+            ally_team,
+            5,
+            champion_pool=pool,
+            banned_champions=banned,
+            lane=lane,
+        )
+        skipped = sum(
+            1
+            for champion in pool
+            if champion not in (*enemy_team, *ally_team, *banned)
+            and sum(m.games for m in db.get_champion_matchups_by_name(champion, lane=lane))
+            < minimum
+        )
+        yield {
+            "part": "recommendations",
+            "pool": pool,
+            "lane": lane,
+            "enemy_team": enemy_team,
+            "ally_team": ally_team,
+            "banned": banned,
+            "gate": scorer._lane_restante_enabled,
+        }, {"scores": [list(row) for row in scores], "skipped": skipped}
+
+    # Trios, tactique : par pool de trois champions ou plus.
+    tactics = trio_tactics.TrioTacticsReporter(db)
+    for pool, lane in _pool_cases(db):
+        if len(pool) < 3:
+            continue
+        validate_pool, validate_champion = _trio_validators(db, lane)
+        case = {"pool": pool, "lane": lane, **ks}
+        holistic, _ = _silently(
+            trio_holistic.HolisticTrioFinder(db).find, pool, 5, validate_pool, lane
+        )
+        finder = trio_counterpick.CounterpickTrioFinder(
+            db, SimpleNamespace(analyze=lambda *a, **k: None)
+        )
+        classic, _ = _silently(finder.optimal_trio_from_pool, pool, validate_pool, lane)
+        fixed, _ = _silently(
+            finder.optimal_duo_for_champion, pool[0], pool, validate_pool, validate_champion, lane
+        )
+        yield {"part": "trios", **case}, {
+            "holistic": [{**row, "trio": list(row["trio"])} for row in holistic],
+            "classic": {"champions": list(classic[:3]), "total_score": classic[3]},
+            "fixed": {"champions": list(fixed[:3]), "total_score": fixed[3]},
+        }
+        trio = list(classic[:3])
+        expected, printed, covered = _tactics_expected(db, trio, lane)
+        _, lines = _silently(tactics.analyze, tuple(trio), lane=lane)
+        _check_tactics_printout(lines, printed, covered[0])
+        yield {"part": "tactics", "trio": trio, "lane": lane}, expected
+
+    pool = _named_pools(db)[0][0]
+    lane = _named_pools(db)[0][1]
+    validate_pool, validate_champion = _trio_validators(db, lane)
+
+    def keep(count: int | None):
+        empty = {"total_games": 0, "has_data": False, "matchups": 0}
+        return lambda p: (p[:count], {c: empty for c in p})
+
+    finder = trio_counterpick.CounterpickTrioFinder(
+        db, SimpleNamespace(analyze=lambda *a, **k: None)
+    )
+    errors = {
+        ("holistic", 2, None, True): lambda: trio_holistic.HolisticTrioFinder(db).find(pool[:2]),
+        ("holistic", 4, 2, True): lambda: trio_holistic.HolisticTrioFinder(db).find(
+            pool[:4], 5, keep(2), lane
+        ),
+        ("classic", 2, None, True): lambda: finder.optimal_trio_from_pool(pool[:2], keep(3), lane),
+        ("classic", 4, 2, True): lambda: finder.optimal_trio_from_pool(pool[:4], keep(2), lane),
+        ("duo", 4, 3, False): lambda: finder.optimal_duo_for_champion(
+            pool[0], pool[:4], keep(3), lambda c: (False, 0, 0, 0.0), lane
+        ),
+        ("duo", 2, 3, True): lambda: finder.optimal_duo_for_champion(
+            pool[0], pool[:2], keep(3), lambda c: (True, 1, 1, 0.0), lane
+        ),
+        ("duo", 4, 1, True): lambda: finder.optimal_duo_for_champion(
+            pool[0], pool[:4], keep(1), lambda c: (True, 1, 1, 0.0), lane
+        ),
+    }
+    for (kind, size, keeping, fixed_has_data), call in errors.items():
+        yield {
+            "part": "trio_error",
+            **ks,
+            "kind": kind,
+            "pool": pool[:size],
+            "lane": lane,
+            "keep": keeping,
+            "fixed_has_data": fixed_has_data,
+        }, _error_of(call)
+
+    # Comparaison de deux équipes complètes, tirées des prédictions.
+    predictions = [
+        row
+        for row in conn.execute(
+            "SELECT ally_champions, enemy_champions FROM predictions ORDER BY rowid"
+        )
+        if row[0] and row[1]
+    ]
+    analyzer = team_analysis.TeamAnalyzer(db, scorer)
+    for index in range(TEAM_CASES):
+        ally_csv, enemy_csv = predictions[rng.randrange(len(predictions))]
+        team1 = [names[int(c)] for c in ally_csv.split(",") if c]
+        team2 = [names[int(c)] for c in enemy_csv.split(",") if c]
+        scorer._lane_restante_enabled = index % 2 == 0
+        yield {
+            "part": "team",
+            "team1": team1,
+            "team2": team2,
+            "gate": scorer._lane_restante_enabled,
+        }, _team_expected(db, scorer, analyzer, team1, team2)
+
+
+TEAM_CASES = 20
+
+
+def _team_expected(
+    db: Database,
+    scorer: scoring.ChampionScorer,
+    analyzer: team_analysis.TeamAnalyzer,
+    team1: list[str],
+    team2: list[str],
+) -> dict[str, Any]:
+    """Refait le calcul de `TeamAnalyzer.analyze_teams` (qui n'imprime que) et le vérifie."""
+    scores = [
+        [
+            (
+                c,
+                scorer.score_against_team(
+                    db.get_champion_matchups_by_name(c), other, champion_name=c
+                ),
+            )
+            for c in team
+        ]
+        for team, other in ((team1, team2), (team2, team1))
+    ]
+    stats = [scorer.calculate_team_winrate([50.0 + a for _, a in side]) for side in scores]
+    total = stats[0]["team_winrate"] + stats[1]["team_winrate"]
+    normalized = [s["team_winrate"] / total * 100.0 if total > 0 else 50.0 for s in stats]
+    diff = normalized[0] - normalized[1]
+    level = (
+        "strong"
+        if abs(diff) >= 10
+        else "moderate" if abs(diff) >= 5 else "small" if abs(diff) >= 2 else "very_close"
+    )
+    _, lines = _silently(analyzer.analyze_teams, team1, team2)
+    expected_lines = [
+        f"{c:<15} | {a:+5.2f}% advantage ({50.0 + a:.1f}% winrate)"
+        for side in scores
+        for c, a in side
+    ] + [
+        f"Team 1 vs Team 2: {normalized[0]:.1f}% vs {normalized[1]:.1f}%",
+        f"Expected advantage: {diff:+.1f}% for Team 1",
+    ]
+    if any(line not in lines for line in expected_lines):
+        raise SystemExit(f"[ERREUR] team : le calcul refait diverge de la sortie imprimée\n{lines}")
+    return {
+        "advantages": [[[c, a] for c, a in side] for side in scores],
+        "raw": [s["team_winrate"] for s in stats],
+        "normalized": normalized,
+        "diff": diff,
+        "confidence": level,
+    }
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -1087,6 +1652,11 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "mastery": _mastery_probe,
     "strategy": _strategy_probe,
     "exposure": _exposure_probe,
+    "blindability": _blindability_probe,
+    "pick_order": _pick_order_probe,
+    "pool": _pool_probe,
+    "bans": _bans_probe,
+    "recommend": _recommend_probe,
 }
 
 

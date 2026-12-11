@@ -1,0 +1,129 @@
+{
+ "input": {
+  "lane": "bottom",
+  "part": "tactics",
+  "trio": [
+   "Sivir",
+   "Jhin",
+   "Tristana"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": false,
+   "covered": 168,
+   "decent": 61,
+   "difficult": [
+    [
+     "Taric",
+     "Tristana",
+     -2.31
+    ],
+    [
+     "Katarina",
+     "Sivir",
+     -1.81
+    ],
+    [
+     "Braum",
+     "Sivir",
+     -1.59
+    ]
+   ],
+   "excellent": 26,
+   "good": 50,
+   "level": "excellent",
+   "percent": 97.10982658959537,
+   "struggling": 31,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing",
+    "Quinn",
+    "Velkoz",
+    "Ivern",
+    "Hwei"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Sivir",
+    "strong": [
+     [
+      "Rammus",
+      5.77
+     ],
+     [
+      "Briar",
+      3.9399999999999995
+     ],
+     [
+      "Leona",
+      3.93
+     ],
+     [
+      "Heimerdinger",
+      3.68
+     ],
+     [
+      "Vex",
+      3.6400000000000006
+     ]
+    ]
+   },
+   {
+    "champion": "Jhin",
+    "strong": [
+     [
+      "Brand",
+      3.17
+     ],
+     [
+      "Lux",
+      3.07
+     ],
+     [
+      "Rammus",
+      2.38
+     ],
+     [
+      "Nasus",
+      2.29
+     ],
+     [
+      "Seraphine",
+      2.18
+     ]
+    ]
+   },
+   {
+    "champion": "Tristana",
+    "strong": [
+     [
+      "Morgana",
+      3.88
+     ],
+     [
+      "Volibear",
+      2.96
+     ],
+     [
+      "Nasus",
+      2.88
+     ],
+     [
+      "Amumu",
+      2.8600000000000003
+     ],
+     [
+      "Briar",
+      2.48
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

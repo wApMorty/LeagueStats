@@ -1,0 +1,56 @@
+{
+ "input": {
+  "ally_team": [
+   "Rell",
+   "Xerath"
+  ],
+  "banned": [
+   "Darius",
+   "Kindred"
+  ],
+  "enemy_team": [
+   "Jhin",
+   "Belveth",
+   "Ambessa"
+  ],
+  "gate": true,
+  "lane": "middle",
+  "part": "recommendations",
+  "pool": [
+   "Ahri",
+   "Vex",
+   "Lissandra",
+   "Viktor",
+   "Leblanc"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Ahri",
+    -0.04473356000792017
+   ],
+   [
+    "Leblanc",
+    -0.4234962165092171
+   ],
+   [
+    "Lissandra",
+    -0.5110578347984673
+   ],
+   [
+    "Viktor",
+    -0.5364667416573654
+   ],
+   [
+    "Vex",
+    -0.5705302222834552
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

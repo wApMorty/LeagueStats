@@ -1,0 +1,48 @@
+{
+ "input": {
+  "ally_team": [],
+  "banned": [
+   "Bard",
+   "Gragas"
+  ],
+  "enemy_team": [
+   "Urgot",
+   "Hecarim",
+   "Zyra"
+  ],
+  "gate": true,
+  "lane": "top",
+  "part": "recommendations",
+  "pool": [
+   "Ambessa",
+   "Yorick",
+   "Riven",
+   "Garen"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Ambessa",
+    2.2581827388179376
+   ],
+   [
+    "Yorick",
+    1.0670742242281817
+   ],
+   [
+    "Garen",
+    -0.8933158135802088
+   ],
+   [
+    "Riven",
+    -1.6085023741992444
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

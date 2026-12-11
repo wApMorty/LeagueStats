@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "trios",
+  "pool": [
+   "Ambessa",
+   "Yorick",
+   "Olaf",
+   "Kennen",
+   "Riven"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Kennen",
+    "Olaf",
+    "Riven"
+   ],
+   "total_score": 0.929193189126806
+  },
+  "fixed": {
+   "champions": [
+    "Ambessa",
+    "Olaf",
+    "Kennen"
+   ],
+   "total_score": 0.7974234546371436
+  },
+  "holistic": [
+   {
+    "blind_strength": 0.20001250567145235,
+    "coverage": 0.9349321532427316,
+    "total_score": 0.929193189126806,
+    "trio": [
+     "Kennen",
+     "Olaf",
+     "Riven"
+    ]
+   },
+   {
+    "blind_strength": 0.20001250567145235,
+    "coverage": 0.8661896129623423,
+    "total_score": 0.8296352720191329,
+    "trio": [
+     "Kennen",
+     "Yorick",
+     "Olaf"
+    ]
+   },
+   {
+    "blind_strength": 0.20001250567145235,
+    "coverage": 0.8661896129623423,
+    "total_score": 0.7974234546371436,
+    "trio": [
+     "Kennen",
+     "Ambessa",
+     "Olaf"
+    ]
+   },
+   {
+    "blind_strength": 0.20001250567145235,
+    "coverage": 0.7906256934326447,
+    "total_score": 0.7247159772369622,
+    "trio": [
+     "Kennen",
+     "Yorick",
+     "Riven"
+    ]
+   },
+   {
+    "blind_strength": 0.20001250567145235,
+    "coverage": 0.7906256934326447,
+    "total_score": 0.6515406312560241,
+    "trio": [
+     "Kennen",
+     "Ambessa",
+     "Riven"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

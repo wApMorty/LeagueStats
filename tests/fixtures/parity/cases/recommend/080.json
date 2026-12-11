@@ -1,0 +1,82 @@
+{
+ "input": {
+  "gate": false,
+  "part": "team",
+  "team1": [
+   "Soraka",
+   "Malphite",
+   "Yone",
+   "Corki",
+   "Garen"
+  ],
+  "team2": [
+   "Karthus",
+   "Ezreal",
+   "MissFortune",
+   "Nautilus",
+   "Shen"
+  ]
+ },
+ "output": {
+  "advantages": [
+   [
+    [
+     "Soraka",
+     1.7789978937743922
+    ],
+    [
+     "Malphite",
+     -0.5135582541406891
+    ],
+    [
+     "Yone",
+     0.4615859700788816
+    ],
+    [
+     "Corki",
+     -0.1104748108173903
+    ],
+    [
+     "Garen",
+     0.4603128410087254
+    ]
+   ],
+   [
+    [
+     "Karthus",
+     -1.3977991145742108
+    ],
+    [
+     "Ezreal",
+     0.208060445179592
+    ],
+    [
+     "MissFortune",
+     -1.4879932909029892
+    ],
+    [
+     "Nautilus",
+     0.2614534448994843
+    ],
+    [
+     "Shen",
+     0.6535728727432688
+    ]
+   ]
+  ],
+  "confidence": "small",
+  "diff": 3.8256449431907313,
+  "normalized": [
+   51.91282247159536,
+   48.08717752840463
+  ],
+  "raw": [
+   52.07567002819988,
+   48.23802425550741
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

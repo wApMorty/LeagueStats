@@ -1,0 +1,51 @@
+{
+ "input": {
+  "ally_team": [
+   "Ekko"
+  ],
+  "banned": [
+   "Aphelios",
+   "Volibear"
+  ],
+  "enemy_team": [],
+  "gate": true,
+  "lane": "top",
+  "part": "recommendations",
+  "pool": [
+   "Ambessa",
+   "Yorick",
+   "Olaf",
+   "Kennen",
+   "Riven"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Kennen",
+    0.03676816480479017
+   ],
+   [
+    "Riven",
+    -0.03398976567136058
+   ],
+   [
+    "Ambessa",
+    -0.05478067201358239
+   ],
+   [
+    "Olaf",
+    -0.056526745808876955
+   ],
+   [
+    "Yorick",
+    -0.08058533811742263
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

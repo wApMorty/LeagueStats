@@ -1,0 +1,17 @@
+{
+ "input": {
+  "part": "dominant",
+  "pool": [
+   "Zac",
+   "MonkeyKing",
+   "Zyra",
+   "Lillia",
+   "Sejuani"
+  ]
+ },
+ "output": "jungle",
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

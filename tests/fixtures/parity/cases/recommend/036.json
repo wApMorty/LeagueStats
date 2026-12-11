@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "trios",
+  "pool": [
+   "Ezreal",
+   "Sivir",
+   "Jhin",
+   "Caitlyn",
+   "Tristana"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Sivir",
+    "Jhin",
+    "Tristana"
+   ],
+   "total_score": 1.0608875489039842
+  },
+  "fixed": {
+   "champions": [
+    "Ezreal",
+    "Sivir",
+    "Tristana"
+   ],
+   "total_score": 0.9455581007883159
+  },
+  "holistic": [
+   {
+    "blind_strength": 0.5813233011446357,
+    "coverage": 0.963147315091983,
+    "total_score": 1.0608875489039842,
+    "trio": [
+     "Sivir",
+     "Jhin",
+     "Tristana"
+    ]
+   },
+   {
+    "blind_strength": 0.5813233011446357,
+    "coverage": 0.8848670866291002,
+    "total_score": 0.950656151708413,
+    "trio": [
+     "Sivir",
+     "Caitlyn",
+     "Tristana"
+    ]
+   },
+   {
+    "blind_strength": 0.5813233011446357,
+    "coverage": 0.8848670866291002,
+    "total_score": 0.9455581007883159,
+    "trio": [
+     "Sivir",
+     "Ezreal",
+     "Tristana"
+    ]
+   },
+   {
+    "blind_strength": 0.5813233011446357,
+    "coverage": 0.9141826123297383,
+    "total_score": 0.9252289762592506,
+    "trio": [
+     "Sivir",
+     "Jhin",
+     "Caitlyn"
+    ]
+   },
+   {
+    "blind_strength": 0.5813233011446357,
+    "coverage": 0.9141826123297383,
+    "total_score": 0.9178605635482787,
+    "trio": [
+     "Sivir",
+     "Ezreal",
+     "Jhin"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "input": {
+  "part": "dominant",
+  "pool": [
+   "Ambessa",
+   "Yorick",
+   "Riven",
+   "Garen"
+  ]
+ },
+ "output": "top",
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

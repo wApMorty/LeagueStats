@@ -1,0 +1,131 @@
+{
+ "input": {
+  "lane": "top",
+  "part": "tactics",
+  "trio": [
+   "Malphite",
+   "Shen",
+   "Ornn"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 166,
+   "decent": 46,
+   "difficult": [
+    [
+     "Singed",
+     "Malphite",
+     -2.62
+    ],
+    [
+     "Rumble",
+     "Shen",
+     -1.79
+    ],
+    [
+     "Karma",
+     "Ornn",
+     -1.7
+    ]
+   ],
+   "excellent": 46,
+   "good": 43,
+   "level": "excellent",
+   "percent": 95.95375722543352,
+   "struggling": 31,
+   "total": 173,
+   "uncovered": [
+    "Swain",
+    "MonkeyKing",
+    "Quinn",
+    "Zed",
+    "Ivern",
+    "Aurora",
+    "Nilah"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Malphite",
+    "strong": [
+     [
+      "Vayne",
+      8.33
+     ],
+     [
+      "Tryndamere",
+      4.97
+     ],
+     [
+      "Irelia",
+      4.67
+     ],
+     [
+      "Kayle",
+      4.52
+     ],
+     [
+      "Pantheon",
+      3.64
+     ]
+    ]
+   },
+   {
+    "champion": "Shen",
+    "strong": [
+     [
+      "TahmKench",
+      5.28
+     ],
+     [
+      "Briar",
+      4.31
+     ],
+     [
+      "Karthus",
+      3.4900000000000007
+     ],
+     [
+      "XinZhao",
+      3.3800000000000003
+     ],
+     [
+      "Volibear",
+      3.13
+     ]
+    ]
+   },
+   {
+    "champion": "Ornn",
+    "strong": [
+     [
+      "Chogath",
+      4.57
+     ],
+     [
+      "Annie",
+      4.0
+     ],
+     [
+      "Teemo",
+      3.6
+     ],
+     [
+      "Malphite",
+      3.27
+     ],
+     [
+      "TahmKench",
+      3.26
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

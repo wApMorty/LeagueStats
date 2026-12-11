@@ -1,0 +1,127 @@
+{
+ "input": {
+  "lane": "top",
+  "part": "tactics",
+  "trio": [
+   "Malphite",
+   "Ornn",
+   "Garen"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 170,
+   "decent": 56,
+   "difficult": [
+    [
+     "Rumble",
+     "Ornn",
+     -2.78
+    ],
+    [
+     "Kassadin",
+     "Garen",
+     -1.8300000000000003
+    ],
+    [
+     "Janna",
+     "Ornn",
+     -1.25
+    ]
+   ],
+   "excellent": 46,
+   "good": 41,
+   "level": "excellent",
+   "percent": 98.26589595375722,
+   "struggling": 27,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing",
+    "Quinn",
+    "Ivern"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Malphite",
+    "strong": [
+     [
+      "Vayne",
+      8.33
+     ],
+     [
+      "Tryndamere",
+      4.97
+     ],
+     [
+      "Irelia",
+      4.67
+     ],
+     [
+      "Kayle",
+      4.52
+     ],
+     [
+      "Pantheon",
+      3.64
+     ]
+    ]
+   },
+   {
+    "champion": "Ornn",
+    "strong": [
+     [
+      "Chogath",
+      4.57
+     ],
+     [
+      "Annie",
+      4.0
+     ],
+     [
+      "Teemo",
+      3.6
+     ],
+     [
+      "Malphite",
+      3.27
+     ],
+     [
+      "TahmKench",
+      3.26
+     ]
+    ]
+   },
+   {
+    "champion": "Garen",
+    "strong": [
+     [
+      "Jax",
+      4.32
+     ],
+     [
+      "Neeko",
+      3.39
+     ],
+     [
+      "Amumu",
+      3.37
+     ],
+     [
+      "Nasus",
+      3.29
+     ],
+     [
+      "Samira",
+      3.13
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

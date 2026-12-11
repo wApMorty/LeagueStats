@@ -1,0 +1,82 @@
+{
+ "input": {
+  "gate": true,
+  "part": "team",
+  "team1": [
+   "Talon",
+   "Hwei",
+   "Lulu",
+   "Syndra",
+   "Ambessa"
+  ],
+  "team2": [
+   "MonkeyKing",
+   "Leblanc",
+   "Seraphine",
+   "Malzahar",
+   "Riven"
+  ]
+ },
+ "output": {
+  "advantages": [
+   [
+    [
+     "Talon",
+     1.9504875575467095
+    ],
+    [
+     "Hwei",
+     0.8294846802400113
+    ],
+    [
+     "Lulu",
+     1.0340733695030413
+    ],
+    [
+     "Syndra",
+     -0.1103139603799097
+    ],
+    [
+     "Ambessa",
+     -0.00815627945268127
+    ]
+   ],
+   [
+    [
+     "MonkeyKing",
+     -0.6019434650711863
+    ],
+    [
+     "Leblanc",
+     0.7768013635749305
+    ],
+    [
+     "Seraphine",
+     -0.5066195197122758
+    ],
+    [
+     "Malzahar",
+     -2.9414302710199847
+    ],
+    [
+     "Riven",
+     0.0767807933150455
+    ]
+   ]
+  ],
+  "confidence": "moderate",
+  "diff": 6.846909112040493,
+  "normalized": [
+   53.423454556020246,
+   46.576545443979754
+  ],
+  "raw": [
+   53.688860507140554,
+   46.80793617762269
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

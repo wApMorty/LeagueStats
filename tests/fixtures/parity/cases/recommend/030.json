@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "trios",
+  "pool": [
+   "Nami",
+   "Seraphine",
+   "Karma",
+   "Soraka",
+   "Janna"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Soraka",
+    "Nami",
+    "Seraphine"
+   ],
+   "total_score": 1.3931522760333097
+  },
+  "fixed": {
+   "champions": [
+    "Nami",
+    "Seraphine",
+    "Janna"
+   ],
+   "total_score": 1.4692814705393482
+  },
+  "holistic": [
+   {
+    "blind_strength": 0.7425753118579195,
+    "coverage": 1.0,
+    "total_score": 1.4692814705393482,
+    "trio": [
+     "Nami",
+     "Seraphine",
+     "Janna"
+    ]
+   },
+   {
+    "blind_strength": 0.8336117497336701,
+    "coverage": 0.9715146163909122,
+    "total_score": 1.3931522760333097,
+    "trio": [
+     "Soraka",
+     "Nami",
+     "Seraphine"
+    ]
+   },
+   {
+    "blind_strength": 0.8336117497336701,
+    "coverage": 1.0,
+    "total_score": 1.3850034092392063,
+    "trio": [
+     "Soraka",
+     "Nami",
+     "Janna"
+    ]
+   },
+   {
+    "blind_strength": 0.8336117497336701,
+    "coverage": 1.0,
+    "total_score": 1.3515728822536188,
+    "trio": [
+     "Soraka",
+     "Seraphine",
+     "Janna"
+    ]
+   },
+   {
+    "blind_strength": 0.7425753118579195,
+    "coverage": 1.0,
+    "total_score": 1.315188344201863,
+    "trio": [
+     "Nami",
+     "Karma",
+     "Janna"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

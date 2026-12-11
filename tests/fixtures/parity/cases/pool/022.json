@@ -1,0 +1,63 @@
+{
+ "input": {
+  "excluded": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "support",
+  "part": "generate",
+  "pool": [
+   "Nami",
+   "Seraphine",
+   "Karma",
+   "Soraka",
+   "Janna"
+  ],
+  "scrapes": 1,
+  "size": 3
+ },
+ "output": {
+  "blind": [
+   [
+    "Sona",
+    0.7237507139155915
+   ],
+   [
+    "Zilean",
+    0.5442452945338105
+   ],
+   [
+    "Leona",
+    0.08682414895027812
+   ]
+  ],
+  "candidates": 32,
+  "champions": [
+   "Sona",
+   "Zilean",
+   "Leona"
+  ],
+  "counter_share": [
+   [
+    "Sona",
+    0.3249946883874065
+   ],
+   [
+    "Zilean",
+    0.34913305026193886
+   ],
+   [
+    "Leona",
+    0.32587226135065456
+   ]
+  ],
+  "lane": "support",
+  "per_scrape": [
+   1.5390715748671253
+  ],
+  "score": 1.5390715748671253
+ },
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

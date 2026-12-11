@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "trios",
+  "pool": [
+   "Sejuani",
+   "Ivern",
+   "JarvanIV",
+   "Diana",
+   "Rammus"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Rammus",
+    "Sejuani",
+    "Ivern"
+   ],
+   "total_score": 2.0915327987746317
+  },
+  "fixed": {
+   "champions": [
+    "Sejuani",
+    "Ivern",
+    "Rammus"
+   ],
+   "total_score": 2.0915327987746317
+  },
+  "holistic": [
+   {
+    "blind_strength": 1.9356544192237521,
+    "coverage": 1.0,
+    "total_score": 2.0915327987746317,
+    "trio": [
+     "Rammus",
+     "Sejuani",
+     "Ivern"
+    ]
+   },
+   {
+    "blind_strength": 1.9356544192237521,
+    "coverage": 1.0,
+    "total_score": 2.037649127442465,
+    "trio": [
+     "Rammus",
+     "Ivern",
+     "Diana"
+    ]
+   },
+   {
+    "blind_strength": 1.9356544192237521,
+    "coverage": 1.0,
+    "total_score": 1.9816033152282688,
+    "trio": [
+     "Rammus",
+     "Ivern",
+     "JarvanIV"
+    ]
+   },
+   {
+    "blind_strength": 1.9356544192237521,
+    "coverage": 1.0,
+    "total_score": 1.9411002086651599,
+    "trio": [
+     "Rammus",
+     "Sejuani",
+     "JarvanIV"
+    ]
+   },
+   {
+    "blind_strength": 1.9356544192237521,
+    "coverage": 1.0,
+    "total_score": 1.9288840646377865,
+    "trio": [
+     "Rammus",
+     "Sejuani",
+     "Diana"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

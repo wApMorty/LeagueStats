@@ -4,14 +4,16 @@
 //! rencontrés rapportent à un champion par rapport à ceux de la méta. Chaque champion est rangé à
 //! son poste principal ; un champion trop partagé entre deux postes est écarté.
 //!
-//! Les matrices de postes (`compute_blindability`) viennent avec la tâche 334.
+//! Les matrices de postes (`role_spreads`, `compute_blindability`) mesurent de quels postes un poste
+//! dépend : l'écart-type du signal des paires, hors bruit d'échantillonnage.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use ls_domain::config::analysis::{BLINDABILITY_MAIN_SHARE, BLINDABILITY_MIN_GAMES};
 use ls_domain::{ChampionId, Role};
 
 use crate::matrix::MatchupMatrix;
+use crate::shrink::{PairKind, Sample, estimate_signal_variance};
 use crate::stats::py_sum;
 
 /// Parties par (champion, poste) : somme des `games` de ses lignes de matchups (`_LANE_GAMES`).
@@ -22,6 +24,23 @@ pub type Played = HashSet<(ChampionId, Role)>;
 
 /// Poste principal de chaque champion.
 pub type MainRoles = HashMap<ChampionId, Role>;
+
+/// Matrice de postes : `{poste: {autre poste: écart-type du signal en points de winrate}}`.
+pub type RoleMatrix = BTreeMap<Role, BTreeMap<Role, f64>>;
+
+/// Tirages par poste : `{poste: {champion: points de winrate}}`.
+pub type Draws = HashMap<Role, HashMap<ChampionId, f64>>;
+
+/// Matrices des postes et tirages (`compute_blindability`).
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Blindability {
+    /// Matrice des postes adverses.
+    pub matchups: RoleMatrix,
+    /// Matrice des postes alliés (paires à poste égal exclues).
+    pub synergies: RoleMatrix,
+    /// Tirage de chaque champion assez joué, par poste.
+    pub draws: Draws,
+}
 
 /// `(adversaire, delta2, games)` des matchups de chaque (champion, poste).
 type PairRows = HashMap<(ChampionId, Role), Vec<(ChampionId, f64, i64)>>;
@@ -81,7 +100,7 @@ pub fn draws(
     lane_games: &LaneGames,
     main_roles: &MainRoles,
     played: &Played,
-) -> HashMap<Role, HashMap<ChampionId, f64>> {
+) -> Draws {
     // (champion, poste) -> [(adversaire, delta2, games)], lignes à `games > 0` (`_PAIRS`).
     let mut pairs = PairRows::new();
     for row in matrix.raw_matchups().iter().filter(|r| r.games > 0) {
@@ -95,7 +114,7 @@ pub fn draws(
                 .push((row.peer, row.delta2, row.games));
         }
     }
-    let mut out: HashMap<Role, HashMap<ChampionId, f64>> = HashMap::new();
+    let mut out = Draws::new();
     for ((champion, role), rows) in pairs {
         if matrix.name(champion).is_none() {
             continue;
@@ -118,7 +137,63 @@ pub fn draws(
 /// Tirages seuls, pour le classement de pick : `{poste: {champion: points de winrate}}`
 /// (`draw_shifts`).
 #[must_use]
-pub fn draw_shifts(matrix: &MatchupMatrix) -> HashMap<Role, HashMap<ChampionId, f64>> {
+pub fn draw_shifts(matrix: &MatchupMatrix) -> Draws {
     let (games, roles, played) = context(matrix);
     draws(matrix, &games, &roles, &played)
+}
+
+/// Écart-type du signal des paires entre postes, pour une table (`_role_spreads`) : pour chaque
+/// couple (champion, poste) assez joué, ses paires avec un champion rangé à son poste principal.
+/// Les paires à poste égal ne sont pas de vrais duos : elles sont écartées des synergies.
+#[must_use]
+pub fn role_spreads(
+    matrix: &MatchupMatrix,
+    kind: PairKind,
+    main_roles: &MainRoles,
+    played: &Played,
+) -> RoleMatrix {
+    let rows = match kind {
+        PairKind::Matchups => matrix.raw_matchups(),
+        PairKind::Synergies => matrix.raw_synergies(),
+    };
+    let mut samples: BTreeMap<Role, BTreeMap<Role, Vec<Sample>>> = BTreeMap::new();
+    for row in rows.iter().filter(|r| r.games > 0) {
+        let Some(&other_role) = main_roles.get(&row.peer) else {
+            continue;
+        };
+        if !played.contains(&(row.champion, row.role)) {
+            continue;
+        }
+        if kind == PairKind::Synergies && other_role == row.role {
+            continue;
+        }
+        samples
+            .entry(row.role)
+            .or_default()
+            .entry(other_role)
+            .or_default()
+            .push((row.delta2, row.winrate, row.games));
+    }
+    samples
+        .into_iter()
+        .map(|(role, cells)| {
+            let spreads = cells
+                .into_iter()
+                .map(|(other, cell)| (other, estimate_signal_variance(&cell).sqrt()))
+                .collect();
+            (role, spreads)
+        })
+        .collect()
+}
+
+/// Matrices des postes et tirages d'une matrice de matchups (`compute_blindability`) ; vides sans
+/// paires.
+#[must_use]
+pub fn compute_blindability(matrix: &MatchupMatrix) -> Blindability {
+    let (games, roles, played) = context(matrix);
+    Blindability {
+        matchups: role_spreads(matrix, PairKind::Matchups, &roles, &played),
+        synergies: role_spreads(matrix, PairKind::Synergies, &roles, &played),
+        draws: draws(matrix, &games, &roles, &played),
+    }
 }

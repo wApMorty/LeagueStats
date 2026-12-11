@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "middle",
+  "part": "trios",
+  "pool": [
+   "Ahri",
+   "Vex",
+   "Lissandra",
+   "Viktor",
+   "Leblanc"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Vex",
+    "Ahri",
+    "Leblanc"
+   ],
+   "total_score": 2.269699840002672
+  },
+  "fixed": {
+   "champions": [
+    "Ahri",
+    "Vex",
+    "Leblanc"
+   ],
+   "total_score": 2.269699840002672
+  },
+  "holistic": [
+   {
+    "blind_strength": 2.2199056259010845,
+    "coverage": 1.0,
+    "total_score": 2.269699840002672,
+    "trio": [
+     "Vex",
+     "Ahri",
+     "Leblanc"
+    ]
+   },
+   {
+    "blind_strength": 2.2199056259010845,
+    "coverage": 1.0,
+    "total_score": 2.2498165978861375,
+    "trio": [
+     "Vex",
+     "Ahri",
+     "Lissandra"
+    ]
+   },
+   {
+    "blind_strength": 2.2199056259010845,
+    "coverage": 1.0,
+    "total_score": 2.235773268876512,
+    "trio": [
+     "Vex",
+     "Ahri",
+     "Viktor"
+    ]
+   },
+   {
+    "blind_strength": 2.2199056259010845,
+    "coverage": 1.0,
+    "total_score": 2.1640952131107816,
+    "trio": [
+     "Vex",
+     "Lissandra",
+     "Leblanc"
+    ]
+   },
+   {
+    "blind_strength": 2.2199056259010845,
+    "coverage": 0.9787170519215143,
+    "total_score": 2.1174089723065537,
+    "trio": [
+     "Vex",
+     "Viktor",
+     "Leblanc"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

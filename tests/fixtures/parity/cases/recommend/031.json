@@ -1,0 +1,133 @@
+{
+ "input": {
+  "lane": "support",
+  "part": "tactics",
+  "trio": [
+   "Soraka",
+   "Nami",
+   "Seraphine"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": false,
+   "covered": 164,
+   "decent": 53,
+   "difficult": [
+    [
+     "Sylas",
+     "Seraphine",
+     -3.25
+    ],
+    [
+     "Ivern",
+     "Nami",
+     -2.55
+    ],
+    [
+     "Hecarim",
+     "Nami",
+     -2.0
+    ]
+   ],
+   "excellent": 29,
+   "good": 53,
+   "level": "excellent",
+   "percent": 94.79768786127167,
+   "struggling": 29,
+   "total": 173,
+   "uncovered": [
+    "Galio",
+    "Leblanc",
+    "Ashe",
+    "Amumu",
+    "Elise",
+    "MonkeyKing",
+    "Shen",
+    "Zoe",
+    "Hwei"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Soraka",
+    "strong": [
+     [
+      "Swain",
+      4.22
+     ],
+     [
+      "Poppy",
+      3.6000000000000005
+     ],
+     [
+      "TahmKench",
+      3.32
+     ],
+     [
+      "Illaoi",
+      3.18
+     ],
+     [
+      "MissFortune",
+      3.11
+     ]
+    ]
+   },
+   {
+    "champion": "Nami",
+    "strong": [
+     [
+      "Nilah",
+      3.4799999999999995
+     ],
+     [
+      "Swain",
+      3.34
+     ],
+     [
+      "Xerath",
+      3.34
+     ],
+     [
+      "TahmKench",
+      3.2
+     ],
+     [
+      "Karthus",
+      2.86
+     ]
+    ]
+   },
+   {
+    "champion": "Seraphine",
+    "strong": [
+     [
+      "Swain",
+      3.8
+     ],
+     [
+      "Heimerdinger",
+      3.75
+     ],
+     [
+      "Zac",
+      2.65
+     ],
+     [
+      "DrMundo",
+      2.58
+     ],
+     [
+      "Poppy",
+      2.33
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

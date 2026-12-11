@@ -126,3 +126,18 @@ pub const STRATEGY_WEIGHT_MAX: f64 = 3.0;
 
 /// (`draft_config.STRATEGY_NAME_MAX`) Longueur maximale d'un nom de stratégie, en caractères.
 pub const STRATEGY_NAME_MAX: usize = 14;
+
+/// (`pool_stats_config.POOL_SWIPE_NOISE_PT`) Bruit entre deux scrapes sur la valeur d'un trio, en
+/// points de winrate : un gain sous ce seuil est signalé comme indiscernable du bruit.
+pub const POOL_SWIPE_NOISE_PT: f64 = 0.2;
+
+/// (`pool_stats_config.POOL_SWIPE_DUELS_SHOWN`) Duels affichés par carte de swipe, dans chaque sens
+/// (gagnés, perdus).
+pub const POOL_SWIPE_DUELS_SHOWN: usize = 3;
+
+/// (`analysis_config.MIN_GAMES_COMPETITIVE`) Parties minimales d'un champion pour être recommandé.
+pub const MIN_GAMES_COMPETITIVE: i64 = 4000;
+
+/// (`analysis_config.TIER_THRESHOLDS`) Seuil de score (échelle 0-100) de chaque tier, du plus haut
+/// au plus bas.
+pub const TIER_THRESHOLDS: [(&str, f64); 4] = [("S", 75.0), ("A", 50.0), ("B", 25.0), ("C", 0.0)];

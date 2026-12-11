@@ -1,0 +1,93 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "trios",
+  "pool": [
+   "Ambessa",
+   "Riven",
+   "Olaf",
+   "Garen",
+   "Irelia",
+   "Jax",
+   "Kennen",
+   "Tryndamere",
+   "Yorick"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Garen",
+    "Irelia",
+    "Tryndamere"
+   ],
+   "total_score": 1.778656039982746
+  },
+  "fixed": {
+   "champions": [
+    "Ambessa",
+    "Garen",
+    "Irelia"
+   ],
+   "total_score": 1.5799591232955568
+  },
+  "holistic": [
+   {
+    "blind_strength": 1.0318780622237043,
+    "coverage": 0.9389308145508155,
+    "total_score": 1.778656039982746,
+    "trio": [
+     "Garen",
+     "Irelia",
+     "Tryndamere"
+    ]
+   },
+   {
+    "blind_strength": 1.0318780622237043,
+    "coverage": 0.9536505057044871,
+    "total_score": 1.771142344177616,
+    "trio": [
+     "Garen",
+     "Irelia",
+     "Jax"
+    ]
+   },
+   {
+    "blind_strength": 1.0318780622237043,
+    "coverage": 0.9758783858382813,
+    "total_score": 1.7197455889864204,
+    "trio": [
+     "Garen",
+     "Irelia",
+     "Kennen"
+    ]
+   },
+   {
+    "blind_strength": 1.0318780622237043,
+    "coverage": 0.9758783858382813,
+    "total_score": 1.6502718766022884,
+    "trio": [
+     "Garen",
+     "Riven",
+     "Irelia"
+    ]
+   },
+   {
+    "blind_strength": 1.0318780622237043,
+    "coverage": 0.9758783858382813,
+    "total_score": 1.6149103840705288,
+    "trio": [
+     "Garen",
+     "Kennen",
+     "Tryndamere"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

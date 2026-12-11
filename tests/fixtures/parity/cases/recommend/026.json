@@ -1,0 +1,66 @@
+{
+ "input": {
+  "ally_team": [],
+  "banned": [
+   "Viego",
+   "Janna",
+   "Ambessa"
+  ],
+  "enemy_team": [],
+  "gate": false,
+  "lane": "top",
+  "part": "recommendations",
+  "pool": [
+   "Ambessa",
+   "Riven",
+   "Olaf",
+   "Garen",
+   "Irelia",
+   "Jax",
+   "Kennen",
+   "Tryndamere",
+   "Yorick"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Kennen",
+    0.03676816480479017
+   ],
+   [
+    "Tryndamere",
+    -0.003027480146705619
+   ],
+   [
+    "Jax",
+    -0.019397493776851515
+   ],
+   [
+    "Riven",
+    -0.03398976567136058
+   ],
+   [
+    "Irelia",
+    -0.04767219091824093
+   ],
+   [
+    "Garen",
+    -0.05615602476206627
+   ],
+   [
+    "Olaf",
+    -0.056526745808876955
+   ],
+   [
+    "Yorick",
+    -0.08058533811742263
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

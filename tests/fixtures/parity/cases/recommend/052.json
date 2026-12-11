@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "trios",
+  "pool": [
+   "Ornn",
+   "Camille",
+   "Teemo",
+   "Garen",
+   "Malphite"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Malphite",
+    "Ornn",
+    "Garen"
+   ],
+   "total_score": 2.4654531740057783
+  },
+  "fixed": {
+   "champions": [
+    "Ornn",
+    "Garen",
+    "Malphite"
+   ],
+   "total_score": 2.4654531740057783
+  },
+  "holistic": [
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.4654531740057783,
+    "trio": [
+     "Malphite",
+     "Ornn",
+     "Garen"
+    ]
+   },
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 0.9851465679197203,
+    "total_score": 2.4618709262800116,
+    "trio": [
+     "Malphite",
+     "Teemo",
+     "Garen"
+    ]
+   },
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.458519755471193,
+    "trio": [
+     "Malphite",
+     "Ornn",
+     "Teemo"
+    ]
+   },
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.4241070161749745,
+    "trio": [
+     "Malphite",
+     "Ornn",
+     "Camille"
+    ]
+   },
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 0.9915135437477868,
+    "total_score": 2.3867481061534974,
+    "trio": [
+     "Malphite",
+     "Camille",
+     "Garen"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

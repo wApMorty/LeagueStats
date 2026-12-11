@@ -1,0 +1,82 @@
+{
+ "input": {
+  "gate": true,
+  "part": "team",
+  "team1": [
+   "Pyke",
+   "Twitch",
+   "Lissandra",
+   "Trundle",
+   "Ambessa"
+  ],
+  "team2": [
+   "Talon",
+   "Fizz",
+   "AurelionSol",
+   "Samira",
+   "Malzahar"
+  ]
+ },
+ "output": {
+  "advantages": [
+   [
+    [
+     "Pyke",
+     -0.4196575299342531
+    ],
+    [
+     "Twitch",
+     -0.795423084912622
+    ],
+    [
+     "Lissandra",
+     2.0295316905955874
+    ],
+    [
+     "Trundle",
+     0.8287721472163168
+    ],
+    [
+     "Ambessa",
+     0.867244550752011
+    ]
+   ],
+   [
+    [
+     "Talon",
+     0.30939211476915807
+    ],
+    [
+     "Fizz",
+     -1.1229834528064142
+    ],
+    [
+     "AurelionSol",
+     -1.6628023724609309
+    ],
+    [
+     "Samira",
+     1.1476257072874474
+    ],
+    [
+     "Malzahar",
+     -1.2895910027329205
+    ]
+   ]
+  ],
+  "confidence": "moderate",
+  "diff": 5.1298485754468,
+  "normalized": [
+   52.5649242877234,
+   47.4350757122766
+  ],
+  "raw": [
+   52.50836028636955,
+   47.38403183229072
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

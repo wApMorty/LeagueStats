@@ -1,0 +1,25 @@
+{
+ "input": {
+  "part": "dominant",
+  "pool": [
+   "Ambessa",
+   "Riven",
+   "Malphite",
+   "Tryndamere",
+   "Yorick",
+   "Sion",
+   "Irelia",
+   "Olaf",
+   "Shen",
+   "Aurora",
+   "Gnar",
+   "Kennen",
+   "Ornn"
+  ]
+ },
+ "output": "top",
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

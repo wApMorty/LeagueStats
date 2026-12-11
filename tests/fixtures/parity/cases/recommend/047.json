@@ -1,0 +1,130 @@
+{
+ "input": {
+  "lane": "middle",
+  "part": "tactics",
+  "trio": [
+   "Vex",
+   "Ahri",
+   "Malzahar"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 167,
+   "decent": 53,
+   "difficult": [
+    [
+     "Kayle",
+     "Vex",
+     -1.37
+    ],
+    [
+     "Aphelios",
+     "Vex",
+     -1.29
+    ],
+    [
+     "Sion",
+     "Ahri",
+     -1.1
+    ]
+   ],
+   "excellent": 37,
+   "good": 41,
+   "level": "excellent",
+   "percent": 96.53179190751445,
+   "struggling": 36,
+   "total": 173,
+   "uncovered": [
+    "Swain",
+    "MonkeyKing",
+    "Ziggs",
+    "Quinn",
+    "Ivern",
+    "Naafiri"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Vex",
+    "strong": [
+     [
+      "Rumble",
+      6.06
+     ],
+     [
+      "Yone",
+      4.83
+     ],
+     [
+      "Leblanc",
+      4.27
+     ],
+     [
+      "Qiyana",
+      4.14
+     ],
+     [
+      "XinZhao",
+      3.66
+     ]
+    ]
+   },
+   {
+    "champion": "Ahri",
+    "strong": [
+     [
+      "Briar",
+      4.66
+     ],
+     [
+      "Yone",
+      2.81
+     ],
+     [
+      "Galio",
+      2.79
+     ],
+     [
+      "Belveth",
+      2.6
+     ],
+     [
+      "AurelionSol",
+      2.46
+     ]
+    ]
+   },
+   {
+    "champion": "Malzahar",
+    "strong": [
+     [
+      "Vladimir",
+      7.009999999999999
+     ],
+     [
+      "Leblanc",
+      5.03
+     ],
+     [
+      "Rumble",
+      4.370000000000001
+     ],
+     [
+      "Samira",
+      4.21
+     ],
+     [
+      "Zoe",
+      4.2
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

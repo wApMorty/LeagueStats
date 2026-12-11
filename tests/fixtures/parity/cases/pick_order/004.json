@@ -1,0 +1,127 @@
+{
+ "input": {
+  "matchups": {
+   "support": {
+    "top": 1.5
+   }
+  },
+  "part": "line",
+  "set": "une case",
+  "synergies": {
+   "top": {
+    "support": 0.5
+   }
+  }
+ },
+ "output": {
+  "line": [
+   [
+    1,
+    "blue",
+    "jungle"
+   ],
+   [
+    2,
+    "red",
+    "jungle"
+   ],
+   [
+    3,
+    "red",
+    "middle"
+   ],
+   [
+    4,
+    "blue",
+    "middle"
+   ],
+   [
+    5,
+    "blue",
+    "bottom"
+   ],
+   [
+    6,
+    "red",
+    "bottom"
+   ],
+   [
+    7,
+    "red",
+    "support"
+   ],
+   [
+    8,
+    "blue",
+    "support"
+   ],
+   [
+    9,
+    "blue",
+    "top"
+   ],
+   [
+    10,
+    "red",
+    "top"
+   ]
+  ],
+  "meta": "[[\"blue\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"middle\"], [\"blue\", \"middle\"], [\"blue\", \"bottom\"], [\"red\", \"bottom\"], [\"red\", \"support\"], [\"blue\", \"support\"], [\"blue\", \"top\"], [\"red\", \"top\"]]",
+  "roundtrip": [
+   [
+    1,
+    "blue",
+    "jungle"
+   ],
+   [
+    2,
+    "red",
+    "jungle"
+   ],
+   [
+    3,
+    "red",
+    "middle"
+   ],
+   [
+    4,
+    "blue",
+    "middle"
+   ],
+   [
+    5,
+    "blue",
+    "bottom"
+   ],
+   [
+    6,
+    "red",
+    "bottom"
+   ],
+   [
+    7,
+    "red",
+    "support"
+   ],
+   [
+    8,
+    "blue",
+    "support"
+   ],
+   [
+    9,
+    "blue",
+    "top"
+   ],
+   [
+    10,
+    "red",
+    "top"
+   ]
+  ]
+ },
+ "probe": "pick_order",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

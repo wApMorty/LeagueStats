@@ -1,0 +1,63 @@
+{
+ "input": {
+  "excluded": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": null,
+  "part": "generate",
+  "pool": [
+   "Ambessa",
+   "Yorick",
+   "Olaf",
+   "Kennen",
+   "Riven"
+  ],
+  "scrapes": 1,
+  "size": 3
+ },
+ "output": {
+  "blind": [
+   [
+    "Ekko",
+    0.6250035647670589
+   ],
+   [
+    "Thresh",
+    0.12547806187043742
+   ],
+   [
+    "Nami",
+    0.11293345919096598
+   ]
+  ],
+  "candidates": 19,
+  "champions": [
+   "Ekko",
+   "Thresh",
+   "Nami"
+  ],
+  "counter_share": [
+   [
+    "Ekko",
+    0.47648198753931253
+   ],
+   [
+    "Thresh",
+    0.22543081488988556
+   ],
+   [
+    "Nami",
+    0.298087197570802
+   ]
+  ],
+  "lane": null,
+  "per_scrape": [
+   1.2487053390137968
+  ],
+  "score": 1.2487053390137968
+ },
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "input": {
+  "lane": "jungle",
+  "part": "tactics",
+  "trio": [
+   "Lillia",
+   "MonkeyKing",
+   "Sejuani"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 169,
+   "decent": 43,
+   "difficult": [
+    [
+     "Lillia",
+     "MonkeyKing",
+     -2.51
+    ],
+    [
+     "Janna",
+     "Sejuani",
+     -2.23
+    ],
+    [
+     "Zeri",
+     "MonkeyKing",
+     -2.19
+    ]
+   ],
+   "excellent": 58,
+   "good": 41,
+   "level": "excellent",
+   "percent": 97.6878612716763,
+   "struggling": 27,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing",
+    "Volibear",
+    "Quinn",
+    "Aatrox"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Lillia",
+    "strong": [
+     [
+      "Sejuani",
+      7.57
+     ],
+     [
+      "Rammus",
+      6.98
+     ],
+     [
+      "Sion",
+      6.91
+     ],
+     [
+      "DrMundo",
+      5.47
+     ],
+     [
+      "Zac",
+      4.8
+     ]
+    ]
+   },
+   {
+    "champion": "MonkeyKing",
+    "strong": [
+     [
+      "MasterYi",
+      4.24
+     ],
+     [
+      "MissFortune",
+      2.85
+     ],
+     [
+      "Fizz",
+      2.8
+     ],
+     [
+      "Vi",
+      2.7700000000000005
+     ],
+     [
+      "Kled",
+      2.71
+     ]
+    ]
+   },
+   {
+    "champion": "Sejuani",
+    "strong": [
+     [
+      "Nidalee",
+      5.69
+     ],
+     [
+      "DrMundo",
+      5.04
+     ],
+     [
+      "Bard",
+      4.54
+     ],
+     [
+      "Vex",
+      4.19
+     ],
+     [
+      "Teemo",
+      3.7600000000000002
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

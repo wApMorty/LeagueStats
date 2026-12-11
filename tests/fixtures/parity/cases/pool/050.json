@@ -1,0 +1,63 @@
+{
+ "input": {
+  "excluded": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "part": "generate",
+  "pool": [
+   "Zac",
+   "MonkeyKing",
+   "Zyra",
+   "Lillia",
+   "Sejuani"
+  ],
+  "scrapes": 1,
+  "size": 3
+ },
+ "output": {
+  "blind": [
+   [
+    "Warwick",
+    1.0006107282607655
+   ],
+   [
+    "MonkeyKing",
+    0.35418143659805357
+   ],
+   [
+    "Lillia",
+    0.09850807752056467
+   ]
+  ],
+  "candidates": 36,
+  "champions": [
+   "Warwick",
+   "MonkeyKing",
+   "Lillia"
+  ],
+  "counter_share": [
+   [
+    "Warwick",
+    0.4403617670548372
+   ],
+   [
+    "MonkeyKing",
+    0.31878636771447016
+   ],
+   [
+    "Lillia",
+    0.24085186523069244
+   ]
+  ],
+  "lane": "jungle",
+  "per_scrape": [
+   1.8284075500738102
+  ],
+  "score": 1.8284075500738102
+ },
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

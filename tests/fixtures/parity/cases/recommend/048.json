@@ -1,0 +1,89 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "trios",
+  "pool": [
+   "Xayah",
+   "Jinx",
+   "Sivir",
+   "Tristana",
+   "Kaisa"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Xayah",
+    "Jinx",
+    "Sivir"
+   ],
+   "total_score": 1.8140957620425346
+  },
+  "fixed": {
+   "champions": [
+    "Xayah",
+    "Jinx",
+    "Sivir"
+   ],
+   "total_score": 1.8140957620425346
+  },
+  "holistic": [
+   {
+    "blind_strength": 1.5437723266244348,
+    "coverage": 1.0,
+    "total_score": 1.8140957620425346,
+    "trio": [
+     "Xayah",
+     "Jinx",
+     "Sivir"
+    ]
+   },
+   {
+    "blind_strength": 1.5437723266244348,
+    "coverage": 1.0,
+    "total_score": 1.7491283088643221,
+    "trio": [
+     "Xayah",
+     "Jinx",
+     "Kaisa"
+    ]
+   },
+   {
+    "blind_strength": 1.5437723266244348,
+    "coverage": 1.0,
+    "total_score": 1.7363907760703923,
+    "trio": [
+     "Xayah",
+     "Sivir",
+     "Kaisa"
+    ]
+   },
+   {
+    "blind_strength": 1.5437723266244348,
+    "coverage": 1.0,
+    "total_score": 1.711225667575511,
+    "trio": [
+     "Xayah",
+     "Sivir",
+     "Tristana"
+    ]
+   },
+   {
+    "blind_strength": 1.5437723266244348,
+    "coverage": 1.0,
+    "total_score": 1.669367091671033,
+    "trio": [
+     "Xayah",
+     "Jinx",
+     "Tristana"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

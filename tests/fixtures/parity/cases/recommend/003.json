@@ -1,0 +1,391 @@
+{
+ "input": {
+  "analysis": "counter_pick",
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "lane_champions": [
+   "Aatrox",
+   "Akali",
+   "Akshan",
+   "Ambessa",
+   "Anivia",
+   "AurelionSol",
+   "Aurora",
+   "Azir",
+   "Brand",
+   "Briar",
+   "Camille",
+   "Cassiopeia",
+   "Chogath",
+   "Corki",
+   "Darius",
+   "DrMundo",
+   "Fiddlesticks",
+   "Fiora",
+   "Galio",
+   "Gangplank",
+   "Garen",
+   "Gnar",
+   "Gragas",
+   "Gwen",
+   "Heimerdinger",
+   "Illaoi",
+   "Irelia",
+   "Ivern",
+   "Jax",
+   "Jayce",
+   "KSante",
+   "Kalista",
+   "Kayle",
+   "Kennen",
+   "Kled",
+   "KogMaw",
+   "Lissandra",
+   "Malphite",
+   "Malzahar",
+   "Maokai",
+   "MasterYi",
+   "MonkeyKing",
+   "Mordekaiser",
+   "Naafiri",
+   "Nasus",
+   "Olaf",
+   "Ornn",
+   "Pantheon",
+   "Poppy",
+   "Quinn",
+   "RekSai",
+   "Renekton",
+   "Rengar",
+   "Riven",
+   "Rumble",
+   "Ryze",
+   "Sejuani",
+   "Sett",
+   "Shen",
+   "Shyvana",
+   "Singed",
+   "Sion",
+   "Skarner",
+   "Swain",
+   "Sylas",
+   "TahmKench",
+   "Teemo",
+   "Trundle",
+   "Tryndamere",
+   "Udyr",
+   "Urgot",
+   "Varus",
+   "Vayne",
+   "Vladimir",
+   "Volibear",
+   "Warwick",
+   "XinZhao",
+   "Yasuo",
+   "Yone",
+   "Yorick",
+   "Zaahen",
+   "Zac",
+   "Zed",
+   "Zilean",
+   "Zoe"
+  ],
+  "part": "tier_list",
+  "pool": [
+   "Varus",
+   "Chogath",
+   "Olaf",
+   "Ryze",
+   "MasterYi",
+   "Yone",
+   "Irelia",
+   "Urgot",
+   "Sion",
+   "Sejuani",
+   "Teemo",
+   "Kennen",
+   "Azir",
+   "Yasuo",
+   "Akali",
+   "Cassiopeia",
+   "Renekton",
+   "Aatrox",
+   "Swain",
+   "Mordekaiser",
+   "Kalista",
+   "MonkeyKing",
+   "Zed",
+   "Zac",
+   "Anivia",
+   "Inconnu",
+   "Varus"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Zac",
+   "metrics": {
+    "avg_performance_norm": 0.3289578551146008,
+    "counter_gain": 1.3488793773119758,
+    "final_score": 32.895785511460076
+   },
+   "score": 32.895785511460076,
+   "tier": "B"
+  },
+  {
+   "champion": "Zed",
+   "metrics": {
+    "avg_performance_norm": 0.32051395267853144,
+    "counter_gain": 1.3142554712919163,
+    "final_score": 32.051395267853145
+   },
+   "score": 32.051395267853145,
+   "tier": "B"
+  },
+  {
+   "champion": "Anivia",
+   "metrics": {
+    "avg_performance_norm": 0.3181677210359537,
+    "counter_gain": 1.3046348362231248,
+    "final_score": 31.81677210359537
+   },
+   "score": 31.81677210359537,
+   "tier": "B"
+  },
+  {
+   "champion": "Teemo",
+   "metrics": {
+    "avg_performance_norm": 0.25763946312559605,
+    "counter_gain": 1.0564409792578955,
+    "final_score": 25.763946312559604
+   },
+   "score": 25.763946312559604,
+   "tier": "B"
+  },
+  {
+   "champion": "Irelia",
+   "metrics": {
+    "avg_performance_norm": 0.21341044998387476,
+    "counter_gain": 0.8750815656486832,
+    "final_score": 21.341044998387478
+   },
+   "score": 21.341044998387478,
+   "tier": "C"
+  },
+  {
+   "champion": "Urgot",
+   "metrics": {
+    "avg_performance_norm": 0.2071801356573258,
+    "counter_gain": 0.8495343948528208,
+    "final_score": 20.71801356573258
+   },
+   "score": 20.71801356573258,
+   "tier": "C"
+  },
+  {
+   "champion": "Sion",
+   "metrics": {
+    "avg_performance_norm": 0.1998662282681466,
+    "counter_gain": 0.81954399124505,
+    "final_score": 19.98662282681466
+   },
+   "score": 19.98662282681466,
+   "tier": "C"
+  },
+  {
+   "champion": "Chogath",
+   "metrics": {
+    "avg_performance_norm": 0.19654200288330223,
+    "counter_gain": 0.8059131294266221,
+    "final_score": 19.654200288330223
+   },
+   "score": 19.654200288330223,
+   "tier": "C"
+  },
+  {
+   "champion": "Mordekaiser",
+   "metrics": {
+    "avg_performance_norm": 0.1803936044956635,
+    "counter_gain": 0.7396972260121393,
+    "final_score": 18.03936044956635
+   },
+   "score": 18.03936044956635,
+   "tier": "C"
+  },
+  {
+   "champion": "Kennen",
+   "metrics": {
+    "avg_performance_norm": 0.15129163608568608,
+    "counter_gain": 0.6203656933642028,
+    "final_score": 15.129163608568607
+   },
+   "score": 15.129163608568607,
+   "tier": "C"
+  },
+  {
+   "champion": "MonkeyKing",
+   "metrics": {
+    "avg_performance_norm": 0.12818969109337955,
+    "counter_gain": 0.5256370322563476,
+    "final_score": 12.818969109337955
+   },
+   "score": 12.818969109337955,
+   "tier": "C"
+  },
+  {
+   "champion": "Swain",
+   "metrics": {
+    "avg_performance_norm": 0.11177903749756747,
+    "counter_gain": 0.4583457611727314,
+    "final_score": 11.177903749756748
+   },
+   "score": 11.177903749756748,
+   "tier": "C"
+  },
+  {
+   "champion": "Aatrox",
+   "metrics": {
+    "avg_performance_norm": 0.10155888180673171,
+    "counter_gain": 0.4164383951380053,
+    "final_score": 10.155888180673172
+   },
+   "score": 10.155888180673172,
+   "tier": "C"
+  },
+  {
+   "champion": "Azir",
+   "metrics": {
+    "avg_performance_norm": 0.09916969758864351,
+    "counter_gain": 0.40664163464035524,
+    "final_score": 9.91696975886435
+   },
+   "score": 9.91696975886435,
+   "tier": "C"
+  },
+  {
+   "champion": "Olaf",
+   "metrics": {
+    "avg_performance_norm": 0.08948702606156615,
+    "counter_gain": 0.3669382023097594,
+    "final_score": 8.948702606156616
+   },
+   "score": 8.948702606156616,
+   "tier": "C"
+  },
+  {
+   "champion": "Renekton",
+   "metrics": {
+    "avg_performance_norm": 0.0709896789591051,
+    "counter_gain": 0.29109052257340245,
+    "final_score": 7.09896789591051
+   },
+   "score": 7.09896789591051,
+   "tier": "C"
+  },
+  {
+   "champion": "Akali",
+   "metrics": {
+    "avg_performance_norm": 0.06407798927798412,
+    "counter_gain": 0.26274939762900446,
+    "final_score": 6.407798927798412
+   },
+   "score": 6.407798927798412,
+   "tier": "C"
+  },
+  {
+   "champion": "Yone",
+   "metrics": {
+    "avg_performance_norm": 0.05084123998798241,
+    "counter_gain": 0.20847260240333007,
+    "final_score": 5.0841239987982405
+   },
+   "score": 5.0841239987982405,
+   "tier": "C"
+  },
+  {
+   "champion": "Sejuani",
+   "metrics": {
+    "avg_performance_norm": 0.017307859881516657,
+    "counter_gain": 0.07097023189019112,
+    "final_score": 1.7307859881516656
+   },
+   "score": 1.7307859881516656,
+   "tier": "C"
+  },
+  {
+   "champion": "Yasuo",
+   "metrics": {
+    "avg_performance_norm": 0.008225435671144152,
+    "counter_gain": 0.033728091224170254,
+    "final_score": 0.8225435671144152
+   },
+   "score": 0.8225435671144152,
+   "tier": "C"
+  },
+  {
+   "champion": "Cassiopeia",
+   "metrics": {
+    "avg_performance_norm": 0.007749617551700802,
+    "counter_gain": 0.03177701682758864,
+    "final_score": 0.7749617551700801
+   },
+   "score": 0.7749617551700801,
+   "tier": "C"
+  },
+  {
+   "champion": "Kalista",
+   "metrics": {
+    "avg_performance_norm": 0.00040587066246673844,
+    "counter_gain": 0.00166425746625387,
+    "final_score": 0.040587066246673846
+   },
+   "score": 0.040587066246673846,
+   "tier": "C"
+  },
+  {
+   "champion": "Varus",
+   "metrics": {
+    "avg_performance_norm": 0.0,
+    "counter_gain": 0.0,
+    "final_score": 0.0
+   },
+   "score": 0.0,
+   "tier": "C"
+  },
+  {
+   "champion": "Ryze",
+   "metrics": {
+    "avg_performance_norm": 0.0,
+    "counter_gain": 0.0,
+    "final_score": 0.0
+   },
+   "score": 0.0,
+   "tier": "C"
+  },
+  {
+   "champion": "MasterYi",
+   "metrics": {
+    "avg_performance_norm": 0.0,
+    "counter_gain": 0.0,
+    "final_score": 0.0
+   },
+   "score": 0.0,
+   "tier": "C"
+  },
+  {
+   "champion": "Varus",
+   "metrics": {
+    "avg_performance_norm": 0.0,
+    "counter_gain": 0.0,
+    "final_score": 0.0
+   },
+   "score": 0.0,
+   "tier": "C"
+  }
+ ],
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

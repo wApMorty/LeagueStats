@@ -1,0 +1,50 @@
+{
+ "input": {
+  "ally_team": [
+   "Warwick"
+  ],
+  "banned": [
+   "Lissandra",
+   "Zyra",
+   "Janna"
+  ],
+  "enemy_team": [
+   "Singed"
+  ],
+  "gate": false,
+  "lane": "support",
+  "part": "recommendations",
+  "pool": [
+   "Janna",
+   "Leona",
+   "Milio",
+   "Braum",
+   "Blitzcrank"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Leona",
+    0.5728930798346576
+   ],
+   [
+    "Braum",
+    0.012188794012035764
+   ],
+   [
+    "Milio",
+    -0.14523500546619883
+   ],
+   [
+    "Blitzcrank",
+    -0.22479943400491864
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

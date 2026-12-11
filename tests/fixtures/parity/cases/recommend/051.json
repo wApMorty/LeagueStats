@@ -1,0 +1,135 @@
+{
+ "input": {
+  "lane": "support",
+  "part": "tactics",
+  "trio": [
+   "Leona",
+   "Braum",
+   "Blitzcrank"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 162,
+   "decent": 43,
+   "difficult": [
+    [
+     "Zilean",
+     "Blitzcrank",
+     -2.25
+    ],
+    [
+     "Camille",
+     "Braum",
+     -1.84
+    ],
+    [
+     "Shaco",
+     "Leona",
+     -1.75
+    ]
+   ],
+   "excellent": 35,
+   "good": 51,
+   "level": "excellent",
+   "percent": 93.64161849710982,
+   "struggling": 33,
+   "total": 173,
+   "uncovered": [
+    "Leblanc",
+    "Ashe",
+    "Amumu",
+    "Anivia",
+    "Elise",
+    "MonkeyKing",
+    "Shen",
+    "Quinn",
+    "Zoe",
+    "Ivern",
+    "Hwei"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Leona",
+    "strong": [
+     [
+      "Warwick",
+      4.27
+     ],
+     [
+      "Singed",
+      3.8899999999999997
+     ],
+     [
+      "Sylas",
+      3.4199999999999995
+     ],
+     [
+      "KogMaw",
+      3.28
+     ],
+     [
+      "Malzahar",
+      3.23
+     ]
+    ]
+   },
+   {
+    "champion": "Braum",
+    "strong": [
+     [
+      "Maokai",
+      4.91
+     ],
+     [
+      "Twitch",
+      4.799999999999999
+     ],
+     [
+      "TahmKench",
+      3.08
+     ],
+     [
+      "Akshan",
+      2.85
+     ],
+     [
+      "Urgot",
+      2.62
+     ]
+    ]
+   },
+   {
+    "champion": "Blitzcrank",
+    "strong": [
+     [
+      "Lux",
+      3.52
+     ],
+     [
+      "Caitlyn",
+      3.38
+     ],
+     [
+      "Ziggs",
+      2.93
+     ],
+     [
+      "Cassiopeia",
+      2.88
+     ],
+     [
+      "Velkoz",
+      2.37
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

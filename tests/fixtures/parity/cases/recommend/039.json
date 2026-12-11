@@ -1,0 +1,126 @@
+{
+ "input": {
+  "lane": "jungle",
+  "part": "tactics",
+  "trio": [
+   "Rammus",
+   "Sejuani",
+   "Ivern"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 171,
+   "decent": 31,
+   "difficult": [
+    [
+     "Skarner",
+     "Sejuani",
+     -4.86
+    ],
+    [
+     "XinZhao",
+     "Rammus",
+     -3.4399999999999995
+    ],
+    [
+     "Taliyah",
+     "Sejuani",
+     -3.04
+    ]
+   ],
+   "excellent": 78,
+   "good": 31,
+   "level": "excellent",
+   "percent": 98.84393063583815,
+   "struggling": 31,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing",
+    "Ivern"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Rammus",
+    "strong": [
+     [
+      "Tryndamere",
+      8.67
+     ],
+     [
+      "Quinn",
+      8.26
+     ],
+     [
+      "Zyra",
+      6.78
+     ],
+     [
+      "Teemo",
+      5.9
+     ],
+     [
+      "Nidalee",
+      5.66
+     ]
+    ]
+   },
+   {
+    "champion": "Sejuani",
+    "strong": [
+     [
+      "Nidalee",
+      5.69
+     ],
+     [
+      "DrMundo",
+      5.04
+     ],
+     [
+      "Bard",
+      4.54
+     ],
+     [
+      "Vex",
+      4.19
+     ],
+     [
+      "Teemo",
+      3.7600000000000002
+     ]
+    ]
+   },
+   {
+    "champion": "Ivern",
+    "strong": [
+     [
+      "TahmKench",
+      9.76
+     ],
+     [
+      "Shyvana",
+      8.34
+     ],
+     [
+      "Evelynn",
+      6.95
+     ],
+     [
+      "Vladimir",
+      6.6
+     ],
+     [
+      "Singed",
+      6.53
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

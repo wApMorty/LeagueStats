@@ -1,0 +1,17 @@
+{
+ "input": {
+  "part": "dominant",
+  "pool": [
+   "Janna",
+   "Leona",
+   "Milio",
+   "Braum",
+   "Blitzcrank"
+  ]
+ },
+ "output": "support",
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "input": {
+  "excluded": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "generate",
+  "pool": [
+   "Garen",
+   "Shen",
+   "Malphite",
+   "Teemo",
+   "Ornn"
+  ],
+  "scrapes": 1,
+  "size": 3
+ },
+ "output": {
+  "blind": [
+   [
+    "Singed",
+    0.2647108155450948
+   ],
+   [
+    "Kayle",
+    -0.08114840808169532
+   ],
+   [
+    "Malphite",
+    -1.3451737173168212
+   ]
+  ],
+  "candidates": 39,
+  "champions": [
+   "Singed",
+   "Kayle",
+   "Malphite"
+  ],
+  "counter_share": [
+   [
+    "Singed",
+    0.3773184761684127
+   ],
+   [
+    "Kayle",
+    0.3060630272493068
+   ],
+   [
+    "Malphite",
+    0.3166184965822805
+   ]
+  ],
+  "lane": "top",
+  "per_scrape": [
+   1.6176159623323438
+  ],
+  "score": 1.6176159623323438
+ },
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

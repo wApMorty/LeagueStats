@@ -1,0 +1,82 @@
+{
+ "input": {
+  "gate": true,
+  "part": "team",
+  "team1": [
+   "Braum",
+   "Aphelios",
+   "Viktor",
+   "JarvanIV",
+   "Olaf"
+  ],
+  "team2": [
+   "Jinx",
+   "Velkoz",
+   "Viego",
+   "TwistedFate",
+   "Chogath"
+  ]
+ },
+ "output": {
+  "advantages": [
+   [
+    [
+     "Braum",
+     0.2627520289400498
+    ],
+    [
+     "Aphelios",
+     -0.2726336051962819
+    ],
+    [
+     "Viktor",
+     1.0387802535081647
+    ],
+    [
+     "JarvanIV",
+     0.47476299241581144
+    ],
+    [
+     "Olaf",
+     1.2303585393448557
+    ]
+   ],
+   [
+    [
+     "Jinx",
+     -1.3298246576612105
+    ],
+    [
+     "Velkoz",
+     1.269526522433706
+    ],
+    [
+     "Viego",
+     -0.6111118581875019
+    ],
+    [
+     "TwistedFate",
+     -0.8210546117009498
+    ],
+    [
+     "Chogath",
+     -1.1643584376529903
+    ]
+   ]
+  ],
+  "confidence": "moderate",
+  "diff": 5.381481669895898,
+  "normalized": [
+   52.690740834947945,
+   47.30925916505205
+  ],
+  "raw": [
+   52.73129860580161,
+   47.34567463505812
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "input": {
+  "part": "from_meta",
+  "value": "[[\"blue\", \"top\", \"mid\"], [\"red\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"jungle\"]]"
+ },
+ "output": [],
+ "probe": "pick_order",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

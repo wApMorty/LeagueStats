@@ -1,0 +1,191 @@
+{
+ "input": {
+  "matchups": {
+   "bottom": {
+    "bottom": 0.8384,
+    "jungle": 0.0393,
+    "middle": 0.6502,
+    "support": 2.749,
+    "top": 1.7218
+   },
+   "jungle": {
+    "bottom": 2.8301,
+    "jungle": 0.087,
+    "middle": 1.3969,
+    "support": 1.9469,
+    "top": 2.767
+   },
+   "middle": {
+    "bottom": 0.7397,
+    "jungle": 0.3396,
+    "middle": 1.4072,
+    "support": 1.6313,
+    "top": 2.7027
+   },
+   "support": {
+    "bottom": 0.4163,
+    "jungle": 0.4788,
+    "middle": 2.3914,
+    "support": 1.8524,
+    "top": 2.2972
+   },
+   "top": {
+    "bottom": 2.8274,
+    "jungle": 2.2254,
+    "middle": 2.3856,
+    "support": 2.2197,
+    "top": 1.8687
+   }
+  },
+  "part": "line",
+  "set": "tirée 1",
+  "synergies": {
+   "bottom": {
+    "bottom": 0.4979,
+    "jungle": 0.8964,
+    "middle": 1.0836,
+    "support": 0.4371,
+    "top": 2.6812
+   },
+   "jungle": {
+    "bottom": 2.8844,
+    "jungle": 2.6172,
+    "middle": 0.8679,
+    "support": 1.6177,
+    "top": 2.9473
+   },
+   "middle": {
+    "bottom": 2.0719,
+    "jungle": 0.6143,
+    "middle": 2.8229,
+    "support": 2.8997,
+    "top": 2.0335
+   },
+   "support": {
+    "bottom": 0.0101,
+    "jungle": 0.9041,
+    "middle": 1.8093,
+    "support": 2.0338,
+    "top": 0.1954
+   },
+   "top": {
+    "bottom": 0.6284,
+    "jungle": 0.0053,
+    "middle": 2.6142,
+    "support": 0.6464,
+    "top": 0.3801
+   }
+  }
+ },
+ "output": {
+  "line": [
+   [
+    1,
+    "blue",
+    "bottom"
+   ],
+   [
+    2,
+    "red",
+    "bottom"
+   ],
+   [
+    3,
+    "red",
+    "jungle"
+   ],
+   [
+    4,
+    "blue",
+    "top"
+   ],
+   [
+    5,
+    "blue",
+    "jungle"
+   ],
+   [
+    6,
+    "red",
+    "support"
+   ],
+   [
+    7,
+    "red",
+    "middle"
+   ],
+   [
+    8,
+    "blue",
+    "support"
+   ],
+   [
+    9,
+    "blue",
+    "middle"
+   ],
+   [
+    10,
+    "red",
+    "top"
+   ]
+  ],
+  "meta": "[[\"blue\", \"bottom\"], [\"red\", \"bottom\"], [\"red\", \"jungle\"], [\"blue\", \"top\"], [\"blue\", \"jungle\"], [\"red\", \"support\"], [\"red\", \"middle\"], [\"blue\", \"support\"], [\"blue\", \"middle\"], [\"red\", \"top\"]]",
+  "roundtrip": [
+   [
+    1,
+    "blue",
+    "bottom"
+   ],
+   [
+    2,
+    "red",
+    "bottom"
+   ],
+   [
+    3,
+    "red",
+    "jungle"
+   ],
+   [
+    4,
+    "blue",
+    "top"
+   ],
+   [
+    5,
+    "blue",
+    "jungle"
+   ],
+   [
+    6,
+    "red",
+    "support"
+   ],
+   [
+    7,
+    "red",
+    "middle"
+   ],
+   [
+    8,
+    "blue",
+    "support"
+   ],
+   [
+    9,
+    "blue",
+    "middle"
+   ],
+   [
+    10,
+    "red",
+    "top"
+   ]
+  ]
+ },
+ "probe": "pick_order",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

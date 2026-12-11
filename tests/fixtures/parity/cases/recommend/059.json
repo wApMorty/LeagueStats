@@ -1,0 +1,125 @@
+{
+ "input": {
+  "lane": null,
+  "part": "tactics",
+  "trio": [
+   "Kennen",
+   "Olaf",
+   "Riven"
+  ]
+ },
+ "output": {
+  "coverage": {
+   "aggressive": true,
+   "covered": 172,
+   "decent": 49,
+   "difficult": [
+    [
+     "Janna",
+     "Riven",
+     -2.1926763990267637
+    ],
+    [
+     "Zoe",
+     "Olaf",
+     -1.2602826379542398
+    ],
+    [
+     "Leblanc",
+     "Riven",
+     -1.2326666666666666
+    ]
+   ],
+   "excellent": 53,
+   "good": 53,
+   "level": "excellent",
+   "percent": 99.42196531791907,
+   "struggling": 17,
+   "total": 173,
+   "uncovered": [
+    "MonkeyKing"
+   ]
+  },
+  "strong": [
+   {
+    "champion": "Kennen",
+    "strong": [
+     [
+      "Quinn",
+      7.53
+     ],
+     [
+      "Volibear",
+      4.795784753363229
+     ],
+     [
+      "Riven",
+      4.772913117546848
+     ],
+     [
+      "Warwick",
+      4.462964824120602
+     ],
+     [
+      "Heimerdinger",
+      4.28
+     ]
+    ]
+   },
+   {
+    "champion": "Olaf",
+    "strong": [
+     [
+      "Teemo",
+      5.849330578512396
+     ],
+     [
+      "Rammus",
+      5.255897435897436
+     ],
+     [
+      "Malzahar",
+      4.59860887801468
+     ],
+     [
+      "Fiddlesticks",
+      4.371240632805995
+     ],
+     [
+      "Vex",
+      4.293648010788941
+     ]
+    ]
+   },
+   {
+    "champion": "Riven",
+    "strong": [
+     [
+      "Naafiri",
+      4.62
+     ],
+     [
+      "Brand",
+      4.54131421744325
+     ],
+     [
+      "Zed",
+      4.45
+     ],
+     [
+      "Irelia",
+      4.279169811320755
+     ],
+     [
+      "Yasuo",
+      4.0432818532818535
+     ]
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

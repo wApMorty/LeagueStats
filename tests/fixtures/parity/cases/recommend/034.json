@@ -1,0 +1,97 @@
+{
+ "input": {
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "top",
+  "part": "trios",
+  "pool": [
+   "Ambessa",
+   "Riven",
+   "Malphite",
+   "Tryndamere",
+   "Yorick",
+   "Sion",
+   "Irelia",
+   "Olaf",
+   "Shen",
+   "Aurora",
+   "Gnar",
+   "Kennen",
+   "Ornn"
+  ]
+ },
+ "output": {
+  "classic": {
+   "champions": [
+    "Malphite",
+    "Shen",
+    "Ornn"
+   ],
+   "total_score": 2.378882428181089
+  },
+  "fixed": {
+   "champions": [
+    "Ambessa",
+    "Malphite",
+    "Ornn"
+   ],
+   "total_score": 2.204538336669344
+  },
+  "holistic": [
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.378882428181089,
+    "trio": [
+     "Malphite",
+     "Shen",
+     "Ornn"
+    ]
+   },
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.376901793808272,
+    "trio": [
+     "Malphite",
+     "Tryndamere",
+     "Ornn"
+    ]
+   },
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.3663537860480797,
+    "trio": [
+     "Malphite",
+     "Tryndamere",
+     "Shen"
+    ]
+   },
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.359705835341262,
+    "trio": [
+     "Malphite",
+     "Irelia",
+     "Ornn"
+    ]
+   },
+   {
+    "blind_strength": 1.4286036517047904,
+    "coverage": 1.0,
+    "total_score": 2.313187328516138,
+    "trio": [
+     "Malphite",
+     "Sion",
+     "Shen"
+    ]
+   }
+  ]
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

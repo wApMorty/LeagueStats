@@ -1,0 +1,42 @@
+{
+ "input": {
+  "ally_team": [],
+  "banned": [
+   "Yunara",
+   "Ryze"
+  ],
+  "enemy_team": [
+   "Gragas",
+   "Katarina"
+  ],
+  "gate": true,
+  "lane": "top",
+  "part": "recommendations",
+  "pool": [
+   "Shen",
+   "Teemo",
+   "Malphite"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Shen",
+    0.10037692410741483
+   ],
+   [
+    "Teemo",
+    -0.6682628262645984
+   ],
+   [
+    "Malphite",
+    -1.8115351647263411
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

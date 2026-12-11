@@ -1,0 +1,377 @@
+{
+ "input": {
+  "analysis": "counter_pick",
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "jungle",
+  "lane_champions": [
+   "Aatrox",
+   "Ambessa",
+   "Amumu",
+   "Belveth",
+   "Brand",
+   "Briar",
+   "Chogath",
+   "Darius",
+   "Diana",
+   "DrMundo",
+   "Ekko",
+   "Elise",
+   "Evelynn",
+   "Fiddlesticks",
+   "Fizz",
+   "Gragas",
+   "Graves",
+   "Gwen",
+   "Hecarim",
+   "Ivern",
+   "JarvanIV",
+   "Jax",
+   "Jayce",
+   "Karthus",
+   "Kayn",
+   "Khazix",
+   "Kindred",
+   "LeeSin",
+   "Lillia",
+   "Locke",
+   "Malphite",
+   "Maokai",
+   "MasterYi",
+   "MonkeyKing",
+   "Mordekaiser",
+   "Morgana",
+   "Naafiri",
+   "Nidalee",
+   "Nocturne",
+   "Nunu",
+   "Olaf",
+   "Pantheon",
+   "Poppy",
+   "Qiyana",
+   "Quinn",
+   "Rammus",
+   "RekSai",
+   "Rengar",
+   "Rumble",
+   "Sejuani",
+   "Shaco",
+   "Shen",
+   "Shyvana",
+   "Sion",
+   "Skarner",
+   "Sylas",
+   "Taliyah",
+   "Talon",
+   "Teemo",
+   "Trundle",
+   "Tryndamere",
+   "Udyr",
+   "Vi",
+   "Viego",
+   "Volibear",
+   "Warwick",
+   "XinZhao",
+   "Zaahen",
+   "Zac",
+   "Zed",
+   "Zyra"
+  ],
+  "part": "tier_list",
+  "pool": [
+   "Kayn",
+   "Lillia",
+   "Malphite",
+   "Hecarim",
+   "Talon",
+   "Elise",
+   "Ekko",
+   "Olaf",
+   "Taliyah",
+   "MasterYi",
+   "Trundle",
+   "Maokai",
+   "Chogath",
+   "Ivern",
+   "Morgana",
+   "Zaahen",
+   "Rammus",
+   "Darius",
+   "Vi",
+   "Jax",
+   "Mordekaiser",
+   "Fiddlesticks",
+   "Nocturne",
+   "Shyvana",
+   "Nidalee",
+   "Inconnu",
+   "Kayn"
+  ]
+ },
+ "output": [
+  {
+   "champion": "Lillia",
+   "metrics": {
+    "avg_performance_norm": 0.7313936418613454,
+    "counter_gain": 1.9682960511259127,
+    "final_score": 73.13936418613454
+   },
+   "score": 73.13936418613454,
+   "tier": "A"
+  },
+  {
+   "champion": "Zaahen",
+   "metrics": {
+    "avg_performance_norm": 0.7288523321553174,
+    "counter_gain": 1.961456984482767,
+    "final_score": 72.88523321553174
+   },
+   "score": 72.88523321553174,
+   "tier": "A"
+  },
+  {
+   "champion": "Mordekaiser",
+   "metrics": {
+    "avg_performance_norm": 0.7131553200010502,
+    "counter_gain": 1.9192138403407282,
+    "final_score": 71.31553200010502
+   },
+   "score": 71.31553200010502,
+   "tier": "A"
+  },
+  {
+   "champion": "Darius",
+   "metrics": {
+    "avg_performance_norm": 0.6986493044828623,
+    "counter_gain": 1.880175856650636,
+    "final_score": 69.86493044828623
+   },
+   "score": 69.86493044828623,
+   "tier": "A"
+  },
+  {
+   "champion": "Chogath",
+   "metrics": {
+    "avg_performance_norm": 0.6700799398294445,
+    "counter_gain": 1.8032911745697393,
+    "final_score": 67.00799398294444
+   },
+   "score": 67.00799398294444,
+   "tier": "A"
+  },
+  {
+   "champion": "Shyvana",
+   "metrics": {
+    "avg_performance_norm": 0.6582257690368676,
+    "counter_gain": 1.7713897247553527,
+    "final_score": 65.82257690368675
+   },
+   "score": 65.82257690368675,
+   "tier": "A"
+  },
+  {
+   "champion": "Rammus",
+   "metrics": {
+    "avg_performance_norm": 0.6156495417722355,
+    "counter_gain": 1.6568103584601481,
+    "final_score": 61.564954177223555
+   },
+   "score": 61.564954177223555,
+   "tier": "A"
+  },
+  {
+   "champion": "Trundle",
+   "metrics": {
+    "avg_performance_norm": 0.579644602730825,
+    "counter_gain": 1.5599153688402185,
+    "final_score": 57.964460273082494
+   },
+   "score": 57.964460273082494,
+   "tier": "A"
+  },
+  {
+   "champion": "Ivern",
+   "metrics": {
+    "avg_performance_norm": 0.5780718267598065,
+    "counter_gain": 1.5556827797720623,
+    "final_score": 57.80718267598065
+   },
+   "score": 57.80718267598065,
+   "tier": "A"
+  },
+  {
+   "champion": "Elise",
+   "metrics": {
+    "avg_performance_norm": 0.4633275227215195,
+    "counter_gain": 1.2468876965211644,
+    "final_score": 46.33275227215195
+   },
+   "score": 46.33275227215195,
+   "tier": "B"
+  },
+  {
+   "champion": "Fiddlesticks",
+   "metrics": {
+    "avg_performance_norm": 0.44472913469431796,
+    "counter_gain": 1.1968364906915845,
+    "final_score": 44.472913469431795
+   },
+   "score": 44.472913469431795,
+   "tier": "B"
+  },
+  {
+   "champion": "Maokai",
+   "metrics": {
+    "avg_performance_norm": 0.2788646952038619,
+    "counter_gain": 0.7504690319310278,
+    "final_score": 27.886469520386193
+   },
+   "score": 27.886469520386193,
+   "tier": "B"
+  },
+  {
+   "champion": "MasterYi",
+   "metrics": {
+    "avg_performance_norm": 0.24625727363517186,
+    "counter_gain": 0.662717299570169,
+    "final_score": 24.625727363517186
+   },
+   "score": 24.625727363517186,
+   "tier": "C"
+  },
+  {
+   "champion": "Ekko",
+   "metrics": {
+    "avg_performance_norm": 0.24584724868002206,
+    "counter_gain": 0.6616138575194143,
+    "final_score": 24.584724868002205
+   },
+   "score": 24.584724868002205,
+   "tier": "C"
+  },
+  {
+   "champion": "Nidalee",
+   "metrics": {
+    "avg_performance_norm": 0.20471767314933575,
+    "counter_gain": 0.5509276600081677,
+    "final_score": 20.471767314933576
+   },
+   "score": 20.471767314933576,
+   "tier": "C"
+  },
+  {
+   "champion": "Talon",
+   "metrics": {
+    "avg_performance_norm": 0.17702323043294269,
+    "counter_gain": 0.47639753133753426,
+    "final_score": 17.702323043294268
+   },
+   "score": 17.702323043294268,
+   "tier": "C"
+  },
+  {
+   "champion": "Taliyah",
+   "metrics": {
+    "avg_performance_norm": 0.17398500509810086,
+    "counter_gain": 0.4682211860882361,
+    "final_score": 17.398500509810084
+   },
+   "score": 17.398500509810084,
+   "tier": "C"
+  },
+  {
+   "champion": "Kayn",
+   "metrics": {
+    "avg_performance_norm": 0.12994662804811785,
+    "counter_gain": 0.3497069432997978,
+    "final_score": 12.994662804811785
+   },
+   "score": 12.994662804811785,
+   "tier": "C"
+  },
+  {
+   "champion": "Kayn",
+   "metrics": {
+    "avg_performance_norm": 0.12994662804811785,
+    "counter_gain": 0.3497069432997978,
+    "final_score": 12.994662804811785
+   },
+   "score": 12.994662804811785,
+   "tier": "C"
+  },
+  {
+   "champion": "Hecarim",
+   "metrics": {
+    "avg_performance_norm": 0.11394425356290384,
+    "counter_gain": 0.3066420207941467,
+    "final_score": 11.394425356290384
+   },
+   "score": 11.394425356290384,
+   "tier": "C"
+  },
+  {
+   "champion": "Jax",
+   "metrics": {
+    "avg_performance_norm": 0.056961559455987944,
+    "counter_gain": 0.15329257205171287,
+    "final_score": 5.696155945598794
+   },
+   "score": 5.696155945598794,
+   "tier": "C"
+  },
+  {
+   "champion": "Nocturne",
+   "metrics": {
+    "avg_performance_norm": 0.03549615939897752,
+    "counter_gain": 0.09552578307535861,
+    "final_score": 3.549615939897752
+   },
+   "score": 3.549615939897752,
+   "tier": "C"
+  },
+  {
+   "champion": "Vi",
+   "metrics": {
+    "avg_performance_norm": 0.011160833009736111,
+    "counter_gain": 0.030035568103152714,
+    "final_score": 1.116083300973611
+   },
+   "score": 1.116083300973611,
+   "tier": "C"
+  },
+  {
+   "champion": "Olaf",
+   "metrics": {
+    "avg_performance_norm": 0.008618770726363734,
+    "counter_gain": 0.02319447615525946,
+    "final_score": 0.8618770726363735
+   },
+   "score": 0.8618770726363735,
+   "tier": "C"
+  },
+  {
+   "champion": "Morgana",
+   "metrics": {
+    "avg_performance_norm": 0.00010513961184452784,
+    "counter_gain": 0.0002829473363807657,
+    "final_score": 0.010513961184452783
+   },
+   "score": 0.010513961184452783,
+   "tier": "C"
+  },
+  {
+   "champion": "Malphite",
+   "metrics": {
+    "avg_performance_norm": 3.6238267074962665e-05,
+    "counter_gain": 9.752291228806881e-05,
+    "final_score": 0.0036238267074962666
+   },
+   "score": 0.0036238267074962666,
+   "tier": "C"
+  }
+ ],
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

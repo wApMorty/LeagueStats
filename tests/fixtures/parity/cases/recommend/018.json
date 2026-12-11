@@ -1,0 +1,53 @@
+{
+ "input": {
+  "ally_team": [
+   "Pantheon",
+   "Jax"
+  ],
+  "banned": [
+   "Kindred",
+   "Nautilus",
+   "Sejuani"
+  ],
+  "enemy_team": [
+   "Ashe",
+   "Viego",
+   "Darius"
+  ],
+  "gate": false,
+  "lane": "jungle",
+  "part": "recommendations",
+  "pool": [
+   "Sejuani",
+   "Ivern",
+   "JarvanIV",
+   "Diana",
+   "Rammus"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Ivern",
+    1.6780624862499427
+   ],
+   [
+    "JarvanIV",
+    -0.21024376869521189
+   ],
+   [
+    "Rammus",
+    -1.3253642162956825
+   ],
+   [
+    "Diana",
+    -1.7117674237024094
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

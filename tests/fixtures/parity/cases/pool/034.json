@@ -1,0 +1,63 @@
+{
+ "input": {
+  "excluded": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "lane": "bottom",
+  "part": "generate",
+  "pool": [
+   "Ezreal",
+   "Sivir",
+   "Jhin",
+   "Caitlyn",
+   "Tristana"
+  ],
+  "scrapes": 1,
+  "size": 3
+ },
+ "output": {
+  "blind": [
+   [
+    "KogMaw",
+    1.8975228585176134
+   ],
+   [
+    "Zeri",
+    0.25440315213607456
+   ],
+   [
+    "Twitch",
+    0.033701621734755216
+   ]
+  ],
+  "candidates": 23,
+  "champions": [
+   "KogMaw",
+   "Zeri",
+   "Twitch"
+  ],
+  "counter_share": [
+   [
+    "KogMaw",
+    0.6270903056464187
+   ],
+   [
+    "Zeri",
+    0.1779169780321574
+   ],
+   [
+    "Twitch",
+    0.19499271632142395
+   ]
+  ],
+  "lane": "bottom",
+  "per_scrape": [
+   2.435991136462137
+  ],
+  "score": 2.435991136462137
+ },
+ "probe": "pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

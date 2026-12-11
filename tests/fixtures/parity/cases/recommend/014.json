@@ -1,0 +1,46 @@
+{
+ "input": {
+  "ally_team": [],
+  "banned": [
+   "Irelia",
+   "Evelynn",
+   "Nami"
+  ],
+  "enemy_team": [],
+  "gate": false,
+  "lane": "support",
+  "part": "recommendations",
+  "pool": [
+   "Nami",
+   "Seraphine",
+   "Karma",
+   "Soraka",
+   "Janna"
+  ]
+ },
+ "output": {
+  "scores": [
+   [
+    "Janna",
+    0.017588040154448148
+   ],
+   [
+    "Seraphine",
+    0.010797068695278522
+   ],
+   [
+    "Soraka",
+    -0.00018064826415309376
+   ],
+   [
+    "Karma",
+    -0.027748752980610858
+   ]
+  ],
+  "skipped": 0
+ },
+ "probe": "recommend",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
