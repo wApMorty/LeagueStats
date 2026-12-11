@@ -95,6 +95,10 @@ pour les flottants. Un écart est soit un bug Rust, soit un bug Python document�
   fichier Rust séparé (bruts zstd), `ls-train` entraîne en 0,54 s contre 21 s, `ls-update` refait
   les recalculs après scrape ([BASELINE.md](../migration/BASELINE.md), « Phase 3 »). Reste l'import
   à blanc de la vraie base et le recalcul du coaching qui la vérifie.
+- Phase 4 implémentée le 2026-12-12 (SPEC-65) : `ls-draft` porte le moteur de draft sans état
+  (`recommend(&Context, &DraftState)`), bans et cache `pool_bans`, analyse finale, conseils, instantané et
+  décision de build, égal au Python sur 697 drafts déroulées pick par pick ; p90 d'une recommandation
+  0,28 ms contre 14,1 ms ([BASELINE.md](../migration/BASELINE.md), « Phase 4 »).
 
 - Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
 - Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.

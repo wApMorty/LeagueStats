@@ -86,3 +86,19 @@ Graves, Yasuo, Ezreal, Lulu (logit 0,234520 des deux côtés, K de shrink 1552 e
 
 L'évaluation d'une draft n'est plus un coût : le seuil de fluidité se joue en phase 4 sur la
 recherche, qui en enchaîne des milliers.
+
+## Phase 4 : draft (SPEC-65 §4.5)
+
+Mesuré le 2026-12-12, même machine, même corpus (sonde `draft_recommend` : 697 drafts, 5 338 préfixes) :
+Rust par `cargo test -p ls-draft --release --test bench -- --ignored --nocapture`, Python par
+`python scripts/parity/baseline.py --draft`. Contexte construit une fois par draft, lecture de la session
+hors chrono ; p90 par `statistics.quantiles(n=10)[8]` des deux côtés.
+
+| Recommandation (`recommend` / `_provide`) | Python | Rust (release) | Gain |
+|---|---|---|---|
+| Médiane | 12,5 ms | 0,16 ms | ×78 |
+| p90 (seuil bloquant 200 ms) | 14,1 ms | 0,28 ms | ×50 |
+| Max | 276,5 ms | 0,81 ms | ×340 |
+
+Le calcul de la draft n'est plus le poste lent : les secondes des tours lents de la phase 0 viennent des
+requêtes LCU, qui se jouent en phase 5.

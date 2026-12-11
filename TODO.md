@@ -90,7 +90,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟠 CI (`sqlx prepare --check`) à confirmer au push |
 | 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟠 implémentée, scrape croisé à faire |
 | 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | ✅ |
-| 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟡 rédigée |
+| 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟠 implémentée, recette à faire |
 | 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟡 rédigée |
 | 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟡 rédigée |
 | 6b | Écrans hors partie | SPEC-68 | 🟡 rédigée |
@@ -179,7 +179,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 346 | Conseils et instantané : `snapshot`, place de pick, échange de rôle, duel ; sondes | 3 | 343 | ✅ 356 cas (`pick_advice` 160, `swap_advice` 120, `duel_summary` 46, `snapshot` 30) ; victoire par champion libre et conseil de phase portés |
 | 347 | Loadout : sélection de build, décision de cible ; sondes `loadout_build`, `loadout_target` | 5 | 342, SPEC-64 (338) | ✅ 253 cas (`loadout_build` 243, `loadout_target` 10) ; chargement des pages et écriture dans le client en phase 5 |
 | 348 | Corpus `crawl_parity.db` dans le dump, bench bloquant, `baseline.py --draft` | 5 | 343 | ✅ 219 drafts crawl (1 200 préfixes, 159 avec réponse du vis-à-vis), 697 drafts au total ; p90 `recommend` 0,28 ms Rust contre 14,1 ms Python (seuil 200 ms) |
-| 349 | Clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 2 | 344 à 348 | ⬜ |
+| 349 | Clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 2 | 344 à 348 | ✅ BASELINE.md « Phase 4 » (p90 0,28 ms contre 14,1 ms), ADR-005, statut 🟠, écarts en §8 ; recette de @pj35 à faire (critère 6 réel, 20 drafts réelles) |
 
 ### SPEC-66 — Phase 5 : `ls-lcu` et `ls-live`, boucle du Live Coach
 

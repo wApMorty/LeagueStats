@@ -1,6 +1,7 @@
 # SPEC-65 — Migration Rust, phase 4 : `ls-draft` (moteur de draft, recommandations, loadout)
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
+**Statut** : 🟠 Implémentée le 2026-12-12 (342 à 349, écarts en §8) ; reste la recette de @pj35 (critère 6
+en réel, vérification de bout en bout). Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 4 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-draft` : moteur de draft, recommandations, loadout ».
@@ -140,3 +141,36 @@ pool, stratégie et modèle n'ont pas changé depuis (écarts expliqués dans BA
 - ❌ Affichage de la draft : phase 6a.
 - ❌ Console (`commands.py`, `display.py`), diagnostic RSS : non portés (§2).
 - ❌ Nouveau terme ou nouvelle stratégie : gel des fonctionnalités (ADR-005).
+
+## 8. Écarts d'implémentation
+
+Consignés pendant `/implement` (tâches 342 à 349, 2026-12-11 et 2026-12-12).
+
+- **Signatures (§4.1)** : `parse_session(session, &mut forced_roles, distributions) -> Parsed` (le Python
+  purge les rôles forcés et lit les distributions) ; `build_for(general, Option<duel>)` (le ratio se lit
+  dans la page du duel) ; le module de fin de draft s'appelle `final_analysis.rs` (`final` est réservé).
+  `Context::models()` et `Context::strategy()` servent l'analyse finale et l'instantané.
+- **Constantes (§4.2)** : celles de `role_inference_config` restent dans `config::analysis`, où elles
+  étaient déjà. `MODEL_VERSION` et les réglages de l'avis de calibration sont dans `config::draft`.
+  `SEARCH_TOP_N` vaut 8 comme dans le Python (la mesure de 2026-10 parlait de 12).
+- **Cache des bans (§4.3)** : `pool_bans` porte aussi `best_response_champion`, `best_response_value` et
+  `matchups_count`, que le cache Python garde et que le conseil de ban réaffiche. Le recalcul tourne après
+  celui du K du shrink : le Python calculait les bans avec le K précédent (corrigé côté Rust).
+- **Candidats de la réponse du vis-à-vis** : tous les champions joués sur la lane, par parties décroissantes
+  (`get_lane_popularity`), sans le seuil de 1 % de la règle D.
+- **Corpus (§2, §4.4)** : 478 prédictions de `parity.db` (et non 469), joueur local à la cellule du
+  `picked_champion_id`, sinon au poste top ; 219 parties de `crawl_parity.db`, poste local tournant
+  (`rang % 5`), stratégies système tour à tour, bans réels. Seuls les préfixes où le joueur local a encore
+  à jouer sont gardés : 697 drafts, 5 338 préfixes, 159 avec une réponse du vis-à-vis. Fixtures
+  `draft_recommend` : 22,4 Mo.
+- **Critère 6** : `ls-update --out` lance un scrape réseau complet ; vérifié par `ls-model/tests/refresh.rs`
+  (`after_scrape` sur `parity.db` importé avec des pools : 82 et 71 menaces écrites). Le lancement réel
+  reste à @pj35.
+- **Tests** : `ls-model` et `ls-draft` compilés en `opt-level = 3` en debug (`rust/Cargo.toml`) : parité de
+  la recommandation 185 s → 41 s.
+- **Limites connues** : `serde_json` sans `preserve_order` trie les clés des pages OneTricks, ce qui ne joue
+  qu'à égalité exacte de part entre onglets ; une substitution de sorts autre qu'à deux sorts rend `None` ;
+  `infer_team_roles` omet (au lieu de lever) plus de cinq champions libres.
+- **Laissé à la phase 5** : survol et ban automatiques, caches de l'importeur et des conseils, lecture de la
+  séquence de pick dans `db_meta`, chargement des pages OneTricks, écriture de la build, console, bus,
+  écritures en base du rapprochement et de l'avis de calibration, `format_summary`.
