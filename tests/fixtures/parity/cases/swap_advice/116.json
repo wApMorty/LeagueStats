@@ -1,0 +1,64 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    61,
+    "middle"
+   ],
+   [
+    7,
+    145,
+    "support"
+   ],
+   [
+    8,
+    133,
+    "top"
+   ],
+   [
+    9,
+    526,
+    "bottom"
+   ]
+  ],
+  "enemies": [
+   [
+    81,
+    "bottom"
+   ],
+   [
+    115,
+    "top"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 9,
+  "swaps": [
+   {
+    "cell_id": 7,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 7,
+    "champion": "Kaisa",
+    "gain_pts": 1.3467867139832612,
+    "kind": "position",
+    "reason": "Rell en support, Kaisa en bottom"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

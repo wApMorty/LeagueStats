@@ -1,0 +1,30 @@
+{
+ "input": {
+  "lane": "top",
+  "meta": null,
+  "my_cell": 7,
+  "ranks": {
+   "5": 2,
+   "6": 7,
+   "7": 6,
+   "8": 3,
+   "9": 10
+  },
+  "swaps": [
+   {
+    "cell_id": null,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "INVALID"
+   }
+  ]
+ },
+ "output": {
+  "advice": null,
+  "effects": {}
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

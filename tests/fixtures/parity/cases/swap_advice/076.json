@@ -1,0 +1,57 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    876,
+    "jungle"
+   ],
+   [
+    6,
+    145,
+    "bottom"
+   ],
+   [
+    7,
+    53,
+    "support"
+   ],
+   [
+    8,
+    7,
+    null
+   ],
+   [
+    9,
+    92,
+    "middle"
+   ]
+  ],
+  "enemies": [
+   [
+    777,
+    "bottom"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 9,
+  "swaps": [
+   {
+    "cell_id": 8,
+    "id": 9,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": [],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

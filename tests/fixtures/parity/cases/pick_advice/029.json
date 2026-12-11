@@ -1,0 +1,50 @@
+{
+ "input": {
+  "lane": "bottom",
+  "meta": "[[\"blue\", \"bottom\"], [\"red\", \"support\"], [\"red\", \"bottom\"], [\"blue\", \"support\"], [\"blue\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"middle\"], [\"blue\", \"middle\"], [\"blue\", \"top\"], [\"red\", \"top\"]]",
+  "my_cell": 5,
+  "ranks": {
+   "5": 2,
+   "6": 3,
+   "7": 10,
+   "8": 7,
+   "9": 6
+  },
+  "swaps": [
+   {
+    "cell_id": 9,
+    "id": 1,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": {
+   "cell_id": null,
+   "current": 2,
+   "lane": "bottom",
+   "mode": "counter",
+   "side": "red",
+   "target": 3,
+   "target_cell": false
+  },
+  "effects": {
+   "0": null,
+   "1": null,
+   "2": null,
+   "3": null,
+   "4": null,
+   "5": null,
+   "6": "closer",
+   "7": "farther",
+   "8": "farther",
+   "9": "farther",
+   "99": null
+  }
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "input": {
+  "lane": "support",
+  "meta": "pas du json",
+  "my_cell": 0,
+  "ranks": {
+   "5": 7,
+   "6": 3,
+   "7": 2,
+   "8": 6,
+   "9": 10
+  },
+  "swaps": [
+   {
+    "cell_id": 6,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 99,
+    "id": 2,
+    "kind": "pick_order",
+    "state": "SENT"
+   },
+   {
+    "cell_id": 8,
+    "id": 3,
+    "kind": "pick_order",
+    "state": "INVALID"
+   },
+   {
+    "cell_id": 6,
+    "id": 4,
+    "kind": "pick_order",
+    "state": "SENT"
+   }
+  ]
+ },
+ "output": {
+  "advice": null,
+  "effects": {}
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

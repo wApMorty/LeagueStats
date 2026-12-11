@@ -1,0 +1,55 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    119,
+    "bottom"
+   ],
+   [
+    1,
+    246,
+    "jungle"
+   ],
+   [
+    2,
+    61,
+    "middle"
+   ],
+   [
+    4,
+    23,
+    "top"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 0,
+  "swaps": [
+   {
+    "cell_id": 1,
+    "id": 1,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 1,
+    "champion": "Qiyana",
+    "gain_pts": 3.7306851692398837,
+    "kind": "position",
+    "reason": "Draven en jungle, Qiyana en bottom"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    60,
+    "middle"
+   ],
+   [
+    1,
+    901,
+    "bottom"
+   ],
+   [
+    2,
+    246,
+    "jungle"
+   ],
+   [
+    4,
+    147,
+    "support"
+   ]
+  ],
+  "enemies": [
+   [
+    29,
+    "middle"
+   ],
+   [
+    32,
+    "jungle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 0,
+  "swaps": [
+   {
+    "cell_id": 3,
+    "id": 1,
+    "kind": "position",
+    "state": "INVALID"
+   },
+   {
+    "cell_id": 4,
+    "id": 2,
+    "kind": "position",
+    "state": "RECEIVED"
+   },
+   {
+    "cell_id": 4,
+    "id": 3,
+    "kind": "position",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 2,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 2,
+    "champion": "Qiyana",
+    "gain_pts": 4.751729377214953,
+    "kind": "position",
+    "reason": "Elise en jungle, Qiyana en middle"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

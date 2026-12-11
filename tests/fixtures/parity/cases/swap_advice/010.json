@@ -1,0 +1,95 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    246,
+    "jungle"
+   ],
+   [
+    6,
+    202,
+    "support"
+   ],
+   [
+    7,
+    799,
+    "top"
+   ],
+   [
+    8,
+    526,
+    "bottom"
+   ],
+   [
+    9,
+    805,
+    "middle"
+   ]
+  ],
+  "enemies": [
+   [
+    51,
+    "top"
+   ],
+   [
+    43,
+    "middle"
+   ],
+   [
+    126,
+    "bottom"
+   ],
+   [
+    75,
+    "support"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 8,
+  "swaps": [
+   {
+    "cell_id": 9,
+    "id": 1,
+    "kind": "position",
+    "state": "SENT"
+   },
+   {
+    "cell_id": 7,
+    "id": 2,
+    "kind": "position",
+    "state": "INVALID"
+   },
+   {
+    "cell_id": 5,
+    "id": 3,
+    "kind": "position",
+    "state": "SENT"
+   },
+   {
+    "cell_id": 6,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 6,
+    "champion": "Jhin",
+    "gain_pts": 4.475818423716637,
+    "kind": "position",
+    "reason": "Rell en support, Jhin en bottom"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

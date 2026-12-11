@@ -1,0 +1,85 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    57,
+    "middle"
+   ],
+   [
+    6,
+    804,
+    "bottom"
+   ],
+   [
+    7,
+    805,
+    "jungle"
+   ],
+   [
+    8,
+    117,
+    "support"
+   ],
+   [
+    9,
+    92,
+    null
+   ]
+  ],
+  "enemies": [
+   [
+    91,
+    "jungle"
+   ],
+   [
+    145,
+    "middle"
+   ],
+   [
+    235,
+    "bottom"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 7,
+  "swaps": [
+   {
+    "cell_id": 99,
+    "id": 1,
+    "kind": "position",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 7,
+    "id": 2,
+    "kind": "pick_order",
+    "state": "RECEIVED"
+   },
+   {
+    "cell_id": 5,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 5,
+    "champion": "Maokai",
+    "gain_pts": 4.338835745044994,
+    "kind": "position",
+    "reason": "Locke en middle, Maokai en jungle"
+   }
+  ],
+  "open_pick_order": true,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

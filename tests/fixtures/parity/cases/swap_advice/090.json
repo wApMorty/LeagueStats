@@ -1,0 +1,40 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    121,
+    "jungle"
+   ],
+   [
+    6,
+    412,
+    "support"
+   ],
+   [
+    7,
+    910,
+    "bottom"
+   ],
+   [
+    8,
+    516,
+    "top"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 6,
+  "swaps": []
+ },
+ "output": {
+  "advice": [],
+  "open_pick_order": false,
+  "open_position": false
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

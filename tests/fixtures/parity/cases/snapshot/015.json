@@ -1,0 +1,2578 @@
+{
+ "input": {
+  "ban_rows": [
+   [
+    895,
+    5.881471526202654,
+    43,
+    2.3057713196254763,
+    47
+   ],
+   [
+    38,
+    5.831116332988158,
+    122,
+    7.285919837272438,
+    54
+   ],
+   [
+    83,
+    5.414731503697214,
+    8,
+    -0.7051882207937747,
+    29
+   ],
+   [
+    21,
+    5.296697375433288,
+    805,
+    -1.5159869539079456,
+    50
+   ],
+   [
+    15,
+    5.028584242413749,
+    497,
+    -1.9598654542592024,
+    10
+   ],
+   [
+    69,
+    4.84453817581205,
+    79,
+    -0.34052536976703673,
+    12
+   ],
+   [
+    89,
+    4.3587207359233275,
+    78,
+    5.6334025318455225,
+    8
+   ],
+   [
+    99,
+    4.102691575603616,
+    59,
+    -1.2551026018936622,
+    25
+   ],
+   [
+    421,
+    3.3262521077990805,
+    777,
+    -0.8867685067199698,
+    37
+   ],
+   [
+    117,
+    3.2462116336827993,
+    64,
+    3.829090200050681,
+    46
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "loadout": null,
+  "mastery_games": [
+   [
+    "Kennen",
+    18.83605878437198
+   ],
+   [
+    "Kennen",
+    14.758479333759652
+   ],
+   [
+    "Kennen",
+    -5.316186084971839
+   ],
+   [
+    "Kennen",
+    15.320925456655068
+   ],
+   [
+    "Kennen",
+    -13.23013312241083
+   ],
+   [
+    "Kennen",
+    10.237239558408405
+   ],
+   [
+    "Kennen",
+    -25.71475989725003
+   ],
+   [
+    "Kennen",
+    -15.8412768758846
+   ],
+   [
+    "Kennen",
+    23.093496403768228
+   ],
+   [
+    "Kennen",
+    13.109591128225915
+   ],
+   [
+    "Olaf",
+    -15.487072702147488
+   ],
+   [
+    "Olaf",
+    -9.051149922159908
+   ],
+   [
+    "Olaf",
+    21.042322869747053
+   ],
+   [
+    "Ambessa",
+    -15.110115496216691
+   ],
+   [
+    "Ambessa",
+    20.11485969809302
+   ],
+   [
+    "Ambessa",
+    5.154855651096149
+   ],
+   [
+    "Ambessa",
+    -15.765353457422407
+   ],
+   [
+    "Ambessa",
+    -27.42101291657161
+   ],
+   [
+    "Ambessa",
+    -0.7483237189057057
+   ],
+   [
+    "Ambessa",
+    -29.208876762750503
+   ],
+   [
+    "Ambessa",
+    14.45009042454025
+   ],
+   [
+    "Ambessa",
+    -21.517947005048455
+   ],
+   [
+    "Ambessa",
+    -29.474413565173812
+   ],
+   [
+    "Ambessa",
+    26.567347269040766
+   ],
+   [
+    "Ambessa",
+    -3.6460497439773007
+   ],
+   [
+    "Ambessa",
+    -16.343331681455414
+   ]
+  ],
+  "pick_order_meta": "[[\"blue\", \"bottom\"], [\"red\", \"support\"], [\"red\", \"bottom\"], [\"blue\", \"support\"], [\"blue\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"middle\"], [\"blue\", \"middle\"], [\"blue\", \"top\"], [\"red\", \"top\"]]",
+  "pool": [
+   799,
+   83,
+   2,
+   85,
+   92,
+   103
+  ],
+  "pool_name": null,
+  "session": {
+   "actions": [
+    [
+     {
+      "actorCellId": 0,
+      "championId": 222,
+      "completed": true,
+      "id": 0,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 1,
+      "championId": 412,
+      "completed": true,
+      "id": 1,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 2,
+      "championId": 246,
+      "completed": true,
+      "id": 2,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 3,
+      "championId": 134,
+      "completed": true,
+      "id": 3,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 4,
+      "championId": 54,
+      "completed": true,
+      "id": 4,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 5,
+      "championId": 39,
+      "completed": true,
+      "id": 5,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 6,
+      "championId": 51,
+      "completed": true,
+      "id": 6,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 7,
+      "championId": 432,
+      "completed": true,
+      "id": 7,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 8,
+      "championId": 99,
+      "completed": true,
+      "id": 8,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     },
+     {
+      "actorCellId": 9,
+      "championId": 887,
+      "completed": true,
+      "id": 9,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "ban"
+     }
+    ],
+    [
+     {
+      "actorCellId": 0,
+      "championId": 104,
+      "completed": true,
+      "id": 10,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 5,
+      "championId": 143,
+      "completed": true,
+      "id": 11,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 6,
+      "championId": 0,
+      "completed": false,
+      "id": 12,
+      "isAllyAction": true,
+      "isInProgress": true,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 1,
+      "championId": 0,
+      "completed": false,
+      "id": 13,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 2,
+      "championId": 0,
+      "completed": false,
+      "id": 14,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 7,
+      "championId": 0,
+      "completed": false,
+      "id": 15,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 8,
+      "championId": 0,
+      "completed": false,
+      "id": 16,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 3,
+      "championId": 0,
+      "completed": false,
+      "id": 17,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 4,
+      "championId": 0,
+      "completed": false,
+      "id": 18,
+      "isAllyAction": false,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 9,
+      "championId": 0,
+      "completed": false,
+      "id": 19,
+      "isAllyAction": true,
+      "isInProgress": false,
+      "pickTurn": 0,
+      "type": "pick"
+     }
+    ]
+   ],
+   "localPlayerCellId": 9,
+   "myTeam": [
+    {
+     "assignedPosition": "jungle",
+     "cellId": 5,
+     "championId": 143,
+     "championPickIntent": 0,
+     "selectedSkinId": 143000
+    },
+    {
+     "assignedPosition": "utility",
+     "cellId": 6,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    },
+    {
+     "assignedPosition": "bottom",
+     "cellId": 7,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    },
+    {
+     "assignedPosition": "middle",
+     "cellId": 8,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    },
+    {
+     "assignedPosition": "top",
+     "cellId": 9,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    }
+   ],
+   "theirTeam": [
+    {
+     "assignedPosition": "",
+     "cellId": 0,
+     "championId": 104,
+     "championPickIntent": 0,
+     "selectedSkinId": 104000
+    },
+    {
+     "assignedPosition": "",
+     "cellId": 1,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    },
+    {
+     "assignedPosition": "",
+     "cellId": 2,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    },
+    {
+     "assignedPosition": "",
+     "cellId": 3,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    },
+    {
+     "assignedPosition": "",
+     "cellId": 4,
+     "championId": 0,
+     "championPickIntent": 0,
+     "selectedSkinId": 0
+    }
+   ],
+   "timer": {
+    "adjustedTimeLeftInPhase": 21500,
+    "phase": "BAN_PICK",
+    "totalTimeInPhase": 30000
+   }
+  },
+  "strategies": [
+   "Simple",
+   "Counter",
+   "Complet",
+   "Arbre"
+  ],
+  "strategy": "Arbre"
+ },
+ "output": {
+  "acting_cell": 6,
+  "advice": "[PICK] C'est le moment de sécuriser votre champion !",
+  "allies": [
+   {
+    "cell_id": 5,
+    "champion": "Zyra",
+    "champion_id": 143,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": false,
+    "pick_order": 2,
+    "role": "jungle",
+    "role_confidence": 1.0,
+    "role_source": "lcu",
+    "skin_id": 143000,
+    "team": "ally"
+   },
+   {
+    "cell_id": 6,
+    "champion": null,
+    "champion_id": 0,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": true,
+    "is_local": false,
+    "pick_order": 3,
+    "role": "support",
+    "role_confidence": null,
+    "role_source": null,
+    "skin_id": 0,
+    "team": "ally"
+   },
+   {
+    "cell_id": 7,
+    "champion": null,
+    "champion_id": 0,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": false,
+    "pick_order": 6,
+    "role": "bottom",
+    "role_confidence": null,
+    "role_source": null,
+    "skin_id": 0,
+    "team": "ally"
+   },
+   {
+    "cell_id": 8,
+    "champion": null,
+    "champion_id": 0,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": false,
+    "pick_order": 7,
+    "role": "middle",
+    "role_confidence": null,
+    "role_source": null,
+    "skin_id": 0,
+    "team": "ally"
+   },
+   {
+    "cell_id": 9,
+    "champion": null,
+    "champion_id": 0,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": true,
+    "pick_order": 10,
+    "role": "top",
+    "role_confidence": null,
+    "role_source": null,
+    "skin_id": 0,
+    "team": "ally"
+   }
+  ],
+  "ally_bans": [
+   {
+    "champion": "Irelia",
+    "champion_id": 39,
+    "team": "ally"
+   },
+   {
+    "champion": "Caitlyn",
+    "champion_id": 51,
+    "team": "ally"
+   },
+   {
+    "champion": "Bard",
+    "champion_id": 432,
+    "team": "ally"
+   },
+   {
+    "champion": "Lux",
+    "champion_id": 99,
+    "team": "ally"
+   },
+   {
+    "champion": "Gwen",
+    "champion_id": 887,
+    "team": "ally"
+   }
+  ],
+  "ban_advice": [],
+  "base_probability": 0.5165955699866872,
+  "champions": [
+   {
+    "ban_gain": null,
+    "champion": "Aatrox",
+    "champion_id": 266,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5179879673085753
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ahri",
+    "champion_id": 103,
+    "roles": [
+     "middle"
+    ],
+    "win_probability": 0.5166661074783947
+   },
+   {
+    "ban_gain": null,
+    "champion": "Akali",
+    "champion_id": 84,
+    "roles": [
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5172681838366329
+   },
+   {
+    "ban_gain": null,
+    "champion": "Akshan",
+    "champion_id": 166,
+    "roles": [
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5289851476626624
+   },
+   {
+    "ban_gain": null,
+    "champion": "Alistar",
+    "champion_id": 12,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5196275383379255
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ambessa",
+    "champion_id": 799,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.48970811098016837
+   },
+   {
+    "ban_gain": null,
+    "champion": "Amumu",
+    "champion_id": 32,
+    "roles": [
+     "jungle",
+     "support"
+    ],
+    "win_probability": 0.5142442790589309
+   },
+   {
+    "ban_gain": null,
+    "champion": "Anivia",
+    "champion_id": 34,
+    "roles": [
+     "middle",
+     "top",
+     "support"
+    ],
+    "win_probability": 0.527489435987934
+   },
+   {
+    "ban_gain": null,
+    "champion": "Annie",
+    "champion_id": 1,
+    "roles": [
+     "middle",
+     "support"
+    ],
+    "win_probability": 0.5096411989507404
+   },
+   {
+    "ban_gain": null,
+    "champion": "Aphelios",
+    "champion_id": 523,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5190362465726304
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ashe",
+    "champion_id": 22,
+    "roles": [
+     "bottom",
+     "support"
+    ],
+    "win_probability": 0.5126594537067249
+   },
+   {
+    "ban_gain": null,
+    "champion": "AurelionSol",
+    "champion_id": 136,
+    "roles": [
+     "middle",
+     "bottom",
+     "top"
+    ],
+    "win_probability": 0.5298360187878598
+   },
+   {
+    "ban_gain": null,
+    "champion": "Aurora",
+    "champion_id": 893,
+    "roles": [
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5222001084256811
+   },
+   {
+    "ban_gain": null,
+    "champion": "Azir",
+    "champion_id": 268,
+    "roles": [
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5125683540085194
+   },
+   {
+    "ban_gain": null,
+    "champion": "Bard",
+    "champion_id": 432,
+    "roles": [
+     "support"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Belveth",
+    "champion_id": 200,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5141429397678101
+   },
+   {
+    "ban_gain": null,
+    "champion": "Blitzcrank",
+    "champion_id": 53,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5275894608619681
+   },
+   {
+    "ban_gain": null,
+    "champion": "Brand",
+    "champion_id": 63,
+    "roles": [
+     "support",
+     "middle",
+     "bottom",
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5063988518922515
+   },
+   {
+    "ban_gain": null,
+    "champion": "Braum",
+    "champion_id": 201,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5246211591248545
+   },
+   {
+    "ban_gain": null,
+    "champion": "Briar",
+    "champion_id": 233,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.514349202333644
+   },
+   {
+    "ban_gain": null,
+    "champion": "Caitlyn",
+    "champion_id": 51,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Camille",
+    "champion_id": 164,
+    "roles": [
+     "top",
+     "support"
+    ],
+    "win_probability": 0.5332964624111497
+   },
+   {
+    "ban_gain": null,
+    "champion": "Cassiopeia",
+    "champion_id": 69,
+    "roles": [
+     "middle",
+     "top",
+     "bottom"
+    ],
+    "win_probability": 0.5138402879762439
+   },
+   {
+    "ban_gain": null,
+    "champion": "Chogath",
+    "champion_id": 31,
+    "roles": [
+     "jungle",
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.515656833546846
+   },
+   {
+    "ban_gain": null,
+    "champion": "Corki",
+    "champion_id": 42,
+    "roles": [
+     "bottom",
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.48396770455014937
+   },
+   {
+    "ban_gain": null,
+    "champion": "Darius",
+    "champion_id": 122,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5266257664323136
+   },
+   {
+    "ban_gain": null,
+    "champion": "Diana",
+    "champion_id": 131,
+    "roles": [
+     "middle",
+     "jungle"
+    ],
+    "win_probability": 0.5226815486949624
+   },
+   {
+    "ban_gain": null,
+    "champion": "Draven",
+    "champion_id": 119,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5162843408788588
+   },
+   {
+    "ban_gain": null,
+    "champion": "DrMundo",
+    "champion_id": 36,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5222377144286761
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ekko",
+    "champion_id": 245,
+    "roles": [
+     "middle",
+     "jungle"
+    ],
+    "win_probability": 0.5213825364785354
+   },
+   {
+    "ban_gain": null,
+    "champion": "Elise",
+    "champion_id": 60,
+    "roles": [
+     "jungle",
+     "support"
+    ],
+    "win_probability": 0.5174115754984344
+   },
+   {
+    "ban_gain": null,
+    "champion": "Evelynn",
+    "champion_id": 28,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5272712508773596
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ezreal",
+    "champion_id": 81,
+    "roles": [
+     "bottom",
+     "middle"
+    ],
+    "win_probability": 0.5276155397033666
+   },
+   {
+    "ban_gain": null,
+    "champion": "Fiddlesticks",
+    "champion_id": 9,
+    "roles": [
+     "jungle",
+     "support",
+     "top"
+    ],
+    "win_probability": 0.5108525996877683
+   },
+   {
+    "ban_gain": null,
+    "champion": "Fiora",
+    "champion_id": 114,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.5232295556717056
+   },
+   {
+    "ban_gain": null,
+    "champion": "Fizz",
+    "champion_id": 105,
+    "roles": [
+     "middle",
+     "jungle"
+    ],
+    "win_probability": 0.5096042090893205
+   },
+   {
+    "ban_gain": null,
+    "champion": "Galio",
+    "champion_id": 3,
+    "roles": [
+     "middle",
+     "support",
+     "top"
+    ],
+    "win_probability": 0.5220712807156447
+   },
+   {
+    "ban_gain": null,
+    "champion": "Gangplank",
+    "champion_id": 41,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5196609802087067
+   },
+   {
+    "ban_gain": null,
+    "champion": "Garen",
+    "champion_id": 86,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5265033300133997
+   },
+   {
+    "ban_gain": null,
+    "champion": "Gnar",
+    "champion_id": 150,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.49794708269738075
+   },
+   {
+    "ban_gain": null,
+    "champion": "Gragas",
+    "champion_id": 79,
+    "roles": [
+     "top",
+     "jungle",
+     "middle",
+     "support"
+    ],
+    "win_probability": 0.513689892971556
+   },
+   {
+    "ban_gain": null,
+    "champion": "Graves",
+    "champion_id": 104,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Gwen",
+    "champion_id": 887,
+    "roles": [
+     "top",
+     "jungle",
+     "middle"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Hecarim",
+    "champion_id": 120,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5203041216671852
+   },
+   {
+    "ban_gain": null,
+    "champion": "Heimerdinger",
+    "champion_id": 74,
+    "roles": [
+     "top",
+     "middle",
+     "support",
+     "bottom"
+    ],
+    "win_probability": 0.508907425584683
+   },
+   {
+    "ban_gain": null,
+    "champion": "Hwei",
+    "champion_id": 910,
+    "roles": [
+     "middle",
+     "bottom",
+     "support"
+    ],
+    "win_probability": 0.511409170074895
+   },
+   {
+    "ban_gain": null,
+    "champion": "Illaoi",
+    "champion_id": 420,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.5199973376347898
+   },
+   {
+    "ban_gain": null,
+    "champion": "Irelia",
+    "champion_id": 39,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ivern",
+    "champion_id": 427,
+    "roles": [
+     "jungle",
+     "support",
+     "top"
+    ],
+    "win_probability": 0.5025649853077523
+   },
+   {
+    "ban_gain": null,
+    "champion": "Janna",
+    "champion_id": 40,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5153505966261602
+   },
+   {
+    "ban_gain": null,
+    "champion": "JarvanIV",
+    "champion_id": 59,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5106484890418137
+   },
+   {
+    "ban_gain": null,
+    "champion": "Jax",
+    "champion_id": 24,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5060777177832223
+   },
+   {
+    "ban_gain": null,
+    "champion": "Jayce",
+    "champion_id": 126,
+    "roles": [
+     "top",
+     "jungle",
+     "middle"
+    ],
+    "win_probability": 0.49948716545553234
+   },
+   {
+    "ban_gain": null,
+    "champion": "Jhin",
+    "champion_id": 202,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5257708784620824
+   },
+   {
+    "ban_gain": null,
+    "champion": "Jinx",
+    "champion_id": 222,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Kaisa",
+    "champion_id": 145,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5178836578202218
+   },
+   {
+    "ban_gain": null,
+    "champion": "Kalista",
+    "champion_id": 429,
+    "roles": [
+     "bottom",
+     "top"
+    ],
+    "win_probability": 0.5129436190584669
+   },
+   {
+    "ban_gain": null,
+    "champion": "Karma",
+    "champion_id": 43,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5262226826323858
+   },
+   {
+    "ban_gain": null,
+    "champion": "Karthus",
+    "champion_id": 30,
+    "roles": [
+     "jungle",
+     "bottom",
+     "middle"
+    ],
+    "win_probability": 0.5231881473594384
+   },
+   {
+    "ban_gain": null,
+    "champion": "Kassadin",
+    "champion_id": 38,
+    "roles": [
+     "middle"
+    ],
+    "win_probability": 0.5220908442477457
+   },
+   {
+    "ban_gain": null,
+    "champion": "Katarina",
+    "champion_id": 55,
+    "roles": [
+     "middle",
+     "bottom"
+    ],
+    "win_probability": 0.5114200948835989
+   },
+   {
+    "ban_gain": null,
+    "champion": "Kayle",
+    "champion_id": 10,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5292706115687369
+   },
+   {
+    "ban_gain": null,
+    "champion": "Kayn",
+    "champion_id": 141,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5064888964797005
+   },
+   {
+    "ban_gain": null,
+    "champion": "Kennen",
+    "champion_id": 85,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5395844123409617
+   },
+   {
+    "ban_gain": null,
+    "champion": "Khazix",
+    "champion_id": 121,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5130588059277702
+   },
+   {
+    "ban_gain": null,
+    "champion": "Kindred",
+    "champion_id": 203,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5151437296759693
+   },
+   {
+    "ban_gain": null,
+    "champion": "Kled",
+    "champion_id": 240,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5265123776753909
+   },
+   {
+    "ban_gain": null,
+    "champion": "KogMaw",
+    "champion_id": 96,
+    "roles": [
+     "bottom",
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5139919932862561
+   },
+   {
+    "ban_gain": null,
+    "champion": "KSante",
+    "champion_id": 897,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.4872674706393802
+   },
+   {
+    "ban_gain": null,
+    "champion": "Leblanc",
+    "champion_id": 7,
+    "roles": [
+     "middle",
+     "support"
+    ],
+    "win_probability": 0.5236557056468647
+   },
+   {
+    "ban_gain": null,
+    "champion": "LeeSin",
+    "champion_id": 64,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5161604637645244
+   },
+   {
+    "ban_gain": null,
+    "champion": "Leona",
+    "champion_id": 89,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5101136872999129
+   },
+   {
+    "ban_gain": null,
+    "champion": "Lillia",
+    "champion_id": 876,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5082970065631833
+   },
+   {
+    "ban_gain": null,
+    "champion": "Lissandra",
+    "champion_id": 127,
+    "roles": [
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5270969067424633
+   },
+   {
+    "ban_gain": null,
+    "champion": "Locke",
+    "champion_id": 805,
+    "roles": [
+     "middle",
+     "jungle"
+    ],
+    "win_probability": 0.5227008105550326
+   },
+   {
+    "ban_gain": null,
+    "champion": "Lucian",
+    "champion_id": 236,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5260671843714576
+   },
+   {
+    "ban_gain": null,
+    "champion": "Lulu",
+    "champion_id": 117,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5068116033953304
+   },
+   {
+    "ban_gain": null,
+    "champion": "Lux",
+    "champion_id": 99,
+    "roles": [
+     "support",
+     "middle",
+     "bottom"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Malphite",
+    "champion_id": 54,
+    "roles": [
+     "top",
+     "jungle",
+     "middle"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Malzahar",
+    "champion_id": 90,
+    "roles": [
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5024930059662032
+   },
+   {
+    "ban_gain": null,
+    "champion": "Maokai",
+    "champion_id": 57,
+    "roles": [
+     "support",
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.5126740273529574
+   },
+   {
+    "ban_gain": null,
+    "champion": "MasterYi",
+    "champion_id": 11,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.4960511750118038
+   },
+   {
+    "ban_gain": null,
+    "champion": "Mel",
+    "champion_id": 800,
+    "roles": [
+     "middle",
+     "bottom",
+     "support"
+    ],
+    "win_probability": 0.5285999204204357
+   },
+   {
+    "ban_gain": null,
+    "champion": "Milio",
+    "champion_id": 902,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5226838685067302
+   },
+   {
+    "ban_gain": null,
+    "champion": "MissFortune",
+    "champion_id": 21,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.4988330030325527
+   },
+   {
+    "ban_gain": null,
+    "champion": "MonkeyKing",
+    "champion_id": 62,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.5150393481962018
+   },
+   {
+    "ban_gain": null,
+    "champion": "Mordekaiser",
+    "champion_id": 82,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.513708474204111
+   },
+   {
+    "ban_gain": null,
+    "champion": "Morgana",
+    "champion_id": 25,
+    "roles": [
+     "support",
+     "middle",
+     "jungle"
+    ],
+    "win_probability": 0.5021644003437109
+   },
+   {
+    "ban_gain": null,
+    "champion": "Naafiri",
+    "champion_id": 950,
+    "roles": [
+     "jungle",
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5198371088432988
+   },
+   {
+    "ban_gain": null,
+    "champion": "Nami",
+    "champion_id": 267,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5117851724107886
+   },
+   {
+    "ban_gain": null,
+    "champion": "Nasus",
+    "champion_id": 75,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5047499045348195
+   },
+   {
+    "ban_gain": null,
+    "champion": "Nautilus",
+    "champion_id": 111,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5216877248579808
+   },
+   {
+    "ban_gain": null,
+    "champion": "Neeko",
+    "champion_id": 518,
+    "roles": [
+     "support",
+     "middle"
+    ],
+    "win_probability": 0.5127809213538014
+   },
+   {
+    "ban_gain": null,
+    "champion": "Nidalee",
+    "champion_id": 76,
+    "roles": [
+     "jungle",
+     "support"
+    ],
+    "win_probability": 0.5268047217065467
+   },
+   {
+    "ban_gain": null,
+    "champion": "Nilah",
+    "champion_id": 895,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5165955699866872
+   },
+   {
+    "ban_gain": null,
+    "champion": "Nocturne",
+    "champion_id": 56,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5102120937707308
+   },
+   {
+    "ban_gain": null,
+    "champion": "Nunu",
+    "champion_id": 20,
+    "roles": [
+     "jungle",
+     "middle",
+     "support"
+    ],
+    "win_probability": 0.5251574010751021
+   },
+   {
+    "ban_gain": null,
+    "champion": "Olaf",
+    "champion_id": 2,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5127007896637306
+   },
+   {
+    "ban_gain": null,
+    "champion": "Orianna",
+    "champion_id": 61,
+    "roles": [
+     "middle"
+    ],
+    "win_probability": 0.5193229080265714
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ornn",
+    "champion_id": 516,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.521823755172266
+   },
+   {
+    "ban_gain": null,
+    "champion": "Pantheon",
+    "champion_id": 80,
+    "roles": [
+     "top",
+     "support",
+     "jungle",
+     "middle"
+    ],
+    "win_probability": 0.5210984908270102
+   },
+   {
+    "ban_gain": null,
+    "champion": "Poppy",
+    "champion_id": 78,
+    "roles": [
+     "support",
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5287775950267518
+   },
+   {
+    "ban_gain": null,
+    "champion": "Pyke",
+    "champion_id": 555,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5255925579716519
+   },
+   {
+    "ban_gain": null,
+    "champion": "Qiyana",
+    "champion_id": 246,
+    "roles": [
+     "jungle",
+     "middle"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Quinn",
+    "champion_id": 133,
+    "roles": [
+     "jungle",
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5295107939692484
+   },
+   {
+    "ban_gain": null,
+    "champion": "Rakan",
+    "champion_id": 497,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5208173911081343
+   },
+   {
+    "ban_gain": null,
+    "champion": "Rammus",
+    "champion_id": 33,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.507880920792007
+   },
+   {
+    "ban_gain": null,
+    "champion": "RekSai",
+    "champion_id": 421,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.5171089207020492
+   },
+   {
+    "ban_gain": null,
+    "champion": "Rell",
+    "champion_id": 526,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5265940690796089
+   },
+   {
+    "ban_gain": null,
+    "champion": "Renata",
+    "champion_id": 888,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.519871255112471
+   },
+   {
+    "ban_gain": null,
+    "champion": "Renekton",
+    "champion_id": 58,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.5120144470499696
+   },
+   {
+    "ban_gain": null,
+    "champion": "Rengar",
+    "champion_id": 107,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.5050218209700474
+   },
+   {
+    "ban_gain": null,
+    "champion": "Riven",
+    "champion_id": 92,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5145867313146928
+   },
+   {
+    "ban_gain": null,
+    "champion": "Rumble",
+    "champion_id": 68,
+    "roles": [
+     "top",
+     "middle",
+     "jungle"
+    ],
+    "win_probability": 0.48661871146628566
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ryze",
+    "champion_id": 13,
+    "roles": [
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5144718909337866
+   },
+   {
+    "ban_gain": null,
+    "champion": "Samira",
+    "champion_id": 360,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5175170121851047
+   },
+   {
+    "ban_gain": null,
+    "champion": "Sejuani",
+    "champion_id": 113,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.5193353458676228
+   },
+   {
+    "ban_gain": null,
+    "champion": "Senna",
+    "champion_id": 235,
+    "roles": [
+     "support",
+     "bottom"
+    ],
+    "win_probability": 0.5082524967484933
+   },
+   {
+    "ban_gain": null,
+    "champion": "Seraphine",
+    "champion_id": 147,
+    "roles": [
+     "support",
+     "bottom"
+    ],
+    "win_probability": 0.5054250259022475
+   },
+   {
+    "ban_gain": null,
+    "champion": "Sett",
+    "champion_id": 875,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.5216316699687606
+   },
+   {
+    "ban_gain": null,
+    "champion": "Shaco",
+    "champion_id": 35,
+    "roles": [
+     "jungle",
+     "support"
+    ],
+    "win_probability": 0.5073314309225102
+   },
+   {
+    "ban_gain": null,
+    "champion": "Shen",
+    "champion_id": 98,
+    "roles": [
+     "top",
+     "support",
+     "jungle"
+    ],
+    "win_probability": 0.5217228635064318
+   },
+   {
+    "ban_gain": null,
+    "champion": "Shyvana",
+    "champion_id": 102,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.49070064334459934
+   },
+   {
+    "ban_gain": null,
+    "champion": "Singed",
+    "champion_id": 27,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5183254661676062
+   },
+   {
+    "ban_gain": null,
+    "champion": "Sion",
+    "champion_id": 14,
+    "roles": [
+     "top",
+     "jungle",
+     "middle"
+    ],
+    "win_probability": 0.5250799728793487
+   },
+   {
+    "ban_gain": null,
+    "champion": "Sivir",
+    "champion_id": 15,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5120569400870428
+   },
+   {
+    "ban_gain": null,
+    "champion": "Skarner",
+    "champion_id": 72,
+    "roles": [
+     "jungle",
+     "support",
+     "top"
+    ],
+    "win_probability": 0.4945603101853044
+   },
+   {
+    "ban_gain": null,
+    "champion": "Smolder",
+    "champion_id": 901,
+    "roles": [
+     "bottom",
+     "middle"
+    ],
+    "win_probability": 0.4998084283102144
+   },
+   {
+    "ban_gain": null,
+    "champion": "Sona",
+    "champion_id": 37,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5233615212533755
+   },
+   {
+    "ban_gain": null,
+    "champion": "Soraka",
+    "champion_id": 16,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5168395863938843
+   },
+   {
+    "ban_gain": null,
+    "champion": "Swain",
+    "champion_id": 50,
+    "roles": [
+     "support",
+     "bottom",
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.524011836454724
+   },
+   {
+    "ban_gain": null,
+    "champion": "Sylas",
+    "champion_id": 517,
+    "roles": [
+     "middle",
+     "jungle",
+     "top",
+     "support"
+    ],
+    "win_probability": 0.5115537174804046
+   },
+   {
+    "ban_gain": null,
+    "champion": "Syndra",
+    "champion_id": 134,
+    "roles": [
+     "middle",
+     "bottom"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "TahmKench",
+    "champion_id": 223,
+    "roles": [
+     "support",
+     "top"
+    ],
+    "win_probability": 0.5189241285984681
+   },
+   {
+    "ban_gain": null,
+    "champion": "Taliyah",
+    "champion_id": 163,
+    "roles": [
+     "jungle",
+     "middle",
+     "bottom"
+    ],
+    "win_probability": 0.5261792986296322
+   },
+   {
+    "ban_gain": null,
+    "champion": "Talon",
+    "champion_id": 91,
+    "roles": [
+     "jungle",
+     "middle"
+    ],
+    "win_probability": 0.5353548539723786
+   },
+   {
+    "ban_gain": null,
+    "champion": "Taric",
+    "champion_id": 44,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5194886155823623
+   },
+   {
+    "ban_gain": null,
+    "champion": "Teemo",
+    "champion_id": 17,
+    "roles": [
+     "top",
+     "jungle",
+     "support"
+    ],
+    "win_probability": 0.5325609851905713
+   },
+   {
+    "ban_gain": null,
+    "champion": "Thresh",
+    "champion_id": 412,
+    "roles": [
+     "support"
+    ],
+    "win_probability": null
+   },
+   {
+    "ban_gain": null,
+    "champion": "Tristana",
+    "champion_id": 18,
+    "roles": [
+     "bottom",
+     "middle"
+    ],
+    "win_probability": 0.5193705799752655
+   },
+   {
+    "ban_gain": null,
+    "champion": "Trundle",
+    "champion_id": 48,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5053132950152757
+   },
+   {
+    "ban_gain": null,
+    "champion": "Tryndamere",
+    "champion_id": 23,
+    "roles": [
+     "top",
+     "middle",
+     "jungle"
+    ],
+    "win_probability": 0.525363880652267
+   },
+   {
+    "ban_gain": null,
+    "champion": "TwistedFate",
+    "champion_id": 4,
+    "roles": [
+     "middle"
+    ],
+    "win_probability": 0.5199636244444227
+   },
+   {
+    "ban_gain": null,
+    "champion": "Twitch",
+    "champion_id": 29,
+    "roles": [
+     "bottom",
+     "support"
+    ],
+    "win_probability": 0.5151532467764498
+   },
+   {
+    "ban_gain": null,
+    "champion": "Udyr",
+    "champion_id": 77,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.5040838404429165
+   },
+   {
+    "ban_gain": null,
+    "champion": "Urgot",
+    "champion_id": 6,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.5231024255883108
+   },
+   {
+    "ban_gain": null,
+    "champion": "Varus",
+    "champion_id": 110,
+    "roles": [
+     "bottom",
+     "top"
+    ],
+    "win_probability": 0.4885647018820737
+   },
+   {
+    "ban_gain": null,
+    "champion": "Vayne",
+    "champion_id": 67,
+    "roles": [
+     "bottom",
+     "top"
+    ],
+    "win_probability": 0.4931478565202387
+   },
+   {
+    "ban_gain": null,
+    "champion": "Veigar",
+    "champion_id": 45,
+    "roles": [
+     "middle",
+     "bottom",
+     "support"
+    ],
+    "win_probability": 0.5026360158963763
+   },
+   {
+    "ban_gain": null,
+    "champion": "Velkoz",
+    "champion_id": 161,
+    "roles": [
+     "support",
+     "middle",
+     "bottom"
+    ],
+    "win_probability": 0.51983300344303
+   },
+   {
+    "ban_gain": null,
+    "champion": "Vex",
+    "champion_id": 711,
+    "roles": [
+     "middle"
+    ],
+    "win_probability": 0.5175517112616295
+   },
+   {
+    "ban_gain": null,
+    "champion": "Vi",
+    "champion_id": 254,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5115872265460117
+   },
+   {
+    "ban_gain": null,
+    "champion": "Viego",
+    "champion_id": 234,
+    "roles": [
+     "jungle"
+    ],
+    "win_probability": 0.5128006482477052
+   },
+   {
+    "ban_gain": null,
+    "champion": "Viktor",
+    "champion_id": 112,
+    "roles": [
+     "middle",
+     "bottom"
+    ],
+    "win_probability": 0.5107057356719622
+   },
+   {
+    "ban_gain": null,
+    "champion": "Vladimir",
+    "champion_id": 8,
+    "roles": [
+     "middle",
+     "top",
+     "bottom"
+    ],
+    "win_probability": 0.5127730350346897
+   },
+   {
+    "ban_gain": null,
+    "champion": "Volibear",
+    "champion_id": 106,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5010206770628755
+   },
+   {
+    "ban_gain": null,
+    "champion": "Warwick",
+    "champion_id": 19,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.5257698525148641
+   },
+   {
+    "ban_gain": null,
+    "champion": "Xayah",
+    "champion_id": 498,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.513684076063896
+   },
+   {
+    "ban_gain": null,
+    "champion": "Xerath",
+    "champion_id": 101,
+    "roles": [
+     "middle",
+     "support",
+     "bottom"
+    ],
+    "win_probability": 0.5225108176106263
+   },
+   {
+    "ban_gain": null,
+    "champion": "XinZhao",
+    "champion_id": 5,
+    "roles": [
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.4959800240236046
+   },
+   {
+    "ban_gain": null,
+    "champion": "Yasuo",
+    "champion_id": 157,
+    "roles": [
+     "middle",
+     "top",
+     "bottom"
+    ],
+    "win_probability": 0.5107145331410669
+   },
+   {
+    "ban_gain": null,
+    "champion": "Yone",
+    "champion_id": 777,
+    "roles": [
+     "top",
+     "middle"
+    ],
+    "win_probability": 0.5151696495068642
+   },
+   {
+    "ban_gain": null,
+    "champion": "Yorick",
+    "champion_id": 83,
+    "roles": [
+     "top"
+    ],
+    "win_probability": 0.5152862822831611
+   },
+   {
+    "ban_gain": null,
+    "champion": "Yunara",
+    "champion_id": 804,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5098618340053465
+   },
+   {
+    "ban_gain": null,
+    "champion": "Yuumi",
+    "champion_id": 350,
+    "roles": [
+     "support"
+    ],
+    "win_probability": 0.5312077829780477
+   },
+   {
+    "ban_gain": null,
+    "champion": "Zaahen",
+    "champion_id": 904,
+    "roles": [
+     "top",
+     "jungle"
+    ],
+    "win_probability": 0.5190653445420782
+   },
+   {
+    "ban_gain": null,
+    "champion": "Zac",
+    "champion_id": 154,
+    "roles": [
+     "jungle",
+     "top",
+     "support"
+    ],
+    "win_probability": 0.5292575292158737
+   },
+   {
+    "ban_gain": null,
+    "champion": "Zed",
+    "champion_id": 238,
+    "roles": [
+     "middle",
+     "jungle",
+     "top"
+    ],
+    "win_probability": 0.5263051183074682
+   },
+   {
+    "ban_gain": null,
+    "champion": "Zeri",
+    "champion_id": 221,
+    "roles": [
+     "bottom"
+    ],
+    "win_probability": 0.5167248510401082
+   },
+   {
+    "ban_gain": null,
+    "champion": "Ziggs",
+    "champion_id": 115,
+    "roles": [
+     "bottom",
+     "middle"
+    ],
+    "win_probability": 0.5245412735253179
+   },
+   {
+    "ban_gain": null,
+    "champion": "Zilean",
+    "champion_id": 26,
+    "roles": [
+     "support",
+     "middle",
+     "top"
+    ],
+    "win_probability": 0.5508325908473775
+   },
+   {
+    "ban_gain": null,
+    "champion": "Zoe",
+    "champion_id": 142,
+    "roles": [
+     "middle",
+     "support",
+     "top"
+    ],
+    "win_probability": 0.5342885008786846
+   },
+   {
+    "ban_gain": null,
+    "champion": "Zyra",
+    "champion_id": 143,
+    "roles": [
+     "support",
+     "jungle"
+    ],
+    "win_probability": null
+   }
+  ],
+  "enemies": [
+   {
+    "cell_id": 0,
+    "champion": "Graves",
+    "champion_id": 104,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": false,
+    "pick_order": 1,
+    "role": "jungle",
+    "role_confidence": 0.9866939611054247,
+    "role_source": "inferred",
+    "skin_id": 104000,
+    "team": "enemy"
+   },
+   {
+    "cell_id": 1,
+    "champion": null,
+    "champion_id": 0,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": false,
+    "pick_order": 4,
+    "role": null,
+    "role_confidence": null,
+    "role_source": null,
+    "skin_id": 0,
+    "team": "enemy"
+   },
+   {
+    "cell_id": 2,
+    "champion": null,
+    "champion_id": 0,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": false,
+    "pick_order": 5,
+    "role": null,
+    "role_confidence": null,
+    "role_source": null,
+    "skin_id": 0,
+    "team": "enemy"
+   },
+   {
+    "cell_id": 3,
+    "champion": null,
+    "champion_id": 0,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": false,
+    "pick_order": 8,
+    "role": null,
+    "role_confidence": null,
+    "role_source": null,
+    "skin_id": 0,
+    "team": "enemy"
+   },
+   {
+    "cell_id": 4,
+    "champion": null,
+    "champion_id": 0,
+    "hover": null,
+    "hover_id": 0,
+    "is_acting": false,
+    "is_local": false,
+    "pick_order": 9,
+    "role": null,
+    "role_confidence": null,
+    "role_source": null,
+    "skin_id": 0,
+    "team": "enemy"
+   }
+  ],
+  "enemy_bans": [
+   {
+    "champion": "Jinx",
+    "champion_id": 222,
+    "team": "enemy"
+   },
+   {
+    "champion": "Thresh",
+    "champion_id": 412,
+    "team": "enemy"
+   },
+   {
+    "champion": "Qiyana",
+    "champion_id": 246,
+    "team": "enemy"
+   },
+   {
+    "champion": "Syndra",
+    "champion_id": 134,
+    "team": "enemy"
+   },
+   {
+    "champion": "Malphite",
+    "champion_id": 54,
+    "team": "enemy"
+   }
+  ],
+  "exposure": true,
+  "kind": "pick",
+  "loadout": null,
+  "local_cell": 9,
+  "local_role": "top",
+  "my_ban": {
+   "champion": "Gwen",
+   "champion_id": 887,
+   "team": "ally"
+  },
+  "my_ban_hover": null,
+  "my_turn": false,
+  "phase": "BAN_PICK",
+  "pick_advice": null,
+  "pool": [
+   "Ambessa",
+   "Yorick",
+   "Olaf",
+   "Kennen",
+   "Riven",
+   "Ahri"
+  ],
+  "pool_name": null,
+  "projected_probability": 0.5395844123409617,
+  "recommendations": [
+   {
+    "champion": "Kennen",
+    "champion_id": 85,
+    "delta": 2.2988842354274452,
+    "exposure_points": -3.2824404989897693,
+    "games": 197979,
+    "known_points": 0.4055659623553476,
+    "lane": "top",
+    "parts": {
+     "duel": 0.0,
+     "force": 0.1660097696894458
+    },
+    "personal_games": 10,
+    "personal_points": 0.0,
+    "reply": null,
+    "win_probability": 0.5395844123409617
+   },
+   {
+    "champion": "Riven",
+    "champion_id": 92,
+    "delta": -0.20088386719944173,
+    "exposure_points": -3.4216420576795303,
+    "games": 265063,
+    "known_points": -0.08975730273928506,
+    "lane": "top",
+    "parts": {
+     "duel": 0.0,
+     "force": -0.2764398135967683
+    },
+    "personal_games": 0,
+    "personal_points": 0.0,
+    "reply": null,
+    "win_probability": 0.5145867313146928
+   },
+   {
+    "champion": "Ambessa",
+    "champion_id": 799,
+    "delta": -2.6887459006518846,
+    "exposure_points": -3.186160416333439,
+    "games": 446768,
+    "known_points": -0.4935054188373311,
+    "lane": "top",
+    "parts": {
+     "duel": 0.0,
+     "force": -1.705290083870492
+    },
+    "personal_games": 13,
+    "personal_points": 0.0,
+    "reply": null,
+    "win_probability": 0.48970811098016837
+   },
+   {
+    "champion": "Olaf",
+    "champion_id": 2,
+    "delta": -0.3894780322956648,
+    "exposure_points": -4.464191224724473,
+    "games": 363935,
+    "known_points": -0.4991773346210093,
+    "lane": "top",
+    "parts": {
+     "duel": 0.0,
+     "force": -0.057230971812338716
+    },
+    "personal_games": 3,
+    "personal_points": 0.0,
+    "reply": null,
+    "win_probability": 0.5127007896637306
+   },
+   {
+    "champion": "Yorick",
+    "champion_id": 83,
+    "delta": -0.13092877035261186,
+    "exposure_points": -6.033093782904597,
+    "games": 282231,
+    "known_points": -0.03417645778826528,
+    "lane": "top",
+    "parts": {
+     "duel": 0.0,
+     "force": -0.7747089813844477
+    },
+    "personal_games": 0,
+    "personal_points": 0.0,
+    "reply": null,
+    "win_probability": 0.5152862822831611
+   }
+  ],
+  "skipped": [
+   {
+    "champion": "Ahri",
+    "champion_id": 103,
+    "games": 0,
+    "reason": "no_data"
+   }
+  ],
+  "strategies": [
+   "Simple",
+   "Counter",
+   "Complet",
+   "Arbre"
+  ],
+  "strategy": "Arbre",
+  "swap_advice": [],
+  "swaps": [],
+  "time_left_ms": 21500,
+  "time_total_ms": 30000,
+  "versus": null
+ },
+ "probe": "snapshot",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    805,
+    "middle"
+   ],
+   [
+    6,
+    117,
+    "support"
+   ],
+   [
+    7,
+    145,
+    "bottom"
+   ],
+   [
+    8,
+    59,
+    "jungle"
+   ]
+  ],
+  "enemies": [
+   [
+    222,
+    "middle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 7,
+  "swaps": [
+   {
+    "cell_id": 8,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 5,
+    "id": 2,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 5,
+    "champion": "Locke",
+    "gain_pts": 1.1077084230406098,
+    "kind": "position",
+    "reason": "Kaisa en middle, Locke en bottom"
+   }
+  ],
+  "open_pick_order": true,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

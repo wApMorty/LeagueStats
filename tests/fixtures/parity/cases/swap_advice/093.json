@@ -1,0 +1,89 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    147,
+    "bottom"
+   ],
+   [
+    2,
+    517,
+    "top"
+   ],
+   [
+    3,
+    157,
+    "middle"
+   ],
+   [
+    4,
+    2,
+    "jungle"
+   ]
+  ],
+  "enemies": [
+   [
+    245,
+    "support"
+   ],
+   [
+    53,
+    "middle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 2,
+  "swaps": [
+   {
+    "cell_id": 4,
+    "id": 1,
+    "kind": "position",
+    "state": "RECEIVED"
+   },
+   {
+    "cell_id": 4,
+    "id": 2,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 2,
+    "id": 3,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 4,
+    "id": 9,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 4,
+    "champion": "Olaf",
+    "gain_pts": 1.8710026111217082,
+    "kind": "position",
+    "reason": "Sylas en jungle, Olaf en top"
+   },
+   {
+    "cell_id": 4,
+    "champion": "Olaf",
+    "gain_pts": 1.8710026111217082,
+    "kind": "position",
+    "reason": "Sylas en jungle, Olaf en top"
+   }
+  ],
+  "open_pick_order": true,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

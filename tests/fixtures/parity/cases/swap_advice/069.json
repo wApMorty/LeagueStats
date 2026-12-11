@@ -1,0 +1,81 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    35,
+    "top"
+   ],
+   [
+    1,
+    202,
+    "bottom"
+   ],
+   [
+    3,
+    711,
+    "middle"
+   ]
+  ],
+  "enemies": [
+   [
+    526,
+    "bottom"
+   ],
+   [
+    15,
+    "jungle"
+   ],
+   [
+    245,
+    "top"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 0,
+  "swaps": [
+   {
+    "cell_id": 1,
+    "id": 1,
+    "kind": "position",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": null,
+    "id": 2,
+    "kind": "position",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 4,
+    "id": 3,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 2,
+    "id": 9,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 1,
+    "champion": "Jhin",
+    "gain_pts": 4.1882455911300465,
+    "kind": "position",
+    "reason": "Shaco en bottom, Jhin en top"
+   }
+  ],
+  "open_pick_order": true,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

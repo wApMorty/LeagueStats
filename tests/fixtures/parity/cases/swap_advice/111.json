@@ -1,0 +1,81 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    98,
+    null
+   ],
+   [
+    1,
+    110,
+    null
+   ],
+   [
+    2,
+    64,
+    "jungle"
+   ],
+   [
+    3,
+    164,
+    "middle"
+   ],
+   [
+    4,
+    105,
+    "top"
+   ]
+  ],
+  "enemies": [
+   [
+    99,
+    "jungle"
+   ],
+   [
+    245,
+    "bottom"
+   ],
+   [
+    157,
+    "support"
+   ],
+   [
+    876,
+    "top"
+   ],
+   [
+    875,
+    "middle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 4,
+  "swaps": [
+   {
+    "cell_id": 3,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 3,
+    "champion": "Camille",
+    "gain_pts": 5.285790127330792,
+    "kind": "position",
+    "reason": "Fizz en middle, Camille en top"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

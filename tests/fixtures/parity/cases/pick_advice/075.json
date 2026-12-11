@@ -1,0 +1,36 @@
+{
+ "input": {
+  "lane": "support",
+  "meta": null,
+  "my_cell": 9,
+  "ranks": {
+   "5": 7,
+   "6": 6,
+   "7": 2,
+   "8": 10,
+   "9": 3
+  },
+  "swaps": [
+   {
+    "cell_id": 6,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 9,
+    "id": 2,
+    "kind": "position",
+    "state": "INVALID"
+   }
+  ]
+ },
+ "output": {
+  "advice": null,
+  "effects": {}
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

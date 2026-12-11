@@ -20,6 +20,7 @@ use ls_model::stats::py_sum;
 use serde::Serialize;
 use serde_json::Value;
 
+use crate::snapshot::display_name;
 use crate::state::DraftState;
 
 /// Une ligne du tableau face-à-face : `(allié, ennemi)` en indices dans leur équipe, `None` pour un
@@ -118,13 +119,6 @@ pub struct FinalInput {
     pub loadout: Option<Value>,
     /// Plan de jeu (`build_plan`).
     pub plan: Option<PlanReport>,
-}
-
-/// Nom affiché d'un champion (`monitor._get_display_name`).
-fn display_name(matrix: &MatchupMatrix, champion: ChampionId) -> String {
-    matrix
-        .name(champion)
-        .map_or_else(|| format!("Champion{}", champion.0), str::to_owned)
 }
 
 /// Flèche vers le gagnant du duel direct, suivie de sa valeur (`duel_cell`, SPEC-14 §2.2) : `<` =

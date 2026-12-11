@@ -105,6 +105,12 @@ impl Context {
         &self.matrix
     }
 
+    /// La stratégie active.
+    #[must_use]
+    pub fn strategy(&self) -> &Strategy {
+        &self.strategy
+    }
+
     /// Parts de poste par champion, pour `parse_session`.
     #[must_use]
     pub fn distributions(&self) -> &LaneDistributions {

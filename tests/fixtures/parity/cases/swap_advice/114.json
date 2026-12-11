@@ -1,0 +1,108 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    131,
+    "jungle"
+   ],
+   [
+    6,
+    22,
+    "bottom"
+   ],
+   [
+    7,
+    555,
+    "top"
+   ],
+   [
+    9,
+    516,
+    "support"
+   ]
+  ],
+  "enemies": [
+   [
+    234,
+    "jungle"
+   ],
+   [
+    58,
+    "top"
+   ],
+   [
+    143,
+    "bottom"
+   ],
+   [
+    69,
+    "middle"
+   ],
+   [
+    221,
+    "support"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 7,
+  "swaps": [
+   {
+    "cell_id": 9,
+    "id": 1,
+    "kind": "position",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 7,
+    "id": 2,
+    "kind": "position",
+    "state": "SENT"
+   },
+   {
+    "cell_id": 5,
+    "id": 3,
+    "kind": "position",
+    "state": "RECEIVED"
+   },
+   {
+    "cell_id": 9,
+    "id": 9,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 9,
+    "champion": "Ornn",
+    "gain_pts": 2.435106941936016,
+    "kind": "position",
+    "reason": "Pyke en support, Ornn en top"
+   },
+   {
+    "cell_id": 9,
+    "champion": "Ornn",
+    "gain_pts": 2.435106941936016,
+    "kind": "position",
+    "reason": "Pyke en support, Ornn en top"
+   },
+   {
+    "cell_id": 5,
+    "champion": "Diana",
+    "gain_pts": 1.0498502538883403,
+    "kind": "position",
+    "reason": "Pyke en jungle, Diana en top"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

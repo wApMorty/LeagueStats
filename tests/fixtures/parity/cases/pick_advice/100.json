@@ -1,0 +1,30 @@
+{
+ "input": {
+  "lane": null,
+  "meta": "[[\"blue\", \"support\"], [\"red\", \"bottom\"], [\"red\", \"top\"], [\"blue\", \"jungle\"], [\"blue\", \"bottom\"], [\"red\", \"support\"], [\"red\", \"middle\"], [\"blue\", \"middle\"], [\"blue\", \"top\"], [\"red\", \"jungle\"]]",
+  "my_cell": 0,
+  "ranks": {
+   "0": 1,
+   "1": 8,
+   "2": 9,
+   "3": 5,
+   "4": 4
+  },
+  "swaps": [
+   {
+    "cell_id": 1,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "INVALID"
+   }
+  ]
+ },
+ "output": {
+  "advice": null,
+  "effects": {}
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

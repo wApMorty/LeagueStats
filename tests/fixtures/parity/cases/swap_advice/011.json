@@ -1,0 +1,60 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    19,
+    "top"
+   ],
+   [
+    1,
+    51,
+    "bottom"
+   ],
+   [
+    2,
+    26,
+    "support"
+   ],
+   [
+    3,
+    134,
+    "middle"
+   ],
+   [
+    4,
+    23,
+    "jungle"
+   ]
+  ],
+  "enemies": [],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 0,
+  "swaps": [
+   {
+    "cell_id": 4,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 4,
+    "champion": "Tryndamere",
+    "gain_pts": 1.097569568538237,
+    "kind": "position",
+    "reason": "Warwick en jungle, Tryndamere en top"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

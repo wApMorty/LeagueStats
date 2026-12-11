@@ -1,0 +1,56 @@
+{
+ "input": {
+  "lane": "jungle",
+  "meta": "[[\"blue\", \"bottom\"], [\"red\", \"support\"], [\"red\", \"bottom\"], [\"blue\", \"support\"], [\"blue\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"middle\"], [\"blue\", \"middle\"], [\"blue\", \"top\"], [\"red\", \"top\"]]",
+  "my_cell": 7,
+  "ranks": {
+   "5": 2,
+   "6": 10,
+   "7": 3,
+   "8": 6,
+   "9": 7
+  },
+  "swaps": [
+   {
+    "cell_id": 5,
+    "id": 1,
+    "kind": "position",
+    "state": "RECEIVED"
+   },
+   {
+    "cell_id": 8,
+    "id": 2,
+    "kind": "position",
+    "state": "SENT"
+   }
+  ]
+ },
+ "output": {
+  "advice": {
+   "cell_id": null,
+   "current": 3,
+   "lane": "jungle",
+   "mode": "counter",
+   "side": "red",
+   "target": 6,
+   "target_cell": false
+  },
+  "effects": {
+   "0": null,
+   "1": null,
+   "2": null,
+   "3": null,
+   "4": null,
+   "5": "farther",
+   "6": "farther",
+   "7": null,
+   "8": "closer",
+   "9": "closer",
+   "99": null
+  }
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

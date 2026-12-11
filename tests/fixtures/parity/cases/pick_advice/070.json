@@ -1,0 +1,80 @@
+{
+ "input": {
+  "lane": "middle",
+  "meta": "[[\"blue\", \"bottom\"], [\"red\", \"support\"], [\"red\", \"bottom\"], [\"blue\", \"support\"], [\"blue\", \"jungle\"], [\"red\", \"jungle\"], [\"red\", \"middle\"], [\"blue\", \"middle\"], [\"blue\", \"top\"], [\"red\", \"top\"]]",
+  "my_cell": 0,
+  "ranks": {
+   "0": 8,
+   "1": 9,
+   "2": 1,
+   "3": 5,
+   "4": 4
+  },
+  "swaps": [
+   {
+    "cell_id": 0,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "RECEIVED"
+   },
+   {
+    "cell_id": 1,
+    "id": 2,
+    "kind": "pick_order",
+    "state": "SENT"
+   },
+   {
+    "cell_id": 2,
+    "id": 3,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 0,
+    "id": 4,
+    "kind": "position",
+    "state": "RECEIVED"
+   },
+   {
+    "cell_id": 0,
+    "id": 5,
+    "kind": "position",
+    "state": "SENT"
+   },
+   {
+    "cell_id": 4,
+    "id": 6,
+    "kind": "pick_order",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": {
+   "cell_id": null,
+   "current": 8,
+   "lane": "middle",
+   "mode": "counter",
+   "side": "blue",
+   "target": 8,
+   "target_cell": false
+  },
+  "effects": {
+   "0": null,
+   "1": "farther",
+   "2": "farther",
+   "3": "farther",
+   "4": "farther",
+   "5": null,
+   "6": null,
+   "7": null,
+   "8": null,
+   "9": null,
+   "99": null
+  }
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

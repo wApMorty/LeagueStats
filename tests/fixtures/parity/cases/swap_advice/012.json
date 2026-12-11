@@ -1,0 +1,81 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    32,
+    "bottom"
+   ],
+   [
+    6,
+    4,
+    "middle"
+   ],
+   [
+    7,
+    55,
+    "jungle"
+   ],
+   [
+    8,
+    44,
+    "support"
+   ],
+   [
+    9,
+    2,
+    "top"
+   ]
+  ],
+  "enemies": [
+   [
+    202,
+    "middle"
+   ],
+   [
+    9,
+    "support"
+   ],
+   [
+    24,
+    null
+   ],
+   [
+    910,
+    null
+   ],
+   [
+    266,
+    "top"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 5,
+  "swaps": [
+   {
+    "cell_id": 7,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 7,
+    "champion": "Katarina",
+    "gain_pts": 3.251440965325597,
+    "kind": "position",
+    "reason": "Amumu en jungle, Katarina en bottom"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

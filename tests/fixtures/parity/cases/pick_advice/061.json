@@ -1,0 +1,54 @@
+{
+ "input": {
+  "lane": "middle",
+  "meta": null,
+  "my_cell": 5,
+  "ranks": {
+   "5": 2,
+   "6": 7,
+   "7": 6,
+   "8": 3,
+   "9": 10
+  },
+  "swaps": [
+   {
+    "cell_id": 9,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "INVALID"
+   },
+   {
+    "cell_id": 8,
+    "id": 2,
+    "kind": "position",
+    "state": "INVALID"
+   },
+   {
+    "cell_id": 5,
+    "id": 3,
+    "kind": "pick_order",
+    "state": "SENT"
+   },
+   {
+    "cell_id": 6,
+    "id": 4,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 6,
+    "id": 5,
+    "kind": "pick_order",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": null,
+  "effects": {}
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "input": {
+  "lane": "top",
+  "meta": "[[\"blue\", \"support\"], [\"red\", \"bottom\"], [\"red\", \"top\"], [\"blue\", \"jungle\"], [\"blue\", \"bottom\"], [\"red\", \"support\"], [\"red\", \"middle\"], [\"blue\", \"middle\"], [\"blue\", \"top\"], [\"red\", \"jungle\"]]",
+  "my_cell": 2,
+  "ranks": {
+   "0": 9,
+   "1": 1,
+   "2": 5,
+   "3": 4,
+   "4": 8
+  },
+  "swaps": [
+   {
+    "cell_id": 0,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 2,
+    "id": 2,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 2,
+    "id": 3,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 0,
+    "id": 4,
+    "kind": "pick_order",
+    "state": "SENT"
+   }
+  ]
+ },
+ "output": {
+  "advice": {
+   "cell_id": 0,
+   "current": 5,
+   "lane": "top",
+   "mode": "counter",
+   "side": "blue",
+   "target": 9,
+   "target_cell": true
+  },
+  "effects": {
+   "0": "closer",
+   "1": "farther",
+   "2": null,
+   "3": "farther",
+   "4": "closer",
+   "5": null,
+   "6": null,
+   "7": null,
+   "8": null,
+   "9": null,
+   "99": null
+  }
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

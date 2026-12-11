@@ -1,0 +1,83 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    201,
+    "support"
+   ],
+   [
+    1,
+    112,
+    "jungle"
+   ],
+   [
+    2,
+    62,
+    "bottom"
+   ],
+   [
+    3,
+    103,
+    "middle"
+   ],
+   [
+    4,
+    2,
+    "top"
+   ]
+  ],
+  "enemies": [
+   [
+    18,
+    "jungle"
+   ],
+   [
+    104,
+    "support"
+   ],
+   [
+    12,
+    "bottom"
+   ],
+   [
+    6,
+    "middle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 1,
+  "swaps": [
+   {
+    "cell_id": 3,
+    "id": 1,
+    "kind": "position",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 2,
+    "id": 9,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 2,
+    "champion": "MonkeyKing",
+    "gain_pts": 4.329465010753564,
+    "kind": "position",
+    "reason": "Viktor en bottom, MonkeyKing en jungle"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

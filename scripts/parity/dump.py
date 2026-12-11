@@ -174,6 +174,23 @@ Sondes :
   `_composition_confirms` de chaque paire retenue). `calibration` : `should_trigger`, `next_version` et
   `diagnose` (jeux réels, tronqués, synthétiques ; avec la ligne de `format_proposal`).
 
+- `pick_advice` (SPEC-65 §4.4, tâche 346) : `pick_advice` et `request_effect` sur 160 tirages à graine
+  fixe (ligne de `parity.db`, lignes tirées, `db_meta` absent ou illisible ; rangs mélangés, postes,
+  cellules, échanges). Entrée `{meta, lane, my_cell, ranks, swaps}`, sortie `{advice, effects}` (l'effet de
+  chaque cellule de 0 à 9 et de la cellule 99).
+- `swap_advice` : `has_open_swap` et `role_swaps` sur 120 drafts de `parity.db` (alliés absents ou sans
+  poste, deux postes échangés que l'échange corrige, 0 à 5 ennemis). Entrée `{k_matchup, k_synergy,
+  allies, enemies, me, swaps}` (`allies` : `[cellule, champion, poste]`), sortie `{open_position,
+  open_pick_order, advice}`.
+- `duel_summary` : `duel_summary.read` sur les trois pages `tests/fixtures/onetricks_*` qui portent un
+  duel, modifiées de 37 façons (entrée `{fixture, edits, page}` : le nom de la page, ses modifications
+  `[chemin, valeur]` ou `page` littérale sans fixture), sortie `asdict(DuelSummary)` ou `null`.
+- `snapshot` : 30 préfixes de drafts de `parity.db`, `DraftRecommender.provide` sur un moniteur minimal
+  dont le bus capte la charge utile (`asdict(DraftSnapshot)`). Entrée `{k_matchup, k_synergy, pool,
+  pool_name, strategy, strategies, mastery_games, session, ban_rows, loadout, pick_order_meta}` :
+  `ban_rows` (`[champion, gain, réponse, valeur, matchups]`) et `loadout` sont ce que le moniteur
+  fournit ; le conseil de phase et la victoire de chaque champion libre sont calculés des deux côtés.
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
@@ -246,12 +263,15 @@ from src.constants import CHAMPIONS_BY_ROLE
 from src.db import Database
 from src.data_quality import check_completeness
 from src.draft import calibration_notice, final_analysis, outcome_tracker, reality_check
+from src.draft import duel_summary
+from src.draft import pick_advice as draft_pick_advice
+from src.draft import swap_advice as draft_swap_advice
 from src.draft import phases as draft_phases
 from src.draft.ban_advice import BanAdvisor
 from src.draft.recommendations import DraftRecommender
 from src.draft.search import CandidatePool, DraftSearch
-from src.draft.snapshot import Analysis
-from src.draft.state import DraftState
+from src.draft.snapshot import Analysis, SnapshotBanAdvice
+from src.draft.state import DraftState, Swap
 from src.draft.state_parser import DraftStateParser
 from src.lane_discovery import select_lanes
 from src.lcu_client import LCUClient
@@ -4256,6 +4276,392 @@ def _final_created_seconds(text: str | None) -> int | None:
     return None if parsed is None else int(parsed.timestamp())
 
 
+ADVICE_PICK_CASES = 160
+ADVICE_SWAP_CASES = 120
+ADVICE_SWAP_STATES = ("AVAILABLE", "SENT", "RECEIVED", "INVALID")
+PICK_RANK = {cell: rank for rank, cell in enumerate(PICK_ORDER_CELLS, start=1)}  # cellule -> slot
+PICK_SIDES = ("blue", "red", "red", "blue", "blue", "red", "red", "blue", "blue", "red")
+DUEL_FIXTURES = (
+    "onetricks_tabs_malphite_top_vs_nasus",
+    "onetricks_tabs_teemo_top_vs_darius",
+    "onetricks_teemo_top_vs_darius",
+)
+SNAPSHOT_CASES = 30
+SNAPSHOT_BAN_ROWS = 10
+
+
+def _random_pick_meta(rng: random.Random) -> str:
+    """Une ligne de picks tirée au sort (un poste distinct par camp), en `db_meta`."""
+    lanes = {side: rng.sample(LANES, len(LANES)) for side in ("blue", "red")}
+    taken = {"blue": 0, "red": 0}
+    line = []
+    for slot, side in enumerate(PICK_SIDES, start=1):
+        line.append(pick_order.Pick(slot, side, lanes[side][taken[side]]))
+        taken[side] += 1
+    return pick_order.to_meta(line)
+
+
+def _random_swaps(rng: random.Random, cells: list[int], kinds: tuple[str, ...], count: int):
+    """`count` échanges de ces types, avec une cellule alliée, inconnue ou absente."""
+    others = [*cells] * 4 + [99, None]
+    return [
+        Swap(
+            rng.choice(kinds),
+            index + 1,
+            rng.choice(others),
+            rng.choices(ADVICE_SWAP_STATES, weights=(4, 1, 2, 1))[0],
+        )
+        for index in range(count)
+    ]
+
+
+def _swaps_json(swaps: list[Swap]) -> list[dict[str, Any]]:
+    return [{"kind": s.kind, "id": s.id, "cell_id": s.cell_id, "state": s.state} for s in swaps]
+
+
+def _pick_meta(conn: sqlite3.Connection) -> str:
+    """La ligne principale de picks de `parity.db`, telle que `db_meta` la garde."""
+    real = blindability.compute_blindability(conn)
+    line = pick_order.pick_order(_role_matrix(real["matchups"]), _role_matrix(real["synergies"]))
+    return pick_order.to_meta(line)
+
+
+def _pick_advice_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `pick_advice` : `pick_advice` et `request_effect` sur des rangs, des postes et des échanges
+    d'ordre tirés (graine fixe), la ligne de `parity.db`, des lignes tirées ou illisibles."""
+    rng = random.Random(53)
+    real_meta = _pick_meta(conn)
+    metas = [real_meta, real_meta, _random_pick_meta(rng), _random_pick_meta(rng), real_meta]
+    metas += [None, "pas du json"]
+    for index in range(ADVICE_PICK_CASES):
+        meta = metas[index % len(metas)]
+        cells = list(range(5)) if rng.random() < 0.5 else list(range(5, 10))
+        slots = sorted(PICK_RANK[cell] for cell in cells)
+        rng.shuffle(slots)  # les rangs après des échanges d'ordre
+        ranks = dict(zip(cells, slots))
+        if rng.random() < 0.1:
+            ranks.pop(rng.choice(cells))
+        my_cell = rng.choice(cells) if rng.random() < 0.92 else rng.choice([None, 99, 0, 7])
+        lane = rng.choice(LANES) if rng.random() < 0.92 else None
+        swaps = _random_swaps(rng, cells, ("pick_order",) * 5 + ("position",), rng.randint(1, 6))
+        advice = draft_pick_advice.pick_advice(
+            pick_order.from_meta(meta), lane, my_cell, ranks, swaps
+        )
+        effects = {}
+        if advice is not None:
+            effects = {
+                str(cell): draft_pick_advice.request_effect(advice, ranks, cell)
+                for cell in (*range(10), 99)
+            }
+        yield (
+            {
+                "meta": meta,
+                "lane": lane,
+                "my_cell": my_cell,
+                "ranks": {str(cell): rank for cell, rank in ranks.items()},
+                "swaps": _swaps_json(swaps),
+            },
+            {"advice": None if advice is None else asdict(advice), "effects": effects},
+        )
+
+
+def _swap_advice_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `swap_advice` : `has_open_swap` et `role_swaps` sur des drafts de `parity.db` (alliés
+    absents ou sans poste, postes mélangés, 0 à 5 ennemis, échanges tirés ; graine fixe)."""
+    env = _RecommendEnv(conn)
+    drafts = list(_prediction_drafts(env, conn))
+    rng = random.Random(24)
+    step = len(drafts) // ADVICE_SWAP_CASES
+    for index in range(ADVICE_SWAP_CASES):
+        draft = drafts[index * step]
+        cells = list(range(5)) if draft["side"] == "blue" else list(range(5, 10))
+        lanes = list(draft["lanes"])
+        first, second = rng.sample(range(5), 2)
+        wrong = rng.random() < 0.6
+        if wrong:
+            lanes[first], lanes[second] = (
+                lanes[second],
+                lanes[first],
+            )  # que l'échange peut corriger
+        allies = [
+            [cell, champion, None if rng.random() < 0.08 else lane]
+            for cell, champion, lane in zip(cells, draft["ally"], lanes)
+            if rng.random() >= 0.1
+        ]
+        enemy_lanes = rng.sample(LANES, len(LANES))
+        enemies = [
+            [champion, None if rng.random() < 0.15 else lane]
+            for champion, lane in list(zip(draft["enemy"], enemy_lanes))[: rng.randint(0, 5)]
+        ]
+        me = rng.choice(cells) if rng.random() < 0.9 else rng.choice([None, 99])
+        swaps = _random_swaps(
+            rng, cells, ("position", "position", "position", "pick_order"), rng.randint(0, 3)
+        )
+        if wrong:
+            me = cells[first]
+            swaps.append(Swap("position", 9, cells[second], rng.choice(["AVAILABLE", "RECEIVED"])))
+        advice = draft_swap_advice.role_swaps(
+            env.evaluator,
+            {cell: (env.names[champion], lane) for cell, champion, lane in allies},
+            [(env.names[champion], lane) for champion, lane in enemies],
+            me,
+            swaps,
+        )
+        yield (
+            {**env.ks, "allies": allies, "enemies": enemies, "me": me, "swaps": _swaps_json(swaps)},
+            {
+                "open_position": draft_swap_advice.has_open_swap(swaps, "position"),
+                "open_pick_order": draft_swap_advice.has_open_swap(swaps, "pick_order"),
+                "advice": [asdict(item) for item in advice],
+            },
+        )
+
+
+def _duel_edits(frame: dict[str, Any]) -> dict[str, list[list[Any]]]:
+    """Modifications d'une page de duel, chemins depuis la page `{"matchupSummary": ...}`."""
+    selected = ["matchupSummary", "selected"]
+    curves = ["matchupSummary", "frame"]
+    return {
+        "low_sample": [[selected + ["lowSample"], True]],
+        "low_sample_one": [[selected + ["lowSample"], 1]],
+        "low_sample_text": [[selected + ["lowSample"], "oui"]],
+        "low_sample_zero": [[selected + ["lowSample"], 0]],
+        "low_sample_absent": [[selected + ["lowSample"], _DELETE]],
+        "fight_null": [[selected + ["fightWR"], None]],
+        "fight_absent": [[selected + ["fightWR"], _DELETE]],
+        "fight_zero": [[selected + ["fightWR"], 0]],
+        "games_decimal": [[selected + ["games"], 17.8]],
+        "games_absent": [[selected + ["games"], _DELETE]],
+        "winrate_absent": [[selected + ["wr"], _DELETE]],
+        "winrate_integer": [[selected + ["wr"], 1]],
+        "gold_diff_absent": [[selected + ["gd15"], _DELETE]],
+        "id_integer": [[selected + ["id"], 7]],
+        "id_absent": [[selected + ["id"], _DELETE]],
+        "selected_list": [[selected, []]],
+        "selected_null": [[selected, None]],
+        "frame_null": [[curves, None]],
+        "frame_absent": [[["matchupSummary", "frame"], _DELETE]],
+        "summary_null": [[["matchupSummary"], None]],
+        "summary_absent": [[["matchupSummary"], _DELETE]],
+        "no_game_at_5": [[curves + ["tF", 5], 0]],
+        "negative_games_at_10": [[curves + ["tF", 10], -3]],
+        "no_game_at_all": [[curves + ["tF", minute], 0.0] for minute in (5, 10, 15)],
+        "decimal_games_at_10": [[curves + ["tF", 10], 12.9], [curves + ["gF", 10], 1234.5]],
+        "variance_clamped": [[curves + ["gF2", 10], 0], [curves + ["cF2", 5], 0]],
+        "short_games": [[curves + ["tF"], frame["tF"][:12]]],
+        "short_gold": [[curves + ["gF"], frame["gF"][:3]]],
+        "gold_absent": [[curves + ["gF"], _DELETE]],
+        "solo_floats": [[curves + ["skF"], [0.1, 0.1, 0.1, 0.1, 2.3, 0.3, 9.0]]],
+        "solo_mixed": [[curves + ["skF"], [1, 2.5, 3]], [curves + ["sdF"], [1, 2, 3, 4, 5, 6, 7]]],
+        "solo_empty": [[curves + ["skF"], []]],
+        "solo_null": [[curves + ["sdF"], None]],
+        "durations_mismatch": [[curves + ["wF"], frame["wF"][:-1]]],
+        "durations_short": [[curves + ["wF"], [3, 4, 5]], [curves + ["lF"], [1, 2, 3]]],
+        "durations_long": [
+            [curves + ["wF"], [*frame["wF"], 4, 5]],
+            [curves + ["lF"], [*frame["lF"], 6, 7]],
+        ],
+        "durations_decimal": [[curves + ["wF"], [1.9, 2.5, 3.1, 4.0, 5.9, 6.2]]],
+    }
+
+
+def _duel_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `duel_summary` : `read` sur les pages OneTricks enregistrées (`tests/fixtures/onetricks_*`
+    qui portent un duel), modifiées de plusieurs façons, et sur des pages illisibles."""
+    fixtures = {
+        name: json.loads((PROJECT_ROOT / "tests" / "fixtures" / f"{name}.json").read_text("utf-8"))
+        for name in DUEL_FIXTURES
+    }
+
+    def case(name: str | None, edits: list[list[Any]], literal: Any = None):
+        if name is None:
+            page = copy.deepcopy(literal)
+        else:
+            page = {"matchupSummary": copy.deepcopy(fixtures[name]["matchupSummary"])}
+            _apply_edits(page, copy.deepcopy(edits))
+        summary = duel_summary.read(page)
+        return {"fixture": name, "edits": edits, "page": literal}, (
+            None if summary is None else asdict(summary)
+        )
+
+    for name in DUEL_FIXTURES:
+        yield case(name, [])
+    base = DUEL_FIXTURES[1]
+    for edits in _duel_edits(fixtures[base]["matchupSummary"]["frame"]).values():
+        yield case(base, edits)
+    yield case(DUEL_FIXTURES[0], [[["matchupSummary", "selected", "fightWR"], None]])
+    for literal in (None, [], {}, {"matchupSummary": None}, {"matchupSummary": {"selected": {}}}):
+        yield case(None, [], literal)
+
+
+def _thin_champion(env: _RecommendEnv, lane: str, pool: list[str]) -> str:
+    """Le premier champion hors du pool dont les matchups à ce poste comptent moins de parties que
+    `MIN_CHAMPION_GAMES`."""
+    for name in sorted(env.names.values()):
+        matchups = env.cache.get_matchups_for_draft(name, lane=lane)
+        total = sum(m.games for m in matchups) if matchups else 0
+        if name not in pool and total < draft_config.MIN_CHAMPION_GAMES:
+            return name
+    raise SystemExit("[ERREUR] aucun champion sans données")
+
+
+def _snapshot_extras(
+    rng: random.Random, env: _RecommendEnv, index: int
+) -> tuple[list[list[Any]], dict[str, Any] | None]:
+    """Les bans conseillés que le moniteur factice rend (`[id, gain, id de la réponse, valeur,
+    matchups]`) et la build écrite dans le client (`None` un cas sur trois)."""
+    champions = rng.sample(sorted(env.names), SNAPSHOT_BAN_ROWS * 2)
+    gains = sorted((rng.uniform(0.5, 6.0) for _ in range(SNAPSHOT_BAN_ROWS)), reverse=True)
+    rows = [
+        [
+            champions[i],
+            gains[i],
+            champions[SNAPSHOT_BAN_ROWS + i],
+            rng.uniform(-2, 8),
+            rng.randint(5, 60),
+        ]
+        for i in range(SNAPSHOT_BAN_ROWS)
+    ]
+    loadout = (
+        None if index % 3 == 0 else {"champion_id": 12, "state": "written", "manual": index % 2}
+    )
+    return rows, loadout
+
+
+def _snapshot_case(
+    env: _RecommendEnv, draft: dict[str, Any], options: dict[str, Any], extras: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Un instantané : `DraftRecommender.provide` sur un moniteur minimal, la charge utile du bus.
+
+    `draft` : `ally`, `lanes`, `enemy`, `strategy`, `pool`, `mastery_games` ; `options` : ceux de
+    `_synthetic_session` ; `extras` : `pool_name`, `strategies`, `meta`, `ban_rows`, `loadout`,
+    `swaps` (échanges de la session, remplacés).
+    """
+    strategy = strategy_module.find_strategy(draft["strategy"], ())
+    term = mastery.MasteryTerm(
+        mastery.masteries(
+            [(name, points) for name, points in draft["mastery_games"]], analysis_config.MASTERY_K
+        )
+    )
+    session = _synthetic_session(draft["ally"], draft["lanes"], draft["enemy"], options)
+    if extras["swaps"]:
+        session["pickOrderSwaps"] = extras["swaps"]["pick_order"]
+        session["positionSwaps"] = extras["swaps"]["position"]
+    state, _ = env.parser.parse(copy.deepcopy(session), {}, env.distributions)
+
+    rows = [
+        SnapshotBanAdvice(env.names[champion], champion, gain, env.names[response], value, matchups)
+        for champion, gain, response, value, matchups in extras["ban_rows"]
+    ]
+    published: list[Any] = []
+    monitor = env.monitor(draft["pool"], strategy, term)
+    monitor.bus = SimpleNamespace(publish=lambda topic, payload: published.append(payload))
+    monitor._is_player_turn = draft_phases.is_player_turn
+    monitor.lane_distributions = env.distributions
+    monitor.pool_name = extras["pool_name"]
+    monitor.strategy_names = extras["strategies"]
+    monitor.loadout = SimpleNamespace(state=lambda: extras["loadout"])
+    monitor.ban_advisor = SimpleNamespace(
+        advice=lambda _state, limit, _ids: (
+            rows[:limit],
+            {row.champion_id: row.gain for row in rows},
+        )
+    )
+    monitor.assistant = SimpleNamespace(
+        get_matchups_for_draft=env.cache.get_matchups_for_draft,
+        db=SimpleNamespace(get_meta=lambda _key: extras["meta"]),
+    )
+    monitor.last_snapshot = None
+    recommender = DraftRecommender(monitor)
+    _silently(recommender.provide, state)
+    assert published, "snapshot non publié"
+    case_input = {
+        **env.ks,
+        "pool": [env.ids[name] for name in draft["pool"]],
+        "pool_name": extras["pool_name"],
+        "strategy": strategy.name,
+        "strategies": extras["strategies"],
+        "mastery_games": draft["mastery_games"],
+        "session": session,
+        "ban_rows": extras["ban_rows"],
+        "loadout": extras["loadout"],
+        "pick_order_meta": extras["meta"],
+    }
+    return case_input, published[-1]
+
+
+def _snapshot_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `snapshot` : 30 préfixes de drafts de `parity.db` (0 à 10 picks, côtés, bans en cours ou
+    posés, survols, minuteur, échanges d'ordre et de rôle, build écrite, règle D et stratégies
+    système tour à tour), l'instantané publié par `DraftRecommender.provide`."""
+    env = _RecommendEnv(conn)
+    named = _named_pools(env.db)
+    drafts = list(_prediction_drafts(env, conn))
+    strategies = [s.name for s in strategy_module.SYSTEM_STRATEGIES]
+    meta = _pick_meta(conn)
+    rng = random.Random(21)
+    step = len(drafts) // SNAPSHOT_CASES
+    prefixes = (0, 5, 6, 2, 7, 8, 3, 9, 10, 4, 1, 0)
+    for index in range(SNAPSHOT_CASES):
+        draft = {**drafts[index * step + 1]}
+        picked = prefixes[index % len(prefixes)]
+        if index % 2 == 0:  # mon poste et celui d'un allié échangés : l'échange de rôle les corrige
+            lanes = list(draft["lanes"])
+            partner = (draft["local"] + 1 + index // 2) % 5
+            lanes[draft["local"]], lanes[partner] = (lanes[partner], lanes[draft["local"]])
+            draft["lanes"] = lanes
+        local_lane = draft["lanes"][draft["local"]]
+        pool = next((p for p, lane in named if lane == local_lane), None)
+        if pool is None:
+            pool = env.pool_names(CHAMPIONS_BY_ROLE[POOL_LANE_KEYS[local_lane]])
+        if index % 3 == 0:  # un champion sans données à ce poste : écarté du classement
+            pool = [*pool, _thin_champion(env, local_lane, pool)]
+        other = drafts[(index * step + 7) % len(drafts)]
+        options = {
+            "side": draft["side"],
+            "local": draft["local"],
+            "picked": picked,
+            "blind": index % 7 == 6,
+            "hover": index % 3 != 0,
+            "bans": other["ally"] + other["enemy"],
+            "ban_stage": 4 if picked == 0 and index % 2 == 0 else 10,
+            "swaps": False,
+            "timer": index % 3 == 0,
+        }
+        mine = list(range(5)) if draft["side"] == "blue" else list(range(5, 10))
+        others = [cell for cell in mine if cell != mine[draft["local"]]]
+        swaps = None
+        if index % 2 == 0:
+            swaps = {
+                "pick_order": [
+                    {"id": 1, "cellId": others[0], "state": "AVAILABLE"},
+                    {"id": 2, "cellId": others[1], "state": "RECEIVED"},
+                    {"id": 3, "cellId": others[2], "state": "SENT"},
+                ],
+                "position": [
+                    {"id": 4, "cellId": others[2], "state": "AVAILABLE"},
+                    {"id": 5, "cellId": others[0], "state": "RECEIVED"},
+                    {"id": 6, "cellId": others[3], "state": "INVALID"},
+                ],
+            }
+        ban_rows, loadout = _snapshot_extras(rng, env, index)
+        draft_spec = {
+            **draft,
+            "pool": pool,
+            "strategy": strategies[index % len(strategies)],
+            "mastery_games": _mastery_games(random.Random(draft["rowid"]), pool),
+        }
+        extras = {
+            "pool_name": None if index % 4 == 3 else f"Pool {local_lane}",
+            "strategies": strategies,
+            "meta": meta,
+            "ban_rows": ban_rows,
+            "loadout": loadout,
+            "swaps": swaps,
+        }
+        yield _snapshot_case(env, draft_spec, options, extras)
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -4292,6 +4698,10 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "draft_recommend": _draft_recommend_probe,
     "draft_bans": _draft_bans_probe,
     "final_analysis": _final_analysis_probe,
+    "pick_advice": _pick_advice_probe,
+    "swap_advice": _swap_advice_probe,
+    "duel_summary": _duel_probe,
+    "snapshot": _snapshot_probe,
 }
 
 

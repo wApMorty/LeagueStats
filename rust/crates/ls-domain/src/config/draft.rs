@@ -66,3 +66,27 @@ pub const CALIBRATION_CI_RESAMPLES: usize = 200;
 /// (`calibration.scale_interval`, paramètre `seed`) Graine de l'intervalle : deux affichages du
 /// même diagnostic donnent le même intervalle.
 pub const CALIBRATION_CI_SEED: u64 = 0;
+
+/// (`draft_config.SNAPSHOT_BAN_COUNT`) Bans conseillés que l'instantané de draft porte.
+pub const SNAPSHOT_BAN_COUNT: usize = 4;
+
+/// (`draft_config.GRIMOIRE_ROLE_SHARE`) Part minimale, en %, d'un poste pour qu'un champion y figure
+/// dans le grimoire.
+pub const GRIMOIRE_ROLE_SHARE: f64 = 5.0;
+
+/// (`draft_config.SWAP_MIN_GAIN_PTS`) Gain minimal, en points de victoire prédite, pour conseiller
+/// un échange de rôle.
+pub const SWAP_MIN_GAIN_PTS: f64 = 1.0;
+
+/// (`game_plan_config.DUEL_GAP_MINUTES`) Minutes des écarts du duel `OneTricks` affichés.
+pub const DUEL_GAP_MINUTES: [usize; 3] = [5, 10, 15];
+
+/// (`game_plan_config.DUEL_SOLO_KILL_MINUTES`) Solo kills et morts comptés avant cette minute.
+pub const DUEL_SOLO_KILL_MINUTES: usize = 6;
+
+/// (`game_plan_config.DUEL_Z`) Coefficient de l'intervalle à 95 % des écarts moyens du duel.
+pub const DUEL_Z: f64 = 1.96;
+
+/// (`game_plan_config.DUEL_DURATION_LABELS`) Tranches de durée de `wF`/`lF` : moins de libellés que
+/// de tranches, les tranches en trop s'additionnent à la dernière.
+pub const DUEL_DURATION_LABELS: [&str; 6] = ["< 15", "15-20", "20-25", "25-30", "30-35", "35+"];

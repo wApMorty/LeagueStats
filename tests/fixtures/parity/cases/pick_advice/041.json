@@ -1,0 +1,30 @@
+{
+ "input": {
+  "lane": "top",
+  "meta": "pas du json",
+  "my_cell": 7,
+  "ranks": {
+   "0": 1,
+   "1": 4,
+   "2": 8,
+   "3": 9,
+   "4": 5
+  },
+  "swaps": [
+   {
+    "cell_id": 4,
+    "id": 1,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": null,
+  "effects": {}
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    14,
+    "middle"
+   ],
+   [
+    1,
+    902,
+    "support"
+   ],
+   [
+    2,
+    222,
+    "bottom"
+   ],
+   [
+    3,
+    238,
+    "jungle"
+   ],
+   [
+    4,
+    2,
+    "top"
+   ]
+  ],
+  "enemies": [
+   [
+    412,
+    "top"
+   ],
+   [
+    91,
+    null
+   ],
+   [
+    99,
+    "bottom"
+   ],
+   [
+    115,
+    "jungle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 0,
+  "swaps": [
+   {
+    "cell_id": 3,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 3,
+    "champion": "Zed",
+    "gain_pts": 5.254872047976344,
+    "kind": "position",
+    "reason": "Sion en jungle, Zed en middle"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

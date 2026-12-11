@@ -1,0 +1,35 @@
+{
+ "input": {
+  "lane": "jungle",
+  "meta": null,
+  "my_cell": 5,
+  "ranks": {
+   "5": 6,
+   "6": 3,
+   "7": 2,
+   "8": 10
+  },
+  "swaps": [
+   {
+    "cell_id": 7,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "RECEIVED"
+   },
+   {
+    "cell_id": 7,
+    "id": 2,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": null,
+  "effects": {}
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

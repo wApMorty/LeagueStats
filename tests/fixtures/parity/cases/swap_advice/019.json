@@ -1,0 +1,85 @@
+{
+ "input": {
+  "allies": [
+   [
+    0,
+    31,
+    "jungle"
+   ],
+   [
+    1,
+    25,
+    "bottom"
+   ],
+   [
+    2,
+    18,
+    "support"
+   ],
+   [
+    3,
+    161,
+    "middle"
+   ],
+   [
+    4,
+    83,
+    "top"
+   ]
+  ],
+  "enemies": [
+   [
+    517,
+    "jungle"
+   ],
+   [
+    142,
+    "bottom"
+   ],
+   [
+    29,
+    "top"
+   ],
+   [
+    14,
+    "support"
+   ],
+   [
+    777,
+    "middle"
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 2,
+  "swaps": [
+   {
+    "cell_id": 1,
+    "id": 1,
+    "kind": "position",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 1,
+    "id": 2,
+    "kind": "position",
+    "state": "SENT"
+   },
+   {
+    "cell_id": 1,
+    "id": 9,
+    "kind": "position",
+    "state": "RECEIVED"
+   }
+  ]
+ },
+ "output": {
+  "advice": [],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

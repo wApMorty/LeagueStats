@@ -1,0 +1,65 @@
+{
+ "input": {
+  "allies": [
+   [
+    5,
+    12,
+    "middle"
+   ],
+   [
+    6,
+    233,
+    "jungle"
+   ],
+   [
+    7,
+    800,
+    "support"
+   ],
+   [
+    8,
+    804,
+    "bottom"
+   ],
+   [
+    9,
+    14,
+    "top"
+   ]
+  ],
+  "enemies": [
+   [
+    222,
+    null
+   ]
+  ],
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "me": 5,
+  "swaps": [
+   {
+    "cell_id": 7,
+    "id": 9,
+    "kind": "position",
+    "state": "AVAILABLE"
+   }
+  ]
+ },
+ "output": {
+  "advice": [
+   {
+    "cell_id": 7,
+    "champion": "Mel",
+    "gain_pts": 4.1899036185168,
+    "kind": "position",
+    "reason": "Alistar en support, Mel en middle"
+   }
+  ],
+  "open_pick_order": false,
+  "open_position": true
+ },
+ "probe": "swap_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

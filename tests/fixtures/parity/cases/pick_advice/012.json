@@ -1,0 +1,48 @@
+{
+ "input": {
+  "lane": "jungle",
+  "meta": null,
+  "my_cell": 99,
+  "ranks": {
+   "5": 10,
+   "6": 7,
+   "7": 2,
+   "8": 3,
+   "9": 6
+  },
+  "swaps": [
+   {
+    "cell_id": 7,
+    "id": 1,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 8,
+    "id": 2,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 5,
+    "id": 3,
+    "kind": "pick_order",
+    "state": "AVAILABLE"
+   },
+   {
+    "cell_id": 8,
+    "id": 4,
+    "kind": "pick_order",
+    "state": "INVALID"
+   }
+  ]
+ },
+ "output": {
+  "advice": null,
+  "effects": {}
+ },
+ "probe": "pick_advice",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
