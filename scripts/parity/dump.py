@@ -125,11 +125,19 @@ from src.champion_name_normalization import (
     normalize_champion_name_for_onetricks,
     normalize_champion_name_for_url,
 )
+from src.coaching.metrics import participant_roles
 from src.config_constants import analysis_config, data_quality_config, scraping_config
 from src.db import Database
 from src.data_quality import check_completeness
 from src.lane_discovery import select_lanes
 from src.parser import _one_per_opponent
+from src.winprob import draft as wp_draft
+from src.winprob import form as wp_form
+from src.winprob import impact as wp_impact
+from src.winprob import model as wp_model
+from src.winprob import pending as wp_pending
+from src.winprob import report as wp_report
+from src.winprob import state as wp_state
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PARITY_DB = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "parity.db"
@@ -1636,6 +1644,303 @@ def _team_expected(
     }
 
 
+# ---------- winprob (SPEC-64 §4.6, tâche 335) ----------
+
+WINPROB_MODEL = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "winprob_model.json"
+WINPROB_FIELDS = (*wp_state.FEATURES, "gold")  # ordre des vecteurs d'état des cas
+WINPROB_DETAIL_EVERY = 8  # transitions et segments : une partie sur 8 (taille des fixtures)
+WINPROB_IMPACT_EVERY = 3  # impacts : une partie sur 3, 12 parties
+WINPROB_INFER_IMAGES = 500
+WINPROB_INFER_CHUNK = 50
+WINPROB_SEED = 0
+
+
+def _personal_games(conn: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Les 40 parties personnelles de `game_records`, bruts décodés, de la plus ancienne à la plus
+    récente (l'ordre du rattrapage des impacts)."""
+    rows = conn.execute(
+        "SELECT game_id, player_participant_id, raw_game, raw_timeline, raw_eog, puuid "
+        "FROM game_records ORDER BY game_creation_utc, game_id"
+    )
+    return [
+        {
+            "game_id": game_id,
+            "pid": pid,
+            "game": json.loads(raw_game),
+            "timeline": json.loads(raw_timeline),
+            "raw_eog": raw_eog,
+            "puuid": puuid,
+        }
+        for game_id, pid, raw_game, raw_timeline, raw_eog, puuid in rows
+    ]
+
+
+def _winprob_model() -> wp_model.WinModel:
+    """Le modèle de production figé dans les fixtures (`winprob_model.json`)."""
+    return wp_model.WinModel.from_json(WINPROB_MODEL.read_text(encoding="utf-8"))
+
+
+def _vec(state: dict[str, Any]) -> list[float]:
+    """État de partie en vecteur de flottants, dans l'ordre de `WINPROB_FIELDS`."""
+    return [float(state[name]) for name in WINPROB_FIELDS]
+
+
+def _players_vec(players: dict[str, dict[int, Any]], teams: list[int]) -> list[list[float]]:
+    """`players()` en trois listes (niveau, mort, réapparition) dans l'ordre des participants."""
+    return [[float(players[name][pid]) for pid in teams] for name in ("level", "dead", "dead_s")]
+
+
+def _winprob_state_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `winprob_state` : une partie personnelle par cas (`blue_win`, `frame_states`, et pour
+    une partie sur `WINPROB_DETAIL_EVERY` les `transitions` et `segments`), puis `_respawn_s`."""
+    for index, g in enumerate(_personal_games(conn)):
+        game, timeline = g["game"], g["timeline"]
+        detail = index % WINPROB_DETAIL_EVERY == 0
+        output: dict[str, Any] = {
+            "blue_win": wp_state.blue_win(game),
+            "frame_states": [_vec(s) for s in wp_state.frame_states(game, timeline)],
+        }
+        if detail:
+            order = [p["participantId"] for p in game["participants"]]
+            output["transitions"] = [
+                [e["type"], wp_impact.event_kind(e), e["timestamp"], _vec(before), _vec(after)]
+                for e, before, after in wp_state.transitions(game, timeline)
+            ]
+            output["segments"] = [
+                [_vec(a), _vec(b), _players_vec(pa, order), _players_vec(pb, order), killers]
+                for a, b, pa, pb, killers in wp_state.segments(game, timeline)
+            ]
+        yield {"part": "game", "game_id": g["game_id"], "detail": detail}, output
+    points = [
+        [level, t]
+        for level in range(-1, 21)
+        for t in (0, 300, 899, 900, 1230, 1800, 2700, 3300, 4000)
+    ]
+    yield {"part": "respawn", "points": points}, [
+        wp_state._respawn_s(lv, float(t)) for lv, t in points
+    ]
+
+
+def _winprob_infer_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `winprob_infer` : le modèle courant (`tests/fixtures/parity/winprob_model.json`) sur
+    500 images tirées des parties personnelles (`random.Random(0)`), un tirage sur deux avec a
+    priori de draft. Entrée : vecteurs `WINPROB_FIELDS` plus `draft`. `version` n'est pas comparée
+    (identifiant différent par arbitrage, SPEC-64 §2)."""
+    model = _winprob_model()
+    yield {"part": "model"}, json.loads(model.to_json())
+    states = [
+        s for g in _personal_games(conn) for s in wp_state.frame_states(g["game"], g["timeline"])
+    ]
+    rng = random.Random(WINPROB_SEED)
+    sample = [dict(s) for s in rng.sample(states, WINPROB_INFER_IMAGES)]
+    for s in sample:
+        s["draft"] = round(rng.uniform(-3.0, 3.0), 6) if rng.random() < 0.5 else 0.0
+    extremes = [
+        {**sample[0], "kills": 1e6, "towers": 1e6, "draft": 0.0},
+        {**sample[0], "kills": -1e6, "towers": -1e6, "draft": 0.0},
+        {**sample[1], "time_min": 0.0, "draft": 1.5},
+        {**sample[1], "time_min": 90.0, "draft": -1.5},
+    ]
+    for part, chunks in (
+        (
+            "images",
+            [
+                sample[i : i + WINPROB_INFER_CHUNK]
+                for i in range(0, len(sample), WINPROB_INFER_CHUNK)
+            ],
+        ),
+        ("extremes", [extremes]),
+    ):
+        for chunk in chunks:
+            yield {"part": part, "states": [_vec(s) + [s["draft"]] for s in chunk]}, {
+                "expand": [[float(v) for v in wp_model.expand(s, model.inputs)] for s in chunk],
+                "expand_default": [[float(v) for v in wp_model.expand(s)] for s in chunk[:5]],
+                "logit": [model.logit(s) for s in chunk],
+                "predict": [model.predict(s) for s in chunk],
+                "logit_parts": [
+                    [model.logit_parts(a, b)[name] for name in model.inputs]
+                    for a, b in zip(chunk, chunk[1:])
+                ],
+            }
+
+
+def _history_entry(rng: random.Random, queue: int, created: int, duration: int) -> dict[str, Any]:
+    """Une entrée de l'historique LCU (champs lus par `ranked_games` seulement)."""
+    return {
+        "gameId": rng.randrange(10**9),
+        "queueId": queue,
+        "gameCreation": created,
+        "gameDuration": duration,
+        "participants": [
+            {
+                "championId": rng.choice((7, 22, 51, 81, 99)),
+                "stats": {
+                    "win": rng.random() < 0.5,
+                    "kills": rng.randrange(15),
+                    "deaths": rng.randrange(12),
+                    "assists": rng.randrange(20),
+                    "totalMinionsKilled": rng.randrange(300),
+                    "neutralMinionsKilled": rng.randrange(40),
+                },
+            }
+        ],
+    }
+
+
+def _form_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `form` : `ranked_games` (historique synthétique à graine fixe, entrées mal formées,
+    historiques qui ne sont pas des listes), `form` (fenêtres, impacts partiels, durée nulle) et
+    `player_impact` sur les 40 parties personnelles (et deux cas limites)."""
+    rng = random.Random(WINPROB_SEED)
+    queues = (420, 440, 450, 700)
+    history = [
+        _history_entry(
+            rng,
+            rng.choice(queues),
+            1_700_000_000_000 + rng.randrange(40) * 3_600_000,
+            rng.randrange(900, 2400),
+        )
+        for _ in range(30)
+    ]
+    history[5]["gameCreation"] = history[4]["gameCreation"]  # égalité de date : l'ordre est stable
+    broken = [
+        None,
+        5,
+        "texte",
+        {},
+        {"queueId": 420},
+        {"queueId": 420, "participants": []},
+        {"queueId": 420, "participants": [{"championId": 1}]},
+        {"queueId": 420, "participants": {"0": 1}},
+        {"queueId": 999, "participants": []},
+        _history_entry(rng, 440, 1_700_100_000_000, 1800),
+    ]
+    queue_ids = [420, 440]
+    for part, entries in (("mixed", history), ("broken", broken), ("empty", [])):
+        yield {"part": "ranked", "history": entries, "queue_ids": queue_ids}, wp_form.ranked_games(
+            entries, tuple(queue_ids)
+        )
+    for entries in (None, {}, "texte", 42):
+        yield {"part": "ranked", "history": entries, "queue_ids": queue_ids}, wp_form.ranked_games(
+            entries, tuple(queue_ids)
+        )
+    games = wp_form.ranked_games(history, tuple(queue_ids))
+    games.append({**games[0], "game_id": 1, "duration_s": 0, "deaths": 0})
+    impact_maps = {
+        "none": {},
+        "some": {g["game_id"]: round(rng.uniform(-8, 8), 3) for g in games[::2]},
+        "all": {g["game_id"]: round(rng.uniform(-8, 8), 3) for g in games},
+    }
+    for name, impacts_by_game in impact_maps.items():
+        for window in (0, 1, 5, 10, 20, 100):
+            for champion in (7, 99, 0):
+                yield {
+                    "part": "form",
+                    "games": games,
+                    "impacts": [[k, v] for k, v in impacts_by_game.items()],
+                    "champion_id": champion,
+                    "window": window,
+                    "name": name,
+                }, wp_form.form(games, impacts_by_game, champion, window)
+    zero = [{**games[0], "duration_s": 0}]
+    yield {
+        "part": "form",
+        "games": zero,
+        "impacts": [],
+        "champion_id": 7,
+        "window": 5,
+        "name": "zero",
+    }, wp_form.form(zero, {}, 7, 5)
+    yield {
+        "part": "form",
+        "games": [],
+        "impacts": [],
+        "champion_id": 7,
+        "window": 5,
+        "name": "empty",
+    }, wp_form.form([], {}, 7, 5)
+    model = _winprob_model()
+    personal = _personal_games(conn)
+    entries = [
+        {"game_id": g["game_id"], "puuid": g["puuid"], "timeline": True} for g in personal
+    ] + [
+        {"game_id": personal[0]["game_id"], "puuid": "inconnu", "timeline": True},
+        {"game_id": personal[0]["game_id"], "puuid": personal[0]["puuid"], "timeline": False},
+    ]
+    by_id = {g["game_id"]: g for g in personal}
+    yield {"part": "player_impact", "entries": entries}, [
+        wp_form.player_impact(
+            model,
+            by_id[x["game_id"]]["game"],
+            by_id[x["game_id"]]["timeline"] if x["timeline"] else None,
+            x["puuid"],
+        )
+        for x in entries
+    ]
+
+
+def _team_rows(rows: list[dict[str, Any]]) -> list[list[Any]]:
+    """Lignes d'impact en `[participant, instant, type, delta_p]`."""
+    return [[r["participant_id"], r["event_time_ms"], r["event_type"], r["delta_p"]] for r in rows]
+
+
+def _team_summary(teams: dict[int, dict[str, float]]) -> dict[str, list[float]]:
+    """Bilan par équipe en `[attribué, total, non attribué]`, clés en texte."""
+    return {
+        str(t): [float(v["attributed"]), float(v["total"]), float(v["unattributed"])]
+        for t, v in teams.items()
+    }
+
+
+def _impact_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `impact` : postes des 40 parties (`participant_roles` avec et sans écran de fin),
+    puis pour une partie sur `WINPROB_IMPACT_EVERY` : `impacts` avec et sans postes, rapport du
+    joueur, courbe, a priori de draft (K de `db_meta` passés dans l'entrée), et enfin
+    `impact_review` sur les lignes du joueur de ces parties (plus récentes d'abord)."""
+    model = _winprob_model()
+    personal = _personal_games(conn)
+    yield {"part": "roles", "game_ids": [g["game_id"] for g in personal]}, [
+        {
+            "eog": wp_pending._roles(g["game"], g["raw_eog"]),
+            "game": participant_roles(g["game"]),
+        }
+        for g in personal
+    ]
+    db = _memory_database(conn)
+    evaluator, ks = _evaluator(db)
+    source = (evaluator, db.get_all_champion_names())
+    review: list[list[Any]] = []
+    for g in personal[::WINPROB_IMPACT_EVERY]:
+        game, timeline, pid = g["game"], g["timeline"], g["pid"]
+        roles = wp_pending._roles(game, g["raw_eog"])
+        with_roles = wp_impact.impacts(model, game, timeline, roles)
+        plain = wp_impact.impacts(model, game, timeline)
+        team = {p["participantId"]: p["teamId"] for p in game["participants"]}[pid]
+        draft = wp_draft.game_draft(game, source, roles)
+        output = {
+            "rows": _team_rows(with_roles["rows"]),
+            "teams": _team_summary(with_roles["teams"]),
+            "rows_plain": _team_rows(plain["rows"]),
+            "teams_plain": _team_summary(plain["teams"]),
+            "report": wp_report.impact_report(model, game, timeline, pid, with_roles),
+            "curve": wp_report.curve(model, game, timeline, team),
+            "draft": draft,
+            "curve_points": [
+                list(point) for point in wp_report.curve_points(model, game, timeline, team, draft)
+            ],
+        }
+        review = [
+            [g["game_id"], r["event_type"], r["delta_p"]]
+            for r in with_roles["rows"]
+            if r["participant_id"] == pid
+        ] + review
+        yield {"part": "game", "game_id": g["game_id"], **ks}, output
+    for rows in (review, review[:40], []):
+        yield {"part": "review", "rows": rows}, wp_report.impact_review(
+            [{"game_id": gid, "event_type": kind, "delta_p": delta} for gid, kind, delta in rows]
+        )
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -1657,6 +1962,10 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "pool": _pool_probe,
     "bans": _bans_probe,
     "recommend": _recommend_probe,
+    "winprob_state": _winprob_state_probe,
+    "winprob_infer": _winprob_infer_probe,
+    "form": _form_probe,
+    "impact": _impact_probe,
 }
 
 

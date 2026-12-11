@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, participant_id, raw_game, raw_timeline AS \"raw_timeline!: Vec<u8>\", raw_eog FROM games WHERE raw_timeline IS NOT NULL AND (id NOT IN (SELECT DISTINCT game_id FROM game_impacts) OR id IN (SELECT DISTINCT game_id FROM game_impacts WHERE model_version NOT LIKE ?)) ORDER BY created_ms, id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "participant_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "participant_id"
+          }
+        }
+      },
+      {
+        "name": "raw_game",
+        "ordinal": 2,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_game"
+          }
+        }
+      },
+      {
+        "name": "raw_timeline!: Vec<u8>",
+        "ordinal": 3,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_timeline"
+          }
+        }
+      },
+      {
+        "name": "raw_eog",
+        "ordinal": 4,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_eog"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "06da6333bb24f2f4c678cce5a19c2682eb1a3bcc0fabcd92d5e6af3d05158ac2"
+}

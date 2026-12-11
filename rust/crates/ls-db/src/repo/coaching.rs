@@ -1,9 +1,11 @@
-//! Dépôt du coaching (`0002_personal.sql`) : `coaching_goals`, `goal_verdicts`, `game_findings`.
+//! Dépôt du coaching (`0002_personal.sql`) : `coaching_goals`, `goal_verdicts`, `game_findings`, et
+//! le rattrapage des impacts de win chance (`games_without_impact`, `replace_game_impacts`).
 //!
 //! Les `insert_*` écrivent dans une connexion fournie ; les `list_*` relisent, triés par clé.
 
 use sqlx::SqliteConnection;
 
+use super::games::{GameImpactRow, decompress, insert_game_impacts};
 use crate::{Db, DbError};
 
 /// Ligne de `coaching_goals` : objectif de progression.
@@ -181,4 +183,72 @@ pub async fn list_game_findings(db: &Db) -> Result<Vec<GameFindingRow>, DbError>
     )
     .fetch_all(db.pool())
     .await?)
+}
+
+/// Partie capturée dont l'impact est à calculer : bruts décompressés.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PendingGame {
+    /// Identifiant de la partie.
+    pub game_id: i64,
+    /// Participant du joueur, si connu.
+    pub participant_id: Option<i64>,
+    /// Détail de la partie (JSON).
+    pub game: String,
+    /// Timeline (JSON).
+    pub timeline: String,
+    /// Écran de fin (JSON), s'il a été capturé.
+    pub eog: Option<String>,
+}
+
+/// Parties capturées avec une timeline et sans impact, ou dont l'impact n'a pas la convention
+/// `convention` (`model_version` qui ne finit pas par `+c<convention>`), de la plus ancienne à la
+/// plus récente (`CoachingRepository.games_without_impact`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture), zstd ou UTF-8 invalide à la décompression d'un brut.
+pub async fn games_without_impact(db: &Db, convention: i64) -> Result<Vec<PendingGame>, DbError> {
+    let pattern = format!("%+c{convention}");
+    let rows = sqlx::query!(
+        "SELECT id, participant_id, raw_game, raw_timeline AS \"raw_timeline!: Vec<u8>\", raw_eog \
+         FROM games \
+         WHERE raw_timeline IS NOT NULL \
+           AND (id NOT IN (SELECT DISTINCT game_id FROM game_impacts) \
+                OR id IN (SELECT DISTINCT game_id FROM game_impacts \
+                          WHERE model_version NOT LIKE ?)) \
+         ORDER BY created_ms, id",
+        pattern
+    )
+    .fetch_all(db.pool())
+    .await?;
+    rows.into_iter()
+        .map(|row| {
+            Ok(PendingGame {
+                game_id: row.id,
+                participant_id: row.participant_id,
+                game: decompress(&row.raw_game)?,
+                timeline: decompress(&row.raw_timeline)?,
+                eog: row.raw_eog.as_deref().map(decompress).transpose()?,
+            })
+        })
+        .collect()
+}
+
+/// Remplace, dans une transaction, les impacts de la partie par `rows`.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion) ; la transaction est alors annulée.
+pub async fn replace_game_impacts(
+    db: &Db,
+    game_id: i64,
+    rows: &[GameImpactRow],
+) -> Result<(), DbError> {
+    let mut tx = db.begin().await?;
+    sqlx::query!("DELETE FROM game_impacts WHERE game_id = ?", game_id)
+        .execute(&mut *tx)
+        .await?;
+    insert_game_impacts(&mut tx, rows).await?;
+    tx.commit().await?;
+    Ok(())
 }

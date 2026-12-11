@@ -1,0 +1,36 @@
+{
+ "input": {
+  "champion_id": 7,
+  "games": [
+   {
+    "assists": 5,
+    "champion_id": 99,
+    "creation_ms": 1700136800000,
+    "cs": 55,
+    "deaths": 3,
+    "duration_s": 0,
+    "game_id": 340426463,
+    "kills": 2,
+    "queue_id": 420,
+    "win": true
+   }
+  ],
+  "impacts": [],
+  "name": "zero",
+  "part": "form",
+  "window": 5
+ },
+ "output": {
+  "cs_min": null,
+  "impact": null,
+  "impact_n": 0,
+  "kda": 2.3333333333333335,
+  "n": 1,
+  "on_champion": 0,
+  "win_rate": 1.0
+ },
+ "probe": "form",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

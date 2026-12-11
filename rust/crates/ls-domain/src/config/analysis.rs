@@ -141,3 +141,7 @@ pub const MIN_GAMES_COMPETITIVE: i64 = 4000;
 /// (`analysis_config.TIER_THRESHOLDS`) Seuil de score (échelle 0-100) de chaque tier, du plus haut
 /// au plus bas.
 pub const TIER_THRESHOLDS: [(&str, f64); 4] = [("S", 75.0), ("A", 50.0), ("B", 25.0), ("C", 0.0)];
+
+/// (`analysis_config.BACKTEST_QUEUE_IDS`) Files de la draft classée : `SoloQ` (420) et Flex (440).
+/// `winprob::draft` ne donne un a priori de draft qu'à ces files.
+pub const BACKTEST_QUEUE_IDS: &[i64] = &[420, 440];
