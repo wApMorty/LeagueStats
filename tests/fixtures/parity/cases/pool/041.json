@@ -14,80 +14,80 @@
   "pool": [
    "Ambessa",
    "Yorick",
-   "Riven",
-   "Garen"
+   "Garen",
+   "Kennen"
   ]
  },
  "output": {
   "blind": {
    "Ambessa": -3.012827662996978,
    "Garen": -1.179199129015955,
-   "Riven": -1.486684447509424,
+   "Kennen": -0.8392471033242759,
    "Yorick": -3.0019453056814416
   },
   "cards": [
    {
     "below_noise": false,
-    "blind_gain": 0.7219549722805249,
-    "counter_gain": 0.4737877627693152,
-    "gain": 1.1957427350498402,
+    "blind_gain": 0.5519789594346853,
+    "counter_gain": 0.3678241513442073,
+    "gain": 0.9198031107788927,
     "incoming": "Singed",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
-      "Aatrox",
-      1.9624136951635693
-     ],
-     [
       "Malphite",
       1.5654277740374776
      ],
      [
-      "Mordekaiser",
-      1.9865351562509626
+      "Irelia",
+      2.189209824654099
+     ],
+     [
+      "Ornn",
+      2.3090609668861655
      ]
     ]
    },
    {
     "below_noise": false,
-    "blind_gain": 0.5490253604671298,
-    "counter_gain": 0.5514222778546625,
-    "gain": 1.1004476383217923,
+    "blind_gain": 0.3790493476212903,
+    "counter_gain": 0.4444770043312323,
+    "gain": 0.8235263519525226,
     "incoming": "Kayle",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
       "Garen",
-      3.6735562590974133
+      3.4347572177946843
      ],
      [
       "Renekton",
-      3.080973758068435
+      2.872408919367037
      ],
      [
       "Gangplank",
-      2.736951461546003
+      3.788930483312268
      ]
     ]
    },
    {
     "below_noise": false,
-    "blind_gain": 0.6062314421759094,
-    "counter_gain": 0.37625096970477256,
-    "gain": 0.982482411880682,
+    "blind_gain": 0.4362554293300699,
+    "counter_gain": 0.3278318260787193,
+    "gain": 0.7640872554087892,
     "incoming": "Ornn",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
-      "Renekton",
-      2.181412305891354
-     ],
-     [
       "Malphite",
       1.9826008890387177
+     ],
+     [
+      "Gangplank",
+      2.7368256632830965
      ],
      [
       "Jayce",
@@ -97,147 +97,78 @@
    },
    {
     "below_noise": false,
-    "blind_gain": 0.6885772969504933,
-    "counter_gain": 0.2437903526262576,
-    "gain": 0.9323676495767509,
+    "blind_gain": 0.5186012841046538,
+    "counter_gain": 0.21946243904322982,
+    "gain": 0.7380637231478836,
     "incoming": "Shen",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
+      "Camille",
+      2.4921007200489322
+     ],
+     [
       "Malphite",
       1.6210995596649747
      ],
      [
-      "Camille",
-      2.073487330889663
-     ],
-     [
-      "Volibear",
-      2.384366113022483
+      "Ambessa",
+      1.6857991019546597
      ]
     ]
    },
    {
     "below_noise": false,
-    "blind_gain": 0.42923930886579587,
-    "counter_gain": 0.28427030364933714,
-    "gain": 0.713509612515133,
+    "blind_gain": 0.25926329601995635,
+    "counter_gain": 0.22820664995338502,
+    "gain": 0.48746994597334137,
     "incoming": "Gangplank",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
       "Garen",
-      2.3584073897243423
+      2.1196083484216133
      ],
      [
       "Renekton",
-      1.7055358530507907
+      1.4969710143493926
      ],
      [
-      "Mordekaiser",
-      1.84748207319869
+      "Darius",
+      1.2172583338228091
      ]
     ]
    },
    {
     "below_noise": false,
-    "blind_gain": 0.3977036102546442,
-    "counter_gain": 0.2652730620081546,
-    "gain": 0.6629766722627988,
+    "blind_gain": 0.22772759740880466,
+    "counter_gain": 0.2448550805253914,
+    "gain": 0.47258267793419606,
     "incoming": "Darius",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
       "Garen",
-      2.2090702132531455
+      1.9702711719504165
      ],
      [
       "Camille",
-      2.387071657257183
+      2.8056850464164524
      ],
      [
-      "Mordekaiser",
-      2.165714790445318
-     ]
-    ]
-   },
-   {
-    "below_noise": false,
-    "blind_gain": 0.3973156885130311,
-    "counter_gain": 0.1762199218495749,
-    "gain": 0.573535610362606,
-    "incoming": "Camille",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Garen",
-      3.4670399417942273
-     ],
-     [
-      "Ambessa",
-      2.346182664958634
-     ],
-     [
-      "Jayce",
-      0.8198550409031872
-     ]
-    ]
-   },
-   {
-    "below_noise": false,
-    "blind_gain": 0.3902636191483586,
-    "counter_gain": 0.13029708169050935,
-    "gain": 0.520560700838868,
-    "incoming": "Urgot",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Gnar",
-      1.8895494324575546
-     ],
-     [
-      "Darius",
-      1.0381659337076554
-     ],
-     [
-      "Jayce",
-      1.0823080360883925
-     ]
-    ]
-   },
-   {
-    "below_noise": false,
-    "blind_gain": 0.36618466510135605,
-    "counter_gain": 0.14836047640146033,
-    "gain": 0.5145451415028164,
-    "incoming": "Zaahen",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Jayce",
-      1.4028990007910034
-     ],
-     [
-      "Yone",
-      1.0530288680843594
-     ],
-     [
-      "Fiora",
-      1.5168956245520497
+      "Sion",
+      1.9597814337012112
      ]
     ]
    },
    {
     "below_noise": false,
     "blind_gain": 0.0,
-    "counter_gain": 0.4718189508378594,
-    "gain": 0.4718189508378594,
+    "counter_gain": 0.4073928334497019,
+    "gain": 0.4073928334497019,
     "incoming": "Malphite",
     "losses": [],
     "outgoing": "Ambessa",
@@ -247,158 +178,112 @@
       3.101737651268485
      ],
      [
-      "Sett",
-      3.0652938268035372
+      "Irelia",
+      3.7213529758764263
      ],
      [
       "Gnar",
-      3.73835390608221
+      3.2927923887073827
      ]
     ]
    },
    {
     "below_noise": false,
-    "blind_gain": 0.08990310660057621,
-    "counter_gain": 0.3320859400404451,
-    "gain": 0.4219890466410213,
-    "incoming": "Teemo",
+    "blind_gain": 0.2273396756671916,
+    "counter_gain": 0.1655233880583712,
+    "gain": 0.3928630637255628,
+    "incoming": "Camille",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
-      "Renekton",
-      2.3456637670369798
+      "Garen",
+      3.2282409004914983
      ],
+     [
+      "Ambessa",
+      2.699193307132737
+     ],
+     [
+      "Gangplank",
+      1.28857134755031
+     ]
+    ]
+   },
+   {
+    "below_noise": false,
+    "blind_gain": 0.2202876063025191,
+    "counter_gain": 0.11735843399207224,
+    "gain": 0.33764604029459133,
+    "incoming": "Urgot",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
      [
       "Darius",
-      1.862383901981373
+      1.2714122565393118
      ],
      [
-      "Garen",
-      1.885034551565286
+      "Gnar",
+      1.4439879150827273
+     ],
+     [
+      "Jayce",
+      1.0823080360883925
      ]
     ]
    },
    {
     "below_noise": false,
-    "blind_gain": 0.13780391086667698,
-    "counter_gain": 0.1793212182585242,
-    "gain": 0.3171251291252012,
-    "incoming": "Illaoi",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Renekton",
-      2.211965851143203
-     ],
-     [
-      "Sett",
-      1.6586129148427953
-     ],
-     [
-      "Volibear",
-      1.6311787393170405
-     ]
-    ]
-   },
-   {
-    "below_noise": false,
-    "blind_gain": 0.17225958734449165,
-    "counter_gain": 0.1411443450970965,
-    "gain": 0.31340393244158815,
-    "incoming": "Fiora",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Mordekaiser",
-      2.3343267110356547
-     ],
-     [
-      "Yone",
-      0.9351266047033375
-     ],
-     [
-      "Garen",
-      0.8974230419328802
-     ]
-    ]
-   },
-   {
-    "below_noise": false,
-    "blind_gain": 0.0,
-    "counter_gain": 0.2440806182994486,
-    "gain": 0.2440806182994486,
-    "incoming": "Irelia",
+    "blind_gain": 0.19620865225551654,
+    "counter_gain": 0.11778084346340545,
+    "gain": 0.313989495718922,
+    "incoming": "Zaahen",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
       "Jayce",
-      2.3275466606522506
+      1.4028990007910034
      ],
      [
-      "Aatrox",
-      2.0213669163439993
+      "Irelia",
+      1.5206900584809375
      ],
      [
-      "Mordekaiser",
-      1.9068718370072057
+      "Fiora",
+      1.3357887639009094
      ]
     ]
    },
    {
     "below_noise": false,
-    "blind_gain": 0.04764145171609335,
-    "counter_gain": 0.1609318200256885,
-    "gain": 0.20857327174178186,
-    "incoming": "Tryndamere",
+    "blind_gain": 0.0,
+    "counter_gain": 0.28625675380658455,
+    "gain": 0.28625675380658455,
+    "incoming": "Teemo",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
-      "Fiora",
-      2.0469864855508924
+      "Darius",
+      2.09563022481303
      ],
      [
-      "Mordekaiser",
-      1.4632476271466197
+      "Renekton",
+      2.1370989283355817
      ],
      [
-      "Olaf",
-      1.9143396911023032
-     ]
-    ]
-   },
-   {
-    "below_noise": true,
-    "blind_gain": 0.10492264005093532,
-    "counter_gain": 0.09013014610747339,
-    "gain": 0.1950527861584087,
-    "incoming": "Pantheon",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Teemo",
-      1.2965436277848552
-     ],
-     [
-      "Sett",
-      0.819575829479819
-     ],
-     [
-      "Tryndamere",
-      1.369538745819035
+      "Camille",
+      2.608411284596896
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.18793977231966563,
-    "gain": 0.18793977231966563,
+    "counter_gain": 0.19292472655202242,
+    "gain": 0.19292472655202242,
     "incoming": "DrMundo",
     "losses": [],
     "outgoing": "Ambessa",
@@ -408,20 +293,20 @@
       3.4567751220964276
      ],
      [
-      "Jayce",
-      2.3886231012769374
+      "Gangplank",
+      2.7823876350329417
      ],
      [
-      "Chogath",
-      3.019531918064133
+      "Jayce",
+      2.3886231012769374
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.1854991647257973,
-    "gain": 0.1854991647257973,
+    "counter_gain": 0.18559332621034852,
+    "gain": 0.18559332621034852,
     "incoming": "Sion",
     "losses": [],
     "outgoing": "Ambessa",
@@ -431,8 +316,8 @@
       2.353933761295746
      ],
      [
-      "Teemo",
-      3.2181094304000837
+      "Gangplank",
+      2.550384933771399
      ],
      [
       "Jayce",
@@ -443,8 +328,8 @@
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.1839090037117761,
-    "gain": 0.1839090037117761,
+    "counter_gain": 0.17979488224262308,
+    "gain": 0.17979488224262308,
     "incoming": "Chogath",
     "losses": [],
     "outgoing": "Ambessa",
@@ -454,43 +339,112 @@
       2.5291704950874427
      ],
      [
-      "Garen",
-      1.8602791672765702
+      "Gangplank",
+      2.8019738915854546
      ],
      [
-      "Gangplank",
-      1.7499948698191892
+      "Garen",
+      1.6214801259738412
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.16972194672042373,
-    "gain": 0.16972194672042373,
+    "counter_gain": 0.17653327364879823,
+    "gain": 0.17653327364879823,
+    "incoming": "Irelia",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
+     [
+      "Jayce",
+      2.3275466606522506
+     ],
+     [
+      "Ambessa",
+      1.8393803277089016
+     ],
+     [
+      "Gangplank",
+      1.6142451838265617
+     ]
+    ]
+   },
+   {
+    "below_noise": true,
+    "blind_gain": 0.0,
+    "counter_gain": 0.16387674902617866,
+    "gain": 0.16387674902617866,
     "incoming": "Sett",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
-      "Chogath",
-      3.1946563874508658
+      "Irelia",
+      2.509621258126139
      ],
      [
-      "Irelia",
-      1.7472856950740256
+      "Chogath",
+      2.907199160522619
      ],
      [
       "Darius",
-      0.8822639617502047
+      1.1155102845818612
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.14528724998343678,
-    "gain": 0.14528724998343678,
+    "counter_gain": 0.1542153920673942,
+    "gain": 0.1542153920673942,
+    "incoming": "Illaoi",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
+     [
+      "Renekton",
+      2.003401012441805
+     ],
+     [
+      "Camille",
+      1.5329224728885842
+     ],
+     [
+      "Chogath",
+      1.750845982776855
+     ]
+    ]
+   },
+   {
+    "below_noise": true,
+    "blind_gain": 0.0,
+    "counter_gain": 0.15283969183102464,
+    "gain": 0.15283969183102464,
+    "incoming": "Tryndamere",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
+     [
+      "Gangplank",
+      2.4226561373860647
+     ],
+     [
+      "Fiora",
+      1.8658796248997518
+     ],
+     [
+      "Olaf",
+      1.9143396911023032
+     ]
+    ]
+   },
+   {
+    "below_noise": true,
+    "blind_gain": 0.0,
+    "counter_gain": 0.12347480769278596,
+    "gain": 0.12347480769278596,
     "incoming": "Mordekaiser",
     "losses": [],
     "outgoing": "Ambessa",
@@ -501,19 +455,42 @@
      ],
      [
       "Renekton",
-      1.4329866894869245
+      1.2244218507855265
      ],
      [
       "Camille",
-      1.2608783427868397
+      1.6794917319461091
+     ]
+    ]
+   },
+   {
+    "below_noise": true,
+    "blind_gain": 0.00228357449865213,
+    "counter_gain": 0.10928948911269876,
+    "gain": 0.11157306361135089,
+    "incoming": "Fiora",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
+     [
+      "Mordekaiser",
+      1.2017522274720391
+     ],
+     [
+      "Garen",
+      0.6586240006301511
+     ],
+     [
+      "Ornn",
+      0.9799701575032913
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.1219787234384001,
-    "gain": 0.1219787234384001,
+    "counter_gain": 0.09782023884985203,
+    "gain": 0.09782023884985203,
     "incoming": "Nasus",
     "losses": [],
     "outgoing": "Ambessa",
@@ -524,88 +501,111 @@
      ],
      [
       "Renekton",
-      1.206085912977862
-     ],
-     [
-      "Kayle",
-      2.5843936743870857
-     ]
-    ]
-   },
-   {
-    "below_noise": true,
-    "blind_gain": 0.0,
-    "counter_gain": 0.08547726368434938,
-    "gain": 0.08547726368434938,
-    "incoming": "Jax",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Volibear",
-      3.591620724426214
+      0.997521074276464
      ],
      [
       "Irelia",
-      1.441947494441469
-     ],
-     [
-      "Yone",
-      0.7973366171303962
+      1.2973140106454526
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.07919375219713842,
-    "gain": 0.07919375219713842,
+    "counter_gain": 0.09177424185138883,
+    "gain": 0.09177424185138883,
     "incoming": "Gwen",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
+      "Gangplank",
+      1.7884887906313336
+     ],
+     [
       "Chogath",
-      2.6983210819343206
+      2.410863855006074
      ],
      [
       "DrMundo",
       1.8821616871225473
-     ],
-     [
-      "Sion",
-      1.1895296521942569
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.06870412484304222,
-    "gain": 0.06870412484304222,
+    "counter_gain": 0.05031511356909557,
+    "gain": 0.05031511356909557,
+    "incoming": "Jax",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
+     [
+      "Irelia",
+      2.204283057493582
+     ],
+     [
+      "Volibear",
+      1.375133484944386
+     ],
+     [
+      "Trundle",
+      0.9536016489703056
+     ]
+    ]
+   },
+   {
+    "below_noise": true,
+    "blind_gain": 0.0,
+    "counter_gain": 0.04264517652222388,
+    "gain": 0.04264517652222388,
     "incoming": "Aatrox",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
-      "Mordekaiser",
-      1.3860491998601343
+      "Gangplank",
+      1.343254724763812
      ],
      [
-      "Sett",
-      1.0696399324066062
+      "Tryndamere",
+      0.9209568381506918
      ],
      [
-      "Volibear",
-      0.7921058227056021
+      "Camille",
+      0.33870370681982576
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.0559130881261003,
-    "gain": 0.0559130881261003,
+    "counter_gain": 0.03783644375166295,
+    "gain": 0.03783644375166295,
+    "incoming": "Pantheon",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
+     [
+      "Camille",
+      0.858376266887567
+     ],
+     [
+      "Tryndamere",
+      1.2858968609940415
+     ],
+     [
+      "Teemo",
+      0.7584207415731335
+     ]
+    ]
+   },
+   {
+    "below_noise": true,
+    "blind_gain": 0.0,
+    "counter_gain": 0.03732056322302779,
+    "gain": 0.03732056322302779,
     "incoming": "Yone",
     "losses": [],
     "outgoing": "Ambessa",
@@ -615,66 +615,43 @@
       1.9056120230289482
      ],
      [
-      "Kayle",
-      1.316787356649609
+      "Sion",
+      0.8153417870916904
      ],
      [
       "Chogath",
-      1.271644326271875
+      0.9841870993436282
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.02905999775035184,
-    "gain": 0.02905999775035184,
-    "incoming": "Akali",
+    "counter_gain": 0.03548414784451237,
+    "gain": 0.03548414784451237,
+    "incoming": "Riven",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
-      "Kayle",
-      1.2290957326212795
+      "Gangplank",
+      1.051979021766265
      ],
      [
-      "Teemo",
-      0.6725990672767748
+      "Irelia",
+      0.7623355630521131
      ],
      [
-      "Gwen",
-      0.4105546686947752
+      "Camille",
+      0.4186133891592695
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.02065358622111202,
-    "gain": 0.02065358622111202,
-    "incoming": "Renekton",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Fiora",
-      0.7203453208236776
-     ],
-     [
-      "Yorick",
-      0.8940136402964968
-     ],
-     [
-      "Sett",
-      0.21280649530548046
-     ]
-    ]
-   },
-   {
-    "below_noise": true,
-    "blind_gain": 0.0,
-    "counter_gain": 0.01860455859289334,
-    "gain": 0.01860455859289334,
+    "counter_gain": 0.021167311254500776,
+    "gain": 0.021167311254500776,
     "incoming": "Gragas",
     "losses": [],
     "outgoing": "Ambessa",
@@ -684,97 +661,109 @@
       0.6545958328726738
      ],
      [
-      "Tryndamere",
-      0.4421738406876835
+      "Gangplank",
+      0.7020246293551142
      ],
      [
-      "Sett",
-      0.1607983828599444
+      "Tryndamere",
+      0.35853195586269004
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.015482346629788535,
-    "gain": 0.015482346629788535,
-    "incoming": "Gnar",
+    "counter_gain": 0.02010670768498457,
+    "gain": 0.02010670768498457,
+    "incoming": "Renekton",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
-      "Volibear",
-      1.0394531371884304
+      "Camille",
+      0.5831994458846033
      ],
      [
-      "Sett",
-      0.3450760561847992
+      "Yorick",
+      0.8940136402964968
      ],
      [
       "Fiora",
-      0.047285803906122
+      0.5392384601725373
      ]
     ]
    },
    {
     "below_noise": true,
     "blind_gain": 0.0,
-    "counter_gain": 0.012488097081265193,
-    "gain": 0.012488097081265193,
-    "incoming": "Yasuo",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Teemo",
-      0.6977539414549156
-     ],
-     [
-      "Jayce",
-      0.22722176251525572
-     ],
-     [
-      "Vayne",
-      0.6089857249280916
-     ]
-    ]
-   },
-   {
-    "below_noise": true,
-    "blind_gain": 0.0,
-    "counter_gain": 0.001938270206739534,
-    "gain": 0.001938270206739534,
-    "incoming": "Jayce",
-    "losses": [],
-    "outgoing": "Ambessa",
-    "wins": [
-     [
-      "Vayne",
-      0.43739866104360436
-     ]
-    ]
-   },
-   {
-    "below_noise": true,
-    "blind_gain": 0.0,
-    "counter_gain": 0.0016228853017872247,
-    "gain": 0.0016228853017872247,
+    "counter_gain": 0.011656486762410712,
+    "gain": 0.011656486762410712,
     "incoming": "Volibear",
     "losses": [],
     "outgoing": "Ambessa",
     "wins": [
      [
+      "Irelia",
+      0.7258635065667589
+     ],
+     [
+      "Darius",
+      0.09075839005426267
+     ],
+     [
       "Yorick",
       0.23134061897095914
      ]
     ]
+   },
+   {
+    "below_noise": true,
+    "blind_gain": 0.0,
+    "counter_gain": 0.0064170629773177,
+    "gain": 0.0064170629773177,
+    "incoming": "Akali",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
+     [
+      "Olaf",
+      0.24487861341407635
+     ],
+     [
+      "Kayle",
+      0.29044945377498976
+     ],
+     [
+      "Teemo",
+      0.134476181065053
+     ]
+    ]
+   },
+   {
+    "below_noise": true,
+    "blind_gain": 0.0,
+    "counter_gain": 0.00478757407304764,
+    "gain": 0.00478757407304764,
+    "incoming": "Yasuo",
+    "losses": [],
+    "outgoing": "Ambessa",
+    "wins": [
+     [
+      "Jayce",
+      0.22722176251525572
+     ],
+     [
+      "Teemo",
+      0.15963105524319388
+     ]
+    ]
    }
   ],
-  "counter_value": 1.1080651674454058,
-  "pool_score": -0.03556698078527454,
+  "counter_value": 1.328530331098019,
+  "pool_score": 0.24464161388687156,
   "pool_score_empty": 0.0,
   "pool_score_one": -2.2711559752319808,
-  "pool_score_three": -0.6561436776581202,
+  "pool_score_three": -0.1222792897114538,
   "values": {
    "Ambessa": [
     -1.6228598855556815,

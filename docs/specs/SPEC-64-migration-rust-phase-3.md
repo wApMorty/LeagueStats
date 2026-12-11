@@ -1,7 +1,7 @@
 # SPEC-64 — Migration Rust, phase 3 : `ls-model` (analysis, winprob, coaching)
 
 **Statut** : 🟡 En cours. Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2) ;
-330 (code), 331 à 334 livrées le 2026-12-11 (§8).
+330 à 334 livrées le 2026-12-11 (§8).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 3 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-model` : analysis, winprob, coaching ».
@@ -212,7 +212,8 @@ Consignés pendant `/implement` (tâches 330 à 334, 2026-12-11).
   l'absence. Clés anonymisées : `puuid`, `summonerId`, `accountId`, `currentAccountId`, `gameName`,
   `tagLine`, `summonerName`, `riotIdGameName`, `riotIdTagLine`, `riotIdTagline`, `multiUserChatId` ;
   `name` et `tag` seulement dans un objet joueur. La garde cherche aussi la forme UUID des `puuid` du LCU
-  (36 caractères), en plus des 78 caractères de l'API Riot. L'extrait réel reste à lancer par @pj35.
+  (36 caractères), en plus des 78 caractères de l'API Riot. Extrait réel lancé par @pj35 le 2026-12-11 :
+  `parity.db` 14,2 Mo, `crawl_parity.db` 7,9 Mo, aucun identifiant réel au contrôle indépendant.
 - **Sondes ajoutées à §4.6** : `scoring`, `calibration` (332), `exposure` (333), `recommend` (334) ;
   `mt_random` couvre aussi `randrange`, `choice` et `sample` (chemins du pool et de l'ensemble).
 - **Scoring (332)** : `score_against_team` reçoit des `ChampionId` ; un nom inconnu se résout chez

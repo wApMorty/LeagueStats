@@ -1,6 +1,6 @@
 {
   "patch": "14",
-  "date_utc": "2026-12-09T12:18:18+00:00",
+  "date_utc": "2026-12-11T08:27:08+00:00",
   "rows": {
     "champions": 173,
     "champion_lanes": 865,
@@ -8,8 +8,16 @@
     "synergies": 49383,
     "champion_scores": 508,
     "db_meta": 13,
-    "predictions": 469
+    "predictions": 478,
+    "game_records": 40
   },
-  "parity_db_sha256": "3c3de84e8cac0e4e035cea49c6d0578a7c027700bc0de0fb4cad4f06d9087b0e",
-  "filtered_by_pools": false
+  "parity_db_sha256": "dab7256eb848c953cddca12b32da1eb3b7edb84341cfcd266223534702b54117",
+  "filtered_by_pools": false,
+  "personal_games": 40,
+  "crawl_rows": {
+    "crawl_games": 500,
+    "crawl_histories": 3147
+  },
+  "crawl_parity_db_sha256": "1e15ec27d2dcac90b838018ad51e059a0197905e208ee948d9105da5168682e9",
+  "crawl_seed": 0
 }

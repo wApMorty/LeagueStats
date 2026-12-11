@@ -1,29 +1,29 @@
 {
  "input": {
   "allies": [
-   "Samira",
-   "Nocturne",
-   "Ambessa",
-   "Senna"
+   "Kayn",
+   "Draven",
+   "Ahri",
+   "Yorick"
   ],
   "banned": [
    "Warwick",
    "Ekko"
   ],
-  "champion": "Syndra",
+  "champion": "Rell",
   "enemy_lanes": {},
   "gate": false,
   "kind": "score",
   "lane": "support",
-  "player_lane": "middle",
+  "player_lane": "support",
   "team": []
  },
  "output": {
-  "avg_delta2": 0.0,
-  "avg_winrate": 0.0,
-  "final_score": 0.526619488758888,
-  "score_against_team": 0.0,
-  "synergy_bonus": 0.0
+  "avg_delta2": 0.002808675707762505,
+  "avg_winrate": 53.20399651916421,
+  "final_score": 0.14092034938656375,
+  "score_against_team": -5.473453836835063e-05,
+  "synergy_bonus": 0.09461415028518934
  },
  "probe": "scoring",
  "tolerance": {

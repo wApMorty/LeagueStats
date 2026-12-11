@@ -1,31 +1,34 @@
 {
  "input": {
   "allies": [
-   "Aphelios",
-   "Elise",
-   "Syndra",
-   "Riven"
+   "Chogath",
+   "Morgana",
+   "Velkoz",
+   "Yorick"
   ],
   "banned": [
-   "Shen",
-   "Yone"
+   "Yasuo"
   ],
-  "champion": "Poppy",
-  "enemy_lanes": null,
+  "champion": "Tristana",
+  "enemy_lanes": {
+   "Sylas": "bottom",
+   "Zoe": "support"
+  },
   "gate": true,
   "kind": "score",
   "lane": null,
-  "player_lane": "support",
+  "player_lane": "bottom",
   "team": [
-   "Yunara"
+   "Sylas",
+   "Zoe"
   ]
  },
  "output": {
-  "avg_delta2": -0.11871931366084025,
-  "avg_winrate": 52.32855673391468,
-  "final_score": -2.1983779119376705,
-  "score_against_team": -2.2688958252507776,
-  "synergy_bonus": 0.04732745859940086
+  "avg_delta2": -0.009093831662841188,
+  "avg_winrate": 51.39611680504596,
+  "final_score": -1.526479832569218,
+  "score_against_team": -1.067979258233931,
+  "synergy_bonus": -0.3077185062652933
  },
  "probe": "scoring",
  "tolerance": {

@@ -1,40 +1,42 @@
 {
  "input": {
   "allies": [
-   "Lulu",
-   "Yunara",
-   "Qiyana",
-   "Orianna"
+   "Seraphine",
+   "Jayce",
+   "Akshan",
+   "Malphite"
   ],
   "banned": [
-   "Graves",
-   "Hecarim",
-   "Morgana"
+   "Vladimir",
+   "Seraphine",
+   "Graves"
   ],
-  "champion": "Sion",
+  "champion": "Twitch",
   "enemy_lanes": {
-   "Fiora": "support",
-   "Sylas": "support",
-   "Teemo": "middle",
-   "Tristana": "jungle"
+   "Aatrox": "bottom",
+   "Ahri": "support",
+   "MissFortune": "bottom",
+   "Rell": "jungle",
+   "Yorick": "middle"
   },
   "gate": false,
   "kind": "score",
-  "lane": null,
-  "player_lane": "top",
+  "lane": "bottom",
+  "player_lane": "bottom",
   "team": [
-   "Tristana",
-   "Fiora",
-   "Teemo",
-   "Sylas"
+   "Aatrox",
+   "MissFortune",
+   "Rell",
+   "Ahri",
+   "Yorick"
   ]
  },
  "output": {
-  "avg_delta2": -0.03676704607109383,
-  "avg_winrate": 52.59258271579714,
-  "final_score": 0.38892644143512883,
-  "score_against_team": 0.7251524026940737,
-  "synergy_bonus": -0.2256550075563388
+  "avg_delta2": 0.07531755735587738,
+  "avg_winrate": 53.31724683096822,
+  "final_score": -1.0795207462972691,
+  "score_against_team": -0.10394270740833322,
+  "synergy_bonus": -0.7153175453414176
  },
  "probe": "scoring",
  "tolerance": {

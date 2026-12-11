@@ -1,36 +1,36 @@
 {
  "input": {
   "allies": [
-   "Nami",
-   "Talon",
-   "Sylas",
-   "Shen"
+   "Caitlyn",
+   "Velkoz",
+   "Annie",
+   "Yorick"
   ],
   "banned": [
    "Ezreal",
    "Yorick",
    "LeeSin"
   ],
-  "champion": "Jinx",
+  "champion": "Sion",
   "enemy_lanes": {
-   "Ahri": "support",
-   "Thresh": "jungle"
+   "Garen": "jungle",
+   "Leona": "support"
   },
   "gate": true,
   "kind": "score",
   "lane": "top",
-  "player_lane": "bottom",
+  "player_lane": "jungle",
   "team": [
-   "Thresh",
-   "Ahri"
+   "Garen",
+   "Leona"
   ]
  },
  "output": {
-  "avg_delta2": 0.0,
-  "avg_winrate": 0.0,
-  "final_score": -0.1493586876705283,
-  "score_against_team": 0.0,
-  "synergy_bonus": 0.0
+  "avg_delta2": -0.03759431819991442,
+  "avg_winrate": 52.210221236779454,
+  "final_score": 0.40155113064935444,
+  "score_against_team": -0.8513387047166254,
+  "synergy_bonus": 0.9928430857061916
  },
  "probe": "scoring",
  "tolerance": {
