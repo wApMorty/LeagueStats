@@ -1,0 +1,24 @@
+{
+ "input": {
+  "k": 10,
+  "method": "sample",
+  "n": 30,
+  "seed": 42
+ },
+ "output": [
+  20,
+  3,
+  0,
+  23,
+  8,
+  7,
+  24,
+  4,
+  28,
+  17
+ ],
+ "probe": "mt_random",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

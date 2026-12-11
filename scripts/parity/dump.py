@@ -30,6 +30,10 @@ Sondes :
 - `completeness` : `check_completeness` sur `parity.db` et sur 3 copies en mémoire dégradées.
   Entrée `{champions, matchups, synergies}` (comptes par champion, 0 compris) ; sortie
   `{passed, blocking, warnings, incomplete}`.
+- `mt_random` : `random.Random(seed)` de CPython (SPEC-64 §4.5), seeds 0 et 42, un générateur neuf
+  par cas. Entrée `{seed, method, n?, k?}` ; `random` (1 000 tirages), `randrange` (200 tirages
+  pour chaque `n` de `MT_RANDRANGE_NS`), `choice` (50 tirages sur `range(173)`), `sample`
+  (`sample(range(n), k)`, chemin du pool et chemin de l'ensemble).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -37,6 +41,7 @@ USAGE:
 """
 
 import json
+import random
 import sqlite3
 import sys
 from collections.abc import Callable, Iterable
@@ -342,6 +347,31 @@ def _completeness_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
             copy.close()
 
 
+MT_SEEDS = (0, 42)
+MT_RANDRANGE_NS = (1, 7, 173, 2**31, 2**40)
+MT_SAMPLES = ((30, 10), (1000, 500), (40, 40), (100_000, 10))
+
+
+def _mt_random_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `mt_random` : suites de `random.Random(seed)` (un générateur neuf par cas)."""
+    for seed in MT_SEEDS:
+        rng = random.Random(seed)
+        yield {"seed": seed, "method": "random"}, [rng.random() for _ in range(1000)]
+        for n in MT_RANDRANGE_NS:
+            rng = random.Random(seed)
+            yield {"seed": seed, "method": "randrange", "n": n}, [
+                rng.randrange(n) for _ in range(200)
+            ]
+        rng = random.Random(seed)
+        population = list(range(173))
+        yield {"seed": seed, "method": "choice", "n": 173}, [
+            rng.choice(population) for _ in range(50)
+        ]
+        for n, k in MT_SAMPLES:
+            rng = random.Random(seed)
+            yield {"seed": seed, "method": "sample", "n": n, "k": k}, rng.sample(range(n), k)
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -349,6 +379,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "one_per_opponent": _one_per_opponent_probe,
     "select_lanes": _select_lanes_probe,
     "completeness": _completeness_probe,
+    "mt_random": _mt_random_probe,
 }
 
 

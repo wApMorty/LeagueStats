@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO derived_values (key, value, computed_ms) VALUES ('pick_order', '[]', 'x')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "54023b64f66215904a375ba1093a2bfd0b26027f72412df7ce73302c07d71b5f"
+}

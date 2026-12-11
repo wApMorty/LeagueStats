@@ -9,6 +9,7 @@ use ls_db::repo::coaching::{
     CoachingGoalRow, GameFindingRow, GoalVerdictRow, insert_coaching_goals, insert_game_findings,
     insert_goal_verdicts, list_coaching_goals, list_game_findings, list_goal_verdicts,
 };
+use ls_db::repo::derived::{DerivedKey, get_derived, put_derived};
 use ls_db::repo::games::{
     AccountRow, GameImpactRow, GameMetricRow, GameRow, RawGame, insert_accounts,
     insert_game_impacts, insert_game_metrics, insert_games, list_accounts, list_game_impacts,
@@ -21,7 +22,7 @@ use ls_db::repo::pools::{
     list_pool_champions, list_pool_exclusions, list_pool_swipes, list_pools, list_role_pools,
 };
 use ls_db::repo::predictions::{
-    PredictionPickRow, PredictionRow, insert_prediction_picks, insert_predictions,
+    PredictionPickRow, PredictionRow, count_labelled, insert_prediction_picks, insert_predictions,
     list_prediction_picks, list_predictions,
 };
 use ls_db::repo::ranks::{RankSnapshotRow, insert_rank_snapshots, list_rank_snapshots};
@@ -35,6 +36,7 @@ use ls_db::repo::scrape_runs::{ScrapeRunRow, insert_scrape_run, list_scrape_runs
 use ls_db::repo::settings::{
     SettingsRow, StrategyRow, insert_settings, insert_strategies, list_settings, list_strategies,
 };
+use serde_json::json;
 
 fn champions() -> Vec<ChampionRow> {
     vec![
@@ -1342,4 +1344,83 @@ async fn replace_scraped_remplace_et_supprime_les_absents() {
     assert_eq!(list_synergies(&db).await.unwrap(), vec![synergie_ahri]);
     // Le score d'Annie (champion conservé) reste.
     assert_eq!(list_champion_scores(&db).await.unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn valeurs_derivees_upsert_et_relecture() {
+    let db = base().await;
+    assert_eq!(get_derived(&db, DerivedKey::ShrinkK).await.unwrap(), None);
+    let mut tx = db.begin().await.unwrap();
+    put_derived(&mut tx, DerivedKey::ShrinkK, &json!({"matchups": 900.5}), 1)
+        .await
+        .unwrap();
+    put_derived(
+        &mut tx,
+        DerivedKey::ShrinkK,
+        &json!({"matchups": 1000.0}),
+        2,
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    let relue = get_derived(&db, DerivedKey::ShrinkK)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(relue.value, json!({"matchups": 1000.0}));
+    assert_eq!(relue.computed_ms, 2);
+    assert_eq!(get_derived(&db, DerivedKey::PickOrder).await.unwrap(), None);
+}
+
+#[tokio::test]
+async fn valeurs_derivees_cle_hors_liste_et_json_invalide_refuses() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    let cle = sqlx::query!(
+        "INSERT INTO derived_values (key, value, computed_ms) VALUES ('shrink_k_matchup', '{}', 1)"
+    )
+    .execute(&mut *tx)
+    .await;
+    assert!(cle.is_err(), "clé hors liste acceptée");
+    let json = sqlx::query!(
+        "INSERT INTO derived_values (key, value, computed_ms) VALUES ('shrink_k', '{pas du json', 1)"
+    )
+    .execute(&mut *tx)
+    .await;
+    assert!(json.is_err(), "JSON invalide accepté");
+    let type_errone = sqlx::query!(
+        "INSERT INTO derived_values (key, value, computed_ms) VALUES ('pick_order', '[]', 'x')"
+    )
+    .execute(&mut *tx)
+    .await
+    .err()
+    .map(|e| e.to_string())
+    .unwrap_or_default();
+    assert!(type_errone.contains("cannot store"), "{type_errone}");
+}
+
+#[tokio::test]
+async fn predictions_labellisees_comptees_par_version() {
+    let db = base().await;
+    let mut tx = db.begin().await.unwrap();
+    let ligne = |id: i64, version: &str, outcome: Option<bool>| PredictionRow {
+        account_id: None,
+        game_id: None,
+        model_version: version.into(),
+        outcome,
+        ..prediction(id)
+    };
+    let lignes = [
+        ligne(11, "spec43-v1", Some(true)),
+        ligne(12, "spec43-v1", Some(false)),
+        ligne(13, "spec43-v1", None),
+        ligne(14, "b7-v1", Some(true)),
+    ];
+    insert_predictions(&mut tx, &lignes).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(count_labelled(&db, Some("spec43-v1")).await.unwrap(), 2);
+    assert_eq!(count_labelled(&db, Some("b7-v1")).await.unwrap(), 1);
+    assert_eq!(count_labelled(&db, Some("inconnue")).await.unwrap(), 0);
+    // `base()` pose déjà une prédiction labellisée (`wp-test`).
+    assert_eq!(count_labelled(&db, None).await.unwrap(), 4);
 }

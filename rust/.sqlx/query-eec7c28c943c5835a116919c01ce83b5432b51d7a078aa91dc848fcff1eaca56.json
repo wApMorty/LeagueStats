@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO derived_values (key, value, computed_ms) VALUES (?, ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, computed_ms = excluded.computed_ms",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "eec7c28c943c5835a116919c01ce83b5432b51d7a078aa91dc848fcff1eaca56"
+}

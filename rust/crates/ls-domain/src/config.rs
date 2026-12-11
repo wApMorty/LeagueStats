@@ -1,5 +1,7 @@
 //! Constantes de réglage du workspace : toute valeur réglable vit ici, jamais en dur ailleurs.
 
+pub mod analysis;
+
 /// Nom du dossier de données de l'application dans le dossier de l'OS (`directories`).
 pub const APP_NAME: &str = "LeagueStatsCoach";
 

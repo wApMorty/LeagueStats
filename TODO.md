@@ -154,7 +154,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
 | 330 | Extrait : `crawl_parity.db` et 40 parties personnelles anonymisées, test d'anonymisation ; lancé par @pj35 | 3 | — | ⬜ code commité, extrait à lancer par @pj35 |
-| 331 | Socle : modules, constantes, `MatchupMatrix`, `derived_values`, `stats.rs` ; sondes `mt_random` | 3 | — | ⬜ |
+| 331 | Socle : modules, constantes, `MatchupMatrix`, `derived_values`, `stats.rs` ; sondes `mt_random` | 3 | — | ✅ 22 cas `mt_random` (pool et ensemble de `sample`) |
 | 332 | Cœur : agrégation, shrink, scoring, `champion_scores`, calibration ; sondes `shrink`, `champion_scores` | 5 | 331 | ⬜ |
 | 333 | Évaluation : maîtrise, `GameEvaluator`, stratégies, exposition, anticipation ; sondes `game_eval`, `mastery`, `strategy` | 5 | 332 | ⬜ |
 | 334 | Pools et ordre : blindabilité, ordre de pick, pools, trios, bans, recommandations, tier list, équipe, lane restante ; sondes | 5 | 333 | ⬜ |

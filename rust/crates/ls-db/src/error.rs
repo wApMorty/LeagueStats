@@ -15,6 +15,9 @@ pub enum DbError {
     /// Aucun dossier de données trouvé pour l'utilisateur courant.
     #[error("dossier de données introuvable (poser {var})", var = ls_domain::config::DATA_DIR_ENV)]
     NoDataDir,
+    /// JSON stocké illisible (valeur dérivée).
+    #[error("json : {0}")]
+    Json(#[from] serde_json::Error),
     /// Échec de compression ou de décompression zstd d'un brut.
     #[error("zstd : {0}")]
     Zstd(#[source] std::io::Error),

@@ -97,6 +97,22 @@ pub async fn list_predictions(db: &Db) -> Result<Vec<PredictionRow>, DbError> {
     .await?)
 }
 
+/// Prédictions dont l'issue est connue, sous `model_version` (`None` : toutes versions), comme
+/// `count_labelled_predictions` du Python (garde-fou de `lane_restante`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn count_labelled(db: &Db, model_version: Option<&str>) -> Result<i64, DbError> {
+    Ok(sqlx::query_scalar!(
+        "SELECT COUNT(*) FROM predictions \
+         WHERE outcome IS NOT NULL AND (?1 IS NULL OR model_version = ?1)",
+        model_version
+    )
+    .fetch_one(db.pool())
+    .await?)
+}
+
 /// Écrit les choix de draft dans `conn`.
 ///
 /// # Errors

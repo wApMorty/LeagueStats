@@ -11,3 +11,12 @@ workspace = true
 [dependencies]
 ls-domain = { workspace = true }
 ls-db = { workspace = true }
+rand_mt = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+ls-parity = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
