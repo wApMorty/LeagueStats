@@ -1,7 +1,9 @@
 # SPEC-64 — Migration Rust, phase 3 : `ls-model` (analysis, winprob, coaching)
 
-**Statut** : 🟡 En cours. Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2) ;
-330 à 334 livrées le 2026-12-11 (§8).
+**Statut** : 🟠 Implémentée le 2026-12-11 (330 à 341, écarts en §8). Rédigée le 2026-12-11, arbitrages
+validés par @pj35 le 2026-12-11 (§2). Reste la recette de @pj35 : import à blanc de la vraie base et de
+`crawl.db`, recalcul du coaching (critère 8), `ls-train` de bout en bout, scrape réel par `ls-update`
+(critère 7).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 3 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-model` : analysis, winprob, coaching ».
@@ -163,11 +165,11 @@ mesuré par `scripts/parity/baseline.py --model` sur les mêmes entrées. Résul
 | 332 | Cœur : agrégation, shrink, scoring, `champion_scores`, calibration ; sondes `shrink`, `champion_scores` | 5 | 331 |
 | 333 | Évaluation : maîtrise, `GameEvaluator`, stratégies, exposition, anticipation ; sondes `game_eval`, `mastery`, `strategy` | 5 | 332 |
 | 334 | Pools et ordre : blindabilité, ordre de pick, pools, trios, bans, recommandations, tier list, équipe, lane restante ; sondes | 5 | 333 |
-| 335 | `winprob` inférence : état, `WinModel`, forme, impact, draft, live, pending ; sondes `winprob_state`, `winprob_infer`, `form`, `impact` | 5 | 330, 331 |
+| 335 | `winprob` inférence : état, `WinModel`, forme, impact (avec les postes de `coaching/metrics.py` et le rapport d'impact), draft, live, pending ; sondes `winprob_state`, `winprob_infer`, `form`, `impact` | 5 | 330, 331 |
 | 336 | Crawl : migrations `migrations_crawl`, `CrawlDb`, dépôt, fonctions pures de `crawl.py`, import à blanc ; `lane_indices` et sa sonde | 5 | 330, 335 |
 | 337 | Entraînement : `fit`, `train`, `report`, binaire `ls-train` ; sonde `winprob_fit` | 3 | 335, 336 |
-| 338 | `ls-scrape::onetricks` (page, décodage `__NEXT_DATA__`) ; coaching : métriques, constats, objectifs ; sondes `coaching_metrics`, `coaching_findings` | 5 | 330, 331 |
-| 339 | Coaching : grille, progression, rapport, résultats, rang ; sondes `grid`, `progression`, `results` | 3 | 338 |
+| 338 | `ls-scrape::onetricks` (page, décodage `__NEXT_DATA__`) ; coaching : métriques, grille, constats ; sondes `coaching_metrics`, `grid`, `coaching_findings` | 5 | 335 |
+| 339 | Coaching : progression, objectifs, rapport, résultats, rang ; sondes `progression`, `results` | 3 | 338 |
 | 340 | Recalculs après scrape dans `ls-update` (`refresh::after_scrape`), couches | 2 | 334, 336 |
 | 341 | Bench, recalcul du coaching sur l'import à blanc (§6, critère 8), clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 337, 339, 340 |
 
@@ -229,3 +231,42 @@ Consignés pendant `/implement` (tâches 330 à 334, 2026-12-11).
   `input()`, lève `NameError`, sans appelant), `analyze_teams_interactive`. Les fonctions qui impriment
   rendent une struct ; `calculate_and_display_recommendations` devient `calculate_recommendations`.
 - **Fixtures** : environ 6 Mo de cas pour 330 à 334 (`strategy` 2 Mo, `game_eval` 0,8 Mo, `pool` 0,8 Mo).
+
+Consignés pendant `/implement` (tâches 335 à 341, 2026-12-11).
+
+- **Découpage (335, 338, 339)** : `impact` lit les postes de `coaching/metrics.py`, portés avec 335 ainsi
+  que le rapport d'impact ; la grille passe de 339 à 338 (les constats la lisent), les objectifs de 338 à
+  339. Sonde ajoutée à §4.6 : `grid` (12 cas).
+- **Lecture des parties de l'extrait (335)** : `legacy::import` personnel exige toutes les tables
+  personnelles, absentes de `parity.db` ; `read_personal_games` (`ls-db/src/legacy/games.rs`) lit
+  `game_records` seul, pour les sondes. `serde_json` passe en `float_roundtrip` au workspace.
+- **Identifiant du modèle (335, 337)** : `wp-` + 8 hexa du SHA-256 de `(inputs, weights)` ; le Python
+  prenait SHA-1, les identifiants diffèrent donc pour un même modèle (rapport de `crawl_parity.db` :
+  `wp-1f409187` contre `wp-817188ea`, chiffres égaux par ailleurs).
+- **Crawl (336)** : deux jeux de migrations en version 1 ; le schéma `migrations_crawl` est appliqué par
+  `sqlite3` sur la base jetable de `.sqlx` et en CI (`rust.yml`, job `lint`). `created_ms` est tronqué à
+  la seconde. Le JSON `lane_indices` n'a plus de `computed_utc` : la date est `derived_values.computed_ms`.
+- **OneTricks (338)** : `Source::onetricks_page` a un corps par défaut qui rend une erreur ; la requête
+  part avec l'agent et le délai de 20 s du scrape, là où le Python envoyait un agent Chrome 128 et 5 s.
+  Les décodeurs Rust tolèrent plus d'entrées mal formées que le Python (champ absent : partie ignorée).
+- **Normes du coaching (338)** : `norm_values` filtre par `account_id` (le compte de la partie) ; le
+  Python filtrait par `puuid`, `NULL` valant tous les comptes. Égal sur l'extrait, à confirmer par le
+  critère 8 sur la vraie base.
+- **Non portés (339)** : `REVIEW_EVERY`, `RESULTS_QUEUE_IDS`, `RESULTS_LAST_GAMES`, lus seulement par
+  l'interface et le Live Coach (phases 5 et 6). `statistics.mean` devient `py_sum` / n ; `erf` vient de
+  `libm` (MIT).
+- **Recalculs (340)** : `replace_champion_scores` vide la table puis la remplit, en transaction ; le
+  Python gardait les lignes devenues incalculables. `pick_order` sur une matrice vide rend `Failed` avec
+  une alerte, le Python ne disait rien. `crawl.db` est cherché à côté de la base `--out`, jamais créé.
+- **K de shrink à l'import (341)** : l'importeur ne reporte pas `db_meta` (`shrink_k_*`) vers
+  `derived_values` ; sans recalcul, `GameEvaluator::load` retombe sur `CONFIDENCE_K`. Le bench appelle
+  `after_scrape` comme le pipeline ; la phase 7 (import définitif) devra soit les importer, soit lancer
+  les recalculs.
+- **Bench (341)** : `ls-model/tests/bench.rs` et `python -m scripts.parity.baseline --model`, mêmes
+  entrées ; résultats dans `docs/migration/BASELINE.md` (« Phase 3 »).
+- **Critère 8 (341)** : `ls-model/tests/recompute_coaching.rs` (`#[ignore]`, `LSC_RECOMPUTE_DB`) recalcule
+  sur une copie et compare à 1e-9 ; les objectifs OneTricks sont repris des lignes importées (la page a
+  changé depuis). Éprouvé sur une base bâtie des 40 parties de l'extrait : 6 215 métriques et 32 constats,
+  0 écart.
+- **Fixtures** : environ 4,4 Mo de cas pour 335 à 339 ; `winprob_model.json` ajouté par `git add -f`
+  (règle `.gitignore` du modèle réel).

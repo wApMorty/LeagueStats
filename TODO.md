@@ -89,7 +89,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
 | 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟠 CI (`sqlx prepare --check`) à confirmer au push |
 | 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟠 implémentée, scrape croisé à faire |
-| 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | 🟡 rédigée |
+| 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | 🟠 implémentée, import à blanc et recalcul à faire |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟡 rédigée |
 | 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟡 rédigée |
 | 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟡 rédigée |
