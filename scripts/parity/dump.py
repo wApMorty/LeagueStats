@@ -191,6 +191,21 @@ Sondes :
   `ban_rows` (`[champion, gain, réponse, valeur, matchups]`) et `loadout` sont ce que le moniteur
   fournit ; le conseil de phase et la victoire de chaque champion libre sont calculés des deux côtés.
 
+- `loadout_build` (SPEC-65 §4.5, tâche 347) : la sélection de `loadout.py` sur les onze pages
+  `tests/fixtures/onetricks_*`, seules (avec `_trim`), par douze paires général + duel (dont des
+  croisements), puis sur les quatre premières paires abîmées ou truquées (structure, parties du duel,
+  keystone, sorts, runes, compétences, onglets). Entrée `{general, duel, with_trim}` : `general` et `duel`
+  sont `{fixture, edits}` (la page enregistrée, modifiée, réduite par `_trim` quand elle est brute) ou
+  `null` ; sortie `{build, pair, ranked, ranked_one, ranked_five, runes, runes_five, names, trim}`
+  (`pick_build`, `_compute` = `adapt_to_matchup` ou la build générale, `rank_builds`, `rune_pages`,
+  `option_name`, `_trim` des cas sans modification).
+- `loadout_target` : `LoadoutImporter.on_tick` sur dix séquences de ticks (survol, lock, adversaire qui
+  apparaît, deux ennemis sur la lane, trade, correction de poste, lock absent, page absente, champion
+  inconnu, duel sans page), `get_page` et `apply_build` remplacés. Entrée `{pages, steps}` (`pages` :
+  `[champion, poste, adversaire, fixture]`, `steps` : `{session, forced_roles, fallback_lane}`), sortie :
+  par étape `{target, written}` (la clé `[champion, poste, adversaire]` si elle change, la build écrite
+  si elle l'est).
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
@@ -264,6 +279,8 @@ from src.db import Database
 from src.data_quality import check_completeness
 from src.draft import calibration_notice, final_analysis, outcome_tracker, reality_check
 from src.draft import duel_summary
+from src.draft import loadout as draft_loadout
+from src.draft import loadout_import as draft_loadout_import
 from src.draft import pick_advice as draft_pick_advice
 from src.draft import swap_advice as draft_swap_advice
 from src.draft import phases as draft_phases
@@ -4662,6 +4679,514 @@ def _snapshot_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
         yield _snapshot_case(env, draft_spec, options, extras)
 
 
+LOADOUT_FIXTURES = (
+    "onetricks_ambessa_top",
+    "onetricks_jinx_bot",
+    "onetricks_jinx_bot_vs_draven",
+    "onetricks_malphite_top",
+    "onetricks_malphite_top_vs_nasus",
+    "onetricks_skills_yorick_top",
+    "onetricks_tabs_malphite_top",
+    "onetricks_tabs_malphite_top_vs_nasus",
+    "onetricks_tabs_teemo_top",
+    "onetricks_tabs_teemo_top_vs_darius",
+    "onetricks_teemo_top_vs_darius",
+)
+LOADOUT_PAIRS = (
+    ("onetricks_jinx_bot", "onetricks_jinx_bot_vs_draven"),
+    ("onetricks_malphite_top", "onetricks_malphite_top_vs_nasus"),
+    ("onetricks_tabs_malphite_top", "onetricks_tabs_malphite_top_vs_nasus"),
+    ("onetricks_tabs_teemo_top", "onetricks_tabs_teemo_top_vs_darius"),
+    ("onetricks_tabs_teemo_top", "onetricks_teemo_top_vs_darius"),
+    ("onetricks_teemo_top_vs_darius", "onetricks_tabs_teemo_top_vs_darius"),
+    ("onetricks_malphite_top", "onetricks_tabs_malphite_top_vs_nasus"),
+    ("onetricks_tabs_malphite_top", "onetricks_malphite_top_vs_nasus"),
+    ("onetricks_jinx_bot", "onetricks_jinx_bot"),
+    ("onetricks_tabs_teemo_top", "onetricks_skills_yorick_top"),
+    ("onetricks_ambessa_top", "onetricks_malphite_top_vs_nasus"),
+    ("onetricks_skills_yorick_top", "onetricks_jinx_bot_vs_draven"),
+)
+LOADOUT_EDITED_PAIRS = LOADOUT_PAIRS[:4]  # les paires dont les pages sont modifiées
+_LOADOUT_ALL = ["firstItemStats", "all", "all"]
+_LOADOUT_FIELD_EDITS: tuple[tuple[list[Any], Any], ...] = (
+    (["patchStats", "all"], 0),
+    (["patchStats", "all"], "12"),
+    (["patchStats"], _DELETE),
+    (["runes"], _DELETE),
+    (_LOADOUT_ALL + ["popKeystone"], _DELETE),
+    (_LOADOUT_ALL + ["popKeystone"], []),
+    (_LOADOUT_ALL + ["popRunes"], {}),
+    (_LOADOUT_ALL + ["sSpells"], []),
+    (_LOADOUT_ALL + ["popStat"], _DELETE),
+    (_LOADOUT_ALL + ["popCore"], []),
+    (_LOADOUT_ALL + ["popPath"], _DELETE),
+    (_LOADOUT_ALL + ["bootsTimingSequences"], _DELETE),
+    (_LOADOUT_ALL + ["boots"], []),
+    (_LOADOUT_ALL + ["startingItems"], []),
+    (_LOADOUT_ALL + ["popularItems"], _DELETE),
+    (_LOADOUT_ALL + ["maxSkillOrders"], _DELETE),
+)
+
+
+def _loadout_fixture(name: str) -> dict[str, Any]:
+    """Une page `OneTricks` enregistrée, telle quelle."""
+    return json.loads((PROJECT_ROOT / "tests" / "fixtures" / f"{name}.json").read_text("utf-8"))
+
+
+def _loadout_page(spec: dict[str, Any]) -> dict[str, Any]:
+    """Page de `get_page` : la fixture modifiée, réduite par `_trim` quand elle est brute."""
+    page = _loadout_fixture(spec["fixture"])
+    _apply_edits(page, copy.deepcopy(spec["edits"]))
+    try:
+        return draft_loadout._trim(page)
+    except (KeyError, TypeError, AttributeError):
+        return page
+
+
+def _has_path(data: Any, path: list[Any]) -> bool:
+    """Le chemin existe dans `data`."""
+    for key in path:
+        try:
+            data = data[key]
+        except (KeyError, IndexError, TypeError):
+            return False
+    return True
+
+
+def _loadout_edits(general: dict[str, Any], duel: dict[str, Any]) -> list[tuple[str, Any]]:
+    """Modifications `(page, [[chemin, valeur]…])` d'une paire : structure abîmée, puis duel qui
+    change tout. L'appelant écarte les chemins absents de la page."""
+    found: list[tuple[str, Any]] = []
+    for target, page in (("general", general), ("duel", duel)):
+        found += [(target, [[path, value]]) for path, value in _LOADOUT_FIELD_EDITS]
+        tabs = [key for key in page["firstItemStats"]["all"] if key.isdigit()]
+        if tabs:
+            tab = ["firstItemStats", "all", tabs[0]]
+            found += [
+                (target, [[tab + ["playrate"], 0]]),
+                (target, [[tab + ["playrate"], _DELETE]]),
+                (target, [[tab + ["playrate"], "x"]]),
+                (target, [[tab, _DELETE]]),
+                (target, [[tab + ["popCore"], []]]),
+                (
+                    target,
+                    [[["firstItemStats", "all", tabs[-1], "startingItems"], _DELETE]],
+                ),
+                (target, [[["firstItemStats", "all", key], _DELETE] for key in tabs]),
+                (
+                    target,
+                    [[["firstItemStats", "all", key, "playrate"], 0.1] for key in tabs],
+                ),
+            ]
+    stats = duel["firstItemStats"]["all"]["all"]
+    top = general["firstItemStats"]["all"]["all"]["popKeystone"][0][0]
+    others = [key for key in stats.get("popRunes", {}) if key != str(top)]
+    if others:
+        keystones = [[others[0], 0.9], [str(top), 0.1]]
+        found.append(("duel", [[_LOADOUT_ALL + ["popKeystone"], keystones]]))
+        found.append(("duel", [[_LOADOUT_ALL + ["popKeystone"], [[others[-1], "0.9"]]]]))
+    spells = [[6, 4], 0.9]
+    found.append(("duel", [[_LOADOUT_ALL + ["sSpells"], [spells, [[4, 14], 0.1]]]]))
+    duel_pages = stats.get("popRunes", {}).get(str(top))
+    if duel_pages and len(duel_pages) > 1:
+        for hot in (len(duel_pages) - 1, 1):
+            pages = copy.deepcopy(duel_pages)
+            for index, page in enumerate(pages):
+                page[1] = 0.9 if index == hot else 0.01
+            edits = [
+                [_LOADOUT_ALL + ["popRunes", str(top)], pages],
+                [_LOADOUT_ALL + ["popKeystone"], [[str(top), 1.0]]],
+            ]
+            found.append(("duel", edits))
+            found.append(("duel", edits + [[["runes"], _DELETE]]))
+            found.append(("duel", edits + [[_LOADOUT_ALL + ["sSpells"], [spells]]]))
+    orders = general["firstItemStats"]["all"]["all"].get("maxSkillOrders")
+    if orders and len(orders) > 1:
+        reverse = copy.deepcopy(orders)[::-1]
+        for index, order in enumerate(reverse):
+            order["playrate"] = 0.85 if index == 0 else 0.05
+        bare = [{"order": [2, 1, 0], "playrate": 0.9}]
+        bad_slots = [[[[{"skillSlot": "0"}], [{"skillSlot": "5"}]]]]
+        skills = _LOADOUT_ALL + ["maxSkillOrders"]
+        found += [
+            ("duel", [[skills, reverse]]),
+            ("duel", [[skills, reverse + reverse[:1]]]),
+            ("duel", [[skills, bare]]),
+            ("duel", [[skills, bare], [_LOADOUT_ALL + ["skillPaths"], _DELETE]]),
+            ("duel", [[skills, [{**bare[0], "skillPaths": bad_slots}]]]),
+        ]
+    for key in [key for key in duel["firstItemStats"]["all"] if key.isdigit()][:2]:
+        playrate = ["firstItemStats", "all", key, "playrate"]
+        found.append(("duel", [[playrate, 0.9], [["patchStats", "all"], 100]]))
+    for games in (0, 1, 40.7):
+        found.append(("duel", [[["patchStats", "all"], games]]))
+    return found
+
+
+def _loadout_name(page: dict[str, Any], category: str, option: Any) -> Any:
+    """`option_name`, ou `None` quand le Python lève."""
+    try:
+        return draft_loadout.option_name(page, category, tuple(option))
+    except (KeyError, IndexError, TypeError, AttributeError, ValueError):
+        return None
+
+
+def _loadout_record(
+    general_spec: dict[str, Any], duel_spec: dict[str, Any] | None, with_trim: bool
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Entrée et sortie d'un cas `loadout_build` : tout ce que `_compute` et l'écran lisent."""
+    general = _loadout_page(general_spec)
+    duel = _loadout_page(duel_spec) if duel_spec else None
+    plain = build = draft_loadout.pick_build(general)
+    pair = None
+    names: list[Any] = []
+    runes = runes_five = None
+    if build is not None:
+        subs: list[Any] = []
+        adapted = draft_loadout.adapt_to_matchup(general, duel) if duel else None
+        if adapted is not None:
+            build, subs = adapted
+        pair = [asdict(build), [asdict(sub) for sub in subs]]
+        for sub in subs:
+            names.append(
+                [
+                    _loadout_name(general, sub.category, sub.old),
+                    _loadout_name(general, sub.category, sub.new),
+                ]
+            )
+        names += [
+            _loadout_name(general, "Sorts", build.spells),
+            _loadout_name(general, "Keystone", build.perks[:1]),
+            _loadout_name(general, "Rune 1", build.perks[1:2]),
+            _loadout_name(general, "Secondaire", build.perks[-2:]),
+            _loadout_name(general, "Objets", [*build.item_blocks[0][1], *build.boots]),
+            _loadout_name(general, "Compétences", build.skills[0] if build.skills else (0, 2, 1)),
+            _loadout_name(general, "Compétences", (4,)),
+        ]
+        runes = [asdict(r) for r in draft_loadout.rune_pages(general, build, duel)]
+        runes_five = [asdict(r) for r in draft_loadout.rune_pages(general, build, duel, 5)]
+    trim = None
+    if with_trim:
+        raw = _loadout_fixture(general_spec["fixture"])
+        _apply_edits(raw, copy.deepcopy(general_spec["edits"]))
+        try:
+            trim = draft_loadout._trim(raw)
+        except (KeyError, TypeError, AttributeError):
+            trim = None
+    output = {
+        "build": None if plain is None else asdict(plain),
+        "pair": pair,
+        "ranked": [asdict(i) for i in draft_loadout.rank_builds(general, duel)],
+        "ranked_one": [asdict(i) for i in draft_loadout.rank_builds(general, duel, 1)],
+        "ranked_five": [asdict(i) for i in draft_loadout.rank_builds(general, duel, 5)],
+        "runes": runes,
+        "runes_five": runes_five,
+        "names": names,
+        "trim": trim,
+    }
+    return {"general": general_spec, "duel": duel_spec, "with_trim": with_trim}, output
+
+
+def _loadout_build_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `loadout_build` : la sélection de `loadout.py` sur les pages OneTricks enregistrées
+    (`tests/fixtures/onetricks_*`), seules, par paires général + duel, abîmées ou truquées.
+    """
+
+    def spec(name: str, edits: list[list[Any]] | None = None) -> dict[str, Any]:
+        return {"fixture": name, "edits": edits or []}
+
+    for name in LOADOUT_FIXTURES:
+        yield _loadout_record(spec(name), None, True)
+    for general, duel in LOADOUT_PAIRS:
+        yield _loadout_record(spec(general), spec(duel), False)
+    for general, duel in LOADOUT_EDITED_PAIRS:
+        raws = {"general": _loadout_fixture(general), "duel": _loadout_fixture(duel)}
+        for target, edits in _loadout_edits(
+            _loadout_page(spec(general)), _loadout_page(spec(duel))
+        ):
+            if not all(
+                _has_path(raws[target], path if value == _DELETE else path[:-1])
+                for path, value in edits
+            ):
+                continue
+            yield _loadout_record(
+                spec(general, edits if target == "general" else None),
+                spec(duel, edits if target == "duel" else None),
+                False,
+            )
+
+
+LOADOUT_ALLIES = (
+    "Ambessa",
+    "Vi",
+    "Ahri",
+    "Ashe",
+    "Leona",
+)  # haut, jungle, milieu, bas, soutien
+LOADOUT_ENEMIES = ("Nasus", "Vi", "Zed", "Draven", "Nautilus")
+
+
+def _loadout_session(
+    mine: list[int | None],
+    theirs: list[int | None],
+    local: int,
+    locked: set[int],
+    lanes: list[str | None],
+    hover: int | None = None,
+) -> dict[str, Any]:
+    """Session de champ select réduite aux champs que lit `loadout_import` : `mine` (cellules 0 à 4),
+    `theirs` (5 à 9), `local` la cellule du joueur, `locked` les cellules dont le pick est terminé,
+    `lanes` les postes assignés aux alliés, `hover` le champion que le joueur survole.
+    """
+    champion_of = {cell: champion for cell, champion in enumerate([*mine, *theirs])}
+    actions = []
+    for index, cell in enumerate(PICK_ORDER_CELLS):
+        done = cell in locked
+        hovering = cell == local and hover is not None and not done
+        champion = champion_of[cell] if done else (hover if hovering else 0)
+        actions.append(
+            [
+                {
+                    "actorCellId": cell,
+                    "championId": champion or 0,
+                    "completed": done,
+                    "id": index,
+                    "isAllyAction": cell < 5,
+                    "isInProgress": False,
+                    "pickTurn": 0,
+                    "type": "pick",
+                }
+            ]
+        )
+
+    def player(cell: int, lane: str | None = None) -> dict[str, Any]:
+        champion = champion_of[cell] if cell in locked else (hover if cell == local else 0)
+        return {
+            "cellId": cell,
+            "championId": champion or 0,
+            "championPickIntent": 0,
+            "selectedSkinId": 0,
+            "assignedPosition": LCU_POSITIONS[lane] if lane else "",
+        }
+
+    return {
+        "actions": actions,
+        "localPlayerCellId": local,
+        "myTeam": [player(cell, lanes[cell]) for cell in range(5)],
+        "theirTeam": [player(cell) for cell in range(5, 10)],
+        "timer": {"phase": "BAN_PICK"},
+    }
+
+
+def _loadout_scenarios(ids: dict[str, int]) -> list[dict[str, Any]]:
+    """Séquences de ticks de `loadout_target` : chacune est une liste d'étapes `{session,
+    forced_roles, fallback_lane}` et la table des pages disponibles `[champion, poste, adversaire,
+    fixture]`."""
+    allies = [ids[name] for name in LOADOUT_ALLIES]
+    enemies: list[int | None] = [ids[name] for name in LOADOUT_ENEMIES]
+    lanes: list[str | None] = list(LANES)
+    pages = {
+        ("Jinx", "bottom", None): "onetricks_jinx_bot",
+        ("Jinx", "bottom", "Draven"): "onetricks_jinx_bot_vs_draven",
+        ("Jinx", "bottom", "Caitlyn"): "onetricks_jinx_bot_vs_draven",
+        ("Malphite", "top", None): "onetricks_malphite_top",
+        ("Malphite", "top", "Nasus"): "onetricks_malphite_top_vs_nasus",
+        ("Teemo", "top", None): "onetricks_tabs_teemo_top",
+        ("Teemo", "top", "Darius"): "onetricks_tabs_teemo_top_vs_darius",
+        ("Ambessa", "top", None): "onetricks_ambessa_top",
+    }
+
+    def step(
+        team: dict[int, str | int] | list[int],
+        locked: set[int],
+        local: int,
+        enemy: list[str | int | None] | None = None,
+        forced: dict[str, str] | None = None,
+        fallback: str | None = None,
+        hover: int | None = None,
+        positions: list[str | None] | None = None,
+    ) -> dict[str, Any]:
+        mine = list(allies) if isinstance(team, dict) else list(team)
+        if isinstance(team, dict):
+            for cell, name in team.items():
+                mine[cell] = ids[name] if isinstance(name, str) else name
+        theirs = [ids[x] if isinstance(x, str) else x for x in (enemy or enemies)]
+        session = _loadout_session(mine, theirs, local, locked, positions or lanes, hover)
+        return {
+            "session": session,
+            "forced_roles": {str(ids[name]): lane for name, lane in (forced or {}).items()},
+            "fallback_lane": fallback,
+        }
+
+    bottom, top = 3, 0
+    jinx = {bottom: "Jinx"}
+    sequences = {
+        "survol_lock_adversaire": [
+            step(jinx, set(), bottom, hover=ids["Jinx"]),
+            step(jinx, {bottom}, bottom),
+            step(jinx, {bottom}, bottom),
+            step(jinx, {bottom, 8}, bottom),
+            step(jinx, {bottom, 8, 5}, bottom),
+            step(jinx, {bottom, 5}, bottom),
+        ],
+        "meme_build_autre_adversaire": [
+            step(jinx, {bottom, 8}, bottom),
+            step(jinx, {bottom, 8}, bottom, enemy=[*enemies[:3], "Caitlyn", enemies[4]]),
+            step(jinx, {bottom, 8}, bottom, enemy=[*enemies[:3], "Caitlyn", enemies[4]]),
+        ],
+        "deux_ennemis_sur_la_lane": [
+            step(jinx, {bottom}, bottom),
+            step(
+                jinx,
+                {bottom, 7, 8},
+                bottom,
+                enemy=[enemies[0], enemies[1], "Caitlyn", "Draven", enemies[4]],
+                forced={"Caitlyn": "bottom", "Draven": "bottom"},
+            ),
+            step(
+                jinx,
+                {bottom, 7, 8},
+                bottom,
+                enemy=[enemies[0], enemies[1], "Caitlyn", "Draven", enemies[4]],
+            ),
+        ],
+        "trade": [
+            step({top: "Malphite"}, {top}, top),
+            step({top: "Teemo"}, {top}, top),
+            step({top: "Teemo"}, {top, 5}, top, enemy=["Darius", *enemies[1:]]),
+            step({top: "Malphite"}, {top, 5}, top, enemy=["Nasus", *enemies[1:]]),
+        ],
+        "correction_de_poste": [
+            step({top: "Malphite"}, {top}, top, positions=[None] * 5, fallback="top"),
+            step(
+                {top: "Malphite"},
+                {top},
+                top,
+                positions=[None] * 5,
+                forced={"Malphite": "bottom"},
+            ),
+            step(
+                {top: "Malphite"},
+                {top},
+                top,
+                positions=[None] * 5,
+                forced={"Malphite": "top"},
+            ),
+            step(
+                {top: "Malphite"},
+                {top},
+                top,
+                positions=[None] * 5,
+                forced={"Malphite": "top"},
+            ),
+        ],
+        "pas_de_lock": [
+            step(jinx, {7}, 7),
+            step({bottom: "Jinx"}, {bottom}, bottom, hover=0),
+            step([0, 0, 0, 0, 0], {bottom}, bottom),
+            step(jinx, {bottom, 8}, bottom, positions=lanes),
+        ],
+        "page_absente": [
+            step({2: "Zed"}, {2}, 2),
+            step({2: "Zed"}, {2}, 2),
+            step({2: "Zed"}, {2, 5}, 2),
+        ],
+        "champion_inconnu": [
+            step({2: 999999}, {2}, 2, positions=[None] * 5, fallback="middle"),
+            step({2: 999999}, {2}, 2, positions=[None] * 5, fallback="middle"),
+            step({2: 999999}, {2}, 2, positions=[None] * 5, fallback="top"),
+            step({2: 999999}, {2}, 2, positions=[None] * 5),
+        ],
+        "duel_sans_page": [
+            step({top: "Ambessa"}, {top}, top),
+            step({top: "Ambessa"}, {top, 5}, top, enemy=["Darius", *enemies[1:]]),
+            step({top: "Ambessa"}, {top, 5}, top, enemy=["Malphite", *enemies[1:]]),
+        ],
+        "duel_teemo_darius": [
+            step({top: "Teemo"}, {top}, top, enemy=["Darius", *enemies[1:]]),
+            step({top: "Teemo"}, {top, 5}, top, enemy=["Darius", *enemies[1:]]),
+            step({top: "Teemo"}, {top, 5, 6}, top, enemy=["Darius", "Zed", *enemies[2:]]),
+        ],
+    }
+    return [
+        {
+            "name": name,
+            "pages": [
+                [ids[c], lane, ids.get(o), fixture] for (c, lane, o), fixture in pages.items()
+            ],
+            "steps": steps,
+        }
+        for name, steps in sequences.items()
+    ]
+
+
+def _loadout_target_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `loadout_target` : `LoadoutImporter.on_tick` sur des séquences de ticks, avec les pages
+    OneTricks enregistrées pour seul réseau et un `apply_build` qui note ses appels."""
+    db = _memory_database(conn)
+    names = db.get_all_champion_names()
+    ids = {name: champion_id for champion_id, name in names.items()}
+    distributions = db.get_all_champion_lane_distributions()
+    parser = DraftStateParser(
+        SimpleNamespace(
+            get_assigned_positions=lambda data: LCUClient.get_assigned_positions(None, data)
+        ),
+        lambda champion_id: champion_id,
+    )
+    for scenario in _loadout_scenarios(ids):
+        library = {
+            (
+                names[champion],
+                lane,
+                None if opponent is None else names[opponent],
+            ): _loadout_page({"fixture": fixture, "edits": []})
+            for champion, lane, opponent, fixture in scenario["pages"]
+        }
+        fallback: dict[str, str | None] = {"lane": None}
+        written: list[Any] = []
+        monitor = SimpleNamespace(
+            _get_display_name=lambda champion_id: names.get(champion_id, f"Champion{champion_id}"),
+            hover=SimpleNamespace(_resolve_player_lane=lambda: fallback["lane"]),
+            lcu=None,
+        )
+
+        def get_page(name: str, lane: str | None, opponent: str | None = None):
+            return library.get((name, lane, opponent))
+
+        def apply_build(_lcu: Any, build: Any, *_rest: Any) -> dict[str, None]:
+            written.append(build)
+            return {"runes": None}
+
+        importer = draft_loadout_import.LoadoutImporter(monitor)
+        results = []
+        with (
+            mock.patch.object(draft_loadout_import, "get_page", get_page),
+            mock.patch.object(draft_loadout_import, "apply_build", apply_build),
+        ):
+            for step in scenario["steps"]:
+                fallback["lane"] = step["fallback_lane"]
+                forced = {int(k): v for k, v in step["forced_roles"].items()}
+                state, _ = parser.parse(copy.deepcopy(step["session"]), forced, distributions)
+                before, count = importer._last_key, len(written)
+                _silently(importer.on_tick, copy.deepcopy(step["session"]), state)
+                key = importer._last_key
+                results.append(
+                    {
+                        "target": (
+                            None
+                            if key == before
+                            else [
+                                key[0],
+                                key[1],
+                                None if key[2] is None else ids[key[2]],
+                            ]
+                        ),
+                        "written": (None if len(written) == count else asdict(written[-1])),
+                    }
+                )
+        yield {"pages": scenario["pages"], "steps": scenario["steps"]}, results
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -4702,6 +5227,8 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "swap_advice": _swap_advice_probe,
     "duel_summary": _duel_probe,
     "snapshot": _snapshot_probe,
+    "loadout_build": _loadout_build_probe,
+    "loadout_target": _loadout_target_probe,
 }
 
 

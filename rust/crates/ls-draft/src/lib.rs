@@ -1,11 +1,12 @@
 //! Moteur de draft : état, lecture de session, rôles, pool, scoring, recherche, recommandation,
-//! conseil de ban, fin de draft, conseils de place et d'échange, duel et instantané ; loadout à venir.
+//! conseil de ban, fin de draft, conseils de place et d'échange, duel, instantané et loadout.
 
 pub mod bans;
 pub mod calibration_notice;
 pub mod duel;
 pub mod error;
 pub mod final_analysis;
+pub mod loadout;
 pub mod outcome;
 pub mod parse;
 pub mod phases;

@@ -1,0 +1,37 @@
+{
+ "input": {
+  "duel": {
+   "edits": [],
+   "fixture": "onetricks_jinx_bot_vs_draven"
+  },
+  "general": {
+   "edits": [
+    [
+     [
+      "patchStats"
+     ],
+     {
+      "__delete__": true
+     }
+    ]
+   ],
+   "fixture": "onetricks_jinx_bot"
+  },
+  "with_trim": false
+ },
+ "output": {
+  "build": null,
+  "names": [],
+  "pair": null,
+  "ranked": [],
+  "ranked_five": [],
+  "ranked_one": [],
+  "runes": null,
+  "runes_five": null,
+  "trim": null
+ },
+ "probe": "loadout_build",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

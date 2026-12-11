@@ -1,0 +1,157 @@
+{
+ "input": {
+  "duel": {
+   "edits": [],
+   "fixture": "onetricks_malphite_top_vs_nasus"
+  },
+  "general": {
+   "edits": [
+    [
+     [
+      "firstItemStats",
+      "all",
+      "all",
+      "popStat"
+     ],
+     {
+      "__delete__": true
+     }
+    ]
+   ],
+   "fixture": "onetricks_malphite_top"
+  },
+  "with_trim": false
+ },
+ "output": {
+  "build": null,
+  "names": [],
+  "pair": null,
+  "ranked": [
+   {
+    "blocks": [
+     [
+      "Départ (85%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (18%, bottes 59%)",
+      [
+       3068,
+       3047,
+       3075
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       2504,
+       6665,
+       3110,
+       3143,
+       6664,
+       3118,
+       8020,
+       3050
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 3068,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "ranked_five": [
+   {
+    "blocks": [
+     [
+      "Départ (85%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (18%, bottes 59%)",
+      [
+       3068,
+       3047,
+       3075
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       2504,
+       6665,
+       3110,
+       3143,
+       6664,
+       3118,
+       8020,
+       3050
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 3068,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "ranked_one": [
+   {
+    "blocks": [
+     [
+      "Départ (85%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (18%, bottes 59%)",
+      [
+       3068,
+       3047,
+       3075
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       2504,
+       6665,
+       3110,
+       3143,
+       6664,
+       3118,
+       8020,
+       3050
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 3068,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "runes": null,
+  "runes_five": null,
+  "trim": null
+ },
+ "probe": "loadout_build",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

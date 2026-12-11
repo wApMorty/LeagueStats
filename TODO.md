@@ -177,7 +177,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 344 | Bans : conseil de ban, cache `pool_bans`, migration, recalcul après scrape ; sonde `draft_bans` | 3 | 343 | ✅ 121 cas `draft_bans` ; `pool_bans` porte aussi meilleure réponse, valeur, matchups (cache Python) ; recalcul vérifié par `after_scrape` sur `parity.db` (82 et 71 menaces) |
 | 345 | Fin de draft : analyse finale, vérification des postes, rapprochement des prédictions, avis de calibration ; sonde `final_analysis` | 5 | 343 | ✅ 74 cas `final_analysis` (`analysis` 26, `reality` 24, `outcome` 9, `calibration` 15) ; calcul pur, console et écritures en phase 5 |
 | 346 | Conseils et instantané : `snapshot`, place de pick, échange de rôle, duel ; sondes | 3 | 343 | ✅ 356 cas (`pick_advice` 160, `swap_advice` 120, `duel_summary` 46, `snapshot` 30) ; victoire par champion libre et conseil de phase portés |
-| 347 | Loadout : sélection de build, décision de cible ; sondes `loadout_build`, `loadout_target` | 5 | 342, SPEC-64 (338) | ⬜ |
+| 347 | Loadout : sélection de build, décision de cible ; sondes `loadout_build`, `loadout_target` | 5 | 342, SPEC-64 (338) | ✅ 253 cas (`loadout_build` 243, `loadout_target` 10) ; chargement des pages et écriture dans le client en phase 5 |
 | 348 | Corpus `crawl_parity.db` dans le dump, bench bloquant, `baseline.py --draft` | 5 | 343 | ✅ 219 drafts crawl (1 200 préfixes, 159 avec réponse du vis-à-vis), 697 drafts au total ; p90 `recommend` 0,28 ms Rust contre 14,1 ms Python (seuil 200 ms) |
 | 349 | Clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 2 | 344 à 348 | ⬜ |
 

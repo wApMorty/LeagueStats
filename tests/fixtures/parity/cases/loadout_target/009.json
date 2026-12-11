@@ -1,0 +1,1101 @@
+{
+ "input": {
+  "pages": [
+   [
+    222,
+    "bottom",
+    null,
+    "onetricks_jinx_bot"
+   ],
+   [
+    222,
+    "bottom",
+    119,
+    "onetricks_jinx_bot_vs_draven"
+   ],
+   [
+    222,
+    "bottom",
+    51,
+    "onetricks_jinx_bot_vs_draven"
+   ],
+   [
+    54,
+    "top",
+    null,
+    "onetricks_malphite_top"
+   ],
+   [
+    54,
+    "top",
+    75,
+    "onetricks_malphite_top_vs_nasus"
+   ],
+   [
+    17,
+    "top",
+    null,
+    "onetricks_tabs_teemo_top"
+   ],
+   [
+    17,
+    "top",
+    122,
+    "onetricks_tabs_teemo_top_vs_darius"
+   ],
+   [
+    799,
+    "top",
+    null,
+    "onetricks_ambessa_top"
+   ]
+  ],
+  "steps": [
+   {
+    "fallback_lane": null,
+    "forced_roles": {},
+    "session": {
+     "actions": [
+      [
+       {
+        "actorCellId": 0,
+        "championId": 17,
+        "completed": true,
+        "id": 0,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 5,
+        "championId": 0,
+        "completed": false,
+        "id": 1,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 6,
+        "championId": 0,
+        "completed": false,
+        "id": 2,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 1,
+        "championId": 0,
+        "completed": false,
+        "id": 3,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 2,
+        "championId": 0,
+        "completed": false,
+        "id": 4,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 7,
+        "championId": 0,
+        "completed": false,
+        "id": 5,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 8,
+        "championId": 0,
+        "completed": false,
+        "id": 6,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 3,
+        "championId": 0,
+        "completed": false,
+        "id": 7,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 4,
+        "championId": 0,
+        "completed": false,
+        "id": 8,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 9,
+        "championId": 0,
+        "completed": false,
+        "id": 9,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ]
+     ],
+     "localPlayerCellId": 0,
+     "myTeam": [
+      {
+       "assignedPosition": "top",
+       "cellId": 0,
+       "championId": 17,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "jungle",
+       "cellId": 1,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "middle",
+       "cellId": 2,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "bottom",
+       "cellId": 3,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "utility",
+       "cellId": 4,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      }
+     ],
+     "theirTeam": [
+      {
+       "assignedPosition": "",
+       "cellId": 5,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 6,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 7,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 8,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 9,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      }
+     ],
+     "timer": {
+      "phase": "BAN_PICK"
+     }
+    }
+   },
+   {
+    "fallback_lane": null,
+    "forced_roles": {},
+    "session": {
+     "actions": [
+      [
+       {
+        "actorCellId": 0,
+        "championId": 17,
+        "completed": true,
+        "id": 0,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 5,
+        "championId": 122,
+        "completed": true,
+        "id": 1,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 6,
+        "championId": 0,
+        "completed": false,
+        "id": 2,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 1,
+        "championId": 0,
+        "completed": false,
+        "id": 3,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 2,
+        "championId": 0,
+        "completed": false,
+        "id": 4,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 7,
+        "championId": 0,
+        "completed": false,
+        "id": 5,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 8,
+        "championId": 0,
+        "completed": false,
+        "id": 6,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 3,
+        "championId": 0,
+        "completed": false,
+        "id": 7,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 4,
+        "championId": 0,
+        "completed": false,
+        "id": 8,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 9,
+        "championId": 0,
+        "completed": false,
+        "id": 9,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ]
+     ],
+     "localPlayerCellId": 0,
+     "myTeam": [
+      {
+       "assignedPosition": "top",
+       "cellId": 0,
+       "championId": 17,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "jungle",
+       "cellId": 1,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "middle",
+       "cellId": 2,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "bottom",
+       "cellId": 3,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "utility",
+       "cellId": 4,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      }
+     ],
+     "theirTeam": [
+      {
+       "assignedPosition": "",
+       "cellId": 5,
+       "championId": 122,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 6,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 7,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 8,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 9,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      }
+     ],
+     "timer": {
+      "phase": "BAN_PICK"
+     }
+    }
+   },
+   {
+    "fallback_lane": null,
+    "forced_roles": {},
+    "session": {
+     "actions": [
+      [
+       {
+        "actorCellId": 0,
+        "championId": 17,
+        "completed": true,
+        "id": 0,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 5,
+        "championId": 122,
+        "completed": true,
+        "id": 1,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 6,
+        "championId": 238,
+        "completed": true,
+        "id": 2,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 1,
+        "championId": 0,
+        "completed": false,
+        "id": 3,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 2,
+        "championId": 0,
+        "completed": false,
+        "id": 4,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 7,
+        "championId": 0,
+        "completed": false,
+        "id": 5,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 8,
+        "championId": 0,
+        "completed": false,
+        "id": 6,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 3,
+        "championId": 0,
+        "completed": false,
+        "id": 7,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 4,
+        "championId": 0,
+        "completed": false,
+        "id": 8,
+        "isAllyAction": true,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ],
+      [
+       {
+        "actorCellId": 9,
+        "championId": 0,
+        "completed": false,
+        "id": 9,
+        "isAllyAction": false,
+        "isInProgress": false,
+        "pickTurn": 0,
+        "type": "pick"
+       }
+      ]
+     ],
+     "localPlayerCellId": 0,
+     "myTeam": [
+      {
+       "assignedPosition": "top",
+       "cellId": 0,
+       "championId": 17,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "jungle",
+       "cellId": 1,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "middle",
+       "cellId": 2,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "bottom",
+       "cellId": 3,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "utility",
+       "cellId": 4,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      }
+     ],
+     "theirTeam": [
+      {
+       "assignedPosition": "",
+       "cellId": 5,
+       "championId": 122,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 6,
+       "championId": 238,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 7,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 8,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      },
+      {
+       "assignedPosition": "",
+       "cellId": 9,
+       "championId": 0,
+       "championPickIntent": 0,
+       "selectedSkinId": 0
+      }
+     ],
+     "timer": {
+      "phase": "BAN_PICK"
+     }
+    }
+   }
+  ]
+ },
+ "output": [
+  {
+   "target": [
+    17,
+    "top",
+    null
+   ],
+   "written": {
+    "boots": [
+     3009,
+     3047,
+     3020,
+     3008,
+     3111,
+     3158
+    ],
+    "games": 500,
+    "item_blocks": [
+     [
+      "Départ (85%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (74%, bottes 42%)",
+      [
+       3009,
+       3087,
+       6653
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       3118,
+       3137,
+       8010,
+       3115,
+       3157,
+       4645,
+       3165,
+       2510
+      ]
+     ]
+    ],
+    "item_sets": [
+     {
+      "blocks": [
+       [
+        "Départ (85%)",
+        [
+         1056,
+         2003,
+         2003,
+         3340
+        ]
+       ],
+       [
+        "Core (74%, bottes 42%)",
+        [
+         3009,
+         3087,
+         6653
+        ]
+       ],
+       [
+        "Situationnels",
+        [
+         3118,
+         3137,
+         8010,
+         3115,
+         3157,
+         4645,
+         3165,
+         2510
+        ]
+       ]
+      ],
+      "duel_games": null,
+      "first_item": 3087,
+      "ratio": null,
+      "share": 0.7185964794170618
+     },
+     {
+      "blocks": [
+       [
+        "Départ (69%)",
+        [
+         1056,
+         2003,
+         2003,
+         3340
+        ]
+       ],
+       [
+        "Core (44%, bottes 50%)",
+        [
+         3009,
+         2510,
+         6653
+        ]
+       ],
+       [
+        "Situationnels",
+        [
+         3118,
+         3087,
+         8010,
+         3115,
+         3089,
+         3157,
+         3102,
+         3137
+        ]
+       ]
+      ],
+      "duel_games": null,
+      "first_item": 2510,
+      "ratio": null,
+      "share": 0.07596579324920127
+     },
+     {
+      "blocks": [
+       [
+        "Départ (85%)",
+        [
+         1056,
+         2003,
+         2003,
+         3340
+        ]
+       ],
+       [
+        "Core (85%, bottes 32%)",
+        [
+         6653,
+         3158,
+         3118
+        ]
+       ],
+       [
+        "Situationnels",
+        [
+         2503,
+         4645,
+         3137,
+         3087,
+         8010,
+         3135,
+         3157,
+         3089
+        ]
+       ]
+      ],
+      "duel_games": null,
+      "first_item": 6653,
+      "ratio": null,
+      "share": 0.0745301853724001
+     }
+    ],
+    "path_games": 266,
+    "perks": [
+     8005,
+     8017,
+     8234,
+     8275,
+     9101,
+     9104
+    ],
+    "primary_style": 8000,
+    "shards": [
+     5005,
+     5008,
+     5011
+    ],
+    "skills": [
+     [
+      2,
+      1,
+      0
+     ],
+     0.6363384486721798,
+     [
+      "E",
+      "Q",
+      "E",
+      "W",
+      "E",
+      "R",
+      "E",
+      "W",
+      "E",
+      "W",
+      "R",
+      "W",
+      "W"
+     ]
+    ],
+    "spells": [
+     14,
+     4
+    ],
+    "sub_style": 8200
+   }
+  },
+  {
+   "target": [
+    17,
+    "top",
+    122
+   ],
+   "written": {
+    "boots": [
+     3009,
+     3047,
+     3020,
+     3008,
+     3158
+    ],
+    "games": 500,
+    "item_blocks": [
+     [
+      "Départ (69%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (44%, bottes 50%)",
+      [
+       3009,
+       2510,
+       6653
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       3118,
+       3087,
+       8010,
+       3115,
+       3089,
+       3157,
+       3102,
+       3137
+      ]
+     ]
+    ],
+    "item_sets": [
+     {
+      "blocks": [
+       [
+        "Départ (69%)",
+        [
+         1056,
+         2003,
+         2003,
+         3340
+        ]
+       ],
+       [
+        "Core (44%, bottes 50%)",
+        [
+         3009,
+         2510,
+         6653
+        ]
+       ],
+       [
+        "Situationnels",
+        [
+         3118,
+         3087,
+         8010,
+         3115,
+         3089,
+         3157,
+         3102,
+         3137
+        ]
+       ]
+      ],
+      "duel_games": 6,
+      "first_item": 2510,
+      "ratio": 2.0196263815410838,
+      "share": 0.07596579324920127
+     },
+     {
+      "blocks": [
+       [
+        "Départ (85%)",
+        [
+         1056,
+         2003,
+         2003,
+         3340
+        ]
+       ],
+       [
+        "Core (74%, bottes 42%)",
+        [
+         3009,
+         3087,
+         6653
+        ]
+       ],
+       [
+        "Situationnels",
+        [
+         3118,
+         3137,
+         8010,
+         3115,
+         3157,
+         4645,
+         3165,
+         2510
+        ]
+       ]
+      ],
+      "duel_games": 27,
+      "first_item": 3087,
+      "ratio": 0.9433680229626694,
+      "share": 0.7185964794170618
+     },
+     {
+      "blocks": [
+       [
+        "Départ (85%)",
+        [
+         1056,
+         2003,
+         2003,
+         3340
+        ]
+       ],
+       [
+        "Core (85%, bottes 32%)",
+        [
+         6653,
+         3158,
+         3118
+        ]
+       ],
+       [
+        "Situationnels",
+        [
+         2503,
+         4645,
+         3137,
+         3087,
+         8010,
+         3135,
+         3157,
+         3089
+        ]
+       ]
+      ],
+      "duel_games": null,
+      "first_item": 6653,
+      "ratio": null,
+      "share": 0.0745301853724001
+     }
+    ],
+    "path_games": 17,
+    "perks": [
+     8005,
+     8234,
+     8275,
+     8299,
+     9104,
+     9111
+    ],
+    "primary_style": 8000,
+    "shards": [
+     5005,
+     5008,
+     5011
+    ],
+    "skills": [
+     [
+      2,
+      1,
+      0
+     ],
+     0.6363384486721798,
+     [
+      "E",
+      "Q",
+      "E",
+      "W",
+      "E",
+      "R",
+      "E",
+      "W",
+      "E",
+      "W",
+      "R",
+      "W",
+      "W"
+     ]
+    ],
+    "spells": [
+     14,
+     4
+    ],
+    "sub_style": 8200
+   }
+  },
+  {
+   "target": null,
+   "written": null
+  }
+ ],
+ "probe": "loadout_target",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

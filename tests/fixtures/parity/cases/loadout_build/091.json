@@ -1,0 +1,550 @@
+{
+ "input": {
+  "duel": {
+   "edits": [
+    [
+     [
+      "firstItemStats",
+      "all",
+      "all",
+      "maxSkillOrders"
+     ],
+     {
+      "__delete__": true
+     }
+    ]
+   ],
+   "fixture": "onetricks_malphite_top_vs_nasus"
+  },
+  "general": {
+   "edits": [],
+   "fixture": "onetricks_malphite_top"
+  },
+  "with_trim": false
+ },
+ "output": {
+  "build": {
+   "boots": [
+    3047,
+    3111,
+    3158,
+    3020,
+    3008,
+    3009
+   ],
+   "games": 500,
+   "item_blocks": [
+    [
+     "Départ (85%)",
+     [
+      1056,
+      2003,
+      2003,
+      3340
+     ]
+    ],
+    [
+     "Core (18%, bottes 59%)",
+     [
+      3068,
+      3047,
+      3075
+     ]
+    ],
+    [
+     "Situationnels",
+     [
+      2504,
+      6665,
+      3110,
+      3143,
+      6664,
+      3118,
+      8020,
+      3050
+     ]
+    ]
+   ],
+   "item_sets": [
+    {
+     "blocks": [
+      [
+       "Départ (85%)",
+       [
+        1056,
+        2003,
+        2003,
+        3340
+       ]
+      ],
+      [
+       "Core (18%, bottes 59%)",
+       [
+        3068,
+        3047,
+        3075
+       ]
+      ],
+      [
+       "Situationnels",
+       [
+        2504,
+        6665,
+        3110,
+        3143,
+        6664,
+        3118,
+        8020,
+        3050
+       ]
+      ]
+     ],
+     "duel_games": null,
+     "first_item": 3068,
+     "ratio": null,
+     "share": 1.0
+    }
+   ],
+   "path_games": 91,
+   "perks": [
+    8210,
+    8226,
+    8229,
+    8237,
+    8444,
+    8451
+   ],
+   "primary_style": 8200,
+   "shards": [
+    5005,
+    5001,
+    5001
+   ],
+   "skills": [
+    [
+     0,
+     2,
+     1
+    ],
+    0.5551970186352819,
+    [
+     "Q",
+     "W",
+     "E",
+     "Q",
+     "Q",
+     "R",
+     "Q",
+     "E",
+     "Q",
+     "E",
+     "R",
+     "E",
+     "E"
+    ]
+   ],
+   "spells": [
+    12,
+    4
+   ],
+   "sub_style": 8400
+  },
+  "names": [
+   [
+    "Arcane Comet",
+    "Grasp of the Undying"
+   ],
+   "Teleport+Flash",
+   "Transcendence",
+   "Manaflow Band",
+   "Grasp of the Undying+Overgrowth",
+   "Doran's Ring+Health Potion+Health Potion+Stealth Ward+Plated Steelcaps+Mercury's Treads+Ionian Boots of Lucidity+Sorcerer's Shoes+Gluttonous Greaves+Boots of Swiftness",
+   "Q > E > W",
+   null
+  ],
+  "pair": [
+   {
+    "boots": [
+     3047,
+     3111,
+     3158,
+     3020,
+     3008,
+     3009
+    ],
+    "games": 500,
+    "item_blocks": [
+     [
+      "Départ (85%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (18%, bottes 59%)",
+      [
+       3068,
+       3047,
+       3075
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       2504,
+       6665,
+       3110,
+       3143,
+       6664,
+       3118,
+       8020,
+       3050
+      ]
+     ]
+    ],
+    "item_sets": [
+     {
+      "blocks": [
+       [
+        "Départ (85%)",
+        [
+         1056,
+         2003,
+         2003,
+         3340
+        ]
+       ],
+       [
+        "Core (18%, bottes 59%)",
+        [
+         3068,
+         3047,
+         3075
+        ]
+       ],
+       [
+        "Situationnels",
+        [
+         2504,
+         6665,
+         3110,
+         3143,
+         6664,
+         3118,
+         8020,
+         3050
+        ]
+       ]
+      ],
+      "duel_games": null,
+      "first_item": 3068,
+      "ratio": null,
+      "share": 1.0
+     }
+    ],
+    "path_games": 91,
+    "perks": [
+     8210,
+     8226,
+     8401,
+     8429,
+     8437,
+     8451
+    ],
+    "primary_style": 8400,
+    "shards": [
+     5005,
+     5001,
+     5001
+    ],
+    "skills": [
+     [
+      0,
+      2,
+      1
+     ],
+     0.5551970186352819,
+     [
+      "Q",
+      "W",
+      "E",
+      "Q",
+      "Q",
+      "R",
+      "Q",
+      "E",
+      "Q",
+      "E",
+      "R",
+      "E",
+      "E"
+     ]
+    ],
+    "spells": [
+     12,
+     4
+    ],
+    "sub_style": 8200
+   },
+   [
+    {
+     "category": "Keystone",
+     "duel_games": 40,
+     "duel_share": 0.658117551269719,
+     "general_listed": true,
+     "general_share": 0.19134188504230454,
+     "new": [
+      8437
+     ],
+     "old": [
+      8229
+     ]
+    }
+   ]
+  ],
+  "ranked": [
+   {
+    "blocks": [
+     [
+      "Départ (85%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (18%, bottes 59%)",
+      [
+       3068,
+       3047,
+       3075
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       2504,
+       6665,
+       3110,
+       3143,
+       6664,
+       3118,
+       8020,
+       3050
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 3068,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "ranked_five": [
+   {
+    "blocks": [
+     [
+      "Départ (85%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (18%, bottes 59%)",
+      [
+       3068,
+       3047,
+       3075
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       2504,
+       6665,
+       3110,
+       3143,
+       6664,
+       3118,
+       8020,
+       3050
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 3068,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "ranked_one": [
+   {
+    "blocks": [
+     [
+      "Départ (85%)",
+      [
+       1056,
+       2003,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (18%, bottes 59%)",
+      [
+       3068,
+       3047,
+       3075
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       2504,
+       6665,
+       3110,
+       3143,
+       6664,
+       3118,
+       8020,
+       3050
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 3068,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "runes": [
+   {
+    "duel_share": 0.4235798090013398,
+    "perks": [
+     8210,
+     8226,
+     8401,
+     8429,
+     8437,
+     8451
+    ],
+    "primary_style": 8400,
+    "share": 0.09923400564211485,
+    "sub_style": 8200
+   },
+   {
+    "duel_share": 0.06422350428344492,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8444,
+     8451
+    ],
+    "primary_style": 8200,
+    "share": 0.31162194328541093,
+    "sub_style": 8400
+   },
+   {
+    "duel_share": 0.028247807319854143,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8345,
+     8347
+    ],
+    "primary_style": 8200,
+    "share": 0.08477624391473088,
+    "sub_style": 8300
+   }
+  ],
+  "runes_five": [
+   {
+    "duel_share": 0.4235798090013398,
+    "perks": [
+     8210,
+     8226,
+     8401,
+     8429,
+     8437,
+     8451
+    ],
+    "primary_style": 8400,
+    "share": 0.09923400564211485,
+    "sub_style": 8200
+   },
+   {
+    "duel_share": 0.06422350428344492,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8444,
+     8451
+    ],
+    "primary_style": 8200,
+    "share": 0.31162194328541093,
+    "sub_style": 8400
+   },
+   {
+    "duel_share": 0.028247807319854143,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8345,
+     8347
+    ],
+    "primary_style": 8200,
+    "share": 0.08477624391473088,
+    "sub_style": 8300
+   },
+   {
+    "duel_share": null,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8451,
+     8473
+    ],
+    "primary_style": 8200,
+    "share": 0.07479244743266113,
+    "sub_style": 8400
+   },
+   {
+    "duel_share": null,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8446,
+     8473
+    ],
+    "primary_style": 8200,
+    "share": 0.07016223339314834,
+    "sub_style": 8400
+   }
+  ],
+  "trim": null
+ },
+ "probe": "loadout_build",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

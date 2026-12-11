@@ -1,0 +1,36 @@
+{
+ "input": {
+  "duel": {
+   "edits": [],
+   "fixture": "onetricks_tabs_teemo_top_vs_darius"
+  },
+  "general": {
+   "edits": [
+    [
+     [
+      "patchStats",
+      "all"
+     ],
+     0
+    ]
+   ],
+   "fixture": "onetricks_tabs_teemo_top"
+  },
+  "with_trim": false
+ },
+ "output": {
+  "build": null,
+  "names": [],
+  "pair": null,
+  "ranked": [],
+  "ranked_five": [],
+  "ranked_one": [],
+  "runes": null,
+  "runes_five": null,
+  "trim": null
+ },
+ "probe": "loadout_build",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

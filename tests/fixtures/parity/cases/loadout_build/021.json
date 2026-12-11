@@ -1,0 +1,569 @@
+{
+ "input": {
+  "duel": {
+   "edits": [],
+   "fixture": "onetricks_malphite_top_vs_nasus"
+  },
+  "general": {
+   "edits": [],
+   "fixture": "onetricks_ambessa_top"
+  },
+  "with_trim": false
+ },
+ "output": {
+  "build": {
+   "boots": [
+    3047,
+    3111,
+    3008,
+    3158,
+    3009
+   ],
+   "games": 500,
+   "item_blocks": [
+    [
+     "Départ (48%)",
+     [
+      1054,
+      2003,
+      3340
+     ]
+    ],
+    [
+     "Core (29%, bottes 41%)",
+     [
+      6692,
+      3047,
+      3071
+     ]
+    ],
+    [
+     "Situationnels",
+     [
+      6333,
+      3156,
+      3033,
+      6699,
+      3161,
+      6698,
+      2517,
+      2520
+     ]
+    ]
+   ],
+   "item_sets": [
+    {
+     "blocks": [
+      [
+       "Départ (48%)",
+       [
+        1054,
+        2003,
+        3340
+       ]
+      ],
+      [
+       "Core (29%, bottes 41%)",
+       [
+        6692,
+        3047,
+        3071
+       ]
+      ],
+      [
+       "Situationnels",
+       [
+        6333,
+        3156,
+        3033,
+        6699,
+        3161,
+        6698,
+        2517,
+        2520
+       ]
+      ]
+     ],
+     "duel_games": null,
+     "first_item": 6692,
+     "ratio": null,
+     "share": 1.0
+    }
+   ],
+   "path_games": 147,
+   "perks": [
+    8304,
+    8345,
+    8401,
+    8437,
+    8444,
+    8451
+   ],
+   "primary_style": 8400,
+   "shards": [
+    5008,
+    5008,
+    5011
+   ],
+   "skills": [
+    [
+     0,
+     2,
+     1
+    ],
+    1.0,
+    [
+     "Q",
+     "W",
+     "E",
+     "Q",
+     "Q",
+     "R",
+     "Q",
+     "E",
+     "Q",
+     "E",
+     "R",
+     "E",
+     "E"
+    ]
+   ],
+   "spells": [
+    12,
+    4
+   ],
+   "sub_style": 8300
+  },
+  "names": [
+   [
+    "Grasp of the Undying",
+    "Arcane Comet"
+   ],
+   [
+    "Teleport+Flash",
+    "Ignite+Teleport"
+   ],
+   [
+    "Q > E > W",
+    "W > E > Q"
+   ],
+   "Ignite+Teleport",
+   "Transcendence",
+   "Manaflow Band",
+   "Second Wind+Overgrowth",
+   "Doran's Shield+Health Potion+Stealth Ward+Plated Steelcaps+Mercury's Treads+Gluttonous Greaves+Ionian Boots of Lucidity+Boots of Swiftness",
+   "W > E > Q",
+   null
+  ],
+  "pair": [
+   {
+    "boots": [
+     3047,
+     3111,
+     3008,
+     3158,
+     3009
+    ],
+    "games": 500,
+    "item_blocks": [
+     [
+      "Départ (48%)",
+      [
+       1054,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (29%, bottes 41%)",
+      [
+       6692,
+       3047,
+       3071
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       6333,
+       3156,
+       3033,
+       6699,
+       3161,
+       6698,
+       2517,
+       2520
+      ]
+     ]
+    ],
+    "item_sets": [
+     {
+      "blocks": [
+       [
+        "Départ (48%)",
+        [
+         1054,
+         2003,
+         3340
+        ]
+       ],
+       [
+        "Core (29%, bottes 41%)",
+        [
+         6692,
+         3047,
+         3071
+        ]
+       ],
+       [
+        "Situationnels",
+        [
+         6333,
+         3156,
+         3033,
+         6699,
+         3161,
+         6698,
+         2517,
+         2520
+        ]
+       ]
+      ],
+      "duel_games": null,
+      "first_item": 6692,
+      "ratio": null,
+      "share": 1.0
+     }
+    ],
+    "path_games": 147,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8444,
+     8451
+    ],
+    "primary_style": 8200,
+    "shards": [
+     5008,
+     5008,
+     5011
+    ],
+    "skills": [
+     [
+      1,
+      2,
+      0
+     ],
+     0.32063870940146577,
+     [
+      "W",
+      "E",
+      "Q",
+      "W",
+      "W",
+      "R",
+      "W",
+      "E",
+      "W",
+      "E",
+      "R",
+      "E",
+      "E"
+     ]
+    ],
+    "spells": [
+     14,
+     12
+    ],
+    "sub_style": 8400
+   },
+   [
+    {
+     "category": "Keystone",
+     "duel_games": 40,
+     "duel_share": 0.2532750819488505,
+     "general_listed": false,
+     "general_share": 0.0256745007658995,
+     "new": [
+      8229
+     ],
+     "old": [
+      8437
+     ]
+    },
+    {
+     "category": "Sorts",
+     "duel_games": 40,
+     "duel_share": 0.13919816555156012,
+     "general_listed": false,
+     "general_share": 0.006424925876030944,
+     "new": [
+      14,
+      12
+     ],
+     "old": [
+      12,
+      4
+     ]
+    },
+    {
+     "category": "Compétences",
+     "duel_games": 40,
+     "duel_share": 0.32063870940146577,
+     "general_listed": false,
+     "general_share": 0.002,
+     "new": [
+      1,
+      2,
+      0
+     ],
+     "old": [
+      0,
+      2,
+      1
+     ]
+    }
+   ]
+  ],
+  "ranked": [
+   {
+    "blocks": [
+     [
+      "Départ (48%)",
+      [
+       1054,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (29%, bottes 41%)",
+      [
+       6692,
+       3047,
+       3071
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       6333,
+       3156,
+       3033,
+       6699,
+       3161,
+       6698,
+       2517,
+       2520
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 6692,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "ranked_five": [
+   {
+    "blocks": [
+     [
+      "Départ (48%)",
+      [
+       1054,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (29%, bottes 41%)",
+      [
+       6692,
+       3047,
+       3071
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       6333,
+       3156,
+       3033,
+       6699,
+       3161,
+       6698,
+       2517,
+       2520
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 6692,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "ranked_one": [
+   {
+    "blocks": [
+     [
+      "Départ (48%)",
+      [
+       1054,
+       2003,
+       3340
+      ]
+     ],
+     [
+      "Core (29%, bottes 41%)",
+      [
+       6692,
+       3047,
+       3071
+      ]
+     ],
+     [
+      "Situationnels",
+      [
+       6333,
+       3156,
+       3033,
+       6699,
+       3161,
+       6698,
+       2517,
+       2520
+      ]
+     ]
+    ],
+    "duel_games": null,
+    "first_item": 6692,
+    "ratio": null,
+    "share": 1.0
+   }
+  ],
+  "runes": [
+   {
+    "duel_share": 0.06422350428344492,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8444,
+     8451
+    ],
+    "primary_style": 8200,
+    "share": null,
+    "sub_style": 8400
+   },
+   {
+    "duel_share": null,
+    "perks": [
+     8304,
+     8345,
+     8401,
+     8437,
+     8444,
+     8451
+    ],
+    "primary_style": 8400,
+    "share": 0.08173127547583425,
+    "sub_style": 8300
+   },
+   {
+    "duel_share": null,
+    "perks": [
+     8106,
+     8143,
+     8210,
+     8230,
+     8237,
+     8275
+    ],
+    "primary_style": 8200,
+    "share": 0.07606026928472687,
+    "sub_style": 8100
+   }
+  ],
+  "runes_five": [
+   {
+    "duel_share": 0.06422350428344492,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8444,
+     8451
+    ],
+    "primary_style": 8200,
+    "share": null,
+    "sub_style": 8400
+   },
+   {
+    "duel_share": null,
+    "perks": [
+     8304,
+     8345,
+     8401,
+     8437,
+     8444,
+     8451
+    ],
+    "primary_style": 8400,
+    "share": 0.08173127547583425,
+    "sub_style": 8300
+   },
+   {
+    "duel_share": null,
+    "perks": [
+     8106,
+     8143,
+     8210,
+     8230,
+     8237,
+     8275
+    ],
+    "primary_style": 8200,
+    "share": 0.07606026928472687,
+    "sub_style": 8100
+   },
+   {
+    "duel_share": null,
+    "perks": [
+     8242,
+     8304,
+     8345,
+     8401,
+     8437,
+     8444
+    ],
+    "primary_style": 8400,
+    "share": 0.06866327977383438,
+    "sub_style": 8300
+   },
+   {
+    "duel_share": null,
+    "perks": [
+     8010,
+     8299,
+     8401,
+     8473,
+     9105,
+     9111
+    ],
+    "primary_style": 8000,
+    "share": 0.04931824236833684,
+    "sub_style": 8400
+   }
+  ],
+  "trim": null
+ },
+ "probe": "loadout_build",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -90,3 +90,30 @@ pub const DUEL_Z: f64 = 1.96;
 /// (`game_plan_config.DUEL_DURATION_LABELS`) Tranches de durée de `wF`/`lF` : moins de libellés que
 /// de tranches, les tranches en trop s'additionnent à la dernière.
 pub const DUEL_DURATION_LABELS: [&str; 6] = ["< 15", "15-20", "20-25", "25-30", "30-35", "35+"];
+
+/// (`draft_config.LOADOUT_MATCHUP_ALPHA`) Risque du test binomial qui décide si le duel change un
+/// composant de la build générale (SPEC-15 §3.2.1).
+pub const LOADOUT_MATCHUP_ALPHA: f64 = 0.05;
+
+/// (`draft_config.LOADOUT_SITUATIONAL_ITEMS`) Plafond du bloc « Situationnels » : suites du core,
+/// hors départ, core, bottes et composants déjà listés (SPEC-31).
+pub const LOADOUT_SITUATIONAL_ITEMS: usize = 8;
+
+/// (`draft_config.LOADOUT_PATH_MIN_SHARE`) Part minimale des parties du core pour qu'une suite du core
+/// soit gardée (SPEC-31 §1).
+pub const LOADOUT_PATH_MIN_SHARE: f64 = 0.05;
+
+/// (`draft_config.LOADOUT_PATH_MIN_GAMES`) Parties minimales d'une suite du core, en plus de
+/// [`LOADOUT_PATH_MIN_SHARE`].
+pub const LOADOUT_PATH_MIN_GAMES: i64 = 3;
+
+/// (`draft_config.LOADOUT_ITEM_SETS`) Sets d'objets écrits dans le client : les builds les plus
+/// jouées (SPEC-60 §4.4).
+pub const LOADOUT_ITEM_SETS: usize = 3;
+
+/// (`draft_config.LOADOUT_BUILD_MIN_DUEL_GAMES`) Parties de duel minimales pour qu'un onglet du duel
+/// entre dans le classement des sets (SPEC-60 §4.4).
+pub const LOADOUT_BUILD_MIN_DUEL_GAMES: i64 = 3;
+
+/// (`draft_config.LOADOUT_RUNE_PAGES`) Pages de runes proposées au choix dans la draft (SPEC-38).
+pub const LOADOUT_RUNE_PAGES: usize = 3;
