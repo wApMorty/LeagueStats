@@ -145,3 +145,22 @@ pub const TIER_THRESHOLDS: [(&str, f64); 4] = [("S", 75.0), ("A", 50.0), ("B", 2
 /// (`analysis_config.BACKTEST_QUEUE_IDS`) Files de la draft classée : `SoloQ` (420) et Flex (440).
 /// `winprob::draft` ne donne un a priori de draft qu'à ces files.
 pub const BACKTEST_QUEUE_IDS: &[i64] = &[420, 440];
+
+/// (`game_plan_config.LANE_INDEX_SHRINK_K`) Rétrécissement de la mesure des indices par poste
+/// (SPEC-58 §1) : effet = somme / (n + K).
+pub const LANE_INDEX_SHRINK_K: i64 = 30;
+
+/// (`game_plan_config.LANE_INDEX_MIN_GAIN`) Validé (@pj35, 2026-11-15) : gain de MSE hors
+/// échantillon minimal pour afficher un indice.
+pub const LANE_INDEX_MIN_GAIN: f64 = 0.01;
+
+/// (`game_plan_config.LANE_INDEX_MIN_FRAMES`) Image 6 requise pour compter les kills avant 6:00
+/// (7 images, de 0 à 6).
+pub const LANE_INDEX_MIN_FRAMES: usize = 7;
+
+/// (`game_plan_config.LANE_INDEX_LABELS`) Libellés affichés pour chaque indice, par clé de métrique.
+pub const LANE_INDEX_LABELS: [(&str, &str); 3] = [
+    ("cs_5", "CS à 5 min"),
+    ("kills_6", "Kills en lane avant 6 min"),
+    ("xp_3", "XP à 3 min"),
+];

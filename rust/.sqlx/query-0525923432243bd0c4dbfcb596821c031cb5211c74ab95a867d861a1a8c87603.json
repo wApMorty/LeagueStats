@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO crawl_games (game_id, queue_id, game_version, created_ms, duration_s, blue_win, depth, read_ms, raw_zst) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(game_id) DO UPDATE SET game_version = excluded.game_version, duration_s = excluded.duration_s, blue_win = excluded.blue_win, read_ms = excluded.read_ms, raw_zst = excluded.raw_zst, depth = MIN(depth, excluded.depth)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "0525923432243bd0c4dbfcb596821c031cb5211c74ab95a867d861a1a8c87603"
+}

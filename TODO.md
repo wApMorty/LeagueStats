@@ -159,7 +159,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 333 | Évaluation : maîtrise, `GameEvaluator`, stratégies, exposition, anticipation ; sondes `game_eval`, `mastery`, `strategy` | 5 | 332 | ✅ 515 cas (`game_eval` 200, `mastery` 21, `strategy` 228, `exposure` 66) |
 | 334 | Pools et ordre : blindabilité, ordre de pick, pools, trios, bans, recommandations, tier list, équipe, lane restante ; sondes | 5 | 333 | ✅ 223 cas (`blindability` 1, `pick_order` 21, `pool` 80, `bans` 34, `recommend` 87) |
 | 335 | `winprob` inférence : état, `WinModel`, forme, impact, draft, live, pending ; sondes `winprob_state`, `winprob_infer`, `form`, `impact` | 5 | 330, 331 | ✅ 135 cas (`winprob_state` 41, `winprob_infer` 12, `form` 64, `impact` 18) ; postes de `metrics` et rapport d'impact avancés ici |
-| 336 | Crawl : migrations `migrations_crawl`, `CrawlDb`, dépôt, fonctions pures de `crawl.py`, import à blanc ; `lane_indices` et sa sonde | 5 | 330, 335 | ⬜ |
+| 336 | Crawl : migrations `migrations_crawl`, `CrawlDb`, dépôt, fonctions pures de `crawl.py`, import à blanc ; `lane_indices` et sa sonde | 5 | 330, 335 | ✅ 69 cas `lane_indices` ; import à blanc de `crawl_parity.db` : 500 parties et 3 147 historiques lus = écrits, bruts zstd ×8,5 |
 | 337 | Entraînement : `fit`, `train`, `report`, binaire `ls-train` ; sonde `winprob_fit` | 3 | 335, 336 | ⬜ |
 | 338 | `ls-scrape::onetricks` (page, décodage `__NEXT_DATA__`) ; coaching : métriques, constats, objectifs ; sondes `coaching_metrics`, `coaching_findings` | 5 | 330, 331 | ⬜ |
 | 339 | Coaching : grille, progression, rapport, résultats, rang ; sondes `grid`, `progression`, `results` | 3 | 338 | ⬜ |

@@ -1,0 +1,22 @@
+{
+ "input": {
+  "champion": 516,
+  "indices": null,
+  "opponent": 950,
+  "part": "expected",
+  "role": "top"
+ },
+ "output": [
+  {
+   "label": "CS à 5 min",
+   "metric": "cs_5",
+   "n_me": 19,
+   "n_them": 3,
+   "value": -3.1694495980210267
+  }
+ ],
+ "probe": "lane_indices",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

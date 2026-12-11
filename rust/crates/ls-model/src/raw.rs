@@ -77,6 +77,9 @@ pub struct ParticipantFrame {
     pub jungle_minions_killed: i64,
     /// Or total gagné.
     pub total_gold: i64,
+    /// Expérience (0 si absente).
+    #[serde(default)]
+    pub xp: f64,
     /// Position sur la carte.
     #[serde(default)]
     pub position: Option<Position>,

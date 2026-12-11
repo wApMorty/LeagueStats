@@ -1,0 +1,126 @@
+{
+ "input": {
+  "game": {
+   "participants": [
+    {
+     "championId": 24,
+     "participantId": 1,
+     "spell1Id": 4,
+     "spell2Id": 14,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 1220
+     },
+     "teamId": 100
+    },
+    {
+     "championId": 203,
+     "participantId": 2,
+     "spell1Id": 11,
+     "spell2Id": 4,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 1209
+     },
+     "teamId": 100
+    },
+    {
+     "championId": 893,
+     "participantId": 3,
+     "spell1Id": 12,
+     "spell2Id": 4,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 1206
+     },
+     "teamId": 100
+    },
+    {
+     "championId": 112,
+     "participantId": 4,
+     "spell1Id": 12,
+     "spell2Id": 4,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 3020
+     },
+     "teamId": 100
+    },
+    {
+     "championId": 526,
+     "participantId": 5,
+     "spell1Id": 4,
+     "spell2Id": 14,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 1208
+     },
+     "teamId": 100
+    },
+    {
+     "championId": 157,
+     "participantId": 6,
+     "spell1Id": 4,
+     "spell2Id": 14,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 1220
+     },
+     "teamId": 200
+    },
+    {
+     "championId": 62,
+     "participantId": 7,
+     "spell1Id": 4,
+     "spell2Id": 11,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 1209
+     },
+     "teamId": 200
+    },
+    {
+     "championId": 800,
+     "participantId": 8,
+     "spell1Id": 12,
+     "spell2Id": 4,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 1206
+     },
+     "teamId": 200
+    },
+    {
+     "championId": 222,
+     "participantId": 9,
+     "spell1Id": 4,
+     "spell2Id": 21,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 3006
+     },
+     "teamId": 200
+    },
+    {
+     "championId": 12,
+     "participantId": 10,
+     "spell1Id": 14,
+     "spell2Id": 4,
+     "stats": {
+      "gameEndedInEarlySurrender": false,
+      "roleBoundItem": 1208
+     },
+     "teamId": 200
+    }
+   ]
+  },
+  "name": "no_timeline",
+  "part": "lane_rows_inline",
+  "timeline": null
+ },
+ "output": {},
+ "probe": "lane_indices",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

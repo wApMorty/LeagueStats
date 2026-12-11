@@ -1,0 +1,14 @@
+{
+ "input": {
+  "champion": 1,
+  "indices": {},
+  "opponent": 2,
+  "part": "expected",
+  "role": "top"
+ },
+ "output": [],
+ "probe": "lane_indices",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

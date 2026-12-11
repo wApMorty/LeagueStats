@@ -1,0 +1,29 @@
+{
+ "input": {
+  "champion": 800,
+  "indices": null,
+  "opponent": 136,
+  "part": "expected",
+  "role": "bottom"
+ },
+ "output": [
+  {
+   "label": "CS à 5 min",
+   "metric": "cs_5",
+   "n_me": 8,
+   "n_them": 2,
+   "value": 0.25164473684210525
+  },
+  {
+   "label": "Kills en lane avant 6 min",
+   "metric": "kills_6",
+   "n_me": 8,
+   "n_them": 2,
+   "value": -0.04769736842105263
+  }
+ ],
+ "probe": "lane_indices",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

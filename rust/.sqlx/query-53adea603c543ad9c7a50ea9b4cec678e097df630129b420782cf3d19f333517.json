@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT kills FROM crawl_histories WHERE puuid = 'p0001' AND game_id = 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "kills",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_histories",
+            "name": "kills"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "53adea603c543ad9c7a50ea9b4cec678e097df630129b420782cf3d19f333517"
+}

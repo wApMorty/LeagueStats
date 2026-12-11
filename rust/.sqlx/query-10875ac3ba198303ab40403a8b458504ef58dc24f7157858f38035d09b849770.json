@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO crawl_games (game_id, queue_id, game_version, created_ms, duration_s, blue_win, depth, read_ms, raw_zst) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 9
+    },
+    "nullable": []
+  },
+  "hash": "10875ac3ba198303ab40403a8b458504ef58dc24f7157858f38035d09b849770"
+}

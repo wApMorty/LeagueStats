@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT puuid, discovered_ms, visited_ms FROM crawl_players ORDER BY puuid",
+  "describe": {
+    "columns": [
+      {
+        "name": "puuid",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "crawl_players",
+            "name": "puuid"
+          }
+        }
+      },
+      {
+        "name": "discovered_ms",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_players",
+            "name": "discovered_ms"
+          }
+        }
+      },
+      {
+        "name": "visited_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_players",
+            "name": "visited_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "a15efa1f28ed576b0281b4c77643597b97a6e8c2face13d796e3e2ae5aa78be6"
+}

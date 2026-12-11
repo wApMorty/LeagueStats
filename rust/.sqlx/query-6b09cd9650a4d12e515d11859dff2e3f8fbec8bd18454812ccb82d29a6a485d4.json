@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT creation_ms FROM crawl_histories LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "creation_ms",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_histories",
+            "name": "creation_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6b09cd9650a4d12e515d11859dff2e3f8fbec8bd18454812ccb82d29a6a485d4"
+}

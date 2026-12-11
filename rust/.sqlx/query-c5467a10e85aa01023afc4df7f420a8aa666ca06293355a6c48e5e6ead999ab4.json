@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT depth, created_ms, read_ms, blue_win FROM crawl_games",
+  "describe": {
+    "columns": [
+      {
+        "name": "depth",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "depth"
+          }
+        }
+      },
+      {
+        "name": "created_ms",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "created_ms"
+          }
+        }
+      },
+      {
+        "name": "read_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "read_ms"
+          }
+        }
+      },
+      {
+        "name": "blue_win",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "blue_win"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "c5467a10e85aa01023afc4df7f420a8aa666ca06293355a6c48e5e6ead999ab4"
+}

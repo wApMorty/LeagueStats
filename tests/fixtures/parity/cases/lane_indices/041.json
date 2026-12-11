@@ -1,0 +1,22 @@
+{
+ "input": {
+  "champion": 64,
+  "indices": null,
+  "opponent": 86,
+  "part": "expected",
+  "role": "middle"
+ },
+ "output": [
+  {
+   "label": "CS à 5 min",
+   "metric": "cs_5",
+   "n_me": 1,
+   "n_them": 4,
+   "value": -0.08159392789373812
+  }
+ ],
+ "probe": "lane_indices",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

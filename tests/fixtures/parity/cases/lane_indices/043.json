@@ -1,0 +1,22 @@
+{
+ "input": {
+  "champion": 76,
+  "indices": null,
+  "opponent": 48,
+  "part": "expected",
+  "role": "jungle"
+ },
+ "output": [
+  {
+   "label": "XP à 3 min",
+   "metric": "xp_3",
+   "n_me": 6,
+   "n_them": 4,
+   "value": -11.200980392156863
+  }
+ ],
+ "probe": "lane_indices",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

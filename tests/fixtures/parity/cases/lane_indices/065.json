@@ -1,0 +1,61 @@
+{
+ "input": {
+  "champion": 1,
+  "indices": {
+   "effects": {
+    "top": {
+     "1": {
+      "cs_5": [
+       2.5,
+       10
+      ],
+      "kills_6": [
+       0.1,
+       10
+      ],
+      "xp_3": [
+       -3.0,
+       10
+      ]
+     },
+     "2": {
+      "cs_5": [
+       -1.0,
+       4
+      ],
+      "kills_6": [
+       0.25,
+       4
+      ],
+      "xp_3": [
+       1.5,
+       4
+      ]
+     },
+     "3": {}
+    }
+   },
+   "gain": {
+    "top": {
+     "cs_5": 0.9
+    }
+   }
+  },
+  "opponent": 2,
+  "part": "expected",
+  "role": "top"
+ },
+ "output": [
+  {
+   "label": "CS à 5 min",
+   "metric": "cs_5",
+   "n_me": 10,
+   "n_them": 4,
+   "value": 3.5
+  }
+ ],
+ "probe": "lane_indices",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

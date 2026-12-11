@@ -3,6 +3,7 @@
 //! Requêtes par les macros `sqlx::query!` vérifiées contre le cache hors ligne `rust/.sqlx/`
 //! (SPEC-62 §4.2).
 
+mod crawl;
 mod error;
 pub mod legacy;
 pub mod repo;
@@ -16,6 +17,7 @@ use ls_domain::config::{APP_NAME, DATA_DIR_ENV, DB_FILENAME};
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqlitePoolOptions};
 use sqlx::{Sqlite, Transaction};
 
+pub use crawl::CrawlDb;
 pub use error::DbError;
 
 /// Migrations embarquées (`crates/ls-db/migrations/`).

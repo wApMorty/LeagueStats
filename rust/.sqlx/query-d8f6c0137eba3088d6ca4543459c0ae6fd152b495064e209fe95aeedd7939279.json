@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT OR IGNORE INTO crawl_histories (puuid, game_id, creation_ms, queue_id, champion_id, win, kills, deaths, assists, cs, duration_s) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 11
+    },
+    "nullable": []
+  },
+  "hash": "d8f6c0137eba3088d6ca4543459c0ae6fd152b495064e209fe95aeedd7939279"
+}

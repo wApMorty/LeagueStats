@@ -76,6 +76,8 @@ jobs:
           DATABASE_URL: sqlite:${{ runner.temp }}/sqlx.db
         run: |
           sqlx database setup --source crates/ls-db/migrations
+          # Schéma du crawl (SPEC-64 §4.3) : même version 1, appliqué hors de `sqlx migrate`.
+          sqlite3 "${{ runner.temp }}/sqlx.db" < crates/ls-db/migrations_crawl/0001_crawl.sql
           cargo sqlx prepare --workspace --check -- --all-targets
 
   # =========================================================================

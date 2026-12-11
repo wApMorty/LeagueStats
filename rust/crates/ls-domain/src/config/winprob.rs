@@ -38,3 +38,10 @@ pub const WINPROB_BRIER_MAX: f64 = 0.20;
 
 /// (`WinProbConfig.WINPROB_GAP_MAX`) Écart de calibration maximal par décile d'un modèle accepté.
 pub const WINPROB_GAP_MAX: f64 = 0.05;
+
+/// (`WinProbConfig.CRAWL_DB_FILENAME`) Nom de la base du crawl dans le dossier de données.
+pub const CRAWL_DB_FILENAME: &str = "crawl.db";
+
+/// Parties lues d'un coup dans `crawl.db` (import et parcours) : une partie pèse des dizaines de Ko
+/// décompressée, le parcours ne garde qu'un lot en mémoire.
+pub const CRAWL_READ_BATCH: i64 = 200;

@@ -81,12 +81,20 @@ Sondes :
   « WEAK AGAINST » de `analyze` ne s'imprime jamais (bug Python figé, voir `trio_tactics.py`) :
   elle n'a pas de cas ici, le Rust la corrige et la teste dans `tests/pools.rs`.
 
+- `lane_indices` (tâche 336) : `analysis/lane_indices.py` sur `crawl_parity.db` (lecture seule).
+  `part: compute` (`games`, `gain`, `effects`, sans `computed_utc`), `lane_rows` (20 parties du crawl
+  tirées au sort, dont 2 sans ligne ; entrée `{game_id}`), `lane_rows_inline` (parties réduites aux
+  champs lus, remake, timeline courte, rôle ambigu, kills à la borne de 6:00 ; entrée `{game,
+  timeline}`), `expected` (30 couples tirés des effets calculés, plus cas limites ; entrée `{role,
+  champion, opponent, indices}`, `indices` nul : ceux de `compute`).
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
 """
 
 import contextlib
+import copy
 import io
 import json
 import math
@@ -104,6 +112,7 @@ from src.analysis import (
     champion_scores,
     exposure,
     game_eval,
+    lane_indices,
     mastery,
     pick_order,
     pool_generator,
@@ -125,12 +134,18 @@ from src.champion_name_normalization import (
     normalize_champion_name_for_onetricks,
     normalize_champion_name_for_url,
 )
-from src.coaching.metrics import participant_roles
-from src.config_constants import analysis_config, data_quality_config, scraping_config
+from src.coaching.metrics import ROLES, participant_roles
+from src.config_constants import (
+    analysis_config,
+    data_quality_config,
+    game_plan_config,
+    scraping_config,
+)
 from src.db import Database
 from src.data_quality import check_completeness
 from src.lane_discovery import select_lanes
 from src.parser import _one_per_opponent
+from src.winprob import crawl as wp_crawl
 from src.winprob import draft as wp_draft
 from src.winprob import form as wp_form
 from src.winprob import impact as wp_impact
@@ -141,6 +156,7 @@ from src.winprob import state as wp_state
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PARITY_DB = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "parity.db"
+CRAWL_PARITY_DB = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "crawl_parity.db"
 CASES_DIR = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "cases"
 TOLERANCE = {"float_abs": 1e-9}
 SUM_TOLERANCE = {"float_abs": 1e-6}
@@ -1941,6 +1957,212 @@ def _impact_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
         )
 
 
+LANE_SEED = 0
+LANE_ROWS_SAMPLE = 18
+LANE_ROWS_EMPTY = 2
+LANE_EXPECTED_PAIRS = 30
+# Images gardées des parties réduites : au-delà de l'image 5 (CS) rien n'est lu, 7 images suffisent
+# pour franchir `LANE_INDEX_MIN_FRAMES`.
+LANE_INLINE_FRAMES = 8
+# Champs de `participantFrames` gardés : ceux que lit `lane_rows`, plus ceux que le décodeur Rust exige.
+LANE_FRAME_FIELDS = ("level", "minionsKilled", "jungleMinionsKilled", "totalGold", "xp")
+
+
+def _crawl_games() -> dict[int, dict[str, Any]]:
+    """Les parties lues de `crawl_parity.db` (`{game, timeline}` décodés), par `game_id`."""
+    conn = sqlite3.connect(f"file:{CRAWL_PARITY_DB.resolve().as_posix()}?mode=ro", uri=True)
+    try:
+        return {
+            game_id: wp_crawl.unpack(raw)
+            for game_id, raw in conn.execute(
+                "SELECT game_id, raw FROM crawl_games WHERE length(raw) > 0 ORDER BY game_id"
+            )
+        }
+    finally:
+        conn.close()
+
+
+def _lane_rows_json(game: dict[str, Any], timeline: dict[str, Any] | None) -> dict[str, Any]:
+    """`lane_rows` en `{poste: [bleu, rouge, {métrique: écart}]}`."""
+    return {
+        lane: [blue, red, diffs]
+        for lane, (blue, red, diffs) in lane_indices.lane_rows(game, timeline).items()
+    }
+
+
+def _reduced_game(data: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Partie du crawl réduite aux champs lus par `lane_rows` et aux premières images."""
+    game = {
+        "participants": [
+            {
+                "participantId": p["participantId"],
+                "teamId": p["teamId"],
+                "championId": p["championId"],
+                "spell1Id": p.get("spell1Id"),
+                "spell2Id": p.get("spell2Id"),
+                "stats": {
+                    "roleBoundItem": p["stats"].get("roleBoundItem"),
+                    "gameEndedInEarlySurrender": p["stats"].get("gameEndedInEarlySurrender", False),
+                },
+            }
+            for p in data["game"]["participants"]
+        ]
+    }
+    timeline = {
+        "frames": [
+            {
+                "timestamp": frame["timestamp"],
+                "participantFrames": {
+                    pid: {key: f[key] for key in LANE_FRAME_FIELDS}
+                    for pid, f in frame["participantFrames"].items()
+                },
+                "events": [
+                    {
+                        "type": e["type"],
+                        "timestamp": e["timestamp"],
+                        "killerId": e.get("killerId"),
+                        "victimId": e.get("victimId"),
+                    }
+                    for e in frame.get("events") or []
+                    if e.get("type") == "CHAMPION_KILL"
+                ],
+            }
+            for frame in data["timeline"]["frames"][:LANE_INLINE_FRAMES]
+        ]
+    }
+    return game, timeline
+
+
+def _lane_inline_cases(data: dict[str, Any]) -> list[tuple[str, dict[str, Any], dict[str, Any]]]:
+    """Variantes d'une partie réduite : `(nom, game, timeline)`."""
+    base_game, base_timeline = _reduced_game(data)
+    roles = participant_roles(data["game"])
+    top = {
+        p["teamId"]: p["participantId"]
+        for p in base_game["participants"]
+        if roles.get(p["participantId"]) == "top"
+    }
+    blue_top, red_top = top[100], top[200]
+    cases = [("base", base_game, base_timeline)]
+
+    remake = copy.deepcopy(base_game)
+    remake["participants"][3]["stats"]["gameEndedInEarlySurrender"] = True
+    cases.append(("remake", remake, base_timeline))
+
+    short = copy.deepcopy(base_timeline)
+    short["frames"] = short["frames"][: game_plan_config.LANE_INDEX_MIN_FRAMES - 1]
+    cases.append(("short_timeline", base_game, short))
+    cases.append(("no_timeline", base_game, None))
+
+    # Deux alliés revendiquent le même objet de quête : leurs postes deviennent ambigus.
+    ambiguous = copy.deepcopy(base_game)
+    blue = [p for p in ambiguous["participants"] if p["teamId"] == 100]
+    blue[0]["stats"]["roleBoundItem"] = blue[1]["stats"]["roleBoundItem"]
+    cases.append(("ambiguous_role", ambiguous, base_timeline))
+
+    # Kills de lane à la borne de 6:00 : 359 999 ms compte, 360 000 ms non ; un kill rouge ; un kill
+    # entre d'autres joueurs.
+    kills = copy.deepcopy(base_timeline)
+    others = [
+        p["participantId"]
+        for p in base_game["participants"]
+        if p["participantId"] not in (blue_top, red_top)
+    ]
+    kills["frames"][5]["events"] += [
+        {"type": "CHAMPION_KILL", "timestamp": 359_999, "killerId": blue_top, "victimId": red_top},
+        {"type": "CHAMPION_KILL", "timestamp": 360_000, "killerId": blue_top, "victimId": red_top},
+        {"type": "CHAMPION_KILL", "timestamp": 300_000, "killerId": red_top, "victimId": blue_top},
+        {"type": "CHAMPION_KILL", "timestamp": 300_000, "killerId": red_top, "victimId": blue_top},
+        {
+            "type": "CHAMPION_KILL",
+            "timestamp": 100_000,
+            "killerId": others[0],
+            "victimId": others[1],
+        },
+        {"type": "OTHER", "timestamp": 100_000, "killerId": blue_top, "victimId": red_top},
+    ]
+    cases.append(("lane_kills", base_game, kills))
+
+    # Un joueur absent de l'image 5 compte pour zéro sbire.
+    missing = copy.deepcopy(base_timeline)
+    del missing["frames"][5]["participantFrames"][str(red_top)]
+    cases.append(("missing_player_frame", base_game, missing))
+    return cases
+
+
+def _lane_expected_cases(
+    computed: dict[str, Any], rng: random.Random
+) -> Iterable[tuple[dict[str, Any], Any]]:
+    """Cas de `expected` : couples tirés des effets calculés, puis cas limites."""
+    for _ in range(LANE_EXPECTED_PAIRS):
+        role = rng.choice(ROLES)
+        champions = sorted(computed["effects"][role], key=int)
+        champion, opponent = (int(c) for c in rng.sample(champions, 2))
+        yield {
+            "part": "expected",
+            "role": role,
+            "champion": champion,
+            "opponent": opponent,
+            "indices": None,
+        }, lane_indices.expected(computed, role, champion, opponent)
+    role = "top"
+    champions = sorted(computed["effects"][role], key=int)
+    known, other = int(champions[0]), int(champions[1])
+    edges = [
+        (role, known, 999_999, None),  # adversaire absent
+        (role, 999_999, other, None),  # champion absent
+        (role, 999_999, 999_998, None),  # aucun des deux
+        (role, known, other, {}),  # indices vides
+        ("support", known, other, {"effects": {"top": {}}, "gain": {}}),  # poste absent
+    ]
+    pair = {
+        "1": {"cs_5": [2.5, 10], "kills_6": [0.1, 10], "xp_3": [-3.0, 10]},
+        "2": {"cs_5": [-1.0, 4], "kills_6": [0.25, 4], "xp_3": [1.5, 4]},
+        "3": {},
+    }
+    for gains in (
+        {"cs_5": 0.01, "kills_6": 0.0099, "xp_3": 0.5},  # seuil atteint, juste sous, au-dessus
+        {"cs_5": 0.0, "kills_6": 0.0, "xp_3": 0.0},  # tous sous le seuil
+        {"cs_5": 0.9},  # gains manquants : 0
+        {"cs_5": -0.5, "kills_6": 0.02, "xp_3": 1.0},  # gain négatif
+    ):
+        edges.append(("top", 1, 2, {"effects": {"top": pair}, "gain": {"top": gains}}))
+    edges.append(("top", 1, 3, {"effects": {"top": pair}, "gain": {"top": {"cs_5": 0.9}}}))
+    edges.append(("top", 1, 2, {"effects": {"top": pair}}))  # pas de gains
+    for role, champion, opponent, indices in edges:
+        used = computed if indices is None else indices
+        yield {
+            "part": "expected",
+            "role": role,
+            "champion": champion,
+            "opponent": opponent,
+            "indices": indices,
+        }, lane_indices.expected(used, role, champion, opponent)
+
+
+def _lane_indices_probe(_conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `lane_indices` : `compute`, `lane_rows` (parties du crawl et variantes réduites) et
+    `expected` sur `crawl_parity.db` (SPEC-64 §4.6)."""
+    computed = lane_indices.compute(CRAWL_PARITY_DB)
+    computed.pop("computed_utc")
+    yield {"part": "compute"}, computed
+    games = _crawl_games()
+    rng = random.Random(LANE_SEED)
+    filled = [i for i, g in games.items() if lane_indices.lane_rows(g["game"], g["timeline"])]
+    empty = [i for i in games if i not in set(filled)]
+    chosen = sorted(rng.sample(filled, LANE_ROWS_SAMPLE) + rng.sample(empty, LANE_ROWS_EMPTY))
+    for game_id in chosen:
+        data = games[game_id]
+        yield {"part": "lane_rows", "game_id": game_id}, _lane_rows_json(
+            data["game"], data["timeline"]
+        )
+    for name, game, timeline in _lane_inline_cases(games[filled[0]]):
+        yield {"part": "lane_rows_inline", "name": name, "game": game, "timeline": timeline}, (
+            _lane_rows_json(game, timeline)
+        )
+    yield from _lane_expected_cases(computed, rng)
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -1966,6 +2188,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "winprob_infer": _winprob_infer_probe,
     "form": _form_probe,
     "impact": _impact_probe,
+    "lane_indices": _lane_indices_probe,
 }
 
 

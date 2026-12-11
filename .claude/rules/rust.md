@@ -16,9 +16,11 @@ Workspace `rust/` de la migration ([ADR-005](../../docs/adr/ADR-005-migration-ru
   ```bash
   export DATABASE_URL=sqlite:$TEMP/sqlx-lsc.db   # base jetable, jamais data/
   sqlx database reset -y --source crates/ls-db/migrations
+  sqlite3 "$TEMP/sqlx-lsc.db" < crates/ls-db/migrations_crawl/0001_crawl.sql   # base du crawl, mêmes tables dans la base jetable
   cargo sqlx prepare --workspace -- --all-targets
   ```
-  La CI (`rust.yml`, job `lint`) rejoue `cargo sqlx prepare --workspace --check -- --all-targets`.
+  La base jetable reçoit aussi `migrations_crawl` (préfixe `crawl_`, sans collision de tables), mais par `sqlite3` : `sqlx migrate run` refuse le second jeu, dont la version 1 recouvre `0001_reference`.
+  La CI (`rust.yml`, job `lint`) rejoue `cargo sqlx prepare --workspace --check -- --all-targets` sur la même base.
 - Couches : `cargo xtask layers` fait foi ; `ls-domain` ne dépend d'aucun crate interne, `ls-parity` seulement en dev-dependency.
 - Tests hermétiques : `tempfile`, jamais `data/` ni `logs/`, ni vrai client League of Legends.
 - Parité : un comportement porté du Python a sa sonde dans `scripts/parity/dump.py` et ses cas dans `tests/fixtures/parity/cases/<sonde>/` ; un écart est un bug Rust, ou un bug Python documenté et corrigé côté Rust seulement.

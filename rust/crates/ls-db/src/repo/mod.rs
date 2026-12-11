@@ -3,6 +3,7 @@
 
 pub mod artifacts;
 pub mod coaching;
+pub mod crawl;
 pub mod derived;
 pub mod games;
 pub mod plans;

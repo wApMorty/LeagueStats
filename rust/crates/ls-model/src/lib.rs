@@ -10,6 +10,7 @@ pub mod coaching;
 mod error;
 pub mod exposure;
 pub mod game_eval;
+pub mod lane_indices;
 pub mod lane_restante;
 pub mod lookahead;
 pub mod mastery;

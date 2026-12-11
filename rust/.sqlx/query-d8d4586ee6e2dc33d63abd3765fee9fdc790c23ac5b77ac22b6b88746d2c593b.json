@@ -1,0 +1,33 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT game_id, length(raw_zst) AS \"len: i64\" FROM crawl_games ORDER BY game_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "game_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "game_id"
+          }
+        }
+      },
+      {
+        "name": "len: i64",
+        "ordinal": 1,
+        "type_info": "Null",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "d8d4586ee6e2dc33d63abd3765fee9fdc790c23ac5b77ac22b6b88746d2c593b"
+}

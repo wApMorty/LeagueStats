@@ -1399,6 +1399,7 @@ name = "ls-db"
 version = "0.1.0"
 dependencies = [
  "directories",
+ "flate2",
  "jiff",
  "ls-domain",
  "ls-parity",

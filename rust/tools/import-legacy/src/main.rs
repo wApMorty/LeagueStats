@@ -1,22 +1,24 @@
-//! Import de la base Python (`db.db`) et de ses JSON personnels vers la base Rust (SPEC-62 §4.5).
+//! Import de la base Python (`db.db`) et de ses JSON personnels vers la base Rust (SPEC-62 §4.5),
+//! et de `crawl.db` vers la base du crawl (SPEC-64 §4.3).
 //!
-//! Sans `--reference` ni `--personal`, les deux périmètres sont importés. `--dry-run` importe
-//! dans un fichier temporaire, imprime le rapport, puis l'efface.
+//! Sans `--reference` ni `--personal`, les deux périmètres sont importés. `--crawl` importe
+//! `crawl.db` (seul, ou avec `--db`). `--dry-run` importe dans un fichier temporaire, imprime le
+//! rapport, puis l'efface.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, bail};
 use clap::Parser;
-use ls_db::Db;
-use ls_db::legacy::{LegacySource, Scope, import};
+use ls_db::legacy::{LegacySource, Scope, import, import_crawl};
+use ls_db::{CrawlDb, Db};
 
 /// Options de la ligne de commande.
 #[derive(Debug, Parser)]
 #[command(about = "Importe la base Python et ses JSON personnels dans la base Rust")]
 struct Args {
     /// Base Python `db.db`, ouverte en lecture seule.
-    #[arg(long)]
-    db: PathBuf,
+    #[arg(long, required_unless_present = "crawl")]
+    db: Option<PathBuf>,
     /// Dossier des JSON personnels (`champion_pools.json`, `user_prefs.json`, `calibration.json`).
     #[arg(long)]
     json_dir: Option<PathBuf>,
@@ -26,6 +28,12 @@ struct Args {
     /// Base de destination ; sans cette option, le dossier de données de l'OS.
     #[arg(long)]
     out: Option<PathBuf>,
+    /// `crawl.db` du Python, ouvert en lecture seule.
+    #[arg(long)]
+    crawl: Option<PathBuf>,
+    /// Base du crawl de destination ; sans cette option, `crawl.db` du dossier de données de l'OS.
+    #[arg(long)]
+    crawl_out: Option<PathBuf>,
     /// Importe dans un fichier temporaire effacé ensuite.
     #[arg(long)]
     dry_run: bool,
@@ -40,6 +48,42 @@ struct Args {
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     let args = Args::parse();
+    // Le dossier temporaire reste en vie jusqu'à la fin de l'import et est effacé ensuite.
+    let scratch = if args.dry_run {
+        Some(tempfile::tempdir().context("dossier temporaire du --dry-run")?)
+    } else {
+        None
+    };
+    let scratch_path = |name: &str| scratch.as_ref().map(|dir| dir.path().join(name));
+
+    if let Some(db) = &args.db {
+        let out = match scratch_path("dry-run.db") {
+            Some(path) => path,
+            None => match &args.out {
+                Some(path) => path.clone(),
+                None => ls_db::default_path().context("dossier de données de l'OS")?,
+            },
+        };
+        import_main(&args, db, &out).await?;
+    }
+    if let Some(crawl) = &args.crawl {
+        let out = match scratch_path("dry-run-crawl.db") {
+            Some(path) => path,
+            None => match &args.crawl_out {
+                Some(path) => path.clone(),
+                None => CrawlDb::default_path().context("dossier de données de l'OS")?,
+            },
+        };
+        import_crawl_file(crawl, &out, args.dry_run).await?;
+    }
+    if let Some(dir) = scratch {
+        dir.close().context("effacement du dossier temporaire")?;
+    }
+    Ok(())
+}
+
+/// Importe `db.db` (et ses JSON) dans la base Rust `out`.
+async fn import_main(args: &Args, db: &Path, out: &Path) -> anyhow::Result<()> {
     let scope = if args.reference || args.personal {
         Scope {
             reference: args.reference,
@@ -52,49 +96,56 @@ async fn main() -> anyhow::Result<()> {
         }
     };
     let src = LegacySource {
-        db: args.db,
-        json_dir: args.json_dir,
-        model: args.model,
+        db: db.to_path_buf(),
+        json_dir: args.json_dir.clone(),
+        model: args.model.clone(),
     };
-
-    // Le dossier temporaire reste en vie jusqu'à la fin de l'import et est effacé ensuite.
-    let scratch = if args.dry_run {
-        Some(tempfile::tempdir().context("dossier temporaire du --dry-run")?)
-    } else {
-        None
-    };
-    let out = match &scratch {
-        Some(dir) => dir.path().join("dry-run.db"),
-        None => match args.out {
-            Some(path) => path,
-            None => ls_db::default_path().context("dossier de données de l'OS")?,
-        },
-    };
-
-    let db = Db::open(&out)
+    let dst = Db::open(out)
         .await
         .with_context(|| format!("ouverture de {}", out.display()))?;
-    let result = import(&src, &db, scope).await;
+    let result = import(&src, &dst, scope).await;
     // Le pool ferme ses connexions : le fichier peut alors être effacé (Windows).
-    db.pool().close().await;
-    if let Some(dir) = scratch {
-        dir.close().context("effacement du dossier temporaire")?;
-    }
-
+    dst.pool().close().await;
     match result {
         Ok(report) => {
             print!("{report}");
             println!();
-            if args.dry_run {
-                println!("[OK] import à blanc terminé, fichier effacé");
-            } else {
-                println!("[OK] import terminé : {}", out.display());
-            }
+            done(args.dry_run, out);
             Ok(())
         }
         Err(err) => {
             eprintln!("[ERREUR] {err}");
             bail!("import interrompu, rien n'a été écrit");
         }
+    }
+}
+
+/// Importe `crawl.db` du Python dans la base du crawl `out`.
+async fn import_crawl_file(crawl: &Path, out: &Path, dry_run: bool) -> anyhow::Result<()> {
+    let dst = CrawlDb::open(out)
+        .await
+        .with_context(|| format!("ouverture de {}", out.display()))?;
+    let result = import_crawl(crawl, &dst).await;
+    dst.pool().close().await;
+    match result {
+        Ok(report) => {
+            println!("[INFO] crawl.db : {}", crawl.display());
+            print!("{report}");
+            println!();
+            done(dry_run, out);
+            Ok(())
+        }
+        Err(err) => {
+            eprintln!("[ERREUR] {err}");
+            bail!("import du crawl interrompu, rien n'a été écrit");
+        }
+    }
+}
+
+fn done(dry_run: bool, out: &Path) {
+    if dry_run {
+        println!("[OK] import à blanc terminé, fichier effacé");
+    } else {
+        println!("[OK] import terminé : {}", out.display());
     }
 }
