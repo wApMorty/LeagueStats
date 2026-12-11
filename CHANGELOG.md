@@ -4,6 +4,12 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+## [9.2.0] - 2026-12-12
+
+Migration Rust, phase 4 (SPEC-65, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : le moteur de draft (recommandations, bans et leur cache par pool, analyse finale, conseils, choix de build OneTricks) tourne en Rust, à parité avec le Python sur 697 drafts déroulées pick par pick ; une recommandation prend 0,28 ms au p90 contre 14,1 ms (`docs/migration/BASELINE.md`). L'application Python est inchangée.
+
+Aucune action requise : ni migration Alembic, ni scrape.
+
 ## [9.1.0] - 2026-12-11
 
 Migration Rust, phase 3 (SPEC-64, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : le modèle (analyse de draft, win chance, coaching) tourne en Rust, à parité avec le Python. L'application Python est inchangée.
