@@ -62,6 +62,7 @@ Lus par les skills partagés `/spec`, `/implement`, `/release` et leurs agents.
 - **Fichier de constantes** : `src/config_constants.py`.
 - **Fichiers souvent partagés** (jamais dans la même vague) : `src/config_constants.py`, `tests/conftest.py`, les modules partagés de `src/`.
 - **Tâches réservées au modèle principal** : boucle de draft du Live Coach, migration Alembic.
+- **Modèle de task-implementer** : `sonnet` (Sonnet 5.5) pour toute tâche qui touche `rust/` ; Haiku 5.5 (défaut de l'agent) sinon.
 - **Fichiers protégés** : aucun.
 - **Checks de fin de lot** : `python -m black --check src/ tests/ scripts/`, puis `python -m pylint src/ --fail-under=8.0`.
 - **Version** : `src/__init__.py` et `README.md`.
@@ -73,7 +74,7 @@ Lus par les skills partagés `/spec`, `/implement`, `/release` et leurs agents.
 - Continue jusqu'à ce que tout ce qui est demandé soit fait ; ne t'arrête que si tu es bloqué ou avant une action risquée.
 - Quand le travail demandé est fait et vérifié, arrête-toi et rapporte. N'ajoute ni fonctionnalité, ni test, ni doc, ni refactor non demandés ; propose-les à la fin.
 - Avant de dire « terminé » sur du code exécutable, lance un vrai check qui exerce le changement (pytest ciblé puis suite complète). Un `py_compile` seul ne compte pas.
-- Pas de revue par sous-agents sauf demande ; seuls `/implement` (agents `task-implementer` en Haiku 5.5, relu avant chaque commit, puis `spec-verifier`) et `/release` (agent `test-runner`) en lancent d'office. `/code-review` à la demande de @pj35.
+- Pas de revue par sous-agents sauf demande ; seuls `/implement` (agents `task-implementer` en Haiku 5.5, Sonnet 5.5 pour Rust, relu avant chaque commit, puis `spec-verifier`) et `/release` (agent `test-runner`) en lancent d'office. `/code-review` à la demande de @pj35.
 - Fin de tâche : 3 à 6 lignes (fait, chiffre clé, question). Le détail va dans le CHANGELOG ou le commit.
 
 ## Où chercher
