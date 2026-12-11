@@ -1,0 +1,896 @@
+{
+ "input": {
+  "duel": null,
+  "fallback_lane": "jungle",
+  "fiche": {
+   "champion": 85,
+   "identity": "Assassin",
+   "inherited": [],
+   "mid_game": null,
+   "opponent": 0,
+   "power_spikes": null,
+   "prio_1": "moi",
+   "prio_2": null,
+   "prio_3": null,
+   "prio_note": null,
+   "role": "top",
+   "source": null,
+   "threats": null,
+   "wave_note": null,
+   "wave_plan": "freeze"
+  },
+  "indices": {},
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "kind": "analysis",
+  "lanes": {
+   "122": "jungle",
+   "127": "middle",
+   "131": "jungle",
+   "147": "support",
+   "202": "bottom",
+   "40": "support",
+   "799": "middle",
+   "81": "top",
+   "82": "top",
+   "85": "top"
+  },
+  "loadout": {
+   "champion_id": 1,
+   "state": "written"
+  },
+  "mastery_games": [
+   [
+    "Sona",
+    -12.626923626723578
+   ],
+   [
+    "Sona",
+    -22.581386867416228
+   ],
+   [
+    "Sona",
+    29.051472671629085
+   ],
+   [
+    "Sona",
+    10.833648268432455
+   ],
+   [
+    "Sona",
+    -24.615913035609005
+   ],
+   [
+    "Sona",
+    0.7414009958562389
+   ],
+   [
+    "Sona",
+    26.11010083523106
+   ],
+   [
+    "Sona",
+    25.29728144333538
+   ],
+   [
+    "Sona",
+    -25.119640954888148
+   ],
+   [
+    "Sona",
+    14.273968739074938
+   ],
+   [
+    "Sona",
+    2.368328876803126
+   ],
+   [
+    "Sona",
+    12.566804538555289
+   ],
+   [
+    "Sona",
+    -16.180497409658752
+   ],
+   [
+    "Xerath",
+    -22.734580175207324
+   ],
+   [
+    "Xerath",
+    15.098445813032782
+   ],
+   [
+    "Xerath",
+    -21.078735063630827
+   ],
+   [
+    "Xerath",
+    -7.50290685377534
+   ],
+   [
+    "Xerath",
+    8.128370713326525
+   ],
+   [
+    "Xerath",
+    13.27843460446455
+   ],
+   [
+    "Xerath",
+    -0.052994684855868
+   ],
+   [
+    "Nautilus",
+    -26.553793977190466
+   ],
+   [
+    "Nautilus",
+    0.33839304300583706
+   ],
+   [
+    "Nautilus",
+    19.860497146942784
+   ],
+   [
+    "Nautilus",
+    -10.770486371411618
+   ],
+   [
+    "Nautilus",
+    16.0415557045294
+   ],
+   [
+    "Nautilus",
+    14.792023532000634
+   ],
+   [
+    "Nautilus",
+    9.939346820816958
+   ],
+   [
+    "Nautilus",
+    16.960723162217363
+   ],
+   [
+    "Nautilus",
+    -23.37432629108724
+   ],
+   [
+    "Nautilus",
+    -27.57299391357741
+   ],
+   [
+    "Nautilus",
+    -22.872224313998142
+   ],
+   [
+    "Nautilus",
+    17.521645764104974
+   ],
+   [
+    "Velkoz",
+    2.7833985470112665
+   ],
+   [
+    "Velkoz",
+    -23.1593470247482
+   ],
+   [
+    "Velkoz",
+    -20.79158694070764
+   ],
+   [
+    "Velkoz",
+    15.749080257756567
+   ],
+   [
+    "Velkoz",
+    -26.898083851919477
+   ],
+   [
+    "Velkoz",
+    -27.716600280688453
+   ],
+   [
+    "Velkoz",
+    -11.305447911048137
+   ],
+   [
+    "Velkoz",
+    22.33649118444135
+   ],
+   [
+    "Velkoz",
+    -29.511203352280262
+   ],
+   [
+    "Velkoz",
+    6.915423297625786
+   ],
+   [
+    "Pantheon",
+    9.379491222146903
+   ],
+   [
+    "Pantheon",
+    -21.059017805938616
+   ],
+   [
+    "Pantheon",
+    -4.306827171779723
+   ],
+   [
+    "Pantheon",
+    26.56943328375211
+   ],
+   [
+    "Nami",
+    -26.399138847871118
+   ],
+   [
+    "Nami",
+    6.800121672933969
+   ],
+   [
+    "Nami",
+    -15.549761415338851
+   ],
+   [
+    "Nami",
+    -20.385894113760024
+   ],
+   [
+    "Taric",
+    -26.157453290179422
+   ],
+   [
+    "Taric",
+    -5.650648591071096
+   ],
+   [
+    "Taric",
+    -12.706909666702742
+   ],
+   [
+    "Taric",
+    26.430005559881693
+   ],
+   [
+    "Taric",
+    -1.5944793097625833
+   ],
+   [
+    "Milio",
+    10.086493360895297
+   ],
+   [
+    "Milio",
+    12.374368205541863
+   ],
+   [
+    "Milio",
+    28.735182974730847
+   ],
+   [
+    "Milio",
+    28.944643077751103
+   ],
+   [
+    "Milio",
+    -3.69736174024246
+   ],
+   [
+    "Milio",
+    -7.669959201439845
+   ],
+   [
+    "Milio",
+    -21.998398523540203
+   ],
+   [
+    "Milio",
+    -19.22331443598743
+   ],
+   [
+    "Milio",
+    -8.496085469421217
+   ],
+   [
+    "Milio",
+    -1.3000020204586704
+   ],
+   [
+    "Milio",
+    -26.624543034393145
+   ],
+   [
+    "Morgana",
+    27.821220871964563
+   ],
+   [
+    "Morgana",
+    -5.7208730199599
+   ],
+   [
+    "Morgana",
+    19.44681287705002
+   ],
+   [
+    "Morgana",
+    -26.58401255243141
+   ],
+   [
+    "Morgana",
+    9.459116823454195
+   ],
+   [
+    "Morgana",
+    -1.2190718191680716
+   ],
+   [
+    "Morgana",
+    -29.367569192681344
+   ],
+   [
+    "Morgana",
+    -20.74360434819708
+   ],
+   [
+    "Morgana",
+    28.870452760315366
+   ],
+   [
+    "Renata",
+    -29.53510625711973
+   ],
+   [
+    "Renata",
+    22.073514128257514
+   ],
+   [
+    "Renata",
+    3.749751422458729
+   ],
+   [
+    "Renata",
+    -26.05284974623336
+   ],
+   [
+    "Renata",
+    17.593606974400934
+   ],
+   [
+    "Renata",
+    24.644568118715156
+   ],
+   [
+    "Renata",
+    18.512569676229575
+   ],
+   [
+    "Renata",
+    7.212591330569147
+   ],
+   [
+    "Renata",
+    0.4070994577165443
+   ],
+   [
+    "Braum",
+    -20.48453727054723
+   ],
+   [
+    "Braum",
+    -11.333446058526604
+   ],
+   [
+    "Braum",
+    21.075741022931687
+   ],
+   [
+    "Braum",
+    13.70247308164597
+   ],
+   [
+    "Braum",
+    -13.131271494199062
+   ],
+   [
+    "Braum",
+    -18.21173667268953
+   ],
+   [
+    "Braum",
+    -12.22953307889885
+   ],
+   [
+    "Braum",
+    11.537686257005369
+   ],
+   [
+    "Braum",
+    -0.4112469767093039
+   ],
+   [
+    "Braum",
+    -14.71487537608958
+   ],
+   [
+    "Braum",
+    -4.701974736327653
+   ],
+   [
+    "Braum",
+    27.467911104979336
+   ],
+   [
+    "Braum",
+    -5.072889132313534
+   ],
+   [
+    "Zyra",
+    9.119741611194321
+   ],
+   [
+    "Zyra",
+    -29.61265839334845
+   ],
+   [
+    "Zyra",
+    -29.72589563472622
+   ],
+   [
+    "Zyra",
+    15.065416193737256
+   ],
+   [
+    "Zyra",
+    4.011859640262848
+   ],
+   [
+    "Seraphine",
+    -22.453267901217707
+   ],
+   [
+    "Seraphine",
+    7.060206397529257
+   ],
+   [
+    "Seraphine",
+    3.995834258348829
+   ],
+   [
+    "Thresh",
+    5.597688290443209
+   ],
+   [
+    "Thresh",
+    11.454855920858513
+   ],
+   [
+    "Thresh",
+    6.164130652043696
+   ],
+   [
+    "Thresh",
+    -7.494655591241834
+   ],
+   [
+    "Thresh",
+    -18.633193829728043
+   ],
+   [
+    "Thresh",
+    -11.162671996439958
+   ],
+   [
+    "Thresh",
+    2.8452327581896952
+   ],
+   [
+    "Thresh",
+    8.02205299134392
+   ],
+   [
+    "Thresh",
+    -17.300220795597113
+   ],
+   [
+    "Thresh",
+    28.68853854982607
+   ],
+   [
+    "Thresh",
+    13.430768348798694
+   ],
+   [
+    "Thresh",
+    18.790501460440936
+   ],
+   [
+    "Thresh",
+    24.209850378964845
+   ],
+   [
+    "Brand",
+    -7.561168874550663
+   ],
+   [
+    "Brand",
+    -22.075428536191758
+   ],
+   [
+    "Brand",
+    24.38084591028572
+   ],
+   [
+    "Brand",
+    -4.104745503638643
+   ],
+   [
+    "Brand",
+    -25.747825450671318
+   ],
+   [
+    "Brand",
+    -1.73334220733906
+   ],
+   [
+    "Brand",
+    -8.793655553226106
+   ],
+   [
+    "Brand",
+    15.99489093819956
+   ],
+   [
+    "Brand",
+    25.745361750887575
+   ],
+   [
+    "Brand",
+    8.70393597856782
+   ],
+   [
+    "Brand",
+    20.155316506892014
+   ],
+   [
+    "Brand",
+    -6.7435980344981665
+   ],
+   [
+    "Brand",
+    -6.928073983714324
+   ],
+   [
+    "Karma",
+    -14.816350828200491
+   ],
+   [
+    "Karma",
+    -18.10801378985458
+   ],
+   [
+    "Karma",
+    -15.934309715426556
+   ]
+  ],
+  "part": "draft",
+  "session": {
+   "actions": [
+    [
+     {
+      "actorCellId": 0,
+      "championId": 131,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 5,
+      "championId": 82,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 6,
+      "championId": 81,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 1,
+      "championId": 202,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 2,
+      "championId": 799,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 7,
+      "championId": 122,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 8,
+      "championId": 40,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 3,
+      "championId": 147,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 4,
+      "championId": 85,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 9,
+      "championId": 127,
+      "completed": true,
+      "type": "pick"
+     }
+    ]
+   ],
+   "localPlayerCellId": 4,
+   "myTeam": [
+    {
+     "assignedPosition": "jungle",
+     "cellId": 0,
+     "championId": 131
+    },
+    {
+     "assignedPosition": "bottom",
+     "cellId": 1,
+     "championId": 202
+    },
+    {
+     "assignedPosition": "middle",
+     "cellId": 2,
+     "championId": 799
+    },
+    {
+     "assignedPosition": "utility",
+     "cellId": 3,
+     "championId": 147
+    },
+    {
+     "cellId": 4,
+     "championId": 85
+    }
+   ],
+   "theirTeam": [
+    {
+     "cellId": 5,
+     "championId": 82
+    },
+    {
+     "cellId": 6,
+     "championId": 81
+    },
+    {
+     "cellId": 7,
+     "championId": 122
+    },
+    {
+     "cellId": 8,
+     "championId": 40
+    },
+    {
+     "cellId": 9,
+     "championId": 127
+    }
+   ],
+   "timer": {
+    "phase": "FINALIZATION"
+   }
+  }
+ },
+ "output": {
+  "analysis": {
+   "draft_diff": -17.50118181356246,
+   "draft_probability": 0.4124940909321877,
+   "evaluation": "Désavantage de draft majeur",
+   "lines": [
+    {
+     "ally": {
+      "matchup": -2.340320964558329,
+      "name": "Kennen",
+      "synergy": -1.0767121909246669,
+      "total": -3.413592456217213
+     },
+     "duel": null,
+     "enemy": null
+    },
+    {
+     "ally": {
+      "matchup": -0.9559938304232241,
+      "name": "Diana",
+      "synergy": -0.3331317894467778,
+      "total": -1.2889614206546662
+     },
+     "duel": -0.08055453271339497,
+     "enemy": {
+      "matchup": 0.4272013055749757,
+      "name": "Darius",
+      "synergy": -0.3234158499637929,
+      "total": 0.10379119168010265
+     }
+    },
+    {
+     "ally": {
+      "matchup": null,
+      "name": "Ambessa",
+      "synergy": 0.0,
+      "total": 0.0
+     },
+     "duel": -0.5679498544205241,
+     "enemy": {
+      "matchup": 1.5035798634366215,
+      "name": "Lissandra",
+      "synergy": 0.3186361659796022,
+      "total": 1.8218668905452207
+     }
+    },
+    {
+     "ally": {
+      "matchup": -0.37429250732817776,
+      "name": "Jhin",
+      "synergy": -0.5101086579122116,
+      "total": -0.8843336269661939
+     },
+     "duel": null,
+     "enemy": null
+    },
+    {
+     "ally": {
+      "matchup": -1.36054174486695,
+      "name": "Seraphine",
+      "synergy": -1.4362373475503232,
+      "total": -2.79459476910644
+     },
+     "duel": -0.5181923860111515,
+     "enemy": {
+      "matchup": 1.3072580795644329,
+      "name": "Janna",
+      "synergy": -0.3469539058755633,
+      "total": 0.9604784268725908
+     }
+    },
+    {
+     "ally": null,
+     "duel": null,
+     "enemy": {
+      "matchup": -1.6796106160715418,
+      "name": "Mordekaiser",
+      "synergy": 0.16811622745156463,
+      "total": -1.5116651280521587
+     }
+    },
+    {
+     "ally": null,
+     "duel": null,
+     "enemy": {
+      "matchup": null,
+      "name": "Ezreal",
+      "synergy": 0.0,
+      "total": 0.0
+     }
+    }
+   ],
+   "loadout": {
+    "champion_id": 1,
+    "state": "written"
+   },
+   "plan": {
+    "champion": 85,
+    "duel": null,
+    "indices": [],
+    "names": {
+     "85": "Kennen"
+    },
+    "opponent": null,
+    "plan": {
+     "champion": 85,
+     "identity": "Assassin",
+     "inherited": [],
+     "mid_game": null,
+     "opponent": 0,
+     "power_spikes": null,
+     "prio_1": "moi",
+     "prio_2": null,
+     "prio_3": null,
+     "prio_note": null,
+     "role": "top",
+     "source": null,
+     "threats": null,
+     "wave_note": null,
+     "wave_plan": "freeze"
+    },
+    "role": "top"
+   },
+   "reality": null,
+   "win_probability": 0.4124940909321877
+  },
+  "duel_cells": [
+   "?",
+   "=    -0.1",
+   "=    -0.6",
+   "?",
+   "=    -0.5",
+   "?",
+   "?"
+  ],
+  "evaluation_line": "Désavantage de draft majeur (-17.50% de retard)",
+  "face_offs": [
+   [
+    4,
+    null,
+    false
+   ],
+   [
+    0,
+    2,
+    true
+   ],
+   [
+    2,
+    4,
+    true
+   ],
+   [
+    1,
+    null,
+    false
+   ],
+   [
+    3,
+    3,
+    true
+   ],
+   [
+    null,
+    0,
+    false
+   ],
+   [
+    null,
+    1,
+    false
+   ]
+  ]
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    412,
+    "Thresh"
+   ],
+   [
+    104,
+    "Graves"
+   ],
+   [
+    90,
+    "Malzahar"
+   ],
+   [
+    145,
+    "Kaisa"
+   ],
+   [
+    24,
+    "Jax"
+   ],
+   [
+    18,
+    "Tristana"
+   ],
+   [
+    40,
+    "Janna"
+   ],
+   [
+    38,
+    "Kassadin"
+   ],
+   [
+    113,
+    "Sejuani"
+   ],
+   [
+    36,
+    "DrMundo"
+   ]
+  ],
+  "predicted": [
+   [
+    412,
+    "support"
+   ],
+   [
+    104,
+    "jungle"
+   ],
+   [
+    90,
+    "middle"
+   ],
+   [
+    145,
+    "bottom"
+   ],
+   [
+    24,
+    "top"
+   ],
+   [
+    18,
+    "support"
+   ],
+   [
+    40,
+    "bottom"
+   ],
+   [
+    38,
+    "jungle"
+   ],
+   [
+    113,
+    "top"
+   ],
+   [
+    36,
+    "middle"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Thresh",
+    "position": "UTILITY",
+    "raw": "Thresh",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Graves",
+    "position": "JUNGLE",
+    "raw": "Graves",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Zzz",
+    "position": "MIDDLE",
+    "raw": "Zzz",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Jax",
+    "position": "TOP",
+    "raw": "Jax",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Tristana",
+    "position": "UTILITY",
+    "raw": "Tristana",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Janna",
+    "position": "BOTTOM",
+    "raw": "Janna",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Kassadin",
+    "position": "JUNGLE",
+    "raw": "Kassadin",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Sejuani",
+    "position": "TOP",
+    "raw": "Sejuani",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "DrMundo",
+    "position": "MIDDLE",
+    "raw": "DrMundo",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    412,
+    104,
+    90,
+    145,
+    24
+   ]
+  },
+  "real": {
+   "113": "top",
+   "18": "support",
+   "36": "middle",
+   "38": "jungle",
+   "40": "bottom"
+  },
+  "resolved": {
+   "104": {
+    "champion": "Graves",
+    "position": "JUNGLE",
+    "raw": "Graves",
+    "team": "ORDER"
+   },
+   "113": {
+    "champion": "Sejuani",
+    "position": "TOP",
+    "raw": "Sejuani",
+    "team": "CHAOS"
+   },
+   "145": {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   "18": {
+    "champion": "Tristana",
+    "position": "UTILITY",
+    "raw": "Tristana",
+    "team": "CHAOS"
+   },
+   "24": {
+    "champion": "Jax",
+    "position": "TOP",
+    "raw": "Jax",
+    "team": "ORDER"
+   },
+   "36": {
+    "champion": "DrMundo",
+    "position": "MIDDLE",
+    "raw": "DrMundo",
+    "team": "CHAOS"
+   },
+   "38": {
+    "champion": "Kassadin",
+    "position": "JUNGLE",
+    "raw": "Kassadin",
+    "team": "CHAOS"
+   },
+   "40": {
+    "champion": "Janna",
+    "position": "BOTTOM",
+    "raw": "Janna",
+    "team": "CHAOS"
+   },
+   "412": {
+    "champion": "Thresh",
+    "position": "UTILITY",
+    "raw": "Thresh",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

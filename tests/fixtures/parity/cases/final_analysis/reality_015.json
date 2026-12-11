@@ -1,0 +1,237 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    60,
+    "Elise"
+   ],
+   [
+    901,
+    "Smolder"
+   ],
+   [
+    246,
+    "Qiyana"
+   ],
+   [
+    14,
+    "Sion"
+   ],
+   [
+    147,
+    "Seraphine"
+   ],
+   [
+    29,
+    "Twitch"
+   ],
+   [
+    32,
+    "Amumu"
+   ],
+   [
+    111,
+    "Nautilus"
+   ],
+   [
+    103,
+    "Ahri"
+   ],
+   [
+    82,
+    "Mordekaiser"
+   ]
+  ],
+  "predicted": [
+   [
+    60,
+    "jungle"
+   ],
+   [
+    901,
+    "bottom"
+   ],
+   [
+    246,
+    "middle"
+   ],
+   [
+    14,
+    "top"
+   ],
+   [
+    147,
+    "support"
+   ],
+   [
+    29,
+    "support"
+   ],
+   [
+    32,
+    "jungle"
+   ],
+   [
+    111,
+    "middle"
+   ],
+   [
+    103,
+    "top"
+   ],
+   [
+    82,
+    "bottom"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Elise",
+    "position": "JUNGLE",
+    "raw": "Elise",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Smolder",
+    "position": "BOTTOM",
+    "raw": "Smolder",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Qiyana",
+    "position": "MIDDLE",
+    "raw": "Qiyana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Sion",
+    "position": "TOP",
+    "raw": "Sion",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Seraphine",
+    "position": "UTILITY",
+    "raw": "Seraphine",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Twitch",
+    "position": "UTILITY",
+    "raw": "Twitch",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Amumu",
+    "position": "JUNGLE",
+    "raw": "Amumu",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Nautilus",
+    "position": "MIDDLE",
+    "raw": "Nautilus",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Ahri",
+    "position": "BOTTOM",
+    "raw": "Ahri",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Mordekaiser",
+    "position": "BOTTOM",
+    "raw": "Mordekaiser",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    29,
+    32,
+    111,
+    103,
+    82
+   ]
+  },
+  "real": {
+   "14": "top",
+   "147": "support",
+   "246": "middle",
+   "60": "jungle",
+   "901": "bottom"
+  },
+  "resolved": {
+   "103": {
+    "champion": "Ahri",
+    "position": "BOTTOM",
+    "raw": "Ahri",
+    "team": "CHAOS"
+   },
+   "111": {
+    "champion": "Nautilus",
+    "position": "MIDDLE",
+    "raw": "Nautilus",
+    "team": "CHAOS"
+   },
+   "14": {
+    "champion": "Sion",
+    "position": "TOP",
+    "raw": "Sion",
+    "team": "ORDER"
+   },
+   "147": {
+    "champion": "Seraphine",
+    "position": "UTILITY",
+    "raw": "Seraphine",
+    "team": "ORDER"
+   },
+   "246": {
+    "champion": "Qiyana",
+    "position": "MIDDLE",
+    "raw": "Qiyana",
+    "team": "ORDER"
+   },
+   "29": {
+    "champion": "Twitch",
+    "position": "UTILITY",
+    "raw": "Twitch",
+    "team": "CHAOS"
+   },
+   "32": {
+    "champion": "Amumu",
+    "position": "JUNGLE",
+    "raw": "Amumu",
+    "team": "CHAOS"
+   },
+   "60": {
+    "champion": "Elise",
+    "position": "JUNGLE",
+    "raw": "Elise",
+    "team": "ORDER"
+   },
+   "82": {
+    "champion": "Mordekaiser",
+    "position": "BOTTOM",
+    "raw": "Mordekaiser",
+    "team": "CHAOS"
+   },
+   "901": {
+    "champion": "Smolder",
+    "position": "BOTTOM",
+    "raw": "Smolder",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    35,
+    "Shaco"
+   ],
+   [
+    221,
+    "Zeri"
+   ],
+   [
+    12,
+    "Alistar"
+   ],
+   [
+    83,
+    "Yorick"
+   ],
+   [
+    61,
+    "Orianna"
+   ],
+   [
+    106,
+    "Volibear"
+   ],
+   [
+    26,
+    "Zilean"
+   ],
+   [
+    15,
+    "Sivir"
+   ],
+   [
+    85,
+    "Kennen"
+   ],
+   [
+    31,
+    "Chogath"
+   ]
+  ],
+  "predicted": [
+   [
+    35,
+    "jungle"
+   ],
+   [
+    221,
+    "bottom"
+   ],
+   [
+    12,
+    "support"
+   ],
+   [
+    83,
+    "top"
+   ],
+   [
+    61,
+    "middle"
+   ],
+   [
+    106,
+    "top"
+   ],
+   [
+    26,
+    "support"
+   ],
+   [
+    15,
+    "jungle"
+   ],
+   [
+    85,
+    "bottom"
+   ],
+   [
+    31,
+    "middle"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Shaco",
+    "position": "JUNGLE",
+    "raw": "Shaco",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Zeri",
+    "position": "BOTTOM",
+    "raw": "Zeri",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Alistar",
+    "position": "UTILITY",
+    "raw": "Alistar",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Orianna",
+    "position": "MIDDLE",
+    "raw": "Orianna",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Volibear",
+    "position": "TOP",
+    "raw": "Volibear",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zilean",
+    "position": "UTILITY",
+    "raw": "Zilean",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Sivir",
+    "position": "JUNGLE",
+    "raw": "Sivir",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Kennen",
+    "position": "BOTTOM",
+    "raw": "Kennen",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Chogath",
+    "position": "MIDDLE",
+    "raw": "Chogath",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [],
+   "unverified": []
+  },
+  "real": {
+   "106": "top",
+   "12": "support",
+   "15": "jungle",
+   "221": "bottom",
+   "26": "support",
+   "31": "middle",
+   "35": "jungle",
+   "61": "middle",
+   "83": "top",
+   "85": "bottom"
+  },
+  "resolved": {
+   "106": {
+    "champion": "Volibear",
+    "position": "TOP",
+    "raw": "Volibear",
+    "team": "CHAOS"
+   },
+   "12": {
+    "champion": "Alistar",
+    "position": "UTILITY",
+    "raw": "Alistar",
+    "team": "ORDER"
+   },
+   "15": {
+    "champion": "Sivir",
+    "position": "JUNGLE",
+    "raw": "Sivir",
+    "team": "CHAOS"
+   },
+   "221": {
+    "champion": "Zeri",
+    "position": "BOTTOM",
+    "raw": "Zeri",
+    "team": "ORDER"
+   },
+   "26": {
+    "champion": "Zilean",
+    "position": "UTILITY",
+    "raw": "Zilean",
+    "team": "CHAOS"
+   },
+   "31": {
+    "champion": "Chogath",
+    "position": "MIDDLE",
+    "raw": "Chogath",
+    "team": "CHAOS"
+   },
+   "35": {
+    "champion": "Shaco",
+    "position": "JUNGLE",
+    "raw": "Shaco",
+    "team": "ORDER"
+   },
+   "61": {
+    "champion": "Orianna",
+    "position": "MIDDLE",
+    "raw": "Orianna",
+    "team": "ORDER"
+   },
+   "83": {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   },
+   "85": {
+    "champion": "Kennen",
+    "position": "BOTTOM",
+    "raw": "Kennen",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    254,
+    "Vi"
+   ],
+   [
+    360,
+    "Samira"
+   ],
+   [
+    111,
+    "Nautilus"
+   ],
+   [
+    85,
+    "Kennen"
+   ],
+   [
+    805,
+    "Locke"
+   ],
+   [
+    429,
+    "Kalista"
+   ],
+   [
+    91,
+    "Talon"
+   ],
+   [
+    117,
+    "Lulu"
+   ],
+   [
+    69,
+    "Cassiopeia"
+   ],
+   [
+    777,
+    "Yone"
+   ]
+  ],
+  "predicted": [
+   [
+    254,
+    "jungle"
+   ],
+   [
+    360,
+    "bottom"
+   ],
+   [
+    111,
+    "support"
+   ],
+   [
+    85,
+    "top"
+   ],
+   [
+    805,
+    "middle"
+   ],
+   [
+    429,
+    "support"
+   ],
+   [
+    91,
+    "jungle"
+   ],
+   [
+    117,
+    "middle"
+   ],
+   [
+    69,
+    "bottom"
+   ],
+   [
+    777,
+    "top"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Vi",
+    "position": "JUNGLE",
+    "raw": "Vi",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Samira",
+    "position": "BOTTOM",
+    "raw": "Samira",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Nautilus",
+    "position": "UTILITY",
+    "raw": "Nautilus",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kennen",
+    "position": "TOP",
+    "raw": "Kennen",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Locke",
+    "position": "MIDDLE",
+    "raw": "Locke",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kalista",
+    "position": "UTILITY",
+    "raw": "Kalista",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Talon",
+    "position": "JUNGLE",
+    "raw": "Talon",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Talon",
+    "position": "MIDDLE",
+    "raw": "Talon",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Cassiopeia",
+    "position": "BOTTOM",
+    "raw": "Cassiopeia",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Yone",
+    "position": "TOP",
+    "raw": "Yone",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    429,
+    91,
+    117,
+    69,
+    777
+   ]
+  },
+  "real": {
+   "111": "support",
+   "254": "jungle",
+   "360": "bottom",
+   "805": "middle",
+   "85": "top"
+  },
+  "resolved": {
+   "111": {
+    "champion": "Nautilus",
+    "position": "UTILITY",
+    "raw": "Nautilus",
+    "team": "ORDER"
+   },
+   "254": {
+    "champion": "Vi",
+    "position": "JUNGLE",
+    "raw": "Vi",
+    "team": "ORDER"
+   },
+   "360": {
+    "champion": "Samira",
+    "position": "BOTTOM",
+    "raw": "Samira",
+    "team": "ORDER"
+   },
+   "429": {
+    "champion": "Kalista",
+    "position": "UTILITY",
+    "raw": "Kalista",
+    "team": "CHAOS"
+   },
+   "69": {
+    "champion": "Cassiopeia",
+    "position": "BOTTOM",
+    "raw": "Cassiopeia",
+    "team": "CHAOS"
+   },
+   "777": {
+    "champion": "Yone",
+    "position": "TOP",
+    "raw": "Yone",
+    "team": "CHAOS"
+   },
+   "805": {
+    "champion": "Locke",
+    "position": "MIDDLE",
+    "raw": "Locke",
+    "team": "ORDER"
+   },
+   "85": {
+    "champion": "Kennen",
+    "position": "TOP",
+    "raw": "Kennen",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

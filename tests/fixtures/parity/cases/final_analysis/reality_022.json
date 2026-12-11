@@ -1,0 +1,231 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    43,
+    "Karma"
+   ],
+   [
+    131,
+    "Diana"
+   ],
+   [
+    80,
+    "Pantheon"
+   ],
+   [
+    54,
+    "Malphite"
+   ],
+   [
+    81,
+    "Ezreal"
+   ],
+   [
+    133,
+    "Quinn"
+   ],
+   [
+    117,
+    "Lulu"
+   ],
+   [
+    105,
+    "Fizz"
+   ],
+   [
+    222,
+    "Jinx"
+   ],
+   [
+    223,
+    "TahmKench"
+   ]
+  ],
+  "predicted": [
+   [
+    43,
+    "support"
+   ],
+   [
+    131,
+    "jungle"
+   ],
+   [
+    80,
+    "middle"
+   ],
+   [
+    54,
+    "top"
+   ],
+   [
+    81,
+    "bottom"
+   ],
+   [
+    133,
+    "middle"
+   ],
+   [
+    117,
+    "jungle"
+   ],
+   [
+    105,
+    "bottom"
+   ],
+   [
+    222,
+    "top"
+   ],
+   [
+    223,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Karma",
+    "position": "UTILITY",
+    "raw": "Karma",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Diana",
+    "position": "JUNGLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Zzz",
+    "position": "MIDDLE",
+    "raw": "Zzz",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Malphite",
+    "position": "TOP",
+    "raw": "Malphite",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ezreal",
+    "position": "BOTTOM",
+    "raw": "Ezreal",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Quinn",
+    "position": "MIDDLE",
+    "raw": "Quinn",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Lulu",
+    "position": "JUNGLE",
+    "raw": "Lulu",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Fizz",
+    "position": "BOTTOM",
+    "raw": "Fizz",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Jinx",
+    "position": "TOP",
+    "raw": "Jinx",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "TahmKench",
+    "position": "UTILITY",
+    "raw": "TahmKench",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    43,
+    131,
+    80,
+    54,
+    81
+   ]
+  },
+  "real": {
+   "105": "bottom",
+   "117": "jungle",
+   "133": "middle",
+   "222": "top",
+   "223": "support"
+  },
+  "resolved": {
+   "105": {
+    "champion": "Fizz",
+    "position": "BOTTOM",
+    "raw": "Fizz",
+    "team": "CHAOS"
+   },
+   "117": {
+    "champion": "Lulu",
+    "position": "JUNGLE",
+    "raw": "Lulu",
+    "team": "CHAOS"
+   },
+   "131": {
+    "champion": "Diana",
+    "position": "JUNGLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   "133": {
+    "champion": "Quinn",
+    "position": "MIDDLE",
+    "raw": "Quinn",
+    "team": "CHAOS"
+   },
+   "222": {
+    "champion": "Jinx",
+    "position": "TOP",
+    "raw": "Jinx",
+    "team": "CHAOS"
+   },
+   "223": {
+    "champion": "TahmKench",
+    "position": "UTILITY",
+    "raw": "TahmKench",
+    "team": "CHAOS"
+   },
+   "43": {
+    "champion": "Karma",
+    "position": "UTILITY",
+    "raw": "Karma",
+    "team": "ORDER"
+   },
+   "54": {
+    "champion": "Malphite",
+    "position": "TOP",
+    "raw": "Malphite",
+    "team": "ORDER"
+   },
+   "81": {
+    "champion": "Ezreal",
+    "position": "BOTTOM",
+    "raw": "Ezreal",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

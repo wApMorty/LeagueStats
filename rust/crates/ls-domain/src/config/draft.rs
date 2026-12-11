@@ -33,3 +33,36 @@ pub const PRECALCULATED_BANS_LIMIT: usize = 15;
 /// (`draft_config.GRIMOIRE_BAN_ROWS`) Menaces lues pour annoter le grimoire : un gain par champion
 /// menaçant, au-delà des bans affichés.
 pub const GRIMOIRE_BAN_ROWS: usize = 250;
+
+/// (`draft_config.DUEL_ARROW_THRESHOLDS`) Paliers du duel direct, en points de winrate : un chevron
+/// par palier franchi (SPEC-14 §2.2).
+pub const DUEL_ARROW_THRESHOLDS: [f64; 3] = [1.0, 2.0, 3.0];
+
+/// (`draft_config.OUTCOME_MATCH_WINDOW_HOURS`) Fenêtre maximale, en heures, entre la fin de la draft
+/// et le début de la partie correspondante dans l'historique.
+pub const OUTCOME_MATCH_WINDOW_HOURS: f64 = 6.0;
+
+/// (`draft_config.OUTCOME_MIN_ALLY_OVERLAP`) Champions communs exigés (sur 5) entre une prédiction et
+/// une partie, des deux côtés.
+pub const OUTCOME_MIN_ALLY_OVERLAP: usize = 4;
+
+/// (`analysis_config.MODEL_VERSION`) Version du modèle journalisée avec chaque prédiction.
+pub const MODEL_VERSION: &str = "spec43-v1";
+
+/// (`analysis_config.AUTO_CALIBRATION_CHECK_INTERVAL`) Prédictions labellisées entre deux
+/// diagnostics automatiques de calibration, au-delà de `MIN_ROWS_FOR_CALIBRATION`.
+pub const AUTO_CALIBRATION_CHECK_INTERVAL: i64 = 20;
+
+/// (`analysis_config.CALIBRATION_APPLY_MIN_ROWS`) Parties minimales avant de proposer un réglage.
+pub const CALIBRATION_APPLY_MIN_ROWS: usize = 100;
+
+/// (`analysis_config.CALIBRATION_CI_CONFIDENCE`) Niveau de l'intervalle bootstrap du facteur
+/// d'échelle.
+pub const CALIBRATION_CI_CONFIDENCE: f64 = 0.90;
+
+/// (`analysis_config.CALIBRATION_CI_RESAMPLES`) Rééchantillons de l'intervalle bootstrap.
+pub const CALIBRATION_CI_RESAMPLES: usize = 200;
+
+/// (`calibration.scale_interval`, paramètre `seed`) Graine de l'intervalle : deux affichages du
+/// même diagnostic donnent le même intervalle.
+pub const CALIBRATION_CI_SEED: u64 = 0;

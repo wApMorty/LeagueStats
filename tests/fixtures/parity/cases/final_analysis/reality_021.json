@@ -1,0 +1,247 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    412,
+    "Thresh"
+   ],
+   [
+    246,
+    "Qiyana"
+   ],
+   [
+    1,
+    "Annie"
+   ],
+   [
+    39,
+    "Irelia"
+   ],
+   [
+    63,
+    "Brand"
+   ],
+   [
+    223,
+    "TahmKench"
+   ],
+   [
+    221,
+    "Zeri"
+   ],
+   [
+    266,
+    "Aatrox"
+   ],
+   [
+    8,
+    "Vladimir"
+   ],
+   [
+    350,
+    "Yuumi"
+   ]
+  ],
+  "predicted": [
+   [
+    412,
+    "support"
+   ],
+   [
+    246,
+    "jungle"
+   ],
+   [
+    1,
+    "middle"
+   ],
+   [
+    39,
+    "top"
+   ],
+   [
+    63,
+    "bottom"
+   ],
+   [
+    223,
+    "jungle"
+   ],
+   [
+    221,
+    "bottom"
+   ],
+   [
+    266,
+    "support"
+   ],
+   [
+    8,
+    "top"
+   ],
+   [
+    350,
+    "middle"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Thresh",
+    "position": "UTILITY",
+    "raw": "Thresh",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Qiyana",
+    "position": "JUNGLE",
+    "raw": "Qiyana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Annie",
+    "position": "MIDDLE",
+    "raw": "Annie",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Irelia",
+    "position": "TOP",
+    "raw": "Irelia",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Brand",
+    "position": "BOTTOM",
+    "raw": "Brand",
+    "team": "ORDER"
+   },
+   {
+    "champion": "TahmKench",
+    "position": "BOTTOM",
+    "raw": "TahmKench",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zeri",
+    "position": "JUNGLE",
+    "raw": "Zeri",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Aatrox",
+    "position": "UTILITY",
+    "raw": "Aatrox",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Vladimir",
+    "position": "TOP",
+    "raw": "Vladimir",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Yuumi",
+    "position": "MIDDLE",
+    "raw": "Yuumi",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [
+    {
+     "champion_id": 223,
+     "predicted": "jungle",
+     "real": "bottom"
+    },
+    {
+     "champion_id": 221,
+     "predicted": "bottom",
+     "real": "jungle"
+    }
+   ],
+   "unverified": []
+  },
+  "real": {
+   "1": "middle",
+   "221": "jungle",
+   "223": "bottom",
+   "246": "jungle",
+   "266": "support",
+   "350": "middle",
+   "39": "top",
+   "412": "support",
+   "63": "bottom",
+   "8": "top"
+  },
+  "resolved": {
+   "1": {
+    "champion": "Annie",
+    "position": "MIDDLE",
+    "raw": "Annie",
+    "team": "ORDER"
+   },
+   "221": {
+    "champion": "Zeri",
+    "position": "JUNGLE",
+    "raw": "Zeri",
+    "team": "CHAOS"
+   },
+   "223": {
+    "champion": "TahmKench",
+    "position": "BOTTOM",
+    "raw": "TahmKench",
+    "team": "CHAOS"
+   },
+   "246": {
+    "champion": "Qiyana",
+    "position": "JUNGLE",
+    "raw": "Qiyana",
+    "team": "ORDER"
+   },
+   "266": {
+    "champion": "Aatrox",
+    "position": "UTILITY",
+    "raw": "Aatrox",
+    "team": "CHAOS"
+   },
+   "350": {
+    "champion": "Yuumi",
+    "position": "MIDDLE",
+    "raw": "Yuumi",
+    "team": "CHAOS"
+   },
+   "39": {
+    "champion": "Irelia",
+    "position": "TOP",
+    "raw": "Irelia",
+    "team": "ORDER"
+   },
+   "412": {
+    "champion": "Thresh",
+    "position": "UTILITY",
+    "raw": "Thresh",
+    "team": "ORDER"
+   },
+   "63": {
+    "champion": "Brand",
+    "position": "BOTTOM",
+    "raw": "Brand",
+    "team": "ORDER"
+   },
+   "8": {
+    "champion": "Vladimir",
+    "position": "TOP",
+    "raw": "Vladimir",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

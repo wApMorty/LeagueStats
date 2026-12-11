@@ -1,0 +1,221 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    131,
+    "Diana"
+   ],
+   [
+    202,
+    ""
+   ],
+   [
+    799,
+    "Ambessa"
+   ],
+   [
+    147,
+    "Seraphine"
+   ],
+   [
+    85,
+    "Kennen"
+   ],
+   [
+    82,
+    "Mordekaiser"
+   ],
+   [
+    81,
+    "Kai'Sa"
+   ],
+   [
+    122,
+    "Darius"
+   ],
+   [
+    40,
+    "Janna"
+   ],
+   [
+    127,
+    "Lissandra"
+   ]
+  ],
+  "predicted": [
+   [
+    202,
+    "bottom"
+   ],
+   [
+    799,
+    "middle"
+   ],
+   [
+    147,
+    "support"
+   ],
+   [
+    82,
+    "top"
+   ],
+   [
+    81,
+    "bottom"
+   ],
+   [
+    122,
+    "middle"
+   ],
+   [
+    40,
+    "jungle"
+   ],
+   [
+    127,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Diana",
+    "position": "JUNGLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Jhin",
+    "position": "BOTTOM",
+    "raw": "Jhin",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ambessa",
+    "position": "MIDDLE",
+    "raw": "Ambessa",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Seraphine",
+    "position": "UTILITY",
+    "raw": "Seraphine",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kennen",
+    "position": "TOP",
+    "raw": "Kennen",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Mordekaiser",
+    "position": "TOP",
+    "raw": "Mordekaiser",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Kai'Sa",
+    "position": "BOTTOM",
+    "raw": "KaiSa",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Darius",
+    "position": "MIDDLE",
+    "raw": "Darius",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Janna",
+    "position": "JUNGLE",
+    "raw": "Janna",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Lissandra",
+    "position": "UTILITY",
+    "raw": "Lissandra",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    202,
+    799,
+    147
+   ]
+  },
+  "real": {
+   "122": "middle",
+   "127": "support",
+   "40": "jungle",
+   "81": "bottom",
+   "82": "top"
+  },
+  "resolved": {
+   "122": {
+    "champion": "Darius",
+    "position": "MIDDLE",
+    "raw": "Darius",
+    "team": "CHAOS"
+   },
+   "127": {
+    "champion": "Lissandra",
+    "position": "UTILITY",
+    "raw": "Lissandra",
+    "team": "CHAOS"
+   },
+   "131": {
+    "champion": "Diana",
+    "position": "JUNGLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   "147": {
+    "champion": "Seraphine",
+    "position": "UTILITY",
+    "raw": "Seraphine",
+    "team": "ORDER"
+   },
+   "40": {
+    "champion": "Janna",
+    "position": "JUNGLE",
+    "raw": "Janna",
+    "team": "CHAOS"
+   },
+   "799": {
+    "champion": "Ambessa",
+    "position": "MIDDLE",
+    "raw": "Ambessa",
+    "team": "ORDER"
+   },
+   "81": {
+    "champion": "Kai'Sa",
+    "position": "BOTTOM",
+    "raw": "KaiSa",
+    "team": "CHAOS"
+   },
+   "82": {
+    "champion": "Mordekaiser",
+    "position": "TOP",
+    "raw": "Mordekaiser",
+    "team": "CHAOS"
+   },
+   "85": {
+    "champion": "Kennen",
+    "position": "TOP",
+    "raw": "Kennen",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

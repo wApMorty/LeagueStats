@@ -1,0 +1,225 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    31,
+    "Chogath"
+   ],
+   [
+    25,
+    "Morgana"
+   ],
+   [
+    18,
+    "Tristana"
+   ],
+   [
+    161,
+    "Velkoz"
+   ],
+   [
+    83,
+    "Yorick"
+   ],
+   [
+    517,
+    "Sylas"
+   ],
+   [
+    142,
+    "Zoe"
+   ],
+   [
+    29,
+    "Twitch"
+   ],
+   [
+    14,
+    "Sion"
+   ],
+   [
+    777,
+    "Yone"
+   ]
+  ],
+  "predicted": [
+   [
+    31,
+    "jungle"
+   ],
+   [
+    25,
+    "support"
+   ],
+   [
+    18,
+    "bottom"
+   ],
+   [
+    161,
+    "middle"
+   ],
+   [
+    83,
+    "top"
+   ],
+   [
+    517,
+    "support"
+   ],
+   [
+    142,
+    "top"
+   ],
+   [
+    29,
+    "jungle"
+   ],
+   [
+    14,
+    "bottom"
+   ],
+   [
+    777,
+    "middle"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Chogath",
+    "position": "JUNGLE",
+    "raw": "Chogath",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Morgana",
+    "position": "UTILITY",
+    "raw": "Morgana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Tristana",
+    "position": "BOTTOM",
+    "raw": "Tristana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Velkoz",
+    "position": "MIDDLE",
+    "raw": "Velkoz",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Sylas",
+    "position": "UTILITY",
+    "raw": "Sylas",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zoe",
+    "position": "TOP",
+    "raw": "Zoe",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zoe",
+    "position": "JUNGLE",
+    "raw": "Zoe",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Sion",
+    "position": "BOTTOM",
+    "raw": "Sion",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Yone",
+    "position": "MIDDLE",
+    "raw": "Yone",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    517,
+    142,
+    29,
+    14,
+    777
+   ]
+  },
+  "real": {
+   "161": "middle",
+   "18": "bottom",
+   "25": "support",
+   "31": "jungle",
+   "83": "top"
+  },
+  "resolved": {
+   "14": {
+    "champion": "Sion",
+    "position": "BOTTOM",
+    "raw": "Sion",
+    "team": "CHAOS"
+   },
+   "161": {
+    "champion": "Velkoz",
+    "position": "MIDDLE",
+    "raw": "Velkoz",
+    "team": "ORDER"
+   },
+   "18": {
+    "champion": "Tristana",
+    "position": "BOTTOM",
+    "raw": "Tristana",
+    "team": "ORDER"
+   },
+   "25": {
+    "champion": "Morgana",
+    "position": "UTILITY",
+    "raw": "Morgana",
+    "team": "ORDER"
+   },
+   "31": {
+    "champion": "Chogath",
+    "position": "JUNGLE",
+    "raw": "Chogath",
+    "team": "ORDER"
+   },
+   "517": {
+    "champion": "Sylas",
+    "position": "UTILITY",
+    "raw": "Sylas",
+    "team": "CHAOS"
+   },
+   "777": {
+    "champion": "Yone",
+    "position": "MIDDLE",
+    "raw": "Yone",
+    "team": "CHAOS"
+   },
+   "83": {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    51,
+    "Caitlyn"
+   ],
+   [
+    12,
+    "Alistar"
+   ],
+   [
+    59,
+    "JarvanIV"
+   ],
+   [
+    84,
+    "Akali"
+   ],
+   [
+    17,
+    "Teemo"
+   ],
+   [
+    55,
+    "Katarina"
+   ],
+   [
+    233,
+    "Briar"
+   ],
+   [
+    96,
+    "KogMaw"
+   ],
+   [
+    98,
+    "Shen"
+   ],
+   [
+    78,
+    "Poppy"
+   ]
+  ],
+  "predicted": [
+   [
+    51,
+    "bottom"
+   ],
+   [
+    12,
+    "support"
+   ],
+   [
+    59,
+    "jungle"
+   ],
+   [
+    84,
+    "middle"
+   ],
+   [
+    17,
+    "top"
+   ],
+   [
+    55,
+    "middle"
+   ],
+   [
+    233,
+    "top"
+   ],
+   [
+    96,
+    "bottom"
+   ],
+   [
+    98,
+    "jungle"
+   ],
+   [
+    78,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Caitlyn",
+    "position": "BOTTOM",
+    "raw": "Caitlyn",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Alistar",
+    "position": "UTILITY",
+    "raw": "Alistar",
+    "team": "ORDER"
+   },
+   {
+    "champion": "JarvanIV",
+    "position": "JUNGLE",
+    "raw": "JarvanIV",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Akali",
+    "position": "MIDDLE",
+    "raw": "Akali",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Teemo",
+    "position": "TOP",
+    "raw": "Teemo",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Katarina",
+    "position": "MIDDLE",
+    "raw": "Katarina",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Briar",
+    "position": "TOP",
+    "raw": "Briar",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Shen",
+    "position": "JUNGLE",
+    "raw": "Shen",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Poppy",
+    "position": "UTILITY",
+    "raw": "Poppy",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    55,
+    233,
+    96,
+    98,
+    78
+   ]
+  },
+  "real": {
+   "12": "support",
+   "17": "top",
+   "51": "bottom",
+   "59": "jungle",
+   "84": "middle"
+  },
+  "resolved": {
+   "12": {
+    "champion": "Alistar",
+    "position": "UTILITY",
+    "raw": "Alistar",
+    "team": "ORDER"
+   },
+   "17": {
+    "champion": "Teemo",
+    "position": "TOP",
+    "raw": "Teemo",
+    "team": "ORDER"
+   },
+   "233": {
+    "champion": "Briar",
+    "position": "TOP",
+    "raw": "Briar",
+    "team": "CHAOS"
+   },
+   "51": {
+    "champion": "Caitlyn",
+    "position": "BOTTOM",
+    "raw": "Caitlyn",
+    "team": "ORDER"
+   },
+   "55": {
+    "champion": "Katarina",
+    "position": "MIDDLE",
+    "raw": "Katarina",
+    "team": "CHAOS"
+   },
+   "59": {
+    "champion": "JarvanIV",
+    "position": "JUNGLE",
+    "raw": "JarvanIV",
+    "team": "ORDER"
+   },
+   "78": {
+    "champion": "Poppy",
+    "position": "UTILITY",
+    "raw": "Poppy",
+    "team": "CHAOS"
+   },
+   "84": {
+    "champion": "Akali",
+    "position": "MIDDLE",
+    "raw": "Akali",
+    "team": "ORDER"
+   },
+   "98": {
+    "champion": "Shen",
+    "position": "JUNGLE",
+    "raw": "Shen",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

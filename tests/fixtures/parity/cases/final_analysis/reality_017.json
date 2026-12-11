@@ -1,0 +1,236 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    115,
+    "Ziggs"
+   ],
+   [
+    101,
+    "Xerath"
+   ],
+   [
+    89,
+    "Leona"
+   ],
+   [
+    254,
+    "Vi"
+   ],
+   [
+    83,
+    "Yorick"
+   ],
+   [
+    110,
+    "Varus"
+   ],
+   [
+    121,
+    "Khazix"
+   ],
+   [
+    112,
+    "Viktor"
+   ],
+   [
+    25,
+    "Morgana"
+   ],
+   [
+    14,
+    "Sion"
+   ]
+  ],
+  "predicted": [
+   [
+    115,
+    "bottom"
+   ],
+   [
+    101,
+    "middle"
+   ],
+   [
+    89,
+    "support"
+   ],
+   [
+    254,
+    "jungle"
+   ],
+   [
+    83,
+    "top"
+   ],
+   [
+    110,
+    "top"
+   ],
+   [
+    121,
+    "bottom"
+   ],
+   [
+    112,
+    "jungle"
+   ],
+   [
+    25,
+    "support"
+   ],
+   [
+    14,
+    "middle"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Ziggs",
+    "position": "BOTTOM",
+    "raw": "",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Xerath",
+    "position": "MIDDLE",
+    "raw": "Xerath",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Leona",
+    "position": "UTILITY",
+    "raw": "Leona",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Vi",
+    "position": "JUNGLE",
+    "raw": "Vi",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Varus",
+    "position": "TOP",
+    "raw": "Varus",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Khazix",
+    "position": "BOTTOM",
+    "raw": "Khazix",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Viktor",
+    "position": "JUNGLE",
+    "raw": "Viktor",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Morgana",
+    "position": "UTILITY",
+    "raw": "Morgana",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Sion",
+    "position": "MIDDLE",
+    "raw": "Sion",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [],
+   "unverified": []
+  },
+  "real": {
+   "101": "middle",
+   "110": "top",
+   "112": "jungle",
+   "115": "bottom",
+   "121": "bottom",
+   "14": "middle",
+   "25": "support",
+   "254": "jungle",
+   "83": "top",
+   "89": "support"
+  },
+  "resolved": {
+   "101": {
+    "champion": "Xerath",
+    "position": "MIDDLE",
+    "raw": "Xerath",
+    "team": "ORDER"
+   },
+   "110": {
+    "champion": "Varus",
+    "position": "TOP",
+    "raw": "Varus",
+    "team": "CHAOS"
+   },
+   "112": {
+    "champion": "Viktor",
+    "position": "JUNGLE",
+    "raw": "Viktor",
+    "team": "CHAOS"
+   },
+   "115": {
+    "champion": "Ziggs",
+    "position": "BOTTOM",
+    "raw": "",
+    "team": "ORDER"
+   },
+   "121": {
+    "champion": "Khazix",
+    "position": "BOTTOM",
+    "raw": "Khazix",
+    "team": "CHAOS"
+   },
+   "14": {
+    "champion": "Sion",
+    "position": "MIDDLE",
+    "raw": "Sion",
+    "team": "CHAOS"
+   },
+   "25": {
+    "champion": "Morgana",
+    "position": "UTILITY",
+    "raw": "Morgana",
+    "team": "CHAOS"
+   },
+   "254": {
+    "champion": "Vi",
+    "position": "JUNGLE",
+    "raw": "Vi",
+    "team": "ORDER"
+   },
+   "83": {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   },
+   "89": {
+    "champion": "Leona",
+    "position": "UTILITY",
+    "raw": "Leona",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

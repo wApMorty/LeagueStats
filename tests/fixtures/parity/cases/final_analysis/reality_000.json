@@ -1,0 +1,236 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    68,
+    "Rumble"
+   ],
+   [
+    131,
+    "Diana"
+   ],
+   [
+    157,
+    "Yasuo"
+   ],
+   [
+    526,
+    "Rell"
+   ],
+   [
+    24,
+    "Jax"
+   ],
+   [
+    164,
+    "Camille"
+   ],
+   [
+    432,
+    "Bard"
+   ],
+   [
+    234,
+    "Viego"
+   ],
+   [
+    51,
+    "Caitlyn"
+   ],
+   [
+    127,
+    "Lissandra"
+   ]
+  ],
+  "predicted": [
+   [
+    68,
+    "middle"
+   ],
+   [
+    131,
+    "jungle"
+   ],
+   [
+    157,
+    "bottom"
+   ],
+   [
+    526,
+    "support"
+   ],
+   [
+    24,
+    "top"
+   ],
+   [
+    164,
+    "support"
+   ],
+   [
+    432,
+    "top"
+   ],
+   [
+    234,
+    "jungle"
+   ],
+   [
+    51,
+    "middle"
+   ],
+   [
+    127,
+    "bottom"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Rumble",
+    "position": "MIDDLE",
+    "raw": "Rumble",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Diana",
+    "position": "JUNGLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Yasuo",
+    "position": "BOTTOM",
+    "raw": "Yasuo",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Rell",
+    "position": "UTILITY",
+    "raw": "Rell",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Jax",
+    "position": "TOP",
+    "raw": "Jax",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Camille",
+    "position": "UTILITY",
+    "raw": "Camille",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Bard",
+    "position": "TOP",
+    "raw": "Bard",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Viego",
+    "position": "JUNGLE",
+    "raw": "Viego",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Caitlyn",
+    "position": "MIDDLE",
+    "raw": "Caitlyn",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Lissandra",
+    "position": "BOTTOM",
+    "raw": "Lissandra",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [],
+   "unverified": []
+  },
+  "real": {
+   "127": "bottom",
+   "131": "jungle",
+   "157": "bottom",
+   "164": "support",
+   "234": "jungle",
+   "24": "top",
+   "432": "top",
+   "51": "middle",
+   "526": "support",
+   "68": "middle"
+  },
+  "resolved": {
+   "127": {
+    "champion": "Lissandra",
+    "position": "BOTTOM",
+    "raw": "Lissandra",
+    "team": "CHAOS"
+   },
+   "131": {
+    "champion": "Diana",
+    "position": "JUNGLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   "157": {
+    "champion": "Yasuo",
+    "position": "BOTTOM",
+    "raw": "Yasuo",
+    "team": "ORDER"
+   },
+   "164": {
+    "champion": "Camille",
+    "position": "UTILITY",
+    "raw": "Camille",
+    "team": "CHAOS"
+   },
+   "234": {
+    "champion": "Viego",
+    "position": "JUNGLE",
+    "raw": "Viego",
+    "team": "CHAOS"
+   },
+   "24": {
+    "champion": "Jax",
+    "position": "TOP",
+    "raw": "Jax",
+    "team": "ORDER"
+   },
+   "432": {
+    "champion": "Bard",
+    "position": "TOP",
+    "raw": "Bard",
+    "team": "CHAOS"
+   },
+   "51": {
+    "champion": "Caitlyn",
+    "position": "MIDDLE",
+    "raw": "Caitlyn",
+    "team": "CHAOS"
+   },
+   "526": {
+    "champion": "Rell",
+    "position": "UTILITY",
+    "raw": "Rell",
+    "team": "ORDER"
+   },
+   "68": {
+    "champion": "Rumble",
+    "position": "MIDDLE",
+    "raw": "Rumble",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

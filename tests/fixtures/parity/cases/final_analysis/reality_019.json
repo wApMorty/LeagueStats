@@ -1,0 +1,214 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    497,
+    "Rakan"
+   ],
+   [
+    145,
+    ""
+   ],
+   [
+    30,
+    "Karthus"
+   ],
+   [
+    141,
+    "Kayn"
+   ],
+   [
+    133,
+    "Quinn"
+   ],
+   [
+    64,
+    "LeeSin"
+   ],
+   [
+    498,
+    "Kai'Sa"
+   ],
+   [
+    412,
+    "Thresh"
+   ],
+   [
+    799,
+    "Ambessa"
+   ],
+   [
+    105,
+    "Fizz"
+   ]
+  ],
+  "predicted": [
+   [
+    145,
+    "bottom"
+   ],
+   [
+    30,
+    "middle"
+   ],
+   [
+    141,
+    "jungle"
+   ],
+   [
+    64,
+    "middle"
+   ],
+   [
+    498,
+    "bottom"
+   ],
+   [
+    412,
+    "jungle"
+   ],
+   [
+    799,
+    "top"
+   ],
+   [
+    105,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Rakan",
+    "position": "UTILITY",
+    "raw": "Rakan",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Karthus",
+    "position": "MIDDLE",
+    "raw": "Karthus",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kayn",
+    "position": "JUNGLE",
+    "raw": "Kayn",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Quinn",
+    "position": "TOP",
+    "raw": "Quinn",
+    "team": "ORDER"
+   },
+   {
+    "champion": "LeeSin",
+    "position": "MIDDLE",
+    "raw": "LeeSin",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Kai'Sa",
+    "position": "BOTTOM",
+    "raw": "KaiSa",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Thresh",
+    "position": "JUNGLE",
+    "raw": "Thresh",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Ambessa",
+    "position": "TOP",
+    "raw": "Ambessa",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Fizz",
+    "position": "UTILITY",
+    "raw": "Fizz",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 0,
+   "mismatches": [],
+   "unverified": [
+    145,
+    30,
+    141,
+    64,
+    498,
+    412,
+    799,
+    105
+   ]
+  },
+  "real": {},
+  "resolved": {
+   "105": {
+    "champion": "Fizz",
+    "position": "UTILITY",
+    "raw": "Fizz",
+    "team": "CHAOS"
+   },
+   "133": {
+    "champion": "Quinn",
+    "position": "TOP",
+    "raw": "Quinn",
+    "team": "ORDER"
+   },
+   "141": {
+    "champion": "Kayn",
+    "position": "JUNGLE",
+    "raw": "Kayn",
+    "team": "ORDER"
+   },
+   "30": {
+    "champion": "Karthus",
+    "position": "MIDDLE",
+    "raw": "Karthus",
+    "team": "ORDER"
+   },
+   "412": {
+    "champion": "Thresh",
+    "position": "JUNGLE",
+    "raw": "Thresh",
+    "team": "CHAOS"
+   },
+   "497": {
+    "champion": "Rakan",
+    "position": "UTILITY",
+    "raw": "Rakan",
+    "team": "ORDER"
+   },
+   "64": {
+    "champion": "LeeSin",
+    "position": "MIDDLE",
+    "raw": "LeeSin",
+    "team": "CHAOS"
+   },
+   "799": {
+    "champion": "Ambessa",
+    "position": "TOP",
+    "raw": "Ambessa",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

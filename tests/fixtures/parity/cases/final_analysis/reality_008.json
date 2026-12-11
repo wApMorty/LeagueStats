@@ -1,0 +1,236 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    117,
+    "Lulu"
+   ],
+   [
+    245,
+    "Ekko"
+   ],
+   [
+    233,
+    "Briar"
+   ],
+   [
+    221,
+    "Zeri"
+   ],
+   [
+    14,
+    "Sion"
+   ],
+   [
+    222,
+    "Jinx"
+   ],
+   [
+    80,
+    "Pantheon"
+   ],
+   [
+    427,
+    "Ivern"
+   ],
+   [
+    25,
+    "Morgana"
+   ],
+   [
+    55,
+    "Katarina"
+   ]
+  ],
+  "predicted": [
+   [
+    117,
+    "support"
+   ],
+   [
+    245,
+    "middle"
+   ],
+   [
+    233,
+    "jungle"
+   ],
+   [
+    221,
+    "bottom"
+   ],
+   [
+    14,
+    "top"
+   ],
+   [
+    222,
+    "middle"
+   ],
+   [
+    80,
+    "top"
+   ],
+   [
+    427,
+    "support"
+   ],
+   [
+    25,
+    "bottom"
+   ],
+   [
+    55,
+    "jungle"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Lulu",
+    "position": "UTILITY",
+    "raw": "Lulu",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ekko",
+    "position": "MIDDLE",
+    "raw": "Ekko",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Briar",
+    "position": "JUNGLE",
+    "raw": "Briar",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Zeri",
+    "position": "BOTTOM",
+    "raw": "Zeri",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Sion",
+    "position": "TOP",
+    "raw": "Sion",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Jinx",
+    "position": "MIDDLE",
+    "raw": "MonkeyKing",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Pantheon",
+    "position": "TOP",
+    "raw": "Pantheon",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Ivern",
+    "position": "UTILITY",
+    "raw": "Ivern",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Morgana",
+    "position": "BOTTOM",
+    "raw": "Morgana",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Katarina",
+    "position": "JUNGLE",
+    "raw": "Katarina",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [],
+   "unverified": []
+  },
+  "real": {
+   "117": "support",
+   "14": "top",
+   "221": "bottom",
+   "222": "middle",
+   "233": "jungle",
+   "245": "middle",
+   "25": "bottom",
+   "427": "support",
+   "55": "jungle",
+   "80": "top"
+  },
+  "resolved": {
+   "117": {
+    "champion": "Lulu",
+    "position": "UTILITY",
+    "raw": "Lulu",
+    "team": "ORDER"
+   },
+   "14": {
+    "champion": "Sion",
+    "position": "TOP",
+    "raw": "Sion",
+    "team": "ORDER"
+   },
+   "221": {
+    "champion": "Zeri",
+    "position": "BOTTOM",
+    "raw": "Zeri",
+    "team": "ORDER"
+   },
+   "222": {
+    "champion": "Jinx",
+    "position": "MIDDLE",
+    "raw": "MonkeyKing",
+    "team": "CHAOS"
+   },
+   "233": {
+    "champion": "Briar",
+    "position": "JUNGLE",
+    "raw": "Briar",
+    "team": "ORDER"
+   },
+   "245": {
+    "champion": "Ekko",
+    "position": "MIDDLE",
+    "raw": "Ekko",
+    "team": "ORDER"
+   },
+   "25": {
+    "champion": "Morgana",
+    "position": "BOTTOM",
+    "raw": "Morgana",
+    "team": "CHAOS"
+   },
+   "427": {
+    "champion": "Ivern",
+    "position": "UTILITY",
+    "raw": "Ivern",
+    "team": "CHAOS"
+   },
+   "55": {
+    "champion": "Katarina",
+    "position": "JUNGLE",
+    "raw": "Katarina",
+    "team": "CHAOS"
+   },
+   "80": {
+    "champion": "Pantheon",
+    "position": "TOP",
+    "raw": "Pantheon",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

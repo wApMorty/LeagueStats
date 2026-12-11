@@ -1,0 +1,237 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    236,
+    "Lucian"
+   ],
+   [
+    267,
+    "Nami"
+   ],
+   [
+    32,
+    "Amumu"
+   ],
+   [
+    134,
+    "Syndra"
+   ],
+   [
+    2,
+    "Olaf"
+   ],
+   [
+    44,
+    "Taric"
+   ],
+   [
+    222,
+    "Jinx"
+   ],
+   [
+    154,
+    "Zac"
+   ],
+   [
+    80,
+    "Pantheon"
+   ],
+   [
+    45,
+    "Veigar"
+   ]
+  ],
+  "predicted": [
+   [
+    236,
+    "bottom"
+   ],
+   [
+    267,
+    "support"
+   ],
+   [
+    32,
+    "jungle"
+   ],
+   [
+    134,
+    "middle"
+   ],
+   [
+    2,
+    "top"
+   ],
+   [
+    44,
+    "top"
+   ],
+   [
+    222,
+    "middle"
+   ],
+   [
+    154,
+    "bottom"
+   ],
+   [
+    80,
+    "jungle"
+   ],
+   [
+    45,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Lucian",
+    "position": "BOTTOM",
+    "raw": "Lucian",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Nami",
+    "position": "",
+    "raw": "Nami",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Amumu",
+    "position": "JUNGLE",
+    "raw": "Amumu",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Syndra",
+    "position": "MIDDLE",
+    "raw": "Syndra",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Olaf",
+    "position": "TOP",
+    "raw": "Olaf",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Taric",
+    "position": "TOP",
+    "raw": "Taric",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Jinx",
+    "position": "MIDDLE",
+    "raw": "Jinx",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zac",
+    "position": "BOTTOM",
+    "raw": "Zac",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Pantheon",
+    "position": "JUNGLE",
+    "raw": "Pantheon",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Veigar",
+    "position": "UTILITY",
+    "raw": "Veigar",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    236,
+    267,
+    32,
+    134,
+    2
+   ]
+  },
+  "real": {
+   "154": "bottom",
+   "222": "middle",
+   "44": "top",
+   "45": "support",
+   "80": "jungle"
+  },
+  "resolved": {
+   "134": {
+    "champion": "Syndra",
+    "position": "MIDDLE",
+    "raw": "Syndra",
+    "team": "ORDER"
+   },
+   "154": {
+    "champion": "Zac",
+    "position": "BOTTOM",
+    "raw": "Zac",
+    "team": "CHAOS"
+   },
+   "2": {
+    "champion": "Olaf",
+    "position": "TOP",
+    "raw": "Olaf",
+    "team": "ORDER"
+   },
+   "222": {
+    "champion": "Jinx",
+    "position": "MIDDLE",
+    "raw": "Jinx",
+    "team": "CHAOS"
+   },
+   "236": {
+    "champion": "Lucian",
+    "position": "BOTTOM",
+    "raw": "Lucian",
+    "team": "ORDER"
+   },
+   "267": {
+    "champion": "Nami",
+    "position": "",
+    "raw": "Nami",
+    "team": "ORDER"
+   },
+   "32": {
+    "champion": "Amumu",
+    "position": "JUNGLE",
+    "raw": "Amumu",
+    "team": "ORDER"
+   },
+   "44": {
+    "champion": "Taric",
+    "position": "TOP",
+    "raw": "Taric",
+    "team": "CHAOS"
+   },
+   "45": {
+    "champion": "Veigar",
+    "position": "UTILITY",
+    "raw": "Veigar",
+    "team": "CHAOS"
+   },
+   "80": {
+    "champion": "Pantheon",
+    "position": "JUNGLE",
+    "raw": "Pantheon",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

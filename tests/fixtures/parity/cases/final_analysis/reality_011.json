@@ -1,0 +1,247 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    234,
+    "Viego"
+   ],
+   [
+    268,
+    "Azir"
+   ],
+   [
+    222,
+    "Jinx"
+   ],
+   [
+    85,
+    "Kennen"
+   ],
+   [
+    76,
+    "Nidalee"
+   ],
+   [
+    59,
+    "JarvanIV"
+   ],
+   [
+    96,
+    "KogMaw"
+   ],
+   [
+    40,
+    "Janna"
+   ],
+   [
+    245,
+    "Ekko"
+   ],
+   [
+    238,
+    "Zed"
+   ]
+  ],
+  "predicted": [
+   [
+    234,
+    "jungle"
+   ],
+   [
+    268,
+    "middle"
+   ],
+   [
+    222,
+    "bottom"
+   ],
+   [
+    85,
+    "top"
+   ],
+   [
+    76,
+    "support"
+   ],
+   [
+    59,
+    "jungle"
+   ],
+   [
+    96,
+    "middle"
+   ],
+   [
+    40,
+    "top"
+   ],
+   [
+    245,
+    "bottom"
+   ],
+   [
+    238,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Viego",
+    "position": "JUNGLE",
+    "raw": "Viego",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Azir",
+    "position": "MIDDLE",
+    "raw": "Azir",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Jinx",
+    "position": "BOTTOM",
+    "raw": "Jinx",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kennen",
+    "position": "TOP",
+    "raw": "Kennen",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Nidalee",
+    "position": "UTILITY",
+    "raw": "Nidalee",
+    "team": "ORDER"
+   },
+   {
+    "champion": "JarvanIV",
+    "position": "MIDDLE",
+    "raw": "JarvanIV",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "KogMaw",
+    "position": "JUNGLE",
+    "raw": "KogMaw",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Janna",
+    "position": "TOP",
+    "raw": "Janna",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Ekko",
+    "position": "BOTTOM",
+    "raw": "Ekko",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zed",
+    "position": "UTILITY",
+    "raw": "Zed",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [
+    {
+     "champion_id": 59,
+     "predicted": "jungle",
+     "real": "middle"
+    },
+    {
+     "champion_id": 96,
+     "predicted": "middle",
+     "real": "jungle"
+    }
+   ],
+   "unverified": []
+  },
+  "real": {
+   "222": "bottom",
+   "234": "jungle",
+   "238": "support",
+   "245": "bottom",
+   "268": "middle",
+   "40": "top",
+   "59": "middle",
+   "76": "support",
+   "85": "top",
+   "96": "jungle"
+  },
+  "resolved": {
+   "222": {
+    "champion": "Jinx",
+    "position": "BOTTOM",
+    "raw": "Jinx",
+    "team": "ORDER"
+   },
+   "234": {
+    "champion": "Viego",
+    "position": "JUNGLE",
+    "raw": "Viego",
+    "team": "ORDER"
+   },
+   "238": {
+    "champion": "Zed",
+    "position": "UTILITY",
+    "raw": "Zed",
+    "team": "CHAOS"
+   },
+   "245": {
+    "champion": "Ekko",
+    "position": "BOTTOM",
+    "raw": "Ekko",
+    "team": "CHAOS"
+   },
+   "268": {
+    "champion": "Azir",
+    "position": "MIDDLE",
+    "raw": "Azir",
+    "team": "ORDER"
+   },
+   "40": {
+    "champion": "Janna",
+    "position": "TOP",
+    "raw": "Janna",
+    "team": "CHAOS"
+   },
+   "59": {
+    "champion": "JarvanIV",
+    "position": "MIDDLE",
+    "raw": "JarvanIV",
+    "team": "CHAOS"
+   },
+   "76": {
+    "champion": "Nidalee",
+    "position": "UTILITY",
+    "raw": "Nidalee",
+    "team": "ORDER"
+   },
+   "85": {
+    "champion": "Kennen",
+    "position": "TOP",
+    "raw": "Kennen",
+    "team": "ORDER"
+   },
+   "96": {
+    "champion": "KogMaw",
+    "position": "JUNGLE",
+    "raw": "KogMaw",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

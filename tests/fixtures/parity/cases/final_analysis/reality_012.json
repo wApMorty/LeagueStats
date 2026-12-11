@@ -1,0 +1,231 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    876,
+    "Lillia"
+   ],
+   [
+    145,
+    "Kaisa"
+   ],
+   [
+    53,
+    "Blitzcrank"
+   ],
+   [
+    7,
+    "Leblanc"
+   ],
+   [
+    92,
+    "Riven"
+   ],
+   [
+    777,
+    "Yone"
+   ],
+   [
+    157,
+    "Yasuo"
+   ],
+   [
+    117,
+    "Lulu"
+   ],
+   [
+    233,
+    "Briar"
+   ],
+   [
+    55,
+    "Katarina"
+   ]
+  ],
+  "predicted": [
+   [
+    876,
+    "jungle"
+   ],
+   [
+    145,
+    "bottom"
+   ],
+   [
+    53,
+    "support"
+   ],
+   [
+    7,
+    "middle"
+   ],
+   [
+    92,
+    "top"
+   ],
+   [
+    777,
+    "middle"
+   ],
+   [
+    157,
+    "jungle"
+   ],
+   [
+    117,
+    "top"
+   ],
+   [
+    233,
+    "bottom"
+   ],
+   [
+    55,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Lillia",
+    "position": "JUNGLE",
+    "raw": "Lillia",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Zzz",
+    "position": "UTILITY",
+    "raw": "Zzz",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Leblanc",
+    "position": "MIDDLE",
+    "raw": "Leblanc",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Riven",
+    "position": "TOP",
+    "raw": "Riven",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Yone",
+    "position": "MIDDLE",
+    "raw": "Yone",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Yasuo",
+    "position": "JUNGLE",
+    "raw": "Yasuo",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Lulu",
+    "position": "TOP",
+    "raw": "Lulu",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Briar",
+    "position": "BOTTOM",
+    "raw": "Briar",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Katarina",
+    "position": "UTILITY",
+    "raw": "Katarina",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    876,
+    145,
+    53,
+    7,
+    92
+   ]
+  },
+  "real": {
+   "117": "top",
+   "157": "jungle",
+   "233": "bottom",
+   "55": "support",
+   "777": "middle"
+  },
+  "resolved": {
+   "117": {
+    "champion": "Lulu",
+    "position": "TOP",
+    "raw": "Lulu",
+    "team": "CHAOS"
+   },
+   "145": {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   "157": {
+    "champion": "Yasuo",
+    "position": "JUNGLE",
+    "raw": "Yasuo",
+    "team": "CHAOS"
+   },
+   "233": {
+    "champion": "Briar",
+    "position": "BOTTOM",
+    "raw": "Briar",
+    "team": "CHAOS"
+   },
+   "55": {
+    "champion": "Katarina",
+    "position": "UTILITY",
+    "raw": "Katarina",
+    "team": "CHAOS"
+   },
+   "7": {
+    "champion": "Leblanc",
+    "position": "MIDDLE",
+    "raw": "Leblanc",
+    "team": "ORDER"
+   },
+   "777": {
+    "champion": "Yone",
+    "position": "MIDDLE",
+    "raw": "Yone",
+    "team": "CHAOS"
+   },
+   "876": {
+    "champion": "Lillia",
+    "position": "JUNGLE",
+    "raw": "Lillia",
+    "team": "ORDER"
+   },
+   "92": {
+    "champion": "Riven",
+    "position": "TOP",
+    "raw": "Riven",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

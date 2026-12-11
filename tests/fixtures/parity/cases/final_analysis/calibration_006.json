@@ -1,0 +1,22 @@
+{
+ "input": {
+  "kind": "calibration",
+  "model_version": "spec43-v1",
+  "part": "diagnose",
+  "rows": [],
+  "set": "aucune"
+ },
+ "output": {
+  "formatted": null,
+  "high": 1.0,
+  "low": 1.0,
+  "n": 0,
+  "proposal": null,
+  "refusal": "0 issues sur 100 nécessaires",
+  "scale": 1.0
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    19,
+    "Warwick"
+   ],
+   [
+    497,
+    "Rakan"
+   ],
+   [
+    145,
+    "Kaisa"
+   ],
+   [
+    103,
+    "Ahri"
+   ],
+   [
+    799,
+    "Ambessa"
+   ],
+   [
+    60,
+    "Elise"
+   ],
+   [
+    804,
+    "Yunara"
+   ],
+   [
+    875,
+    "Sett"
+   ],
+   [
+    555,
+    "Pyke"
+   ],
+   [
+    23,
+    "Tryndamere"
+   ]
+  ],
+  "predicted": [
+   [
+    19,
+    "jungle"
+   ],
+   [
+    497,
+    "support"
+   ],
+   [
+    145,
+    "bottom"
+   ],
+   [
+    103,
+    "middle"
+   ],
+   [
+    799,
+    "top"
+   ],
+   [
+    60,
+    "middle"
+   ],
+   [
+    804,
+    "jungle"
+   ],
+   [
+    875,
+    "bottom"
+   ],
+   [
+    555,
+    "top"
+   ],
+   [
+    23,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Warwick",
+    "position": "JUNGLE",
+    "raw": "Warwick",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Rakan",
+    "position": "UTILITY",
+    "raw": "Rakan",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ahri",
+    "position": "MIDDLE",
+    "raw": "Ahri",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ambessa",
+    "position": "TOP",
+    "raw": "Ambessa",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Elise",
+    "position": "MIDDLE",
+    "raw": "Elise",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Yunara",
+    "position": "JUNGLE",
+    "raw": "Yunara",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Yunara",
+    "position": "BOTTOM",
+    "raw": "Yunara",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Pyke",
+    "position": "TOP",
+    "raw": "Pyke",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Tryndamere",
+    "position": "UTILITY",
+    "raw": "Tryndamere",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    60,
+    804,
+    875,
+    555,
+    23
+   ]
+  },
+  "real": {
+   "103": "middle",
+   "145": "bottom",
+   "19": "jungle",
+   "497": "support",
+   "799": "top"
+  },
+  "resolved": {
+   "103": {
+    "champion": "Ahri",
+    "position": "MIDDLE",
+    "raw": "Ahri",
+    "team": "ORDER"
+   },
+   "145": {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   "19": {
+    "champion": "Warwick",
+    "position": "JUNGLE",
+    "raw": "Warwick",
+    "team": "ORDER"
+   },
+   "23": {
+    "champion": "Tryndamere",
+    "position": "UTILITY",
+    "raw": "Tryndamere",
+    "team": "CHAOS"
+   },
+   "497": {
+    "champion": "Rakan",
+    "position": "UTILITY",
+    "raw": "Rakan",
+    "team": "ORDER"
+   },
+   "555": {
+    "champion": "Pyke",
+    "position": "TOP",
+    "raw": "Pyke",
+    "team": "CHAOS"
+   },
+   "60": {
+    "champion": "Elise",
+    "position": "MIDDLE",
+    "raw": "Elise",
+    "team": "CHAOS"
+   },
+   "799": {
+    "champion": "Ambessa",
+    "position": "TOP",
+    "raw": "Ambessa",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

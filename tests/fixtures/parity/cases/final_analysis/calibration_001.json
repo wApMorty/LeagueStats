@@ -1,0 +1,36 @@
+{
+ "input": {
+  "kind": "calibration",
+  "part": "version",
+  "versions": [
+   "spec43-v1",
+   "spec13-v1+cal1",
+   "spec43-v1+cal9",
+   "+cal3",
+   "x+cal",
+   "x+cal1+cal2",
+   "",
+   "v+cal01",
+   "a+cal1b",
+   "spec43-v1+cal19"
+  ]
+ },
+ "output": {
+  "next": [
+   "spec43-v1+cal1",
+   "spec13-v1+cal2",
+   "spec43-v1+cal10",
+   "+cal4",
+   "x+cal+cal1",
+   "x+cal1+cal3",
+   "+cal1",
+   "v+cal2",
+   "a+cal1b+cal1",
+   "spec43-v1+cal20"
+  ]
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

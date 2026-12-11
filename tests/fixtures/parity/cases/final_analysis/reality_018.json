@@ -1,0 +1,236 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    131,
+    "Diana"
+   ],
+   [
+    22,
+    "Ashe"
+   ],
+   [
+    555,
+    "Pyke"
+   ],
+   [
+    134,
+    "Syndra"
+   ],
+   [
+    516,
+    "Ornn"
+   ],
+   [
+    234,
+    "Viego"
+   ],
+   [
+    58,
+    "Renekton"
+   ],
+   [
+    143,
+    "Zyra"
+   ],
+   [
+    69,
+    "Cassiopeia"
+   ],
+   [
+    221,
+    "Zeri"
+   ]
+  ],
+  "predicted": [
+   [
+    131,
+    "jungle"
+   ],
+   [
+    22,
+    "bottom"
+   ],
+   [
+    555,
+    "support"
+   ],
+   [
+    134,
+    "middle"
+   ],
+   [
+    516,
+    "top"
+   ],
+   [
+    234,
+    "jungle"
+   ],
+   [
+    58,
+    "top"
+   ],
+   [
+    143,
+    "bottom"
+   ],
+   [
+    69,
+    "middle"
+   ],
+   [
+    221,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Diana",
+    "position": "JUNGLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ashe",
+    "position": "BOTTOM",
+    "raw": "Ashe",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Pyke",
+    "position": "UTILITY",
+    "raw": "Pyke",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Syndra",
+    "position": "MIDDLE",
+    "raw": "Syndra",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ornn",
+    "position": "TOP",
+    "raw": "Ornn",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Viego",
+    "position": "JUNGLE",
+    "raw": "MonkeyKing",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Renekton",
+    "position": "TOP",
+    "raw": "Renekton",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zyra",
+    "position": "BOTTOM",
+    "raw": "Zyra",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Cassiopeia",
+    "position": "MIDDLE",
+    "raw": "Cassiopeia",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zeri",
+    "position": "UTILITY",
+    "raw": "Zeri",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [],
+   "unverified": []
+  },
+  "real": {
+   "131": "jungle",
+   "134": "middle",
+   "143": "bottom",
+   "22": "bottom",
+   "221": "support",
+   "234": "jungle",
+   "516": "top",
+   "555": "support",
+   "58": "top",
+   "69": "middle"
+  },
+  "resolved": {
+   "131": {
+    "champion": "Diana",
+    "position": "JUNGLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   "134": {
+    "champion": "Syndra",
+    "position": "MIDDLE",
+    "raw": "Syndra",
+    "team": "ORDER"
+   },
+   "143": {
+    "champion": "Zyra",
+    "position": "BOTTOM",
+    "raw": "Zyra",
+    "team": "CHAOS"
+   },
+   "22": {
+    "champion": "Ashe",
+    "position": "BOTTOM",
+    "raw": "Ashe",
+    "team": "ORDER"
+   },
+   "221": {
+    "champion": "Zeri",
+    "position": "UTILITY",
+    "raw": "Zeri",
+    "team": "CHAOS"
+   },
+   "234": {
+    "champion": "Viego",
+    "position": "JUNGLE",
+    "raw": "MonkeyKing",
+    "team": "CHAOS"
+   },
+   "516": {
+    "champion": "Ornn",
+    "position": "TOP",
+    "raw": "Ornn",
+    "team": "ORDER"
+   },
+   "555": {
+    "champion": "Pyke",
+    "position": "UTILITY",
+    "raw": "Pyke",
+    "team": "ORDER"
+   },
+   "58": {
+    "champion": "Renekton",
+    "position": "TOP",
+    "raw": "Renekton",
+    "team": "CHAOS"
+   },
+   "69": {
+    "champion": "Cassiopeia",
+    "position": "MIDDLE",
+    "raw": "Cassiopeia",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

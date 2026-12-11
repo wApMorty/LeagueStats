@@ -160,6 +160,20 @@ Sondes :
   bans, épuisé par les indisponibles, poste joué différent du déclaré, sans nom de pool, poste assigné
   par le client, poste dominant, cache absent ; plus un pool vide.
 
+- `final_analysis` (SPEC-65 §4.4, tâche 345) : le calcul de la fin de draft. Un champ `kind` par famille,
+  fichiers `analysis_`, `reality_`, `outcome_` et `calibration_`. `analysis` : `part: draft` (24 drafts de
+  `parity.db`, dont trois sur huit à 6 picks : `build_final_analysis` d'un moniteur minimal ; entrée
+  `{k_matchup, k_synergy, session, mastery_games, lanes, fallback_lane, fiche, duel, indices, loadout}`,
+  `lanes` = postes passés à l'analyse (ceux de la draft, écart de SPEC-27, lane absente, doublon, aucun),
+  `fiche`, `duel`, `indices` et `loadout` = ce que la fiche, OneTricks, `db_meta` et le chargeur de build
+  rendent, remplacés dans le Python par ces valeurs ; sortie `analysis` = `asdict(FinalAnalysis)` plus
+  `duel_cells`, `evaluation_line` et `face_offs`), `part: format` (`duel_cell` et `evaluation_of` sur
+  des valeurs limites), `part: face_offs` (équipes de 0 à 5 champions). `reality` : 24 relevés `allPlayers`
+  dégradés de dix façons (`resolve_champions`, `real_lanes`, `compare`). `outcome` : `part: parse`
+  (`_parse_created_utc`, en secondes Unix), `part: match` (8 lots : `_temporal_candidates`, tri par écart,
+  `_composition_confirms` de chaque paire retenue). `calibration` : `should_trigger`, `next_version` et
+  `diagnose` (jeux réels, tronqués, synthétiques ; avec la ligne de `format_proposal`).
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
@@ -171,13 +185,16 @@ import io
 import json
 import math
 import random
+import re
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from dataclasses import asdict
+from datetime import datetime, timedelta, timezone
 from collections.abc import Callable, Iterable
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
+from unittest import mock
 
 from src.analysis import (
     blindability,
@@ -203,6 +220,7 @@ from src.analysis import (
 from src.analysis.ban_recommendations import BanRecommender
 from src.analysis import strategy as strategy_module
 from src.analysis.matchup_cache import MatchupCache
+from src.calibration_overrides import next_version
 from src.champion_name_normalization import (
     denormalize_champion_name_from_url,
     normalize_champion_name_for_onetricks,
@@ -227,6 +245,7 @@ from src.config_winprob import winprob_config
 from src.constants import CHAMPIONS_BY_ROLE
 from src.db import Database
 from src.data_quality import check_completeness
+from src.draft import calibration_notice, final_analysis, outcome_tracker, reality_check
 from src.draft import phases as draft_phases
 from src.draft.ban_advice import BanAdvisor
 from src.draft.recommendations import DraftRecommender
@@ -238,6 +257,7 @@ from src.lane_discovery import select_lanes
 from src.lcu_client import LCUClient
 from src.parser import _one_per_opponent
 from src.repositories.coaching import CoachingRepository
+from src.repositories.game_plans import GamePlan
 from src.winprob import crawl as wp_crawl
 from src.winprob import draft as wp_draft
 from src.winprob import form as wp_form
@@ -3733,6 +3753,509 @@ def _draft_bans_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
     yield case([], None, "top", "top", empty, 3)
 
 
+FINAL_ANALYSIS_DRAFTS = 24  # drafts de `parity.db` analysées (une toutes les `step`)
+FINAL_ANALYSIS_PARTIAL_EVERY = 8  # une analyse sur 8 porte sur une draft à 6 picks
+FINAL_REALITY_CASES = 24
+FINAL_OUTCOME_CASES = 8
+FINAL_POSITION_OF = {lane: position for position, lane in co_metrics.EOG_POSITIONS.items()}
+FINAL_DUEL_POINTS = [
+    None, 0.0, -0.0, 0.04, -0.04, 0.99, 1.0, -1.0, 1.0001, 1.5, 2.0, -2.0, 2.5, 3.0, -3.0,
+    12.34, -57.8, 0.95, 49.96,
+]  # fmt: skip
+FINAL_DIFFS = [
+    -80.0, -10.0, -5.01, -5.0, -4.99, -2.51, -2.5, -2.49, -0.001, -0.0, 0.0, 0.004, 2.49, 2.5,
+    4.99, 5.0, 7.777, 100.0,
+]  # fmt: skip
+FINAL_TRIGGER_COUNTS = (0, 10, 29, 30, 31, 49, 50, 51, 69, 70, 71, 100, 130)
+FINAL_VERSIONS = [
+    "spec43-v1", "spec13-v1+cal1", "spec43-v1+cal9", "+cal3", "x+cal", "x+cal1+cal2", "", "v+cal01",
+    "a+cal1b", "spec43-v1+cal19",
+]  # fmt: skip
+FINAL_CREATED = [
+    "2026-12-01 20:00:00", "2026-1-5 3:4:5", "2024-02-29 23:59:59", "2023-02-29 12:00:00",
+    "2026-02-30 10:00:00", "2026-13-01 10:00:00", "2026-00-10 10:00:00", "2026-12-00 10:00:00",
+    "2026-12-01T10:00:00", "2026-12-01  10:00:00", " 2026-12-01 10:00:00", "2026-12-01 10:00:00 ",
+    "2026-12-01 24:00:00", "2026-12-01 10:60:00", "2026-12-01 10:00:60", "2026-12-01 10:00:59",
+    "0000-12-01 10:00:00", "0001-01-01 00:00:00", "9999-12-31 23:59:59", "26-12-01 10:00:00",
+    "20260-12-01 10:00:00", "2026-12-01", "2026-12-01 10:00", "2026-12-01 10:00:00:00",
+    "2026/12/01 10:00:00", "1970-01-01 00:00:00", "", None,
+]  # fmt: skip
+FINAL_CALIBRATION_SYNTHETIC = ((300, 0.5), (300, 1.0), (300, 1.6), (150, 0.0))  # (lignes, échelle)
+
+
+def _prediction_drafts(env: _RecommendEnv, conn: sqlite3.Connection) -> Iterable[dict[str, Any]]:
+    """Les prédictions complètes de `parity.db` comme drafts de `_recommend_session`.
+
+    Mêmes filtres et mêmes règles de côté et de joueur local que `_draft_recommend_probe` ; sans pool
+    ni maîtrise, que l'appelant choisit.
+    """
+    rows = conn.execute(
+        "SELECT rowid, ally_champions, ally_lanes, enemy_champions, picked_champion_id "
+        "FROM predictions ORDER BY rowid"
+    ).fetchall()
+    for rowid, ally_csv, lanes_csv, enemy_csv, picked in rows:
+        ally = [int(c) for c in (ally_csv or "").split(",") if c]
+        enemy = [int(c) for c in (enemy_csv or "").split(",") if c]
+        lanes = [lane for lane in (lanes_csv or "").split(",") if lane]
+        if len(ally) != 5 or len(enemy) != 5 or len(set(lanes)) != 5 or set(lanes) - set(LANES):
+            continue
+        if any(champion not in env.names for champion in ally + enemy):
+            continue
+        local = ally.index(picked) if picked in ally else lanes.index("top")
+        yield {
+            "rowid": rowid,
+            "ally": ally,
+            "lanes": lanes,
+            "enemy": enemy,
+            "side": "blue" if rowid % 2 == 0 else "red",
+            "local": local,
+            "bans": [],
+        }
+
+
+def _final_indices(rng: random.Random, champions: list[int]) -> dict[str, Any]:
+    """Indices de poste synthétiques : un effet par champion et poste (15 % absents), un gain par
+    poste et indice dont certains sous `LANE_INDEX_MIN_GAIN`."""
+    metrics = lane_indices.METRICS
+    return {
+        "games": {lane: 1000 for lane in LANES},
+        "gain": {lane: {m: rng.choice([0.0, 0.005, 0.02, 0.1]) for m in metrics} for lane in LANES},
+        "effects": {
+            lane: {
+                str(champion): {m: [rng.uniform(-8, 8), rng.randint(1, 900)] for m in metrics}
+                for champion in champions
+                if rng.random() > 0.15
+            }
+            for lane in LANES
+        },
+    }
+
+
+def _final_lanes(
+    rng: random.Random, state: DraftState, variant: int, enemy: list[int]
+) -> dict[int, str]:
+    """Postes passés à l'analyse : ceux de la draft, puis une variante (écart de SPEC-27, lane
+    absente, deux ennemis sur la même lane, aucune lane)."""
+    lanes = dict(state.inferred_roles)
+    mode = variant % 6
+    allies = [c for c in lanes if c not in enemy]
+    if mode == 1 and len(allies) >= 2:
+        first, second = rng.sample(allies, 2)
+        lanes[first], lanes[second] = lanes[second], lanes[first]
+    elif mode == 2:
+        for champion in (rng.choice(allies or list(lanes)), rng.choice(enemy)):
+            lanes.pop(champion, None)
+    elif mode == 3 and len(enemy) >= 2 and enemy[0] in lanes:
+        lanes[enemy[1]] = lanes[enemy[0]]
+    elif mode == 4:
+        lanes = {}
+    return lanes
+
+
+def _final_analysis_case(
+    env: _RecommendEnv, draft: dict[str, Any], variant: int
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Une analyse de fin de draft : `build_final_analysis` d'un moniteur minimal, ses lectures
+    externes (fiche, duel, indices, build) remplacées par des valeurs fixées dans l'entrée."""
+    rng = random.Random(draft["rowid"] * 100 + variant)
+    picked = 6 if variant % FINAL_ANALYSIS_PARTIAL_EVERY == FINAL_ANALYSIS_PARTIAL_EVERY - 1 else 10
+    if variant % 5 == 4:
+        draft = {**draft, "lanes": [*draft["lanes"]]}
+        draft["lanes"][draft["local"]] = None  # poste du joueur local non assigné par la file
+    session = _recommend_session(draft, picked)
+    state, _ = env.parser.parse(copy.deepcopy(session), {}, env.distributions)
+    lanes = _final_lanes(rng, state, variant, state.enemy_picks)
+    champions = [*state.ally_picks, *state.enemy_picks]
+
+    extras = variant % 4  # 0 rien, 1 fiche, 2 indices et duel, 3 tout
+    indices = _final_indices(rng, champions) if extras >= 2 else {}
+    # La build écrite : absente, un objet, un autre type (ignoré), un objet.
+    loadouts = [None, {"champion_id": 1, "state": "written"}, [], {"champion_id": 2, "manual": 1}]
+    loadout = loadouts[extras]
+    fallback = rng.choice([None, *LANES]) if variant % 3 == 0 else None
+    mine_name = env.names[draft["ally"][draft["local"]]]
+    pool_names = env.pool_names(CHAMPIONS_BY_ROLE[POOL_LANE_KEYS[LANES[variant % 5]]])
+    games = _mastery_games(rng, pool_names)
+    if variant % 2 == 0:  # ma maîtrise du champion que je joue, sinon sa maîtrise est nulle
+        games += [[mine_name, rng.uniform(-30, 30)] for _ in range(rng.randint(3, 15))]
+    term = mastery.MasteryTerm(
+        mastery.masteries([(n, p) for n, p in games], analysis_config.MASTERY_K)
+    )
+
+    captured: dict[str, Any] = {}
+
+    def resolve(_conn, champion: int, role: str, opponent: int | None) -> GamePlan | None:
+        if extras not in (1, 3):
+            return None
+        plan = GamePlan(
+            champion=champion,
+            role=role,
+            opponent=opponent or 0,
+            identity="Assassin",
+            prio_1="moi",
+            wave_plan="freeze",
+            threats="Gank" if opponent else None,
+            inherited=frozenset({"threats", "wave_plan"}) if opponent else frozenset(),
+        )
+        captured["fiche"] = {**asdict(plan), "inherited": sorted(plan.inherited)}
+        return plan
+
+    def duel_of(names: dict[str, str], _mine: int, _lane: str, opponent: int | None):
+        if not opponent or extras < 2:
+            return None
+        captured["duel"] = {"opponent": names[str(opponent)], "games": 321, "win_rate": 0.53}
+        return captured["duel"]
+
+    connection = sqlite3.connect(":memory:")
+    monitor = SimpleNamespace(
+        verbose=False,
+        _get_display_name=lambda champion_id: env.names.get(champion_id, f"Champion{champion_id}"),
+        evaluator=env.evaluator,
+        mastery=term,
+        assistant=SimpleNamespace(
+            get_matchups_for_draft=env.cache.get_matchups_for_draft,
+            db=SimpleNamespace(connection=connection),
+        ),
+        last_draft_state=state,
+        loadout=SimpleNamespace(state=lambda with_duel=False: loadout),
+        hover=SimpleNamespace(_resolve_player_lane=lambda: fallback),
+    )
+    with (
+        mock.patch.object(final_analysis, "resolve", resolve),
+        mock.patch.object(final_analysis, "load_indices", lambda _conn: indices),
+        mock.patch.object(final_analysis, "_duel_of", duel_of),
+    ):
+        analysis = final_analysis.build_final_analysis(
+            monitor, state.ally_picks, state.enemy_picks, lanes
+        )
+    connection.close()
+    allies = [(env.names[c], lanes.get(c)) for c in state.ally_picks]
+    enemies = [(env.names[c], lanes.get(c)) for c in state.enemy_picks]
+    case_input = {
+        "kind": "analysis",
+        "part": "draft",
+        **env.ks,
+        "session": session,
+        "mastery_games": games,
+        "lanes": {str(champion): lane for champion, lane in lanes.items()},
+        "fallback_lane": fallback,
+        "fiche": captured.get("fiche"),
+        "duel": captured.get("duel"),
+        "indices": indices,
+        "loadout": loadout,
+    }
+    output = {
+        "analysis": asdict(analysis),
+        "duel_cells": [final_analysis.duel_cell(line.duel) for line in analysis.lines],
+        "evaluation_line": final_analysis.evaluation_of(analysis.draft_diff)[1],
+        "face_offs": [list(row) for row in final_analysis.face_offs(allies, enemies)],
+    }
+    return case_input, output
+
+
+def _final_face_offs_case(rng: random.Random) -> tuple[dict[str, Any], dict[str, Any]]:
+    """`face_offs` sur des équipes de 0 à 5 champions, lanes tirées avec doublons et absences."""
+    teams = []
+    for _ in range(40):
+        size = rng.randint(0, 5)
+        teams.append(
+            {
+                "allies": [rng.choice([None, *LANES, *LANES]) for _ in range(rng.randint(0, 5))],
+                "enemies": [rng.choice([None, *LANES, *LANES]) for _ in range(size)],
+            }
+        )
+    teams.append({"allies": list(LANES), "enemies": list(LANES)})
+    teams.append({"allies": list(LANES), "enemies": list(reversed(LANES))})
+    rows = [
+        [
+            list(row)
+            for row in final_analysis.face_offs(
+                [(f"a{i}", lane) for i, lane in enumerate(team["allies"])],
+                [(f"e{i}", lane) for i, lane in enumerate(team["enemies"])],
+            )
+        ]
+        for team in teams
+    ]
+    return {"kind": "analysis", "part": "face_offs", "teams": teams}, {"face_offs": rows}
+
+
+def _final_analysis_cases(
+    env: _RecommendEnv, conn: sqlite3.Connection
+) -> Iterable[tuple[Any, ...]]:
+    """Cas `analysis_` : l'analyse de drafts de `parity.db`, `duel_cell`/`evaluation_of` sur des
+    valeurs limites et `face_offs` sur des équipes tirées."""
+    drafts = list(_prediction_drafts(env, conn))
+    step = len(drafts) // FINAL_ANALYSIS_DRAFTS
+    for variant in range(FINAL_ANALYSIS_DRAFTS):
+        case_input, output = _final_analysis_case(env, drafts[variant * step], variant)
+        yield case_input, output, TOLERANCE, "analysis_"
+    format_input = {
+        "kind": "analysis",
+        "part": "format",
+        "points": FINAL_DUEL_POINTS,
+        "diffs": FINAL_DIFFS,
+    }
+    format_output = {
+        "duel_cells": [final_analysis.duel_cell(points) for points in FINAL_DUEL_POINTS],
+        "evaluations": [list(final_analysis.evaluation_of(diff)) for diff in FINAL_DIFFS],
+    }
+    yield format_input, format_output, TOLERANCE, "analysis_"
+    face_input, face_output = _final_face_offs_case(random.Random(0))
+    yield face_input, face_output, TOLERANCE, "analysis_"
+
+
+def _roster_entry(name: str, team: str, position: str) -> dict[str, str]:
+    """Un joueur du relevé de la Live Client API : nom brut sans ponctuation, comme Riot."""
+    return {
+        "champion": name,
+        "raw": re.sub(r"[^A-Za-z0-9]", "", name),
+        "team": team,
+        "position": position,
+    }
+
+
+def _final_reality_case(env: _RecommendEnv, draft: dict[str, Any], scenario: int):
+    """Un relevé de poste en partie, la draft prédite et une des dix dégradations du relevé."""
+    rng = random.Random(draft["rowid"] * 10 + scenario)
+    real_enemy = rng.sample(list(co_metrics.EOG_POSITIONS), 5)
+    roster = [
+        _roster_entry(env.names[c], "ORDER", FINAL_POSITION_OF[lane])
+        for c, lane in zip(draft["ally"], draft["lanes"])
+    ] + [
+        _roster_entry(env.names[c], "CHAOS", position)
+        for c, position in zip(draft["enemy"], real_enemy)
+    ]
+    picks = [*draft["ally"], *draft["enemy"]]
+    names = [[c, env.names[c]] for c in picks]
+    predicted = [
+        [c, lane]
+        for c, lane in zip(picks, [*draft["lanes"], *map(co_metrics.EOG_POSITIONS.get, real_enemy)])
+    ]
+    if scenario == 1:  # deux ennemis prédits à la place l'un de l'autre
+        predicted[5][1], predicted[6][1] = predicted[6][1], predicted[5][1]
+    elif scenario == 2:  # un allié absent du relevé : son équipe n'est plus lue
+        roster[2] = _roster_entry("Zzz", "ORDER", roster[2]["position"])
+    elif scenario == 3:  # un nom présent deux fois : jamais deviné
+        roster[7]["raw"] = roster[6]["raw"]
+        roster[7]["champion"] = roster[6]["champion"]
+    elif scenario == 4:  # un poste vide : l'équipe n'est plus lue
+        roster[1]["position"] = ""
+    elif scenario == 5:  # deux ennemis au même poste
+        roster[8]["position"] = roster[9]["position"]
+    elif scenario == 6:  # neuf joueurs seulement
+        roster.pop(7)
+    elif scenario == 7:  # nom brut vide : le nom du champion prend le relais
+        roster[0]["raw"] = ""
+    elif scenario == 8:  # nom brut sans rapport avec la draft (Wukong / MonkeyKing)
+        roster[5]["raw"] = "MonkeyKing"
+    elif scenario == 9:  # ponctuation du nom, nom vide, prédictions partielles
+        roster[6] = _roster_entry("Kai'Sa", "CHAOS", roster[6]["position"])
+        names[6][1] = "Kai'Sa"
+        names[1][1] = ""
+        predicted = predicted[1:4] + predicted[5:]
+    resolved = reality_check.resolve_champions(roster, {c: name for c, name in names})
+    real = reality_check.real_lanes(resolved)
+    comparison = reality_check.compare({c: lane for c, lane in predicted}, real)
+    case_input = {"kind": "reality", "roster": roster, "names": names, "predicted": predicted}
+    output = {
+        "resolved": {str(c): entry for c, entry in resolved.items()},
+        "real": {str(c): lane for c, lane in real.items()},
+        "comparison": comparison,
+    }
+    return case_input, output
+
+
+def _final_pending(drafts: list[dict[str, Any]], base: datetime) -> list[dict[str, Any]]:
+    """Prédictions en attente : créées à des instants variés, dont une sans date et une illisible."""
+    created = [
+        base.strftime("%Y-%m-%d %H:%M:%S"),
+        (base + timedelta(seconds=60)).strftime("%Y-%m-%d %H:%M:%S"),
+        (base - timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S"),
+        None,
+        "pas une date",
+    ]
+    return [
+        {
+            "id": 100 + index,
+            "created_utc": text,
+            "ally_champions": drafts[index % len(drafts)]["ally"],
+            "enemy_champions": drafts[index % len(drafts)]["enemy"],
+        }
+        for index, text in enumerate(created)
+    ]
+
+
+def _final_participants(draft: dict[str, Any], scenario: int) -> list[list[Any]]:
+    """Équipes d'une partie (ordre du client) : la draft, dégradée selon le scénario."""
+    ally, enemy = list(draft["ally"]), list(draft["enemy"])
+    if scenario == 1:  # le joueur est dans l'équipe 200
+        return [[100, enemy], [200, ally]]
+    if scenario == 2:  # un champion remplacé de chaque côté : 4 sur 5, accepté
+        return [[100, [*ally[:4], 99999]], [200, [*enemy[:4], 99998]]]
+    if scenario == 3:  # trois alliés en commun seulement : refusé
+        return [[100, [*ally[:3], 99999, 99997]], [200, enemy]]
+    if scenario == 4:  # détail indisponible
+        return []
+    if scenario == 5:  # une seule équipe
+        return [[100, ally]]
+    if scenario == 6:  # trois équipes : la première autre que la sienne est la 300
+        return [[300, enemy], [100, ally], [200, [99999] * 5]]
+    return [[100, ally], [200, enemy]]
+
+
+def _final_outcome_case(drafts: list[dict[str, Any]], index: int):
+    """Un lot de prédictions en attente et de parties : paires temporelles, tri, confirmations."""
+    rng = random.Random(index)
+    base = datetime(2026, 12, 1, 20, 0, 0, tzinfo=timezone.utc)
+    pool = [drafts[(index * 5 + k) % len(drafts)] for k in range(5)]
+    pending = _final_pending(pool, base)
+    start_ms = int(base.timestamp()) * 1000
+    offsets_ms = [
+        -5_000, 0, 1, 3_600_000, 21_599_999, 21_600_000, 30_000_000, 61_000, 90_000, None,
+    ]  # fmt: skip
+    matches = [
+        {
+            "game_id": 900 + k,
+            "game_creation_ms": None if offset is None else start_ms + offset,
+            "team_id": None if (k + index) % 9 == 8 else (200 if k % 4 == 1 else 100),
+            "win": rng.random() < 0.5,
+        }
+        for k, offset in enumerate(offsets_ms)
+    ]
+    participants = {
+        match["game_id"]: _final_participants(pool[0], (k + index) % 8)
+        for k, match in enumerate(matches)
+    }
+    tracker = outcome_tracker.OutcomeTracker(None)
+    pairs = tracker._temporal_candidates(pending, matches)
+    ordered = sorted(pairs, key=lambda pair: pair[2])
+    confirms = [
+        tracker._composition_confirms(
+            prediction,
+            match,
+            {team: champions for team, champions in participants[match["game_id"]]},
+        )
+        for prediction, match, _ in ordered
+    ]
+
+    def ids(rows: list[tuple[Any, ...]]) -> list[list[Any]]:
+        return [[p["id"], m["game_id"], delta] for p, m, delta in rows]
+
+    case_input = {
+        "kind": "outcome",
+        "part": "match",
+        "pending": pending,
+        "matches": matches,
+        "participants": [[game_id, teams] for game_id, teams in participants.items()],
+    }
+    return case_input, {"pairs": ids(pairs), "sorted": ids(ordered), "confirms": confirms}
+
+
+def _final_calibration_rows(
+    rng: random.Random, count: int, scale: float
+) -> list[list[float | int]]:
+    """Prédictions synthétiques : l'issue suit `sigmoid(scale · logit(p))`, `scale` 1 = calibré."""
+    rows: list[list[float | int]] = []
+    for _ in range(count):
+        probability = rng.uniform(0.2, 0.8)
+        true = 1 / (1 + math.exp(-scale * math.log(probability / (1 - probability))))
+        rows.append([probability, 1 if rng.random() < true else 0])
+    return rows
+
+
+def _final_calibration_cases(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Cas `calibration_` : `should_trigger`, `next_version` et `diagnose`."""
+    pairs = [[b, a] for b in FINAL_TRIGGER_COUNTS for a in FINAL_TRIGGER_COUNTS if a >= b]
+    yield {
+        "kind": "calibration",
+        "part": "trigger",
+        "pairs": pairs,
+    }, {
+        "triggers": [calibration_notice.should_trigger(b, a) for b, a in pairs]
+    }, TOLERANCE, "calibration_"
+    yield {
+        "kind": "calibration",
+        "part": "version",
+        "versions": FINAL_VERSIONS,
+    }, {"next": [next_version(v) for v in FINAL_VERSIONS]}, TOLERANCE, "calibration_"
+
+    def labelled(model_version: str | None) -> list[list[Any]]:
+        return [
+            list(row)
+            for row in conn.execute(
+                "SELECT predicted_probability, outcome FROM predictions "
+                "WHERE outcome IS NOT NULL AND (? IS NULL OR model_version = ?) ORDER BY rowid",
+                (model_version, model_version),
+            )
+        ]
+
+    everything, current, previous = labelled(None), labelled("spec43-v1"), labelled("spec13-v1")
+    rng = random.Random(0)
+    sets = [
+        ("toutes", everything, "spec43-v1"),
+        ("spec43-v1", current, "spec43-v1"),
+        ("spec43-v1, déjà calibré", current, "spec43-v1+cal2"),
+        ("spec13-v1", previous, "spec13-v1"),
+        ("aucune", [], "spec43-v1"),
+        ("40", current[:40], "spec43-v1"),
+        ("99", current[:99], "spec43-v1"),
+        ("100", current[:100], "spec43-v1"),
+        ("150", current[:150], "spec43-v1"),
+        *[
+            (f"synthétique {n} x {s}", _final_calibration_rows(rng, n, s), "spec43-v1")
+            for n, s in FINAL_CALIBRATION_SYNTHETIC
+        ],
+    ]
+    for name, rows, version in sets:
+        diagnostic = calibration_notice.diagnose([tuple(row) for row in rows], version)
+        yield {
+            "kind": "calibration",
+            "part": "diagnose",
+            "set": name,
+            "rows": rows,
+            "model_version": version,
+        }, {
+            "n": diagnostic.n,
+            "scale": diagnostic.scale,
+            "low": diagnostic.low,
+            "high": diagnostic.high,
+            "proposal": None if diagnostic.proposal is None else asdict(diagnostic.proposal),
+            "refusal": diagnostic.refusal,
+            "formatted": (
+                None
+                if diagnostic.proposal is None
+                else calibration_notice.format_proposal(diagnostic.proposal)
+            ),
+        }, TOLERANCE, "calibration_"
+
+
+def _final_analysis_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `final_analysis` : le calcul de la fin de draft, ses quatre `kind`."""
+    env = _RecommendEnv(conn)
+    yield from _final_analysis_cases(env, conn)
+    drafts = list(_prediction_drafts(env, conn))
+    step = len(drafts) // FINAL_REALITY_CASES
+    for index in range(FINAL_REALITY_CASES):
+        case_input, output = _final_reality_case(env, drafts[index * step], index % 10)
+        yield case_input, output, TOLERANCE, "reality_"
+    parse_output = {"seconds": [_final_created_seconds(text) for text in FINAL_CREATED]}
+    yield {
+        "kind": "outcome",
+        "part": "parse",
+        "created": FINAL_CREATED,
+    }, parse_output, TOLERANCE, "outcome_"
+    for index in range(FINAL_OUTCOME_CASES):
+        case_input, output = _final_outcome_case(drafts, index)
+        yield case_input, output, TOLERANCE, "outcome_"
+    yield from _final_calibration_cases(conn)
+
+
+def _final_created_seconds(text: str | None) -> int | None:
+    """`OutcomeTracker._parse_created_utc` en secondes depuis l'époque Unix, `None` si illisible."""
+    parsed = outcome_tracker.OutcomeTracker._parse_created_utc(text)
+    return None if parsed is None else int(parsed.timestamp())
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -3768,6 +4291,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "draft_parse": _draft_parse_probe,
     "draft_recommend": _draft_recommend_probe,
     "draft_bans": _draft_bans_probe,
+    "final_analysis": _final_analysis_probe,
 }
 
 

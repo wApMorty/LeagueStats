@@ -1,0 +1,236 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    157,
+    "Yasuo"
+   ],
+   [
+    60,
+    "Elise"
+   ],
+   [
+    888,
+    "Renata"
+   ],
+   [
+    429,
+    "Kalista"
+   ],
+   [
+    904,
+    "Zaahen"
+   ],
+   [
+    876,
+    "Lillia"
+   ],
+   [
+    32,
+    "Amumu"
+   ],
+   [
+    161,
+    "Velkoz"
+   ],
+   [
+    41,
+    "Gangplank"
+   ],
+   [
+    145,
+    "Kaisa"
+   ]
+  ],
+  "predicted": [
+   [
+    157,
+    "middle"
+   ],
+   [
+    60,
+    "jungle"
+   ],
+   [
+    888,
+    "support"
+   ],
+   [
+    429,
+    "bottom"
+   ],
+   [
+    904,
+    "top"
+   ],
+   [
+    876,
+    "top"
+   ],
+   [
+    32,
+    "bottom"
+   ],
+   [
+    161,
+    "middle"
+   ],
+   [
+    41,
+    "support"
+   ],
+   [
+    145,
+    "jungle"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Yasuo",
+    "position": "MIDDLE",
+    "raw": "Yasuo",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Elise",
+    "position": "JUNGLE",
+    "raw": "Elise",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Renata",
+    "position": "UTILITY",
+    "raw": "Renata",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kalista",
+    "position": "BOTTOM",
+    "raw": "Kalista",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Zaahen",
+    "position": "TOP",
+    "raw": "Zaahen",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Lillia",
+    "position": "TOP",
+    "raw": "Lillia",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Amumu",
+    "position": "BOTTOM",
+    "raw": "Amumu",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Velkoz",
+    "position": "MIDDLE",
+    "raw": "Velkoz",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Gangplank",
+    "position": "UTILITY",
+    "raw": "Gangplank",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Kaisa",
+    "position": "JUNGLE",
+    "raw": "Kaisa",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [],
+   "unverified": []
+  },
+  "real": {
+   "145": "jungle",
+   "157": "middle",
+   "161": "middle",
+   "32": "bottom",
+   "41": "support",
+   "429": "bottom",
+   "60": "jungle",
+   "876": "top",
+   "888": "support",
+   "904": "top"
+  },
+  "resolved": {
+   "145": {
+    "champion": "Kaisa",
+    "position": "JUNGLE",
+    "raw": "Kaisa",
+    "team": "CHAOS"
+   },
+   "157": {
+    "champion": "Yasuo",
+    "position": "MIDDLE",
+    "raw": "Yasuo",
+    "team": "ORDER"
+   },
+   "161": {
+    "champion": "Velkoz",
+    "position": "MIDDLE",
+    "raw": "Velkoz",
+    "team": "CHAOS"
+   },
+   "32": {
+    "champion": "Amumu",
+    "position": "BOTTOM",
+    "raw": "Amumu",
+    "team": "CHAOS"
+   },
+   "41": {
+    "champion": "Gangplank",
+    "position": "UTILITY",
+    "raw": "Gangplank",
+    "team": "CHAOS"
+   },
+   "429": {
+    "champion": "Kalista",
+    "position": "BOTTOM",
+    "raw": "Kalista",
+    "team": "ORDER"
+   },
+   "60": {
+    "champion": "Elise",
+    "position": "JUNGLE",
+    "raw": "Elise",
+    "team": "ORDER"
+   },
+   "876": {
+    "champion": "Lillia",
+    "position": "TOP",
+    "raw": "Lillia",
+    "team": "CHAOS"
+   },
+   "888": {
+    "champion": "Renata",
+    "position": "UTILITY",
+    "raw": "Renata",
+    "team": "ORDER"
+   },
+   "904": {
+    "champion": "Zaahen",
+    "position": "TOP",
+    "raw": "Zaahen",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

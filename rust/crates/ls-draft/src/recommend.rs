@@ -111,6 +111,16 @@ impl Context {
         &self.distributions
     }
 
+    /// Évaluateur, matrice et maîtrise, pour l'analyse de fin de draft.
+    #[must_use]
+    pub fn models(&self) -> crate::final_analysis::Models<'_> {
+        crate::final_analysis::Models {
+            evaluator: &self.evaluator,
+            matrix: &self.matrix,
+            mastery: &self.mastery,
+        }
+    }
+
     /// Ma maîtrise de `champion`, en log-odds (0 si inconnu ou jamais joué).
     fn mastery_logit(&self, champion: ChampionId) -> f64 {
         self.matrix

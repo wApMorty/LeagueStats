@@ -1,0 +1,247 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    254,
+    "Vi"
+   ],
+   [
+    45,
+    "Veigar"
+   ],
+   [
+    83,
+    "Yorick"
+   ],
+   [
+    127,
+    "Lissandra"
+   ],
+   [
+    147,
+    "Seraphine"
+   ],
+   [
+    119,
+    "Draven"
+   ],
+   [
+    267,
+    "Nami"
+   ],
+   [
+    777,
+    "Yone"
+   ],
+   [
+    11,
+    "MasterYi"
+   ],
+   [
+    517,
+    "Sylas"
+   ]
+  ],
+  "predicted": [
+   [
+    254,
+    "jungle"
+   ],
+   [
+    45,
+    "bottom"
+   ],
+   [
+    83,
+    "top"
+   ],
+   [
+    127,
+    "middle"
+   ],
+   [
+    147,
+    "support"
+   ],
+   [
+    119,
+    "middle"
+   ],
+   [
+    267,
+    "top"
+   ],
+   [
+    777,
+    "jungle"
+   ],
+   [
+    11,
+    "support"
+   ],
+   [
+    517,
+    "bottom"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Vi",
+    "position": "JUNGLE",
+    "raw": "Vi",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Veigar",
+    "position": "BOTTOM",
+    "raw": "Veigar",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Lissandra",
+    "position": "MIDDLE",
+    "raw": "Lissandra",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Seraphine",
+    "position": "UTILITY",
+    "raw": "Seraphine",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Draven",
+    "position": "TOP",
+    "raw": "Draven",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Nami",
+    "position": "MIDDLE",
+    "raw": "Nami",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Yone",
+    "position": "JUNGLE",
+    "raw": "Yone",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "MasterYi",
+    "position": "UTILITY",
+    "raw": "MasterYi",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Sylas",
+    "position": "BOTTOM",
+    "raw": "Sylas",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [
+    {
+     "champion_id": 119,
+     "predicted": "middle",
+     "real": "top"
+    },
+    {
+     "champion_id": 267,
+     "predicted": "top",
+     "real": "middle"
+    }
+   ],
+   "unverified": []
+  },
+  "real": {
+   "11": "support",
+   "119": "top",
+   "127": "middle",
+   "147": "support",
+   "254": "jungle",
+   "267": "middle",
+   "45": "bottom",
+   "517": "bottom",
+   "777": "jungle",
+   "83": "top"
+  },
+  "resolved": {
+   "11": {
+    "champion": "MasterYi",
+    "position": "UTILITY",
+    "raw": "MasterYi",
+    "team": "CHAOS"
+   },
+   "119": {
+    "champion": "Draven",
+    "position": "TOP",
+    "raw": "Draven",
+    "team": "CHAOS"
+   },
+   "127": {
+    "champion": "Lissandra",
+    "position": "MIDDLE",
+    "raw": "Lissandra",
+    "team": "ORDER"
+   },
+   "147": {
+    "champion": "Seraphine",
+    "position": "UTILITY",
+    "raw": "Seraphine",
+    "team": "ORDER"
+   },
+   "254": {
+    "champion": "Vi",
+    "position": "JUNGLE",
+    "raw": "Vi",
+    "team": "ORDER"
+   },
+   "267": {
+    "champion": "Nami",
+    "position": "MIDDLE",
+    "raw": "Nami",
+    "team": "CHAOS"
+   },
+   "45": {
+    "champion": "Veigar",
+    "position": "BOTTOM",
+    "raw": "Veigar",
+    "team": "ORDER"
+   },
+   "517": {
+    "champion": "Sylas",
+    "position": "BOTTOM",
+    "raw": "Sylas",
+    "team": "CHAOS"
+   },
+   "777": {
+    "champion": "Yone",
+    "position": "JUNGLE",
+    "raw": "Yone",
+    "team": "CHAOS"
+   },
+   "83": {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

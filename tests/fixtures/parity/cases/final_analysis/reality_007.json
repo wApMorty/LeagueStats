@@ -1,0 +1,236 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    98,
+    "Shen"
+   ],
+   [
+    22,
+    "Ashe"
+   ],
+   [
+    7,
+    "Leblanc"
+   ],
+   [
+    497,
+    "Rakan"
+   ],
+   [
+    32,
+    "Amumu"
+   ],
+   [
+    202,
+    "Jhin"
+   ],
+   [
+    115,
+    "Ziggs"
+   ],
+   [
+    893,
+    "Aurora"
+   ],
+   [
+    412,
+    "Thresh"
+   ],
+   [
+    875,
+    "Sett"
+   ]
+  ],
+  "predicted": [
+   [
+    98,
+    "top"
+   ],
+   [
+    22,
+    "bottom"
+   ],
+   [
+    7,
+    "middle"
+   ],
+   [
+    497,
+    "support"
+   ],
+   [
+    32,
+    "jungle"
+   ],
+   [
+    202,
+    "bottom"
+   ],
+   [
+    115,
+    "jungle"
+   ],
+   [
+    893,
+    "top"
+   ],
+   [
+    412,
+    "support"
+   ],
+   [
+    875,
+    "middle"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Shen",
+    "position": "TOP",
+    "raw": "",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ashe",
+    "position": "BOTTOM",
+    "raw": "Ashe",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Leblanc",
+    "position": "MIDDLE",
+    "raw": "Leblanc",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Rakan",
+    "position": "UTILITY",
+    "raw": "Rakan",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Amumu",
+    "position": "JUNGLE",
+    "raw": "Amumu",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Jhin",
+    "position": "BOTTOM",
+    "raw": "Jhin",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Ziggs",
+    "position": "JUNGLE",
+    "raw": "Ziggs",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Aurora",
+    "position": "TOP",
+    "raw": "Aurora",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Thresh",
+    "position": "UTILITY",
+    "raw": "Thresh",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Sett",
+    "position": "MIDDLE",
+    "raw": "Sett",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 10,
+   "mismatches": [],
+   "unverified": []
+  },
+  "real": {
+   "115": "jungle",
+   "202": "bottom",
+   "22": "bottom",
+   "32": "jungle",
+   "412": "support",
+   "497": "support",
+   "7": "middle",
+   "875": "middle",
+   "893": "top",
+   "98": "top"
+  },
+  "resolved": {
+   "115": {
+    "champion": "Ziggs",
+    "position": "JUNGLE",
+    "raw": "Ziggs",
+    "team": "CHAOS"
+   },
+   "202": {
+    "champion": "Jhin",
+    "position": "BOTTOM",
+    "raw": "Jhin",
+    "team": "CHAOS"
+   },
+   "22": {
+    "champion": "Ashe",
+    "position": "BOTTOM",
+    "raw": "Ashe",
+    "team": "ORDER"
+   },
+   "32": {
+    "champion": "Amumu",
+    "position": "JUNGLE",
+    "raw": "Amumu",
+    "team": "ORDER"
+   },
+   "412": {
+    "champion": "Thresh",
+    "position": "UTILITY",
+    "raw": "Thresh",
+    "team": "CHAOS"
+   },
+   "497": {
+    "champion": "Rakan",
+    "position": "UTILITY",
+    "raw": "Rakan",
+    "team": "ORDER"
+   },
+   "7": {
+    "champion": "Leblanc",
+    "position": "MIDDLE",
+    "raw": "Leblanc",
+    "team": "ORDER"
+   },
+   "875": {
+    "champion": "Sett",
+    "position": "MIDDLE",
+    "raw": "Sett",
+    "team": "CHAOS"
+   },
+   "893": {
+    "champion": "Aurora",
+    "position": "TOP",
+    "raw": "Aurora",
+    "team": "CHAOS"
+   },
+   "98": {
+    "champion": "Shen",
+    "position": "TOP",
+    "raw": "",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

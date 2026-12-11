@@ -1,0 +1,225 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    145,
+    "Kaisa"
+   ],
+   [
+    121,
+    "Khazix"
+   ],
+   [
+    45,
+    "Veigar"
+   ],
+   [
+    53,
+    "Blitzcrank"
+   ],
+   [
+    83,
+    "Yorick"
+   ],
+   [
+    799,
+    "Ambessa"
+   ],
+   [
+    143,
+    "Zyra"
+   ],
+   [
+    91,
+    "Talon"
+   ],
+   [
+    51,
+    "Caitlyn"
+   ],
+   [
+    142,
+    "Zoe"
+   ]
+  ],
+  "predicted": [
+   [
+    145,
+    "bottom"
+   ],
+   [
+    121,
+    "jungle"
+   ],
+   [
+    45,
+    "middle"
+   ],
+   [
+    53,
+    "support"
+   ],
+   [
+    83,
+    "top"
+   ],
+   [
+    799,
+    "support"
+   ],
+   [
+    143,
+    "top"
+   ],
+   [
+    91,
+    "jungle"
+   ],
+   [
+    51,
+    "middle"
+   ],
+   [
+    142,
+    "bottom"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Khazix",
+    "position": "JUNGLE",
+    "raw": "Khazix",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Veigar",
+    "position": "MIDDLE",
+    "raw": "Veigar",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Blitzcrank",
+    "position": "UTILITY",
+    "raw": "Blitzcrank",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Ambessa",
+    "position": "UTILITY",
+    "raw": "Ambessa",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zyra",
+    "position": "TOP",
+    "raw": "Zyra",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Caitlyn",
+    "position": "MIDDLE",
+    "raw": "Caitlyn",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Zoe",
+    "position": "BOTTOM",
+    "raw": "Zoe",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    799,
+    143,
+    91,
+    51,
+    142
+   ]
+  },
+  "real": {
+   "121": "jungle",
+   "145": "bottom",
+   "45": "middle",
+   "53": "support",
+   "83": "top"
+  },
+  "resolved": {
+   "121": {
+    "champion": "Khazix",
+    "position": "JUNGLE",
+    "raw": "Khazix",
+    "team": "ORDER"
+   },
+   "142": {
+    "champion": "Zoe",
+    "position": "BOTTOM",
+    "raw": "Zoe",
+    "team": "CHAOS"
+   },
+   "143": {
+    "champion": "Zyra",
+    "position": "TOP",
+    "raw": "Zyra",
+    "team": "CHAOS"
+   },
+   "145": {
+    "champion": "Kaisa",
+    "position": "BOTTOM",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   "45": {
+    "champion": "Veigar",
+    "position": "MIDDLE",
+    "raw": "Veigar",
+    "team": "ORDER"
+   },
+   "51": {
+    "champion": "Caitlyn",
+    "position": "MIDDLE",
+    "raw": "Caitlyn",
+    "team": "CHAOS"
+   },
+   "53": {
+    "champion": "Blitzcrank",
+    "position": "UTILITY",
+    "raw": "Blitzcrank",
+    "team": "ORDER"
+   },
+   "799": {
+    "champion": "Ambessa",
+    "position": "UTILITY",
+    "raw": "Ambessa",
+    "team": "CHAOS"
+   },
+   "83": {
+    "champion": "Yorick",
+    "position": "TOP",
+    "raw": "Yorick",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

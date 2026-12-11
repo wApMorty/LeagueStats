@@ -1,0 +1,237 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    120,
+    "Hecarim"
+   ],
+   [
+    145,
+    "Kaisa"
+   ],
+   [
+    26,
+    "Zilean"
+   ],
+   [
+    805,
+    "Locke"
+   ],
+   [
+    14,
+    "Sion"
+   ],
+   [
+    112,
+    "Viktor"
+   ],
+   [
+    77,
+    "Udyr"
+   ],
+   [
+    432,
+    "Bard"
+   ],
+   [
+    18,
+    "Tristana"
+   ],
+   [
+    23,
+    "Tryndamere"
+   ]
+  ],
+  "predicted": [
+   [
+    120,
+    "jungle"
+   ],
+   [
+    145,
+    "bottom"
+   ],
+   [
+    26,
+    "support"
+   ],
+   [
+    805,
+    "middle"
+   ],
+   [
+    14,
+    "top"
+   ],
+   [
+    112,
+    "middle"
+   ],
+   [
+    77,
+    "top"
+   ],
+   [
+    432,
+    "bottom"
+   ],
+   [
+    18,
+    "jungle"
+   ],
+   [
+    23,
+    "support"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Hecarim",
+    "position": "JUNGLE",
+    "raw": "Hecarim",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Kaisa",
+    "position": "",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Zilean",
+    "position": "UTILITY",
+    "raw": "Zilean",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Locke",
+    "position": "MIDDLE",
+    "raw": "Locke",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Sion",
+    "position": "TOP",
+    "raw": "Sion",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Viktor",
+    "position": "MIDDLE",
+    "raw": "Viktor",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Udyr",
+    "position": "TOP",
+    "raw": "Udyr",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Bard",
+    "position": "BOTTOM",
+    "raw": "Bard",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Tristana",
+    "position": "JUNGLE",
+    "raw": "Tristana",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Tryndamere",
+    "position": "UTILITY",
+    "raw": "Tryndamere",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    120,
+    145,
+    26,
+    805,
+    14
+   ]
+  },
+  "real": {
+   "112": "middle",
+   "18": "jungle",
+   "23": "support",
+   "432": "bottom",
+   "77": "top"
+  },
+  "resolved": {
+   "112": {
+    "champion": "Viktor",
+    "position": "MIDDLE",
+    "raw": "Viktor",
+    "team": "CHAOS"
+   },
+   "120": {
+    "champion": "Hecarim",
+    "position": "JUNGLE",
+    "raw": "Hecarim",
+    "team": "ORDER"
+   },
+   "14": {
+    "champion": "Sion",
+    "position": "TOP",
+    "raw": "Sion",
+    "team": "ORDER"
+   },
+   "145": {
+    "champion": "Kaisa",
+    "position": "",
+    "raw": "Kaisa",
+    "team": "ORDER"
+   },
+   "18": {
+    "champion": "Tristana",
+    "position": "JUNGLE",
+    "raw": "Tristana",
+    "team": "CHAOS"
+   },
+   "23": {
+    "champion": "Tryndamere",
+    "position": "UTILITY",
+    "raw": "Tryndamere",
+    "team": "CHAOS"
+   },
+   "26": {
+    "champion": "Zilean",
+    "position": "UTILITY",
+    "raw": "Zilean",
+    "team": "ORDER"
+   },
+   "432": {
+    "champion": "Bard",
+    "position": "BOTTOM",
+    "raw": "Bard",
+    "team": "CHAOS"
+   },
+   "77": {
+    "champion": "Udyr",
+    "position": "TOP",
+    "raw": "Udyr",
+    "team": "CHAOS"
+   },
+   "805": {
+    "champion": "Locke",
+    "position": "MIDDLE",
+    "raw": "Locke",
+    "team": "ORDER"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,682 @@
+{
+ "input": {
+  "duel": null,
+  "fallback_lane": null,
+  "fiche": {
+   "champion": 85,
+   "identity": "Assassin",
+   "inherited": [
+    "threats",
+    "wave_plan"
+   ],
+   "mid_game": null,
+   "opponent": 777,
+   "power_spikes": null,
+   "prio_1": "moi",
+   "prio_2": null,
+   "prio_3": null,
+   "prio_note": null,
+   "role": "top",
+   "source": null,
+   "threats": "Gank",
+   "wave_note": null,
+   "wave_plan": "freeze"
+  },
+  "indices": {},
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "kind": "analysis",
+  "lanes": {
+   "111": "support",
+   "117": "support",
+   "254": "middle",
+   "360": "bottom",
+   "429": "bottom",
+   "69": "middle",
+   "777": "top",
+   "805": "jungle",
+   "85": "top",
+   "91": "jungle"
+  },
+  "loadout": {
+   "champion_id": 1,
+   "state": "written"
+  },
+  "mastery_games": [
+   [
+    "Nilah",
+    27.135855054084544
+   ],
+   [
+    "Nilah",
+    -28.63566202521366
+   ],
+   [
+    "Nilah",
+    -17.73721982809105
+   ],
+   [
+    "Nilah",
+    23.612256501266536
+   ],
+   [
+    "Jhin",
+    15.412512552948954
+   ],
+   [
+    "Jhin",
+    6.968149678781053
+   ],
+   [
+    "Jhin",
+    -15.08786054689171
+   ],
+   [
+    "Jhin",
+    0.5081471274545564
+   ],
+   [
+    "Jhin",
+    -22.2203368803876
+   ],
+   [
+    "Jhin",
+    12.629652170306649
+   ],
+   [
+    "Jhin",
+    16.014857361004516
+   ],
+   [
+    "Jhin",
+    26.96037371753612
+   ],
+   [
+    "Jhin",
+    22.59471892830694
+   ],
+   [
+    "Jhin",
+    -4.671182577942435
+   ],
+   [
+    "Jhin",
+    -6.2280873327552335
+   ],
+   [
+    "Kalista",
+    28.234523831857118
+   ],
+   [
+    "Kalista",
+    24.88463371378232
+   ],
+   [
+    "Kalista",
+    -12.047042222580291
+   ],
+   [
+    "Kalista",
+    29.22403903148158
+   ],
+   [
+    "Ashe",
+    -22.109150620759028
+   ],
+   [
+    "Ashe",
+    13.960361410480402
+   ],
+   [
+    "Ashe",
+    1.928315059899056
+   ],
+   [
+    "Ashe",
+    -7.225184867002596
+   ],
+   [
+    "Ashe",
+    -26.410972032297856
+   ],
+   [
+    "Ashe",
+    9.381453697268562
+   ],
+   [
+    "Ashe",
+    10.496075158034756
+   ],
+   [
+    "Ashe",
+    25.44859804110756
+   ],
+   [
+    "Twitch",
+    16.255278174518722
+   ],
+   [
+    "Twitch",
+    12.1448771877564
+   ],
+   [
+    "Twitch",
+    12.836355141588157
+   ],
+   [
+    "Twitch",
+    -5.266264218693671
+   ],
+   [
+    "Twitch",
+    26.387273442558957
+   ],
+   [
+    "Lucian",
+    13.052457796479466
+   ],
+   [
+    "Lucian",
+    -29.489638027128866
+   ],
+   [
+    "Lucian",
+    5.520690579095614
+   ],
+   [
+    "Lucian",
+    -28.54841393013586
+   ],
+   [
+    "Lucian",
+    14.361182207078215
+   ],
+   [
+    "Lucian",
+    -14.17233382612925
+   ],
+   [
+    "Lucian",
+    -9.681617703227406
+   ],
+   [
+    "Lucian",
+    -5.847891700058614
+   ],
+   [
+    "Lucian",
+    -14.89194230048893
+   ],
+   [
+    "Lucian",
+    10.899601318566255
+   ],
+   [
+    "Lucian",
+    10.351348358420026
+   ],
+   [
+    "Lucian",
+    -23.930642969889252
+   ],
+   [
+    "Lucian",
+    -18.318057839393298
+   ],
+   [
+    "Aphelios",
+    17.476858996869048
+   ],
+   [
+    "Aphelios",
+    -13.48869404370879
+   ],
+   [
+    "Aphelios",
+    -6.628695794224452
+   ],
+   [
+    "Aphelios",
+    6.636143485277337
+   ],
+   [
+    "Corki",
+    -19.421360098350398
+   ],
+   [
+    "Corki",
+    -28.51970107362633
+   ],
+   [
+    "Corki",
+    -18.465164328686804
+   ],
+   [
+    "Corki",
+    -27.865284074361448
+   ],
+   [
+    "Corki",
+    5.2177591706891135
+   ],
+   [
+    "Corki",
+    -24.43698472922521
+   ],
+   [
+    "Corki",
+    28.24569144066694
+   ],
+   [
+    "Corki",
+    2.1623469807419227
+   ],
+   [
+    "Corki",
+    1.2676104533350028
+   ],
+   [
+    "Corki",
+    24.022408381337627
+   ],
+   [
+    "Corki",
+    -13.328344607191614
+   ],
+   [
+    "Yunara",
+    25.3372728736123
+   ],
+   [
+    "Yunara",
+    -4.1408915399647235
+   ],
+   [
+    "Yunara",
+    2.812265070000201
+   ],
+   [
+    "Jinx",
+    -28.754914616395272
+   ],
+   [
+    "Jinx",
+    10.15790428597758
+   ],
+   [
+    "Jinx",
+    26.146064165981414
+   ],
+   [
+    "Jinx",
+    -14.425018358607085
+   ],
+   [
+    "Jinx",
+    -11.90904543845162
+   ],
+   [
+    "Draven",
+    -17.328897491632656
+   ],
+   [
+    "Draven",
+    -18.38578696786533
+   ],
+   [
+    "Draven",
+    -16.83803658199463
+   ],
+   [
+    "Draven",
+    -21.21020244436292
+   ],
+   [
+    "Draven",
+    1.1993055418487515
+   ],
+   [
+    "Draven",
+    -4.9048759125632415
+   ],
+   [
+    "Draven",
+    -29.04886938507381
+   ],
+   [
+    "Draven",
+    -23.114961529349134
+   ],
+   [
+    "Draven",
+    12.388102530567544
+   ],
+   [
+    "Draven",
+    1.6519155850764733
+   ],
+   [
+    "Ezreal",
+    26.54717865909293
+   ],
+   [
+    "Ezreal",
+    18.33176405074783
+   ],
+   [
+    "Ezreal",
+    -15.018335777989783
+   ],
+   [
+    "Ezreal",
+    -19.20109927781631
+   ],
+   [
+    "Ezreal",
+    -12.747298543555619
+   ],
+   [
+    "Ezreal",
+    -16.074066462784117
+   ]
+  ],
+  "part": "draft",
+  "session": {
+   "actions": [
+    [
+     {
+      "actorCellId": 0,
+      "championId": 254,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 5,
+      "championId": 429,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 6,
+      "championId": 91,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 1,
+      "championId": 360,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 2,
+      "championId": 111,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 7,
+      "championId": 117,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 8,
+      "championId": 69,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 3,
+      "championId": 85,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 4,
+      "championId": 805,
+      "completed": true,
+      "type": "pick"
+     }
+    ],
+    [
+     {
+      "actorCellId": 9,
+      "championId": 777,
+      "completed": true,
+      "type": "pick"
+     }
+    ]
+   ],
+   "localPlayerCellId": 3,
+   "myTeam": [
+    {
+     "assignedPosition": "jungle",
+     "cellId": 0,
+     "championId": 254
+    },
+    {
+     "assignedPosition": "bottom",
+     "cellId": 1,
+     "championId": 360
+    },
+    {
+     "assignedPosition": "utility",
+     "cellId": 2,
+     "championId": 111
+    },
+    {
+     "assignedPosition": "top",
+     "cellId": 3,
+     "championId": 85
+    },
+    {
+     "assignedPosition": "middle",
+     "cellId": 4,
+     "championId": 805
+    }
+   ],
+   "theirTeam": [
+    {
+     "cellId": 5,
+     "championId": 429
+    },
+    {
+     "cellId": 6,
+     "championId": 91
+    },
+    {
+     "cellId": 7,
+     "championId": 117
+    },
+    {
+     "cellId": 8,
+     "championId": 69
+    },
+    {
+     "cellId": 9,
+     "championId": 777
+    }
+   ],
+   "timer": {
+    "phase": "FINALIZATION"
+   }
+  }
+ },
+ "output": {
+  "analysis": {
+   "draft_diff": 4.445883607285794,
+   "draft_probability": 0.522229418036429,
+   "evaluation": "Bon avantage de draft",
+   "lines": [
+    {
+     "ally": {
+      "matchup": 2.640618851235099,
+      "name": "Kennen",
+      "synergy": 0.4110855472992059,
+      "total": 3.0503798988794295
+     },
+     "duel": 1.9704897589624681,
+     "enemy": {
+      "matchup": -1.9307678963760122,
+      "name": "Yone",
+      "synergy": -0.2460452444949357,
+      "total": -2.1763995759745747
+     }
+    },
+    {
+     "ally": {
+      "matchup": 0.23665661290568352,
+      "name": "Locke",
+      "synergy": 0.40914343281194254,
+      "total": 0.6457750344633251
+     },
+     "duel": 0.08790047441659121,
+     "enemy": {
+      "matchup": 0.21412979044246327,
+      "name": "Talon",
+      "synergy": -0.9964958980704597,
+      "total": -0.7824328896702981
+     }
+    },
+    {
+     "ally": {
+      "matchup": null,
+      "name": "Vi",
+      "synergy": 0.0,
+      "total": 0.0
+     },
+     "duel": -1.7517031184958454,
+     "enemy": {
+      "matchup": 3.0162981672190003,
+      "name": "Cassiopeia",
+      "synergy": 0.051165754422022314,
+      "total": 3.0672745712101324
+     }
+    },
+    {
+     "ally": {
+      "matchup": -1.8745479220801609,
+      "name": "Samira",
+      "synergy": 2.8696440045055116,
+      "total": 0.997241861782816
+     },
+     "duel": -0.5279588366403576,
+     "enemy": {
+      "matchup": -0.6927170919526715,
+      "name": "Kalista",
+      "synergy": 1.6214036587209768,
+      "total": 0.9291039849541383
+     }
+    },
+    {
+     "ally": {
+      "matchup": -0.26148499556088445,
+      "name": "Nautilus",
+      "synergy": 2.25757192881072,
+      "total": 1.9965583775333973
+     },
+     "duel": 0.20062575144460526,
+     "enemy": {
+      "matchup": 0.23192237345268651,
+      "name": "Lulu",
+      "synergy": 0.11962804132423788,
+      "total": 0.35154651339538434
+     }
+    }
+   ],
+   "loadout": {
+    "champion_id": 1,
+    "state": "written"
+   },
+   "plan": {
+    "champion": 85,
+    "duel": null,
+    "indices": [],
+    "names": {
+     "777": "Yone",
+     "85": "Kennen"
+    },
+    "opponent": 777,
+    "plan": {
+     "champion": 85,
+     "identity": "Assassin",
+     "inherited": [
+      "threats",
+      "wave_plan"
+     ],
+     "mid_game": null,
+     "opponent": 777,
+     "power_spikes": null,
+     "prio_1": "moi",
+     "prio_2": null,
+     "prio_3": null,
+     "prio_note": null,
+     "role": "top",
+     "source": null,
+     "threats": "Gank",
+     "wave_note": null,
+     "wave_plan": "freeze"
+    },
+    "role": "top"
+   },
+   "reality": null,
+   "win_probability": 0.522229418036429
+  },
+  "duel_cells": [
+   "<    +2.0",
+   "=    +0.1",
+   ">    -1.8",
+   "=    -0.5",
+   "=    +0.2"
+  ],
+  "evaluation_line": "Bon avantage de draft (+4.45% d'écart total)",
+  "face_offs": [
+   [
+    3,
+    4,
+    true
+   ],
+   [
+    4,
+    1,
+    true
+   ],
+   [
+    0,
+    3,
+    true
+   ],
+   [
+    1,
+    0,
+    true
+   ],
+   [
+    2,
+    2,
+    true
+   ]
+  ]
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

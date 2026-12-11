@@ -1,0 +1,237 @@
+{
+ "input": {
+  "kind": "reality",
+  "names": [
+   [
+    77,
+    "Udyr"
+   ],
+   [
+    131,
+    "Diana"
+   ],
+   [
+    51,
+    "Caitlyn"
+   ],
+   [
+    164,
+    "Camille"
+   ],
+   [
+    2,
+    "Olaf"
+   ],
+   [
+    222,
+    "Jinx"
+   ],
+   [
+    147,
+    "Seraphine"
+   ],
+   [
+    805,
+    "Locke"
+   ],
+   [
+    33,
+    "Rammus"
+   ],
+   [
+    150,
+    "Gnar"
+   ]
+  ],
+  "predicted": [
+   [
+    77,
+    "jungle"
+   ],
+   [
+    131,
+    "middle"
+   ],
+   [
+    51,
+    "bottom"
+   ],
+   [
+    164,
+    "support"
+   ],
+   [
+    2,
+    "top"
+   ],
+   [
+    222,
+    "jungle"
+   ],
+   [
+    147,
+    "bottom"
+   ],
+   [
+    805,
+    "support"
+   ],
+   [
+    33,
+    "middle"
+   ],
+   [
+    150,
+    "top"
+   ]
+  ],
+  "roster": [
+   {
+    "champion": "Udyr",
+    "position": "JUNGLE",
+    "raw": "Udyr",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Diana",
+    "position": "MIDDLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Caitlyn",
+    "position": "BOTTOM",
+    "raw": "Caitlyn",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Camille",
+    "position": "UTILITY",
+    "raw": "Camille",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Olaf",
+    "position": "TOP",
+    "raw": "Olaf",
+    "team": "ORDER"
+   },
+   {
+    "champion": "Jinx",
+    "position": "JUNGLE",
+    "raw": "Jinx",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Seraphine",
+    "position": "BOTTOM",
+    "raw": "Seraphine",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Locke",
+    "position": "UTILITY",
+    "raw": "Locke",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Rammus",
+    "position": "TOP",
+    "raw": "Rammus",
+    "team": "CHAOS"
+   },
+   {
+    "champion": "Gnar",
+    "position": "TOP",
+    "raw": "Gnar",
+    "team": "CHAOS"
+   }
+  ]
+ },
+ "output": {
+  "comparison": {
+   "checked": 5,
+   "mismatches": [],
+   "unverified": [
+    222,
+    147,
+    805,
+    33,
+    150
+   ]
+  },
+  "real": {
+   "131": "middle",
+   "164": "support",
+   "2": "top",
+   "51": "bottom",
+   "77": "jungle"
+  },
+  "resolved": {
+   "131": {
+    "champion": "Diana",
+    "position": "MIDDLE",
+    "raw": "Diana",
+    "team": "ORDER"
+   },
+   "147": {
+    "champion": "Seraphine",
+    "position": "BOTTOM",
+    "raw": "Seraphine",
+    "team": "CHAOS"
+   },
+   "150": {
+    "champion": "Gnar",
+    "position": "TOP",
+    "raw": "Gnar",
+    "team": "CHAOS"
+   },
+   "164": {
+    "champion": "Camille",
+    "position": "UTILITY",
+    "raw": "Camille",
+    "team": "ORDER"
+   },
+   "2": {
+    "champion": "Olaf",
+    "position": "TOP",
+    "raw": "Olaf",
+    "team": "ORDER"
+   },
+   "222": {
+    "champion": "Jinx",
+    "position": "JUNGLE",
+    "raw": "Jinx",
+    "team": "CHAOS"
+   },
+   "33": {
+    "champion": "Rammus",
+    "position": "TOP",
+    "raw": "Rammus",
+    "team": "CHAOS"
+   },
+   "51": {
+    "champion": "Caitlyn",
+    "position": "BOTTOM",
+    "raw": "Caitlyn",
+    "team": "ORDER"
+   },
+   "77": {
+    "champion": "Udyr",
+    "position": "JUNGLE",
+    "raw": "Udyr",
+    "team": "ORDER"
+   },
+   "805": {
+    "champion": "Locke",
+    "position": "UTILITY",
+    "raw": "Locke",
+    "team": "CHAOS"
+   }
+  }
+ },
+ "probe": "final_analysis",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
