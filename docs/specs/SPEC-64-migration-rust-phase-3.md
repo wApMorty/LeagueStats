@@ -1,9 +1,8 @@
 # SPEC-64 — Migration Rust, phase 3 : `ls-model` (analysis, winprob, coaching)
 
-**Statut** : 🟠 Implémentée le 2026-12-11 (330 à 341, écarts en §8). Rédigée le 2026-12-11, arbitrages
-validés par @pj35 le 2026-12-11 (§2). Reste la recette de @pj35 : import à blanc de la vraie base et de
-`crawl.db`, recalcul du coaching (critère 8), `ls-train` de bout en bout, scrape réel par `ls-update`
-(critère 7).
+**Statut** : ✅ Implémentée et recettée le 2026-12-11 (330 à 341, écarts en §8, recette dans
+`docs/migration/IMPORT_DRY_RUN.md`). Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11
+(§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 3 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-model` : analysis, winprob, coaching ».

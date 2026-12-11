@@ -89,7 +89,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
 | 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟠 CI (`sqlx prepare --check`) à confirmer au push |
 | 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟠 implémentée, scrape croisé à faire |
-| 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | 🟠 implémentée, import à blanc et recalcul à faire |
+| 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | ✅ |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟡 rédigée |
 | 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟡 rédigée |
 | 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟡 rédigée |
@@ -164,7 +164,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 338 | `ls-scrape::onetricks` (page, décodage `__NEXT_DATA__`) ; coaching : métriques, grille, constats ; sondes `coaching_metrics`, `grid`, `coaching_findings` | 5 | 335 | ✅ 63 cas (`coaching_metrics` 50, `grid` 12, `coaching_findings` 1 : 37 parties analysées, 58 constats) |
 | 339 | Coaching : progression, objectifs, rapport, résultats, rang ; sondes `progression`, `results` | 3 | 338 | ✅ 19 cas (`progression` 12 dont un scénario d'objectifs et de bilan, `results` 7) ; `libm` (MIT) pour `erf` |
 | 340 | Recalculs après scrape dans `ls-update` (`refresh::after_scrape`), couches | 2 | 334, 336 | ✅ sur `parity.db` et `crawl_parity.db` importés : 508 scores, 2 K, 10 picks, 479 parties top ; `crawl.db` absent : indices sautés, aucun fichier créé |
-| 341 | Bench, recalcul du coaching sur l'import à blanc (§6, critère 8), clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 337, 339, 340 | ⬜ bench livré (`BASELINE.md`, phase 3 : draft ×7, entraînement ×39) et outil de recalcul `recompute_coaching` ; reste l'import à blanc de la vraie base et du `crawl.db` par @pj35, puis le recalcul (critère 8) et `ls-train` de bout en bout |
+| 341 | Bench, recalcul du coaching sur l'import à blanc (§6, critère 8), clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 337, 339, 340 | ✅ bench (`BASELINE.md`, phase 3 : draft ×7, entraînement ×39) ; recette de @pj35 le 2026-12-11 : import à blanc (444 parties, crawl 33 770), recalcul du coaching 0 écart de métrique et 1 constat manquant côté Python (`IMPORT_DRY_RUN.md`), `ls-train` et `ls-update` réels |
 
 ### SPEC-65 — Phase 4 : `ls-draft`, moteur de draft, recommandations, loadout
 

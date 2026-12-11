@@ -88,3 +88,15 @@ métriques puis les constats en deux écritures validées séparément ; une int
 laisse la partie sans constat, et elle n'est jamais reprise (une partie est « analysée » dès qu'elle a
 des métriques). Le Rust écrit les deux dans une transaction (`store_game_analysis`). Bug Python non
 corrigé (ADR-005 : sans gêne d'usage, un constat sur 789).
+
+**Entraînement de bout en bout (critère 6)** : `ls-train --crawl <import>/crawl.db` contre
+`report(Path("data/crawl.db"))` du Python, tous deux sans a priori de draft (un `--crawl` ou un chemin
+le met à 0 des deux côtés) : 254 882 images d'entraînement, 63 313 de validation ; Brier 0,1542 sans
+l'or, 0,1520 avec, 0,1547 en validation croisée, écarts par décile 2,2 / 3,0 / 1,6 pts, identiques à 4
+décimales. Identifiants différents (`wp-a9fe8531` contre `wp-0c532ef4`) : SHA-256 contre SHA-1, voir la
+spec §8. Durée Python 27 min 23 s. Pour mémoire, le Python avec le draft de `db.db` donne 0,1528 /
+0,1505 / 0,1525.
+
+**Scrape réel (critère 7)** : `ls-update --out <import>/import.db` : 343 pages planifiées, 859 ok, 0
+en échec, 57 355 matchups et 48 837 synergies, 0 avertissement, 95 s ; puis `champion_scores` (511
+lignes), shrink K (2 tables), `pick_order` (10 picks) et `lane_indices` (32 400 parties top) recalculés.
