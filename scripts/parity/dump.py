@@ -149,6 +149,17 @@ Sondes :
   (inconnue : celle par défaut) ; maîtrise tirée de `random.Random(rowid)`. `_draft_recommend_case`
   produit un cas depuis la description d'une draft : la tâche 348 s'en sert pour le corpus du crawl.
 
+- `draft_bans` (SPEC-65 §4.4, tâche 344) : `BanAdvisor._ban_lane`, `_recommendations` et `advice` sur
+  un moniteur minimal. Un cas = un état de draft, un pool et ce que le moniteur sait de lui. Entrée
+  `{k_matchup, k_synergy, pool, pool_lane, declared_lane, has_pool_name, cached, state, limit}` : `pool`
+  en identifiants, `cached` = les lignes que `get_pool_ban_recommendations(nom, 15)` rend pour le pool
+  nommé (`[id, menace, valeur, id de la réponse, matchups]`, `[]` sans cache), `has_pool_name` faux = pas
+  de nom de pool (jamais de cache), `state` = `{ally_picks, enemy_picks, ally_bans, enemy_bans,
+  ally_positions, local_cell}`. Sortie `{ban_lane, recommendations (3 lignes), advice (limit lignes),
+  gains}`, champions en identifiants. Variantes par pool de `pools.json` : cache utilisé, filtré par des
+  bans, épuisé par les indisponibles, poste joué différent du déclaré, sans nom de pool, poste assigné
+  par le client, poste dominant, cache absent ; plus un pool vide.
+
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
     python -m scripts.parity.dump champion_names
@@ -217,6 +228,7 @@ from src.constants import CHAMPIONS_BY_ROLE
 from src.db import Database
 from src.data_quality import check_completeness
 from src.draft import phases as draft_phases
+from src.draft.ban_advice import BanAdvisor
 from src.draft.recommendations import DraftRecommender
 from src.draft.search import CandidatePool, DraftSearch
 from src.draft.snapshot import Analysis
@@ -3605,6 +3617,122 @@ def _crawl_recommend_cases(
         yield case_input, output, TOLERANCE, "crawl_"
 
 
+def _bans_state(spec: dict[str, Any]) -> DraftState:
+    """`DraftState` des cas de `draft_bans` : picks, bans (identifiants) et postes assignés."""
+    return DraftState(
+        ally_picks=list(spec["ally_picks"]),
+        enemy_picks=list(spec["enemy_picks"]),
+        ally_bans=list(spec["ally_bans"]),
+        enemy_bans=list(spec["enemy_bans"]),
+        ally_positions={int(cell): lane for cell, lane in spec["ally_positions"].items()},
+        local_player_cell_id=spec["local_cell"],
+    )
+
+
+def _threat_json(row: tuple[Any, ...], ids: dict[str, int]) -> list[Any]:
+    """Une ligne de menace `(ennemi, menace, valeur, réponse, matchups)` en identifiants."""
+    return [ids[row[0]], row[1], row[2], ids[row[3]], row[4]]
+
+
+def _draft_bans_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `draft_bans` : le conseil de ban d'un moniteur minimal, cache présent ou non."""
+    db = _memory_database(conn)
+    ks = _evaluator(db)[1]
+    ids = {name: champion_id for champion_id, name in db.get_all_champion_names().items()}
+    lower_ids = {name.lower(): champion_id for name, champion_id in ids.items()}
+    recommender = BanRecommender(db)
+    _silently(db.init_pool_ban_recommendations_table)  # la copie mémoire, jamais parity.db
+    empty = {
+        "ally_picks": [],
+        "enemy_picks": [],
+        "ally_bans": [],
+        "enemy_bans": [],
+        "ally_positions": {},
+        "local_cell": None,
+    }
+
+    def case(
+        pool: list[str],
+        pool_name: str | None,
+        pool_lane: str | None,
+        declared: str | None,
+        spec: dict[str, Any],
+        limit: int,
+    ) -> tuple[Any, ...]:
+        monitor = SimpleNamespace(
+            verbose=False,
+            pool_name=pool_name,
+            pool_lane=pool_lane,
+            pool_declared_lane=declared,
+            current_pool=pool,
+            last_draft_state=None,
+            assistant=SimpleNamespace(
+                db=db, get_ban_recommendations=recommender.get_ban_recommendations
+            ),
+            _get_display_name=lambda champion_id: db.get_all_champion_names().get(
+                champion_id, f"Champion{champion_id}"
+            ),
+        )
+        advisor = BanAdvisor(monitor)
+        state = _bans_state(spec)
+        cached = (
+            [_threat_json(row, ids) for row in db.get_pool_ban_recommendations(pool_name, 15)]
+            if pool_name
+            else []
+        )
+        lane, _ = _silently(advisor._ban_lane, state)
+        recommendations, _ = _silently(advisor._recommendations, state)
+        (advice, gains), _ = _silently(advisor.advice, state, limit, lower_ids)
+        case_input = {
+            **ks,
+            "pool": [ids[name] for name in pool],
+            "pool_lane": pool_lane,
+            "declared_lane": declared,
+            "has_pool_name": bool(pool_name),
+            "cached": cached,
+            "state": spec,
+            "limit": limit,
+        }
+        output = {
+            "ban_lane": lane,
+            "recommendations": [_threat_json(row, ids) for row in recommendations],
+            "advice": [
+                [
+                    item.champion_id,
+                    item.gain,
+                    ids[item.best_response],
+                    item.best_response_value,
+                    item.matchups,
+                ]
+                for item in advice
+            ],
+            "gains": {str(champion_id): gain for champion_id, gain in gains.items()},
+        }
+        return case_input, output
+
+    for index, (pool, lane) in enumerate(_named_pools(db)):
+        name = f"pool-{index}"
+        # Comme `precalculate_pool_bans`, avec l'ordre de départage des égalités de la décision 5.
+        threats = sorted(
+            recommender._rank_threats(pool, lane), key=lambda row: (-row[1], row[0].casefold())
+        )
+        db.save_pool_ban_recommendations(name, threats)
+        top = [ids[row[0]] for row in threats[:15]]
+        other = next(candidate for candidate in LANES if candidate != lane)
+        bans = {**empty, "ally_bans": top[:1], "enemy_bans": top[1:2], "ally_picks": top[2:3]}
+        exhausted = {**empty, "ally_bans": top[:8], "enemy_bans": top[8:15]}
+        position = {**empty, "ally_positions": {"2": lane}, "local_cell": 2}
+        yield case(pool, name, lane, lane, empty, 3)
+        yield case(pool, name, lane, lane, bans, 4)
+        yield case(pool, name, lane, lane, exhausted, 3)
+        yield case(pool, name, other, lane, bans, 3)
+        yield case(pool, None, lane, lane, bans, 4)
+        yield case(pool, None, None, None, position, 3)
+        yield case(pool, name, None, None, bans, 4)
+        yield case(pool, "absent-pool", lane, lane, bans, 3)
+    yield case([], None, "top", "top", empty, 3)
+
+
 PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "champion_names": _champion_names_probe,
     "reference_tables": _reference_tables_probe,
@@ -3639,6 +3767,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "results": _results_probe,
     "draft_parse": _draft_parse_probe,
     "draft_recommend": _draft_recommend_probe,
+    "draft_bans": _draft_bans_probe,
 }
 
 

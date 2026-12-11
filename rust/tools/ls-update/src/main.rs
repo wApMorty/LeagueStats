@@ -71,6 +71,7 @@ fn refresh_lines(report: &RefreshReport) -> Vec<String> {
         line("shrink K", "tables", &report.shrink_k),
         line("pick_order", "picks", &report.pick_order),
         line("lane_indices", "parties top", &report.lane_indices),
+        line("pool_bans", "pools", &report.pool_bans),
     ]
 }
 
@@ -275,12 +276,14 @@ mod tests {
             shrink_k: step(StepStatus::Skipped),
             pick_order: step(StepStatus::Failed("x".into())),
             lane_indices: step(StepStatus::Skipped),
+            pool_bans: step(StepStatus::Done),
         };
         let lines = refresh_lines(&report);
         assert!(lines[0].starts_with("[OK] champion_scores") && lines[0].contains('3'));
         assert!(lines[1].starts_with("[INFO] shrink K"));
         assert!(lines[2].starts_with("[ALERTE] pick_order") && lines[2].ends_with(": x"));
         assert!(lines[3].starts_with("[INFO] lane_indices"));
+        assert!(lines[4].starts_with("[OK] pool_bans") && lines[4].contains("3 pools"));
     }
 
     #[test]

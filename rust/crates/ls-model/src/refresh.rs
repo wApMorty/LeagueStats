@@ -1,23 +1,31 @@
-//! Recalculs après un scrape (`pipeline.py`, étapes 3, 4, 4c et 4d ; SPEC-64 §4.4) : scores des
-//! champions, K du shrink, ordre de pick et indices par poste. Les bans de pool (phase 4) et la
-//! réparation ciblée (4b) n'en font pas partie.
+//! Recalculs après un scrape (`pipeline.py`, étapes 3, 4, 4c et 4d ; SPEC-64 §4.4, SPEC-65 §4.3) :
+//! scores des champions, K du shrink, ordre de pick, indices par poste et bans de pool. La
+//! réparation ciblée (4b) n'en fait pas partie.
 //!
 //! Chaque étape est indépendante : un échec est consigné dans le [`RefreshReport`], les autres
 //! étapes tournent, et la valeur déjà stockée reste en place.
 
+use std::collections::BTreeMap;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use ls_db::repo::derived::{DerivedKey, get_derived, put_derived};
+use ls_db::repo::pool_bans::{PoolBanRow, replace_pool_bans};
+use ls_db::repo::pools::{list_pool_champions, list_pools};
 use ls_db::repo::reference::{ChampionScoreRow, replace_champion_scores};
 use ls_db::{CrawlDb, Db, DbError};
+use ls_domain::{ChampionId, Role};
 use serde_json::{Value, json};
 
+use crate::ModelError;
+use crate::bans::rank_threats;
 use crate::blindability::compute_blindability;
 use crate::champion_scores::compute_all;
+use crate::game_eval::GameEvaluator;
 use crate::lane_indices;
 use crate::matrix::MatchupMatrix;
 use crate::pick_order::{pick_order, to_meta};
-use crate::shrink::shrink_k_values;
+use crate::pool::value::{PoolEvaluator, dominant_lane};
+use crate::shrink::{read_shrink_k, shrink_k_values};
 
 /// Issue d'une étape.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -35,7 +43,7 @@ pub enum StepStatus {
 pub struct StepReport {
     /// Issue de l'étape.
     pub status: StepStatus,
-    /// Lignes de scores, tables de K, picks ou parties du poste top écrits ; 0 hors `Done`.
+    /// Lignes de scores, tables de K, picks, parties du poste top ou pools écrits ; 0 hors `Done`.
     pub count: usize,
 }
 
@@ -62,7 +70,7 @@ impl StepReport {
     }
 }
 
-/// Bilan des quatre étapes.
+/// Bilan des cinq étapes.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RefreshReport {
     /// `champion_scores` : lignes écrites.
@@ -73,6 +81,8 @@ pub struct RefreshReport {
     pub pick_order: StepReport,
     /// Indices par poste : parties mesurées au poste top.
     pub lane_indices: StepReport,
+    /// Bans de pool : pools dont le cache a été écrit.
+    pub pool_bans: StepReport,
 }
 
 /// Recalcule tout ce qui dérive des matchups après un scrape. `crawl` absent : les indices sont
@@ -91,6 +101,11 @@ pub async fn after_scrape(db: &Db, crawl: Option<&CrawlDb>) -> RefreshReport {
             StepReport::failed(err),
         ),
     };
+    // Après le K du shrink : les bans se lisent avec le K qui vient d'être mesuré.
+    let pool_bans = match &matrix {
+        Ok(matrix) => pool_bans_step(db, matrix).await,
+        Err(err) => StepReport::failed(err),
+    };
     let lane_indices = match crawl {
         Some(crawl) => lane_indices_step(db, crawl).await,
         None => StepReport::skipped(),
@@ -100,6 +115,7 @@ pub async fn after_scrape(db: &Db, crawl: Option<&CrawlDb>) -> RefreshReport {
         shrink_k,
         pick_order,
         lane_indices,
+        pool_bans,
     }
 }
 
@@ -196,13 +212,69 @@ async fn lane_indices_step(db: &Db, crawl: &CrawlDb) -> StepReport {
     }
 }
 
+/// Bans de chaque pool de `pools` (`precalculate_all_custom_pool_bans`) : toutes les menaces du
+/// poste du pool, ou à défaut de son poste dominant. Un pool vide ou sans menace n'écrit rien et
+/// garde son cache ; le bilan compte les pools écrits.
+async fn pool_bans_step(db: &Db, matrix: &MatchupMatrix) -> StepReport {
+    match write_pool_bans(db, matrix).await {
+        Ok(written) => StepReport::done(written),
+        Err(err) => StepReport::failed(err),
+    }
+}
+
+async fn write_pool_bans(db: &Db, matrix: &MatchupMatrix) -> Result<usize, ModelError> {
+    let k = read_shrink_k(db).await?;
+    let game = GameEvaluator::new(matrix, k.matchup_or_fallback(), k.synergy_or_fallback());
+    let mut members: BTreeMap<i64, Vec<ChampionId>> = BTreeMap::new();
+    for row in list_pool_champions(db).await? {
+        if let Ok(id) = u32::try_from(row.champion_id) {
+            members.entry(row.pool_id).or_default().push(ChampionId(id));
+        }
+    }
+    let now_ms = now_ms();
+    let mut written = 0;
+    for pool in list_pools(db).await? {
+        let champions = members.remove(&pool.id).unwrap_or_default();
+        if champions.is_empty() {
+            continue;
+        }
+        let lane = pool
+            .role
+            .and_then(|role| role.parse::<Role>().ok())
+            .or_else(|| dominant_lane(matrix, &champions));
+        let evaluator = PoolEvaluator::new(matrix, &game, lane);
+        let rows: Vec<PoolBanRow> = rank_threats(matrix, &evaluator, &champions, &[])
+            .into_iter()
+            .zip(1_i64..)
+            .map(|(threat, rank)| PoolBanRow {
+                rank,
+                champion_id: i64::from(threat.enemy.0),
+                score: threat.threat,
+                best_response_champion: i64::from(threat.best_response_champion.0),
+                best_response_value: threat.best_response_value,
+                matchups_count: i64::try_from(threat.matchups_count).unwrap_or(i64::MAX),
+            })
+            .collect();
+        if rows.is_empty() {
+            continue;
+        }
+        replace_pool_bans(db, pool.id, &rows, now_ms).await?;
+        written += 1;
+    }
+    Ok(written)
+}
+
+/// Maintenant, en ms depuis l'époque Unix (UTC).
+fn now_ms() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| i64::try_from(d.as_millis()).unwrap_or(i64::MAX))
+}
+
 /// Écrit une valeur dérivée, datée de maintenant, dans sa propre transaction.
 async fn put(db: &Db, key: DerivedKey, value: &Value) -> Result<(), DbError> {
-    let now_ms = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |d| i64::try_from(d.as_millis()).unwrap_or(i64::MAX));
     let mut tx = db.begin().await?;
-    put_derived(&mut tx, key, value, now_ms).await?;
+    put_derived(&mut tx, key, value, now_ms()).await?;
     tx.commit().await?;
     Ok(())
 }

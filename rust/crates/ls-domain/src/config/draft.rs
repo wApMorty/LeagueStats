@@ -25,3 +25,11 @@ pub const DEFAULT_SYNERGY_WEIGHT: f64 = 0.5;
 /// (SPEC-65 §2, critère 5) Plafond du 90e centile de `recommend`, en ms, sur le corpus de la sonde
 /// `draft_recommend` : le bench `ls-draft/tests/bench.rs` échoue au-delà.
 pub const DRAFT_RECOMMEND_P90_MS: f64 = 200.0;
+
+/// (`ban_advice._PRECALCULATED_LIMIT`) Bans lus dans le cache `pool_bans` avant filtrage des
+/// indisponibles : assez pour qu'il en reste 3 même après les bans alliés et ennemis.
+pub const PRECALCULATED_BANS_LIMIT: usize = 15;
+
+/// (`draft_config.GRIMOIRE_BAN_ROWS`) Menaces lues pour annoter le grimoire : un gain par champion
+/// menaçant, au-delà des bans affichés.
+pub const GRIMOIRE_BAN_ROWS: usize = 250;

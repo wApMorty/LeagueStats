@@ -1,0 +1,30 @@
+{
+ "input": {
+  "cached": [],
+  "declared_lane": "top",
+  "has_pool_name": false,
+  "k_matchup": 1552.0,
+  "k_synergy": 5854.9,
+  "limit": 3,
+  "pool": [],
+  "pool_lane": "top",
+  "state": {
+   "ally_bans": [],
+   "ally_picks": [],
+   "ally_positions": {},
+   "enemy_bans": [],
+   "enemy_picks": [],
+   "local_cell": null
+  }
+ },
+ "output": {
+  "advice": [],
+  "ban_lane": "top",
+  "gains": {},
+  "recommendations": []
+ },
+ "probe": "draft_bans",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

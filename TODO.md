@@ -174,7 +174,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 |---|---|---:|---|---|
 | 342 | État : `DraftState`, phases, `parse_session`, rôles, pool et préférences en lecture ; sonde `draft_parse` | 5 | SPEC-64 | ✅ 50 cas `draft_parse` (sessions `lcu_forms`, régression cellule 0, 40 synthétiques) |
 | 343 | Moteur : scoring, `DraftSearch`, `Context`, `recommend` ; sonde `draft_recommend` sur le corpus | 5 | 342 | ✅ 478 drafts de `parity.db`, 4 138 préfixes, top-n complet égal au Python (1e-9) ; `SEARCH_TOP_N` = 8 (Python) |
-| 344 | Bans : conseil de ban, cache `pool_bans`, migration, recalcul après scrape ; sonde `draft_bans` | 3 | 343 | ⬜ |
+| 344 | Bans : conseil de ban, cache `pool_bans`, migration, recalcul après scrape ; sonde `draft_bans` | 3 | 343 | ✅ 121 cas `draft_bans` ; `pool_bans` porte aussi meilleure réponse, valeur, matchups (cache Python) ; recalcul vérifié par `after_scrape` sur `parity.db` (82 et 71 menaces) |
 | 345 | Fin de draft : analyse finale, vérification des postes, rapprochement des prédictions, avis de calibration ; sonde `final_analysis` | 5 | 343 | ⬜ |
 | 346 | Conseils et instantané : `snapshot`, place de pick, échange de rôle, duel ; sondes | 3 | 343 | ⬜ |
 | 347 | Loadout : sélection de build, décision de cible ; sondes `loadout_build`, `loadout_target` | 5 | 342, SPEC-64 (338) | ⬜ |

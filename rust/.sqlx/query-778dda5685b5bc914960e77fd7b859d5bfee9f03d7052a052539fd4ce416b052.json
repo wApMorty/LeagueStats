@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO pool_bans (pool_id, rank, champion_id, score, best_response_champion, best_response_value, matchups_count, computed_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "778dda5685b5bc914960e77fd7b859d5bfee9f03d7052a052539fd4ce416b052"
+}

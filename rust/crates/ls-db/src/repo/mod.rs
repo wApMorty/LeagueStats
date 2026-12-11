@@ -7,6 +7,7 @@ pub mod crawl;
 pub mod derived;
 pub mod games;
 pub mod plans;
+pub mod pool_bans;
 pub mod pools;
 pub mod predictions;
 pub mod ranks;

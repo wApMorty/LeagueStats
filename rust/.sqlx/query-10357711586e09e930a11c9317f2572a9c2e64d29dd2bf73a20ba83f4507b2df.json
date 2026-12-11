@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT rank, champion_id, score, best_response_champion, best_response_value, matchups_count FROM pool_bans WHERE pool_id = ? ORDER BY rank LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "rank",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_bans",
+            "name": "rank"
+          }
+        }
+      },
+      {
+        "name": "champion_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_bans",
+            "name": "champion_id"
+          }
+        }
+      },
+      {
+        "name": "score",
+        "ordinal": 2,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "pool_bans",
+            "name": "score"
+          }
+        }
+      },
+      {
+        "name": "best_response_champion",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_bans",
+            "name": "best_response_champion"
+          }
+        }
+      },
+      {
+        "name": "best_response_value",
+        "ordinal": 4,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "pool_bans",
+            "name": "best_response_value"
+          }
+        }
+      },
+      {
+        "name": "matchups_count",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "pool_bans",
+            "name": "matchups_count"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "10357711586e09e930a11c9317f2572a9c2e64d29dd2bf73a20ba83f4507b2df"
+}
