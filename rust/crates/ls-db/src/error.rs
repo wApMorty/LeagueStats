@@ -18,6 +18,9 @@ pub enum DbError {
     /// JSON stocké illisible (valeur dérivée).
     #[error("json : {0}")]
     Json(#[from] serde_json::Error),
+    /// `crawl.db` au format du Python : à importer par `import-legacy --crawl`.
+    #[error("{} est un crawl.db du Python : l'importer d'abord (import-legacy --crawl)", .0.display())]
+    PythonCrawl(std::path::PathBuf),
     /// Échec de compression ou de décompression zstd d'un brut.
     #[error("zstd : {0}")]
     Zstd(#[source] std::io::Error),

@@ -362,3 +362,21 @@ async fn colonne_manquante_refusee() {
         "{error:?}"
     );
 }
+
+/// Un `crawl.db` du Python passé à `CrawlDb::open` est refusé sans être touché : ni octet changé,
+/// ni fichier `-wal` ou `-shm` (écart du vérificateur de SPEC-64).
+#[tokio::test]
+async fn open_refuse_un_crawl_python_sans_l_ecrire() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("crawl.db");
+    std::fs::copy(crawl_parity(), &path).unwrap();
+    let before = std::fs::read(&path).unwrap();
+
+    let err = CrawlDb::open(&path).await.unwrap_err();
+
+    assert!(matches!(err, ls_db::DbError::PythonCrawl(_)), "{err}");
+    assert_eq!(std::fs::read(&path).unwrap(), before);
+    for suffix in ["crawl.db-wal", "crawl.db-shm"] {
+        assert!(!dir.path().join(suffix).exists(), "{suffix} créé");
+    }
+}

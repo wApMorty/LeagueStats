@@ -17,6 +17,7 @@ use std::time::Instant;
 
 pub use convert::{Picks, parse_timestamp_ms, split_picks};
 pub use crawl::import_crawl;
+pub(crate) use crawl::is_python_crawl;
 pub use games::{PersonalGame, read_personal_games};
 pub use report::{ImportReport, TableReport};
 

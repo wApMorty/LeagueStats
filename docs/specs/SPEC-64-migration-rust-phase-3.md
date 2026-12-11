@@ -184,7 +184,9 @@ mesuré par `scripts/parity/baseline.py --model` sur les mêmes entrées. Résul
    `game_eval` le fait échouer avec le chemin JSON de l'écart.
 5. `rg -n "puuid|summonerName|gameName" tests/fixtures/parity/` ne trouve aucune valeur réelle (le test
    d'extrait passe).
-6. `cargo run -p ls-train -- --crawl <crawl_parity.db>` affiche Brier et calibration égaux au Python à 1e-4.
+6. `cargo run -p import-legacy -- --crawl <crawl_parity.db> --crawl-out <tmp>/crawl.db`, puis
+   `cargo run -p ls-train -- --crawl <tmp>/crawl.db` affiche Brier et calibration égaux au Python à 1e-4
+   (`ls-train` lit le format Rust ; un `crawl.db` du Python est refusé sans être modifié).
 7. `cargo run --release -p ls-update -- --out <tmp>` remplit `champion_scores` et les trois clés de
    `derived_values` (indices si `crawl.db` est présent).
 8. Sur l'import à blanc de la vraie base par @pj35, `game_metrics` et `game_findings` recalculés en Rust
@@ -262,6 +264,10 @@ Consignés pendant `/implement` (tâches 335 à 341, 2026-12-11).
   `derived_values` ; sans recalcul, `GameEvaluator::load` retombe sur `CONFIDENCE_K`. Le bench appelle
   `after_scrape` comme le pipeline ; la phase 7 (import définitif) devra soit les importer, soit lancer
   les recalculs.
+- **Garde du format (341, vérificateur)** : `CrawlDb::open` refusait trop tard un `crawl.db` du Python
+  (la migration échouait après avoir écrit dans le fichier). Il le détecte d'abord en lecture seule
+  (`crawl_games` sans `_sqlx_migrations`) et rend `DbError::PythonCrawl`, fichier intact ; test dans
+  `ls-db/tests/crawl.rs`. Le critère 6 est réécrit selon D5 : import d'abord, puis `ls-train`.
 - **Bench (341)** : `ls-model/tests/bench.rs` et `python -m scripts.parity.baseline --model`, mêmes
   entrées ; résultats dans `docs/migration/BASELINE.md` (« Phase 3 »).
 - **Critère 8 (341)** : `ls-model/tests/recompute_coaching.rs` (`#[ignore]`, `LSC_RECOMPUTE_DB`) recalcule

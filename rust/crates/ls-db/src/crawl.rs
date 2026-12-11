@@ -24,8 +24,13 @@ impl CrawlDb {
     ///
     /// # Errors
     ///
-    /// Échec de création du dossier parent, d'ouverture ou de migration.
+    /// [`DbError::PythonCrawl`] si `path` est un `crawl.db` du Python (à importer par
+    /// `import-legacy --crawl`), sans y avoir écrit ; échec de création du dossier parent,
+    /// d'ouverture ou de migration.
     pub async fn open(path: &Path) -> Result<CrawlDb, DbError> {
+        if path.is_file() && crate::legacy::is_python_crawl(path).await? {
+            return Err(DbError::PythonCrawl(path.to_path_buf()));
+        }
         if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
             std::fs::create_dir_all(parent)?;
         }

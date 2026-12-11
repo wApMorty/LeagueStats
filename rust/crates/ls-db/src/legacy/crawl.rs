@@ -11,7 +11,7 @@ use std::time::Instant;
 use flate2::read::ZlibDecoder;
 use ls_domain::config::RAW_ZSTD_LEVEL;
 use ls_domain::config::winprob::CRAWL_READ_BATCH;
-use sqlx::sqlite::SqlitePool;
+use sqlx::sqlite::{SqliteConnectOptions, SqlitePool, SqlitePoolOptions};
 use sqlx::{FromRow, Sqlite, SqliteConnection};
 
 use super::source::open;
@@ -110,6 +110,24 @@ struct SourceHistory {
 }
 
 /// Colonnes de la table `table` de la source ; vide si la table est absente.
+/// `true` si `path` est un `crawl.db` du Python (`crawl_games` sans la table des migrations
+/// `sqlx`), lu en lecture seule :
+/// [`CrawlDb::open`] le refuse avant toute écriture.
+pub(crate) async fn is_python_crawl(path: &Path) -> Result<bool, sqlx::Error> {
+    let pool = SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect_with(SqliteConnectOptions::new().filename(path).read_only(true))
+        .await?;
+    let found = sqlx::query_scalar::<Sqlite, i64>(
+        "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'crawl_games' \
+         AND NOT EXISTS (SELECT 1 FROM sqlite_master WHERE name = '_sqlx_migrations')",
+    )
+    .fetch_one(&pool)
+    .await?;
+    pool.close().await;
+    Ok(found > 0)
+}
+
 async fn columns(pool: &SqlitePool, table: &'static str) -> Result<Vec<String>, ImportError> {
     Ok(
         sqlx::query_scalar::<Sqlite, String>("SELECT name FROM pragma_table_info(?)")
