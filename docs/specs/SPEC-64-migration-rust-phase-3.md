@@ -1,6 +1,7 @@
 # SPEC-64 — Migration Rust, phase 3 : `ls-model` (analysis, winprob, coaching)
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
+**Statut** : 🟡 En cours. Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2) ;
+330 (code), 331 à 334 livrées le 2026-12-11 (§8).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 3 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-model` : analysis, winprob, coaching ».
@@ -202,3 +203,28 @@ mesuré par `scripts/parity/baseline.py --model` sur les mêmes entrées. Résul
 - ❌ `pool_statistics.py`, `moneyball.py`, `retrain.py` : sans appelant (§2).
 - ❌ Import définitif de `crawl.db` : phase 7.
 - ❌ Correction de bugs Python trouvés en route : consignés dans la spec et corrigés côté Rust (ADR-005).
+
+## 8. Écarts d'implémentation
+
+Consignés pendant `/implement` (tâches 330 à 334, 2026-12-11).
+
+- **Extrait (330)** : `game_records` entre dans `parity.db`, son test vérifie l'anonymisation au lieu de
+  l'absence. Clés anonymisées : `puuid`, `summonerId`, `accountId`, `currentAccountId`, `gameName`,
+  `tagLine`, `summonerName`, `riotIdGameName`, `riotIdTagLine`, `riotIdTagline`, `multiUserChatId` ;
+  `name` et `tag` seulement dans un objet joueur. La garde cherche aussi la forme UUID des `puuid` du LCU
+  (36 caractères), en plus des 78 caractères de l'API Riot. L'extrait réel reste à lancer par @pj35.
+- **Sondes ajoutées à §4.6** : `scoring`, `calibration` (332), `exposure` (333), `recommend` (334) ;
+  `mt_random` couvre aussi `randrange`, `choice` et `sample` (chemins du pool et de l'ensemble).
+- **Scoring (332)** : `score_against_team` reçoit des `ChampionId` ; un nom inconnu se résout chez
+  l'appelant (le score vaut 0 sans champion). `read_shrink_k` rend une erreur sur un JSON stocké illisible,
+  là où le Python retombait en silence sur `CONFIDENCE_K`.
+- **Docstring Python fausse (333)** : `WeightedEvaluator.contribution` à poids 1 n'égale pas
+  `GameEvaluator` au bit près (30 drafts sur 200 : `sum()` compensé contre boucle simple). Le Rust
+  reproduit le Python à 1e-9 ; l'égalité au bit près n'est testée que sur une matrice synthétique.
+- **Bug Python corrigé côté Rust (334)** : `trio_tactics.analyze` n'imprime jamais « WEAK AGAINST » ni
+  « NEUTRAL MATCHUPS » (`m.winrate` sur un tuple, `AttributeError` avalée). Le Rust les calcule
+  (`delta2 < 0` parmi les 10 pires, 5 retenus ; neutres à `|delta2| < 1`), testé dans `pools.rs`.
+- **Non portés** : `term_of` et `strategy_of` (gardes de `Mock` des tests Python), `draft_simple` (lit
+  `input()`, lève `NameError`, sans appelant), `analyze_teams_interactive`. Les fonctions qui impriment
+  rendent une struct ; `calculate_and_display_recommendations` devient `calculate_recommendations`.
+- **Fixtures** : environ 6 Mo de cas pour 330 à 334 (`strategy` 2 Mo, `game_eval` 0,8 Mo, `pool` 0,8 Mo).
