@@ -4,6 +4,20 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+## [9.1.0] - 2026-12-11
+
+Migration Rust, phase 3 (SPEC-64, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : le modèle (analyse de draft, win chance, coaching) tourne en Rust, à parité avec le Python. L'application Python est inchangée.
+
+Aucune action requise : ni migration Alembic, ni scrape.
+
+### ✨ Feature
+
+- **Modèle en Rust** (SPEC-64) : `ls-model` porte l'analyse de draft, la win chance et le coaching en fonctions pures, vérifiés contre le Python par les sondes de parité. Draft ×7, chargement ×2,2 (`docs/migration/BASELINE.md`).
+- **Entraînement de la win chance en Rust** (SPEC-64) : `ls-train` donne le même Brier que `python -m src.winprob.train` à 4 décimales sur le vrai `crawl.db` (0,1542 sans l'or, 0,1520 avec), ×39 plus vite.
+- **`crawl.db` au format Rust** (SPEC-64) : `import-legacy --crawl` l'importe à blanc (4,16 Go de bruts → 496 Mo) ; un `crawl.db` du Python ouvert tel quel est refusé sans être modifié.
+- **Recalculs après scrape** (SPEC-64) : `ls-update` recalcule `champion_scores`, shrink K, ordre de pick et indices par poste après le scrape.
+- **Coaching recalculé à l'identique** (SPEC-64) : sur la vraie base importée, 72 860 métriques sans écart ; un constat manquait côté Python, partie écrite à moitié (`docs/migration/IMPORT_DRY_RUN.md`).
+
 ## [9.0.1] - 2026-12-11
 
 Deux correctifs : les sets « LS » ont toujours leur bloc « Situationnels » rempli, et Wukong entre enfin dans les matchups et les synergies.
