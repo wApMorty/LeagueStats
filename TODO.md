@@ -163,7 +163,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 337 | Entraînement : `fit`, `train`, `report`, binaire `ls-train` ; sonde `winprob_fit` | 3 | 335, 336 | ✅ 12 cas `winprob_fit`, coefficients au bit près ; rapport sur `crawl_parity.db` égal au Python (Brier 0,1401), 0,8 s contre 39,8 s |
 | 338 | `ls-scrape::onetricks` (page, décodage `__NEXT_DATA__`) ; coaching : métriques, grille, constats ; sondes `coaching_metrics`, `grid`, `coaching_findings` | 5 | 335 | ✅ 63 cas (`coaching_metrics` 50, `grid` 12, `coaching_findings` 1 : 37 parties analysées, 58 constats) |
 | 339 | Coaching : progression, objectifs, rapport, résultats, rang ; sondes `progression`, `results` | 3 | 338 | ✅ 19 cas (`progression` 12 dont un scénario d'objectifs et de bilan, `results` 7) ; `libm` (MIT) pour `erf` |
-| 340 | Recalculs après scrape dans `ls-update` (`refresh::after_scrape`), couches | 2 | 334, 336 | ⬜ |
+| 340 | Recalculs après scrape dans `ls-update` (`refresh::after_scrape`), couches | 2 | 334, 336 | ✅ sur `parity.db` et `crawl_parity.db` importés : 508 scores, 2 K, 10 picks, 479 parties top ; `crawl.db` absent : indices sautés, aucun fichier créé |
 | 341 | Bench, recalcul du coaching sur l'import à blanc (§6, critère 8), clôture : BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 337, 339, 340 | ⬜ |
 
 ### SPEC-65 — Phase 4 : `ls-draft`, moteur de draft, recommandations, loadout

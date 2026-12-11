@@ -4,7 +4,7 @@
 //! de `settings.scrape_tier`, sinon `DEFAULT_SCRAPE_TIER`. `Ctrl+C` demande l'arrêt : rien n'est
 //! alors écrit au référentiel.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -12,9 +12,11 @@ use std::time::Duration;
 
 use anyhow::Context;
 use clap::Parser;
-use ls_db::Db;
 use ls_db::repo::settings::list_settings;
+use ls_db::{CrawlDb, Db};
 use ls_domain::config::DEFAULT_SCRAPE_TIER;
+use ls_domain::config::winprob::CRAWL_DB_FILENAME;
+use ls_model::refresh::{RefreshReport, StepReport, StepStatus, after_scrape};
 use ls_scrape::rules::Thresholds;
 use ls_scrape::source::HttpSource;
 use ls_scrape::{ScrapeError, ScrapeEvent, run};
@@ -42,6 +44,57 @@ fn exit_code(status: &str) -> ExitCode {
     match status {
         "ok" | "partial" => ExitCode::SUCCESS,
         _ => ExitCode::FAILURE,
+    }
+}
+
+/// Recalculs après scrape pour un run `ok` ou `partial` seulement.
+fn should_refresh(status: &str) -> bool {
+    matches!(status, "ok" | "partial")
+}
+
+/// `crawl.db` à côté de la base `out`, s'il existe : `CrawlDb::open` créerait un fichier vide.
+fn existing_crawl_path(out: &Path) -> Option<PathBuf> {
+    let path = out.with_file_name(CRAWL_DB_FILENAME);
+    path.is_file().then_some(path)
+}
+
+/// Une ligne de bilan par étape : `[OK]`, `[INFO]` (sautée) ou `[ALERTE]` (échec, sans effet sur
+/// le code de sortie).
+fn refresh_lines(report: &RefreshReport) -> Vec<String> {
+    let line = |name: &str, unit: &str, step: &StepReport| match &step.status {
+        StepStatus::Done => format!("[OK] {name} recalculé : {} {unit}", step.count),
+        StepStatus::Skipped => format!("[INFO] {name} non recalculé : rien à écrire"),
+        StepStatus::Failed(err) => format!("[ALERTE] {name} non recalculé : {err}"),
+    };
+    vec![
+        line("champion_scores", "lignes", &report.scores),
+        line("shrink K", "tables", &report.shrink_k),
+        line("pick_order", "picks", &report.pick_order),
+        line("lane_indices", "parties top", &report.lane_indices),
+    ]
+}
+
+/// Ouvre le crawl s'il existe ; sinon (ou illisible) `None`, avec le motif imprimé.
+async fn open_crawl(out: &Path) -> Option<CrawlDb> {
+    let Some(path) = existing_crawl_path(out) else {
+        println!("[INFO] crawl.db absent : indices sautés");
+        return None;
+    };
+    match CrawlDb::open(&path).await {
+        Ok(crawl) => Some(crawl),
+        Err(err) => {
+            println!("[ALERTE] crawl.db illisible, indices sautés : {err}");
+            None
+        }
+    }
+}
+
+/// Recalcule les valeurs dérivées de `db` et imprime le bilan.
+async fn refresh(db: &Db, out: &Path) {
+    let crawl = open_crawl(out).await;
+    let report = after_scrape(db, crawl.as_ref()).await;
+    for line in refresh_lines(&report) {
+        println!("{line}");
     }
 }
 
@@ -149,6 +202,9 @@ async fn scrape(cli: Cli) -> anyhow::Result<ExitCode> {
     if let Some(error) = &row.error {
         println!("[ERREUR] {error}");
     }
+    if should_refresh(&row.status) {
+        refresh(&db, &out).await;
+    }
     Ok(exit_code(&row.status))
 }
 
@@ -188,6 +244,43 @@ mod tests {
     fn exit_code_un_pour_failed_et_inconnu() {
         assert_eq!(exit_code("failed"), ExitCode::FAILURE);
         assert_eq!(exit_code(""), ExitCode::FAILURE);
+    }
+
+    #[test]
+    fn recalculs_pour_ok_et_partial_seulement() {
+        assert!(should_refresh("ok"));
+        assert!(should_refresh("partial"));
+        assert!(!should_refresh("failed"));
+        assert!(!should_refresh(""));
+    }
+
+    #[test]
+    fn crawl_absent_n_est_pas_cree() {
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("db.db");
+        assert_eq!(existing_crawl_path(&out), None);
+        assert!(!dir.path().join(CRAWL_DB_FILENAME).exists());
+        std::fs::write(dir.path().join(CRAWL_DB_FILENAME), b"").unwrap();
+        assert_eq!(
+            existing_crawl_path(&out),
+            Some(dir.path().join(CRAWL_DB_FILENAME))
+        );
+    }
+
+    #[test]
+    fn bilan_un_prefixe_par_statut() {
+        let step = |status| StepReport { status, count: 3 };
+        let report = RefreshReport {
+            scores: step(StepStatus::Done),
+            shrink_k: step(StepStatus::Skipped),
+            pick_order: step(StepStatus::Failed("x".into())),
+            lane_indices: step(StepStatus::Skipped),
+        };
+        let lines = refresh_lines(&report);
+        assert!(lines[0].starts_with("[OK] champion_scores") && lines[0].contains('3'));
+        assert!(lines[1].starts_with("[INFO] shrink K"));
+        assert!(lines[2].starts_with("[ALERTE] pick_order") && lines[2].ends_with(": x"));
+        assert!(lines[3].starts_with("[INFO] lane_indices"));
     }
 
     #[test]

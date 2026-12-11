@@ -284,6 +284,22 @@ pub async fn insert_champion_scores(
     Ok(())
 }
 
+/// Remplace tous les scores dans `conn` : table vidée, puis `rows` écrites (une ligne qui n'est plus
+/// calculable disparaît). À appeler dans la transaction de l'appelant.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (contrainte violée, connexion).
+pub async fn replace_champion_scores(
+    conn: &mut SqliteConnection,
+    rows: &[ChampionScoreRow],
+) -> Result<(), DbError> {
+    sqlx::query!("DELETE FROM champion_scores")
+        .execute(&mut *conn)
+        .await?;
+    insert_champion_scores(conn, rows).await
+}
+
 /// Relit les scores, triés par champion puis périmètre.
 ///
 /// # Errors

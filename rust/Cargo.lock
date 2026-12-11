@@ -1514,8 +1514,10 @@ dependencies = [
  "clap",
  "ls-db",
  "ls-domain",
+ "ls-model",
  "ls-scrape",
  "serde_json",
+ "tempfile",
  "tokio",
 ]
 

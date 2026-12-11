@@ -19,6 +19,7 @@ pub mod pick_order;
 pub mod pool;
 pub mod raw;
 pub mod recommend;
+pub mod refresh;
 pub mod scoring;
 pub mod shrink;
 pub mod stats;

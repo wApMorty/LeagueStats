@@ -13,6 +13,10 @@ anyhow = { workspace = true }
 clap = { workspace = true }
 ls-db = { workspace = true }
 ls-domain = { workspace = true }
+ls-model = { workspace = true }
 ls-scrape = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true, features = ["signal"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
