@@ -1,0 +1,858 @@
+{
+ "input": {
+  "pools": [
+   {
+    "champions": [
+     799,
+     83,
+     2,
+     85,
+     92,
+     54
+    ],
+    "name": "Rejeu top",
+    "role": "top"
+   },
+   {
+    "champions": [
+     113,
+     427,
+     131,
+     33
+    ],
+    "name": "Rejeu jungle",
+    "role": "jungle"
+   },
+   {
+    "champions": [
+     103,
+     711,
+     127,
+     112
+    ],
+    "name": "Rejeu mid",
+    "role": "middle"
+   },
+   {
+    "champions": [
+     81,
+     15,
+     202,
+     51,
+     18
+    ],
+    "name": "Rejeu adc",
+    "role": "bottom"
+   },
+   {
+    "champions": [
+     267,
+     43,
+     16,
+     40
+    ],
+    "name": "Rejeu support",
+    "role": "support"
+   }
+  ],
+  "recording": "synthetique_partie.jsonl",
+  "tail_ms": 30000
+ },
+ "output": [
+  {
+   "body": null,
+   "method": "POST",
+   "path": "/lol-matchmaking/v1/ready-check/accept",
+   "t": 0,
+   "what": "write"
+  },
+  {
+   "account": "p0001",
+   "division": "II",
+   "game_id": null,
+   "losses": 353,
+   "lp": 38,
+   "lp_delta": null,
+   "queue": "RANKED_SOLO_5x5",
+   "t": 0,
+   "tier": "DIAMOND",
+   "what": "rank",
+   "wins": 351
+  },
+  {
+   "account": "p0001",
+   "division": "I",
+   "game_id": null,
+   "losses": 12,
+   "lp": 75,
+   "lp_delta": null,
+   "queue": "RANKED_FLEX_SR",
+   "t": 0,
+   "tier": "EMERALD",
+   "what": "rank",
+   "wins": 9
+  },
+  {
+   "body": null,
+   "method": "POST",
+   "path": "/lol-matchmaking/v1/ready-check/accept",
+   "t": 6000,
+   "what": "write"
+  },
+  {
+   "body": null,
+   "method": "POST",
+   "path": "/lol-matchmaking/v1/ready-check/accept",
+   "t": 12000,
+   "what": "write"
+  },
+  {
+   "body": null,
+   "method": "POST",
+   "path": "/lol-matchmaking/v1/ready-check/accept",
+   "t": 15000,
+   "what": "write"
+  },
+  {
+   "line": "draft vue 0.0 s après l'entrée en champ select",
+   "t": 21000,
+   "what": "journal"
+  },
+  {
+   "body": {
+    "championId": 85,
+    "completed": false,
+    "type": "pick"
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/actions/14",
+   "t": 21000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "championId": 85,
+    "completed": false,
+    "type": "pick"
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/actions/14",
+   "t": 75000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "championId": 85,
+    "completed": false,
+    "type": "pick"
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/actions/14",
+   "t": 84000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "current": true,
+    "name": "LS Olaf top",
+    "primaryStyleId": 8000,
+    "selectedPerkIds": [
+     8005,
+     9101,
+     9104,
+     8017,
+     8275,
+     8234,
+     5005,
+     5008,
+     5011
+    ],
+    "subStyleId": 8200
+   },
+   "method": "POST",
+   "path": "/lol-perks/v1/pages",
+   "t": 106000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "accountId": "n0003",
+    "itemSets": [
+     {
+      "blocks": [],
+      "map": "any",
+      "sortrank": 3,
+      "title": "s0003",
+      "uid": "a"
+     },
+     {
+      "associatedChampions": [
+       2
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (85%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3009"
+         },
+         {
+          "count": 1,
+          "id": "3087"
+         },
+         {
+          "count": 1,
+          "id": "6653"
+         }
+        ],
+        "type": "Core (74%, bottes 42%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3118"
+         },
+         {
+          "count": 1,
+          "id": "3137"
+         },
+         {
+          "count": 1,
+          "id": "8010"
+         },
+         {
+          "count": 1,
+          "id": "3115"
+         },
+         {
+          "count": 1,
+          "id": "3157"
+         },
+         {
+          "count": 1,
+          "id": "4645"
+         },
+         {
+          "count": 1,
+          "id": "3165"
+         },
+         {
+          "count": 1,
+          "id": "2510"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 0,
+      "startedFrom": "blank",
+      "title": "LS Olaf top 1 Statikk Shiv",
+      "type": "custom",
+      "uid": "*"
+     },
+     {
+      "associatedChampions": [
+       2
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (69%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3009"
+         },
+         {
+          "count": 1,
+          "id": "2510"
+         },
+         {
+          "count": 1,
+          "id": "6653"
+         }
+        ],
+        "type": "Core (44%, bottes 50%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3118"
+         },
+         {
+          "count": 1,
+          "id": "3087"
+         },
+         {
+          "count": 1,
+          "id": "8010"
+         },
+         {
+          "count": 1,
+          "id": "3115"
+         },
+         {
+          "count": 1,
+          "id": "3089"
+         },
+         {
+          "count": 1,
+          "id": "3157"
+         },
+         {
+          "count": 1,
+          "id": "3102"
+         },
+         {
+          "count": 1,
+          "id": "3137"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 1,
+      "startedFrom": "blank",
+      "title": "LS Olaf top 2 Dusk and Dawn",
+      "type": "custom",
+      "uid": "*"
+     },
+     {
+      "associatedChampions": [
+       2
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (85%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "6653"
+         },
+         {
+          "count": 1,
+          "id": "3158"
+         },
+         {
+          "count": 1,
+          "id": "3118"
+         }
+        ],
+        "type": "Core (85%, bottes 32%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "2503"
+         },
+         {
+          "count": 1,
+          "id": "4645"
+         },
+         {
+          "count": 1,
+          "id": "3137"
+         },
+         {
+          "count": 1,
+          "id": "3087"
+         },
+         {
+          "count": 1,
+          "id": "8010"
+         },
+         {
+          "count": 1,
+          "id": "3135"
+         },
+         {
+          "count": 1,
+          "id": "3157"
+         },
+         {
+          "count": 1,
+          "id": "3089"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 2,
+      "startedFrom": "blank",
+      "title": "LS Olaf top 3 Liandry's Torment",
+      "type": "custom",
+      "uid": "*"
+     }
+    ],
+    "timestamp": 1
+   },
+   "method": "PUT",
+   "path": "/lol-item-sets/v1/item-sets/n0002/sets",
+   "t": 106000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "spell1Id": 4,
+    "spell2Id": 14
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/my-selection",
+   "t": 106000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "current": true,
+    "name": "LS Olaf top",
+    "primaryStyleId": 8000,
+    "selectedPerkIds": [
+     8005,
+     9111,
+     9104,
+     8299,
+     8275,
+     8234,
+     5005,
+     5008,
+     5011
+    ],
+    "subStyleId": 8200
+   },
+   "method": "POST",
+   "path": "/lol-perks/v1/pages",
+   "t": 111000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "accountId": "n0003",
+    "itemSets": [
+     {
+      "blocks": [],
+      "map": "any",
+      "sortrank": 3,
+      "title": "s0003",
+      "uid": "a"
+     },
+     {
+      "associatedChampions": [
+       2
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (69%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3009"
+         },
+         {
+          "count": 1,
+          "id": "2510"
+         },
+         {
+          "count": 1,
+          "id": "6653"
+         }
+        ],
+        "type": "Core (44%, bottes 50%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3118"
+         },
+         {
+          "count": 1,
+          "id": "3087"
+         },
+         {
+          "count": 1,
+          "id": "8010"
+         },
+         {
+          "count": 1,
+          "id": "3115"
+         },
+         {
+          "count": 1,
+          "id": "3089"
+         },
+         {
+          "count": 1,
+          "id": "3157"
+         },
+         {
+          "count": 1,
+          "id": "3102"
+         },
+         {
+          "count": 1,
+          "id": "3137"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 0,
+      "startedFrom": "blank",
+      "title": "LS Olaf top 1 Dusk and Dawn",
+      "type": "custom",
+      "uid": "*"
+     },
+     {
+      "associatedChampions": [
+       2
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (85%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3009"
+         },
+         {
+          "count": 1,
+          "id": "3087"
+         },
+         {
+          "count": 1,
+          "id": "6653"
+         }
+        ],
+        "type": "Core (74%, bottes 42%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3118"
+         },
+         {
+          "count": 1,
+          "id": "3137"
+         },
+         {
+          "count": 1,
+          "id": "8010"
+         },
+         {
+          "count": 1,
+          "id": "3115"
+         },
+         {
+          "count": 1,
+          "id": "3157"
+         },
+         {
+          "count": 1,
+          "id": "4645"
+         },
+         {
+          "count": 1,
+          "id": "3165"
+         },
+         {
+          "count": 1,
+          "id": "2510"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 1,
+      "startedFrom": "blank",
+      "title": "LS Olaf top 2 Statikk Shiv",
+      "type": "custom",
+      "uid": "*"
+     },
+     {
+      "associatedChampions": [
+       2
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (85%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "6653"
+         },
+         {
+          "count": 1,
+          "id": "3158"
+         },
+         {
+          "count": 1,
+          "id": "3118"
+         }
+        ],
+        "type": "Core (85%, bottes 32%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "2503"
+         },
+         {
+          "count": 1,
+          "id": "4645"
+         },
+         {
+          "count": 1,
+          "id": "3137"
+         },
+         {
+          "count": 1,
+          "id": "3087"
+         },
+         {
+          "count": 1,
+          "id": "8010"
+         },
+         {
+          "count": 1,
+          "id": "3135"
+         },
+         {
+          "count": 1,
+          "id": "3157"
+         },
+         {
+          "count": 1,
+          "id": "3089"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 2,
+      "startedFrom": "blank",
+      "title": "LS Olaf top 3 Liandry's Torment",
+      "type": "custom",
+      "uid": "*"
+     }
+    ],
+    "timestamp": 1
+   },
+   "method": "PUT",
+   "path": "/lol-item-sets/v1/item-sets/n0002/sets",
+   "t": 111000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "spell1Id": 4,
+    "spell2Id": 14
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/my-selection",
+   "t": 111000,
+   "what": "write"
+  },
+  {
+   "account": "p0001",
+   "adherence_gap_pts": null,
+   "allies": [
+    [
+     57,
+     "jungle"
+    ],
+    [
+     236,
+     "bottom"
+    ],
+    [
+     2,
+     "top"
+    ],
+    [
+     4,
+     "middle"
+    ],
+    [
+     412,
+     "support"
+    ]
+   ],
+   "created_s": 1790630558,
+   "enemies": [
+    141,
+    117,
+    240,
+    45,
+    804
+   ],
+   "model_version": "spec43-v1",
+   "picked": 2,
+   "probability": 0.47792866484411817,
+   "recommended": 85,
+   "strategy": "Arbre",
+   "t": 147000,
+   "what": "prediction"
+  },
+  {
+   "game_id": 7998195590,
+   "prediction": 1,
+   "t": 1656000,
+   "what": "outcome",
+   "win": true
+  },
+  {
+   "account": "p0001",
+   "division": "II",
+   "game_id": 7998195590,
+   "losses": 353,
+   "lp": 38,
+   "lp_delta": 19,
+   "queue": "RANKED_SOLO_5x5",
+   "t": 1661000,
+   "tier": "DIAMOND",
+   "what": "rank",
+   "wins": 351
+  },
+  {
+   "account": "p0001",
+   "created_s": 1790630598,
+   "duration_s": 1488,
+   "eog": true,
+   "game_id": 7998195590,
+   "participant_id": 1,
+   "queue_id": 420,
+   "t": 1741000,
+   "timeline": true,
+   "what": "capture"
+  }
+ ],
+ "probe": "live_replay",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

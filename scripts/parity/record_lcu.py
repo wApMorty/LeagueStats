@@ -403,6 +403,7 @@ class Recorder:
         with self._lock:
             self._capture = capture
         print(f"[INFO] Partie ouverte : {path}")
+        self._poll(CURRENT_SUMMONER)  # la boucle rejouée lit le compte avant la draft
         self._ranked_and_history()
 
     def _close(self) -> None:

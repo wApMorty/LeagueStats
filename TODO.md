@@ -194,7 +194,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 354 | Draft dans la boucle : analyse, survol, ban, build OneTricks, rapprochement, vérification des postes | 5 | 353 | ✅ 7 tests de boucle ; sonde `blind_pick` : 92 cas, 0 écart ; survol du ban actif (code mort en Python) |
 | 355 | Après-partie : capture, veille, LP, constats, prédictions en attente | 5 | 353 | ✅ 15 tests ; écran de fin relu entre les étapes longues, secrets jamais rangés |
 | 356 | Crawl et éclaireur en tâches `tokio`, partie en cours (`ingame.rs`) | 5 | 353 | ✅ 43 tests (collecte 18, éclaireur 14, partie 11) ; travail cédé à la draft remis, jamais compté en échec |
-| 357 | Rejeu : sonde `live_replay`, `tests/replay.rs`, cas synthétiques | 5 | 350, 354 à 356 | ⬜ |
+| 357 | Rejeu : sonde `live_replay`, `tests/replay.rs`, cas synthétiques | 5 | 350, 354 à 356 | 🟠 code livré : 38 décisions identiques au Python sur 2 enregistrements synthétiques, 7 cas limites ; reste les ~10 parties de @pj35 (`python -m scripts.parity.record_lcu`, puis `python -m scripts.parity.dump live_replay`) |
 | 358 | Binaire `ls-coach`, vérification réelle par @pj35 sur 3 parties, BASELINE.md (durée des tours), clôture | 1 | 357 | ⬜ |
 
 ### SPEC-67 — Phase 6a : socle Tauri + Leptos, écrans de partie, overlay

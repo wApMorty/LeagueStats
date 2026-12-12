@@ -209,6 +209,10 @@ Sondes :
   `[champion, poste, adversaire, fixture]`, `steps` : `{session, forced_roles, fallback_lane}`), sortie :
   par étape `{target, written}` (la clé `[champion, poste, adversaire]` si elle change, la build écrite
   si elle l'est).
+- `live_replay` (SPEC-66 §4.3, tâche 357, `live_replay.py`) : chaque enregistrement du client de
+  `tests/fixtures/parity/lcu/` joué dans le vrai `DraftMonitor`. Entrée `{recording, pools, tail_ms}`,
+  sortie : les décisions horodatées (`t`, ms ; `what` = `write`, `prediction`, `outcome`, `capture`,
+  `rank` ou `journal`).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -232,6 +236,7 @@ from types import SimpleNamespace
 from typing import Any
 from unittest import mock
 
+from scripts.parity import live_replay
 from src.analysis import (
     blindability,
     calibration,
@@ -5272,6 +5277,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "snapshot": _snapshot_probe,
     "loadout_build": _loadout_build_probe,
     "loadout_target": _loadout_target_probe,
+    "live_replay": live_replay.cases,
 }
 
 

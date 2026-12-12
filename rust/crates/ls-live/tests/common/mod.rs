@@ -2,10 +2,14 @@
 
 #![allow(dead_code, clippy::unwrap_used)]
 
+pub mod recorded;
+
 use std::collections::BTreeMap;
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 use ls_db::Db;
+use ls_db::legacy::{LegacySource, Scope, import};
 use ls_domain::Role;
 use ls_lcu::{Lcu, Method, Reply};
 use ls_live::{Clock, Event, Shared};
@@ -140,6 +144,41 @@ impl Source for FakePages {
             .cloned()
             .ok_or_else(absent)
     }
+}
+
+/// Dossier des données de test du dépôt.
+pub fn fixtures() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures")
+}
+
+/// Base en mémoire remplie du référentiel de `tests/fixtures/parity/parity.db`.
+pub async fn reference_db() -> Db {
+    let db = Db::open_in_memory().await.unwrap();
+    let src = LegacySource {
+        db: fixtures().join("parity/parity.db"),
+        json_dir: None,
+        model: None,
+    };
+    let scope = Scope {
+        reference: true,
+        personal: false,
+    };
+    import(&src, &db, scope).await.unwrap();
+    db
+}
+
+/// Corps d'une page `OneTricks` à partir d'une page réduite (`draft/loadout._trim`) : les noms, en clair
+/// dans la page réduite, sont `{"name": ...}` dans la vraie.
+pub fn page_html(mut page: Value) -> String {
+    for table in ["itemData", "summonerSpells"] {
+        if let Some(names) = page.get_mut(table).and_then(Value::as_object_mut) {
+            for name in names.values_mut() {
+                *name = json!({"name": name.take()});
+            }
+        }
+    }
+    let data = json!({"props": {"pageProps": page}});
+    format!("<script id=\"__NEXT_DATA__\" type=\"application/json\">{data}</script>")
 }
 
 /// État partagé sur une base vide en mémoire et une horloge manuelle posée à [`START_MS`].

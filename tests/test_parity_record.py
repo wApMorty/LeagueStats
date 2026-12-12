@@ -248,6 +248,8 @@ def test_esquive_ferme_au_retour_au_lobby(tmp_path):
 
     assert recorder._capture is None
     assert len(list(tmp_path.glob("*.jsonl.gz"))) == 1
+    # Le compte est relevé dès l'ouverture : le rejeu en a besoin avant la draft.
+    assert len(_gets(_rows(_only_file(tmp_path)), rl.CURRENT_SUMMONER)) == 1
 
 
 def test_deux_parties_deux_fichiers(tmp_path):

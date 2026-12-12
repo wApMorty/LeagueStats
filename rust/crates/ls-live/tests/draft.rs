@@ -8,12 +8,12 @@
 mod common;
 
 use std::collections::BTreeMap;
-use std::path::PathBuf;
 use std::sync::Arc;
 
-use common::{CHAMP_SELECT, FakeLcu, FakePages, START_MS, alerts, drain};
+use common::{
+    CHAMP_SELECT, FakeLcu, FakePages, START_MS, alerts, drain, fixtures, page_html, reference_db,
+};
 use ls_db::Db;
-use ls_db::legacy::{LegacySource, Scope, import};
 use ls_db::repo::pools::{
     PoolChampionRow, PoolRow, RolePoolRow, insert_pool_champions, insert_pools, insert_role_pools,
 };
@@ -148,18 +148,7 @@ struct Bench {
 impl Bench {
     /// Base du référentiel, pool TOP de trois champions, survols activés, en champ select.
     async fn new() -> Self {
-        let db = Db::open_in_memory().await.unwrap();
-        let fixtures = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures");
-        let src = LegacySource {
-            db: fixtures.join("parity/parity.db"),
-            json_dir: None,
-            model: None,
-        };
-        let scope = Scope {
-            reference: true,
-            personal: false,
-        };
-        import(&src, &db, scope).await.unwrap();
+        let db = reference_db().await;
         let mut tx = db.begin().await.unwrap();
         let settings = SettingsRow {
             id: 1,
@@ -203,17 +192,9 @@ impl Bench {
         lcu.phase("ChampSelect");
         lcu.set(OWNED, names);
         let pages = Arc::new(FakePages::default());
-        // Les fixtures sont des pages réduites, aux noms en clair : `{"name": ...}` sur la vraie page.
         let read = |name: &str| {
-            let text = std::fs::read_to_string(fixtures.join(name)).unwrap();
-            let mut page: Value = serde_json::from_str(&text).unwrap();
-            for table in ["itemData", "summonerSpells"] {
-                for name in page[table].as_object_mut().unwrap().values_mut() {
-                    *name = json!({"name": name.take()});
-                }
-            }
-            let data = json!({"props": {"pageProps": page}});
-            format!("<script id=\"__NEXT_DATA__\" type=\"application/json\">{data}</script>")
+            let text = std::fs::read_to_string(fixtures().join(name)).unwrap();
+            page_html(serde_json::from_str(&text).unwrap())
         };
         let general = read("onetricks_tabs_malphite_top.json");
         pages.set("Malphite", None, general);

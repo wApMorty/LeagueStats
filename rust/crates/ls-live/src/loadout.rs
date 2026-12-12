@@ -346,8 +346,11 @@ async fn ordered_perks<L: Lcu>(lcu: &L, build: &Build) -> Vec<i64> {
 /// Remplace les sets du coach par un set par build classée ; ceux du joueur sont renvoyés à l'identique.
 async fn apply_items<L: Lcu>(lcu: &L, computed: &Computed) -> Result<(), &'static str> {
     let summoner = lcu.current_summoner().await.value();
-    let Some(summoner) = summoner.and_then(|s| s.get("summonerId")?.as_i64()) else {
-        return Err("invocateur inconnu");
+    // Un nombre chez le client, un jeton (`n0001`) dans un enregistrement anonymisé.
+    let summoner = match summoner.as_ref().and_then(|s| s.get("summonerId")) {
+        Some(Value::Number(id)) => id.to_string(),
+        Some(Value::String(id)) => id.clone(),
+        _ => return Err("invocateur inconnu"),
     };
     let path = format!("/lol-item-sets/v1/item-sets/{summoner}/sets");
     let Some(Value::Object(mut current)) = lcu.get(&path).await.value() else {

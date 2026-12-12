@@ -1,0 +1,832 @@
+{
+ "input": {
+  "pools": [
+   {
+    "champions": [
+     799,
+     83,
+     2,
+     85,
+     92,
+     54
+    ],
+    "name": "Rejeu top",
+    "role": "top"
+   },
+   {
+    "champions": [
+     113,
+     427,
+     131,
+     33
+    ],
+    "name": "Rejeu jungle",
+    "role": "jungle"
+   },
+   {
+    "champions": [
+     103,
+     711,
+     127,
+     112
+    ],
+    "name": "Rejeu mid",
+    "role": "middle"
+   },
+   {
+    "champions": [
+     81,
+     15,
+     202,
+     51,
+     18
+    ],
+    "name": "Rejeu adc",
+    "role": "bottom"
+   },
+   {
+    "champions": [
+     267,
+     43,
+     16,
+     40
+    ],
+    "name": "Rejeu support",
+    "role": "support"
+   }
+  ],
+  "recording": "synthetique_esquive.jsonl",
+  "tail_ms": 30000
+ },
+ "output": [
+  {
+   "body": null,
+   "method": "POST",
+   "path": "/lol-matchmaking/v1/ready-check/accept",
+   "t": 0,
+   "what": "write"
+  },
+  {
+   "account": "p0001",
+   "created_s": 1790630598,
+   "duration_s": 1488,
+   "eog": false,
+   "game_id": 7998195590,
+   "participant_id": 1,
+   "queue_id": 420,
+   "t": 0,
+   "timeline": true,
+   "what": "capture"
+  },
+  {
+   "account": "p0001",
+   "division": "II",
+   "game_id": null,
+   "losses": 353,
+   "lp": 38,
+   "lp_delta": null,
+   "queue": "RANKED_SOLO_5x5",
+   "t": 0,
+   "tier": "DIAMOND",
+   "what": "rank",
+   "wins": 351
+  },
+  {
+   "account": "p0001",
+   "division": "I",
+   "game_id": null,
+   "losses": 12,
+   "lp": 75,
+   "lp_delta": null,
+   "queue": "RANKED_FLEX_SR",
+   "t": 0,
+   "tier": "EMERALD",
+   "what": "rank",
+   "wins": 9
+  },
+  {
+   "body": null,
+   "method": "POST",
+   "path": "/lol-matchmaking/v1/ready-check/accept",
+   "t": 6000,
+   "what": "write"
+  },
+  {
+   "line": "draft vue 0.0 s après l'entrée en champ select",
+   "t": 8000,
+   "what": "journal"
+  },
+  {
+   "body": {
+    "championId": 85,
+    "completed": false,
+    "type": "pick"
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/actions/10",
+   "t": 8000,
+   "what": "write"
+  },
+  {
+   "body": null,
+   "method": "POST",
+   "path": "/lol-matchmaking/v1/ready-check/accept",
+   "t": 130000,
+   "what": "write"
+  },
+  {
+   "body": null,
+   "method": "POST",
+   "path": "/lol-matchmaking/v1/ready-check/accept",
+   "t": 136000,
+   "what": "write"
+  },
+  {
+   "line": "draft vue 0.0 s après l'entrée en champ select",
+   "t": 139000,
+   "what": "journal"
+  },
+  {
+   "body": {
+    "championId": 85,
+    "completed": false,
+    "type": "pick"
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/actions/10",
+   "t": 139000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "current": true,
+    "name": "LS Malphite top",
+    "primaryStyleId": 8200,
+    "selectedPerkIds": [
+     8229,
+     8226,
+     8210,
+     8237,
+     8444,
+     8451,
+     5005,
+     5001,
+     5001
+    ],
+    "subStyleId": 8400
+   },
+   "method": "POST",
+   "path": "/lol-perks/v1/pages",
+   "t": 242000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "accountId": "n0003",
+    "itemSets": [
+     {
+      "blocks": [],
+      "map": "any",
+      "sortrank": 3,
+      "title": "s0003",
+      "uid": "a"
+     },
+     {
+      "associatedChampions": [
+       54
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (89%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3047"
+         },
+         {
+          "count": 1,
+          "id": "3068"
+         },
+         {
+          "count": 1,
+          "id": "3075"
+         }
+        ],
+        "type": "Core (47%, bottes 83%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "2504"
+         },
+         {
+          "count": 1,
+          "id": "6665"
+         },
+         {
+          "count": 1,
+          "id": "3110"
+         },
+         {
+          "count": 1,
+          "id": "3143"
+         },
+         {
+          "count": 1,
+          "id": "8020"
+         },
+         {
+          "count": 1,
+          "id": "2525"
+         },
+         {
+          "count": 1,
+          "id": "3050"
+         },
+         {
+          "count": 1,
+          "id": "2502"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 0,
+      "startedFrom": "blank",
+      "title": "LS Malphite top 1 Sunfire Aegis",
+      "type": "custom",
+      "uid": "*"
+     },
+     {
+      "associatedChampions": [
+       54
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (99%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3118"
+         },
+         {
+          "count": 1,
+          "id": "4646"
+         },
+         {
+          "count": 1,
+          "id": "3020"
+         }
+        ],
+        "type": "Core (45%, bottes 35%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3157"
+         },
+         {
+          "count": 1,
+          "id": "4645"
+         },
+         {
+          "count": 1,
+          "id": "3068"
+         },
+         {
+          "count": 1,
+          "id": "6664"
+         },
+         {
+          "count": 1,
+          "id": "6665"
+         },
+         {
+          "count": 1,
+          "id": "3110"
+         },
+         {
+          "count": 1,
+          "id": "2504"
+         },
+         {
+          "count": 1,
+          "id": "2524"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 1,
+      "startedFrom": "blank",
+      "title": "LS Malphite top 2 Malignance",
+      "type": "custom",
+      "uid": "*"
+     },
+     {
+      "associatedChampions": [
+       54
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (81%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "6664"
+         },
+         {
+          "count": 1,
+          "id": "3111"
+         },
+         {
+          "count": 1,
+          "id": "3075"
+         }
+        ],
+        "type": "Core (37%, bottes 50%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "6665"
+         },
+         {
+          "count": 1,
+          "id": "3110"
+         },
+         {
+          "count": 1,
+          "id": "3143"
+         },
+         {
+          "count": 1,
+          "id": "6662"
+         },
+         {
+          "count": 1,
+          "id": "8020"
+         },
+         {
+          "count": 1,
+          "id": "3050"
+         },
+         {
+          "count": 1,
+          "id": "2504"
+         },
+         {
+          "count": 1,
+          "id": "3121"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 2,
+      "startedFrom": "blank",
+      "title": "LS Malphite top 3 Hollow Radiance",
+      "type": "custom",
+      "uid": "*"
+     }
+    ],
+    "timestamp": 1
+   },
+   "method": "PUT",
+   "path": "/lol-item-sets/v1/item-sets/n0002/sets",
+   "t": 242000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "spell1Id": 4,
+    "spell2Id": 12
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/my-selection",
+   "t": 242000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "current": true,
+    "name": "LS Malphite top",
+    "primaryStyleId": 8400,
+    "selectedPerkIds": [
+     8437,
+     8401,
+     8429,
+     8451,
+     8226,
+     8210,
+     5005,
+     5001,
+     5001
+    ],
+    "subStyleId": 8200
+   },
+   "method": "POST",
+   "path": "/lol-perks/v1/pages",
+   "t": 265000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "accountId": "n0003",
+    "itemSets": [
+     {
+      "blocks": [],
+      "map": "any",
+      "sortrank": 3,
+      "title": "s0003",
+      "uid": "a"
+     },
+     {
+      "associatedChampions": [
+       54
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (73%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3075"
+         },
+         {
+          "count": 1,
+          "id": "3111"
+         },
+         {
+          "count": 1,
+          "id": "3068"
+         }
+        ],
+        "type": "Core (34%, bottes 58%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3110"
+         },
+         {
+          "count": 1,
+          "id": "3143"
+         },
+         {
+          "count": 1,
+          "id": "2504"
+         },
+         {
+          "count": 1,
+          "id": "6665"
+         },
+         {
+          "count": 1,
+          "id": "3041"
+         },
+         {
+          "count": 1,
+          "id": "6664"
+         },
+         {
+          "count": 1,
+          "id": "2510"
+         },
+         {
+          "count": 1,
+          "id": "6662"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 0,
+      "startedFrom": "blank",
+      "title": "LS Malphite top 1 Thornmail",
+      "type": "custom",
+      "uid": "*"
+     },
+     {
+      "associatedChampions": [
+       54
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1120"
+         },
+         {
+          "count": 1,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (55%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3047"
+         },
+         {
+          "count": 1,
+          "id": "6662"
+         },
+         {
+          "count": 1,
+          "id": "3075"
+         }
+        ],
+        "type": "Core (57%, bottes 58%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "6665"
+         },
+         {
+          "count": 1,
+          "id": "3110"
+         },
+         {
+          "count": 1,
+          "id": "6664"
+         },
+         {
+          "count": 1,
+          "id": "3068"
+         },
+         {
+          "count": 1,
+          "id": "2504"
+         },
+         {
+          "count": 1,
+          "id": "3118"
+         },
+         {
+          "count": 1,
+          "id": "3050"
+         },
+         {
+          "count": 1,
+          "id": "8020"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 1,
+      "startedFrom": "blank",
+      "title": "LS Malphite top 2 Iceborn Gauntlet",
+      "type": "custom",
+      "uid": "*"
+     },
+     {
+      "associatedChampions": [
+       54
+      ],
+      "associatedMaps": [],
+      "blocks": [
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "1056"
+         },
+         {
+          "count": 2,
+          "id": "2003"
+         },
+         {
+          "count": 1,
+          "id": "3340"
+         }
+        ],
+        "type": "Départ (75%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "3110"
+         },
+         {
+          "count": 1,
+          "id": "3047"
+         },
+         {
+          "count": 1,
+          "id": "6665"
+         }
+        ],
+        "type": "Core (23%, bottes 96%)"
+       },
+       {
+        "items": [
+         {
+          "count": 1,
+          "id": "2504"
+         },
+         {
+          "count": 1,
+          "id": "3075"
+         },
+         {
+          "count": 1,
+          "id": "3143"
+         },
+         {
+          "count": 1,
+          "id": "3068"
+         },
+         {
+          "count": 1,
+          "id": "6664"
+         },
+         {
+          "count": 1,
+          "id": "2502"
+         },
+         {
+          "count": 1,
+          "id": "3109"
+         },
+         {
+          "count": 1,
+          "id": "3050"
+         }
+        ],
+        "type": "Situationnels"
+       }
+      ],
+      "map": "any",
+      "mode": "any",
+      "priority": false,
+      "sortrank": 2,
+      "startedFrom": "blank",
+      "title": "LS Malphite top 3 Frozen Heart",
+      "type": "custom",
+      "uid": "*"
+     }
+    ],
+    "timestamp": 1
+   },
+   "method": "PUT",
+   "path": "/lol-item-sets/v1/item-sets/n0002/sets",
+   "t": 265000,
+   "what": "write"
+  },
+  {
+   "body": {
+    "spell1Id": 4,
+    "spell2Id": 12
+   },
+   "method": "PATCH",
+   "path": "/lol-champ-select/v1/session/my-selection",
+   "t": 265000,
+   "what": "write"
+  },
+  {
+   "account": "p0001",
+   "adherence_gap_pts": null,
+   "allies": [
+    [
+     54,
+     "top"
+    ],
+    [
+     113,
+     "jungle"
+    ],
+    [
+     61,
+     "middle"
+    ],
+    [
+     51,
+     "bottom"
+    ],
+    [
+     117,
+     "support"
+    ]
+   ],
+   "created_s": 1790638063,
+   "enemies": [
+    254,
+    103,
+    222,
+    412,
+    75
+   ],
+   "model_version": "spec43-v1",
+   "picked": null,
+   "probability": 0.3990670588671514,
+   "recommended": null,
+   "strategy": "Arbre",
+   "t": 265000,
+   "what": "prediction"
+  }
+ ],
+ "probe": "live_replay",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
