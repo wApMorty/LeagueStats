@@ -63,6 +63,10 @@ Client LeagueStats y démarre et sert tous ses écrans hors partie, sans client 
 coaching), `ls-draft`, `ls-lcu`, `ls-ui` (Leptos), `ls-app` (Tauri). Dépendances vers le bas
 uniquement ; `ls-domain` ne dépend de rien d'interne.
 
+Amendement (SPEC-66, 2026-12-12) : la boucle du Live Coach a son propre crate, `ls-live`, au-dessus de
+`ls-draft`, `ls-scrape` et `ls-lcu`, sous `ls-app`. `ls-lcu` reste un client pur (il ne dépend que de
+`ls-domain`), et l'interface ne reçoit que des événements.
+
 ### Banc de parité
 
 Un script Python gelé rejoue des fixtures (base de test, drafts enregistrées de @pj35) et écrit les

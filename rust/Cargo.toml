@@ -7,6 +7,7 @@ members = [
     "crates/ls-model",
     "crates/ls-draft",
     "crates/ls-lcu",
+    "crates/ls-live",
     "crates/ls-ui",
     "crates/ls-app",
     "crates/ls-parity",
@@ -69,6 +70,7 @@ ls-scrape = { path = "crates/ls-scrape" }
 ls-model = { path = "crates/ls-model" }
 ls-draft = { path = "crates/ls-draft" }
 ls-lcu = { path = "crates/ls-lcu" }
+ls-live = { path = "crates/ls-live" }
 ls-ui = { path = "crates/ls-ui" }
 ls-app = { path = "crates/ls-app" }
 ls-parity = { path = "crates/ls-parity" }

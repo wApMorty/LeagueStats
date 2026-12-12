@@ -1,0 +1,27 @@
+[package]
+name = "ls-live"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+ls-domain = { workspace = true }
+ls-db = { workspace = true }
+ls-model = { workspace = true }
+ls-draft = { workspace = true }
+ls-lcu = { workspace = true }
+ls-scrape = { workspace = true }
+futures = { workspace = true }
+jiff = { workspace = true, features = ["tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["sync", "time"] }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }

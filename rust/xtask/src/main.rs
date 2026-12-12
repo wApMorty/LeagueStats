@@ -15,6 +15,18 @@ const LAYERS: &[(&str, &[&str])] = &[
     ("ls-model", &["ls-domain", "ls-db"]),
     ("ls-draft", &["ls-domain", "ls-db", "ls-model"]),
     ("ls-lcu", &["ls-domain"]),
+    // Boucle du Live Coach (SPEC-66).
+    (
+        "ls-live",
+        &[
+            "ls-domain",
+            "ls-db",
+            "ls-scrape",
+            "ls-model",
+            "ls-draft",
+            "ls-lcu",
+        ],
+    ),
     ("ls-ui", &["ls-domain"]),
     // Binaire de scrape (SPEC-63 §4.7) : outil de `tools/`, nommé `ls-*` par la spec.
     (
@@ -32,6 +44,7 @@ const LAYERS: &[(&str, &[&str])] = &[
             "ls-model",
             "ls-draft",
             "ls-lcu",
+            "ls-live",
             "ls-ui",
         ],
     ),

@@ -34,11 +34,11 @@ pub const TICK_STEP_MIN_S: f64 = 0.5;
 /// (`DraftConfig.TICK_LOG_MAX_BYTES`) Taille du journal des tours avant rotation.
 pub const TICK_LOG_MAX_BYTES: u64 = 1_000_000;
 
+/// Nom du journal des tours, dans `<données>/logs/` (`baseline.py` le relit).
+pub const TICK_LOG_FILENAME: &str = "draft_monitor_ticks.log";
+
 /// (`DraftConfig.TICK_LOG_BACKUPS`) Fichiers de rotation du journal des tours gardés.
 pub const TICK_LOG_BACKUPS: usize = 3;
-
-/// (`DraftConfig.PHASE_POLL_S`) Sondage de rattrapage de la phase gameflow.
-pub const PHASE_POLL_S: f64 = 2.0;
 
 /// (`DraftConfig.PHASE_POST_POLL_S`) Fin de partie : l'écran de fin et la notification de LP ne
 /// répondent que tant que la phase dure, une lecture par seconde.
@@ -77,8 +77,15 @@ pub const POST_GAME_RETRY_WINDOW_S: f64 = 600.0;
 /// l'écran de draft : un appel qui échoue répond comme une sortie de draft.
 pub const CHAMP_SELECT_EXIT_TICKS: u32 = 3;
 
-/// (`DraftConfig.READY_CHECK_COOLDOWN`) Secondes de garde après l'acceptation de la file.
-pub const READY_CHECK_COOLDOWN_S: f64 = 2.0;
+/// (`DraftConfig.READY_CHECK_COOLDOWN` × 2,5) File acceptée mais encore proposée après ce délai : c'est
+/// une autre partie trouvée, à accepter aussi.
+pub const READY_CHECK_REACCEPT_S: f64 = 5.0;
+
+/// Attente avant de relancer une tâche de la boucle qui a paniqué (SPEC-66 §3).
+pub const TASK_RESTART_S: f64 = 5.0;
+
+/// Événements gardés pour un abonné en retard ; au-delà, il perd les plus anciens.
+pub const LIVE_EVENTS_CAPACITY: usize = 256;
 
 /// (`ClientConfig.LCU_EVENT_PREFIXES`) Préfixes d'URI des événements `WebSocket` suivis.
 pub const WS_EVENT_PREFIXES: [&str; 7] = [

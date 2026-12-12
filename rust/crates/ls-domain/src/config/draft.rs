@@ -117,3 +117,24 @@ pub const LOADOUT_BUILD_MIN_DUEL_GAMES: i64 = 3;
 
 /// (`draft_config.LOADOUT_RUNE_PAGES`) Pages de runes proposées au choix dans la draft (SPEC-38).
 pub const LOADOUT_RUNE_PAGES: usize = 3;
+
+/// (`draft_config.LOADOUT_PREFIX`) Préfixe de la page de runes et des sets d'objets écrits par le coach :
+/// seuls les éléments qui le portent sont supprimés ou remplacés.
+pub const LOADOUT_PREFIX: &str = "LS ";
+
+/// (`draft_config.LOADOUT_TIMEOUT_SECONDS`) Délai d'une page `OneTricks` pendant la draft, une seule
+/// tentative.
+pub const LOADOUT_TIMEOUT_S: f64 = 5.0;
+
+/// (`draft_config.REALITY_STABLE_S`) Temps de jeu pendant lequel les postes relevés en partie restent
+/// identiques avant d'être pris en compte (SPEC-27 §4.1).
+pub const REALITY_STABLE_S: f64 = 10.0;
+
+/// (`draft_config.REALITY_MAX_CORRECTIONS`) Recalculs du face-à-face au plus par partie.
+pub const REALITY_MAX_CORRECTIONS: u32 = 3;
+
+/// (`draft_config.OUTCOME_BACKFILL_LIMIT`) Prédictions en attente examinées à chaque rapprochement.
+pub const OUTCOME_BACKFILL_LIMIT: i64 = 20;
+
+/// (`draft_config.OUTCOME_HISTORY_DEPTH`) Parties de l'historique lues à chaque rapprochement.
+pub const OUTCOME_HISTORY_DEPTH: u32 = 10;

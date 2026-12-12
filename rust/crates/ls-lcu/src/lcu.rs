@@ -7,6 +7,7 @@
 //! réponse » comme `last_status_code` du Python) ; les écritures rendent un booléen.
 
 use std::future::Future;
+use std::sync::Arc;
 
 use serde_json::{Value, json};
 use unicode_normalization::UnicodeNormalization;
@@ -170,6 +171,17 @@ pub trait Lcu: Send + Sync {
     /// Rang courant, par file.
     fn ranked_stats(&self) -> impl Future<Output = Reply> + Send {
         self.get("/lol-ranked/v1/current-ranked-stats")
+    }
+}
+
+/// Un client partagé entre les tâches de la boucle.
+impl<L: Lcu + ?Sized> Lcu for Arc<L> {
+    async fn request(&self, method: Method, path: &str, body: Option<&Value>) -> Reply {
+        (**self).request(method, path, body).await
+    }
+
+    async fn live(&self) -> Option<Value> {
+        (**self).live().await
     }
 }
 

@@ -195,3 +195,14 @@ pub const RESULTS_DURATION_BOUNDS_MIN: (i64, i64) = (25, 32);
 /// (`CoachingConfig.RESULTS_SESSION_RANKS`) Rangs de session : 1 à 3, 4 et plus, 6 et plus
 /// (audit §3.2).
 pub const RESULTS_SESSION_RANKS: (i64, i64) = (4, 6);
+
+/// (`CoachingConfig.HISTORY_DEPTH`) Parties de l'historique lues à chaque capture ; le client n'en sert
+/// pas plus.
+pub const HISTORY_DEPTH: u32 = 20;
+
+/// (`CoachingConfig.TIMELINE_GRACE_S`) Âge en deçà duquel une partie sans timeline attend le passage
+/// suivant, en secondes depuis la fin de la partie.
+pub const TIMELINE_GRACE_S: i64 = 3600;
+
+/// (`CoachingConfig.REVIEW_EVERY`) Un bilan toutes les N parties analysées.
+pub const REVIEW_EVERY: i64 = 10;

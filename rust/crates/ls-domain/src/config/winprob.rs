@@ -82,3 +82,54 @@ pub const WINPROB_MIN_GAME_DURATION_S: f64 = 300.0;
 
 /// (`train.games`, paramètre `seed` de `train.py:50`) Graine du tirage des images.
 pub const WINPROB_TRAIN_SEED: u64 = 0;
+
+/// (`WinProbConfig.CRAWL_REQUEST_INTERVAL_S`) Pause entre deux requêtes de la collecte (~2 par seconde).
+pub const CRAWL_REQUEST_INTERVAL_S: f64 = 0.5;
+
+/// (`WinProbConfig.CRAWL_COVER_MAX_AGE_DAYS`) Les joueurs d'une partie lue ne sont visités pour leur
+/// historique que si elle est plus récente : au-delà, ils en ont rejoué plus de 20 (2026-10-15).
+pub const CRAWL_COVER_MAX_AGE_DAYS: f64 = 2.0;
+
+/// (`WinProbConfig.CRAWL_BACKOFF_S`) Pause de la collecte après un 429.
+pub const CRAWL_BACKOFF_S: f64 = 900.0;
+
+/// (`WinProbConfig.CRAWL_MAX_DEPTH`) 1 : joueurs de mes parties ; 2 : leurs adversaires. Au-delà, on
+/// s'éloigne de mon niveau.
+pub const CRAWL_MAX_DEPTH: i64 = 2;
+
+/// (`WinProbConfig.CRAWL_SEED_GAMES`) Dernières parties capturées dont les joueurs alimentent la file.
+pub const CRAWL_SEED_GAMES: i64 = 20;
+
+/// (`WinProbConfig.CRAWL_MAX_AGE_DAYS`) Âge maximal d'une partie collectée.
+pub const CRAWL_MAX_AGE_DAYS: i64 = 42;
+
+/// (`WinProbConfig.WINPROB_PATCH_WINDOW`) Patchs conservés à la purge, complétés par les précédents
+/// tant qu'ils comptent moins de [`WINPROB_MIN_PATCH_GAMES`] parties.
+pub const WINPROB_PATCH_WINDOW: usize = 1;
+
+/// (`WinProbConfig.WINPROB_MIN_PATCH_GAMES`) Parties à garder avant d'abandonner un patch ancien.
+pub const WINPROB_MIN_PATCH_GAMES: i64 = 5000;
+
+/// (`WinProbConfig.CRAWL_MAX_GAMES`) Plafond de parties lues (~16 Ko chacune).
+pub const CRAWL_MAX_GAMES: i64 = 100_000;
+
+/// (`WinProbConfig.CRAWL_PURGE_EVERY`) Parties lues entre deux purges.
+pub const CRAWL_PURGE_EVERY: u32 = 500;
+
+/// (`WinProbConfig.SCOUT_WORKERS`) Requêtes simultanées de l'éclaireur pendant le chargement.
+pub const SCOUT_WORKERS: usize = 4;
+
+/// (`WinProbConfig.SCOUT_IN_GAME_WORKERS`) Requêtes simultanées de l'éclaireur une fois en jeu.
+pub const SCOUT_IN_GAME_WORKERS: usize = 2;
+
+/// (`WinProbConfig.SCOUT_HISTORY_WORKERS`) Historiques lus à la fois : le client les sert un par un.
+pub const SCOUT_HISTORY_WORKERS: usize = 1;
+
+/// (`WinProbConfig.SCOUT_LIVE_POLL_S`) Lecture de la Live Client API, jusqu'à la fin du chargement.
+pub const SCOUT_LIVE_POLL_S: f64 = 1.0;
+
+/// (`WinProbConfig.SCOUT_WINDOWS`) Fenêtres de la forme ; la plus grande borne les parties lues.
+pub const SCOUT_WINDOWS: [usize; 3] = [5, 10, 20];
+
+/// (`WinProbConfig.OVERLAY_TREND_S`) Fenêtre de la variation de win chance affichée.
+pub const OVERLAY_TREND_S: f64 = 60.0;
