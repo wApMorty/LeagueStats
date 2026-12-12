@@ -150,3 +150,40 @@ pub const OVERLAY_FONT_SIZE: u32 = 20;
 
 /// Journal de l'application, dans `logs/` à côté de la base ; recommencé à chaque lancement.
 pub const APP_LOG_FILENAME: &str = "leaguestats.log";
+
+/// Libellé court de chaque poste (`ROLE_LABELS` de `draft_view.py`).
+pub const ROLE_LABELS: [(&str, &str); 5] = [
+    ("top", "Top"),
+    ("jungle", "Jungle"),
+    ("middle", "Mid"),
+    ("bottom", "Bot"),
+    ("support", "Support"),
+];
+
+/// Mois abrégés d'une date (`FR_MONTHS` de `data.py`).
+pub const FR_MONTHS: [&str; 12] = [
+    "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.",
+    "déc.",
+];
+
+/// Teinte (H d'`OKLCH`) de la carte de chaque file (`QUEUE_STYLE[file]["hue"]` de `data.py`).
+pub const RANK_QUEUE_HUES: [(&str, u32); 2] = [("RANKED_SOLO_5x5", 160), ("RANKED_FLEX_SR", 290)];
+
+/// Accueil : teinte de chaque place d'axe, violet puis bleu (`GOAL_HUES` de `home.py`).
+pub const GOAL_HUES: [u32; 2] = [290, 230];
+
+/// Accueil : origines d'un axe acceptées (`ORIGINS` de `home.py`).
+pub const GOAL_ORIGINS: [&str; 2] = ["proposed", "player"];
+
+/// Accueil : références d'un axe acceptées (`REFERENCES` de `home.py`).
+pub const GOAL_REFERENCES: [&str; 2] = ["norm", "objective"];
+
+/// Accueil : libellé de l'origine d'un axe (`ORIGIN_LABELS` de `home.py`).
+pub const GOAL_ORIGIN_LABELS: [(&str, &str); 2] = [
+    ("proposed", "proposé par le coach"),
+    ("player", "fixé par toi"),
+];
+
+/// Accueil : parties à partir desquelles une ligne de tableau affiche son taux de victoires
+/// (`RESULTS_MIN_RATE_GAMES` de `home.py`) : deux moitiés de `MIN_TREND_SAMPLE` parties.
+pub const RESULTS_MIN_RATE_GAMES: usize = 2 * super::coaching::MIN_TREND_SAMPLE;

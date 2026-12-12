@@ -213,6 +213,10 @@ Sondes :
   `tests/fixtures/parity/lcu/` joué dans le vrai `DraftMonitor`. Entrée `{recording, pools, tail_ms}`,
   sortie : les décisions horodatées (`t`, ms ; `what` = `write`, `prediction`, `outcome`, `capture`,
   `rank` ou `journal`).
+- `client_home` (SPEC-67 §4.2, tâche 361 b, `client_home.py`) : `home_view` du client sur les 40 parties
+  analysées, à un instant fixe. Entrée : le compte, les axes, verdicts, photos de rang, prédictions et
+  champions de la base du cas, l'instant ; sortie : la vue (la carte de rang réduite à ce que l'accueil
+  lit).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -236,7 +240,7 @@ from types import SimpleNamespace
 from typing import Any
 from unittest import mock
 
-from scripts.parity import live_replay
+from scripts.parity import client_home, live_replay
 from src.analysis import (
     blindability,
     calibration,
@@ -3119,6 +3123,13 @@ def _results_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
         ]
 
 
+def _client_home_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `client_home` : voir `client_home.py`."""
+    return client_home.cases(
+        conn, _FINDINGS_DDL + _GOALS_DDL, _objective_table(), COACHING_SKIP_MODULUS
+    )
+
+
 FORM_SESSION_FILES = (
     "session_ban",
     "session_ban_simultane",
@@ -5278,6 +5289,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "loadout_build": _loadout_build_probe,
     "loadout_target": _loadout_target_probe,
     "live_replay": live_replay.cases,
+    "client_home": _client_home_probe,
 }
 
 

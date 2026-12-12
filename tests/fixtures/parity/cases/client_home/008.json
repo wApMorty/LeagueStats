@@ -1,0 +1,653 @@
+{
+ "input": {
+  "champions": [
+   [
+    85,
+    "Kennen",
+    "Kennen"
+   ],
+   [
+    86,
+    "Garen",
+    "Garen"
+   ],
+   [
+    92,
+    "Riven",
+    "Riven"
+   ],
+   [
+    126,
+    "Jayce",
+    "Jayce"
+   ],
+   [
+    799,
+    "Ambessa",
+    "Ambessa"
+   ]
+  ],
+  "games": true,
+  "goals": [],
+  "merged_puuid": null,
+  "name": "deux_comptes",
+  "notice": null,
+  "now": "2026-12-10 22:58:41",
+  "objectives": {
+   "bottom": {
+    "cs_per_min": [
+     8.049999999999999,
+     1.035,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "deaths_per_10": [
+     2.9899999999999998,
+     0.9199999999999999,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "gold_diff_15": [
+     172.5,
+     690.0,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "kill_participation": [
+     0.6325,
+     0.13799999999999998,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "xp_diff_15": [
+     114.99999999999999,
+     459.99999999999994,
+     80,
+     "OneTricks Test bottom n=80"
+    ]
+   },
+   "jungle": {
+    "cs_per_min": [
+     7.3500000000000005,
+     0.9450000000000001,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "deaths_per_10": [
+     2.7300000000000004,
+     0.8400000000000001,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "gold_diff_15": [
+     157.5,
+     630.0,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "kill_participation": [
+     0.5775000000000001,
+     0.126,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "xp_diff_15": [
+     105.0,
+     420.0,
+     80,
+     "OneTricks Test jungle n=80"
+    ]
+   },
+   "middle": {
+    "cs_per_min": [
+     7.700000000000001,
+     0.9900000000000001,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "deaths_per_10": [
+     2.8600000000000003,
+     0.8800000000000001,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "gold_diff_15": [
+     165.0,
+     660.0,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "kill_participation": [
+     0.6050000000000001,
+     0.132,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "xp_diff_15": [
+     110.00000000000001,
+     440.00000000000006,
+     80,
+     "OneTricks Test middle n=80"
+    ]
+   },
+   "support": {
+    "cs_per_min": [
+     8.4,
+     1.08,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "deaths_per_10": [
+     3.12,
+     0.96,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "gold_diff_15": [
+     180.0,
+     720.0,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "kill_participation": [
+     0.66,
+     0.144,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "xp_diff_15": [
+     120.0,
+     480.0,
+     80,
+     "OneTricks Test support n=80"
+    ]
+   },
+   "top": {
+    "cs_per_min": [
+     7.0,
+     0.9,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "deaths_per_10": [
+     2.6,
+     0.8,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "gold_diff_15": [
+     150.0,
+     600.0,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "kill_participation": [
+     0.55,
+     0.12,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "xp_diff_15": [
+     100.0,
+     null,
+     20,
+     "OneTricks Test top n=20"
+    ]
+   }
+  },
+  "predictions": [
+   [
+    8060998141,
+    799,
+    800
+   ],
+   [
+    8061403333,
+    799,
+    799
+   ],
+   [
+    8061424703,
+    86,
+    86
+   ],
+   [
+    8061556456,
+    83,
+    84
+   ],
+   [
+    8061639570,
+    83,
+    83
+   ],
+   [
+    8062411551,
+    86,
+    87
+   ],
+   [
+    8062661296,
+    86,
+    86
+   ],
+   [
+    8062740853,
+    92,
+    92
+   ],
+   [
+    8062918705,
+    86,
+    86
+   ],
+   [
+    8062965608,
+    799,
+    799
+   ],
+   [
+    8064296460,
+    92,
+    93
+   ],
+   [
+    8064316480,
+    83,
+    83
+   ],
+   [
+    8064521498,
+    799,
+    800
+   ],
+   [
+    8064552916,
+    83,
+    83
+   ],
+   [
+    8065027346,
+    83,
+    83
+   ],
+   [
+    8065066276,
+    83,
+    84
+   ],
+   [
+    8065117019,
+    83,
+    83
+   ],
+   [
+    8065123544,
+    83,
+    84
+   ],
+   [
+    8065380343,
+    83,
+    83
+   ],
+   [
+    8065417410,
+    83,
+    83
+   ],
+   [
+    8065497017,
+    83,
+    83
+   ],
+   [
+    8070832308,
+    83,
+    83
+   ],
+   [
+    8070847371,
+    83,
+    84
+   ],
+   [
+    8070958969,
+    83,
+    83
+   ],
+   [
+    8071064658,
+    83,
+    84
+   ],
+   [
+    8071097877,
+    799,
+    799
+   ],
+   [
+    8072310927,
+    126,
+    126
+   ],
+   [
+    8072370791,
+    92,
+    93
+   ],
+   [
+    8072479575,
+    83,
+    83
+   ],
+   [
+    8072516393,
+    85,
+    86
+   ]
+  ],
+  "skip_modulus": 4,
+  "snapshots": [
+   [
+    "2026-11-20 10:00:00",
+    "RANKED_SOLO_5x5",
+    "EMERALD",
+    "II",
+    40,
+    "p0048"
+   ],
+   [
+    "2026-11-22 10:00:00",
+    "RANKED_SOLO_5x5",
+    "EMERALD",
+    "II",
+    57,
+    "p0048"
+   ],
+   [
+    "2026-11-24 10:00:00",
+    "RANKED_SOLO_5x5",
+    "EMERALD",
+    "II",
+    74,
+    "p0048"
+   ],
+   [
+    "2026-11-20 10:00:00",
+    "RANKED_SOLO_5x5",
+    "PLATINUM",
+    "III",
+    40,
+    "p0006"
+   ],
+   [
+    "2026-11-22 10:00:00",
+    "RANKED_SOLO_5x5",
+    "PLATINUM",
+    "III",
+    57,
+    "p0006"
+   ],
+   [
+    "2026-11-24 10:00:00",
+    "RANKED_SOLO_5x5",
+    "PLATINUM",
+    "III",
+    74,
+    "p0006"
+   ],
+   [
+    "2026-11-26 10:00:00",
+    "RANKED_SOLO_5x5",
+    "PLATINUM",
+    "III",
+    91,
+    "p0006"
+   ]
+  ],
+  "verdicts": []
+ },
+ "output": {
+  "adherence": {
+   "rows": [
+    {
+     "games": 2,
+     "hint": "2 parties : 1 V, 1 D · taux affiché à partir de 10 parties",
+     "label": "Suivi",
+     "rate": "—",
+     "record": "1–1",
+     "reliable": false,
+     "win_pct": 50
+    },
+    {
+     "games": 2,
+     "hint": "2 parties : 0 V, 2 D · taux affiché à partir de 10 parties",
+     "label": "Non suivi",
+     "rate": "—",
+     "record": "0–2",
+     "reliable": false,
+     "win_pct": 0
+    }
+   ],
+   "title": "Conseil n° 1"
+  },
+  "axes": {
+   "cards": [
+    {
+     "hue": 290,
+     "kind": "free",
+     "proposal": null
+    },
+    {
+     "hue": 230,
+     "kind": "free",
+     "proposal": null
+    }
+   ],
+   "minimum": 5,
+   "note": "0 axe actif sur 2",
+   "notice": null,
+   "options": [
+    {
+     "label": "CS @10",
+     "metric": "cs_10"
+    },
+    {
+     "label": "Écart d'or @15",
+     "metric": "gold_diff_15"
+    },
+    {
+     "label": "Écart d'XP @15",
+     "metric": "xp_diff_15"
+    },
+    {
+     "label": "Morts avant 14 min",
+     "metric": "deaths_before_14"
+    },
+    {
+     "label": "Morts en solo",
+     "metric": "solo_deaths"
+    },
+    {
+     "label": "Morts / 10 min",
+     "metric": "deaths_per_10"
+    },
+    {
+     "label": "Morts sans contrepartie avant 14 min",
+     "metric": "untraded_deaths_14"
+    },
+    {
+     "label": "Dégâts / min",
+     "metric": "damage_per_min"
+    },
+    {
+     "label": "Dégâts aux structures / min",
+     "metric": "structure_damage_per_min"
+    }
+   ],
+   "role": "top",
+   "role_label": "Top"
+  },
+  "fresh": true,
+  "kicker": "Coaching · rôle principal Top",
+  "last": {
+   "games": [
+    {
+     "champion": "Kennen",
+     "duration": "26:18",
+     "href": "/parties/8072516393",
+     "outcome": "Défaite",
+     "portrait": "/assets/champion/Kennen.png",
+     "win": false
+    },
+    {
+     "champion": "Champion 83",
+     "duration": "26:52",
+     "href": "/parties/8072479575",
+     "outcome": "Défaite",
+     "portrait": null,
+     "win": false
+    },
+    {
+     "champion": "Champion 83",
+     "duration": "30:11",
+     "href": "/parties/8072408355",
+     "outcome": "Victoire",
+     "portrait": null,
+     "win": true
+    },
+    {
+     "champion": "Riven",
+     "duration": "24:19",
+     "href": "/parties/8072370791",
+     "outcome": "Défaite",
+     "portrait": "/assets/champion/Riven.png",
+     "win": false
+    },
+    {
+     "champion": "Jayce",
+     "duration": "33:07",
+     "href": "/parties/8072310927",
+     "outcome": "Victoire",
+     "portrait": "/assets/champion/Jayce.png",
+     "win": true
+    }
+   ],
+   "title": "5 dernières parties · 2 V · 3 D"
+  },
+  "rank": {
+   "hue": 160,
+   "lp": 91,
+   "name": "Classée solo/duo",
+   "note": "+51 LP depuis le 20 nov. · 4 photos",
+   "spark": "<svg class=\"spark\" viewBox=\"0 0 392 70\" role=\"img\" aria-labelledby=\"spark-accueil-t spark-accueil-d\"><title id=\"spark-accueil-t\">Rang sur 30 jours</title><desc id=\"spark-accueil-d\">Rang sur 30 jours</desc><path class=\"spark-line\" data-trace=\"1800\" data-delay=\"500\" d=\"M0.0,66.0 L130.7,45.3 L261.3,24.7 L392.0,4.0\" data-pen=\"oklch(0.8 0.1 165)\" style=\"stroke:oklch(0.8 0.1 165);stroke-width:1.8\"/></svg>",
+   "tier": "Platine III"
+  },
+  "rate_min": 10,
+  "session": "Session en cours : 5 parties · 2 V · 3 D",
+  "status": "5 parties capturées · dernière il y a 1 h",
+  "tables": [
+   {
+    "rows": [
+     {
+      "games": 1,
+      "hint": "1 partie : 1 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "Avance > 500",
+      "rate": "—",
+      "record": "1–0",
+      "reliable": false,
+      "win_pct": 100
+     },
+     {
+      "games": 1,
+      "hint": "1 partie : 1 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "Égalité ±500",
+      "rate": "—",
+      "record": "1–0",
+      "reliable": false,
+      "win_pct": 100
+     },
+     {
+      "games": 3,
+      "hint": "3 parties : 0 V, 3 D · taux affiché à partir de 10 parties",
+      "label": "Retard > 500",
+      "rate": "—",
+      "record": "0–3",
+      "reliable": false,
+      "win_pct": 0
+     }
+    ],
+    "title": "Or à 15 min"
+   },
+   {
+    "rows": [
+     {
+      "games": 1,
+      "hint": "1 partie : 0 V, 1 D · taux affiché à partir de 10 parties",
+      "label": "< 25 min",
+      "rate": "—",
+      "record": "0–1",
+      "reliable": false,
+      "win_pct": 0
+     },
+     {
+      "games": 3,
+      "hint": "3 parties : 1 V, 2 D · taux affiché à partir de 10 parties",
+      "label": "25 à 32 min",
+      "rate": "—",
+      "record": "1–2",
+      "reliable": false,
+      "win_pct": 33
+     },
+     {
+      "games": 1,
+      "hint": "1 partie : 1 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "32 min et +",
+      "rate": "—",
+      "record": "1–0",
+      "reliable": false,
+      "win_pct": 100
+     }
+    ],
+    "title": "Durée"
+   },
+   {
+    "rows": [
+     {
+      "games": 3,
+      "hint": "3 parties : 2 V, 1 D · taux affiché à partir de 10 parties",
+      "label": "Parties 1 à 3",
+      "rate": "—",
+      "record": "2–1",
+      "reliable": false,
+      "win_pct": 67
+     },
+     {
+      "games": 2,
+      "hint": "2 parties : 0 V, 2 D · taux affiché à partir de 10 parties",
+      "label": "Parties 4+",
+      "rate": "—",
+      "record": "0–2",
+      "reliable": false,
+      "win_pct": 0
+     },
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "dont 6+",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     }
+    ],
+    "title": "Rang en session"
+   }
+  ]
+ },
+ "probe": "client_home",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

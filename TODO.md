@@ -205,7 +205,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 |---|---|---:|---|---|
 | 359 | Socle : Tauri v2, Leptos CSR, `trunk`, cible WASM en CI, licences, `ls-domain::view`, `Backend` et `DemoBackend` | 5 | SPEC-66 | ✅ exécutable de 22,6 Mo construit sous Windows, front compilé en WASM dans ses deux sources, 4 tests ; démarrage sans client vérifié par la CI Linux au prochain push |
 | 360 | Fenêtre et navigation : `shell.rs`, routeur, `style.css`, polices, cache DDragon, état client, erreur | 5 | 359 | ✅ 29 tests ; navigation et transition vérifiées dans Chrome headless (page invisible après un clic sur l'écran courant : corrigé) ; gestes de la fenêtre à voir en recette |
-| 361 | Pont `ls-live` → front (événements), commandes de base, accueil | 3 | 360 | ⬜ |
+| 361 | Pont `ls-live` → front (événements), commandes de base, accueil | 3 | 360 | ✅ rejeu des décisions du Python toujours vert, ordres appliqués au tour suivant ; accueil identique au Python sur 9 cas, vu dans Chrome headless aux deux tailles |
 | 362 | Draft (1/2) : vue, actions, grimoire, logique de ban | 5 | 361 | ⬜ |
 | 363 | Draft (2/2) : loadout, runes et `rune_logic`, skins, échanges, plan | 5 | 362 | ⬜ |
 | 364 | File, partie trouvée, en partie | 5 | 361 | ⬜ |

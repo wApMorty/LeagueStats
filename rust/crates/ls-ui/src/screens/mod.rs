@@ -1,6 +1,7 @@
 //! Les écrans, par route. Ceux de la phase 6b n'ont pas de route : leur entrée de navigation est grisée.
 
 mod error;
+mod home;
 mod status;
 
 use leptos::prelude::*;
@@ -10,6 +11,7 @@ use leptos_router::path;
 pub(crate) use status::{ClientChip, PhasePill, closed};
 
 use error::ErrorPage;
+use home::Home;
 
 /// Écran en attente de sa tâche : l'en-tête de la page, rien dessous.
 #[component]
@@ -38,7 +40,7 @@ pub(crate) fn Screens() -> impl IntoView {
                 />
             }
         }>
-            <Route path=path!("/") view=|| view! { <Pending title="Accueil" /> } />
+            <Route path=path!("/") view=Home />
             <Route path=path!("/draft") view=|| view! { <Pending title="Draft" /> } />
             <Route path=path!("/en-partie") view=|| view! { <Pending title="En partie" /> } />
         </Routes>

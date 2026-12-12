@@ -1,0 +1,366 @@
+{
+ "input": {
+  "champions": [],
+  "games": false,
+  "goals": [],
+  "merged_puuid": "p0048",
+  "name": "aucune_partie",
+  "notice": null,
+  "now": "2026-12-11 09:00:00",
+  "objectives": {
+   "bottom": {
+    "cs_per_min": [
+     8.049999999999999,
+     1.035,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "deaths_per_10": [
+     2.9899999999999998,
+     0.9199999999999999,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "gold_diff_15": [
+     172.5,
+     690.0,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "kill_participation": [
+     0.6325,
+     0.13799999999999998,
+     80,
+     "OneTricks Test bottom n=80"
+    ],
+    "xp_diff_15": [
+     114.99999999999999,
+     459.99999999999994,
+     80,
+     "OneTricks Test bottom n=80"
+    ]
+   },
+   "jungle": {
+    "cs_per_min": [
+     7.3500000000000005,
+     0.9450000000000001,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "deaths_per_10": [
+     2.7300000000000004,
+     0.8400000000000001,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "gold_diff_15": [
+     157.5,
+     630.0,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "kill_participation": [
+     0.5775000000000001,
+     0.126,
+     80,
+     "OneTricks Test jungle n=80"
+    ],
+    "xp_diff_15": [
+     105.0,
+     420.0,
+     80,
+     "OneTricks Test jungle n=80"
+    ]
+   },
+   "middle": {
+    "cs_per_min": [
+     7.700000000000001,
+     0.9900000000000001,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "deaths_per_10": [
+     2.8600000000000003,
+     0.8800000000000001,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "gold_diff_15": [
+     165.0,
+     660.0,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "kill_participation": [
+     0.6050000000000001,
+     0.132,
+     80,
+     "OneTricks Test middle n=80"
+    ],
+    "xp_diff_15": [
+     110.00000000000001,
+     440.00000000000006,
+     80,
+     "OneTricks Test middle n=80"
+    ]
+   },
+   "support": {
+    "cs_per_min": [
+     8.4,
+     1.08,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "deaths_per_10": [
+     3.12,
+     0.96,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "gold_diff_15": [
+     180.0,
+     720.0,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "kill_participation": [
+     0.66,
+     0.144,
+     80,
+     "OneTricks Test support n=80"
+    ],
+    "xp_diff_15": [
+     120.0,
+     480.0,
+     80,
+     "OneTricks Test support n=80"
+    ]
+   },
+   "top": {
+    "cs_per_min": [
+     7.0,
+     0.9,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "deaths_per_10": [
+     2.6,
+     0.8,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "gold_diff_15": [
+     150.0,
+     600.0,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "kill_participation": [
+     0.55,
+     0.12,
+     80,
+     "OneTricks Test top n=80"
+    ],
+    "xp_diff_15": [
+     100.0,
+     null,
+     20,
+     "OneTricks Test top n=20"
+    ]
+   }
+  },
+  "predictions": [],
+  "skip_modulus": 4,
+  "snapshots": [
+   [
+    "2026-11-20 10:00:00",
+    "RANKED_FLEX_SR",
+    "SILVER",
+    "I",
+    70,
+    "p9999"
+   ],
+   [
+    "2026-11-22 10:00:00",
+    "RANKED_FLEX_SR",
+    "SILVER",
+    "I",
+    61,
+    "p9999"
+   ],
+   [
+    "2026-11-24 10:00:00",
+    "RANKED_FLEX_SR",
+    "SILVER",
+    "I",
+    52,
+    "p9999"
+   ]
+  ],
+  "verdicts": []
+ },
+ "output": {
+  "adherence": {
+   "rows": [
+    {
+     "games": 0,
+     "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+     "label": "Suivi",
+     "rate": "—",
+     "record": "0–0",
+     "reliable": false,
+     "win_pct": 0
+    },
+    {
+     "games": 0,
+     "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+     "label": "Non suivi",
+     "rate": "—",
+     "record": "0–0",
+     "reliable": false,
+     "win_pct": 0
+    }
+   ],
+   "title": "Conseil n° 1"
+  },
+  "axes": {
+   "cards": [
+    {
+     "hue": 290,
+     "kind": "free",
+     "proposal": null
+    },
+    {
+     "hue": 230,
+     "kind": "free",
+     "proposal": null
+    }
+   ],
+   "minimum": 5,
+   "note": "0 axe actif sur 2",
+   "notice": null,
+   "options": [],
+   "role": null,
+   "role_label": null
+  },
+  "fresh": false,
+  "kicker": "Coaching",
+  "last": {
+   "games": [],
+   "title": "Aucune partie"
+  },
+  "rank": {
+   "hue": 290,
+   "lp": 52,
+   "name": "Classée flexible",
+   "note": "−18 LP depuis le 20 nov. · 3 photos",
+   "spark": "<svg class=\"spark\" viewBox=\"0 0 392 70\" role=\"img\" aria-labelledby=\"spark-accueil-t spark-accueil-d\"><title id=\"spark-accueil-t\">Rang sur 30 jours</title><desc id=\"spark-accueil-d\">Rang sur 30 jours</desc><path class=\"spark-line\" data-trace=\"1800\" data-delay=\"500\" d=\"M0.0,4.0 L196.0,35.0 L392.0,66.0\" data-pen=\"oklch(0.8 0.1 165)\" style=\"stroke:oklch(0.8 0.1 165);stroke-width:1.8\"/></svg>",
+   "tier": "Argent I"
+  },
+  "rate_min": 10,
+  "session": "Pas de session en cours",
+  "status": "Aucune partie capturée",
+  "tables": [
+   {
+    "rows": [
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "Avance > 500",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     },
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "Égalité ±500",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     },
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "Retard > 500",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     }
+    ],
+    "title": "Or à 15 min"
+   },
+   {
+    "rows": [
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "< 25 min",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     },
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "25 à 32 min",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     },
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "32 min et +",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     }
+    ],
+    "title": "Durée"
+   },
+   {
+    "rows": [
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "Parties 1 à 3",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     },
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "Parties 4+",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     },
+     {
+      "games": 0,
+      "hint": "0 partie : 0 V, 0 D · taux affiché à partir de 10 parties",
+      "label": "dont 6+",
+      "rate": "—",
+      "record": "0–0",
+      "reliable": false,
+      "win_pct": 0
+     }
+    ],
+    "title": "Rang en session"
+   }
+  ]
+ },
+ "probe": "client_home",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

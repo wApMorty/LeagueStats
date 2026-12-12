@@ -180,6 +180,12 @@ pub const RANKED_QUEUES: [&str; 2] = ["RANKED_SOLO_5x5", "RANKED_FLEX_SR"];
 /// (`CoachingConfig.QUEUE_NAMES`) Nom affiché de chaque file capturée (`queueId`).
 pub const QUEUE_NAMES: [(i64, &str); 2] = [(420, "SoloQ"), (440, "Flex")];
 
+/// (`CoachingConfig.RESULTS_QUEUE_IDS`) Files de l'écran Résultats : `SoloQ` seule (SPEC-57 §2).
+pub const RESULTS_QUEUE_IDS: [i64; 1] = [420];
+
+/// (`CoachingConfig.RESULTS_LAST_GAMES`) Dernières parties affichées par l'écran Résultats.
+pub const RESULTS_LAST_GAMES: usize = 20;
+
 /// (`CoachingConfig.RESULTS_SESSION_GAP_MIN`) Pause qui ouvre une session, en minutes
 /// (`docs/AUDIT_2026_11.md` §3.2 : 90 min de pause).
 pub const RESULTS_SESSION_GAP_MIN: i64 = 90;

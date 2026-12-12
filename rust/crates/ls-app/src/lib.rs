@@ -8,6 +8,8 @@ mod log;
 mod state;
 mod window;
 
+pub mod views;
+
 use std::sync::Arc;
 
 use anyhow::Context as _;
@@ -28,6 +30,9 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         .register_asynchronous_uri_scheme_protocol("ddragon", serve_image)
         .invoke_handler(tauri::generate_handler![
             commands::client_status,
+            commands::home::home,
+            commands::home::goal_set,
+            commands::home::goal_drop,
             commands::live::set_role,
             commands::live::set_strategy,
             commands::live::rendered,
