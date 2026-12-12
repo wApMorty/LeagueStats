@@ -4,6 +4,12 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+## [9.3.0] - 2026-12-12
+
+Migration Rust, phase 5 (SPEC-66, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : la connexion au client LoL et la boucle du Live Coach tournent en Rust, en console (`ls-coach`). Au rejeu de deux enregistrements synthétiques, elles prennent les 38 mêmes décisions que le Python, au même instant. Reste à valider sur de vraies parties : le Live Coach Python reste celui à utiliser. L'application Python est inchangée.
+
+Aucune action requise : ni migration Alembic, ni scrape.
+
 ## [9.2.0] - 2026-12-12
 
 Migration Rust, phase 4 (SPEC-65, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : le moteur de draft (recommandations, bans et leur cache par pool, analyse finale, conseils, choix de build OneTricks) tourne en Rust, à parité avec le Python sur 697 drafts déroulées pick par pick ; une recommandation prend 0,28 ms au p90 contre 14,1 ms (`docs/migration/BASELINE.md`). L'application Python est inchangée.
