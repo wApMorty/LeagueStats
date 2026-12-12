@@ -158,7 +158,15 @@ async fn run<L: Lcu>(lcu: &L, name: &str, champion_id: i64) -> Result<(), Refusa
 #[tauri::command]
 pub(crate) async fn draft_view(state: State<'_, AppState>) -> Result<StageView, Refusal> {
     let latest = state.shared.latest().draft;
-    Ok(stage(&state.shared, &state.assets, latest.as_deref(), true).await)
+    let client = (&*state.lcu, &*state.skins);
+    Ok(stage(
+        &state.shared,
+        &state.assets,
+        client,
+        latest.as_deref(),
+        true,
+    )
+    .await)
 }
 
 /// Le grimoire des champions, ouvert au clic.

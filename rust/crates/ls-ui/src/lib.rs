@@ -13,6 +13,7 @@ mod backend;
 mod ban_logic;
 mod motion;
 mod nav;
+mod rune_logic;
 mod screens;
 mod shell;
 mod transition;

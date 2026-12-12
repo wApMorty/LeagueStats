@@ -1,0 +1,65 @@
+{
+ "input": {
+  "champion": 5,
+  "name": "poste_sans_fiche",
+  "op": "resolve",
+  "opponent": 7,
+  "role": "middle",
+  "rows": [
+   {
+    "champion": 5,
+    "identity": "Combattant",
+    "mid_game": "Split",
+    "opponent": 0,
+    "power_spikes": "6 et 11",
+    "prio_1": "moi",
+    "prio_2": "egal",
+    "prio_note": "Prio de base",
+    "role": "top",
+    "source": "perso",
+    "threats": "Gank jungle",
+    "wave_plan": "freeze"
+   },
+   {
+    "champion": 5,
+    "identity": "Matchup identity",
+    "mid_game": "Matchup mid_game",
+    "opponent": 7,
+    "power_spikes": "Matchup power_spikes",
+    "prio_1": "lui",
+    "prio_2": "moi",
+    "prio_3": "egal",
+    "role": "top",
+    "source": "Matchup source",
+    "threats": "Matchup threats",
+    "wave_plan": "crash_3"
+   },
+   {
+    "champion": 5,
+    "identity": "Ignoré",
+    "opponent": 8,
+    "prio_3": "lui",
+    "role": "top",
+    "threats": "Slow push"
+   },
+   {
+    "champion": 6,
+    "opponent": 9,
+    "prio_1": "moi",
+    "role": "top",
+    "wave_plan": "slow_push"
+   },
+   {
+    "champion": 5,
+    "identity": "Autre poste",
+    "opponent": 0,
+    "role": "jungle"
+   }
+  ]
+ },
+ "output": null,
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "input": {
+  "name": "sans_arbres",
+  "op": "runes"
+ },
+ "output": {
+  "shards": [
+   {
+    "options": [
+     {
+      "icon": "perk-images/StatMods/StatModsAdaptiveForceIcon.png",
+      "id": 5008,
+      "name": "Force adaptative"
+     },
+     {
+      "icon": "perk-images/StatMods/StatModsAttackSpeedIcon.png",
+      "id": 5005,
+      "name": "Vitesse d'attaque"
+     },
+     {
+      "icon": "perk-images/StatMods/StatModsCDRScalingIcon.png",
+      "id": 5007,
+      "name": "Accélération de compétence"
+     }
+    ],
+    "title": "Offensif"
+   },
+   {
+    "options": [
+     {
+      "icon": "perk-images/StatMods/StatModsAdaptiveForceIcon.png",
+      "id": 5008,
+      "name": "Force adaptative"
+     },
+     {
+      "icon": "perk-images/StatMods/StatModsMovementSpeedIcon.png",
+      "id": 5010,
+      "name": "Vitesse de déplacement"
+     },
+     {
+      "icon": "perk-images/StatMods/StatModsHealthScalingIcon.png",
+      "id": 5001,
+      "name": "PV croissants"
+     }
+    ],
+    "title": "Flexible"
+   },
+   {
+    "options": [
+     {
+      "icon": "perk-images/StatMods/StatModsHealthPlusIcon.png",
+      "id": 5011,
+      "name": "PV +65"
+     },
+     {
+      "icon": "perk-images/StatMods/StatModsTenacityIcon.png",
+      "id": 5013,
+      "name": "Ténacité et ralentissement"
+     },
+     {
+      "icon": "perk-images/StatMods/StatModsHealthScalingIcon.png",
+      "id": 5001,
+      "name": "PV croissants"
+     }
+    ],
+    "title": "Défensif"
+   }
+  ],
+  "spells": [
+   {
+    "id": 4,
+    "key": "SummonerFlash",
+    "name": "Flash"
+   },
+   {
+    "id": 12,
+    "key": "SummonerTeleport",
+    "name": "Téléport"
+   },
+   {
+    "id": 14,
+    "key": "SummonerDot",
+    "name": "Embrasement"
+   },
+   {
+    "id": 6,
+    "key": "SummonerHaste",
+    "name": "Fantôme"
+   },
+   {
+    "id": 3,
+    "key": "SummonerExhaust",
+    "name": "Fatigue"
+   },
+   {
+    "id": 7,
+    "key": "SummonerHeal",
+    "name": "Soins"
+   },
+   {
+    "id": 21,
+    "key": "SummonerBarrier",
+    "name": "Barrière"
+   },
+   {
+    "id": 1,
+    "key": "SummonerBoost",
+    "name": "Purge"
+   },
+   {
+    "id": 11,
+    "key": "SummonerSmite",
+    "name": "Châtiment"
+   }
+  ],
+  "styles": []
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

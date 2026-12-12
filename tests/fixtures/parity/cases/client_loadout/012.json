@@ -1,0 +1,32 @@
+{
+ "input": {
+  "name": "rangee_principale",
+  "op": "validate",
+  "page": {
+   "keystone": 8008,
+   "primary": 8000,
+   "rows": [
+    8009,
+    8009,
+    8017
+   ],
+   "shards": [
+    5005,
+    5008,
+    5011
+   ],
+   "sub": 8300,
+   "subs": [
+    8321,
+    8313
+   ]
+  }
+ },
+ "output": {
+  "refusal": "Rune de l'arbre principal invalide"
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

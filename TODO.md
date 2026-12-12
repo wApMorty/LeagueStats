@@ -207,7 +207,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 360 | Fenêtre et navigation : `shell.rs`, routeur, `style.css`, polices, cache DDragon, état client, erreur | 5 | 359 | ✅ 29 tests ; navigation et transition vérifiées dans Chrome headless (page invisible après un clic sur l'écran courant : corrigé) ; gestes de la fenêtre à voir en recette |
 | 361 | Pont `ls-live` → front (événements), commandes de base, accueil | 3 | 360 | ✅ rejeu des décisions du Python toujours vert, ordres appliqués au tour suivant ; accueil identique au Python sur 9 cas, vu dans Chrome headless aux deux tailles |
 | 362 | Draft (1/2) : vue, actions, grimoire, logique de ban (sonde `client_draft`, 31 cas) | 5 | 361 | ✅ |
-| 363 | Draft (2/2) : loadout, runes et `rune_logic`, skins, échanges, plan | 5 | 362 | ⬜ |
+| 363 | Draft (2/2) : loadout, runes et `rune_logic`, skins, échanges, plan (sonde `client_loadout`, 298 cas) | 5 | 362 | ✅ |
 | 364 | File, partie trouvée, en partie | 5 | 361 | ⬜ |
 | 365 | Overlay : seconde fenêtre, clics traversants (Windows), absente sous Linux | 3 | 364 | ⬜ |
 | 366 | `cargo xtask shots` (Rust et Python, deux tailles) et données `demo/` des écrans 6a | 5 | 360 | ✅ 9 scènes du client Python, dump reproductible, 36 captures aux deux tailles ; accueil identique des deux côtés |

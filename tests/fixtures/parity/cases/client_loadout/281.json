@@ -1,0 +1,250 @@
+{
+ "input": {
+  "champion": 5,
+  "duel": "onetricks_teemo_top_vs_darius",
+  "indices": [
+   {
+    "label": "CS à 5 min",
+    "metric": "cs_5",
+    "n_me": 12345,
+    "n_them": 987,
+    "value": 4.2
+   },
+   {
+    "label": "Kills en lane avant 6 min",
+    "metric": "kills_6",
+    "n_me": 50,
+    "n_them": 1000000,
+    "value": -0.037
+   },
+   {
+    "label": "XP à 3 min",
+    "metric": "xp_3",
+    "n_me": 3,
+    "n_them": 4,
+    "value": 0.0
+   }
+  ],
+  "name": "matchup_inconnu_onetricks_teemo_top_vs_darius_3",
+  "names": {
+   "5": "Cho'Gath",
+   "6": "Urgot",
+   "7": "Darius",
+   "8": "Fiora",
+   "9": "Garen"
+  },
+  "op": "sheet",
+  "opponent": 99,
+  "role": "top",
+  "rows": [
+   {
+    "champion": 5,
+    "identity": "Combattant",
+    "mid_game": "Split",
+    "opponent": 0,
+    "power_spikes": "6 et 11",
+    "prio_1": "moi",
+    "prio_2": "egal",
+    "prio_note": "Prio de base",
+    "role": "top",
+    "source": "perso",
+    "threats": "Gank jungle",
+    "wave_plan": "freeze"
+   },
+   {
+    "champion": 5,
+    "identity": "Matchup identity",
+    "mid_game": "Matchup mid_game",
+    "opponent": 7,
+    "power_spikes": "Matchup power_spikes",
+    "prio_1": "lui",
+    "prio_2": "moi",
+    "prio_3": "egal",
+    "role": "top",
+    "source": "Matchup source",
+    "threats": "Matchup threats",
+    "wave_plan": "crash_3"
+   },
+   {
+    "champion": 5,
+    "identity": "Ignoré",
+    "opponent": 8,
+    "prio_3": "lui",
+    "role": "top",
+    "threats": "Slow push"
+   },
+   {
+    "champion": 6,
+    "opponent": 9,
+    "prio_1": "moi",
+    "role": "top",
+    "wave_plan": "slow_push"
+   },
+   {
+    "champion": 5,
+    "identity": "Autre poste",
+    "opponent": 0,
+    "role": "jungle"
+   }
+  ]
+ },
+ "output": {
+  "champion": "Cho'Gath",
+  "duel": {
+   "durations": [
+    "15-20 min : 71 % (5/7)",
+    "20-25 min : 59 % (10/17)",
+    "25-30 min : 46 % (13/28)",
+    "30-35 min : 50 % (12/24)",
+    "35+ min : 65 % (11/17)"
+   ],
+   "gaps": [
+    {
+     "cells": [
+      {
+       "minute": 5,
+       "text": "+116 ± 71"
+      },
+      {
+       "minute": 10,
+       "text": "+279 ± 153"
+      },
+      {
+       "minute": 15,
+       "text": "+554 ± 293"
+      }
+     ],
+     "label": "Or"
+    },
+    {
+     "cells": [
+      {
+       "minute": 5,
+       "text": "+5,8 ± 1,7"
+      },
+      {
+       "minute": 10,
+       "text": "+11,8 ± 3,5"
+      },
+      {
+       "minute": 15,
+       "text": "+18,8 ± 5,3"
+      }
+     ],
+     "label": "CS"
+    },
+    {
+     "cells": [
+      {
+       "minute": 5,
+       "text": "+66 ± 62"
+      },
+      {
+       "minute": 10,
+       "text": "+220 ± 148"
+      },
+      {
+       "minute": 15,
+       "text": "+669 ± 307"
+      }
+     ],
+     "label": "XP"
+    }
+   ],
+   "solo": "Solo kills avant 6 min : 39 pour, 39 contre",
+   "summary": "55 % de victoires · +554 or à 15 min · 53 % des combats en solo gagnés",
+   "title": "One-tricks Cho'Gath contre Darius, 93 parties"
+  },
+  "indices": [
+   {
+    "label": "CS à 5 min",
+    "sample": "Cho'Gath 12 345 parties, 987",
+    "value": "+4,2 pour toi"
+   },
+   {
+    "label": "Kills en lane avant 6 min",
+    "sample": "Cho'Gath 50 parties, 1 000 000",
+    "value": "−0,04 pour lui"
+   },
+   {
+    "label": "XP à 3 min",
+    "sample": "Cho'Gath 3 parties, 4",
+    "value": "+0,0 égal"
+   }
+  ],
+  "opponent": null,
+  "role": "top",
+  "rubrics": [
+   {
+    "inherited": false,
+    "key": "identity",
+    "label": "Identité et repères",
+    "text": "Combattant"
+   },
+   {
+    "inherited": false,
+    "key": "power_spikes",
+    "label": "Pics de puissance",
+    "text": "6 et 11"
+   },
+   {
+    "inherited": false,
+    "key": "prio_1",
+    "label": "Prio niveau 1",
+    "text": "Moi"
+   },
+   {
+    "inherited": false,
+    "key": "prio_2",
+    "label": "Prio niveau 2",
+    "text": "Égal"
+   },
+   {
+    "inherited": false,
+    "key": "prio_3",
+    "label": "Prio niveau 3",
+    "text": null
+   },
+   {
+    "inherited": false,
+    "key": "prio_note",
+    "label": "Note de prio",
+    "text": "Prio de base"
+   },
+   {
+    "inherited": false,
+    "key": "wave_plan",
+    "label": "Plan de vagues",
+    "text": "Freeze"
+   },
+   {
+    "inherited": false,
+    "key": "wave_note",
+    "label": "Note de vagues",
+    "text": null
+   },
+   {
+    "inherited": false,
+    "key": "threats",
+    "label": "Menaces et fenêtres",
+    "text": "Gank jungle"
+   },
+   {
+    "inherited": false,
+    "key": "mid_game",
+    "label": "Mid game",
+    "text": "Split"
+   },
+   {
+    "inherited": false,
+    "key": "source",
+    "label": "Source",
+    "text": "perso"
+   }
+  ]
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

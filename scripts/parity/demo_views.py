@@ -23,6 +23,7 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
@@ -34,9 +35,18 @@ sys.path.insert(0, str(ROOT))
 
 # pylint: disable=wrong-import-position
 from scripts import demo_client as demo  # noqa: E402
-from scripts.parity import client_home  # noqa: E402
+from scripts.parity import client_home, client_loadout  # noqa: E402
 from src import pool_manager, user_prefs  # noqa: E402
 from src.client import app as client_app  # noqa: E402
+from src.client import draft_loadout  # noqa: E402
+from src.client.assets import Assets  # noqa: E402
+from src.client.db import read_only  # noqa: E402
+from src.client.game_plans import _names, plan_view  # noqa: E402
+from src.draft import loadout as onetricks  # noqa: E402
+from src.draft.duel_summary import read as read_duel  # noqa: E402
+from src.analysis.lane_indices import expected, load_indices  # noqa: E402
+from src.repositories.game_plans import champion_id as id_of_name, resolve  # noqa: E402
+from tests.support_game_plans import make_plans_table  # noqa: E402
 from src.client.bus import EventBus  # noqa: E402
 from src.client.draft_grimoire import grimoire_view  # noqa: E402
 from src.client.draft_skins import SkinBook  # noqa: E402
@@ -86,6 +96,28 @@ SHELL_UNIT = (
 FAST_FRAME_PERIOD_S = 0.25
 FAST_POLL_S = 0.05
 SERVE_WAIT_S = 60.0
+# La colonne loadout (tâche 363) : les pages OneTricks sont des fixtures (jamais le réseau), les arbres de
+# runes ceux du LCU relevé, et mon champion du `draft-lock` a une fiche de plan contre son vis-à-vis.
+LOADOUT_PAGE = "onetricks_tabs_teemo_top"
+LOADOUT_DUEL = "onetricks_tabs_teemo_top_vs_darius"
+PLAN_CHAMPION = 36
+PLAN_OPPONENT = 122
+PLAN_ROWS = (
+    {
+        "champion": PLAN_CHAMPION,
+        "role": "top",
+        "opponent": 0,
+        "identity": "Combattant de lane",
+        "power_spikes": "Niveau 6, Cœur de la Montagne",
+        "prio_1": "moi",
+        "prio_2": "egal",
+        "wave_plan": "freeze",
+        "threats": "Les ganks de la jungle adverse",
+        "mid_game": "Séparer l'équipe adverse",
+        "source": "perso",
+    },
+    {"champion": PLAN_CHAMPION, "role": "top", "opponent": PLAN_OPPONENT, "prio_3": "lui"},
+)
 
 
 class _Idle:
@@ -194,8 +226,80 @@ def _game_view(handle: Any, scene: str, assets: Any, analysis: Dict[str, Any]) -
     return en_partie_view(bus.latest("ingame"), analysis, items, Champions(assets), None)
 
 
+def _with_plans(database: Path) -> Path:
+    """Une copie de la base de la démo avec les fiches de plan : seules les scènes de draft les montrent
+    (les écrans de partie gardent leurs données de la tâche 364)."""
+    planned = database.with_name("demo-plans.db")
+    shutil.copyfile(database, planned)
+    connection = sqlite3.connect(planned)
+    make_plans_table(connection)
+    client_loadout.insert_plans(connection, list(PLAN_ROWS))
+    connection.close()
+    return planned
+
+
+@contextlib.contextmanager
+def _offline_loadout() -> Iterator[None]:
+    """Pages OneTricks et arbres de runes sans réseau, pour la colonne loadout du Python."""
+    tree = client_loadout.tree_from_lcu()
+    pages = {
+        None: client_loadout._page(LOADOUT_PAGE),  # pylint: disable=protected-access
+        "Darius": client_loadout._page(LOADOUT_DUEL),  # pylint: disable=protected-access
+    }
+
+    def get_page(_champion: str, _lane: Any, opponent: Any = None) -> Any:
+        return pages.get(opponent)
+
+    with (
+        mock.patch.object(onetricks, "get_page", get_page),
+        mock.patch.object(Assets, "rune_styles", lambda _self: tree),
+    ):
+        yield
+
+
+def _loadout_commands(
+    snapshot: Dict[str, Any], view: Dict[str, Any], database: Path
+) -> Dict[str, Any]:
+    """Les commandes de la colonne loadout : celles du Python, pour le champion que la scène montre."""
+    state = view["state"]
+    champion = state["locked_id"] or state["hover_id"] or (state["recs"] or [0])[0]
+    styles = client_loadout.tree_from_lcu()
+    commands: Dict[str, Any] = {
+        "draft_runes": draft_loadout.runes_payload(styles),
+        "draft_loadout": draft_loadout.plan(snapshot, champion, styles),
+        "draft_loadout_pages": draft_loadout.pages(snapshot, champion, styles),
+        "draft_loadout_manual": None,
+        "draft_plan": None,
+    }
+    lane = snapshot.get("local_role")
+    if not lane:
+        return commands
+    with read_only(str(database)) as db:  # comme la route `/draft/plan`
+        conn = db.connection
+        opponent = id_of_name(conn, snapshot.get("versus"))
+        page = onetricks.get_page(
+            next(
+                (c["champion"] for c in snapshot["champions"] if c["champion_id"] == champion), ""
+            ),
+            lane,
+            snapshot.get("versus"),
+        )
+        summary = read_duel(page) if page else None
+        plan = plan_view(
+            resolve(conn, champion, lane, opponent),
+            (expected(load_indices(conn), lane, champion, opponent) if opponent else []),
+            _names(conn),
+            champion=champion,
+            opponent=opponent,
+            duel=asdict(summary) if summary else None,
+        )
+    if plan["champion"] and plan["rubrics"]:
+        commands["draft_plan"] = plan
+    return commands
+
+
 def _scene_commands(
-    scene: str, handle: Any, assets: Any, home: Dict[str, Any], proxy: LcuProxy
+    scene: str, handle: Any, assets: Any, home: Dict[str, Any], proxy: LcuProxy, database: Path
 ) -> Dict[str, Any]:
     """Les commandes propres à la scène, sur l'état de la démo."""
     bus = handle.bus
@@ -213,9 +317,11 @@ def _scene_commands(
     snapshot = bus.latest("draft")
     me = next((p for p in snapshot["allies"] if p["is_local"]), None)
     skins = SkinBook(proxy).skins(me["champion_id"]) if me and me["champion_id"] else None
+    view = stage_view(snapshot, assets, intro=True, skins=skins)
     return {
-        "draft_view": stage_view(snapshot, assets, intro=True, skins=skins),
+        "draft_view": view,
         "draft_grimoire": grimoire_view(snapshot, assets),
+        **_loadout_commands(snapshot, view, database),
     }
 
 
@@ -252,19 +358,28 @@ def dump() -> None:
                 demo.server, "start", lambda *a, **k: "http://127.0.0.1:0"
             )
             no_stop = mock.patch.object(demo.server, "stop", lambda: None)
-            with no_server, no_stop, mock.patch.object(demo, "LiveGame", _Idle):
+            with no_server, no_stop, mock.patch.object(demo, "LiveGame", _Idle), _offline_loadout():
+                planned = _with_plans(database)
                 for scene in SCENES:
-                    handle = demo.start_demo(scene, window=False, db_src=database)
+                    scene_db = planned if scene.startswith("draft") else database
+                    handle = demo.start_demo(scene, window=False, db_src=scene_db)
                     if handle is None:
                         raise RuntimeError(f"démo impossible pour la scène {scene}")
                     try:
                         proxy = LcuProxy(LCUClient())
+                        if (
+                            scene == "draft-lock"
+                        ):  # la page écrite par le Live Coach, comme en `--serve`
+                            _wait(
+                                lambda: (handle.bus.latest("draft") or {}).get("loadout"),
+                                "page de runes écrite",
+                            )
                         phase = handle.fake.phase()
                         commands = {
                             "client_status": _status(phase),
                             "get_motion": MOTION,
                             **dict.fromkeys(SHELL_UNIT),
-                            **_scene_commands(scene, handle, assets, home, proxy),
+                            **_scene_commands(scene, handle, assets, home, proxy, scene_db),
                         }
                         _write(scene, commands, _status(phase))
                         print(f"[OK] {scene}")
@@ -290,6 +405,7 @@ def serve(scene: str) -> None:
         with _isolated(workdir), contextlib.ExitStack() as stack:
             database, now, _, _ = build_database(workdir)
             _Clock.instant = datetime.strptime(now, client_home.FORMAT)
+            stack.enter_context(_offline_loadout())
             for target, name, value in (
                 (client_app, "datetime", _Clock),
                 (
@@ -304,7 +420,9 @@ def serve(scene: str) -> None:
             ):
                 stack.enter_context(mock.patch.object(target, name, value))
             handle = demo.start_demo(
-                "en-partie" if scene == "fin" else scene, window=False, db_src=database
+                "en-partie" if scene == "fin" else scene,
+                window=False,
+                db_src=_with_plans(database) if scene.startswith("draft") else database,
             )
             if handle is None:
                 raise RuntimeError(f"démo impossible pour la scène {scene}")

@@ -278,3 +278,43 @@ pub const DRAFT_TIME_TOTAL_MS: f64 = 30_000.0;
 
 /// Circonférence du cercle du chrono de la draft (rayon 28), longueur de son trait.
 pub const DRAFT_TICK_RING: f64 = 175.93;
+
+/// Délai d'une lecture des skins du client `LoL` avant la publication d'une scène de draft, en secondes :
+/// un client lent ou muet laisse la scène partir sans skins (« client muet »).
+pub const SKINS_TIMEOUT_S: f64 = 3.0;
+
+/// (`game_plan_config.DUEL_GAP_LABELS`) Libellé de chaque écart du duel `OneTricks`, par métrique.
+pub const DUEL_GAP_LABELS: [(&str, &str); 3] = [("gold", "Or"), ("cs", "CS"), ("xp", "XP")];
+
+/// Durée d'entrée de la colonne loadout et de ses blocs, en ms (`render` de `runes.js`).
+pub const LOADOUT_ENTER_MS: f64 = 600.0;
+
+/// Délai avant le premier bloc de la colonne loadout, en ms.
+pub const LOADOUT_ENTER_DELAY_MS: f64 = 200.0;
+
+/// Écart d'entrée entre deux blocs de la colonne loadout, en ms.
+pub const LOADOUT_ENTER_STEP_MS: f64 = 100.0;
+
+/// Ouverture de l'éditeur de runes, en ms.
+pub const EDITOR_OPEN_MS: f64 = 760.0;
+
+/// Entrée d'une rune de l'éditeur, en ms.
+pub const EDITOR_RUNE_MS: f64 = 480.0;
+
+/// Délai avant la première rune de l'éditeur, en ms.
+pub const EDITOR_RUNE_DELAY_MS: f64 = 240.0;
+
+/// Écart d'entrée entre deux runes de l'éditeur, en ms.
+pub const EDITOR_RUNE_STEP_MS: f64 = 18.0;
+
+/// Entrée d'une carte de skin, en ms (`revealSkins` de `draft.js`).
+pub const SKIN_REVEAL_MS: f64 = 560.0;
+
+/// Délai avant la première carte de skin, en ms.
+pub const SKIN_REVEAL_DELAY_MS: f64 = 200.0;
+
+/// Écart d'entrée entre deux cartes de skin, en ms.
+pub const SKIN_REVEAL_STEP_MS: f64 = 45.0;
+
+/// Apparition de l'illustration du skin choisi, en ms.
+pub const SKIN_SPLASH_MS: f64 = 900.0;

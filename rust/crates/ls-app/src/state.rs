@@ -18,6 +18,8 @@ use ls_scrape::source::HttpSource;
 use tokio::sync::watch;
 
 use crate::assets::Assets;
+use crate::commands::loadout::PageCache;
+use crate::commands::skins::SkinBook;
 
 /// Options de la ligne de commande.
 #[derive(Debug, Default, Parser)]
@@ -44,6 +46,10 @@ pub struct AppState {
     pub journal: Journal,
     /// Cache des images de Data Dragon, servies par le protocole `ddragon`.
     pub(crate) assets: Arc<Assets>,
+    /// Pages `OneTricks` lues pendant la session, pour la colonne loadout.
+    pub(crate) pages: PageCache,
+    /// Skins du champion verrouillé, gardés quelques secondes.
+    pub(crate) skins: Arc<SkinBook>,
     /// Entrée en champ select de la dernière draft dont l'affichage est au journal.
     displayed: Mutex<Option<i64>>,
     /// Arrêt de la boucle ; vide tant qu'elle n'est pas lancée.
@@ -135,6 +141,8 @@ impl AppState {
                 path.with_file_name(ASSETS_DIRNAME),
                 DDRAGON_BASE_URL,
             )?),
+            pages: PageCache::default(),
+            skins: Arc::new(SkinBook::default()),
             displayed: Mutex::new(None),
             stop: Mutex::new(None),
         })

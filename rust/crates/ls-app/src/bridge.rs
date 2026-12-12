@@ -8,12 +8,14 @@ use std::sync::Arc;
 use futures::StreamExt as _;
 use ls_domain::view::StageView;
 use ls_draft::snapshot::DraftSnapshot;
+use ls_lcu::Lcu;
 use ls_live::{Event, Shared};
 use serde_json::{Value, json};
 use tokio::sync::broadcast;
 use tokio::sync::broadcast::error::RecvError;
 
 use crate::assets::Assets;
+use crate::commands::skins::{SkinBook, locked_skins};
 use crate::state::status_of;
 use crate::views::Champions;
 use crate::views::draft::stage_view;
@@ -36,22 +38,31 @@ fn phase(shared: &Shared) -> Value {
 }
 
 /// La scène de la draft pour `snapshot`, aux noms de champions de Data Dragon. `intro` : l'écran vient de
-/// s'ouvrir, ses animations d'entrée prennent leur délai.
-pub(crate) async fn stage(
+/// s'ouvrir, ses animations d'entrée prennent leur délai. Les skins de mon champion verrouillé viennent
+/// du client `LoL`, au mieux : muet ou lent, la scène part sans eux.
+pub(crate) async fn stage<L: Lcu>(
     shared: &Shared,
     assets: &Assets,
+    (lcu, skins): (&L, &SkinBook),
     snapshot: Option<&DraftSnapshot>,
     intro: bool,
 ) -> StageView {
     let champions = Champions::load(&shared.db, assets).await;
-    stage_view(snapshot, &champions, intro, None)
+    let listed = locked_skins(lcu, skins, snapshot).await;
+    stage_view(
+        snapshot,
+        &champions,
+        intro,
+        listed.as_deref().map(Vec::as_slice),
+    )
 }
 
 /// Relaie les événements de la boucle jusqu'à la fin de l'application. Un pont en retard n'a perdu que
 /// des états intermédiaires : il republie le dernier.
-pub(crate) async fn relay(
+pub(crate) async fn relay<L: Lcu>(
     shared: Arc<Shared>,
     assets: Arc<Assets>,
+    (lcu, skins): (Arc<L>, Arc<SkinBook>),
     mut events: broadcast::Receiver<Event>,
     emit: impl Emit,
 ) {
@@ -60,7 +71,16 @@ pub(crate) async fn relay(
             Ok(Event::Phase(info)) => emit(PHASE, json!(status_of(info.kind))),
             Ok(Event::Draft(snapshot)) => emit(
                 DRAFT,
-                json!(stage(&shared, &assets, snapshot.as_deref(), false).await),
+                json!(
+                    stage(
+                        &shared,
+                        &assets,
+                        (&*lcu, &skins),
+                        snapshot.as_deref(),
+                        false
+                    )
+                    .await
+                ),
             ),
             Ok(Event::Alert(message)) => emit(ALERT, json!(message)),
             Ok(_) => {}
@@ -70,7 +90,7 @@ pub(crate) async fn relay(
                 let latest = shared.latest().draft;
                 emit(
                     DRAFT,
-                    json!(stage(&shared, &assets, latest.as_deref(), false).await),
+                    json!(stage(&shared, &assets, (&*lcu, &skins), latest.as_deref(), false).await),
                 );
             }
             Err(RecvError::Closed) => return,
@@ -96,6 +116,15 @@ mod tests {
     use ls_live::{Clock, PhaseInfo, PhaseKind};
 
     use super::*;
+    use crate::commands::fake::Fake;
+
+    /// Un client `LoL` muet et un carnet de skins vide.
+    fn silent() -> (Arc<Fake>, Arc<SkinBook>) {
+        (
+            Arc::new(Fake::new(vec![], true)),
+            Arc::new(SkinBook::default()),
+        )
+    }
 
     type Log = Arc<Mutex<Vec<(&'static str, Value)>>>;
 
@@ -141,7 +170,7 @@ mod tests {
             }
         }
         let (log, emit) = emitter();
-        let relay = relay(Arc::clone(&shared), assets, events, emit);
+        let relay = relay(Arc::clone(&shared), assets, silent(), events, emit);
         // Tout est déjà en file : le pont la vide, puis attend.
         let _ = tokio::time::timeout(std::time::Duration::from_millis(500), relay).await;
         let log = log.lock().unwrap();
@@ -214,12 +243,13 @@ mod tests {
         // Personne n'écoute : seul le dernier état reste.
         shared.publish(Event::Draft(Some(Box::new(snapshot()))));
         let latest = shared.latest().draft;
-        let opened = stage(&shared, &assets, latest.as_deref(), true).await;
+        let (lcu, skins) = (Fake::new(vec![], true), SkinBook::default());
+        let opened = stage(&shared, &assets, (&lcu, &skins), latest.as_deref(), true).await;
         let StageView::Full(stage_opened) = &opened else {
             panic!("la draft publiée est servie : {opened:?}");
         };
         assert!(stage_opened.intro);
-        let live = stage(&shared, &assets, latest.as_deref(), false).await;
+        let live = stage(&shared, &assets, (&lcu, &skins), latest.as_deref(), false).await;
         assert!(live.stage().is_some_and(|stage| !stage.intro));
 
         // Un abonné en retard se resynchronise sur ce dernier état.
@@ -232,7 +262,7 @@ mod tests {
             });
         }
         let (log, emit) = emitter();
-        let relay = relay(Arc::clone(&shared), assets, events, emit);
+        let relay = relay(Arc::clone(&shared), assets, silent(), events, emit);
         let _ = tokio::time::timeout(std::time::Duration::from_millis(500), relay).await;
         let log = log.lock().unwrap();
         let (topic, payload) = log.last().unwrap();

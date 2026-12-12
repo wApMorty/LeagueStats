@@ -8,8 +8,8 @@
 //! `(clé, empreinte)`, le reste par des mémos qui ne notifient que sur un changement.
 //!
 //! Local à l'écran : chrono entre deux instantanés, jauge, échelle (1 920 × 950), sélection retenue
-//! quelques secondes après un clic, bandeaux de refus. Le loadout, les runes, les skins, les échanges et
-//! le plan de jeu (tâche 363) ont leur emplacement dans la page, vide.
+//! quelques secondes après un clic, bandeaux de refus. La colonne loadout (`loadout`, `runes`, `plan`),
+//! les skins et les échanges sont chacun dans leur module.
 #![allow(
     clippy::large_types_passed_by_value,
     reason = "`Local` réunit des poignées de signaux `Copy` (168 octets en WASM) : Leptos les passe par valeur"
@@ -17,6 +17,11 @@
 
 mod actions;
 mod grimoire;
+mod loadout;
+mod plan;
+mod runes;
+mod skins;
+mod swaps;
 mod view;
 
 use std::time::Duration;
@@ -91,6 +96,10 @@ struct Local {
     ready: StoredValue<bool>,
     /// Une draft en cours est dessinée (l'accusé `rendered` n'est envoyé qu'une fois).
     drawn: StoredValue<bool>,
+    /// Mon dernier clic sur un skin, tenu quelques secondes.
+    skin_pick: RwSignal<Option<skins::Pick>>,
+    /// La colonne loadout : copie de travail, éditeur, pages `OneTricks`, plan de jeu.
+    loadout: loadout::Model,
 }
 
 impl Local {
@@ -124,6 +133,8 @@ impl Local {
             reveal_index: StoredValue::new(0),
             ready: StoredValue::new(false),
             drawn: StoredValue::new(false),
+            skin_pick: RwSignal::new(None),
+            loadout: loadout::Model::new(),
         }
     }
 
@@ -142,6 +153,8 @@ impl Local {
             let holding = self.hover_until.get_value() > now_ms();
             if state.locked_id != 0 {
                 self.sel.set(Some(state.locked_id));
+            } else if self.skin_pick.get_untracked().is_some() {
+                self.skin_pick.set(None);
             }
             let sel = self.sel.get_untracked().filter(|sel| *sel != 0);
             if state.locked_id == 0 {
@@ -205,6 +218,28 @@ fn fit(local: Local, root: &Element) {
         .set(format!("translate({x}px, {y}px) scale({k})"));
 }
 
+/// Chrono et mise à l'échelle : l'horloge de l'écran, et la mise à l'échelle à l'ouverture et au
+/// redimensionnement de la fenêtre.
+fn clock(local: Local, root: NodeRef<Div>) {
+    if let Ok(handle) = set_interval_with_handle(
+        move || local.now.set(now_ms()),
+        Duration::from_millis(u64::from(DRAFT_TICK_MS)),
+    ) {
+        on_cleanup(move || handle.clear());
+    }
+    Effect::new(move |_| {
+        if let Some(root) = root.get() {
+            request_animation_frame(move || fit(local, &root));
+        }
+    });
+    let resized = window_event_listener(leptos::ev::resize, move |_| {
+        if let Some(root) = root.get_untracked() {
+            fit(local, &root);
+        }
+    });
+    on_cleanup(move || resized.remove());
+}
+
 /// L'écran de draft.
 #[component]
 pub(crate) fn Draft() -> impl IntoView {
@@ -237,6 +272,7 @@ pub(crate) fn Draft() -> impl IntoView {
         }
     });
 
+    Effect::new(move |_| loadout::watch(local));
     // Le contenu arrive après la première image : il joue ses animations d'entrée à son tour, puis les
     // blocs qui arrivent ensuite s'animent un par un.
     let started = StoredValue::new(false);
@@ -267,24 +303,7 @@ pub(crate) fn Draft() -> impl IntoView {
         }
     });
 
-    // Chrono et mise à l'échelle.
-    if let Ok(handle) = set_interval_with_handle(
-        move || local.now.set(now_ms()),
-        Duration::from_millis(u64::from(DRAFT_TICK_MS)),
-    ) {
-        on_cleanup(move || handle.clear());
-    }
-    Effect::new(move |_| {
-        if let Some(root) = root.get() {
-            request_animation_frame(move || fit(local, &root));
-        }
-    });
-    let resized = window_event_listener(leptos::ev::resize, move |_| {
-        if let Some(root) = root.get_untracked() {
-            fit(local, &root);
-        }
-    });
-    on_cleanup(move || resized.remove());
+    clock(local, root);
 
     let (width, height) = DRAFT_STAGE_SIZE;
     move || match failure.get() {
@@ -310,6 +329,8 @@ pub(crate) fn Draft() -> impl IntoView {
                         <div id="d-overlays">
                             <view::Toasts local=local />
                             <grimoire::Overlay local=local />
+                            <runes::Editor local=local />
+                            <runes::PagesOverlay local=local />
                         </div>
                     </div>
                 </div>
@@ -363,5 +384,37 @@ mod tests {
             assert_eq!(stage.phase, phase, "{name}");
             assert!(matches!(grimoire, GrimoireView::Full(_)), "{name}");
         }
+    }
+
+    #[test]
+    fn la_colonne_loadout_de_chaque_scene_se_lit_dans_les_types_de_l_ecran() {
+        use ls_domain::view::{LoadoutPages, LoadoutPlan, PlanView, RunesPayload};
+
+        let scenes = [
+            include_str!("../../../demo/draft-bans.json"),
+            include_str!("../../../demo/draft-pick.json"),
+            include_str!("../../../demo/draft-lock.json"),
+        ];
+        let mut planned = 0;
+        for text in scenes {
+            let scene: Value = serde_json::from_str(text).unwrap();
+            let commands = &scene["commands"];
+            let read = |name: &str| commands[name].clone();
+            let runes: RunesPayload = serde_json::from_value(read("draft_runes")).unwrap();
+            assert_eq!(runes.styles.len(), 5);
+            let _: LoadoutPlan = serde_json::from_value(read("draft_loadout")).unwrap();
+            let _: LoadoutPages = serde_json::from_value(read("draft_loadout_pages")).unwrap();
+            let plan: Option<PlanView> = serde_json::from_value(read("draft_plan")).unwrap();
+            planned += usize::from(plan.is_some());
+            assert!(read("draft_loadout_manual").is_null());
+            // Envoyer, choisir un skin et échanger sont refusés en démo : absents de la scène.
+            for absent in ["draft_loadout_send", "draft_skin", "draft_swap"] {
+                assert!(commands.get(absent).is_none(), "{absent}");
+            }
+        }
+        assert_eq!(
+            planned, 1,
+            "seule la scène du champion verrouillé a un plan"
+        );
     }
 }

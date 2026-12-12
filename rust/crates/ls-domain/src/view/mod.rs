@@ -5,6 +5,8 @@
 mod draft;
 mod grimoire;
 mod home;
+mod loadout;
+mod plan;
 mod status;
 
 pub use draft::{
@@ -16,4 +18,9 @@ pub use home::{
     AxesView, FreeCard, GoalCard, GoalOption, GoalSlot, HomeView, LastGame, LastGames, Proposal,
     RankCard, ResultRow, ResultTable,
 };
+pub use loadout::{
+    ItemBlock, LoadoutPages, LoadoutPlan, PageChoice, PagesReady, PlanReady, Rune, RunePage,
+    RuneStyle, RunesPayload, SendOutcome, ShardRow, SpellOption, Unavailable,
+};
+pub use plan::{DuelView, GapCell, GapRow, IndexLine, PlanView, Rubric};
 pub use status::{ClientStatus, Refusal};

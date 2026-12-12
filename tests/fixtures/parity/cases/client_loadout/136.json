@@ -1,0 +1,25 @@
+{
+ "input": {
+  "champion_id": 266,
+  "duel": null,
+  "general": "onetricks_skills_yorick_top",
+  "loadout": null,
+  "name": "006_266_onetricks_skills_yorick_top_None",
+  "op": "loadout",
+  "snapshot": "006"
+ },
+ "output": {
+  "pages": {
+   "available": false,
+   "reason": "Page OneTricks indisponible pour ce champion"
+  },
+  "plan": {
+   "available": false,
+   "reason": "Page OneTricks indisponible pour ce champion"
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

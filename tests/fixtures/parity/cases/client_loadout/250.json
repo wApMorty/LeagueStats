@@ -1,0 +1,148 @@
+{
+ "input": {
+  "champion": 5,
+  "duel": null,
+  "indices": [],
+  "name": "matchup_complet_None_0",
+  "names": {
+   "5": "Cho'Gath",
+   "6": "Urgot",
+   "7": "Darius",
+   "8": "Fiora",
+   "9": "Garen"
+  },
+  "op": "sheet",
+  "opponent": 7,
+  "role": "top",
+  "rows": [
+   {
+    "champion": 5,
+    "identity": "Combattant",
+    "mid_game": "Split",
+    "opponent": 0,
+    "power_spikes": "6 et 11",
+    "prio_1": "moi",
+    "prio_2": "egal",
+    "prio_note": "Prio de base",
+    "role": "top",
+    "source": "perso",
+    "threats": "Gank jungle",
+    "wave_plan": "freeze"
+   },
+   {
+    "champion": 5,
+    "identity": "Matchup identity",
+    "mid_game": "Matchup mid_game",
+    "opponent": 7,
+    "power_spikes": "Matchup power_spikes",
+    "prio_1": "lui",
+    "prio_2": "moi",
+    "prio_3": "egal",
+    "role": "top",
+    "source": "Matchup source",
+    "threats": "Matchup threats",
+    "wave_plan": "crash_3"
+   },
+   {
+    "champion": 5,
+    "identity": "Ignoré",
+    "opponent": 8,
+    "prio_3": "lui",
+    "role": "top",
+    "threats": "Slow push"
+   },
+   {
+    "champion": 6,
+    "opponent": 9,
+    "prio_1": "moi",
+    "role": "top",
+    "wave_plan": "slow_push"
+   },
+   {
+    "champion": 5,
+    "identity": "Autre poste",
+    "opponent": 0,
+    "role": "jungle"
+   }
+  ]
+ },
+ "output": {
+  "champion": "Cho'Gath",
+  "duel": null,
+  "indices": [],
+  "opponent": "Darius",
+  "role": "top",
+  "rubrics": [
+   {
+    "inherited": true,
+    "key": "identity",
+    "label": "Identité et repères",
+    "text": "Combattant"
+   },
+   {
+    "inherited": true,
+    "key": "power_spikes",
+    "label": "Pics de puissance",
+    "text": "6 et 11"
+   },
+   {
+    "inherited": false,
+    "key": "prio_1",
+    "label": "Prio niveau 1",
+    "text": "Lui"
+   },
+   {
+    "inherited": false,
+    "key": "prio_2",
+    "label": "Prio niveau 2",
+    "text": "Moi"
+   },
+   {
+    "inherited": false,
+    "key": "prio_3",
+    "label": "Prio niveau 3",
+    "text": "Égal"
+   },
+   {
+    "inherited": true,
+    "key": "prio_note",
+    "label": "Note de prio",
+    "text": "Prio de base"
+   },
+   {
+    "inherited": false,
+    "key": "wave_plan",
+    "label": "Plan de vagues",
+    "text": "Crash vague 3"
+   },
+   {
+    "inherited": false,
+    "key": "wave_note",
+    "label": "Note de vagues",
+    "text": null
+   },
+   {
+    "inherited": false,
+    "key": "threats",
+    "label": "Menaces et fenêtres",
+    "text": "Matchup threats"
+   },
+   {
+    "inherited": false,
+    "key": "mid_game",
+    "label": "Mid game",
+    "text": "Matchup mid_game"
+   },
+   {
+    "inherited": false,
+    "key": "source",
+    "label": "Source",
+    "text": "Matchup source"
+   }
+  ]
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

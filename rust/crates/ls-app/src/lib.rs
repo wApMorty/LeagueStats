@@ -33,6 +33,14 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
             commands::draft::draft_view,
             commands::draft::draft_grimoire,
             commands::draft::draft_action,
+            commands::loadout::draft_runes,
+            commands::loadout::draft_loadout,
+            commands::loadout::draft_loadout_pages,
+            commands::loadout::draft_plan,
+            commands::loadout::draft_loadout_manual,
+            commands::loadout::draft_loadout_send,
+            commands::skins::draft_skin,
+            commands::swaps::draft_swap,
             commands::home::home,
             commands::home::goal_set,
             commands::home::goal_drop,
@@ -76,8 +84,9 @@ fn start_bridge(app: &tauri::AppHandle) {
     let state = app.state::<AppState>();
     let shared = Arc::clone(&state.shared);
     let assets = Arc::clone(&state.assets);
+    let client = (Arc::clone(&state.lcu), Arc::clone(&state.skins));
     let events = shared.events();
-    tauri::async_runtime::spawn(bridge::relay(shared, assets, events, emitter()));
+    tauri::async_runtime::spawn(bridge::relay(shared, assets, client, events, emitter()));
     tauri::async_runtime::spawn(bridge::relay_lcu(emitter()));
 }
 

@@ -1,0 +1,25 @@
+{
+ "input": {
+  "champion_id": 999999,
+  "duel": null,
+  "general": null,
+  "loadout": null,
+  "name": "006_999999_None_None",
+  "op": "loadout",
+  "snapshot": "006"
+ },
+ "output": {
+  "pages": {
+   "available": false,
+   "reason": "Champion inconnu"
+  },
+  "plan": {
+   "available": false,
+   "reason": "Champion inconnu"
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

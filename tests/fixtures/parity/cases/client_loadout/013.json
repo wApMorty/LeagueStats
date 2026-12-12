@@ -1,0 +1,32 @@
+{
+ "input": {
+  "name": "secondaire_meme_rangee",
+  "op": "validate",
+  "page": {
+   "keystone": 8008,
+   "primary": 8000,
+   "rows": [
+    8009,
+    9103,
+    8017
+   ],
+   "shards": [
+    5005,
+    5008,
+    5011
+   ],
+   "sub": 8300,
+   "subs": [
+    8321,
+    8306
+   ]
+  }
+ },
+ "output": {
+  "refusal": "Les deux runes secondaires doivent venir de rangées différentes"
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

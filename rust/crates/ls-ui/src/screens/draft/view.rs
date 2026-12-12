@@ -23,7 +23,7 @@ use wasm_bindgen::JsCast;
 use web_sys::Element;
 
 use super::actions::{self, countdown};
-use super::{Local, grimoire};
+use super::{Local, grimoire, loadout, skins, swaps};
 use crate::ban_logic;
 use crate::{api, motion, transition};
 
@@ -98,7 +98,7 @@ where
 
 /// Un champ de la scène ; sa valeur par défaut tant qu'aucune scène n'est là. Le mémo ne notifie que
 /// si la valeur change.
-fn field<T>(local: Local, get: impl Fn(&Stage) -> T + Send + Sync + 'static) -> Memo<T>
+pub(super) fn field<T>(local: Local, get: impl Fn(&Stage) -> T + Send + Sync + 'static) -> Memo<T>
 where
     T: Default + PartialEq + Send + Sync + 'static,
 {
@@ -122,7 +122,7 @@ fn intro(local: Local) -> bool {
 }
 
 /// Un bloc de la scène : son contenu se recrée quand son empreinte change, pas avant.
-fn block<T, V>(
+pub(super) fn block<T, V>(
     value: Memo<T>,
     children: impl Fn(T) -> V + Clone + Send + Sync + 'static,
 ) -> impl IntoView
@@ -450,7 +450,7 @@ fn member(local: Local, m: &Member) -> impl IntoView + use<> {
             </span>
         }
     });
-    let swaps = (!m.swap.is_empty()).then(|| view! { <div class="d-swaps"></div> });
+    let swaps = (!m.swap.is_empty()).then(|| swaps::buttons(local, m.cell_id, &m.swap));
     view! {
         <div
             class=class
@@ -1064,7 +1064,7 @@ fn skin_sub(skin: &SkinRow) -> String {
     }
 }
 
-/// Champion verrouillé : la rangée devient celle des skins ; la tâche 363 en dessine les cartes.
+/// Champion verrouillé : la rangée devient celle des skins.
 fn locked_row(local: Local) -> impl IntoView {
     let titles = field(local, |stage| {
         (
@@ -1074,28 +1074,44 @@ fn locked_row(local: Local) -> impl IntoView {
         )
     });
     let cards = field(local, |stage| stage.skin.cards.clone());
+    let chosen = skins::chosen(local);
     let head = block(titles, move |(_, _, skin)| {
         let node = fresh::<Div>(local);
+        let sub = skin_sub(&skin);
         view! {
             <div class="d-row-head" node_ref=node>
                 <div class="d-row-titles">
                     <span class="d-row-title" id="d-skin-title">
-                        {format!("Skin · {}", skin.chosen_name)}
+                        {move || skins::title(&skin, chosen.get())}
                     </span>
-                    <span class="d-row-sub">{skin_sub(&skin)}</span>
+                    <span class="d-row-sub">{sub}</span>
                 </div>
             </div>
         }
     });
-    let skins = block(cards, move |cards: Vec<SkinCard>| {
+    let list = block(cards, move |cards: Vec<SkinCard>| {
         (!cards.is_empty()).then(|| {
-            let node = fresh::<Div>(local);
-            view! { <div class="d-skins" node_ref=node></div> }
+            let node = NodeRef::<Div>::new();
+            node.on_load(move |element| {
+                if local.ready.get_value() {
+                    queue(element.clone().unchecked_into());
+                }
+                skins::reveal(&element);
+            });
+            let items = cards
+                .iter()
+                .map(|card| skins::card(local, card, chosen))
+                .collect_view();
+            view! {
+                <div class="d-skins" node_ref=node>
+                    {items}
+                </div>
+            }
         })
     });
     view! {
         {head}
-        {skins}
+        {list}
     }
 }
 
@@ -1130,26 +1146,29 @@ fn row(local: Local) -> impl IntoView {
 /// La scène entière d'une draft en cours.
 fn full(local: Local) -> impl IntoView {
     let splash = field(local, |stage| stage.skin.splash.clone());
-    let splash = block(splash, move |splash| {
+    let splash = block(splash, move |scene| {
         let node = fresh::<Div>(local);
-        let img = src(splash.as_deref()).map(|src| view! { <img data-splash="" src=src alt="" /> });
+        // Mon clic récent prime sur la scène ; le mémo ne notifie que si l'illustration change.
+        let shown = Memo::new(move |_| skins::splash(local, scene.clone()));
         view! {
-            <div class=if splash.is_some() { "d-splash on" } else { "d-splash" } node_ref=node>
-                {img}
+            <div class=move || if shown.get().is_some() { "d-splash on" } else { "d-splash" } node_ref=node>
+                {move || {
+                    shown
+                        .get()
+                        .and_then(|path| src(Some(&path)))
+                        .map(|src| view! { <img data-splash="" src=src alt="" /> })
+                }}
             </div>
         }
     });
     let role = field(local, |stage| stage.role.clone());
-    // La colonne du loadout est à la tâche 363 : seul un changement de rôle la remplace.
-    let loadout = block(role, move |role| {
-        let node = fresh::<leptos::html::Aside>(local);
-        view! { <aside class="d-loadout" data-role=role node_ref=node></aside> }
-    });
+    let loadout = block(role, move |role| loadout::column(local, &role));
     view! {
         {splash}
         {head(local)}
         {pick_advice(local)}
         {seal(local, false)}
+        {swaps::banner(local)}
         {balance(local)}
         {seal(local, true)}
         {row(local)}

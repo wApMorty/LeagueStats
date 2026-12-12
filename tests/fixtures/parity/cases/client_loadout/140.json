@@ -1,0 +1,25 @@
+{
+ "input": {
+  "champion_id": 999999,
+  "duel": "onetricks_malphite_top_vs_nasus",
+  "general": "onetricks_malphite_top",
+  "loadout": null,
+  "name": "006_999999_onetricks_malphite_top_onetricks_malphite_top_vs_nasus",
+  "op": "loadout",
+  "snapshot": "006"
+ },
+ "output": {
+  "pages": {
+   "available": false,
+   "reason": "Champion inconnu"
+  },
+  "plan": {
+   "available": false,
+   "reason": "Champion inconnu"
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

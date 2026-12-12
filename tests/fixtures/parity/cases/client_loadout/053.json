@@ -1,0 +1,155 @@
+{
+ "input": {
+  "champion_id": 12,
+  "duel": "onetricks_tabs_malphite_top_vs_nasus",
+  "general": "onetricks_tabs_malphite_top",
+  "loadout": null,
+  "name": "003_12_onetricks_tabs_malphite_top_onetricks_tabs_malphite_top_vs_nasus",
+  "op": "loadout",
+  "snapshot": "003"
+ },
+ "output": {
+  "pages": {
+   "available": true,
+   "champion_id": 12,
+   "duel_games": null,
+   "games": 500,
+   "opponent": null,
+   "pages": [
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 165,
+     "page": {
+      "keystone": 8229,
+      "primary": 8200,
+      "rows": [
+       8226,
+       8210,
+       8237
+      ],
+      "shards": [
+       5005,
+       5001,
+       5001
+      ],
+      "sub": 8400,
+      "subs": [
+       8444,
+       8451
+      ]
+     },
+     "share": 0.3304260450331729
+    },
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 55,
+     "page": {
+      "keystone": 8229,
+      "primary": 8200,
+      "rows": [
+       8226,
+       8210,
+       8237
+      ],
+      "shards": [
+       5005,
+       5001,
+       5001
+      ],
+      "sub": 8400,
+      "subs": [
+       8473,
+       8451
+      ]
+     },
+     "share": 0.1101853782667286
+    },
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 52,
+     "page": {
+      "keystone": 8437,
+      "primary": 8400,
+      "rows": [
+       8401,
+       8429,
+       8451
+      ],
+      "shards": [
+       5005,
+       5001,
+       5001
+      ],
+      "sub": 8200,
+      "subs": [
+       8226,
+       8210
+      ]
+     },
+     "share": 0.10475808715733484
+    }
+   ],
+   "shards": [
+    5005,
+    5001,
+    5001
+   ]
+  },
+  "plan": {
+   "available": true,
+   "champion_id": 12,
+   "games": 500,
+   "items": [
+    {
+     "ids": [
+      1056,
+      2003,
+      2003,
+      3340
+     ],
+     "title": "Départ"
+    },
+    {
+     "ids": [
+      3047,
+      3068,
+      3075
+     ],
+     "title": "Core"
+    }
+   ],
+   "opponent": null,
+   "page": {
+    "keystone": 8229,
+    "primary": 8200,
+    "rows": [
+     8226,
+     8210,
+     8237
+    ],
+    "shards": [
+     5005,
+     5001,
+     5001
+    ],
+    "sub": 8400,
+    "subs": [
+     8444,
+     8451
+    ]
+   },
+   "source": "onetricks",
+   "spells": [
+    12,
+    4
+   ]
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

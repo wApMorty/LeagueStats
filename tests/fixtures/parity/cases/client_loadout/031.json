@@ -1,0 +1,218 @@
+{
+ "input": {
+  "champion_id": 266,
+  "duel": "onetricks_tabs_malphite_top_vs_nasus",
+  "general": "onetricks_tabs_malphite_top",
+  "loadout": {
+   "champion_id": 12,
+   "games": 1234,
+   "item_blocks": [
+    {
+     "items": [
+      1055,
+      2003
+     ],
+     "title": "Départ (40 %)"
+    },
+    {
+     "items": [
+      3153,
+      3006,
+      3047
+     ],
+     "title": "Core (3 objets)"
+    },
+    {
+     "items": [
+      1
+     ],
+     "title": "Core"
+    },
+    {
+     "items": [
+      3006
+     ],
+     "title": "Bottes"
+    },
+    {
+     "items": [
+      3026,
+      3065
+     ],
+     "title": "Situationnels"
+    },
+    {
+     "items": [],
+     "title": "Départ"
+    }
+   ],
+   "label": "Alistar top",
+   "perks": [
+    8008,
+    8009,
+    8017,
+    8313,
+    8321,
+    9103
+   ],
+   "primary_style": 8000,
+   "shards": [
+    5005,
+    5008,
+    5011
+   ],
+   "spells": [
+    4,
+    3
+   ],
+   "sub_style": 8300
+  },
+  "name": "001_266_onetricks_tabs_malphite_top_onetricks_tabs_malphite_top_vs_nasus",
+  "op": "loadout",
+  "snapshot": "001"
+ },
+ "output": {
+  "pages": {
+   "available": true,
+   "champion_id": 266,
+   "duel_games": 40,
+   "games": 500,
+   "opponent": "Gwen",
+   "pages": [
+    {
+     "duel_games": 22,
+     "duel_share": 0.5438696661669349,
+     "games": 52,
+     "page": {
+      "keystone": 8437,
+      "primary": 8400,
+      "rows": [
+       8401,
+       8429,
+       8451
+      ],
+      "shards": [
+       5005,
+       5001,
+       5001
+      ],
+      "sub": 8200,
+      "subs": [
+       8226,
+       8210
+      ]
+     },
+     "share": 0.10475808715733484
+    },
+    {
+     "duel_games": 3,
+     "duel_share": 0.06729666440697707,
+     "games": 165,
+     "page": {
+      "keystone": 8229,
+      "primary": 8200,
+      "rows": [
+       8226,
+       8210,
+       8237
+      ],
+      "shards": [
+       5005,
+       5001,
+       5001
+      ],
+      "sub": 8400,
+      "subs": [
+       8444,
+       8451
+      ]
+     },
+     "share": 0.3304260450331729
+    },
+    {
+     "duel_games": 2,
+     "duel_share": 0.054651671001494886,
+     "games": 55,
+     "page": {
+      "keystone": 8229,
+      "primary": 8200,
+      "rows": [
+       8226,
+       8210,
+       8237
+      ],
+      "shards": [
+       5005,
+       5001,
+       5001
+      ],
+      "sub": 8400,
+      "subs": [
+       8473,
+       8451
+      ]
+     },
+     "share": 0.1101853782667286
+    }
+   ],
+   "shards": [
+    5005,
+    5001,
+    5001
+   ]
+  },
+  "plan": {
+   "available": true,
+   "champion_id": 266,
+   "games": 500,
+   "items": [
+    {
+     "ids": [
+      1056,
+      2003,
+      2003,
+      3340
+     ],
+     "title": "Départ"
+    },
+    {
+     "ids": [
+      3075,
+      3111,
+      3068
+     ],
+     "title": "Core"
+    }
+   ],
+   "opponent": "Gwen",
+   "page": {
+    "keystone": 8437,
+    "primary": 8400,
+    "rows": [
+     8401,
+     8429,
+     8451
+    ],
+    "shards": [
+     5005,
+     5001,
+     5001
+    ],
+    "sub": 8200,
+    "subs": [
+     8226,
+     8210
+    ]
+   },
+   "source": "onetricks",
+   "spells": [
+    12,
+    4
+   ]
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

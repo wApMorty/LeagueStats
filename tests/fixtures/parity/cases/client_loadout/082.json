@@ -1,0 +1,25 @@
+{
+ "input": {
+  "champion_id": 999999,
+  "duel": null,
+  "general": "onetricks_tabs_teemo_top",
+  "loadout": null,
+  "name": "003_999999_onetricks_tabs_teemo_top_None",
+  "op": "loadout",
+  "snapshot": "003"
+ },
+ "output": {
+  "pages": {
+   "available": false,
+   "reason": "Champion inconnu"
+  },
+  "plan": {
+   "available": false,
+   "reason": "Champion inconnu"
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

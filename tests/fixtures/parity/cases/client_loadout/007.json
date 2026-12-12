@@ -1,0 +1,25 @@
+{
+ "input": {
+  "name": "deux_fragments",
+  "op": "normalize",
+  "perks": [
+   8008,
+   8009,
+   8017,
+   8313,
+   8321,
+   9103
+  ],
+  "primary": 8000,
+  "shards": [
+   5005,
+   5008
+  ],
+  "sub": 8300
+ },
+ "output": null,
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

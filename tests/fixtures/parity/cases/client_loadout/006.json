@@ -1,0 +1,26 @@
+{
+ "input": {
+  "name": "rune_etrangere",
+  "op": "normalize",
+  "perks": [
+   9101,
+   8009,
+   9103,
+   8017,
+   8313,
+   8321
+  ],
+  "primary": 8000,
+  "shards": [
+   5005,
+   5008,
+   5011
+  ],
+  "sub": 8300
+ },
+ "output": null,
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

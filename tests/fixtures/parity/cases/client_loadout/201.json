@@ -1,0 +1,217 @@
+{
+ "input": {
+  "champion_id": 266,
+  "duel": null,
+  "general": "onetricks_ambessa_top",
+  "loadout": {
+   "champion_id": 12,
+   "games": 1234,
+   "item_blocks": [
+    {
+     "items": [
+      1055,
+      2003
+     ],
+     "title": "Départ (40 %)"
+    },
+    {
+     "items": [
+      3153,
+      3006,
+      3047
+     ],
+     "title": "Core (3 objets)"
+    },
+    {
+     "items": [
+      1
+     ],
+     "title": "Core"
+    },
+    {
+     "items": [
+      3006
+     ],
+     "title": "Bottes"
+    },
+    {
+     "items": [
+      3026,
+      3065
+     ],
+     "title": "Situationnels"
+    },
+    {
+     "items": [],
+     "title": "Départ"
+    }
+   ],
+   "label": "Alistar top",
+   "perks": [
+    8008,
+    8009,
+    8017,
+    8313,
+    8321,
+    9103
+   ],
+   "primary_style": 8000,
+   "shards": [
+    5005,
+    5008,
+    5011
+   ],
+   "spells": [
+    4,
+    3
+   ],
+   "sub_style": 8300
+  },
+  "name": "013_266_onetricks_ambessa_top_None",
+  "op": "loadout",
+  "snapshot": "013"
+ },
+ "output": {
+  "pages": {
+   "available": true,
+   "champion_id": 266,
+   "duel_games": null,
+   "games": 500,
+   "opponent": null,
+   "pages": [
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 41,
+     "page": {
+      "keystone": 8437,
+      "primary": 8400,
+      "rows": [
+       8401,
+       8444,
+       8451
+      ],
+      "shards": [
+       5008,
+       5008,
+       5011
+      ],
+      "sub": 8300,
+      "subs": [
+       8304,
+       8345
+      ]
+     },
+     "share": 0.08173127547583425
+    },
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 38,
+     "page": {
+      "keystone": 8230,
+      "primary": 8200,
+      "rows": [
+       8275,
+       8210,
+       8237
+      ],
+      "shards": [
+       5008,
+       5008,
+       5011
+      ],
+      "sub": 8100,
+      "subs": [
+       8143,
+       8106
+      ]
+     },
+     "share": 0.07606026928472687
+    },
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 34,
+     "page": {
+      "keystone": 8437,
+      "primary": 8400,
+      "rows": [
+       8401,
+       8444,
+       8242
+      ],
+      "shards": [
+       5008,
+       5008,
+       5011
+      ],
+      "sub": 8300,
+      "subs": [
+       8304,
+       8345
+      ]
+     },
+     "share": 0.06866327977383438
+    }
+   ],
+   "shards": [
+    5008,
+    5008,
+    5011
+   ]
+  },
+  "plan": {
+   "available": true,
+   "champion_id": 266,
+   "games": 500,
+   "items": [
+    {
+     "ids": [
+      1054,
+      2003,
+      3340
+     ],
+     "title": "Départ"
+    },
+    {
+     "ids": [
+      6692,
+      3047,
+      3071
+     ],
+     "title": "Core"
+    }
+   ],
+   "opponent": null,
+   "page": {
+    "keystone": 8437,
+    "primary": 8400,
+    "rows": [
+     8401,
+     8444,
+     8451
+    ],
+    "shards": [
+     5008,
+     5008,
+     5011
+    ],
+    "sub": 8300,
+    "subs": [
+     8304,
+     8345
+    ]
+   },
+   "source": "onetricks",
+   "spells": [
+    12,
+    4
+   ]
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

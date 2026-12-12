@@ -72,7 +72,7 @@ pub(super) fn games_short(games: Option<i64>) -> String {
 }
 
 /// « 91 696 » : espace entre les milliers (`format_games_count`).
-fn games_count(games: i64) -> String {
+pub(crate) fn games_count(games: i64) -> String {
     let digits = games.unsigned_abs().to_string();
     let mut grouped = String::new();
     for (index, digit) in digits.chars().enumerate() {

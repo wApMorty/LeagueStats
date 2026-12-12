@@ -57,6 +57,8 @@ pub(crate) struct Assets {
     partials: AtomicU64,
     /// Les champions lus, par version de Data Dragon (`Assets._memo`).
     champions: Mutex<Option<(String, Arc<Vec<DdragonChampion>>)>>,
+    /// Les arbres de runes lus, par version de Data Dragon.
+    runes: Mutex<Option<(String, Arc<Vec<serde_json::Value>>)>>,
 }
 
 impl Assets {
@@ -78,6 +80,7 @@ impl Assets {
             failed: Mutex::new(HashMap::new()),
             partials: AtomicU64::new(0),
             champions: Mutex::new(None),
+            runes: Mutex::new(None),
         })
     }
 
@@ -147,6 +150,25 @@ impl Assets {
             .lock()
             .unwrap_or_else(PoisonError::into_inner) = Some((version, Arc::clone(&champions)));
         Some(champions)
+    }
+
+    /// Les cinq arbres de runes en français (`runesReforged.json`), tels que Data Dragon les donne ;
+    /// `None` sans version, sans fichier ni réseau, ou si le fichier n'est pas une liste. Lus une fois
+    /// par version.
+    pub(crate) async fn rune_styles(&self) -> Option<Arc<Vec<serde_json::Value>>> {
+        let version = self.version().await?;
+        if let Some((known, styles)) = &*self.runes.lock().unwrap_or_else(PoisonError::into_inner)
+            && *known == version
+        {
+            return Some(Arc::clone(styles));
+        }
+        let relative = format!("{version}/data/{DDRAGON_LOCALE}/runesReforged.json");
+        let url = format!("{}/cdn/{relative}", self.base);
+        let raw = self.file(Path::new(&relative), &url).await?;
+        let styles = Arc::new(serde_json::from_slice::<Vec<serde_json::Value>>(&raw).ok()?);
+        *self.runes.lock().unwrap_or_else(PoisonError::into_inner) =
+            Some((version, Arc::clone(&styles)));
+        Some(styles)
     }
 
     /// Version à servir : la plus récente de `versions.json`, gardée `ASSETS_VERSIONS_TTL_S`.
@@ -432,5 +454,33 @@ mod tests {
         let offline = Assets::new(dir.path().join("cache"), "http://127.0.0.1:1").unwrap();
         assert_eq!(offline.champions().await.unwrap().len(), 2);
         assert_eq!(parse_champions(br#"{"data":{"X":{"key":"x"}}}"#), None);
+    }
+    #[tokio::test]
+    async fn les_arbres_de_runes_se_lisent_une_fois_par_version_et_hors_ligne() {
+        const FILE: &[u8] = br#"[{"id":8000,"name":"Precision","slots":[]}]"#;
+        let dir = tempfile::tempdir().unwrap();
+        let (base, hits) = server(vec![
+            ("/api/versions.json", 200, br#"["16.24.1"]"#),
+            ("/cdn/16.24.1/data/fr_FR/runesReforged.json", 200, FILE),
+        ])
+        .await;
+        let assets = Assets::new(dir.path().join("cache"), &base).unwrap();
+        let styles = assets.rune_styles().await.unwrap();
+        assert_eq!(styles[0]["id"], 8000);
+        assets.rune_styles().await.unwrap();
+        assert_eq!(
+            hits_of(&hits, "/cdn/16.24.1/data/fr_FR/runesReforged.json"),
+            1
+        );
+        let offline = Assets::new(dir.path().join("cache"), "http://127.0.0.1:1").unwrap();
+        assert_eq!(offline.rune_styles().await.unwrap().len(), 1);
+        // Un fichier qui n'est pas une liste ne répond pas.
+        let (base, _) = server(vec![
+            ("/api/versions.json", 200, br#"["16.24.1"]"#),
+            ("/cdn/16.24.1/data/fr_FR/runesReforged.json", 200, b"{}"),
+        ])
+        .await;
+        let other = Assets::new(dir.path().join("autre"), &base).unwrap();
+        assert!(other.rune_styles().await.is_none());
     }
 }

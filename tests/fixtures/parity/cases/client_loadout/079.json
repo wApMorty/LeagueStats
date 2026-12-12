@@ -1,0 +1,25 @@
+{
+ "input": {
+  "champion_id": 999999,
+  "duel": "onetricks_jinx_bot",
+  "general": "onetricks_jinx_bot",
+  "loadout": null,
+  "name": "003_999999_onetricks_jinx_bot_onetricks_jinx_bot",
+  "op": "loadout",
+  "snapshot": "003"
+ },
+ "output": {
+  "pages": {
+   "available": false,
+   "reason": "Champion inconnu"
+  },
+  "plan": {
+   "available": false,
+   "reason": "Champion inconnu"
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

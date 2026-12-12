@@ -1,0 +1,88 @@
+{
+ "input": {
+  "champion_id": 999999,
+  "duel": "onetricks_tabs_teemo_top_vs_darius",
+  "general": "onetricks_tabs_teemo_top",
+  "loadout": {
+   "champion_id": 12,
+   "games": 1234,
+   "item_blocks": [
+    {
+     "items": [
+      1055,
+      2003
+     ],
+     "title": "Départ (40 %)"
+    },
+    {
+     "items": [
+      3153,
+      3006,
+      3047
+     ],
+     "title": "Core (3 objets)"
+    },
+    {
+     "items": [
+      1
+     ],
+     "title": "Core"
+    },
+    {
+     "items": [
+      3006
+     ],
+     "title": "Bottes"
+    },
+    {
+     "items": [
+      3026,
+      3065
+     ],
+     "title": "Situationnels"
+    },
+    {
+     "items": [],
+     "title": "Départ"
+    }
+   ],
+   "label": "Alistar top",
+   "perks": [
+    8008,
+    8009,
+    8017,
+    8313,
+    8321,
+    9103
+   ],
+   "primary_style": 8000,
+   "shards": [
+    5005,
+    5008,
+    5011
+   ],
+   "spells": [
+    4,
+    3
+   ],
+   "sub_style": 8300
+  },
+  "name": "019_999999_onetricks_tabs_teemo_top_onetricks_tabs_teemo_top_vs_darius",
+  "op": "loadout",
+  "snapshot": "019"
+ },
+ "output": {
+  "pages": {
+   "available": false,
+   "reason": "Champion inconnu"
+  },
+  "plan": {
+   "available": false,
+   "reason": "Champion inconnu"
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

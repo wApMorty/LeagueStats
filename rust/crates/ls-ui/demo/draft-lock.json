@@ -2658,6 +2658,797 @@
       ],
       "verb": "verrouiller"
     },
+    "draft_loadout": {
+      "available": true,
+      "champion_id": 36,
+      "games": 500,
+      "items": [
+        {
+          "ids": [
+            1120,
+            2003,
+            3340
+          ],
+          "title": "Départ"
+        },
+        {
+          "ids": [
+            3083,
+            3009,
+            3084
+          ],
+          "title": "Core"
+        }
+      ],
+      "opponent": null,
+      "page": {
+        "keystone": 8437,
+        "primary": 8400,
+        "rows": [
+          8446,
+          8429,
+          8451
+        ],
+        "shards": [
+          5005,
+          5001,
+          5001
+        ],
+        "sub": 8300,
+        "subs": [
+          8304,
+          8345
+        ]
+      },
+      "source": "client",
+      "spells": [
+        14,
+        6
+      ]
+    },
+    "draft_loadout_manual": null,
+    "draft_loadout_pages": {
+      "available": true,
+      "champion_id": 36,
+      "duel_games": 40,
+      "games": 500,
+      "opponent": "Darius",
+      "pages": [
+        {
+          "duel_games": 4,
+          "duel_share": 0.10568899328944885,
+          "games": null,
+          "page": {
+            "keystone": 8005,
+            "primary": 8000,
+            "rows": [
+              9111,
+              9104,
+              8299
+            ],
+            "shards": [
+              5005,
+              5008,
+              5011
+            ],
+            "sub": 8200,
+            "subs": [
+              8275,
+              8234
+            ]
+          },
+          "share": null
+        },
+        {
+          "duel_games": 10,
+          "duel_share": 0.2506210549029573,
+          "games": 123,
+          "page": {
+            "keystone": 8005,
+            "primary": 8000,
+            "rows": [
+              9101,
+              9104,
+              8017
+            ],
+            "shards": [
+              5005,
+              5008,
+              5011
+            ],
+            "sub": 8200,
+            "subs": [
+              8275,
+              8234
+            ]
+          },
+          "share": 0.24652149696762057
+        },
+        {
+          "duel_games": 4,
+          "duel_share": 0.10366072320107317,
+          "games": 54,
+          "page": {
+            "keystone": 8005,
+            "primary": 8000,
+            "rows": [
+              9101,
+              9104,
+              8299
+            ],
+            "shards": [
+              5005,
+              5008,
+              5011
+            ],
+            "sub": 8400,
+            "subs": [
+              8473,
+              8451
+            ]
+          },
+          "share": 0.1078327423070382
+        }
+      ],
+      "shards": [
+        5005,
+        5008,
+        5011
+      ]
+    },
+    "draft_plan": {
+      "champion": "DrMundo",
+      "duel": {
+        "durations": [
+          "15-20 min : 71 % (5/7)",
+          "20-25 min : 59 % (10/17)",
+          "25-30 min : 46 % (13/28)",
+          "30-35 min : 50 % (12/24)",
+          "35+ min : 65 % (11/17)"
+        ],
+        "gaps": [
+          {
+            "cells": [
+              {
+                "minute": 5,
+                "text": "+116 ± 71"
+              },
+              {
+                "minute": 10,
+                "text": "+279 ± 153"
+              },
+              {
+                "minute": 15,
+                "text": "+554 ± 293"
+              }
+            ],
+            "label": "Or"
+          },
+          {
+            "cells": [
+              {
+                "minute": 5,
+                "text": "+5,8 ± 1,7"
+              },
+              {
+                "minute": 10,
+                "text": "+11,8 ± 3,5"
+              },
+              {
+                "minute": 15,
+                "text": "+18,8 ± 5,3"
+              }
+            ],
+            "label": "CS"
+          },
+          {
+            "cells": [
+              {
+                "minute": 5,
+                "text": "+66 ± 62"
+              },
+              {
+                "minute": 10,
+                "text": "+220 ± 148"
+              },
+              {
+                "minute": 15,
+                "text": "+669 ± 307"
+              }
+            ],
+            "label": "XP"
+          }
+        ],
+        "solo": "Solo kills avant 6 min : 39 pour, 39 contre",
+        "summary": "55 % de victoires · +554 or à 15 min · 53 % des combats en solo gagnés",
+        "title": "One-tricks DrMundo contre Darius, 93 parties"
+      },
+      "indices": [
+        {
+          "label": "CS à 5 min",
+          "sample": "DrMundo 220 parties, Darius 374",
+          "value": "−5,2 pour lui"
+        },
+        {
+          "label": "XP à 3 min",
+          "sample": "DrMundo 220 parties, Darius 374",
+          "value": "+46,4 pour toi"
+        }
+      ],
+      "opponent": "Darius",
+      "role": "top",
+      "rubrics": [
+        {
+          "inherited": true,
+          "key": "identity",
+          "label": "Identité et repères",
+          "text": "Combattant de lane"
+        },
+        {
+          "inherited": true,
+          "key": "power_spikes",
+          "label": "Pics de puissance",
+          "text": "Niveau 6, Cœur de la Montagne"
+        },
+        {
+          "inherited": true,
+          "key": "prio_1",
+          "label": "Prio niveau 1",
+          "text": "Moi"
+        },
+        {
+          "inherited": true,
+          "key": "prio_2",
+          "label": "Prio niveau 2",
+          "text": "Égal"
+        },
+        {
+          "inherited": false,
+          "key": "prio_3",
+          "label": "Prio niveau 3",
+          "text": "Lui"
+        },
+        {
+          "inherited": false,
+          "key": "prio_note",
+          "label": "Note de prio",
+          "text": null
+        },
+        {
+          "inherited": true,
+          "key": "wave_plan",
+          "label": "Plan de vagues",
+          "text": "Freeze"
+        },
+        {
+          "inherited": false,
+          "key": "wave_note",
+          "label": "Note de vagues",
+          "text": null
+        },
+        {
+          "inherited": true,
+          "key": "threats",
+          "label": "Menaces et fenêtres",
+          "text": "Les ganks de la jungle adverse"
+        },
+        {
+          "inherited": true,
+          "key": "mid_game",
+          "label": "Mid game",
+          "text": "Séparer l'équipe adverse"
+        },
+        {
+          "inherited": true,
+          "key": "source",
+          "label": "Source",
+          "text": "perso"
+        }
+      ]
+    },
+    "draft_runes": {
+      "shards": [
+        {
+          "options": [
+            {
+              "icon": "perk-images/StatMods/StatModsAdaptiveForceIcon.png",
+              "id": 5008,
+              "name": "Force adaptative"
+            },
+            {
+              "icon": "perk-images/StatMods/StatModsAttackSpeedIcon.png",
+              "id": 5005,
+              "name": "Vitesse d'attaque"
+            },
+            {
+              "icon": "perk-images/StatMods/StatModsCDRScalingIcon.png",
+              "id": 5007,
+              "name": "Accélération de compétence"
+            }
+          ],
+          "title": "Offensif"
+        },
+        {
+          "options": [
+            {
+              "icon": "perk-images/StatMods/StatModsAdaptiveForceIcon.png",
+              "id": 5008,
+              "name": "Force adaptative"
+            },
+            {
+              "icon": "perk-images/StatMods/StatModsMovementSpeedIcon.png",
+              "id": 5010,
+              "name": "Vitesse de déplacement"
+            },
+            {
+              "icon": "perk-images/StatMods/StatModsHealthScalingIcon.png",
+              "id": 5001,
+              "name": "PV croissants"
+            }
+          ],
+          "title": "Flexible"
+        },
+        {
+          "options": [
+            {
+              "icon": "perk-images/StatMods/StatModsHealthPlusIcon.png",
+              "id": 5011,
+              "name": "PV +65"
+            },
+            {
+              "icon": "perk-images/StatMods/StatModsTenacityIcon.png",
+              "id": 5013,
+              "name": "Ténacité et ralentissement"
+            },
+            {
+              "icon": "perk-images/StatMods/StatModsHealthScalingIcon.png",
+              "id": 5001,
+              "name": "PV croissants"
+            }
+          ],
+          "title": "Défensif"
+        }
+      ],
+      "spells": [
+        {
+          "id": 4,
+          "key": "SummonerFlash",
+          "name": "Flash"
+        },
+        {
+          "id": 12,
+          "key": "SummonerTeleport",
+          "name": "Téléport"
+        },
+        {
+          "id": 14,
+          "key": "SummonerDot",
+          "name": "Embrasement"
+        },
+        {
+          "id": 6,
+          "key": "SummonerHaste",
+          "name": "Fantôme"
+        },
+        {
+          "id": 3,
+          "key": "SummonerExhaust",
+          "name": "Fatigue"
+        },
+        {
+          "id": 7,
+          "key": "SummonerHeal",
+          "name": "Soins"
+        },
+        {
+          "id": 21,
+          "key": "SummonerBarrier",
+          "name": "Barrière"
+        },
+        {
+          "id": 1,
+          "key": "SummonerBoost",
+          "name": "Purge"
+        },
+        {
+          "id": 11,
+          "key": "SummonerSmite",
+          "name": "Châtiment"
+        }
+      ],
+      "styles": [
+        {
+          "color": "oklch(0.86 0.13 85)",
+          "icon": "perk-images/Styles/8000_precision.png",
+          "id": 8000,
+          "name": "Precision",
+          "slots": [
+            [
+              {
+                "icon": "perk-images/Styles/precision/8005.png",
+                "id": 8005,
+                "name": "Rune 8005"
+              },
+              {
+                "icon": "perk-images/Styles/precision/8008.png",
+                "id": 8008,
+                "name": "Rune 8008"
+              },
+              {
+                "icon": "perk-images/Styles/precision/8021.png",
+                "id": 8021,
+                "name": "Rune 8021"
+              },
+              {
+                "icon": "perk-images/Styles/precision/8010.png",
+                "id": 8010,
+                "name": "Rune 8010"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/precision/9101.png",
+                "id": 9101,
+                "name": "Rune 9101"
+              },
+              {
+                "icon": "perk-images/Styles/precision/9111.png",
+                "id": 9111,
+                "name": "Rune 9111"
+              },
+              {
+                "icon": "perk-images/Styles/precision/8009.png",
+                "id": 8009,
+                "name": "Rune 8009"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/precision/9104.png",
+                "id": 9104,
+                "name": "Rune 9104"
+              },
+              {
+                "icon": "perk-images/Styles/precision/9105.png",
+                "id": 9105,
+                "name": "Rune 9105"
+              },
+              {
+                "icon": "perk-images/Styles/precision/9103.png",
+                "id": 9103,
+                "name": "Rune 9103"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/precision/8014.png",
+                "id": 8014,
+                "name": "Rune 8014"
+              },
+              {
+                "icon": "perk-images/Styles/precision/8017.png",
+                "id": 8017,
+                "name": "Rune 8017"
+              },
+              {
+                "icon": "perk-images/Styles/precision/8299.png",
+                "id": 8299,
+                "name": "Rune 8299"
+              }
+            ]
+          ]
+        },
+        {
+          "color": "oklch(0.70 0.21 20)",
+          "icon": "perk-images/Styles/8100_domination.png",
+          "id": 8100,
+          "name": "Domination",
+          "slots": [
+            [
+              {
+                "icon": "perk-images/Styles/domination/8112.png",
+                "id": 8112,
+                "name": "Rune 8112"
+              },
+              {
+                "icon": "perk-images/Styles/domination/8128.png",
+                "id": 8128,
+                "name": "Rune 8128"
+              },
+              {
+                "icon": "perk-images/Styles/domination/9923.png",
+                "id": 9923,
+                "name": "Rune 9923"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/domination/8126.png",
+                "id": 8126,
+                "name": "Rune 8126"
+              },
+              {
+                "icon": "perk-images/Styles/domination/8139.png",
+                "id": 8139,
+                "name": "Rune 8139"
+              },
+              {
+                "icon": "perk-images/Styles/domination/8143.png",
+                "id": 8143,
+                "name": "Rune 8143"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/domination/8137.png",
+                "id": 8137,
+                "name": "Rune 8137"
+              },
+              {
+                "icon": "perk-images/Styles/domination/8140.png",
+                "id": 8140,
+                "name": "Rune 8140"
+              },
+              {
+                "icon": "perk-images/Styles/domination/8141.png",
+                "id": 8141,
+                "name": "Rune 8141"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/domination/8135.png",
+                "id": 8135,
+                "name": "Rune 8135"
+              },
+              {
+                "icon": "perk-images/Styles/domination/8105.png",
+                "id": 8105,
+                "name": "Rune 8105"
+              },
+              {
+                "icon": "perk-images/Styles/domination/8106.png",
+                "id": 8106,
+                "name": "Rune 8106"
+              }
+            ]
+          ]
+        },
+        {
+          "color": "oklch(0.72 0.17 280)",
+          "icon": "perk-images/Styles/8200_sorcery.png",
+          "id": 8200,
+          "name": "Sorcery",
+          "slots": [
+            [
+              {
+                "icon": "perk-images/Styles/sorcery/8214.png",
+                "id": 8214,
+                "name": "Rune 8214"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8229.png",
+                "id": 8229,
+                "name": "Rune 8229"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8230.png",
+                "id": 8230,
+                "name": "Rune 8230"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8992.png",
+                "id": 8992,
+                "name": "Rune 8992"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/sorcery/8224.png",
+                "id": 8224,
+                "name": "Rune 8224"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8226.png",
+                "id": 8226,
+                "name": "Rune 8226"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8275.png",
+                "id": 8275,
+                "name": "Rune 8275"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/sorcery/8210.png",
+                "id": 8210,
+                "name": "Rune 8210"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8234.png",
+                "id": 8234,
+                "name": "Rune 8234"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8233.png",
+                "id": 8233,
+                "name": "Rune 8233"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/sorcery/8237.png",
+                "id": 8237,
+                "name": "Rune 8237"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8232.png",
+                "id": 8232,
+                "name": "Rune 8232"
+              },
+              {
+                "icon": "perk-images/Styles/sorcery/8236.png",
+                "id": 8236,
+                "name": "Rune 8236"
+              }
+            ]
+          ]
+        },
+        {
+          "color": "oklch(0.80 0.12 210)",
+          "icon": "perk-images/Styles/8300_inspiration.png",
+          "id": 8300,
+          "name": "Inspiration",
+          "slots": [
+            [
+              {
+                "icon": "perk-images/Styles/inspiration/8351.png",
+                "id": 8351,
+                "name": "Rune 8351"
+              },
+              {
+                "icon": "perk-images/Styles/inspiration/8360.png",
+                "id": 8360,
+                "name": "Rune 8360"
+              },
+              {
+                "icon": "perk-images/Styles/inspiration/8369.png",
+                "id": 8369,
+                "name": "Rune 8369"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/inspiration/8306.png",
+                "id": 8306,
+                "name": "Rune 8306"
+              },
+              {
+                "icon": "perk-images/Styles/inspiration/8304.png",
+                "id": 8304,
+                "name": "Rune 8304"
+              },
+              {
+                "icon": "perk-images/Styles/inspiration/8321.png",
+                "id": 8321,
+                "name": "Rune 8321"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/inspiration/8313.png",
+                "id": 8313,
+                "name": "Rune 8313"
+              },
+              {
+                "icon": "perk-images/Styles/inspiration/8352.png",
+                "id": 8352,
+                "name": "Rune 8352"
+              },
+              {
+                "icon": "perk-images/Styles/inspiration/8345.png",
+                "id": 8345,
+                "name": "Rune 8345"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/inspiration/8347.png",
+                "id": 8347,
+                "name": "Rune 8347"
+              },
+              {
+                "icon": "perk-images/Styles/inspiration/8410.png",
+                "id": 8410,
+                "name": "Rune 8410"
+              },
+              {
+                "icon": "perk-images/Styles/inspiration/8316.png",
+                "id": 8316,
+                "name": "Rune 8316"
+              }
+            ]
+          ]
+        },
+        {
+          "color": "oklch(0.78 0.15 150)",
+          "icon": "perk-images/Styles/8400_resolve.png",
+          "id": 8400,
+          "name": "Resolve",
+          "slots": [
+            [
+              {
+                "icon": "perk-images/Styles/resolve/8437.png",
+                "id": 8437,
+                "name": "Rune 8437"
+              },
+              {
+                "icon": "perk-images/Styles/resolve/8439.png",
+                "id": 8439,
+                "name": "Rune 8439"
+              },
+              {
+                "icon": "perk-images/Styles/resolve/8465.png",
+                "id": 8465,
+                "name": "Rune 8465"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/resolve/8446.png",
+                "id": 8446,
+                "name": "Rune 8446"
+              },
+              {
+                "icon": "perk-images/Styles/resolve/8463.png",
+                "id": 8463,
+                "name": "Rune 8463"
+              },
+              {
+                "icon": "perk-images/Styles/resolve/8401.png",
+                "id": 8401,
+                "name": "Rune 8401"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/resolve/8429.png",
+                "id": 8429,
+                "name": "Rune 8429"
+              },
+              {
+                "icon": "perk-images/Styles/resolve/8444.png",
+                "id": 8444,
+                "name": "Rune 8444"
+              },
+              {
+                "icon": "perk-images/Styles/resolve/8473.png",
+                "id": 8473,
+                "name": "Rune 8473"
+              }
+            ],
+            [
+              {
+                "icon": "perk-images/Styles/resolve/8451.png",
+                "id": 8451,
+                "name": "Rune 8451"
+              },
+              {
+                "icon": "perk-images/Styles/resolve/8453.png",
+                "id": 8453,
+                "name": "Rune 8453"
+              },
+              {
+                "icon": "perk-images/Styles/resolve/8242.png",
+                "id": 8242,
+                "name": "Rune 8242"
+              }
+            ]
+          ]
+        }
+      ]
+    },
     "draft_view": {
       "advice": "Finalisez runes, sorts et skin",
       "balance": {
@@ -2937,7 +3728,7 @@
         "base": 0.43353167668875525,
         "hover_id": 36,
         "kind": "pick",
-        "loadout": "04d9d060",
+        "loadout": "a1148cc2",
         "locked_id": 36,
         "my_ban_id": 17,
         "my_turn": false,

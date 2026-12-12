@@ -221,6 +221,10 @@ Sondes :
   sur les 30 instantanés de la sonde `snapshot` (référencés, pas recopiés), plus le cas hors champ select.
   Entrée : le numéro de l'instantané, l'introduction, les skins du client et les champions que Data Dragon
   ne connaît pas ; sortie : `{stage, grimoire}`.
+- `client_loadout` (SPEC-67 §4.3, tâche 363, `client_loadout.py`) : la colonne loadout du client.
+  `runes_payload`, `normalize_page` et `validate_page` sur les arbres du LCU relevé ; `plan` et `pages`
+  sur des instantanés de la sonde `snapshot` et les pages OneTricks de `tests/fixtures/` ; `resolve` et
+  `plan_view` sur des fiches de plan en mémoire, des indices et un duel. Entrée discriminée par `op`.
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -244,7 +248,7 @@ from types import SimpleNamespace
 from typing import Any
 from unittest import mock
 
-from scripts.parity import client_draft, client_home, live_replay
+from scripts.parity import client_draft, client_home, client_loadout, live_replay
 from src.analysis import (
     blindability,
     calibration,
@@ -5295,6 +5299,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "live_replay": live_replay.cases,
     "client_home": _client_home_probe,
     "client_draft": client_draft.cases,
+    "client_loadout": client_loadout.cases,
 }
 
 

@@ -1,0 +1,218 @@
+{
+ "input": {
+  "champion_id": 266,
+  "duel": "onetricks_jinx_bot_vs_draven",
+  "general": "onetricks_jinx_bot",
+  "loadout": {
+   "champion_id": 12,
+   "games": 1234,
+   "item_blocks": [
+    {
+     "items": [
+      1055,
+      2003
+     ],
+     "title": "Départ (40 %)"
+    },
+    {
+     "items": [
+      3153,
+      3006,
+      3047
+     ],
+     "title": "Core (3 objets)"
+    },
+    {
+     "items": [
+      1
+     ],
+     "title": "Core"
+    },
+    {
+     "items": [
+      3006
+     ],
+     "title": "Bottes"
+    },
+    {
+     "items": [
+      3026,
+      3065
+     ],
+     "title": "Situationnels"
+    },
+    {
+     "items": [],
+     "title": "Départ"
+    }
+   ],
+   "label": "Alistar top",
+   "perks": [
+    8008,
+    8009,
+    8017,
+    8313,
+    8321,
+    9103
+   ],
+   "primary_style": 8000,
+   "shards": [
+    5005,
+    5008,
+    5011
+   ],
+   "spells": [
+    4,
+    3
+   ],
+   "sub_style": 8300
+  },
+  "name": "019_266_onetricks_jinx_bot_onetricks_jinx_bot_vs_draven",
+  "op": "loadout",
+  "snapshot": "019"
+ },
+ "output": {
+  "pages": {
+   "available": true,
+   "champion_id": 266,
+   "duel_games": 40,
+   "games": 500,
+   "opponent": "Kayle",
+   "pages": [
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": null,
+     "page": {
+      "keystone": 8008,
+      "primary": 8000,
+      "rows": [
+       8009,
+       9103,
+       8014
+      ],
+      "shards": [
+       5005,
+       5008,
+       5011
+      ],
+      "sub": 8300,
+      "subs": [
+       8321,
+       8313
+      ]
+     },
+     "share": null
+    },
+    {
+     "duel_games": 9,
+     "duel_share": 0.22529447200597139,
+     "games": 149,
+     "page": {
+      "keystone": 8008,
+      "primary": 8000,
+      "rows": [
+       8009,
+       9103,
+       8017
+      ],
+      "shards": [
+       5005,
+       5008,
+       5011
+      ],
+      "sub": 8300,
+      "subs": [
+       8321,
+       8313
+      ]
+     },
+     "share": 0.2985732393087872
+    },
+    {
+     "duel_games": 8,
+     "duel_share": 0.188589355805815,
+     "games": 106,
+     "page": {
+      "keystone": 8008,
+      "primary": 8000,
+      "rows": [
+       8009,
+       9103,
+       8017
+      ],
+      "shards": [
+       5005,
+       5008,
+       5011
+      ],
+      "sub": 8200,
+      "subs": [
+       8233,
+       8236
+      ]
+     },
+     "share": 0.2122078369762812
+    }
+   ],
+   "shards": [
+    5005,
+    5008,
+    5011
+   ]
+  },
+  "plan": {
+   "available": true,
+   "champion_id": 266,
+   "games": 500,
+   "items": [
+    {
+     "ids": [
+      1086,
+      2003,
+      2003,
+      3340
+     ],
+     "title": "Départ"
+    },
+    {
+     "ids": [
+      2523,
+      3085,
+      3006
+     ],
+     "title": "Core"
+    }
+   ],
+   "opponent": "Kayle",
+   "page": {
+    "keystone": 8008,
+    "primary": 8000,
+    "rows": [
+     8009,
+     9103,
+     8014
+    ],
+    "shards": [
+     5005,
+     5008,
+     5011
+    ],
+    "sub": 8300,
+    "subs": [
+     8321,
+     8313
+    ]
+   },
+   "source": "onetricks",
+   "spells": [
+    3,
+    4
+   ]
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

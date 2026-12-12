@@ -1,0 +1,32 @@
+{
+ "input": {
+  "name": "fragment_hors_rangee",
+  "op": "validate",
+  "page": {
+   "keystone": 8008,
+   "primary": 8000,
+   "rows": [
+    8009,
+    9103,
+    8017
+   ],
+   "shards": [
+    5001,
+    5008,
+    5011
+   ],
+   "sub": 8300,
+   "subs": [
+    8321,
+    8313
+   ]
+  }
+ },
+ "output": {
+  "refusal": "Fragment invalide"
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "input": {
+  "champion_id": 266,
+  "duel": "onetricks_jinx_bot",
+  "general": "onetricks_jinx_bot",
+  "loadout": null,
+  "name": "006_266_onetricks_jinx_bot_onetricks_jinx_bot",
+  "op": "loadout",
+  "snapshot": "006"
+ },
+ "output": {
+  "pages": {
+   "available": true,
+   "champion_id": 266,
+   "duel_games": null,
+   "games": 500,
+   "opponent": null,
+   "pages": [
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 149,
+     "page": {
+      "keystone": 8008,
+      "primary": 8000,
+      "rows": [
+       8009,
+       9103,
+       8017
+      ],
+      "shards": [
+       5005,
+       5008,
+       5011
+      ],
+      "sub": 8300,
+      "subs": [
+       8321,
+       8313
+      ]
+     },
+     "share": 0.2985732393087872
+    },
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 106,
+     "page": {
+      "keystone": 8008,
+      "primary": 8000,
+      "rows": [
+       8009,
+       9103,
+       8017
+      ],
+      "shards": [
+       5005,
+       5008,
+       5011
+      ],
+      "sub": 8200,
+      "subs": [
+       8233,
+       8236
+      ]
+     },
+     "share": 0.2122078369762812
+    },
+    {
+     "duel_games": null,
+     "duel_share": null,
+     "games": 67,
+     "page": {
+      "keystone": 8008,
+      "primary": 8000,
+      "rows": [
+       8009,
+       9103,
+       8017
+      ],
+      "shards": [
+       5005,
+       5008,
+       5011
+      ],
+      "sub": 8300,
+      "subs": [
+       8321,
+       8347
+      ]
+     },
+     "share": 0.1337096493537498
+    }
+   ],
+   "shards": [
+    5005,
+    5008,
+    5011
+   ]
+  },
+  "plan": {
+   "available": true,
+   "champion_id": 266,
+   "games": 500,
+   "items": [
+    {
+     "ids": [
+      1086,
+      2003,
+      2003,
+      3340
+     ],
+     "title": "Départ"
+    },
+    {
+     "ids": [
+      2523,
+      3085,
+      3006
+     ],
+     "title": "Core"
+    }
+   ],
+   "opponent": null,
+   "page": {
+    "keystone": 8008,
+    "primary": 8000,
+    "rows": [
+     8009,
+     9103,
+     8017
+    ],
+    "shards": [
+     5005,
+     5008,
+     5011
+    ],
+    "sub": 8300,
+    "subs": [
+     8321,
+     8313
+    ]
+   },
+   "source": "onetricks",
+   "spells": [
+    21,
+    4
+   ]
+  }
+ },
+ "probe": "client_loadout",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

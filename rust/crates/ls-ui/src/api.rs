@@ -1,7 +1,10 @@
 //! Une fonction typée par commande de l'application : les écrans n'appellent que ce module.
 
 use ls_domain::ddragon::parse_asset_path;
-use ls_domain::view::{AxesView, ClientStatus, GrimoireView, HomeView, Refusal, StageView};
+use ls_domain::view::{
+    AxesView, ClientStatus, GrimoireView, HomeView, LoadoutPages, LoadoutPlan, PlanView, Refusal,
+    RunePage, RunesPayload, SendOutcome, StageView,
+};
 use serde_json::json;
 
 use crate::backend::{Backend, Current};
@@ -175,6 +178,90 @@ pub async fn set_role(champion_id: u32, lane: &str) -> Result<(), Refusal> {
 /// [`Refusal`] si la stratégie est inconnue ou n'a pas pu être enregistrée.
 pub async fn set_strategy(name: &str) -> Result<(), Refusal> {
     Current::invoke("set_strategy", &json!({ "name": name })).await
+}
+
+/// Les arbres de runes, les fragments et les sorts de l'éditeur.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn draft_runes() -> Result<RunesPayload, Refusal> {
+    Current::invoke("draft_runes", &()).await
+}
+
+/// La page de runes, les sorts et les objets prévus pour ce champion.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn draft_loadout(champion_id: u32) -> Result<LoadoutPlan, Refusal> {
+    Current::invoke("draft_loadout", &json!({ "championId": champion_id })).await
+}
+
+/// Les pages `OneTricks` au choix pour ce champion.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn draft_loadout_pages(champion_id: u32) -> Result<LoadoutPages, Refusal> {
+    Current::invoke("draft_loadout_pages", &json!({ "championId": champion_id })).await
+}
+
+/// Le plan de jeu compact ; `None` : rien à montrer.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn draft_plan(champion_id: u32) -> Result<Option<PlanView>, Refusal> {
+    Current::invoke("draft_plan", &json!({ "championId": champion_id })).await
+}
+
+/// La page est modifiée à la main (`on`) ou rétablie : l'import du lock-in s'efface, ou reprend.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn draft_loadout_manual(on: bool) -> Result<(), Refusal> {
+    Current::invoke("draft_loadout_manual", &json!({ "on": on })).await
+}
+
+/// Écrit la page et les sorts dans le client `LoL`.
+///
+/// # Errors
+///
+/// [`Refusal`] si la page est incomplète ou invalide (rien n'est écrit), ou si le client refuse tout.
+pub async fn draft_loadout_send(page: &RunePage, spells: [i64; 2]) -> Result<SendOutcome, Refusal> {
+    let mut perks = vec![page.keystone];
+    perks.extend(&page.rows);
+    perks.extend(&page.subs);
+    let args = json!({
+        "primary": page.primary,
+        "sub": page.sub,
+        "perks": perks,
+        "shards": page.shards,
+        "spell1": spells[0],
+        "spell2": spells[1],
+    });
+    Current::invoke("draft_loadout_send", &args).await
+}
+
+/// Choisit un skin possédé de mon champion verrouillé.
+///
+/// # Errors
+///
+/// [`Refusal`] si le skin n'est pas possédé ou si le client le refuse.
+pub async fn draft_skin(skin_id: i64) -> Result<(), Refusal> {
+    Current::invoke("draft_skin", &json!({ "skinId": skin_id })).await
+}
+
+/// Demande, annule, accepte ou refuse un échange (`pick_order` ou `position`) avec la cellule `cell_id`.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'échange n'existe plus dans la session du client.
+pub async fn draft_swap(kind: &str, action: &str, cell_id: i64) -> Result<(), Refusal> {
+    let args = json!({ "kind": kind, "action": action, "cellId": cell_id });
+    Current::invoke("draft_swap", &args).await
 }
 
 /// La draft vient d'être dessinée : l'application écrit le délai au journal, une fois par draft.
