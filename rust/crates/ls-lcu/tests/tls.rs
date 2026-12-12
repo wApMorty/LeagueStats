@@ -7,8 +7,8 @@
 
 mod common;
 
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 
 use common::{PASSWORD, Resp, read_request, write_response};
 use ls_lcu::{Lcu, LcuClient, Reply};
@@ -55,12 +55,38 @@ async fn self_signed_server() -> (String, Arc<AtomicBool>, Arc<AtomicBool>) {
     (url, served, refused)
 }
 
+/// Journal gardé en mémoire.
+#[derive(Clone, Default)]
+struct Log(Arc<Mutex<Vec<u8>>>);
+
+impl std::io::Write for Log {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        self.0.lock().unwrap().extend_from_slice(bytes);
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+/// Un seul test dans ce fichier : le filtre de `tracing` est global, un test voisin sans journal peut
+/// faire taire celui-ci.
 #[tokio::test]
-async fn un_certificat_auto_signe_est_refuse() {
+async fn un_certificat_auto_signe_est_refuse_et_annonce_une_fois() {
+    let log = Log::default();
+    let writer = log.clone();
+    let subscriber = tracing_subscriber::fmt()
+        .with_writer(move || writer.clone())
+        .with_ansi(false)
+        .finish();
+    let _guard = tracing_subscriber::util::SubscriberInitExt::set_default(subscriber);
     let (url, served, refused) = self_signed_server().await;
     let lcu = LcuClient::with_base_url(&url, PASSWORD).unwrap();
-    assert_eq!(lcu.gameflow_session().await, Reply::Unreachable);
-    assert_eq!(lcu.live().await, None);
+    for _ in 0..3 {
+        assert_eq!(lcu.gameflow_session().await, Reply::Unreachable);
+        assert_eq!(lcu.live().await, None);
+    }
     tokio::time::sleep(std::time::Duration::from_millis(100)).await;
     assert!(
         refused.load(Ordering::SeqCst),
@@ -70,4 +96,11 @@ async fn un_certificat_auto_signe_est_refuse() {
         !served.load(Ordering::SeqCst),
         "aucune requête ne doit passer"
     );
+    let log = String::from_utf8(log.0.lock().unwrap().clone()).unwrap();
+    for who in ["Client LoL", "Live Client API"] {
+        let said: Vec<&str> = log.lines().filter(|l| l.contains(who)).collect();
+        assert_eq!(said.len(), 1, "{log}");
+        assert!(said[0].contains("certificate"), "{log}");
+    }
+    assert!(!log.contains(PASSWORD));
 }

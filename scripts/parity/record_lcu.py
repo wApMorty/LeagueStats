@@ -68,8 +68,8 @@ GAME_PHASES = frozenset(p for p, kind in draft_config.PHASE_KINDS.items() if kin
 POST_PHASES = frozenset(draft_config.OUTCOME_TRIGGER_PHASES)
 LOBBY_PHASES = frozenset({"Lobby", "None"})
 
-# Secrets de chat et clés de spectateur : jamais écrits (SPEC-66 §4.3).
-SECRET_KEYS = frozenset({"chatDetails", "mucJwtDto", "multiUserChatPassword"})
+# Secrets de chat, mot de passe de salle et clés de spectateur : jamais écrits (SPEC-66 §4.3).
+SECRET_KEYS = frozenset({"chatDetails", "mucJwtDto", "multiUserChatPassword", "password"})
 SECRET_KEY_PREFIX = "spectator"
 CHAT_PREFIX = "/lol-chat"
 
@@ -186,7 +186,11 @@ def _puuid_leak(value: Any) -> Optional[str]:
 def _find_leak(path: Path) -> Optional[str]:
     """Décrit la première identité encore lisible dans le fichier relu, ou None."""
     with gzip.open(path, "rt", encoding="utf-8") as handle:
-        text = handle.read()
+        return _find_leak_in(handle.read())
+
+
+def _find_leak_in(text: str) -> Optional[str]:
+    """Décrit la première identité encore lisible dans un enregistrement, ou None."""
     if _UUID.search(text):
         return "UUID"
     if _LONG_ID.search(text):

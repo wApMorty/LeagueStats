@@ -6,6 +6,7 @@ pub mod recorded;
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 use ls_db::Db;
@@ -98,12 +99,19 @@ impl Lcu for FakeLcu {
 pub struct FakePages {
     pages: Mutex<BTreeMap<(String, Option<String>), String>>,
     asked: Mutex<Vec<(String, Option<String>)>>,
+    /// Panique à la prochaine page demandée.
+    pub trapped: AtomicBool,
 }
 
 impl FakePages {
     pub fn set(&self, champion: &str, matchup: Option<&str>, body: String) {
         let key = (champion.to_owned(), matchup.map(str::to_owned));
         self.pages.lock().unwrap().insert(key, body);
+    }
+
+    pub fn remove(&self, champion: &str, matchup: Option<&str>) {
+        let key = (champion.to_owned(), matchup.map(str::to_owned));
+        self.pages.lock().unwrap().remove(&key);
     }
 
     /// Pages demandées depuis le dernier appel.
@@ -135,6 +143,7 @@ impl Source for FakePages {
         _: Option<&str>,
         matchup: Option<&str>,
     ) -> Result<String, ScrapeError> {
+        assert!(!self.trapped.swap(false, Ordering::SeqCst), "page piégée");
         let key = (champion.to_owned(), matchup.map(str::to_owned));
         self.asked.lock().unwrap().push(key.clone());
         self.pages

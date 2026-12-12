@@ -8,11 +8,14 @@
 mod common;
 
 use std::collections::BTreeMap;
+use std::panic::AssertUnwindSafe;
 use std::sync::Arc;
+use std::sync::atomic::Ordering;
 
 use common::{
     CHAMP_SELECT, FakeLcu, FakePages, START_MS, alerts, drain, fixtures, page_html, reference_db,
 };
+use futures::FutureExt;
 use ls_db::Db;
 use ls_db::repo::pools::{
     PoolChampionRow, PoolRow, RolePoolRow, insert_pool_champions, insert_pools, insert_role_pools,
@@ -543,6 +546,23 @@ async fn prediction_ecrite_une_fois_puis_rapprochee_par_l_ecran_de_fin() {
         })
         .count();
     assert_eq!(outcomes, 1);
+}
+
+#[tokio::test]
+async fn analyse_qui_panique_refaite_au_tour_suivant() {
+    let mut bench = Bench::new().await;
+    // La page du duel manque : l'import de build la demande une fois, puis l'analyse.
+    bench.pages.remove("Malphite", Some("Nasus"));
+    let nearly = Session::new("BAN_PICK").picked((0..10).filter(|&cell| cell != 9));
+    bench.tick(&nearly).await;
+    bench.pages.trapped.store(true, Ordering::SeqCst);
+    let done = Session::new("FINALIZATION").picked(0..10);
+    let tick = AssertUnwindSafe(bench.tick(&done)).catch_unwind().await;
+    assert!(tick.is_err(), "l'analyse devait paniquer");
+    assert!(list_predictions(&bench.shared.db).await.unwrap().is_empty());
+
+    assert_eq!(finals(&bench.tick(&done).await).len(), 1);
+    assert_eq!(list_predictions(&bench.shared.db).await.unwrap().len(), 1);
 }
 
 /// La partie en cours à `time` ; `swapped` échange les postes de deux cellules.

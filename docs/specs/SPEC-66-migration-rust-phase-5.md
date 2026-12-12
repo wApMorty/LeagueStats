@@ -177,6 +177,10 @@ Consignés pendant `/implement` (tâches 350 à 358, 2026-12-12).
 - Enregistrements au-delà de 1 Mo compressés en gzip (et non zstd) : bibliothèque standard de Python.
 - Le rejeu Python est dans `scripts/parity/live_replay.py`, importé par `dump.py`.
 
+- Une connexion refusée (port fermé, certificat) est annoncée une fois, avec sa cause : sinon, un certificat
+  refusé ressemblerait à un client absent. `ls-coach` affiche le journal `tracing` de la boucle
+  (dépendance ajoutée : `tracing-subscriber`, licence MIT).
+
 **Différences voulues avec le Python**
 
 - Survol du ban actif selon `auto_ban_hover` : en Python, ce code n'est jamais atteint.

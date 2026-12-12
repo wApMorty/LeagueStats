@@ -227,10 +227,11 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         if state.ally_picks.len() < 5 || state.enemy_picks.len() < 5 {
             return;
         }
-        self.draft.complete = true;
         let analysis = self
             .final_analysis(setup, state, &state.inferred_roles)
             .await;
+        // Après le calcul : un `panic` y est retenté au tour suivant, comme en Python.
+        self.draft.complete = true;
         // SPEC-41 §2 : la draft seule, sans ma maîtrise.
         let probability = analysis
             .draft_probability

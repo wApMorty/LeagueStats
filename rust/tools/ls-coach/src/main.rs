@@ -1,7 +1,7 @@
 //! Live Coach en console (SPEC-66 §4.4) : `ls-coach [--db <fichier.db>] [--crawl <fichier.db>]`.
 //!
 //! Sert la vérification réelle de la boucle avant l'interface : lance [`Monitor`] sur le client `LoL` et
-//! imprime ses événements. Sans option, les bases sont celles du dossier de données de l'OS. Le journal
+//! imprime ses événements et son journal (`tracing`). Sans option, les bases sont celles du dossier de données de l'OS. Le journal
 //! des tours va dans `logs/`, à côté de la base. `Ctrl+C` arrête.
 
 use std::path::PathBuf;
@@ -22,6 +22,9 @@ use ls_model::shrink::read_shrink_k;
 use ls_scrape::source::HttpSource;
 use tokio::sync::broadcast::error::RecvError;
 use tokio::sync::{broadcast, watch};
+use tracing::level_filters::LevelFilter;
+use tracing_subscriber::filter::Targets;
+use tracing_subscriber::prelude::*;
 
 /// Champions montrés en tête du classement et des bans.
 const SHOWN: usize = 3;
@@ -88,9 +91,7 @@ fn post_game_lines(event: &PostGameEvent) -> Vec<String> {
             )]
         }
         PostGameEvent::Captured { game_id } => vec![format!("[OK] Partie {game_id} capturée")],
-        PostGameEvent::Rank { game_id } => {
-            vec![format!("[OK] Rang photographié après la partie {game_id}")]
-        }
+        PostGameEvent::Rank { .. } => Vec::new(), // déjà au journal, avec les LP
         PostGameEvent::Report(lines) => lines.clone(),
     }
 }
@@ -117,16 +118,15 @@ fn lines_of(event: &Event) -> Vec<String> {
         }
         Event::Draft(Some(snapshot)) => draft_line(snapshot).into_iter().collect(),
         Event::Final(Some(analysis)) => final_lines(analysis),
-        Event::Draft(None) | Event::Final(None) | Event::Scout(None) => Vec::new(),
-        Event::Recommendation {
-            champion,
-            action,
-            reason,
-        } => vec![format!("[OK] Survol ({action}) : {champion}, {reason}")],
+        // Écran vidé, ou ligne déjà au journal.
+        Event::Draft(None)
+        | Event::Final(None)
+        | Event::Scout(None)
+        | Event::Recommendation { .. }
+        | Event::Alert(_) => Vec::new(),
         Event::PostGame(event) => post_game_lines(event),
         Event::Scout(Some(report)) => vec![scout_line(report)],
         Event::InGame(game) => in_game_line(game).into_iter().collect(),
-        Event::Alert(message) => vec![format!("[ALERTE] {message}")],
     }
 }
 
@@ -145,6 +145,28 @@ impl Printer {
         self.last.clone_from(&lines);
         lines
     }
+}
+
+/// Journal de la boucle en console : ses lignes portent déjà leur préfixe. Celles des dépendances sont
+/// écartées.
+fn print_log() {
+    let ours = [
+        "ls_live",
+        "ls_lcu",
+        "ls_draft",
+        "ls_model",
+        "ls_scrape",
+        "ls_db",
+    ];
+    let console = tracing_subscriber::fmt::layer()
+        .without_time()
+        .with_level(false)
+        .with_target(false)
+        .with_ansi(false);
+    let ours = Targets::new().with_targets(ours.map(|name| (name, LevelFilter::INFO)));
+    tracing_subscriber::registry()
+        .with(console.with_filter(ours))
+        .init();
 }
 
 async fn print_events(mut events: broadcast::Receiver<Event>) {
@@ -220,6 +242,7 @@ async fn coach(cli: Cli) -> anyhow::Result<()> {
 
 #[tokio::main]
 async fn main() -> ExitCode {
+    print_log();
     match coach(Cli::parse()).await {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
@@ -250,17 +273,8 @@ mod tests {
     #[test]
     fn chaque_ligne_porte_un_prefixe_et_rien_ne_se_repete() {
         let mut printer = Printer::default();
-        let hover = Event::Recommendation {
-            champion: "Olaf".to_owned(),
-            action: "pick",
-            reason: "Meilleur blind pick".to_owned(),
-        };
-        assert_eq!(
-            printer.fresh(&hover),
-            ["[OK] Survol (pick) : Olaf, Meilleur blind pick"]
-        );
         let alert = Event::Alert("page absente".to_owned());
-        assert_eq!(printer.fresh(&alert), ["[ALERTE] page absente"]);
+        assert!(printer.fresh(&alert).is_empty(), "le journal la porte");
         let outcome = Event::PostGame(PostGameEvent::Outcome {
             prediction_id: 1,
             game_id: 42,

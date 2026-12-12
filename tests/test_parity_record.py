@@ -164,6 +164,7 @@ def test_chat_et_secrets_absents(tmp_path):
             "gameData": {
                 "gameId": 7,
                 "multiUserChatPassword": SECRET,
+                "password": SECRET,  # salle d'une partie personnalisée
                 "chatDetails": {"mucJwtDto": {"jwt": SECRET}},
                 "spectatorEncryptionKey": SECRET,
                 "spectatorIpAddress": "203.0.113.9",
@@ -373,3 +374,13 @@ def test_joueur_masque_ne_change_pas_les_chemins(tmp_path):
     assert capture._path(path) == path
     assert capture._doc({"division": "0"}) == {"division": "0"}
     capture.close()
+
+
+def test_enregistrements_commites_sans_identite():
+    """Critère 6 de SPEC-66, que `rg` ne vérifie pas dans un fichier compressé."""
+    paths = sorted((rl.PROJECT_ROOT / "tests/fixtures/parity/lcu").glob("*.jsonl*"))
+    assert paths
+    for path in paths:
+        opener = gzip.open if path.suffix == ".gz" else open
+        with opener(path, "rt", encoding="utf-8") as handle:
+            assert rl._find_leak_in(handle.read()) is None, path.name

@@ -1,6 +1,8 @@
 //! [`LcuClient`] : le client HTTP du vrai client `LoL`, racine Riot épinglée.
 
+use std::error::Error;
 use std::fmt;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
@@ -38,6 +40,21 @@ enum Target {
 struct Shared {
     http: reqwest::Client,
     target: Target,
+    /// Connexion refusée déjà annoncée, pour le client puis pour la Live Client API.
+    refused: [AtomicBool; 2],
+}
+
+/// Annonce une connexion refusée (port fermé, certificat) avec sa cause, une fois jusqu'à la prochaine
+/// réponse : sans cela, un certificat refusé ressemblerait à un client absent.
+fn announce_refusal(announced: &AtomicBool, who: &str, error: &reqwest::Error) {
+    if !error.is_connect() || announced.swap(true, Ordering::Relaxed) {
+        return;
+    }
+    let mut cause: &dyn Error = error;
+    while let Some(source) = cause.source() {
+        cause = source;
+    }
+    tracing::warn!("[ALERTE] {who} injoignable : {cause}");
 }
 
 /// Client du vrai client `LoL`. `Clone` bon marché : les copies partagent connexions et identifiants,
@@ -78,6 +95,7 @@ impl LcuClient {
             shared: Arc::new(Shared {
                 http: build_http()?,
                 target: Target::Discover(Mutex::new(None)),
+                refused: Default::default(),
             }),
             timeout: Duration::from_secs_f64(REQUEST_TIMEOUT_S),
         })
@@ -101,6 +119,7 @@ impl LcuClient {
                     base_url,
                     password: password.to_string(),
                 },
+                refused: Default::default(),
             }),
             timeout: Duration::from_secs_f64(REQUEST_TIMEOUT_S),
         })
@@ -193,8 +212,12 @@ impl Lcu for LcuClient {
                 .body(body.to_string());
         }
         match request.send().await {
-            Ok(response) => self.decode(response).await,
+            Ok(response) => {
+                self.shared.refused[0].store(false, Ordering::Relaxed);
+                self.decode(response).await
+            }
             Err(error) => {
+                announce_refusal(&self.shared.refused[0], "Client LoL", &error);
                 tracing::debug!(%error, "client LoL sans réponse");
                 self.forget_credentials();
                 Reply::Unreachable
@@ -207,11 +230,16 @@ impl Lcu for LcuClient {
             Target::Fixed { live_url, .. } => live_url.as_str(),
             Target::Discover(_) => LIVE_URL,
         };
-        live::fetch(
-            &self.shared.http,
-            url,
-            Duration::from_secs_f64(LIVE_TIMEOUT_S),
-        )
-        .await
+        let timeout = Duration::from_secs_f64(LIVE_TIMEOUT_S);
+        match live::fetch(&self.shared.http, url, timeout).await {
+            Ok(data) => {
+                self.shared.refused[1].store(false, Ordering::Relaxed);
+                data
+            }
+            Err(error) => {
+                announce_refusal(&self.shared.refused[1], "Live Client API", &error);
+                None
+            }
+        }
     }
 }

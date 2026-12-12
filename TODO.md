@@ -187,7 +187,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
-| 350 | Enregistreur `record_lcu.py`, anonymisation, ~10 parties par @pj35 | 3 | — | ✅ GET seuls, 13 tests, jamais lancé contre le vrai client ; les ~10 parties de @pj35 restent à enregistrer (critère 6) |
+| 350 | Enregistreur `record_lcu.py`, anonymisation, ~10 parties par @pj35 | 3 | — | 🟠 GET seuls, 13 tests, jamais lancé contre le vrai client ; les ~10 parties de @pj35 restent à enregistrer (critère 6) |
 | 351 | `ls-lcu` : découverte (Windows, Linux), `LcuClient` épinglé, méthodes, Live Client API, `trait Lcu`, `ReplayLcu` | 5 | — | ✅ 50 tests sur serveurs locaux, certificat auto-signé refusé, racine Riot vérifiée sur le vrai client (port 2999 à vérifier en partie) |
 | 352 | `ls-lcu` : WebSocket, reconnexion, tests sur un serveur `tokio-tungstenite` local | 3 | 351 | ✅ flux `events`, reconnexion de 1 à 30 s, racine Riot seule, 10 tests |
 | 353 | `ls-live` : crate, couches, ADR-005 amendé ; `Monitor`, cycle de vie, phase, journal des tours, `Event` | 5 | 351, SPEC-65 | ✅ 14 tests et 9 sur les requêtes `ls-db` ; tâches rejouées après un `panic` sans perdre leur état, journal relu par `baseline.py` |

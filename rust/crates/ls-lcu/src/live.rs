@@ -5,11 +5,16 @@ use std::time::Duration;
 
 use serde_json::Value;
 
-/// `allgamedata`, ou `None` s'il n'y a pas de partie (404) ou pas de réponse : jamais d'erreur.
-pub(crate) async fn fetch(http: &reqwest::Client, url: &str, timeout: Duration) -> Option<Value> {
-    let response = http.get(url).timeout(timeout).send().await.ok()?;
+/// `allgamedata`, ou `None` s'il n'y a pas de partie (404) ou si le corps est illisible ; une erreur si le
+/// jeu ne répond pas.
+pub(crate) async fn fetch(
+    http: &reqwest::Client,
+    url: &str,
+    timeout: Duration,
+) -> Result<Option<Value>, reqwest::Error> {
+    let response = http.get(url).timeout(timeout).send().await?;
     if !response.status().is_success() {
-        return None;
+        return Ok(None);
     }
-    serde_json::from_slice(&response.bytes().await.ok()?).ok()
+    Ok(serde_json::from_slice(&response.bytes().await?).ok())
 }
