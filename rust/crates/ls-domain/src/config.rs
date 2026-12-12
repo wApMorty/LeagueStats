@@ -3,6 +3,7 @@
 pub mod analysis;
 pub mod coaching;
 pub mod draft;
+pub mod lcu;
 pub mod winprob;
 
 /// Nom du dossier de données de l'application dans le dossier de l'OS (`directories`).

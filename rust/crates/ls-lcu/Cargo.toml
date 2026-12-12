@@ -10,3 +10,21 @@ workspace = true
 
 [dependencies]
 ls-domain = { workspace = true }
+reqwest = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+directories = { workspace = true }
+flate2 = { workspace = true }
+unicode-normalization = { workspace = true }
+
+# Chercher le client dans les processus ne sert que sous Windows (pas de LoL ailleurs).
+[target.'cfg(windows)'.dependencies]
+sysinfo = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["net", "io-util", "time"] }
+tokio-rustls = "0.26"
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs"] }
