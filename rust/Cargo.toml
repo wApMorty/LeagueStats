@@ -57,6 +57,12 @@ libm = "0.2"
 proptest = "1.12"
 sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 unicode-normalization = "0.1"
+# SPEC-66 tâche 352 : WebSocket du client LoL. TLS fait à la main (racine Riot seule), donc ni
+# `rustls-tls-*` ni racines natives côté tokio-tungstenite.
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs"] }
+base64 = "0.23"
 ls-domain = { path = "crates/ls-domain" }
 ls-db = { path = "crates/ls-db" }
 ls-scrape = { path = "crates/ls-scrape" }

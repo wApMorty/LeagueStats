@@ -12,6 +12,9 @@ pub enum LcuError {
     /// Le client HTTP n'a pas pu être construit.
     #[error("client HTTP non construit : {0}")]
     Build(#[source] reqwest::Error),
+    /// La configuration TLS du `WebSocket` n'a pas pu être construite (racine Riot refusée par rustls).
+    #[error("configuration TLS non construite : {0}")]
+    Tls(String),
     /// L'enregistrement n'est pas lisible.
     #[error("enregistrement {path} illisible : {reason}")]
     Replay {
