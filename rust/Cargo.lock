@@ -1494,6 +1494,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "ls-coach"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "ls-db",
+ "ls-domain",
+ "ls-draft",
+ "ls-lcu",
+ "ls-live",
+ "ls-model",
+ "ls-scrape",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
 name = "ls-db"
 version = "0.1.0"
 dependencies = [

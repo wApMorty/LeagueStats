@@ -77,3 +77,11 @@ def test_render_mediane_p90_et_max():
 
     assert "| 4 | 2.50 |" in text
     assert "| 4.00 |" in text
+
+
+def test_main_lit_le_dossier_donne(tmp_path, monkeypatch, capsys):
+    line = "2026-12-12 10:00:00 draft vue 1.5 s après l'entrée en champ select\n"
+    (tmp_path / "draft_monitor_ticks.log").write_text(line, encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["baseline.py", "--logs", str(tmp_path)])
+    assert baseline.main() == 0
+    assert "draft_monitor_ticks.log" in capsys.readouterr().out

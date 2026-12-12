@@ -102,3 +102,20 @@ hors chrono ; p90 par `statistics.quantiles(n=10)[8]` des deux côtés.
 
 Le calcul de la draft n'est plus le poste lent : les secondes des tours lents de la phase 0 viennent des
 requêtes LCU, qui se jouent en phase 5.
+
+## Phase 5 : boucle du Live Coach (SPEC-66 §4.4)
+
+À remplir après les 3 parties réelles de @pj35 avec `ls-coach` (Live Coach Python fermé). Le journal des
+tours garde le format du Python, à côté de la base (`logs/draft_monitor_ticks.log`) :
+
+```bash
+python scripts/parity/baseline.py --logs <dossier de la base>/logs
+```
+
+À comparer aux tableaux de la première section : délai « draft vue », tours lents (> 3 s) par phase, médiane
+et maximum par étape. Seuil du critère 7 : aucun tour au-delà de `TICK_ALERT_S`.
+
+| Mesure | Python | Rust |
+|---|---|---|
+| Délai « draft vue » (médiane) | voir plus haut | à mesurer |
+| Tours lents | voir plus haut | à mesurer |

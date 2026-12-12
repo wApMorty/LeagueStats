@@ -201,7 +201,7 @@ def draft_timings() -> List[float]:
 
 
 def main() -> int:
-    """Lit les journaux du monitor (lecture seule) et imprime le tableau Markdown ; avec `--model`,
+    """Lit les journaux du monitor (ceux de `--logs <dossier>`, sinon de `logs/`) et imprime le tableau Markdown ; avec `--model`,
     imprime les chronos du modèle (SPEC-64 §4.8), avec `--draft` ceux de la recommandation
     (SPEC-65 §4.5)."""
     if "--draft" in sys.argv[1:]:
@@ -217,9 +217,11 @@ def main() -> int:
         print(f"[DATA] évaluation d'une draft : {t['eval_s'] * 1e6:.1f} µs, logit {t['logit']:.6f}")
         print(f"[DATA] entraînement sur crawl_parity.db : {t['train_s']:.1f} s")
         return 0
-    files = sorted(LOG_DIR.glob(LOG_GLOB)) if LOG_DIR.is_dir() else []
+    args = sys.argv[1:]
+    folder = Path(args[args.index("--logs") + 1]) if "--logs" in args else LOG_DIR
+    files = sorted(folder.glob(LOG_GLOB)) if folder.is_dir() else []
     if not files:
-        print(f"[ERREUR] Aucun fichier {LOG_GLOB} dans {LOG_DIR}")
+        print(f"[ERREUR] Aucun fichier {LOG_GLOB} dans {folder}")
         return 1
     lines: List[str] = []
     for path in files:

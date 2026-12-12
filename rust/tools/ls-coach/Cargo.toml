@@ -1,0 +1,24 @@
+[package]
+name = "ls-coach"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+ls-db = { workspace = true }
+ls-domain = { workspace = true }
+ls-draft = { workspace = true }
+ls-lcu = { workspace = true }
+ls-live = { workspace = true }
+ls-model = { workspace = true }
+ls-scrape = { workspace = true }
+tokio = { workspace = true, features = ["signal", "sync"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

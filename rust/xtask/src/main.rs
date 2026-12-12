@@ -35,6 +35,19 @@ const LAYERS: &[(&str, &[&str])] = &[
     ),
     // Entraînement du modèle de win chance (SPEC-64 §4.5).
     ("ls-train", &["ls-domain", "ls-db", "ls-model"]),
+    // Live Coach en console (SPEC-66 §4.4).
+    (
+        "ls-coach",
+        &[
+            "ls-domain",
+            "ls-db",
+            "ls-scrape",
+            "ls-model",
+            "ls-draft",
+            "ls-lcu",
+            "ls-live",
+        ],
+    ),
     (
         "ls-app",
         &[
