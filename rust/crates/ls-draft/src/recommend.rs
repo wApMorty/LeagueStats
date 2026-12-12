@@ -21,7 +21,7 @@ use ls_model::shrink::read_shrink_k;
 use ls_model::strategy::{Strategy, WeightedEvaluator};
 
 use crate::error::DraftError;
-use crate::pool::{load_pools, load_prefs};
+use crate::pool::{Pool, load_pools, load_prefs};
 use crate::roles::LaneDistributions;
 use crate::search::{CandidatePool, DraftSearch, Evaluator, SearchResult, descending};
 use crate::state::{DraftState, PickTurn};
@@ -36,6 +36,7 @@ pub struct Context {
     candidates: CandidatePool,
     distributions: LaneDistributions,
     pool: Vec<ChampionId>,
+    named_pool: Option<Pool>,
     strategy: Strategy,
     mastery: MasteryTerm,
 }
@@ -63,6 +64,7 @@ impl Context {
             candidates,
             distributions,
             pool,
+            named_pool: None,
             strategy,
             mastery,
         }
@@ -86,17 +88,15 @@ impl Context {
         let k = read_shrink_k(db).await?;
         let pools = load_pools(db).await?;
         let (pool, _) = pools.resolve_pool_for_lane(lane);
+        let named_pool = pool.cloned();
         let pool = pool.map(|pool| pool.champions.clone()).unwrap_or_default();
         let strategy = load_prefs(db).await?.strategy;
         let mastery = read_mastery(db, account).await;
-        Ok(Self::new(
-            matrix,
-            k.matchup_or_fallback(),
-            k.synergy_or_fallback(),
-            pool,
-            strategy,
-            mastery,
-        ))
+        let (k_matchup, k_synergy) = (k.matchup_or_fallback(), k.synergy_or_fallback());
+        Ok(Self {
+            named_pool,
+            ..Self::new(matrix, k_matchup, k_synergy, pool, strategy, mastery)
+        })
     }
 
     /// La matrice du référentiel.
@@ -117,6 +117,24 @@ impl Context {
         &self.distributions
     }
 
+    /// Champions du pool, dans son ordre.
+    #[must_use]
+    pub fn pool(&self) -> &[ChampionId] {
+        &self.pool
+    }
+
+    /// Le pool du poste, avec son nom et son rôle ; `None` hors de [`Self::load`] ou si aucun pool ne
+    /// couvre le poste.
+    #[must_use]
+    pub fn named_pool(&self) -> Option<&Pool> {
+        self.named_pool.as_ref()
+    }
+
+    /// Parts des champions par poste (règle D).
+    pub(crate) fn popularity(&self) -> &Popularity {
+        &self.popularity
+    }
+
     /// Évaluateur, matrice et maîtrise, pour l'analyse de fin de draft.
     #[must_use]
     pub fn models(&self) -> crate::final_analysis::Models<'_> {
@@ -128,7 +146,7 @@ impl Context {
     }
 
     /// Ma maîtrise de `champion`, en log-odds (0 si inconnu ou jamais joué).
-    fn mastery_logit(&self, champion: ChampionId) -> f64 {
+    pub(crate) fn mastery_logit(&self, champion: ChampionId) -> f64 {
         self.matrix
             .name(champion)
             .map_or(0.0, |name| self.mastery.logit(name))
@@ -163,7 +181,7 @@ async fn read_mastery(db: &Db, account: Option<i64>) -> MasteryTerm {
 pub type Exposure = BTreeMap<ChampionId, (f64, f64)>;
 
 /// Pool séparé par [`split_pool`] : classables, écartés (avec leurs parties), parties des classables.
-type SplitPool = (
+pub(crate) type SplitPool = (
     Vec<ChampionId>,
     Vec<(ChampionId, i64)>,
     BTreeMap<ChampionId, i64>,
@@ -210,7 +228,7 @@ fn turns_from_our_next_pick(state: &DraftState) -> &[PickTurn] {
 
 /// Sépare le pool en champions exploitables et champions sans données (`_split_pool`) : sans
 /// données pour ce poste, un champion est inconnu, pas « un mauvais pick ».
-fn split_pool(ctx: &Context, player_lane: Option<Role>) -> SplitPool {
+pub(crate) fn split_pool(ctx: &Context, player_lane: Option<Role>) -> SplitPool {
     let mut playable = Vec::new();
     let mut skipped = Vec::new();
     let mut games_by_champion = BTreeMap::new();

@@ -2,6 +2,7 @@
 //! conseil de ban, fin de draft, conseils de place et d'échange, duel, instantané et loadout.
 
 pub mod bans;
+pub mod blind_pick;
 pub mod calibration_notice;
 pub mod duel;
 pub mod error;

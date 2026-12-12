@@ -58,6 +58,7 @@ libm = "0.2"
 proptest = "1.12"
 sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 unicode-normalization = "0.1"
+uuid = { version = "1", default-features = false, features = ["std", "v4"] }
 # SPEC-66 tâche 352 : WebSocket du client LoL. TLS fait à la main (racine Riot seule), donc ni
 # `rustls-tls-*` ni racines natives côté tokio-tungstenite.
 tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }

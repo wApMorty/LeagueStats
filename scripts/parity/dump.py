@@ -160,6 +160,10 @@ Sondes :
   bans, épuisé par les indisponibles, poste joué différent du déclaré, sans nom de pool, poste assigné
   par le client, poste dominant, cache absent ; plus un pool vide.
 
+- `blind_pick` (SPEC-66 §4.2, tâche 354) : `HoverAutomation.get_best_champion_from_pool` sur le moniteur de
+  `draft_recommend`, par pool et stratégie système. Entrée `{k_matchup, k_synergy, pool, lane, strategy,
+  mastery_games}`, sortie = deux identifiants : sans ban, puis le premier banni.
+
 - `final_analysis` (SPEC-65 §4.4, tâche 345) : le calcul de la fin de draft. Un champ `kind` par famille,
   fichiers `analysis_`, `reality_`, `outcome_` et `calibration_`. `analysis` : `part: draft` (24 drafts de
   `parity.db`, dont trois sur huit à 6 picks : `build_final_analysis` d'un moniteur minimal ; entrée
@@ -284,6 +288,7 @@ from src.draft import loadout_import as draft_loadout_import
 from src.draft import pick_advice as draft_pick_advice
 from src.draft import swap_advice as draft_swap_advice
 from src.draft import phases as draft_phases
+from src.draft.automation import HoverAutomation
 from src.draft.ban_advice import BanAdvisor
 from src.draft.recommendations import DraftRecommender
 from src.draft.search import CandidatePool, DraftSearch
@@ -3674,6 +3679,43 @@ def _crawl_recommend_cases(
         yield case_input, output, TOLERANCE, "crawl_"
 
 
+def _blind_pick_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
+    """Sonde `blind_pick` : le champion survolé à l'entrée en champ select, par pool et stratégie."""
+    env = _RecommendEnv(conn)
+    pools = [(pool, lane) for pool, lane in _named_pools(env.db) if pool]
+    pools += [
+        (env.pool_names(CHAMPIONS_BY_ROLE[POOL_LANE_KEYS[lane]])[:12], lane) for lane in LANES
+    ]
+    pools += [(pool, None) for pool, _ in pools[:2]]  # pool sans rôle, file sans poste
+    pools.append((pools[0][0], "support"))  # presque aucun champion exploitable : repli
+    for rank, (pool, lane) in enumerate(pools):
+        for strategy in strategy_module.SYSTEM_STRATEGIES:
+            games = _mastery_games(random.Random(rank), pool)
+            term = mastery.MasteryTerm(
+                mastery.masteries(
+                    [(name, points) for name, points in games], analysis_config.MASTERY_K
+                )
+            )
+            hover = HoverAutomation(env.monitor(pool, strategy, term))
+            hover.m.assistant.db = env.db
+            hover.m.pool_lane = lane
+            picks = []
+            for with_bans in (False, True):
+                # Le n° 1 sans ban est banni au second tour : seule la règle D lit les bans.
+                banned = [env.ids[picks[0]]] if with_bans else []
+                hover.m.last_draft_state = DraftState(ally_bans=banned)
+                best, _ = _silently(hover.get_best_champion_from_pool)
+                picks.append(best)
+            case_input = {
+                **env.ks,
+                "pool": [env.ids[name] for name in pool],
+                "lane": lane,
+                "strategy": strategy.name,
+                "mastery_games": games,
+            }
+            yield case_input, [env.ids[name] for name in picks]
+
+
 def _bans_state(spec: dict[str, Any]) -> DraftState:
     """`DraftState` des cas de `draft_bans` : picks, bans (identifiants) et postes assignés."""
     return DraftState(
@@ -5222,6 +5264,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "draft_parse": _draft_parse_probe,
     "draft_recommend": _draft_recommend_probe,
     "draft_bans": _draft_bans_probe,
+    "blind_pick": _blind_pick_probe,
     "final_analysis": _final_analysis_probe,
     "pick_advice": _pick_advice_probe,
     "swap_advice": _swap_advice_probe,

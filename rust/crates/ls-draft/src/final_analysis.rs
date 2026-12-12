@@ -10,6 +10,7 @@
 
 use std::collections::BTreeMap;
 
+use ls_db::repo::plans::GamePlanRow;
 use ls_domain::config::draft::{DUEL_ARROW_THRESHOLDS, MIN_CHAMPION_GAMES};
 use ls_domain::{ChampionId, Role};
 use ls_model::MatchupMatrix;
@@ -18,7 +19,7 @@ use ls_model::lane_indices::{Expected, LaneIndices, expected};
 use ls_model::mastery::{MasteryTerm, to_win_points, with_term};
 use ls_model::stats::py_sum;
 use serde::Serialize;
-use serde_json::Value;
+use serde_json::{Map, Value, json};
 
 use crate::snapshot::display_name;
 use crate::state::DraftState;
@@ -347,6 +348,66 @@ pub fn plan_target(
     })
 }
 
+/// La fiche à montrer (`game_plans.resolve`, SPEC-58 §4.2) : la fiche du duel, complétée rubrique par
+/// rubrique par la fiche du champion (`inherited` nomme les rubriques complétées, triées) ; la fiche du
+/// champion seule sans vis-à-vis ou sans fiche du duel ; `None` si aucune des deux n'existe. `identity`
+/// et `power_spikes` viennent toujours de la fiche du champion.
+#[must_use]
+pub fn resolve_plan(rows: &[GamePlanRow], target: PlanTarget) -> Option<Value> {
+    let find = |opponent: i64| {
+        rows.iter().find(|row| {
+            row.champion_id == i64::from(target.champion.0)
+                && row.role == target.role.as_str()
+                && row.opponent_id == opponent
+        })
+    };
+    let base = find(0);
+    let matchup = target.opponent.and_then(|id| find(i64::from(id.0)));
+    let shown = matchup.or(base)?;
+    let mut fiche = Map::new();
+    let mut inherited = Vec::new();
+    for (index, (name, own)) in sections(shown).into_iter().enumerate() {
+        let mut value = own;
+        if let (Some(_), Some(base)) = (matchup, base) {
+            let general = sections(base)[index].1;
+            if CHAMPION_ONLY.contains(&name) {
+                value = None;
+            }
+            if value.is_none() && general.is_some() {
+                value = general;
+                inherited.push(name);
+            }
+        }
+        fiche.insert(name.to_owned(), json!(value));
+    }
+    inherited.sort_unstable();
+    fiche.insert("champion".to_owned(), json!(shown.champion_id));
+    fiche.insert("role".to_owned(), json!(shown.role));
+    fiche.insert("opponent".to_owned(), json!(shown.opponent_id));
+    fiche.insert("inherited".to_owned(), json!(inherited));
+    Some(Value::Object(fiche))
+}
+
+/// Rubriques propres au champion, jamais lues dans une fiche de duel.
+const CHAMPION_ONLY: [&str; 2] = ["identity", "power_spikes"];
+
+/// Les rubriques d'une fiche (`FIELDS`).
+fn sections(row: &GamePlanRow) -> [(&'static str, Option<&str>); 11] {
+    [
+        ("identity", row.identity.as_deref()),
+        ("power_spikes", row.power_spikes.as_deref()),
+        ("prio_1", row.prio_1.as_deref()),
+        ("prio_2", row.prio_2.as_deref()),
+        ("prio_3", row.prio_3.as_deref()),
+        ("prio_note", row.prio_note.as_deref()),
+        ("wave_plan", row.wave_plan.as_deref()),
+        ("wave_note", row.wave_note.as_deref()),
+        ("threats", row.threats.as_deref()),
+        ("mid_game", row.mid_game.as_deref()),
+        ("source", row.source.as_deref()),
+    ]
+}
+
 /// Le plan de jeu de `target` (`_plan_of`) : `plan` est la fiche résolue et `duel` le duel `OneTricks`
 /// (le duel est ignoré sans vis-à-vis), tous deux lus par l'appelant ; les indices de poste se
 /// calculent ici. `None` sans fiche, ni indice, ni duel.
@@ -421,5 +482,63 @@ pub fn build_final_analysis(models: &Models, input: FinalInput) -> FinalAnalysis
         reality: None,
         draft_probability: Some(draft_probability),
         plan: input.plan,
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    fn row(opponent_id: i64, identity: &str, threats: Option<&str>) -> GamePlanRow {
+        GamePlanRow {
+            id: opponent_id,
+            champion_id: 2,
+            role: "top".to_owned(),
+            opponent_id,
+            identity: Some(identity.to_owned()),
+            power_spikes: None,
+            prio_1: None,
+            prio_2: None,
+            prio_3: None,
+            prio_note: None,
+            wave_plan: None,
+            wave_note: None,
+            threats: threats.map(str::to_owned),
+            mid_game: Some(format!("milieu {opponent_id}")),
+            source: None,
+            updated_ms: 0,
+        }
+    }
+
+    /// Valeurs attendues relevées sur `game_plans.resolve` du Python.
+    #[test]
+    fn fiche_du_duel_completee_par_celle_du_champion() {
+        let target = |opponent| PlanTarget {
+            champion: ChampionId(2),
+            opponent,
+            role: Role::Top,
+        };
+        let rows = [row(0, "bruiser", Some("ganks")), row(122, "ignorée", None)];
+        let duel = resolve_plan(&rows, target(Some(ChampionId(122)))).unwrap();
+        assert_eq!(duel["opponent"], 122);
+        assert_eq!(duel["identity"], "bruiser");
+        assert_eq!(duel["threats"], "ganks");
+        assert_eq!(duel["mid_game"], "milieu 122");
+        assert_eq!(duel["inherited"], json!(["identity", "threats"]));
+        assert_eq!(duel["source"], Value::Null);
+
+        // Sans vis-à-vis, ou sans fiche du duel : celle du champion.
+        for opponent in [None, Some(ChampionId(1))] {
+            let plan = resolve_plan(&rows, target(opponent)).unwrap();
+            assert_eq!(
+                (&plan["opponent"], &plan["inherited"]),
+                (&json!(0), &json!([]))
+            );
+        }
+        // Fiche du duel seule : telle quelle.
+        let alone = resolve_plan(&rows[1..], target(Some(ChampionId(122)))).unwrap();
+        assert_eq!(alone["identity"], "ignorée");
+        assert_eq!(resolve_plan(&rows[1..], target(None)), None);
     }
 }

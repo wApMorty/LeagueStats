@@ -33,6 +33,7 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         } else {
             self.outside_champ_select(phase.as_deref());
             if phase.as_deref() == Some("InProgress") {
+                timer.time("reality_check", self.check_reality()).await;
                 timer.time("scout", self.launch_scout()).await;
             }
         }

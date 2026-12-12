@@ -6,6 +6,7 @@ use ls_domain::Role;
 use ls_domain::champion_name::normalize_for_onetricks;
 use ls_domain::config::ONETRICKS_BUILD_URL;
 use ls_domain::onetricks::{OneTricksPage, onetricks_role};
+use serde_json::Value;
 
 use crate::source::Source;
 
@@ -30,17 +31,22 @@ pub fn onetricks_url(champion: &str, role: Option<&str>, matchup: Option<&str>) 
     url
 }
 
-/// `props.pageProps` du JSON de la balise `__NEXT_DATA__`, ou `None` (balise absente, JSON ou
+/// `props.pageProps` de la balise `__NEXT_DATA__`, en JSON brut, ou `None` (balise absente, JSON ou
 /// structure inattendus).
-#[must_use]
-pub fn decode_next_data(html: &str) -> Option<OneTricksPage> {
+fn page_props(html: &str) -> Option<Value> {
     let start = html.find(NEXT_DATA_OPEN)?;
     let body = &html[start..];
     let begin = body.find('>')? + 1;
     let end = begin + body[begin..].find("</script>")?;
-    let mut data: serde_json::Value = serde_json::from_str(&body[begin..end]).ok()?;
-    let props = data.get_mut("props")?.get_mut("pageProps")?.take();
-    serde_json::from_value(props).ok()
+    let mut data: Value = serde_json::from_str(&body[begin..end]).ok()?;
+    Some(data.get_mut("props")?.get_mut("pageProps")?.take())
+}
+
+/// `props.pageProps` de la balise `__NEXT_DATA__`, ou `None` (balise absente, JSON ou structure
+/// inattendus).
+#[must_use]
+pub fn decode_next_data(html: &str) -> Option<OneTricksPage> {
+    serde_json::from_value(page_props(html)?).ok()
 }
 
 /// Page `OneTricks` du `champion` (nom brut) à `lane`, face à `opponent` si donné ; `None` sur toute
@@ -51,14 +57,33 @@ pub async fn fetch_page(
     lane: Option<Role>,
     opponent: Option<&str>,
 ) -> Option<OneTricksPage> {
+    decode_next_data(&fetch_html(source, champion, lane, opponent).await?)
+}
+
+/// Comme [`fetch_page`], en JSON brut de `pageProps` : le build du Live Coach lit des champs que
+/// [`OneTricksPage`] ne porte pas.
+pub async fn fetch_page_value(
+    source: &impl Source,
+    champion: &str,
+    lane: Option<Role>,
+    opponent: Option<&str>,
+) -> Option<Value> {
+    page_props(&fetch_html(source, champion, lane, opponent).await?)
+}
+
+async fn fetch_html(
+    source: &impl Source,
+    champion: &str,
+    lane: Option<Role>,
+    opponent: Option<&str>,
+) -> Option<String> {
     let opponent = opponent.map(normalize_for_onetricks);
-    let html = source
+    source
         .onetricks_page(
             &normalize_for_onetricks(champion),
             lane.map(onetricks_role),
             opponent.as_deref(),
         )
         .await
-        .ok()?;
-    decode_next_data(&html)
+        .ok()
 }

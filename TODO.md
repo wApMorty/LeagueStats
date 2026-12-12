@@ -191,7 +191,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 351 | `ls-lcu` : découverte (Windows, Linux), `LcuClient` épinglé, méthodes, Live Client API, `trait Lcu`, `ReplayLcu` | 5 | — | ✅ 50 tests sur serveurs locaux, certificat auto-signé refusé, racine Riot vérifiée sur le vrai client (port 2999 à vérifier en partie) |
 | 352 | `ls-lcu` : WebSocket, reconnexion, tests sur un serveur `tokio-tungstenite` local | 3 | 351 | ✅ flux `events`, reconnexion de 1 à 30 s, racine Riot seule, 10 tests |
 | 353 | `ls-live` : crate, couches, ADR-005 amendé ; `Monitor`, cycle de vie, phase, journal des tours, `Event` | 5 | 351, SPEC-65 | ✅ 14 tests et 9 sur les requêtes `ls-db` ; tâches rejouées après un `panic` sans perdre leur état, journal relu par `baseline.py` |
-| 354 | Draft dans la boucle : analyse, survol, ban, build OneTricks, rapprochement, vérification des postes | 5 | 353 | ⬜ |
+| 354 | Draft dans la boucle : analyse, survol, ban, build OneTricks, rapprochement, vérification des postes | 5 | 353 | ✅ 7 tests de boucle ; sonde `blind_pick` : 92 cas, 0 écart ; survol du ban actif (code mort en Python) |
 | 355 | Après-partie : capture, veille, LP, constats, prédictions en attente | 5 | 353 | ⬜ |
 | 356 | Crawl et éclaireur en tâches `tokio`, partie en cours (`ingame.rs`) | 5 | 353 | ⬜ |
 | 357 | Rejeu : sonde `live_replay`, `tests/replay.rs`, cas synthétiques | 5 | 350, 354 à 356 | ⬜ |
