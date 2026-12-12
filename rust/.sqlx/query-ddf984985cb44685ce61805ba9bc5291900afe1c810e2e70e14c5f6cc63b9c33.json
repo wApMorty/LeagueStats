@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT raw_zst AS \"raw!: Vec<u8>\" FROM crawl_games WHERE game_id = ? AND raw_zst IS NOT NULL AND length(raw_zst) > 0",
+  "describe": {
+    "columns": [
+      {
+        "name": "raw!: Vec<u8>",
+        "ordinal": 0,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "raw_zst"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "ddf984985cb44685ce61805ba9bc5291900afe1c810e2e70e14c5f6cc63b9c33"
+}

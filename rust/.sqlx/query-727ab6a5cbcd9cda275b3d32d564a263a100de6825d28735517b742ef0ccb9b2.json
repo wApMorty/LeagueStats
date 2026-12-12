@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT side, champion_id FROM prediction_picks WHERE prediction_id = ? ORDER BY side, slot",
+  "describe": {
+    "columns": [
+      {
+        "name": "side",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "prediction_picks",
+            "name": "side"
+          }
+        }
+      },
+      {
+        "name": "champion_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "prediction_picks",
+            "name": "champion_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "727ab6a5cbcd9cda275b3d32d564a263a100de6825d28735517b742ef0ccb9b2"
+}

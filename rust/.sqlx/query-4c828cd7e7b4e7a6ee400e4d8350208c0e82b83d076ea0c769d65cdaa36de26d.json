@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM crawl_games WHERE game_version = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "4c828cd7e7b4e7a6ee400e4d8350208c0e82b83d076ea0c769d65cdaa36de26d"
+}

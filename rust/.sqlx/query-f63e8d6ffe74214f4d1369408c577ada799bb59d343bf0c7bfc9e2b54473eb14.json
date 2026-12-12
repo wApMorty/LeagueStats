@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT game_id, depth FROM crawl_games WHERE raw_zst IS NULL ORDER BY depth, created_ms DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "game_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "game_id"
+          }
+        }
+      },
+      {
+        "name": "depth",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "depth"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "f63e8d6ffe74214f4d1369408c577ada799bb59d343bf0c7bfc9e2b54473eb14"
+}

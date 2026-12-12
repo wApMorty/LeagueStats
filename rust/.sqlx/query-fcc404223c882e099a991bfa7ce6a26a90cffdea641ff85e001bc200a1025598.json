@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT game_id FROM crawl_histories WHERE puuid = ? AND game_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "game_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_histories",
+            "name": "game_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fcc404223c882e099a991bfa7ce6a26a90cffdea641ff85e001bc200a1025598"
+}

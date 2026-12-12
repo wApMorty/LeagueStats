@@ -1,0 +1,42 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n           (SELECT count(*) FROM crawl_games WHERE read_ms IS NOT NULL) AS \"read!: i64\",\n           (SELECT count(*) FROM crawl_games WHERE read_ms >= ?) AS \"recent!: i64\",\n           (SELECT count(*) FROM crawl_games WHERE raw_zst IS NULL) AS \"pending!: i64\",\n           (SELECT count(*) FROM crawl_players WHERE visited_ms IS NULL) AS \"players!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "read!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "recent!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "pending!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "players!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "5bdc61f3792165cb9d459a6365bef49bf73bc5f6733bee6e23c9d5ad5d396cde"
+}

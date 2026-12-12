@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO crawl_players (puuid, depth, priority, discovered_ms) VALUES (?, ?, ?, ?) ON CONFLICT(puuid) DO UPDATE SET depth = MIN(depth, excluded.depth), visited_ms = CASE WHEN ? AND excluded.priority > priority AND depth > 0 THEN NULL ELSE visited_ms END, priority = CASE WHEN ? THEN MAX(priority, excluded.priority) ELSE priority END",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "b7a9963e08b511b2f4f3fe1d35e90b973f599d15861d2e62d398fc7ac6aa4611"
+}

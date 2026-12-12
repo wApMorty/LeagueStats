@@ -1,0 +1,45 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, probability, strftime('%Y-%m-%d %H:%M:%S', created_ms / 1000, 'unixepoch') AS \"created!: String\" FROM predictions WHERE outcome IS NULL ORDER BY id DESC LIMIT ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "probability",
+        "ordinal": 1,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "probability"
+          }
+        }
+      },
+      {
+        "name": "created!: String",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "25f9819ba8200d6a388d31d6c925a36bc1b4d3a0e7860f9712e6a9c5d965aca3"
+}

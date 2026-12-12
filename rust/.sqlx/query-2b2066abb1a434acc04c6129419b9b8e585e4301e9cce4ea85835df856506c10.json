@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO crawl_players (puuid, depth, priority, discovered_ms, visited_ms) VALUES (?, 0, ?, ?, ?) ON CONFLICT(puuid) DO UPDATE SET depth = 0, visited_ms = excluded.visited_ms",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "2b2066abb1a434acc04c6129419b9b8e585e4301e9cce4ea85835df856506c10"
+}

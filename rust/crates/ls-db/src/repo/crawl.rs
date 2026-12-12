@@ -280,3 +280,308 @@ pub async fn count_read(db: &CrawlDb) -> Result<i64, DbError> {
     .fetch_one(db.pool())
     .await?)
 }
+
+/// La prochaine partie à lire, `(partie, profondeur)` : la plus proche de mes parties, puis la plus
+/// récente.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (lecture).
+pub async fn next_game(db: &CrawlDb) -> Result<Option<(i64, i64)>, DbError> {
+    Ok(sqlx::query!(
+        "SELECT game_id, depth FROM crawl_games WHERE raw_zst IS NULL \
+         ORDER BY depth, created_ms DESC LIMIT 1"
+    )
+    .fetch_optional(db.pool())
+    .await?
+    .map(|r| (r.game_id, r.depth)))
+}
+
+/// Le prochain joueur à visiter, `(puuid, profondeur)`.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (lecture).
+pub async fn next_player(db: &CrawlDb) -> Result<Option<(String, i64)>, DbError> {
+    Ok(sqlx::query!(
+        "SELECT puuid AS \"puuid!: String\", depth FROM crawl_players WHERE visited_ms IS NULL \
+         ORDER BY depth, priority DESC LIMIT 1"
+    )
+    .fetch_optional(db.pool())
+    .await?
+    .map(|r| (r.puuid, r.depth)))
+}
+
+/// L'historique de `puuid` contient-il déjà la partie `game_id` ?
+///
+/// # Errors
+///
+/// Erreur `sqlx` (lecture).
+pub async fn has_history(db: &CrawlDb, puuid: &str, game_id: i64) -> Result<bool, DbError> {
+    Ok(sqlx::query_scalar!(
+        "SELECT game_id FROM crawl_histories WHERE puuid = ? AND game_id = ?",
+        puuid,
+        game_id
+    )
+    .fetch_optional(db.pool())
+    .await?
+    .is_some())
+}
+
+/// Ajoute une partie à lire ; sans effet si elle est connue. Sans commit : l'appelant valide.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion).
+pub async fn discover_game(
+    conn: &mut SqliteConnection,
+    game_id: i64,
+    queue_id: i64,
+    created_ms: i64,
+    depth: i64,
+) -> Result<(), DbError> {
+    let created_ms = to_second(created_ms);
+    sqlx::query!(
+        "INSERT OR IGNORE INTO crawl_games (game_id, queue_id, created_ms, depth) VALUES (?, ?, ?, ?)",
+        game_id,
+        queue_id,
+        created_ms,
+        depth,
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
+/// Marque une partie que le client ne sert pas : brut vide, plus jamais demandée.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion).
+pub async fn mark_unavailable(db: &CrawlDb, game_id: i64) -> Result<(), DbError> {
+    sqlx::query!(
+        "UPDATE crawl_games SET raw_zst = x'' WHERE game_id = ?",
+        game_id
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
+/// Ajoute un joueur à visiter (`_add_player`). Venu d'une de mes parties (`from_my_game`), plus
+/// récente que sa dernière, il est à revisiter, sauf moi-même (profondeur 0). Sans commit :
+/// l'appelant valide.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion).
+pub async fn add_player(
+    conn: &mut SqliteConnection,
+    puuid: &str,
+    depth: i64,
+    priority: i64,
+    from_my_game: bool,
+    now_ms: i64,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO crawl_players (puuid, depth, priority, discovered_ms) VALUES (?, ?, ?, ?) \
+         ON CONFLICT(puuid) DO UPDATE SET \
+         depth = MIN(depth, excluded.depth), \
+         visited_ms = CASE WHEN ? AND excluded.priority > priority AND depth > 0 \
+                      THEN NULL ELSE visited_ms END, \
+         priority = CASE WHEN ? THEN MAX(priority, excluded.priority) ELSE priority END",
+        puuid,
+        depth,
+        priority,
+        now_ms,
+        from_my_game,
+        from_my_game,
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
+/// Marque un joueur visité : son historique vient d'être lu. Joueur inconnu : ajouté à la
+/// profondeur 1. Sans commit : l'appelant valide.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion).
+pub async fn mark_visited(
+    conn: &mut SqliteConnection,
+    puuid: &str,
+    priority: i64,
+    now_ms: i64,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO crawl_players (puuid, depth, priority, discovered_ms, visited_ms) \
+         VALUES (?, 1, ?, ?, ?) \
+         ON CONFLICT(puuid) DO UPDATE SET visited_ms = excluded.visited_ms",
+        puuid,
+        priority,
+        now_ms,
+        now_ms,
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
+/// Marque mon propre compte : profondeur 0, jamais visité par la collecte. Sans commit : l'appelant
+/// valide.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion).
+pub async fn mark_self(
+    conn: &mut SqliteConnection,
+    puuid: &str,
+    priority: i64,
+    now_ms: i64,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO crawl_players (puuid, depth, priority, discovered_ms, visited_ms) \
+         VALUES (?, 0, ?, ?, ?) \
+         ON CONFLICT(puuid) DO UPDATE SET depth = 0, visited_ms = excluded.visited_ms",
+        puuid,
+        priority,
+        now_ms,
+        now_ms,
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
+/// Le JSON d'une partie déjà lue ; `None` si elle est inconnue, à lire ou indisponible.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (lecture), zstd ou UTF-8 invalide à la décompression.
+pub async fn stored_raw(db: &CrawlDb, game_id: i64) -> Result<Option<String>, DbError> {
+    sqlx::query_scalar!(
+        "SELECT raw_zst AS \"raw!: Vec<u8>\" FROM crawl_games \
+         WHERE game_id = ? AND raw_zst IS NOT NULL AND length(raw_zst) > 0",
+        game_id
+    )
+    .fetch_optional(db.pool())
+    .await?
+    .map(|raw| decompress(&raw))
+    .transpose()
+}
+
+/// Avancement de la collecte (`Crawler.progress`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CrawlProgress {
+    /// Parties lues.
+    pub read: i64,
+    /// Dont lues depuis l'instant demandé.
+    pub recent: i64,
+    /// Parties à lire.
+    pub pending: i64,
+    /// Joueurs à visiter.
+    pub players: i64,
+}
+
+/// Avancement de la collecte ; `recent` compte les parties lues depuis `since_ms`.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (lecture).
+pub async fn progress(db: &CrawlDb, since_ms: i64) -> Result<CrawlProgress, DbError> {
+    Ok(sqlx::query_as!(
+        CrawlProgress,
+        r#"SELECT
+           (SELECT count(*) FROM crawl_games WHERE read_ms IS NOT NULL) AS "read!: i64",
+           (SELECT count(*) FROM crawl_games WHERE read_ms >= ?) AS "recent!: i64",
+           (SELECT count(*) FROM crawl_games WHERE raw_zst IS NULL) AS "pending!: i64",
+           (SELECT count(*) FROM crawl_players WHERE visited_ms IS NULL) AS "players!: i64""#,
+        since_ms
+    )
+    .fetch_one(db.pool())
+    .await?)
+}
+
+/// Parties par version de jeu, parmi celles créées depuis `oldest_ms`.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (lecture).
+pub async fn version_counts(db: &CrawlDb, oldest_ms: i64) -> Result<Vec<(String, i64)>, DbError> {
+    Ok(sqlx::query!(
+        r#"SELECT game_version AS "version!: String", count(*) AS "n!: i64" FROM crawl_games
+           WHERE game_version IS NOT NULL AND created_ms >= ?
+           GROUP BY game_version ORDER BY game_version"#,
+        oldest_ms
+    )
+    .fetch_all(db.pool())
+    .await?
+    .into_iter()
+    .map(|r| (r.version, r.n))
+    .collect())
+}
+
+/// Ce que [`purge`] supprime.
+#[derive(Debug, Clone, Copy)]
+pub struct Purge<'a> {
+    /// Parties créées avant cet instant (ms).
+    pub oldest_ms: i64,
+    /// Versions de jeu des patchs abandonnés.
+    pub versions: &'a [String],
+    /// Parties gardées au plus, les plus récentes.
+    pub max_games: i64,
+    /// Plancher de la purge précédente (ms) : rien de plus vieux n'est à relire.
+    pub floor_ms: i64,
+}
+
+/// Supprime les parties trop vieilles, celles des patchs abandonnés, puis au-delà du plafond
+/// (`Crawler._purge`), en une transaction. Rend le plancher : la création de la plus vieille partie
+/// gardée quand un patch ou le plafond a joué, sinon `floor_ms` ; les parties à lire plus vieilles
+/// sont alors oubliées.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion) : rien n'est supprimé.
+pub async fn purge(db: &CrawlDb, what: Purge<'_>) -> Result<i64, DbError> {
+    let mut tx = db.begin().await?;
+    sqlx::query!(
+        "DELETE FROM crawl_games WHERE created_ms < ?",
+        what.oldest_ms
+    )
+    .execute(&mut *tx)
+    .await?;
+    let mut trimmed = 0;
+    for version in what.versions {
+        trimmed += sqlx::query!("DELETE FROM crawl_games WHERE game_version = ?", version)
+            .execute(&mut *tx)
+            .await?
+            .rows_affected();
+    }
+    trimmed += sqlx::query!(
+        "DELETE FROM crawl_games WHERE game_id IN (SELECT game_id FROM crawl_games \
+         WHERE raw_zst IS NOT NULL ORDER BY created_ms DESC LIMIT -1 OFFSET ?)",
+        what.max_games
+    )
+    .execute(&mut *tx)
+    .await?
+    .rows_affected();
+    let mut floor_ms = what.floor_ms;
+    if trimmed > 0 {
+        let first = sqlx::query_scalar!(
+            "SELECT created_ms FROM crawl_games \
+             WHERE raw_zst IS NOT NULL AND length(raw_zst) > 0 ORDER BY created_ms LIMIT 1"
+        )
+        .fetch_optional(&mut *tx)
+        .await?;
+        floor_ms = floor_ms.max(first.unwrap_or(floor_ms));
+        sqlx::query!(
+            "DELETE FROM crawl_games WHERE raw_zst IS NULL AND created_ms < ?",
+            floor_ms
+        )
+        .execute(&mut *tx)
+        .await?;
+    }
+    tx.commit().await?;
+    Ok(floor_ms)
+}

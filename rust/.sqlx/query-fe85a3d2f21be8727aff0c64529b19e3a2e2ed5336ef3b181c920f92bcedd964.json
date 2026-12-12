@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM crawl_games WHERE raw_zst IS NULL AND created_ms < ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "fe85a3d2f21be8727aff0c64529b19e3a2e2ed5336ef3b181c920f92bcedd964"
+}

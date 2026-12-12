@@ -3,6 +3,8 @@
 //!
 //! `list_games` ne lit jamais les bruts ; les lire passe par [`Db::raw_game`](crate::Db::raw_game).
 
+use std::collections::BTreeSet;
+
 use ls_domain::config::RAW_ZSTD_LEVEL;
 use sqlx::SqliteConnection;
 
@@ -293,6 +295,86 @@ pub async fn list_game_impacts(db: &Db) -> Result<Vec<GameImpactRow>, DbError> {
         GameImpactRow,
         "SELECT game_id, participant_id, event_ms, event_type, delta_p, model_version \
          FROM game_impacts ORDER BY game_id, event_ms, participant_id"
+    )
+    .fetch_all(db.pool())
+    .await?)
+}
+
+/// Compte local du joueur `puuid`, créé au besoin.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, écriture).
+pub async fn upsert_account(db: &Db, puuid: &str) -> Result<i64, DbError> {
+    if let Some(row) = sqlx::query!("SELECT id FROM accounts WHERE puuid = ?", puuid)
+        .fetch_optional(db.pool())
+        .await?
+    {
+        return Ok(row.id);
+    }
+    // Deux tâches peuvent créer le même compte : le conflit garde la ligne et rend son identifiant.
+    let row = sqlx::query!(
+        "INSERT INTO accounts (puuid) VALUES (?) \
+         ON CONFLICT(puuid) DO UPDATE SET puuid = excluded.puuid RETURNING id",
+        puuid
+    )
+    .fetch_one(db.pool())
+    .await?;
+    Ok(row.id)
+}
+
+/// Identifiants des parties déjà capturées (`get_captured_game_ids`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn captured_ids(db: &Db) -> Result<BTreeSet<i64>, DbError> {
+    Ok(sqlx::query_scalar!("SELECT id FROM games")
+        .fetch_all(db.pool())
+        .await?
+        .into_iter()
+        .collect())
+}
+
+/// Écrit une partie capturée ; `false` si elle l'était déjà (`insert_game_record`,
+/// `INSERT OR IGNORE`).
+///
+/// # Errors
+///
+/// Erreur de compression, ou erreur `sqlx` (compte inconnu, connexion).
+pub async fn insert_game_if_absent(db: &Db, row: &GameRow, raw: &RawGame) -> Result<bool, DbError> {
+    let mut tx = db.begin().await?;
+    let known = sqlx::query_scalar!("SELECT id FROM games WHERE id = ?", row.id)
+        .fetch_optional(&mut *tx)
+        .await?
+        .is_some();
+    if known {
+        return Ok(false);
+    }
+    insert_games(&mut tx, &[(row.clone(), raw.clone())]).await?;
+    tx.commit().await?;
+    Ok(true)
+}
+
+/// Une partie récente : son identifiant et le participant du joueur.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RecentGame {
+    /// Identifiant de partie Riot.
+    pub id: i64,
+    /// Participant du joueur dans la partie, si connu.
+    pub participant_id: Option<i64>,
+}
+
+/// Les `limit` dernières parties capturées, la plus récente d'abord (`get_recent_games`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn recent_games(db: &Db, limit: i64) -> Result<Vec<RecentGame>, DbError> {
+    Ok(sqlx::query_as!(
+        RecentGame,
+        "SELECT id, participant_id FROM games ORDER BY created_ms DESC, id DESC LIMIT ?",
+        limit
     )
     .fetch_all(db.pool())
     .await?)

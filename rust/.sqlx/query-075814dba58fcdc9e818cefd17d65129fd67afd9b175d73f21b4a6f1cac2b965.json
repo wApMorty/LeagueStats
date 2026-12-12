@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE OR IGNORE predictions SET outcome = ?, game_id = ? WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "075814dba58fcdc9e818cefd17d65129fd67afd9b175d73f21b4a6f1cac2b965"
+}

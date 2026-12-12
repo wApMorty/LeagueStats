@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT OR IGNORE INTO crawl_games (game_id, queue_id, created_ms, depth) VALUES (?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": []
+  },
+  "hash": "5278360e1d201a47fe229b68ddb02d37e413b6a9f22d02d8e8e45a2828db9ab7"
+}

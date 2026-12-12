@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE crawl_games SET raw_zst = x'' WHERE game_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "ba56000f52874413188d7a2209db441dc33d196dc49a87a0677e2b8c8fb624ce"
+}

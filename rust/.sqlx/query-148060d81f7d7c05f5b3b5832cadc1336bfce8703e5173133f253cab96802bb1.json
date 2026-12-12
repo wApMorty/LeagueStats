@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT puuid AS \"puuid!: String\", depth FROM crawl_players WHERE visited_ms IS NULL ORDER BY depth, priority DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "puuid!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "crawl_players",
+            "name": "puuid"
+          }
+        }
+      },
+      {
+        "name": "depth",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_players",
+            "name": "depth"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "148060d81f7d7c05f5b3b5832cadc1336bfce8703e5173133f253cab96802bb1"
+}

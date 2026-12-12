@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT created_ms FROM crawl_games WHERE raw_zst IS NOT NULL AND length(raw_zst) > 0 ORDER BY created_ms LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "created_ms",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "created_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fa7f8e6521569904018439ef443a084c91d243ffec8e8f369394b242a824c576"
+}

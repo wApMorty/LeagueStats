@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT probability, outcome AS \"outcome!: bool\" FROM predictions WHERE outcome IS NOT NULL AND model_version = ? AND (? IS NULL OR account_id = ?) ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "probability",
+        "ordinal": 0,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "probability"
+          }
+        }
+      },
+      {
+        "name": "outcome!: bool",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "outcome"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "c9d94f872e40863796cb02d27b860ff96e191f22244ef9a080aa077643d2a9be"
+}

@@ -55,3 +55,19 @@ pub async fn list_artifacts(db: &Db) -> Result<Vec<ArtifactRow>, DbError> {
     .fetch_all(db.pool())
     .await?)
 }
+
+/// Le dernier artefact `name` écrit, s'il y en a un.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn latest_artifact(db: &Db, name: &str) -> Result<Option<ArtifactRow>, DbError> {
+    Ok(sqlx::query_as!(
+        ArtifactRow,
+        "SELECT name, version, content, created_ms FROM model_artifacts WHERE name = ? \
+         ORDER BY created_ms DESC, version DESC LIMIT 1",
+        name
+    )
+    .fetch_optional(db.pool())
+    .await?)
+}

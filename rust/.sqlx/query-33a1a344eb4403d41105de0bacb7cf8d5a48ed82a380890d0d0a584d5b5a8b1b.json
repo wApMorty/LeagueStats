@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO predictions (account_id, created_ms, strategy, model_version, probability, recommended_champion_id, picked_champion_id, adherence_gap_pts) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "33a1a344eb4403d41105de0bacb7cf8d5a48ed82a380890d0d0a584d5b5a8b1b"
+}

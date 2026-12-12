@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM crawl_games WHERE game_id IN (SELECT game_id FROM crawl_games WHERE raw_zst IS NOT NULL ORDER BY created_ms DESC LIMIT -1 OFFSET ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "f1b47b2bf9981b695525a73ef33e264ef460803cbd09d5913c992fc6dbb79352"
+}

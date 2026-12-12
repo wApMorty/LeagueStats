@@ -1,0 +1,33 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT game_version AS \"version!: String\", count(*) AS \"n!: i64\" FROM crawl_games\n           WHERE game_version IS NOT NULL AND created_ms >= ?\n           GROUP BY game_version ORDER BY game_version",
+  "describe": {
+    "columns": [
+      {
+        "name": "version!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "crawl_games",
+            "name": "game_version"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      false
+    ]
+  },
+  "hash": "ad4e3150fa425ceadcdac6afc43731ecd573847292723a8e07f3d9cac2b5b81e"
+}
