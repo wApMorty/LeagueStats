@@ -22,11 +22,19 @@ use ls_db::repo::pools::{
 };
 use ls_db::repo::predictions::{list_prediction_picks, list_predictions};
 use ls_db::repo::reference::list_champions;
-use ls_db::repo::settings::{SettingsRow, insert_settings};
+use ls_db::repo::settings::{SettingsRow, insert_settings, set_active_strategy};
+use ls_domain::config::lcu::CHAMP_SELECT_EXIT_TICKS;
+use ls_domain::{ChampionId, Role};
 use ls_draft::final_analysis::FinalAnalysis;
+use ls_draft::loadout::build::Build;
 use ls_draft::reality::RosterEntry;
+use ls_draft::roles::RoleSource;
+use ls_draft::snapshot::DraftSnapshot;
 use ls_lcu::{Method, Reply};
-use ls_live::{Clock, Event, InGame, LiveState, Monitor, PostGameEvent, Shared, resolve_pending};
+use ls_live::{
+    Clock, Command, Event, InGame, LiveState, Monitor, PostGameEvent, Shared, resolve_pending,
+    write_page,
+};
 use serde_json::{Value, json};
 use tokio::sync::broadcast;
 
@@ -634,4 +642,163 @@ async fn postes_corriges_en_partie_puis_revenus() {
     assert_eq!(back.reality.take().unwrap()["state"], "ok");
     assert_eq!(back, original);
     assert!(bench.lcu.take_writes().is_empty(), "rien d'écrit en partie");
+}
+
+/// L'instantané publié par ce tour, s'il y en a un.
+fn shown(events: &[Event]) -> Option<DraftSnapshot> {
+    let mut drafts = events.iter().filter_map(|e| match e {
+        Event::Draft(Some(snapshot)) => Some((**snapshot).clone()),
+        _ => None,
+    });
+    drafts.next_back()
+}
+
+/// Poste et origine du poste d'un champion à l'écran.
+fn lane_of(snapshot: &DraftSnapshot, champion: i64) -> (Option<Role>, Option<RoleSource>) {
+    let mut players = snapshot.allies.iter().chain(&snapshot.enemies);
+    let player = players.find(|p| i64::from(p.champion_id) == champion);
+    let player = player.unwrap();
+    (player.role, player.role_source)
+}
+
+fn id(champion: i64) -> ChampionId {
+    ChampionId(u32::try_from(champion).unwrap())
+}
+
+#[tokio::test]
+async fn poste_corrige_par_l_interface_applique_et_garde_jusqu_a_la_draft_suivante() {
+    let mut bench = Bench::new().await;
+    let session = Session::new("BAN_PICK").picked([5, 7]);
+    let before = shown(&bench.tick(&session).await).unwrap();
+    assert_eq!(
+        lane_of(&before, NASUS),
+        (Some(Role::Top), Some(RoleSource::Inferred))
+    );
+
+    let correction = Command::Role {
+        champion: id(NASUS),
+        lane: Role::Middle,
+    };
+    bench.shared.command(correction);
+    let after = shown(&bench.tick(&session).await).expect("republié sans changement de draft");
+    assert_eq!(
+        lane_of(&after, NASUS),
+        (Some(Role::Middle), Some(RoleSource::User))
+    );
+    assert_ne!(before.recommendations, after.recommendations, "reclassé");
+    assert!(shown(&bench.tick(&session).await).is_none(), "une fois");
+
+    // Un pick plus tard, la correction tient toujours.
+    let later = shown(&bench.tick(&session.clone().picked([8])).await).unwrap();
+    assert_eq!(lane_of(&later, NASUS).1, Some(RoleSource::User));
+
+    // Un champion absent de la draft : ni effet, ni erreur.
+    bench.shared.command(Command::Role {
+        champion: id(OLAF),
+        lane: Role::Top,
+    });
+    let events = bench.tick(&session.clone().picked([8])).await;
+    assert!(events.is_empty(), "{events:?}");
+
+    // Esquive : la correction, et un ordre déposé entre les deux drafts, sont oubliés.
+    bench.lcu.phase("Lobby");
+    bench.monitor.tick().await;
+    bench.shared.command(correction);
+    bench.lcu.phase("ChampSelect");
+    let next = shown(&bench.tick(&session).await).unwrap();
+    assert_eq!(lane_of(&next, NASUS).1, Some(RoleSource::Inferred));
+}
+
+#[tokio::test]
+async fn page_choisie_a_la_main_jamais_ecrasee_puis_rendue_a_l_import() {
+    let mut bench = Bench::new().await.with_loadout_endpoints();
+    let locked = Session::new("BAN_PICK").picked([0]);
+    bench.tick(&Session::new("BAN_PICK")).await;
+    bench.shared.command(Command::ManualLoadout(true));
+    bench.lcu.take_writes();
+    bench.tick(&locked).await;
+    bench.tick(&locked.clone().picked([5])).await;
+    let runes = |writes: &[_]| bodies(writes, Method::Post, RUNES).len();
+    assert_eq!(runes(&bench.lcu.take_writes()), 0);
+
+    bench.shared.command(Command::ManualLoadout(false));
+    bench.tick(&locked).await;
+    assert_eq!(runes(&bench.lcu.take_writes()), 1, "l'import la refait");
+
+    // L'envoi manuel : la page et les sorts seulement, celles du joueur intactes.
+    let build = Build {
+        primary_style: 8200,
+        sub_style: 8400,
+        perks: vec![8229, 8226, 8210, 8237, 8444, 8451],
+        shards: vec![5005, 5001, 5001],
+        item_blocks: Vec::new(),
+        spells: [12, 4],
+        games: 0,
+        path_games: 0,
+        skills: None,
+        boots: Vec::new(),
+        item_sets: Vec::new(),
+    };
+    let failures = write_page(&*bench.lcu, &build, "Malphite top").await;
+    let writes = bench.lcu.take_writes();
+    assert_eq!(
+        bodies(&writes, Method::Post, RUNES)[0]["name"],
+        "LS Malphite top"
+    );
+    assert!(bodies(&writes, Method::Put, SETS).is_empty());
+    assert_eq!(
+        failures,
+        [],
+        "Flash reste sur sa touche : déjà les sorts du joueur"
+    );
+}
+
+#[tokio::test]
+async fn strategie_changee_en_pleine_draft_reclasse_tout_de_suite() {
+    let mut bench = Bench::new().await;
+    let session = Session::new("BAN_PICK").picked([5]);
+    let before = shown(&bench.tick(&session).await).unwrap();
+    assert_eq!(before.strategy.as_deref(), Some("Arbre"));
+
+    set_active_strategy(&bench.shared.db, "Simple")
+        .await
+        .unwrap();
+    assert!(bench.tick(&session).await.is_empty(), "lue sur ordre");
+    bench.shared.command(Command::Reload);
+    let after = shown(&bench.tick(&session).await).unwrap();
+    assert_eq!(after.strategy.as_deref(), Some("Simple"));
+
+    // Le dernier état reste lisible par un écran ouvert après coup.
+    let latest = bench.shared.latest();
+    assert_eq!(latest.draft.as_deref(), Some(&after));
+    bench.finished().await;
+    assert!(bench.shared.latest().analysis.is_some());
+    bench.lcu.phase("Lobby");
+    for _ in 0..CHAMP_SELECT_EXIT_TICKS {
+        bench.monitor.tick().await;
+    }
+    let latest = bench.shared.latest();
+    assert!(latest.draft.is_none() && latest.analysis.is_none());
+}
+
+/// Les sondes des écrans relisent ces charges depuis le JSON du Python.
+#[tokio::test]
+async fn l_instantane_et_l_analyse_font_l_aller_retour_json() {
+    let mut bench = Bench::new().await.with_loadout_endpoints();
+    let session = Session::new("BAN_PICK").picked([0, 5, 6]);
+    let snapshot = shown(&bench.tick(&session).await).unwrap();
+    let json = serde_json::to_string(&snapshot).unwrap();
+    assert_eq!(
+        serde_json::from_str::<DraftSnapshot>(&json).unwrap(),
+        snapshot
+    );
+    let analysis = bench.finished().await;
+    let json = serde_json::to_string(&analysis).unwrap();
+    assert_eq!(
+        serde_json::from_str::<FinalAnalysis>(&json).unwrap(),
+        analysis
+    );
+    let game = playing(12.5, None);
+    let json = serde_json::to_string(&game).unwrap();
+    assert_eq!(serde_json::from_str::<InGame>(&json).unwrap(), game);
 }

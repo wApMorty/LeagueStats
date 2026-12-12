@@ -21,6 +21,8 @@ _NUM = r"\d+(?:\.\d+)?"
 _TOUR_RE = re.compile(rf"tour (?P<total>{_NUM}) s phase=(?P<phase>\S*)(?: \| (?P<steps>.*))?$")
 EMPTY_PHASE = "(vide)"
 _DRAFT_RE = re.compile(rf"draft vue (?P<wait>{_NUM}) s après l'entrée en champ select")
+# Écrite par l'application Rust seulement (SPEC-67, critère 7).
+_SHOWN_RE = re.compile(rf"draft affichée (?P<wait>{_NUM}) s après l'entrée en champ select")
 _STEP_RE = re.compile(rf"^(?P<name>\S+) (?P<dur>{_NUM})$")
 
 
@@ -30,6 +32,7 @@ def parse(lines: Iterable[str]) -> Dict[str, Any]:
     Accepte les deux formes de ligne (tour lent, draft vue), avec ou sans horodatage en tête ;
     toute autre ligne est ignorée."""
     draft_waits: List[float] = []
+    shown_waits: List[float] = []
     slow_by_phase: Counter = Counter()
     steps: Dict[str, List[float]] = {}
     for raw in lines:
@@ -37,6 +40,10 @@ def parse(lines: Iterable[str]) -> Dict[str, Any]:
         draft = _DRAFT_RE.search(line)
         if draft:
             draft_waits.append(float(draft.group("wait")))
+            continue
+        shown = _SHOWN_RE.search(line)
+        if shown:
+            shown_waits.append(float(shown.group("wait")))
             continue
         tour = _TOUR_RE.search(line)
         if not tour:
@@ -46,7 +53,12 @@ def parse(lines: Iterable[str]) -> Dict[str, Any]:
             step = _STEP_RE.match(part.strip())
             if step:
                 steps.setdefault(step.group("name"), []).append(float(step.group("dur")))
-    return {"draft_waits": draft_waits, "slow_by_phase": slow_by_phase, "steps": steps}
+    return {
+        "draft_waits": draft_waits,
+        "shown_waits": shown_waits,
+        "slow_by_phase": slow_by_phase,
+        "steps": steps,
+    }
 
 
 def _p90(values: List[float]) -> float:
@@ -66,6 +78,21 @@ def _table(headers: List[str], rows: List[List[str]]) -> List[str]:
     return out
 
 
+def _waits_table(title: str, waits: List[float]) -> List[str]:
+    """Nombre, médiane, p90 et max d'une série de délais."""
+    return _table(
+        [title, "Médiane (s)", "p90 (s)", "Max (s)"],
+        [
+            [
+                str(len(waits)),
+                f"{statistics.median(waits):.2f}",
+                f"{_p90(waits):.2f}",
+                f"{max(waits):.2f}",
+            ]
+        ],
+    )
+
+
 def render(data: Dict[str, Any], log_files: Optional[List[str]] = None) -> str:
     """Tableau Markdown des mesures extraites par `parse`."""
     waits: List[float] = data["draft_waits"]
@@ -75,19 +102,11 @@ def render(data: Dict[str, Any], log_files: Optional[List[str]] = None) -> str:
     if log_files is not None:
         out += [f"Fichiers lus : {', '.join(log_files)}", ""]
     if waits:
-        out += _table(
-            ["Drafts", "Médiane (s)", "p90 (s)", "Max (s)"],
-            [
-                [
-                    str(len(waits)),
-                    f"{statistics.median(waits):.2f}",
-                    f"{_p90(waits):.2f}",
-                    f"{max(waits):.2f}",
-                ]
-            ],
-        )
+        out += _waits_table("Drafts", waits)
     else:
         out.append("Aucune ligne « draft vue ».")
+    if data["shown_waits"]:
+        out += ["", *_waits_table("Drafts affichées", data["shown_waits"])]
     out.append("")
     out += _table(
         ["Phase", "Tours lents"],

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO settings (id, active_strategy) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET active_strategy = excluded.active_strategy",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "fe955a7fb7865c498a3f57a60913d57cfaadf88da9ad8a012276ef2e917b1f7f"
+}

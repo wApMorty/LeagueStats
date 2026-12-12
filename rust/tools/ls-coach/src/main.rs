@@ -47,7 +47,7 @@ fn percent(p: f64) -> String {
 
 /// Les premiers conseils de la draft ; vide tant qu'il n'y en a pas.
 fn draft_line(snapshot: &DraftSnapshot) -> Option<String> {
-    let names: Vec<String> = if snapshot.kind == Some("ban") {
+    let names: Vec<String> = if snapshot.kind.as_deref() == Some("ban") {
         let bans = snapshot.ban_advice.iter().take(SHOWN);
         bans.map(|b| format!("{} (+{:.1} pts)", b.champion, b.gain))
             .collect()
@@ -57,7 +57,7 @@ fn draft_line(snapshot: &DraftSnapshot) -> Option<String> {
             .map(|r| format!("{} {}", r.champion, percent(r.win_probability)))
             .collect()
     };
-    let what = if snapshot.kind == Some("ban") {
+    let what = if snapshot.kind.as_deref() == Some("ban") {
         "Bans"
     } else {
         "Picks"

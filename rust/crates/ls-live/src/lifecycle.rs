@@ -102,6 +102,7 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         }
         self.episode = episode;
         self.reset_for_next_game();
+        self.shared.take_commands();
         let since = self.tracker.current().since_ms;
         self.timer.draft_seen(self.shared.clock.elapsed_s(since));
     }

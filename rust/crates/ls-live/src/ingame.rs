@@ -2,6 +2,7 @@
 //! même suiveur que l'overlay de SPEC-20, série, objectifs et relevé des dix champions. Lecture seule.
 //! Best-effort : aucune erreur ne sort de la tâche, une lecture impossible s'annonce une fois.
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::Arc;
 use std::time::Duration;
@@ -18,7 +19,7 @@ use ls_model::game_eval::GameEvaluator;
 use ls_model::winprob::draft::{RAW_CHAMPION_PREFIX, live_draft};
 use ls_model::winprob::live::{LiveData, LivePlayer, player_names, state_from_live};
 use ls_model::winprob::model::WinModel;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use crate::event::Event;
@@ -47,7 +48,7 @@ const STRUCTURE_OWNER: [(&str, &str); 4] = [
 ];
 
 /// Où en est la partie.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum LiveState {
     /// Hors partie.
@@ -59,7 +60,7 @@ pub enum LiveState {
 }
 
 /// État de la partie en cours (sujet `ingame` du Python).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct InGame {
     /// Où en est la partie.
     pub state: LiveState,
@@ -96,12 +97,12 @@ impl InGame {
 }
 
 /// Un objectif pris.
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Objective {
     /// Temps de jeu, en secondes.
     pub t: f64,
     /// `dragon`, `herald`, `baron`, `turret` ou `inhibitor`.
-    pub kind: &'static str,
+    pub kind: Cow<'static, str>,
     /// `ORDER` ou `CHAOS`, si l'équipe est connue.
     pub team: Option<String>,
 }
@@ -228,7 +229,7 @@ fn objectives_of(live: &LiveData) -> Vec<Objective> {
         }
         found.push(Objective {
             t: event.event_time,
-            kind,
+            kind: (*kind).into(),
             team,
         });
     }

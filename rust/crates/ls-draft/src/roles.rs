@@ -9,13 +9,13 @@ use std::collections::{BTreeMap, BTreeSet};
 use ls_domain::config::analysis::EPSILON;
 use ls_domain::{ChampionId, Role};
 use ls_model::stats::py_sum;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// Part de chaque poste (en %) par champion (`lane_distributions`).
 pub type LaneDistributions = BTreeMap<ChampionId, BTreeMap<Role, f64>>;
 
 /// Origine du poste d'un champion.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum RoleSource {
     /// Poste assigné par la file (`assignedPosition`).

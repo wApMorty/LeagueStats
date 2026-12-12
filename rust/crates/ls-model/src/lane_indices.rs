@@ -5,6 +5,7 @@
 //! rétréci (somme / (n + K)). Son gain de MSE hors échantillon dit si l'indice vaut d'être affiché.
 //! Calcul hors Live Coach, après chaque scrape.
 
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 use ls_db::repo::crawl::read_games;
@@ -299,12 +300,12 @@ pub async fn compute(crawl: &CrawlDb) -> Result<LaneIndices, ModelError> {
 }
 
 /// Un indice à afficher pour un champion contre son adversaire.
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Expected {
     /// Clé de l'indice.
-    pub metric: &'static str,
+    pub metric: Cow<'static, str>,
     /// Libellé affiché.
-    pub label: &'static str,
+    pub label: Cow<'static, str>,
     /// Effet(moi) − effet(lui).
     pub value: f64,
     /// Parties du champion.
@@ -333,8 +334,8 @@ pub fn expected(indices: &LaneIndices, role: Role, champion: i64, opponent: i64)
         .filter_map(|m| {
             let (me, them) = (mine.get(m.key())?, theirs.get(m.key())?);
             Some(Expected {
-                metric: m.key(),
-                label: m.label(),
+                metric: m.key().into(),
+                label: m.label().into(),
                 value: me.0 - them.0,
                 n_me: me.1,
                 n_them: them.1,
@@ -396,7 +397,7 @@ mod tests {
             gains.iter().map(|&(k, v)| (k.to_owned(), v)).collect(),
         );
         let out = expected(&indices, Role::Top, 10, 20);
-        let keys: Vec<_> = out.iter().map(|e| e.metric).collect();
+        let keys: Vec<&str> = out.iter().map(|e| &*e.metric).collect();
         assert_eq!(keys, ["cs_5", "xp_3"]);
         assert!((out[0].value - 60.0 / 31.0).abs() < 1e-12);
         assert_eq!((out[0].n_me, out[0].n_them), (1, 1));

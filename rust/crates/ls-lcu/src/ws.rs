@@ -129,8 +129,8 @@ pub fn events(config: WsConfig) -> impl Stream<Item = LcuEvent> {
 }
 
 /// Flux d'octets de la connexion, avec ou sans TLS.
-trait Io: AsyncRead + AsyncWrite + Unpin + Send {}
-impl<T: AsyncRead + AsyncWrite + Unpin + Send> Io for T {}
+trait Io: AsyncRead + AsyncWrite + Unpin + Send + Sync {}
+impl<T: AsyncRead + AsyncWrite + Unpin + Send + Sync> Io for T {}
 
 type Socket = WebSocketStream<Box<dyn Io>>;
 

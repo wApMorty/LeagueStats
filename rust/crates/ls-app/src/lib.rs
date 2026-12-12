@@ -2,6 +2,7 @@
 //! (`ls-live`). Les écrans sont ceux de `ls-ui`, embarqués depuis son `dist/`.
 
 mod assets;
+mod bridge;
 mod commands;
 mod log;
 mod state;
@@ -10,7 +11,7 @@ mod window;
 use std::sync::Arc;
 
 use anyhow::Context as _;
-use tauri::{Manager as _, RunEvent};
+use tauri::{Emitter as _, Manager as _, RunEvent};
 
 pub use state::{AppState, Cli};
 
@@ -27,6 +28,9 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         .register_asynchronous_uri_scheme_protocol("ddragon", serve_image)
         .invoke_handler(tauri::generate_handler![
             commands::client_status,
+            commands::live::set_role,
+            commands::live::set_strategy,
+            commands::live::rendered,
             commands::prefs::get_motion,
             commands::prefs::set_motion,
             commands::window::minimize,
@@ -37,6 +41,7 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         ])
         .setup(|app| {
             window::open_main(app)?;
+            start_bridge(app.handle());
             app.state::<AppState>().start_live_coach();
             Ok(())
         })
@@ -48,6 +53,22 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         }
     });
     Ok(())
+}
+
+/// Relaie la boucle et le client `LoL` vers les écrans ; à lancer avant la boucle.
+fn start_bridge(app: &tauri::AppHandle) {
+    let emitter = || {
+        let app = app.clone();
+        move |topic: &'static str, payload: serde_json::Value| {
+            if let Err(error) = app.emit(topic, payload) {
+                tracing::warn!("[ALERTE] Événement « {topic} » non émis : {error}");
+            }
+        }
+    };
+    let shared = Arc::clone(&app.state::<AppState>().shared);
+    let events = shared.events();
+    tauri::async_runtime::spawn(bridge::relay(shared, events, emitter()));
+    tauri::async_runtime::spawn(bridge::relay_lcu(emitter()));
 }
 
 /// Protocole `ddragon:` : `/<sorte>/<nom>`, rien d'autre. Le chemin est validé par

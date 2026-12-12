@@ -85,3 +85,17 @@ def test_main_lit_le_dossier_donne(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["baseline.py", "--logs", str(tmp_path)])
     assert baseline.main() == 0
     assert "draft_monitor_ticks.log" in capsys.readouterr().out
+
+
+def test_draft_affichee_comptee_a_part_de_draft_vue():
+    """SPEC-67 : l'application Rust écrit les deux lignes, le seuil porte sur l'affichage."""
+    shown = [
+        "2026-12-20 10:01:00 draft affichée 0.4 s après l'entrée en champ select",
+        "2026-12-20 10:02:00 draft affichée 0.8 s après l'entrée en champ select",
+    ]
+    data = baseline.parse([*LINES, *shown])
+
+    assert data["draft_waits"] == [0.3, 1.2, 2.0]
+    assert data["shown_waits"] == [0.4, 0.8]
+    assert "| Drafts affichées |" in baseline.render(data)
+    assert "affichées" not in baseline.render(baseline.parse(LINES))

@@ -31,6 +31,7 @@ use ls_scrape::source::Source;
 use serde_json::Value;
 
 use crate::account::{connected_account, played_account};
+use crate::command::Command;
 use crate::event::Event;
 use crate::loadout::Loadout;
 use crate::monitor::Monitor;
@@ -56,6 +57,8 @@ pub(crate) struct Draft {
     ranking: Vec<(ChampionId, f64)>,
     /// Dernier classement publié, et ce que l'écran montrait alors.
     shown: Option<(Recommendation, DraftState, Option<Value>)>,
+    /// Postes corrigés à la main (`forced_roles`).
+    forced_roles: BTreeMap<ChampionId, Role>,
     /// Build écrite dans le client.
     pub(crate) loadout: Loadout,
     /// Vérification des postes en partie.
@@ -132,10 +135,17 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         let Some(setup) = self.setup(session).await else {
             return;
         };
+        let (setup, ordered) = self.apply_commands(session, setup).await;
         let distributions = setup.ctx.distributions();
-        let state = parse_session(session, &mut BTreeMap::new(), distributions).state;
+        let state = parse_session(session, &mut self.draft.forced_roles, distributions).state;
+        // Une correction ne compte que si son champion est dans la draft : sinon l'analyse l'a retirée.
+        let ordered = ordered.iter().any(|order| match order {
+            Command::Role { champion, .. } => self.draft.forced_roles.contains_key(champion),
+            Command::Reload => true,
+            Command::ManualLoadout(_) => false,
+        });
         let changed = phases::has_draft_changed(&state, &self.draft.last);
-        if changed && !self.draft.complete {
+        if (changed || ordered) && !self.draft.complete {
             self.on_draft_change(&setup, &state).await;
         }
         self.hover_ban(&setup, &state, changed).await;
@@ -147,16 +157,51 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         }
     }
 
+    /// Applique les ordres de l'interface avant la lecture de la session (`CommandListener.apply_pending`).
+    /// Rend le contexte à utiliser et les ordres reçus ; un contexte illisible garde celui d'avant.
+    async fn apply_commands(
+        &mut self,
+        session: &Value,
+        mut setup: Arc<Setup>,
+    ) -> (Arc<Setup>, Vec<Command>) {
+        let commands = self.shared.take_commands();
+        for command in &commands {
+            match *command {
+                Command::Role { champion, lane } => {
+                    self.draft.forced_roles.insert(champion, lane);
+                }
+                Command::ManualLoadout(manual) => self.draft.loadout.set_manual(manual),
+                Command::Reload => match self.load_setup(session).await {
+                    Ok(loaded) => {
+                        setup = Arc::new(loaded);
+                        self.draft.setup = Some(Arc::clone(&setup));
+                        let strategy = &setup.ctx.strategy().name;
+                        tracing::info!("[OK] Réglages de draft relus, stratégie {strategy}");
+                    }
+                    Err(error) => self
+                        .shared
+                        .alert(format!("Réglages de draft non relus ({error})")),
+                },
+            }
+        }
+        (setup, commands)
+    }
+
+    /// Lit le contexte de la draft : compte connecté et poste de la session.
+    async fn load_setup(&self, session: &Value) -> Result<Setup, DraftError> {
+        let position = session
+            .get("localPlayerCellId")
+            .and_then(Value::as_i64)
+            .and_then(|cell| assigned_positions(session).get(&cell).copied());
+        let account = played_account(&self.shared, &*self.lcu).await;
+        Setup::load(&self.shared, account, position).await
+    }
+
     /// Le contexte de la draft, chargé à son premier tour ; `None` si la base n'est pas lisible (nouvel
     /// essai au tour suivant).
     async fn setup(&mut self, session: &Value) -> Option<Arc<Setup>> {
         if self.draft.setup.is_none() {
-            let position = session
-                .get("localPlayerCellId")
-                .and_then(Value::as_i64)
-                .and_then(|cell| assigned_positions(session).get(&cell).copied());
-            let account = played_account(&self.shared, &*self.lcu).await;
-            match Setup::load(&self.shared, account, position).await {
+            match self.load_setup(session).await {
                 Ok(setup) => self.draft.setup = Some(Arc::new(setup)),
                 Err(error) => self
                     .shared

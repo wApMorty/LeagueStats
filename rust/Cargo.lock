@@ -2976,6 +2976,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
+ "futures",
  "ls-db",
  "ls-domain",
  "ls-lcu",

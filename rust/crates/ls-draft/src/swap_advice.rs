@@ -71,7 +71,7 @@ pub fn role_swaps(
                 display_name(models.matrix, other),
             );
             advice.push(SnapshotSwapAdvice {
-                kind: "position",
+                kind: "position".into(),
                 cell_id: cell,
                 champion: other_name.clone(),
                 gain_pts: gain,

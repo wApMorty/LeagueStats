@@ -12,7 +12,7 @@ use ls_domain::config::client::{ASSETS_DIRNAME, PHASE_LABELS};
 use ls_domain::config::winprob::CRAWL_DB_FILENAME;
 use ls_domain::view::ClientStatus;
 use ls_lcu::LcuClient;
-use ls_live::{Clock, Journal, Monitor, PhaseKind, Shared};
+use ls_live::{Clock, Journal, Monitor, PhaseKind, Shared, draft_displayed};
 use ls_model::shrink::read_shrink_k;
 use ls_scrape::source::HttpSource;
 use tokio::sync::watch;
@@ -44,6 +44,8 @@ pub struct AppState {
     pub journal: Journal,
     /// Cache des images de Data Dragon, servies par le protocole `ddragon`.
     pub(crate) assets: Arc<Assets>,
+    /// Entrée en champ select de la dernière draft dont l'affichage est au journal.
+    displayed: Mutex<Option<i64>>,
     /// Arrêt de la boucle ; vide tant qu'elle n'est pas lancée.
     stop: Mutex<Option<watch::Sender<bool>>>,
 }
@@ -63,7 +65,7 @@ fn kind_name(kind: PhaseKind) -> &'static str {
 }
 
 /// Pastilles de la barre de titre pour une famille de phase.
-fn status_of(kind: PhaseKind) -> ClientStatus {
+pub(crate) fn status_of(kind: PhaseKind) -> ClientStatus {
     let name = kind_name(kind);
     let label = PHASE_LABELS.iter().find(|(known, _)| *known == name);
     ClientStatus {
@@ -133,6 +135,7 @@ impl AppState {
                 path.with_file_name(ASSETS_DIRNAME),
                 DDRAGON_BASE_URL,
             )?),
+            displayed: Mutex::new(None),
             stop: Mutex::new(None),
         })
     }
@@ -141,6 +144,24 @@ impl AppState {
     #[must_use]
     pub fn client_status(&self) -> ClientStatus {
         status_of(self.shared.phase.borrow().kind)
+    }
+
+    /// La draft en cours vient d'être dessinée : une ligne au journal des tours, une fois par draft.
+    pub fn draft_rendered(&self) {
+        let phase = self.shared.phase.borrow().clone();
+        if phase.kind != PhaseKind::Draft {
+            return;
+        }
+        let mut displayed = self
+            .displayed
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        if displayed.replace(phase.since_ms) == Some(phase.since_ms) {
+            return;
+        }
+        let clock = &self.shared.clock;
+        let waited = clock.elapsed_s(phase.since_ms);
+        self.journal.write(clock.now_ms(), &draft_displayed(waited));
     }
 
     /// Lance la boucle du Live Coach, une seule fois.
@@ -191,6 +212,34 @@ mod tests {
         let status = state.client_status();
         assert_eq!((status.kind.as_str(), status.open), ("closed", false));
         assert_eq!(status.label, "Client LoL fermé");
+    }
+
+    #[tokio::test]
+    async fn l_affichage_de_la_draft_est_note_une_fois_par_draft() {
+        let dir = tempfile::tempdir().unwrap();
+        let cli = Cli {
+            db: Some(dir.path().join("db.db")),
+            crawl: None,
+        };
+        let state = AppState::open(cli).await.unwrap();
+        let enter = |kind, since_ms| {
+            state.shared.phase.send_replace(ls_live::PhaseInfo {
+                phase: None,
+                kind,
+                since_ms,
+            });
+        };
+        state.draft_rendered();
+        let now = state.shared.clock.now_ms();
+        enter(PhaseKind::Draft, now - 700);
+        state.draft_rendered();
+        state.draft_rendered();
+        enter(PhaseKind::Draft, now);
+        state.draft_rendered();
+        let log = dir.path().join("logs").join("draft_monitor_ticks.log");
+        let log = std::fs::read_to_string(log).unwrap();
+        assert_eq!(log.lines().count(), 2, "{log}");
+        assert!(log.lines().all(|line| line.contains("draft affichée ")));
     }
 
     #[test]

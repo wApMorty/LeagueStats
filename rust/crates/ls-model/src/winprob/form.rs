@@ -5,6 +5,7 @@
 
 use std::collections::BTreeMap;
 
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::coaching::metrics::participant_roles;
@@ -94,7 +95,7 @@ pub fn ranked_games(history: &Value, queue_ids: &[i64]) -> Vec<RankedGame> {
 }
 
 /// Forme sur une fenêtre de parties (`form`).
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Form {
     /// Parties de la fenêtre.
     pub n: usize,

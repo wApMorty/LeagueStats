@@ -22,6 +22,7 @@ use ls_lcu::{Lcu, Reply};
 use ls_model::winprob::crawl::{history_rows, prepare_game, unpack};
 use ls_model::winprob::form::{Form, RankedGame, form, player_impact};
 use ls_model::winprob::model::WinModel;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tokio::task::{Id, JoinError, JoinSet};
 use tokio::time::timeout;
@@ -43,7 +44,7 @@ pub struct Player {
 }
 
 /// Forme d'un joueur (`_Run.snapshot`).
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PlayerForm {
     /// Son champion.
     pub champion_id: Option<i64>,

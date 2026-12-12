@@ -37,6 +37,8 @@ pub(crate) type Pages = BTreeMap<(ChampionId, Option<Role>, Option<ChampionId>),
 /// Ce que la boucle a écrit dans le client pendant cette draft.
 #[derive(Debug, Default)]
 pub(crate) struct Loadout {
+    /// Page choisie à la main : elle prime sur l'import, en draft comme en partie (SPEC-21).
+    manual: bool,
     /// Dernière cible tentée : une seule tentative par cible.
     last: Option<Target>,
     /// Build écrite.
@@ -143,6 +145,14 @@ impl Loadout {
         Some(state)
     }
 
+    /// La page est choisie à la main, ou rendue à l'import, qui la refait au prochain passage.
+    pub(crate) fn set_manual(&mut self, manual: bool) {
+        if self.manual && !manual {
+            *self = Self::default();
+        }
+        self.manual = manual;
+    }
+
     fn set(&mut self, computed: Computed) {
         self.details = computed.details();
         self.label = computed.label;
@@ -158,6 +168,9 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         session: &Value,
         state: &DraftState,
     ) {
+        if self.draft.loadout.manual {
+            return;
+        }
         let last = self.draft.loadout.last;
         let Some(target) = Target::next(session, state, setup.lane, last.as_ref()) else {
             return;
@@ -183,8 +196,11 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
 
     /// Recalcule la build pour un autre poste ou vis-à-vis, sans rien écrire dans le client : en partie,
     /// les runes ne changent plus, seul l'écran suit (SPEC-27). Faux si la page manque : la build
-    /// d'avant est gardée.
+    /// d'avant est gardée ; de même si elle est choisie à la main.
     pub(crate) async fn retarget_loadout(&mut self, setup: &Setup, target: Target) -> bool {
+        if self.draft.loadout.manual {
+            return false;
+        }
         match self.compute(setup, target).await {
             Some(computed) => {
                 self.draft.loadout.set(computed);
@@ -261,20 +277,40 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
     }
 }
 
-/// Les trois écritures, indépendantes ; rend celles qui ont échoué, avec la raison.
-async fn apply_build<L: Lcu>(lcu: &L, computed: &Computed) -> Vec<(&'static str, &'static str)> {
+/// Écrit une page de runes et deux sorts choisis à la main, indépendamment ; rend ce qui a échoué
+/// (`"runes"`, `"sorts"`) avec la raison. La page s'appelle [`LOADOUT_PREFIX`] suivi de `label` : les
+/// pages du joueur ne sont jamais touchées. L'appelant dépose ensuite
+/// [`Command::ManualLoadout`](crate::Command::ManualLoadout), sans quoi l'import l'écraserait.
+pub async fn write_page<L: Lcu>(
+    lcu: &L,
+    build: &Build,
+    label: &str,
+) -> Vec<(&'static str, &'static str)> {
     let outcome = [
-        ("runes", apply_runes(lcu, computed).await),
-        ("objets", apply_items(lcu, computed).await),
-        (
-            "sorts",
-            apply_spells(lcu, computed.target.build.spells).await,
-        ),
+        ("runes", apply_runes(lcu, build, label).await),
+        ("sorts", apply_spells(lcu, build.spells).await),
     ];
+    failures(outcome)
+}
+
+fn failures<const N: usize>(
+    outcome: [(&'static str, Result<(), &'static str>); N],
+) -> Vec<(&'static str, &'static str)> {
     outcome
         .into_iter()
         .filter_map(|(part, done)| Some((part, done.err()?)))
         .collect()
+}
+
+/// Les trois écritures, indépendantes ; rend celles qui ont échoué, avec la raison.
+async fn apply_build<L: Lcu>(lcu: &L, computed: &Computed) -> Vec<(&'static str, &'static str)> {
+    let build = &computed.target.build;
+    let outcome = [
+        ("runes", apply_runes(lcu, build, &computed.label).await),
+        ("objets", apply_items(lcu, computed).await),
+        ("sorts", apply_spells(lcu, build.spells).await),
+    ];
+    failures(outcome)
 }
 
 fn owned_by_coach(element: &Value, field: &str) -> bool {
@@ -283,9 +319,8 @@ fn owned_by_coach(element: &Value, field: &str) -> bool {
 }
 
 /// Remplace la page du coach ; ne touche jamais aux pages du joueur.
-async fn apply_runes<L: Lcu>(lcu: &L, computed: &Computed) -> Result<(), &'static str> {
+async fn apply_runes<L: Lcu>(lcu: &L, build: &Build, label: &str) -> Result<(), &'static str> {
     const PAGES: &str = "/lol-perks/v1/pages";
-    let build = &computed.target.build;
     let pages = lcu.get(PAGES).await.value();
     let Some(pages) = pages.as_ref().and_then(Value::as_array) else {
         return Err("pages de runes illisibles");
@@ -306,7 +341,7 @@ async fn apply_runes<L: Lcu>(lcu: &L, computed: &Computed) -> Result<(), &'stati
     let mut perks = ordered_perks(lcu, build).await;
     perks.extend(&build.shards);
     let body = json!({
-        "name": format!("{LOADOUT_PREFIX}{}", computed.label),
+        "name": format!("{LOADOUT_PREFIX}{label}"),
         "primaryStyleId": build.primary_style,
         "subStyleId": build.sub_style,
         "selectedPerkIds": perks,

@@ -8,6 +8,7 @@
 //! attrape toute erreur ; ici rien ne peut échouer, l'absence est un `None`. Le rappel des axes de
 //! travail, la prédiction journalisée et ses colonnes d'adhérence relèvent de la phase 5.
 
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 use ls_db::repo::plans::GamePlanRow;
@@ -18,7 +19,7 @@ use ls_model::game_eval::{GameEvaluator, Placed};
 use ls_model::lane_indices::{Expected, LaneIndices, expected};
 use ls_model::mastery::{MasteryTerm, to_win_points, with_term};
 use ls_model::stats::py_sum;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
 use crate::snapshot::display_name;
@@ -41,7 +42,7 @@ pub struct Models<'a> {
 }
 
 /// Un champion du tableau ; `matchup` à `None` quand ses données sont trop minces.
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ScoreLine {
     /// Nom affiché.
     pub name: String,
@@ -54,7 +55,7 @@ pub struct ScoreLine {
 }
 
 /// Une ligne du face-à-face : un côté peut être vide, `duel` est `None` s'il n'est pas mesuré.
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct FaceOffLine {
     /// Le champion allié de la ligne.
     pub ally: Option<ScoreLine>,
@@ -66,14 +67,14 @@ pub struct FaceOffLine {
 
 /// Le plan de jeu de mon champion contre mon vis-à-vis de lane (`_plan_of`, SPEC-58 §4.7). Les
 /// identifiants et le poste sont écrits comme dans la charge utile du Python.
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PlanReport {
     /// Mon champion.
     pub champion: u32,
     /// Mon vis-à-vis, s'il est unique à ce poste.
     pub opponent: Option<u32>,
     /// Mon poste.
-    pub role: &'static str,
+    pub role: Cow<'static, str>,
     /// Nom de chaque champion, par identifiant en texte.
     pub names: BTreeMap<String, String>,
     /// Fiche résolue (`inherited` en liste triée), lue par l'appelant.
@@ -85,7 +86,7 @@ pub struct PlanReport {
 }
 
 /// L'analyse de fin de draft, en données (`FinalAnalysis`).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct FinalAnalysis {
     /// Le face-à-face, lane par lane.
     pub lines: Vec<FaceOffLine>,
@@ -440,7 +441,7 @@ pub fn build_plan(
     Some(PlanReport {
         champion: target.champion.0,
         opponent: target.opponent.map(|id| id.0),
-        role: target.role.as_str(),
+        role: target.role.as_str().into(),
         names,
         plan,
         indices: expected_indices,

@@ -3,13 +3,16 @@
 use std::fmt;
 use std::str::FromStr;
 
+use serde::Deserialize;
+
 /// Identifiant numérique Riot d'un champion (`champions.id` côté Python), stable d'un patch à
 /// l'autre.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct ChampionId(pub u32);
 
 /// Poste de jeu, avec les chaînes du Python (`top`, `jungle`, `middle`, `bottom`, `support`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Deserialize)]
+#[serde(rename_all = "lowercase")]
 pub enum Role {
     /// Voie du haut.
     Top,

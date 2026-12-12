@@ -9,6 +9,7 @@
 //! (pool, build écrite, bans conseillés, conseils d'échange et de place, liste des stratégies) est
 //! dans [`SnapshotInput`], rempli par l'appelant (phase 5).
 
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 use ls_domain::config::draft::GRIMOIRE_ROLE_SHARE;
@@ -16,7 +17,7 @@ use ls_domain::{ChampionId, Role};
 use ls_model::MatchupMatrix;
 use ls_model::game_eval::Placed;
 use ls_model::mastery::with_term;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::bans::BanAdvice;
@@ -35,10 +36,10 @@ pub const ALLY: &str = "ally";
 pub const ENEMY: &str = "enemy";
 
 /// Un emplacement d'équipe (`SnapshotPlayer`).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SnapshotPlayer {
     /// `"ally"` ou `"enemy"`.
-    pub team: &'static str,
+    pub team: Cow<'static, str>,
     /// Cellule de l'emplacement.
     pub cell_id: Option<i64>,
     /// Champion verrouillé (0 : aucun).
@@ -67,7 +68,7 @@ pub struct SnapshotPlayer {
 }
 
 /// Un échange que la session liste avec `cell_id` (`SnapshotSwap`).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SnapshotSwap {
     /// `"pick_order"` ou `"position"`.
     pub kind: String,
@@ -78,10 +79,10 @@ pub struct SnapshotSwap {
 }
 
 /// Un échange de rôle que le modèle conseille (`SnapshotSwapAdvice`).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SnapshotSwapAdvice {
     /// `"position"`.
-    pub kind: &'static str,
+    pub kind: Cow<'static, str>,
     /// L'autre joueur.
     pub cell_id: i64,
     /// Son champion.
@@ -93,14 +94,14 @@ pub struct SnapshotSwapAdvice {
 }
 
 /// La place de pick conseillée pour mon poste et mon côté (`SnapshotPickAdvice`).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SnapshotPickAdvice {
     /// Mon poste.
-    pub lane: &'static str,
+    pub lane: Cow<'static, str>,
     /// `"blue"` ou `"red"`.
-    pub side: &'static str,
+    pub side: Cow<'static, str>,
     /// `"blind"` ou `"counter"`.
-    pub mode: &'static str,
+    pub mode: Cow<'static, str>,
     /// Rang visé, de 1 à 10.
     pub target: u32,
     /// Mon rang.
@@ -110,22 +111,22 @@ pub struct SnapshotPickAdvice {
     /// L'échange conseillé donne exactement la place visée.
     pub target_cell: bool,
     /// Cellule -> `"closer"` ou `"farther"`.
-    pub request_effects: BTreeMap<i64, &'static str>,
+    pub request_effects: BTreeMap<i64, Cow<'static, str>>,
 }
 
 /// Un ban posé ou survolé (`SnapshotBan`).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SnapshotBan {
     /// Champion banni.
     pub champion_id: u32,
     /// Son nom.
     pub champion: String,
     /// `"ally"` ou `"enemy"`.
-    pub team: &'static str,
+    pub team: Cow<'static, str>,
 }
 
 /// La réponse attendue du vis-à-vis (SPEC-48).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SnapshotReply {
     /// Nom du champion.
     pub champion: String,
@@ -135,7 +136,7 @@ pub struct SnapshotReply {
 }
 
 /// Un candidat du classement de pick (`SnapshotRecommendation`).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SnapshotRecommendation {
     /// Nom du champion.
     pub champion: String,
@@ -165,20 +166,20 @@ pub struct SnapshotRecommendation {
 }
 
 /// Un champion du pool écarté du classement (`SnapshotSkipped`, SPEC-09).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SnapshotSkipped {
     /// Nom du champion.
     pub champion: String,
     /// Ses parties.
     pub games: i64,
     /// Toujours `"no_data"`.
-    pub reason: &'static str,
+    pub reason: Cow<'static, str>,
     /// Son identifiant.
     pub champion_id: Option<u32>,
 }
 
 /// Un ban conseillé (`SnapshotBanAdvice`).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SnapshotBanAdvice {
     /// Nom du champion.
     pub champion: String,
@@ -195,14 +196,14 @@ pub struct SnapshotBanAdvice {
 }
 
 /// Un champion du grimoire (`SnapshotChampion`).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SnapshotChampion {
     /// Identifiant.
     pub champion_id: u32,
     /// Nom.
     pub champion: String,
     /// Postes joués, du plus au moins fréquent.
-    pub roles: Vec<&'static str>,
+    pub roles: Vec<Cow<'static, str>>,
     /// Ma lane, ce champion verrouillé, de 0 à 1.
     pub win_probability: Option<f64>,
     /// Points gagnés s'il est banni (phase de bans).
@@ -210,12 +211,12 @@ pub struct SnapshotChampion {
 }
 
 /// L'état de la draft à ce tick (`DraftSnapshot`).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DraftSnapshot {
     /// Phase du minuteur.
     pub phase: String,
     /// `"ban"` ou `"pick"` : ce qui se joue maintenant.
-    pub kind: Option<&'static str>,
+    pub kind: Option<Cow<'static, str>>,
     /// C'est à moi.
     pub my_turn: bool,
     /// Cellule qui joue.
@@ -406,7 +407,7 @@ fn team(
             let champion = ChampionId(cell.champion_id);
             let locked = cell.champion_id != 0;
             SnapshotPlayer {
-                team,
+                team: team.into(),
                 cell_id: cell.cell_id,
                 champion_id: cell.champion_id,
                 champion: locked.then(|| display_name(matrix, champion)),
@@ -440,7 +441,7 @@ fn ban(champion: u32, team: &'static str, matrix: &MatchupMatrix) -> SnapshotBan
     SnapshotBan {
         champion_id: champion,
         champion: display_name(matrix, ChampionId(champion)),
-        team,
+        team: team.into(),
     }
 }
 
@@ -467,6 +468,7 @@ fn champion_table(
                     .into_iter()
                     .filter(|&(_, share)| share >= GRIMOIRE_ROLE_SHARE)
                     .map(|(lane, _)| lane.as_str())
+                    .map(Into::into)
                     .collect(),
                 win_probability: candidates.get(&id).copied(),
                 ban_gain: ban_gains.get(&id).copied(),
@@ -546,9 +548,9 @@ pub fn build_snapshot(
     DraftSnapshot {
         phase: state.phase.clone(),
         kind: if is_ban {
-            Some("ban")
+            Some("ban".into())
         } else {
-            (!state.phase.is_empty()).then_some("pick")
+            (!state.phase.is_empty()).then(|| "pick".into())
         },
         my_turn: phases::is_player_turn(state),
         acting_cell: state.current_actor,
@@ -582,7 +584,7 @@ pub fn build_snapshot(
             .map(|&(champion, games)| SnapshotSkipped {
                 champion: name(champion),
                 games,
-                reason: "no_data",
+                reason: "no_data".into(),
                 champion_id: Some(champion.0),
             })
             .collect(),

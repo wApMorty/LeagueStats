@@ -75,6 +75,13 @@ impl Journal {
     }
 }
 
+/// La ligne « draft affichée » : délai entre l'entrée en champ select et la première image de la draft
+/// (SPEC-67, critère 7). `scripts/parity/baseline.py` la relit, comme « draft vue ».
+#[must_use]
+pub fn draft_displayed(waited_s: f64) -> String {
+    format!("draft affichée {waited_s:.1} s après l'entrée en champ select")
+}
+
 /// `AAAA-MM-JJ HH:MM:SS` à l'heure locale.
 fn local_time(now_ms: i64) -> String {
     jiff::Timestamp::from_millisecond(now_ms)

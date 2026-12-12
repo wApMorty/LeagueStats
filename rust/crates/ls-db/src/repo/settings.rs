@@ -110,6 +110,23 @@ pub async fn set_motion(db: &Db, mode: &str) -> Result<(), DbError> {
     Ok(())
 }
 
+/// Mémorise la stratégie active, en créant la ligne de réglages si besoin. `name` n'est pas vérifié :
+/// une stratégie inconnue vaut celle par défaut à la lecture.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, écriture).
+pub async fn set_active_strategy(db: &Db, name: &str) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO settings (id, active_strategy) VALUES (1, ?) \
+         ON CONFLICT (id) DO UPDATE SET active_strategy = excluded.active_strategy",
+        name
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
 /// Écrit les stratégies dans `conn`.
 ///
 /// # Errors
@@ -173,8 +190,10 @@ mod tests {
             .unwrap();
         tx.commit().await.unwrap();
         set_motion(&db, "complet").await.unwrap();
+        set_active_strategy(&db, "Simple").await.unwrap();
         let row = list_settings(&db).await.unwrap().unwrap();
         assert_eq!(row.motion.as_deref(), Some("complet"));
+        assert_eq!(row.active_strategy.as_deref(), Some("Simple"));
         assert_eq!(row.auto_hover, Some(true));
     }
 }

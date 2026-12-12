@@ -6,13 +6,29 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use ls_db::{CrawlDb, Db};
 use ls_domain::config::lcu::LIVE_EVENTS_CAPACITY;
+use ls_draft::final_analysis::FinalAnalysis;
+use ls_draft::snapshot::DraftSnapshot;
 use tokio::sync::{Notify, broadcast, watch};
 
 use crate::clock::Clock;
+use crate::command::Command;
 use crate::event::Event;
 use crate::ingame::InGame;
 use crate::phase::{PhaseInfo, PhaseKind};
-use crate::scout::Player;
+use crate::scout::{Player, ScoutReport};
+
+/// Le dernier état publié de chaque sujet sans canal propre (`EventBus.latest`), pour un écran ouvert en
+/// cours de route. La phase et la partie en cours se lisent dans [`Shared::phase`] et
+/// [`Shared::ingame`].
+#[derive(Debug, Clone, Default)]
+pub struct Latest {
+    /// Draft affichée.
+    pub draft: Option<Box<DraftSnapshot>>,
+    /// Analyse de fin de draft.
+    pub analysis: Option<Box<FinalAnalysis>>,
+    /// Forme des dix joueurs.
+    pub scout: Option<ScoutReport>,
+}
 
 /// État partagé entre la draft, l'après-partie, la collecte, l'éclaireur et la partie en cours. Chaque
 /// canal a un seul écrivain, nommé dans son commentaire.
@@ -25,6 +41,9 @@ pub struct Shared {
     /// Horloge de toutes les tâches.
     pub clock: Clock,
     events: broadcast::Sender<Event>,
+    latest: Mutex<Latest>,
+    /// Ordres de l'interface, vidés par [`crate::Monitor`] à chaque tour de draft.
+    commands: Mutex<Vec<Command>>,
     /// Phase du client ([`crate::Monitor`]).
     pub phase: watch::Sender<PhaseInfo>,
     /// Les dix joueurs de la partie, `None` entre deux parties ([`crate::Monitor`]).
@@ -51,6 +70,8 @@ impl Shared {
             crawl,
             clock,
             events: broadcast::Sender::new(LIVE_EVENTS_CAPACITY),
+            latest: Mutex::default(),
+            commands: Mutex::default(),
             phase: watch::Sender::new(phase),
             players: watch::Sender::new(None),
             ingame: watch::Sender::new(None),
@@ -67,9 +88,36 @@ impl Shared {
         self.events.subscribe()
     }
 
-    /// Publie un événement ; sans abonné, il est perdu.
+    /// Publie un événement et retient l'état qu'il porte ; sans abonné, seul cet état reste.
     pub fn publish(&self, event: Event) {
+        {
+            let mut latest = self.latest.lock().unwrap_or_else(PoisonError::into_inner);
+            match &event {
+                Event::Draft(draft) => latest.draft.clone_from(draft),
+                Event::Final(analysis) => latest.analysis.clone_from(analysis),
+                Event::Scout(scout) => latest.scout.clone_from(scout),
+                _ => {}
+            }
+        }
         let _ = self.events.send(event);
+    }
+
+    /// Le dernier état publié.
+    #[must_use]
+    pub fn latest(&self) -> Latest {
+        let latest = self.latest.lock().unwrap_or_else(PoisonError::into_inner);
+        latest.clone()
+    }
+
+    /// Dépose un ordre, appliqué au prochain tour de draft.
+    pub fn command(&self, command: Command) {
+        let mut commands = self.commands.lock().unwrap_or_else(PoisonError::into_inner);
+        commands.push(command);
+    }
+
+    /// Prend les ordres en attente, dans l'ordre de dépôt.
+    pub(crate) fn take_commands(&self) -> Vec<Command> {
+        std::mem::take(&mut self.commands.lock().unwrap_or_else(PoisonError::into_inner))
     }
 
     /// Alerte l'utilisateur et le journal.

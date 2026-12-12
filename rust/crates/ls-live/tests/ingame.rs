@@ -174,7 +174,7 @@ async fn en_partie_sans_modele_ni_courbe_ni_erreur() {
     let objectives: Vec<(f64, &str, Option<&str>)> = game
         .objectives
         .iter()
-        .map(|o| (o.t, o.kind, o.team.as_deref()))
+        .map(|o| (o.t, &*o.kind, o.team.as_deref()))
         .collect();
     assert_eq!(
         objectives,

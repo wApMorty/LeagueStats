@@ -154,13 +154,13 @@ pub fn for_state(state: &DraftState, order: &[Pick]) -> Option<SnapshotPickAdvic
             && let Some(cell) = swap.cell_id
             && let Some(effect) = request_effect(&advice, &ranks, cell)
         {
-            request_effects.insert(cell, effect);
+            request_effects.insert(cell, effect.into());
         }
     }
     Some(SnapshotPickAdvice {
-        lane: advice.lane.as_str(),
-        side: advice.side.as_str(),
-        mode: advice.mode,
+        lane: advice.lane.as_str().into(),
+        side: advice.side.as_str().into(),
+        mode: advice.mode.into(),
         target: advice.target,
         current: advice.current,
         cell_id: advice.cell_id,
