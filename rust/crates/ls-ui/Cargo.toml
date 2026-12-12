@@ -8,5 +8,22 @@ publish = false
 [lints]
 workspace = true
 
+[features]
+# Données de `demo/` au lieu de l'application : captures et tests, sans Tauri.
+demo = []
+
+[[bin]]
+# Point d'entrée de `trunk` ; nom distinct de la bibliothèque (leurs `.pdb` se recouvriraient).
+name = "ls-ui-web"
+path = "src/main.rs"
+
 [dependencies]
 ls-domain = { workspace = true }
+js-sys = { workspace = true }
+leptos = { workspace = true }
+leptos_router = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+wasm-bindgen = { workspace = true }
+wasm-bindgen-futures = { workspace = true }
+web-sys = { workspace = true, features = ["Location", "Window"] }

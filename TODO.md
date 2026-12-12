@@ -203,7 +203,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
-| 359 | Socle : Tauri v2, Leptos CSR, `trunk`, cible WASM en CI, licences, `ls-domain::view`, `Backend` et `DemoBackend` | 5 | SPEC-66 | ⬜ |
+| 359 | Socle : Tauri v2, Leptos CSR, `trunk`, cible WASM en CI, licences, `ls-domain::view`, `Backend` et `DemoBackend` | 5 | SPEC-66 | ✅ exécutable de 22,6 Mo construit sous Windows, front compilé en WASM dans ses deux sources, 4 tests ; démarrage sans client vérifié par la CI Linux au prochain push |
 | 360 | Fenêtre et navigation : `shell.rs`, routeur, `style.css`, polices, cache DDragon, état client, erreur | 5 | 359 | ⬜ |
 | 361 | Pont `ls-live` → front (événements), commandes de base, accueil | 3 | 360 | ⬜ |
 | 362 | Draft (1/2) : vue, actions, grimoire, logique de ban | 5 | 361 | ⬜ |

@@ -1,0 +1,142 @@
+//! Réglages du client `LeagueStats` (`ClientConfig` de `src/config_client.py`). Même nom, même valeur.
+//! Les réglages de la lecture du client `LoL` et de la partie en cours sont dans [`super::lcu`].
+
+/// Titre de la fenêtre.
+pub const WINDOW_TITLE: &str = "LeagueStats";
+
+/// Taille de la fenêtre à l'ouverture, en pixels logiques.
+pub const WINDOW_SIZE: (f64, f64) = (1280.0, 800.0);
+
+/// Taille minimale de la fenêtre, en pixels logiques.
+pub const WINDOW_MIN_SIZE: (f64, f64) = (960.0, 600.0);
+
+/// Fond de la fenêtre avant la première image (`#030e0a`, équivalent de `--bg` de `style.css`) : évite
+/// l'éclair blanc.
+pub const WINDOW_BACKGROUND: (u8, u8, u8) = (0x03, 0x0e, 0x0a);
+
+/// Modes du réglage Motion et leur libellé (`MOTION_MODES`, `MOTION_LABELS`).
+pub const MOTION_MODES: [(&str, &str); 3] = [
+    ("systeme", "Système"),
+    ("complet", "Complet"),
+    ("reduit", "Réduit"),
+];
+
+/// Mode Motion sans réglage enregistré.
+pub const MOTION_DEFAULT: &str = "complet";
+
+/// Langue des données de Data Dragon.
+pub const DDRAGON_LOCALE: &str = "fr_FR";
+
+/// Délai d'un téléchargement de Data Dragon, en secondes.
+pub const ASSETS_TIMEOUT_S: f64 = 10.0;
+
+/// Durée de garde de `versions.json`, en secondes.
+pub const ASSETS_VERSIONS_TTL_S: f64 = 86_400.0;
+
+/// Délai avant de retenter un téléchargement échoué, en secondes.
+pub const ASSETS_RETRY_S: f64 = 300.0;
+
+/// Durée de garde d'une image par la page, en secondes.
+pub const ASSETS_BROWSER_CACHE_S: u32 = 86_400;
+
+/// Recommandations de pick affichées.
+pub const DRAFT_REC_COUNT: usize = 4;
+
+/// Taille de référence de l'écran de draft, mis à l'échelle en dessous.
+pub const DRAFT_STAGE_SIZE: (u32, u32) = (1920, 950);
+
+/// Durée de garde des skins du champion verrouillé, en secondes.
+pub const SKINS_TTL_S: f64 = 60.0;
+
+/// Transition de page : durée d'assombrissement du contenu, en ms.
+pub const TRANSITION_DARKEN_MS: u32 = 560;
+
+/// Transition de page : le cercle implose, la page est remplacée, en ms.
+pub const TRANSITION_SWAP_MS: u32 = 860;
+
+/// Transition de page : ouverture de la nouvelle page, en ms.
+pub const TRANSITION_OPEN_MS: u32 = 820;
+
+/// Transition de page : glissement de la navigation à la sortie de la draft, en ms.
+pub const TRANSITION_SLIDE_MS: u32 = 520;
+
+/// Transition de page : runes qui convergent.
+pub const TRANSITION_RUNES: u32 = 44;
+
+/// Largeur de la navigation, en pixels (`--nav-w` de `style.css`).
+pub const NAV_WIDTH_PX: u32 = 220;
+
+/// Secondes laissées pour répondre à la partie trouvée.
+pub const FOUND_SECONDS: f64 = 10.0;
+
+/// Une fois acceptée, la partie trouvée reste à l'écran au plus ce délai si la phase n'avance pas, en
+/// secondes.
+pub const FOUND_HOLD_MAX_S: f64 = 30.0;
+
+/// Attente du chargement de la draft sous la partie trouvée, en secondes.
+pub const FOUND_ENTER_WAIT_S: f64 = 1.5;
+
+/// Relecture de secours de la file et de la partie trouvée, en ms (`POLL_MS` de `found.js` et `file.js`).
+pub const QUEUE_POLL_MS: u32 = 4000;
+
+/// Files suivies par la carte de rang, et leur nom.
+pub const RANK_QUEUE_NAMES: [(&str, &str); 2] = [
+    ("RANKED_SOLO_5x5", "Classée solo/duo"),
+    ("RANKED_FLEX_SR", "Classée flexible"),
+];
+
+/// Photos de rang en dessous desquelles une file n'a pas de courbe.
+pub const RANK_MIN_PHOTOS: usize = 2;
+
+/// Fenêtre de la variation de LP, en jours.
+pub const RANK_DELTA_DAYS: i64 = 30;
+
+/// Taille de la courbe de rang de l'accueil.
+pub const RANK_SPARK_SIZE: (f64, f64) = (392.0, 70.0);
+
+/// Paliers : code, nom, teinte (H d'`OKLCH`) (`TIER_NAMES`, `TIER_HUES`).
+pub const TIERS: [(&str, &str, u32); 10] = [
+    ("IRON", "Fer", 40),
+    ("BRONZE", "Bronze", 55),
+    ("SILVER", "Argent", 230),
+    ("GOLD", "Or", 85),
+    ("PLATINUM", "Platine", 215),
+    ("EMERALD", "Émeraude", 155),
+    ("DIAMOND", "Diamant", 250),
+    ("MASTER", "Maître", 310),
+    ("GRANDMASTER", "Grand Maître", 20),
+    ("CHALLENGER", "Challenger", 195),
+];
+
+/// Taille de la courbe de win chance de l'écran « En partie ».
+pub const INGAME_CURVE_SIZE: (f64, f64) = (736.0, 220.0);
+
+/// Marges d'une courbe de partie : gauche, droite, haut, bas.
+pub const GAME_CURVE_MARGIN: (f64, f64, f64, f64) = (70.0, 50.0, 34.0, 60.0);
+
+/// Pas des repères de temps d'une courbe de partie, en minutes.
+pub const GAME_CURVE_X_STEP_MIN: u32 = 5;
+
+/// Champions nommés dans la ligne « Postes corrigés », le reste en « et N autres » (SPEC-27).
+pub const REALITY_NAMED_MAX: usize = 2;
+
+/// Pastille de phase : libellé de chaque famille de phase ; l'inconnue en dernier.
+pub const PHASE_LABELS: [(&str, &str); 8] = [
+    ("idle", "Hors partie"),
+    ("queue", "En file"),
+    ("draft", "Champion select"),
+    ("game", "En partie"),
+    ("post", "Fin de partie"),
+    ("closed", "Client LoL fermé"),
+    ("error", "Erreur de partie"),
+    ("unknown", "Phase inconnue"),
+];
+
+/// (`WinprobConfig.OVERLAY_X`, `OVERLAY_Y`) Position de l'overlay, en pixels logiques.
+pub const OVERLAY_POSITION: (f64, f64) = (20.0, 120.0);
+
+/// (`WinprobConfig.OVERLAY_FONT_SIZE`) Taille du texte de l'overlay, en points.
+pub const OVERLAY_FONT_SIZE: u32 = 20;
+
+/// Journal de l'application, dans `logs/` à côté de la base ; recommencé à chaque lancement.
+pub const APP_LOG_FILENAME: &str = "leaguestats.log";

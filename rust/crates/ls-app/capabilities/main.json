@@ -1,0 +1,6 @@
+{
+  "identifier": "ecrans",
+  "description": "Les écrans écoutent les événements ; tout le reste passe par les commandes de l'application.",
+  "windows": ["main", "overlay"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

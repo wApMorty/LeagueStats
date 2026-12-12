@@ -1,0 +1,7 @@
+# `trunk build` (application) ou `trunk serve --features demo` (captures), depuis ce dossier.
+[build]
+target = "index.html"
+dist = "dist"
+
+[serve]
+addresses = ["127.0.0.1"]

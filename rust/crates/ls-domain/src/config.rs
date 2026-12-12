@@ -1,6 +1,7 @@
 //! Constantes de réglage du workspace : toute valeur réglable vit ici, jamais en dur ailleurs.
 
 pub mod analysis;
+pub mod client;
 pub mod coaching;
 pub mod draft;
 pub mod lcu;

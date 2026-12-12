@@ -15,11 +15,21 @@ allow = [
     "ISC",
     "MIT-0",
     "CDLA-Permissive-2.0",
+    # SPEC-67 : `xxhash-rust` et `base16` (par Leptos), `target-lexicon` (dépendances Linux de Tauri).
+    # Permissives.
+    "BSL-1.0",
+    "CC0-1.0",
+    "Apache-2.0 WITH LLVM-exception",
 ]
 # SPEC-62 §2 : `option-ext` (tiré par `directories`) est sous MPL-2.0, utilisé sans modification.
-# Seule exception de licence (critère 2).
+# SPEC-67 : Tauri v2 tire les quatre autres par `tauri-utils`, aussi sans modification (validé par @pj35
+# le 2026-12-12). Aucune autre exception.
 exceptions = [
     { crate = "option-ext", allow = ["MPL-2.0"] },
+    { crate = "cssparser", allow = ["MPL-2.0"] },
+    { crate = "cssparser-macros", allow = ["MPL-2.0"] },
+    { crate = "dtoa-short", allow = ["MPL-2.0"] },
+    { crate = "selectors", allow = ["MPL-2.0"] },
 ]
 
 [bans]

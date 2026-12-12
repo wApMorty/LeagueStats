@@ -26,5 +26,12 @@ Workspace `rust/` de la migration ([ADR-005](../../docs/adr/ADR-005-migration-ru
 - Parité : un comportement porté du Python a sa sonde dans `scripts/parity/dump.py` et ses cas dans `tests/fixtures/parity/cases/<sonde>/` ; un écart est un bug Rust, ou un bug Python documenté et corrigé côté Rust seulement.
 - Régression : `tests/regression.rs` du crate, rouge avant le correctif, vert après, commités ensemble.
 - Boucle du Live Coach : best-effort, aucune erreur ne remonte jusqu'à interrompre le monitoring.
+- Interface (SPEC-67) : `ls-app` construit les vues (textes formatés), types dans `ls-domain::view` aux noms de champs du client Python, `ls-ui` les dessine et n'appelle que `api.rs`. `listen` une seule fois, depuis la racine. Outils : `cargo install --locked trunk@0.22.2 tauri-cli@2.13.0` :
+  ```bash
+  cd rust/crates/ls-ui && trunk build               # écrans seuls (dist/, hors git)
+  cd rust/crates/ls-app && cargo tauri build --no-bundle   # application (target/release/leaguestats)
+  cargo clippy -p ls-ui --target wasm32-unknown-unknown -- -D warnings
+  ```
+- Aucune fenêtre de l'application ouverte sur le poste de @pj35 sans son accord : captures headless.
 - Portabilité Windows et Linux : chemins par `std::path` et le crate `directories`, jamais de séparateur en dur ; tout `#[cfg(windows)]` a son pendant `#[cfg(unix)]` et un test qui tourne sur les deux.
 - Nouvelle licence de dépendance : l'ajouter à `rust/deny.toml` seulement si elle est permissive, et le dire dans le commit.
