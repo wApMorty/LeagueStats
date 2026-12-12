@@ -1,0 +1,346 @@
+"""Données `demo/` des écrans de partie et capture du client Python (SPEC-67 §4.3, tâche 366).
+
+Les vues sont celles du client Python (`src/client`), sur la démo de `scripts/demo_client.py` (faux LCU,
+scénario de `scripts/demo/`) et une COPIE de `tests/fixtures/parity/parity.db` : jamais `data/db.db`, ni
+`data/`, ni `logs/`, ni le vrai client LoL. Pools, préférences et cache d'images vont dans un dossier
+temporaire ; l'instant est fixé, Motion est en Réduit.
+
+USAGE (depuis la racine) :
+    python -m scripts.parity.demo_views --dump             # écrit rust/crates/ls-ui/demo/<scène>.json
+    python -m scripts.parity.demo_views --serve draft-pick # sert la scène, écrit son URL, attend la
+                                                           # fermeture de l'entrée standard
+
+`--dump` : un fichier `{"commands": …, "events": …}` par scène, lu par `DemoBackend` (`ls-ui`). Les noms
+de commandes (`draft_view`, `draft_grimoire`, `queue`, `found`, `ingame`) sont ceux du plan ; les vues
+sont celles du Python telles quelles (`Markup` en texte), les tâches 362 à 364 les ajusteront.
+`--serve` : le client Python lui-même, sur le faux LCU, pour la capture (`cargo xtask shots --python`).
+"""
+
+import argparse
+import contextlib
+import json
+import shutil
+import sqlite3
+import sys
+import tempfile
+from datetime import datetime
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any, Callable, Dict, Iterator, List, Tuple
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+# pylint: disable=wrong-import-position
+from scripts import demo_client as demo  # noqa: E402
+from scripts.parity import client_home  # noqa: E402
+from src import pool_manager, user_prefs  # noqa: E402
+from src.client import app as client_app  # noqa: E402
+from src.client.bus import EventBus  # noqa: E402
+from src.client.draft_grimoire import grimoire_view  # noqa: E402
+from src.client.draft_skins import SkinBook  # noqa: E402
+from src.client.draft_view import stage_view  # noqa: E402
+from src.client.en_partie import en_partie_view  # noqa: E402
+from src.client.draft_view import Champions  # noqa: E402
+from src.client.ingame import LiveGame  # noqa: E402
+from src.client.lcu_proxy import LcuProxy  # noqa: E402
+from src.client import found, lobby  # noqa: E402
+from src.config_client import client_config  # noqa: E402
+from src.draft.phase_tracker import kind_of  # noqa: E402
+from src.lcu_client import LCUClient  # noqa: E402
+
+# pylint: enable=wrong-import-position
+
+PARITY = ROOT / "tests" / "fixtures" / "parity"
+OUT = ROOT / "rust" / "crates" / "ls-ui" / "demo"
+SCENES = (
+    "accueil",
+    "file",
+    "trouvee",
+    "draft-bans",
+    "draft-pick",
+    "draft-lock",
+    "chargement",
+    "en-partie",
+    "fin",
+)
+GAME_SCENES = ("chargement", "en-partie", "fin")
+HOME_CASE = (
+    "un_axe"  # le cas de `client_home` dont la base sert l'accueil (un axe, une proposition)
+)
+DEMO_DDRAGON_VERSION = (
+    "16.24.1"  # `DEMO_DDRAGON_VERSION` de `ls-domain` : mêmes images des deux côtés
+)
+MOTION = "reduit"
+# Commandes de la coquille sans réponse (`api.rs`) : `null`.
+SHELL_UNIT = (
+    "set_motion",
+    "minimize",
+    "toggle_maximize",
+    "close",
+    "start_dragging",
+    "start_resize_dragging",
+)
+# `--serve` : la partie simulée se joue en quelques secondes, pas en 25 minutes réelles.
+FAST_FRAME_PERIOD_S = 0.25
+FAST_POLL_S = 0.05
+SERVE_WAIT_S = 60.0
+
+
+class _Idle:
+    """Remplace `LiveGame` dans la démo du `--dump` : l'écran « En partie » y est rejoué à la main."""
+
+    def __init__(self, *_args: Any, **_kwargs: Any) -> None:
+        pass
+
+    def start(self) -> None:
+        """Ne fait rien."""
+
+    def stop(self) -> None:
+        """Ne fait rien."""
+
+
+class _Clock(datetime):
+    """`datetime` dont `now()` vaut toujours l'instant des données (`--serve`)."""
+
+    instant = datetime(2026, 1, 1)
+
+    @classmethod
+    def now(cls, tz: Any = None) -> "_Clock":
+        """L'instant fixé, dans `tz`."""
+        return cls.instant.replace(tzinfo=tz)  # type: ignore[return-value]
+
+
+def _champions(memory: sqlite3.Connection) -> List[List[Any]]:
+    """Tous les champions de la base, `[clé, id Data Dragon, nom]` : chacun a un nom et un portrait."""
+    renamed = {62: "Wukong", 200: "Bel'Veth", 888: "Renata Glasc"}
+    rows = memory.execute("SELECT id, key, name FROM champions ORDER BY id").fetchall()
+    return [[key, ddragon, renamed.get(key, name)] for key, ddragon, name in rows]
+
+
+def build_database(workdir: Path) -> Tuple[Path, str, Dict[str, Any], List[List[Any]]]:
+    """La base de la démo : `parity.db` et le cas `HOME_CASE` de la sonde `client_home` (parties
+    analysées, axes, photos de rang). Renvoie son chemin, l'instant des données, la vue de l'accueil
+    et les champions."""
+    from scripts.parity import dump  # pylint: disable=import-outside-toplevel
+
+    source = workdir / "parity.db"
+    shutil.copyfile(PARITY / "parity.db", source)
+    shutil.copyfile(PARITY / "winprob_model.json", workdir / "winprob_model.json")
+    connection = sqlite3.connect(source)
+    kept: List[sqlite3.Connection] = []
+    real = client_home._memory  # pylint: disable=protected-access
+
+    def memory(*args: Any) -> sqlite3.Connection:
+        kept.append(real(*args))
+        return kept[-1]
+
+    with (
+        mock.patch.object(client_home, "_memory", memory),
+        mock.patch.object(client_home, "_champions", _champions),
+    ):
+        cases = dump._client_home_probe(connection)  # pylint: disable=protected-access
+        for case_input, view, _ in cases:
+            if case_input["name"] == HOME_CASE:
+                break
+        else:
+            raise RuntimeError(f"cas {HOME_CASE} absent de la sonde client_home")
+        cases.close()
+    database = workdir / "demo.db"
+    target = sqlite3.connect(database)
+    kept[-1].commit()  # la sonde écrit sans valider : la copie attendrait indéfiniment
+    kept[-1].backup(target)
+    target.close()
+    connection.close()
+    return database, case_input["now"], view, case_input["champions"]
+
+
+def _write(scene: str, commands: Dict[str, Any], phase: Dict[str, Any]) -> None:
+    """Écrit `demo/<scène>.json` : octets UTF-8, clés triées, fins de ligne LF."""
+    data = {"commands": commands, "events": {"phase": phase}}
+    text = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{scene}.json").write_bytes(text.encode("utf-8"))
+
+
+def _status(phase: str) -> Dict[str, Any]:
+    """Pastille de la barre de titre pour une phase gameflow (libellés de `config/client.rs`)."""
+    kind = kind_of(phase)
+    return {"kind": kind, "label": client_config.PHASE_LABELS[kind], "open": True}
+
+
+def _game_view(handle: Any, scene: str, assets: Any, analysis: Dict[str, Any]) -> Dict[str, Any]:
+    """L'écran « En partie » : la partie simulée rejouée trame par trame (30 s de jeu), sans fil."""
+    scenario = handle.fake.scenario
+    template = json.loads(demo.ALLGAMEDATA_PATH.read_text(encoding="utf-8"))
+    state = {"time": 0.0, "phase": "InProgress"}
+    bus = EventBus()
+    game = LiveGame(
+        bus,
+        lambda: state["phase"],
+        fetch=lambda: demo.frame(state["time"], scenario["game"], template),
+    )
+    duration = float(scenario["game"]["duration_s"])
+    last = 0.0 if scene == "chargement" else duration
+    step = demo.demo_config.INGAME_FRAME_STEP_S
+    while state["time"] <= last:
+        game.tick()
+        state["time"] += step
+    if scene == "fin":
+        state["phase"] = "EndOfGame"
+        game.tick()
+    items: Dict[int, Any] = {}
+    return en_partie_view(bus.latest("ingame"), analysis, items, Champions(assets), None)
+
+
+def _scene_commands(
+    scene: str, handle: Any, assets: Any, home: Dict[str, Any], proxy: LcuProxy
+) -> Dict[str, Any]:
+    """Les commandes propres à la scène, sur l'état de la démo."""
+    bus = handle.bus
+    if scene == "accueil":
+        # Sans message d'écriture : l'accueil s'ouvre sans (comme `home_view` du Python), et le test de
+        # `screens/home.rs` veut les trois vues d'axes égales.
+        axes = {**home["axes"], "notice": None}
+        return {"home": {**home, "axes": axes}, "goal_set": axes, "goal_drop": axes}
+    if scene == "file":
+        return {"queue": lobby.file_state(proxy)}
+    if scene == "trouvee":
+        return {"found": found.state(proxy)}
+    if scene in GAME_SCENES:
+        return {"ingame": _game_view(handle, scene, assets, bus.latest("game"))}
+    snapshot = bus.latest("draft")
+    me = next((p for p in snapshot["allies"] if p["is_local"]), None)
+    skins = SkinBook(proxy).skins(me["champion_id"]) if me and me["champion_id"] else None
+    return {
+        "draft_view": stage_view(snapshot, assets, intro=True, skins=skins),
+        "draft_grimoire": grimoire_view(snapshot, assets),
+    }
+
+
+@contextlib.contextmanager
+def _isolated(workdir: Path) -> Iterator[None]:
+    """Pools, préférences (Motion en Réduit) et cache d'images sous `workdir`, jamais ceux de @pj35."""
+
+    def user_path(name: str) -> str:
+        return str(workdir / "user" / name)
+
+    (workdir / "user").mkdir()
+    (workdir / "user" / "user_prefs.json").write_text(json.dumps({"motion": MOTION}), "utf-8")
+    with contextlib.ExitStack() as stack:
+        for module in (pool_manager, user_prefs, client_app):
+            stack.enter_context(mock.patch.object(module, "get_user_data_path", user_path))
+        yield
+
+
+def dump() -> None:
+    """Écrit les neuf scènes."""
+    with tempfile.TemporaryDirectory(
+        prefix="leaguestats-demo-views-", ignore_cleanup_errors=True
+    ) as tmp:
+        workdir = Path(tmp)
+        with _isolated(workdir):
+            database, _, home, champions = build_database(workdir)
+            assets = SimpleNamespace(
+                champions=lambda: [
+                    {"key": key, "id": ddragon, "name": name, "tags": []}
+                    for key, ddragon, name in champions
+                ],
+            )
+            no_server = mock.patch.object(
+                demo.server, "start", lambda *a, **k: "http://127.0.0.1:0"
+            )
+            no_stop = mock.patch.object(demo.server, "stop", lambda: None)
+            with no_server, no_stop, mock.patch.object(demo, "LiveGame", _Idle):
+                for scene in SCENES:
+                    handle = demo.start_demo(scene, window=False, db_src=database)
+                    if handle is None:
+                        raise RuntimeError(f"démo impossible pour la scène {scene}")
+                    try:
+                        proxy = LcuProxy(LCUClient())
+                        phase = handle.fake.phase()
+                        commands = {
+                            "client_status": _status(phase),
+                            "get_motion": MOTION,
+                            **dict.fromkeys(SHELL_UNIT),
+                            **_scene_commands(scene, handle, assets, home, proxy),
+                        }
+                        _write(scene, commands, _status(phase))
+                        print(f"[OK] {scene}")
+                    finally:
+                        handle.stop()
+
+
+def _wait(ready: Callable[[], Any], what: str) -> None:
+    """Attend `ready()` au plus `SERVE_WAIT_S` secondes ; sinon une alerte, la capture continue."""
+    deadline = demo.time.monotonic() + SERVE_WAIT_S
+    while not ready() and demo.time.monotonic() < deadline:
+        demo.time.sleep(demo.demo_config.READY_POLL_S)
+    if not ready():
+        print(f"[ALERTE] {what} : non atteint dans le délai", file=sys.stderr)
+
+
+def serve(scene: str) -> None:
+    """Sert la scène par le client Python (faux LCU), écrit son URL, attend la fin de l'entrée standard."""
+    with tempfile.TemporaryDirectory(
+        prefix="leaguestats-demo-views-", ignore_cleanup_errors=True
+    ) as tmp:
+        workdir = Path(tmp)
+        with _isolated(workdir), contextlib.ExitStack() as stack:
+            database, now, _, _ = build_database(workdir)
+            _Clock.instant = datetime.strptime(now, client_home.FORMAT)
+            for target, name, value in (
+                (client_app, "datetime", _Clock),
+                (
+                    client_app,
+                    "current_puuid",
+                    lambda _proxy: None,
+                ),  # le dernier compte de la base
+                (client_config, "DDRAGON_VERSION", DEMO_DDRAGON_VERSION),
+                (client_config, "INGAME_POLL_S", FAST_POLL_S),
+                (client_config, "INGAME_IDLE_POLL_S", FAST_POLL_S),
+                (demo.demo_config, "INGAME_FRAME_PERIOD_S", FAST_FRAME_PERIOD_S),
+            ):
+                stack.enter_context(mock.patch.object(target, name, value))
+            handle = demo.start_demo(
+                "en-partie" if scene == "fin" else scene, window=False, db_src=database
+            )
+            if handle is None:
+                raise RuntimeError(f"démo impossible pour la scène {scene}")
+            try:
+                if scene in ("en-partie", "fin"):
+                    over = float(handle.fake.scenario["game"]["duration_s"])
+                    _wait(
+                        lambda: ((handle.bus.latest("ingame") or {}).get("game_time", 0) >= over),
+                        "partie",
+                    )
+                if scene == "fin":
+                    handle.goto("fin")
+                    _wait(
+                        lambda: ((handle.bus.latest("ingame") or {}).get("state") == "ended"),
+                        "fin",
+                    )
+                route = next(s["route"] for s in handle.fake.scenes if s["name"] == scene)
+                print(handle.url + route, flush=True)
+                sys.stdin.read()  # la capture ferme l'entrée : arrêt propre
+            finally:
+                handle.stop()
+
+
+def main() -> int:
+    """Point d'entrée."""
+    parser = argparse.ArgumentParser(description="Vues du client Python pour `ls-ui` (SPEC-67)")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--dump", action="store_true", help="écrit rust/crates/ls-ui/demo/*.json")
+    action.add_argument("--serve", choices=SCENES, metavar="SCÈNE", help="sert la scène")
+    args = parser.parse_args()
+    if args.dump:
+        dump()
+    else:
+        serve(args.serve)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,334 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "game",
+      "label": "En partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "ingame": {
+      "analysis": {
+        "diff": "-13.3",
+        "evaluation": "Désavantage de draft majeur",
+        "probability": 43.4,
+        "reality": null,
+        "rows": [
+          {
+            "ally": {
+              "corrected": false,
+              "detail": "Matchups +3.0 · Synergies -0.5",
+              "form": null,
+              "img": "/assets/champion/DrMundo.png",
+              "matchup": "+3.0",
+              "name": "DrMundo",
+              "synergy": "-0.5",
+              "thin": false,
+              "total": "+2.6"
+            },
+            "duel": {
+              "chevrons": 2,
+              "side": "ally",
+              "text": "+2.5"
+            },
+            "enemy": {
+              "corrected": false,
+              "detail": "Matchups -2.4 · Synergies -0.7",
+              "form": null,
+              "img": "/assets/champion/Darius.png",
+              "matchup": "-2.4",
+              "name": "Darius",
+              "synergy": "-0.7",
+              "thin": false,
+              "total": "-3.2"
+            }
+          },
+          {
+            "ally": {
+              "corrected": false,
+              "detail": "Matchups +1.1 · Synergies -0.1",
+              "form": null,
+              "img": "/assets/champion/Vi.png",
+              "matchup": "+1.1",
+              "name": "Vi",
+              "synergy": "-0.1",
+              "thin": false,
+              "total": "+1.0"
+            },
+            "duel": {
+              "chevrons": 0,
+              "side": "even",
+              "text": "+0.5"
+            },
+            "enemy": {
+              "corrected": false,
+              "detail": "Matchups -0.2 · Synergies -0.5",
+              "form": null,
+              "img": "/assets/champion/LeeSin.png",
+              "matchup": "-0.2",
+              "name": "LeeSin",
+              "synergy": "-0.5",
+              "thin": false,
+              "total": "-0.7"
+            }
+          },
+          {
+            "ally": {
+              "corrected": false,
+              "detail": "Matchups +0.4 · Synergies +0.4",
+              "form": null,
+              "img": "/assets/champion/Orianna.png",
+              "matchup": "+0.4",
+              "name": "Orianna",
+              "synergy": "+0.4",
+              "thin": false,
+              "total": "+0.9"
+            },
+            "duel": {
+              "chevrons": 0,
+              "side": "even",
+              "text": "-0.1"
+            },
+            "enemy": {
+              "corrected": false,
+              "detail": "Matchups -0.2 · Synergies -0.3",
+              "form": null,
+              "img": "/assets/champion/Ahri.png",
+              "matchup": "-0.2",
+              "name": "Ahri",
+              "synergy": "-0.3",
+              "thin": false,
+              "total": "-0.5"
+            }
+          },
+          {
+            "ally": {
+              "corrected": false,
+              "detail": "Matchups -2.3 · Synergies -2.1",
+              "form": null,
+              "img": "/assets/champion/Caitlyn.png",
+              "matchup": "-2.3",
+              "name": "Caitlyn",
+              "synergy": "-2.1",
+              "thin": false,
+              "total": "-4.3"
+            },
+            "duel": {
+              "chevrons": 0,
+              "side": "even",
+              "text": "-0.1"
+            },
+            "enemy": {
+              "corrected": false,
+              "detail": "Matchups -0.1 · Synergies +1.4",
+              "form": null,
+              "img": "/assets/champion/Jinx.png",
+              "matchup": "-0.1",
+              "name": "Jinx",
+              "synergy": "+1.4",
+              "thin": false,
+              "total": "+1.3"
+            }
+          },
+          {
+            "ally": {
+              "corrected": false,
+              "detail": "Matchups -0.7 · Synergies -0.7",
+              "form": null,
+              "img": "/assets/champion/Nautilus.png",
+              "matchup": "-0.7",
+              "name": "Nautilus",
+              "synergy": "-0.7",
+              "thin": false,
+              "total": "-1.4"
+            },
+            "duel": {
+              "chevrons": 0,
+              "side": "even",
+              "text": "-0.7"
+            },
+            "enemy": {
+              "corrected": false,
+              "detail": "Matchups +1.3 · Synergies +0.2",
+              "form": null,
+              "img": "/assets/champion/Thresh.png",
+              "matchup": "+1.3",
+              "name": "Thresh",
+              "synergy": "+0.2",
+              "thin": false,
+              "total": "+1.6"
+            }
+          }
+        ]
+      },
+      "build": {
+        "available": true,
+        "blocks": [
+          {
+            "items": [
+              {
+                "id": 1120,
+                "img": "/assets/item/1120.png",
+                "name": "Doran's Helm",
+                "owned": true
+              },
+              {
+                "id": 2003,
+                "img": "/assets/item/2003.png",
+                "name": "Health Potion",
+                "owned": false
+              },
+              {
+                "id": 3340,
+                "img": "/assets/item/3340.png",
+                "name": "Stealth Ward",
+                "owned": true
+              }
+            ],
+            "title": "Départ (58%)"
+          },
+          {
+            "items": [
+              {
+                "id": 3083,
+                "img": "/assets/item/3083.png",
+                "name": "Warmog's Armor",
+                "owned": false
+              },
+              {
+                "id": 3009,
+                "img": "/assets/item/3009.png",
+                "name": "Boots of Swiftness",
+                "owned": false
+              },
+              {
+                "id": 3084,
+                "img": "/assets/item/3084.png",
+                "name": "Heartsteel",
+                "owned": false
+              }
+            ],
+            "title": "Core (105%, bottes 87%)"
+          },
+          {
+            "items": [
+              {
+                "id": 3065,
+                "img": "/assets/item/3065.png",
+                "name": "Spirit Visage",
+                "owned": false
+              },
+              {
+                "id": 3742,
+                "img": "/assets/item/3742.png",
+                "name": "Dead Man's Plate",
+                "owned": false
+              },
+              {
+                "id": 3143,
+                "img": "/assets/item/3143.png",
+                "name": "Randuin's Omen",
+                "owned": false
+              },
+              {
+                "id": 3748,
+                "img": "/assets/item/3748.png",
+                "name": "Titanic Hydra",
+                "owned": false
+              },
+              {
+                "id": 3075,
+                "img": "/assets/item/3075.png",
+                "name": "Thornmail",
+                "owned": false
+              },
+              {
+                "id": 2502,
+                "img": "/assets/item/2502.png",
+                "name": "Unending Despair",
+                "owned": false
+              },
+              {
+                "id": 4401,
+                "img": "/assets/item/4401.png",
+                "name": "Force of Nature",
+                "owned": false
+              },
+              {
+                "id": 6665,
+                "img": "/assets/item/6665.png",
+                "name": "Jak'Sho, The Protean",
+                "owned": false
+              }
+            ],
+            "title": "Situationnels"
+          }
+        ],
+        "complete": false,
+        "label": "DrMundo top",
+        "next": {
+          "cost": null,
+          "gold": 857,
+          "id": 3083,
+          "img": "/assets/item/3083.png",
+          "missing": null,
+          "name": "Warmog's Armor",
+          "owned": false
+        },
+        "skills": {
+          "current": "E 5 Q 5 R 2 W 1",
+          "levels": "Q E Q W Q R E E E E R Q Q",
+          "max_order": "E > Q > W",
+          "playrate": 77
+        },
+        "substitutions": [
+          {
+            "category": "Rune 2",
+            "duel_games": 40,
+            "duel_share": 0.2722301639278707,
+            "general_listed": true,
+            "general_share": 0.12501319249698312,
+            "new": "Conditioning",
+            "old": "Second Wind",
+            "reason": "27% vs 13% en général (40 parties)"
+          },
+          {
+            "category": "Sorts",
+            "duel_games": 40,
+            "duel_share": 0.1664527341324829,
+            "general_listed": false,
+            "general_share": 0.0781518407681029,
+            "new": "Ignite+Ghost",
+            "old": "Teleport+Flash",
+            "reason": "17% vs <8% en général (40 parties)"
+          }
+        ],
+        "tracking": true
+      },
+      "clock": "25:00",
+      "curve": {
+        "chart": "<svg class=\"chart\" viewBox=\"0 0 736 220\" role=\"img\" aria-labelledby=\"enpartie-t enpartie-d\"><title id=\"enpartie-t\">Chance de victoire en direct</title><desc id=\"enpartie-d\">Probabilité de victoire de ton équipe depuis 0 min, 56 % maintenant</desc><defs><linearGradient id=\"enpartie-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"70.0\" x2=\"702.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"0.333333\" style=\"stop-color:var(--violet)\"/><stop offset=\"0.666667\" style=\"stop-color:var(--mint)\"/><stop offset=\"1\" style=\"stop-color:oklch(0.9 0.14 95)\"/></linearGradient><linearGradient id=\"enpartie-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"50.0\" y2=\"160.0\"><stop offset=\"0\" style=\"stop-color:var(--mint);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--blue);stop-opacity:0\"/></linearGradient></defs><rect x=\"70\" y=\"50.0\" width=\"632\" height=\"55.0\" style=\"fill:oklch(0.82 0.15 165 / 0.05)\"/><rect x=\"70\" y=\"105.0\" width=\"632\" height=\"55.0\" style=\"fill:oklch(0.72 0.21 345 / 0.06)\"/><line x1=\"70\" x2=\"702\" y1=\"160.0\" y2=\"160.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.12)\"/><text class=\"ch-tick\" x=\"58\" y=\"164.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">0 %</text><line x1=\"70\" x2=\"702\" y1=\"105.0\" y2=\"105.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.45);stroke-dasharray:4 5\"/><text class=\"ch-tick\" x=\"58\" y=\"109.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">50 %</text><line x1=\"70\" x2=\"702\" y1=\"50.0\" y2=\"50.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.12)\"/><text class=\"ch-tick\" x=\"58\" y=\"54.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">100 %</text><text class=\"ch-tick\" x=\"70.0\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">0 min</text><text class=\"ch-tick\" x=\"196.4\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 min</text><text class=\"ch-tick\" x=\"322.8\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">10 min</text><text class=\"ch-tick\" x=\"449.2\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">15 min</text><text class=\"ch-tick\" x=\"575.6\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">20 min</text><text class=\"ch-tick\" x=\"702.0\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">25 min</text><path data-fade=\"1\" data-delay=\"900\" d=\"M70.0,104.8 L82.6,104.8 L95.3,104.8 L107.9,104.8 L120.6,100.5 L133.2,100.6 L145.8,91.6 L158.5,96.8 L171.1,100.3 L183.8,100.5 L196.4,90.4 L209.0,99.4 L221.7,99.5 L234.3,108.5 L247.0,103.2 L259.6,104.2 L272.2,98.9 L284.9,98.9 L297.5,95.8 L310.2,101.3 L322.8,101.4 L335.4,109.5 L348.1,98.4 L360.7,111.2 L373.4,111.2 L386.0,111.2 L398.6,108.2 L411.3,110.7 L423.9,121.3 L436.6,114.6 L449.2,114.5 L461.8,116.5 L474.5,121.6 L487.1,119.5 L499.8,112.7 L512.4,106.9 L525.0,110.8 L537.7,105.0 L550.3,109.1 L563.0,109.2 L575.6,115.0 L588.2,103.2 L600.9,98.7 L613.5,104.4 L626.2,111.5 L638.8,105.3 L651.4,104.0 L664.1,99.4 L676.7,104.2 L689.4,98.4 L702.0,98.6 L702.0,160.0 L70.0,160.0 Z\" style=\"fill:url(#enpartie-a0)\"/><path class=\"ch-line\" data-trace=\"1200\" data-delay=\"200\" d=\"M70.0,104.8 L82.6,104.8 L95.3,104.8 L107.9,104.8 L120.6,100.5 L133.2,100.6 L145.8,91.6 L158.5,96.8 L171.1,100.3 L183.8,100.5 L196.4,90.4 L209.0,99.4 L221.7,99.5 L234.3,108.5 L247.0,103.2 L259.6,104.2 L272.2,98.9 L284.9,98.9 L297.5,95.8 L310.2,101.3 L322.8,101.4 L335.4,109.5 L348.1,98.4 L360.7,111.2 L373.4,111.2 L386.0,111.2 L398.6,108.2 L411.3,110.7 L423.9,121.3 L436.6,114.6 L449.2,114.5 L461.8,116.5 L474.5,121.6 L487.1,119.5 L499.8,112.7 L512.4,106.9 L525.0,110.8 L537.7,105.0 L550.3,109.1 L563.0,109.2 L575.6,115.0 L588.2,103.2 L600.9,98.7 L613.5,104.4 L626.2,111.5 L638.8,105.3 L651.4,104.0 L664.1,99.4 L676.7,104.2 L689.4,98.4 L702.0,98.6\" style=\"stroke:url(#enpartie-g0);stroke-width:3\"/><circle class=\"ch-end\" data-pop=\"1\" data-delay=\"1400\" cx=\"702.0\" cy=\"98.6\" r=\"9\"/><g data-fade=\"1\" data-delay=\"1500\"><rect class=\"ch-label-box\" x=\"665.6\" y=\"48.6\" width=\"56.4\" height=\"30\" rx=\"4\"/><text class=\"ch-label\" x=\"678.6\" y=\"68.6\">56 %</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"1080\"><circle cx=\"259.6\" cy=\"104.2\" r=\"7\" style=\"stroke:oklch(0.88 0.14 85)\"/><text class=\"ch-mark-label\" x=\"259.6\" y=\"82.2\" text-anchor=\"middle\" style=\"fill:oklch(0.88 0.14 85)\">Tour</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"1374\"><circle cx=\"331.2\" cy=\"106.8\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"331.2\" y=\"134.8\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Dragon adverse</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"1496\"><circle cx=\"360.7\" cy=\"111.2\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"360.7\" y=\"139.2\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Héraut adverse</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"1790\"><circle cx=\"432.3\" cy=\"116.9\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"432.3\" y=\"144.9\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Tour adverse</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"2068\"><circle cx=\"499.8\" cy=\"112.7\" r=\"7\" style=\"stroke:oklch(0.76 0.18 45)\"/><text class=\"ch-mark-label\" x=\"499.8\" y=\"90.7\" text-anchor=\"middle\" style=\"fill:oklch(0.76 0.18 45)\">Dragon</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"2380\"><circle cx=\"575.6\" cy=\"115.0\" r=\"7\" style=\"stroke:oklch(0.74 0.22 310)\"/><text class=\"ch-mark-label\" x=\"575.6\" y=\"93.0\" text-anchor=\"middle\" style=\"fill:oklch(0.74 0.22 310)\">Nashor</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"2484\"><circle cx=\"600.9\" cy=\"98.7\" r=\"7\" style=\"stroke:oklch(0.88 0.14 85)\"/><text class=\"ch-mark-label\" x=\"600.9\" y=\"76.7\" text-anchor=\"middle\" style=\"fill:oklch(0.88 0.14 85)\">Tour</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"2796\"><circle cx=\"676.7\" cy=\"104.2\" r=\"7\" style=\"stroke:oklch(0.86 0.15 110)\"/><text class=\"ch-mark-label\" x=\"676.7\" y=\"82.2\" text-anchor=\"middle\" style=\"fill:oklch(0.86 0.15 110)\">Inhib.</text></g></svg>",
+        "note": null
+      },
+      "delta": 5,
+      "model_missing": false,
+      "p": 56,
+      "plan": null,
+      "points": 51,
+      "state": "live",
+      "train_command": "python -m src.winprob.retrain --force"
+    },
+    "minimize": null,
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "game",
+      "label": "En partie",
+      "open": true
+    }
+  }
+}

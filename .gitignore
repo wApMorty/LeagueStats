@@ -45,3 +45,6 @@ docs/presentation/video/out/
 
 # Schémas régénérés par tauri-build
 rust/crates/ls-app/gen/
+
+# Captures de `cargo xtask shots` (SPEC-67) : l'index seul est commité
+docs/migration/shots/*.png

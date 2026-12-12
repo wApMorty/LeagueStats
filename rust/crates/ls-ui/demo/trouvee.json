@@ -1,0 +1,35 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "queue",
+      "label": "En file",
+      "open": true
+    },
+    "close": null,
+    "found": {
+      "auto_accept": false,
+      "enter_wait": 1.5,
+      "hold_max": 30.0,
+      "phase": "ReadyCheck",
+      "ready_check": {
+        "response": "None",
+        "state": "InProgress"
+      },
+      "remaining": 6.0,
+      "total": 10.0
+    },
+    "get_motion": "reduit",
+    "minimize": null,
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "queue",
+      "label": "En file",
+      "open": true
+    }
+  }
+}

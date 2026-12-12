@@ -1,0 +1,33 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "queue",
+      "label": "En file",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "minimize": null,
+    "queue": {
+      "auto_accept": false,
+      "can_start": false,
+      "elapsed": 47.5,
+      "estimated": 190.0,
+      "in_lobby": true,
+      "phase": "Matchmaking",
+      "queue": "Classée solo/duo",
+      "searching": true
+    },
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "queue",
+      "label": "En file",
+      "open": true
+    }
+  }
+}

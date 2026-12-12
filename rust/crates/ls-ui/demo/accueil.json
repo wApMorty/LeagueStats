@@ -1,6 +1,152 @@
 {
   "commands": {
-    "client_status": { "kind": "idle", "label": "Hors partie", "open": true },
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "goal_drop": {
+      "cards": [
+        {
+          "hold": "Tenu 2 fois sur les 3 dernières · acquis à 4 sur 5",
+          "hue": 290,
+          "id": 1,
+          "kind": "goal",
+          "label": "Écart d'XP @15",
+          "marks": [
+            true,
+            true,
+            false,
+            null,
+            null
+          ],
+          "role": "Top",
+          "since": "Actif depuis 3 parties",
+          "tag": "Axe 1 · proposé par le coach",
+          "target": "≥ +120"
+        },
+        {
+          "hue": 230,
+          "kind": "free",
+          "proposal": {
+            "metric": "deaths_per_10",
+            "reference": "objective",
+            "text": "Le coach propose « Morts / 10 min » : +0,42 σ face à l'objectif OneTricks sur tes 10 dernières parties, au-dessus de l'objectif : ta marge la plus faible. Pas un défaut avéré."
+          }
+        }
+      ],
+      "minimum": 5,
+      "note": "1 axe actif sur 2",
+      "notice": null,
+      "options": [
+        {
+          "label": "CS @10",
+          "metric": "cs_10"
+        },
+        {
+          "label": "Écart d'or @15",
+          "metric": "gold_diff_15"
+        },
+        {
+          "label": "Morts avant 14 min",
+          "metric": "deaths_before_14"
+        },
+        {
+          "label": "Morts en solo",
+          "metric": "solo_deaths"
+        },
+        {
+          "label": "Morts / 10 min",
+          "metric": "deaths_per_10"
+        },
+        {
+          "label": "Morts sans contrepartie avant 14 min",
+          "metric": "untraded_deaths_14"
+        },
+        {
+          "label": "Dégâts / min",
+          "metric": "damage_per_min"
+        },
+        {
+          "label": "Dégâts aux structures / min",
+          "metric": "structure_damage_per_min"
+        }
+      ],
+      "role": "top",
+      "role_label": "Top"
+    },
+    "goal_set": {
+      "cards": [
+        {
+          "hold": "Tenu 2 fois sur les 3 dernières · acquis à 4 sur 5",
+          "hue": 290,
+          "id": 1,
+          "kind": "goal",
+          "label": "Écart d'XP @15",
+          "marks": [
+            true,
+            true,
+            false,
+            null,
+            null
+          ],
+          "role": "Top",
+          "since": "Actif depuis 3 parties",
+          "tag": "Axe 1 · proposé par le coach",
+          "target": "≥ +120"
+        },
+        {
+          "hue": 230,
+          "kind": "free",
+          "proposal": {
+            "metric": "deaths_per_10",
+            "reference": "objective",
+            "text": "Le coach propose « Morts / 10 min » : +0,42 σ face à l'objectif OneTricks sur tes 10 dernières parties, au-dessus de l'objectif : ta marge la plus faible. Pas un défaut avéré."
+          }
+        }
+      ],
+      "minimum": 5,
+      "note": "1 axe actif sur 2",
+      "notice": null,
+      "options": [
+        {
+          "label": "CS @10",
+          "metric": "cs_10"
+        },
+        {
+          "label": "Écart d'or @15",
+          "metric": "gold_diff_15"
+        },
+        {
+          "label": "Morts avant 14 min",
+          "metric": "deaths_before_14"
+        },
+        {
+          "label": "Morts en solo",
+          "metric": "solo_deaths"
+        },
+        {
+          "label": "Morts / 10 min",
+          "metric": "deaths_per_10"
+        },
+        {
+          "label": "Morts sans contrepartie avant 14 min",
+          "metric": "untraded_deaths_14"
+        },
+        {
+          "label": "Dégâts / min",
+          "metric": "damage_per_min"
+        },
+        {
+          "label": "Dégâts aux structures / min",
+          "metric": "structure_damage_per_min"
+        }
+      ],
+      "role": "top",
+      "role_label": "Top"
+    },
     "home": {
       "adherence": {
         "rows": [
@@ -57,7 +203,7 @@
         ],
         "minimum": 5,
         "note": "1 axe actif sur 2",
-        "notice": "Axe clos",
+        "notice": null,
         "options": [
           {
             "label": "CS @10",
@@ -108,19 +254,19 @@
             "win": false
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "26:52",
             "href": "/parties/8072479575",
             "outcome": "Défaite",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": false
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "30:11",
             "href": "/parties/8072408355",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
@@ -148,99 +294,99 @@
             "win": true
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "30:22",
             "href": "/parties/8071064658",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "30:22",
             "href": "/parties/8070991774",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "28:17",
             "href": "/parties/8070958969",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "47:19",
             "href": "/parties/8070847371",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "23:28",
             "href": "/parties/8070832308",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "01:11",
             "href": "/parties/8070830213",
             "outcome": "Défaite",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": false
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "31:09",
             "href": "/parties/8065497017",
             "outcome": "Défaite",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": false
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "40:58",
             "href": "/parties/8065457477",
             "outcome": "Défaite",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": false
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "22:43",
             "href": "/parties/8065417410",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "38:02",
             "href": "/parties/8065380343",
             "outcome": "Défaite",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": false
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "11:31",
             "href": "/parties/8065117019",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "16:43",
             "href": "/parties/8065123544",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           },
           {
@@ -252,11 +398,11 @@
             "win": false
           },
           {
-            "champion": "Champion 83",
+            "champion": "Yorick",
             "duration": "26:30",
             "href": "/parties/8065066276",
             "outcome": "Victoire",
-            "portrait": null,
+            "portrait": "/assets/champion/Yorick.png",
             "win": true
           }
         ],
@@ -372,155 +518,17 @@
         }
       ]
     },
-    "goal_set": {
-      "cards": [
-        {
-          "hold": "Tenu 2 fois sur les 3 dernières · acquis à 4 sur 5",
-          "hue": 290,
-          "id": 1,
-          "kind": "goal",
-          "label": "Écart d'XP @15",
-          "marks": [
-            true,
-            true,
-            false,
-            null,
-            null
-          ],
-          "role": "Top",
-          "since": "Actif depuis 3 parties",
-          "tag": "Axe 1 · proposé par le coach",
-          "target": "≥ +120"
-        },
-        {
-          "hue": 230,
-          "kind": "free",
-          "proposal": {
-            "metric": "deaths_per_10",
-            "reference": "objective",
-            "text": "Le coach propose « Morts / 10 min » : +0,42 σ face à l'objectif OneTricks sur tes 10 dernières parties, au-dessus de l'objectif : ta marge la plus faible. Pas un défaut avéré."
-          }
-        }
-      ],
-      "minimum": 5,
-      "note": "1 axe actif sur 2",
-      "notice": "Axe clos",
-      "options": [
-        {
-          "label": "CS @10",
-          "metric": "cs_10"
-        },
-        {
-          "label": "Écart d'or @15",
-          "metric": "gold_diff_15"
-        },
-        {
-          "label": "Morts avant 14 min",
-          "metric": "deaths_before_14"
-        },
-        {
-          "label": "Morts en solo",
-          "metric": "solo_deaths"
-        },
-        {
-          "label": "Morts / 10 min",
-          "metric": "deaths_per_10"
-        },
-        {
-          "label": "Morts sans contrepartie avant 14 min",
-          "metric": "untraded_deaths_14"
-        },
-        {
-          "label": "Dégâts / min",
-          "metric": "damage_per_min"
-        },
-        {
-          "label": "Dégâts aux structures / min",
-          "metric": "structure_damage_per_min"
-        }
-      ],
-      "role": "top",
-      "role_label": "Top"
-    },
-    "goal_drop": {
-      "cards": [
-        {
-          "hold": "Tenu 2 fois sur les 3 dernières · acquis à 4 sur 5",
-          "hue": 290,
-          "id": 1,
-          "kind": "goal",
-          "label": "Écart d'XP @15",
-          "marks": [
-            true,
-            true,
-            false,
-            null,
-            null
-          ],
-          "role": "Top",
-          "since": "Actif depuis 3 parties",
-          "tag": "Axe 1 · proposé par le coach",
-          "target": "≥ +120"
-        },
-        {
-          "hue": 230,
-          "kind": "free",
-          "proposal": {
-            "metric": "deaths_per_10",
-            "reference": "objective",
-            "text": "Le coach propose « Morts / 10 min » : +0,42 σ face à l'objectif OneTricks sur tes 10 dernières parties, au-dessus de l'objectif : ta marge la plus faible. Pas un défaut avéré."
-          }
-        }
-      ],
-      "minimum": 5,
-      "note": "1 axe actif sur 2",
-      "notice": "Axe clos",
-      "options": [
-        {
-          "label": "CS @10",
-          "metric": "cs_10"
-        },
-        {
-          "label": "Écart d'or @15",
-          "metric": "gold_diff_15"
-        },
-        {
-          "label": "Morts avant 14 min",
-          "metric": "deaths_before_14"
-        },
-        {
-          "label": "Morts en solo",
-          "metric": "solo_deaths"
-        },
-        {
-          "label": "Morts / 10 min",
-          "metric": "deaths_per_10"
-        },
-        {
-          "label": "Morts sans contrepartie avant 14 min",
-          "metric": "untraded_deaths_14"
-        },
-        {
-          "label": "Dégâts / min",
-          "metric": "damage_per_min"
-        },
-        {
-          "label": "Dégâts aux structures / min",
-          "metric": "structure_damage_per_min"
-        }
-      ],
-      "role": "top",
-      "role_label": "Top"
-    },
-    "get_motion": "reduit",
-    "set_motion": null,
     "minimize": null,
-    "toggle_maximize": null,
-    "close": null,
+    "set_motion": null,
     "start_dragging": null,
-    "start_resize_dragging": null
+    "start_resize_dragging": null,
+    "toggle_maximize": null
   },
   "events": {
-    "phase": { "kind": "idle", "label": "Hors partie", "open": true }
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
   }
 }

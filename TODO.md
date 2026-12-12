@@ -210,7 +210,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 363 | Draft (2/2) : loadout, runes et `rune_logic`, skins, échanges, plan | 5 | 362 | ⬜ |
 | 364 | File, partie trouvée, en partie | 5 | 361 | ⬜ |
 | 365 | Overlay : seconde fenêtre, clics traversants (Windows), absente sous Linux | 3 | 364 | ⬜ |
-| 366 | `cargo xtask shots` (Rust et Python, deux tailles) et données `demo/` des écrans 6a | 5 | 360 | ⬜ |
+| 366 | `cargo xtask shots` (Rust et Python, deux tailles) et données `demo/` des écrans 6a | 5 | 360 | ✅ 9 scènes du client Python, dump reproductible, 36 captures aux deux tailles ; accueil identique des deux côtés |
 | 367 | Mesure de la draft vue, recette de @pj35, BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 362 à 366 | ⬜ |
 
 ### SPEC-68 — Phase 6b : écrans hors partie

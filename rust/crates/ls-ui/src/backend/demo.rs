@@ -1,4 +1,5 @@
-//! Données figées de `demo/`, une par scène : `{"commands": {nom: réponse}, "events": {nom: charge}}`.
+//! Données figées de `demo/`, une par scène : `{"commands": {nom: réponse}, "events": {nom: charge}}`,
+//! écrites par `python -m scripts.parity.demo_views --dump` (les vues du client Python).
 //!
 //! La scène vient de l'adresse (`?scene=draft-pick`). Une commande sans réponse dans la scène est
 //! refusée, comme dans l'application.
@@ -10,7 +11,17 @@ use serde_json::Value;
 use super::unreadable;
 
 /// Scènes disponibles ; la première est celle d'une adresse sans scène.
-pub(crate) const SCENES: &[(&str, &str)] = &[("accueil", include_str!("../../demo/accueil.json"))];
+pub(crate) const SCENES: &[(&str, &str)] = &[
+    ("accueil", include_str!("../../demo/accueil.json")),
+    ("file", include_str!("../../demo/file.json")),
+    ("trouvee", include_str!("../../demo/trouvee.json")),
+    ("draft-bans", include_str!("../../demo/draft-bans.json")),
+    ("draft-pick", include_str!("../../demo/draft-pick.json")),
+    ("draft-lock", include_str!("../../demo/draft-lock.json")),
+    ("chargement", include_str!("../../demo/chargement.json")),
+    ("en-partie", include_str!("../../demo/en-partie.json")),
+    ("fin", include_str!("../../demo/fin.json")),
+];
 
 /// La charge `name` de la section `section` (`commands` ou `events`) de la scène.
 pub(crate) fn read<T: DeserializeOwned>(
@@ -77,7 +88,7 @@ pub use source::DemoBackend;
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use ls_domain::view::ClientStatus;
+    use ls_domain::view::{AxesView, ClientStatus, HomeView};
 
     use super::*;
 
@@ -111,6 +122,28 @@ mod tests {
                 read::<Value>(scene, "commands", command).unwrap();
             }
             read::<ClientStatus>(scene, "events", "phase").unwrap();
+        }
+    }
+
+    #[test]
+    fn chaque_scene_se_lit_dans_les_types_de_ls_domain() {
+        // Les vues pas encore écrites (draft, file, partie trouvée, en partie) viennent avec 362 à 364.
+        for (scene, _) in SCENES {
+            let status: ClientStatus = read(scene, "events", "phase").unwrap();
+            assert_eq!(
+                status,
+                read(scene, "commands", "client_status").unwrap(),
+                "{scene}"
+            );
+            assert_eq!(
+                read::<String>(scene, "commands", "get_motion").unwrap(),
+                "reduit"
+            );
+        }
+        let home: HomeView = read("accueil", "commands", "home").unwrap();
+        assert!(home.axes.is_some() && !home.last.games.is_empty());
+        for command in ["goal_set", "goal_drop"] {
+            read::<AxesView>("accueil", "commands", command).unwrap();
         }
     }
 

@@ -7036,7 +7036,11 @@ name = "xtask"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "chromiumoxide",
+ "futures",
  "serde_json",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]

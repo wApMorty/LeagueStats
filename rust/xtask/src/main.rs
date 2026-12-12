@@ -1,5 +1,7 @@
 //! Tâches de développement du workspace. `cargo xtask layers` vérifie le graphe des couches
-//! (SPEC-61 §4.1) à partir de `cargo metadata`.
+//! (SPEC-61 §4.1) à partir de `cargo metadata` ; `cargo xtask shots` capture les écrans (SPEC-67).
+
+mod shots;
 
 use std::process::{Command, ExitCode};
 
@@ -177,9 +179,13 @@ fn layers() -> Result<()> {
 
 /// Route la sous-commande demandée.
 fn run() -> Result<()> {
-    match std::env::args().nth(1).as_deref() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
         Some("layers") => layers(),
-        _ => Err(anyhow!("usage : cargo xtask layers")),
+        Some("shots") => shots::run(&args[1..]),
+        _ => Err(anyhow!(
+            "usage : cargo xtask layers | cargo xtask shots [--screens a,b] [--out dossier] [--python]"
+        )),
     }
 }
 

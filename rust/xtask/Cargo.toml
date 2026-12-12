@@ -11,3 +11,8 @@ workspace = true
 [dependencies]
 anyhow = { workspace = true }
 serde_json = { workspace = true }
+tempfile = { workspace = true }
+# `shots` : navigateur headless, comme `tools/spike-lolalytics` (même version, déjà au `Cargo.lock`).
+chromiumoxide = "0.9"
+futures = { workspace = true }
+tokio = { workspace = true, features = ["process", "time", "io-util", "net", "sync"] }
