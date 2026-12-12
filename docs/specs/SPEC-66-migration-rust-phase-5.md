@@ -1,6 +1,8 @@
 # SPEC-66 — Migration Rust, phase 5 : `ls-lcu` et `ls-live` (client LCU, boucle du Live Coach)
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
+**Statut** : 🟠 Code livré le 2026-12-12 (350 à 358, écarts en §8) ; restent les ~10 parties à enregistrer et
+les 3 parties de recette avec `ls-coach`, par @pj35 (critères 4 et 7, « Phase 5 » de BASELINE.md). Rédigée
+le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 5 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-lcu` : client LCU, boucle du Live Coach ; parité sur
@@ -151,3 +153,52 @@ une partie classée de @pj35.
 - ❌ Proxy LCU du client (`lcu_proxy.py`) et lobby : phase 6.
 - ❌ Lecture de stdin (`commands.py`) : non portée (SPEC-65 §2).
 - ❌ Écriture vers le client pendant l'enregistrement : l'enregistreur ne fait que lire.
+
+## 8. Écarts d'implémentation
+
+Consignés pendant `/implement` (tâches 350 à 358, 2026-12-12).
+
+**Reste à @pj35**
+
+- Enregistrer ~10 parties (`python -m scripts.parity.record_lcu`), puis `python -m scripts.parity.dump
+  live_replay` et `cargo test -p ls-live --test replay`. L'enregistreur n'a tourné que contre un faux client.
+- Trois parties avec `ls-coach` (Live Coach Python fermé). La Live Client API (port 2999) n'a été lue que
+  par des tests : que son certificat vienne de la même racine Riot reste à vérifier.
+
+**Structure**
+
+- Supervision (§2) : chaque tâche est une `Step`, rejouée par `serve`, qui rattrape un `panic`
+  (`catch_unwind`) et reprend la tâche **avec son état** après 5 s. Relancée à neuf par `JoinHandle`, la
+  draft survolerait une seconde fois et l'après-partie perdrait l'écran de fin.
+- `Event` porte aussi `Final` (analyse de fin de draft), et `Draft`, `Final` et `Scout` acceptent `None`
+  (écran à vider). `reality.rs` est séparé d'`outcome.rs`.
+- `Reply::Yielded` : une requête cédée à la draft est remise à plus tard, jamais comptée en échec.
+- Le journal des tours de `ls-coach` est dans `logs/`, à côté de la base ; `baseline.py --logs` le relit.
+- Enregistrements au-delà de 1 Mo compressés en gzip (et non zstd) : bibliothèque standard de Python.
+- Le rejeu Python est dans `scripts/parity/live_replay.py`, importé par `dump.py`.
+
+**Différences voulues avec le Python**
+
+- Survol du ban actif selon `auto_ban_hover` : en Python, ce code n'est jamais atteint.
+- File : une acceptation refusée est retentée au tour suivant, et une seconde partie trouvée moins de 5 s
+  après la première est acceptée tout de suite. Le Python ne remet jamais son état à zéro hors de
+  `ReadyCheck` ; le rejeu corrige ce point côté Python pour comparer le reste.
+- Premier survol : bans de l'état courant exclus, et non ceux de l'état précédent.
+- Les postes adverses sont rangés avec la prédiction (le Python ne garde que les alliés).
+- Photo de LP gardée en mémoire tant que le compte est inconnu ; rattrapage du démarrage fait après la
+  draft, si le coach est lancé pendant celle-ci.
+- Modèle de win chance relu à chaque partie et à chaque éclairage ; a priori de draft nul si la base est
+  illisible. Le pas de l'éclaireur attend une tâche finie, 1 s au plus (250 ms en Python).
+
+**Non porté**
+
+- Choix manuel d'une page de runes (phase 6), rapport d'après-partie en console, lignes de statistiques de
+  la collecte, notification de LP par WebSocket (lue par requête).
+
+**Rejeu (critères 4 et 5)**
+
+- 38 décisions identiques sur deux enregistrements synthétiques : une partie complète, une esquive suivie
+  d'une draft avec échange de champion. Les pages OneTricks de Teemo y tiennent lieu de pages d'Olaf.
+- Le rejeu a trouvé un écart : un `summonerId` anonymisé (un texte) faisait perdre les sets d'objets.
+- Il compare des bases importées puis recalculées (`after_scrape`) : sans ce recalcul, le K du shrink retombe
+  sur son repli et les probabilités bougent de 3 à 6 points. `ls-coach` le signale au lancement.

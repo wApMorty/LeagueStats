@@ -91,7 +91,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟠 implémentée, scrape croisé à faire |
 | 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | ✅ |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟠 implémentée, recette à faire |
-| 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟡 rédigée |
+| 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟠 code livré, parties réelles à faire |
 | 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟡 rédigée |
 | 6b | Écrans hors partie | SPEC-68 | 🟡 rédigée |
 | 7 | Bascule : import des données, exécutable, suppression du Python | SPEC-69 | 🟡 rédigée |

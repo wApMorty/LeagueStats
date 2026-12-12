@@ -103,6 +103,9 @@ pour les flottants. Un écart est soit un bug Rust, soit un bug Python document�
   (`recommend(&Context, &DraftState)`), bans et cache `pool_bans`, analyse finale, conseils, instantané et
   décision de build, égal au Python sur 697 drafts déroulées pick par pick ; p90 d'une recommandation
   0,28 ms contre 14,1 ms ([BASELINE.md](../migration/BASELINE.md), « Phase 4 »).
+- Phase 5, code livré le 2026-12-12 (SPEC-66) : `ls-lcu` (certificat Riot épinglé, `trait Lcu`) et `ls-live`
+  (boucle, après-partie, collecte et éclaireur en tâches `tokio` relancées après un `panic`), décisions égales
+  au Python sur deux enregistrements synthétiques. Restent les parties réelles, par `ls-coach`.
 
 - Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
 - Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.
