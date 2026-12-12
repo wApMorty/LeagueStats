@@ -12,6 +12,9 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 
+# SQL : `split(";\n")` des tests et empreintes des migrations sqlx (CI Windows)
+*.sql text eol=lf
+
 # Windows batch files
 *.bat text eol=crlf
 *.cmd text eol=crlf
