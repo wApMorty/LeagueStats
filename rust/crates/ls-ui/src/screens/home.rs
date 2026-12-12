@@ -6,23 +6,14 @@
 //! clore un axe ne remplace que les places d'axe, comme le fragment `htmx` du Python. Les liens vers les
 //! écrans de la phase 6b (carte de rang, partie) n'ont pas de `href` jusqu'à eux.
 
+use super::{ErrorPage, replay};
+use crate::api;
 use leptos::html::{Main, Section};
-use leptos::leptos_dom::helpers::request_animation_frame;
 use leptos::prelude::*;
 use ls_domain::view::{
     AxesView, FreeCard, GoalCard, GoalOption, GoalSlot, HomeView, LastGame, RankCard, Refusal,
     ResultTable,
 };
-use web_sys::Element;
-
-use super::ErrorPage;
-use crate::{api, motion};
-
-/// Les animations d'entrée et sans fin d'un fragment qui vient d'arriver (`htmx:load` de `shell.js`).
-fn replay(element: &Element) {
-    motion::intro(element);
-    motion::ambient(element);
-}
 
 /// Écrit sur les axes puis, si la base a accepté, remplace les places d'axe ; sinon le refus s'affiche
 /// à la place du message.
@@ -35,11 +26,7 @@ fn apply(
         match call.await {
             Ok(fresh) => {
                 axes.set(Some(fresh));
-                request_animation_frame(move || {
-                    if let Some(section) = section.get_untracked() {
-                        replay(&section);
-                    }
-                });
+                replay(section);
             }
             Err(refusal) => axes.update(|current| {
                 if let Some(current) = current {
@@ -453,11 +440,7 @@ pub(crate) fn Home() -> impl IntoView {
                 axes.set(view.axes.clone());
                 home.set(Some(view));
                 // Le contenu arrive après la première image : il joue ses animations d'entrée à son tour.
-                request_animation_frame(move || {
-                    if let Some(page) = page.get_untracked() {
-                        replay(&page);
-                    }
-                });
+                replay(page);
             }
             Err(refusal) => failure.set(Some(refusal.message)),
         }

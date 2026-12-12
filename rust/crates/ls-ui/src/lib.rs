@@ -10,6 +10,7 @@
 pub mod api;
 mod app;
 mod backend;
+mod ban_logic;
 mod motion;
 mod nav;
 mod screens;

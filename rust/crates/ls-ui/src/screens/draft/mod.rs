@@ -1,0 +1,367 @@
+//! Écran de draft (`draft.html`, `draft.js`, `champions.js`) : la scène que l'application construit
+//! (`StageView`), dessinée avec les mêmes éléments, classes et attributs `data-*` que les gabarits
+//! Python, pour que `style.css` et `motion.js` s'appliquent sans retouche.
+//!
+//! Synchronisation : chaque bloc de la scène a sa clé et son empreinte (`data-key`, `data-sig`). Un
+//! bloc dont l'empreinte n'a pas bougé n'est pas touché, un bloc modifié est recréé et rejoue ses
+//! animations d'entrée, comme `sync()` de `draft.js`. Les listes passent par `<For>` à clé
+//! `(clé, empreinte)`, le reste par des mémos qui ne notifient que sur un changement.
+//!
+//! Local à l'écran : chrono entre deux instantanés, jauge, échelle (1 920 × 950), sélection retenue
+//! quelques secondes après un clic, bandeaux de refus. Le loadout, les runes, les skins, les échanges et
+//! le plan de jeu (tâche 363) ont leur emplacement dans la page, vide.
+#![allow(
+    clippy::large_types_passed_by_value,
+    reason = "`Local` réunit des poignées de signaux `Copy` (168 octets en WASM) : Leptos les passe par valeur"
+)]
+
+mod actions;
+mod grimoire;
+mod view;
+
+use std::time::Duration;
+
+use leptos::html::{Div, Main};
+use leptos::leptos_dom::helpers::{
+    request_animation_frame, set_interval_with_handle, window_event_listener,
+};
+use leptos::prelude::*;
+use ls_domain::config::client::{DRAFT_STAGE_SIZE, DRAFT_TICK_MS};
+use ls_domain::view::{GrimoireView, StageState, StageView};
+use web_sys::Element;
+
+use super::{ErrorPage, replay};
+use crate::api;
+
+/// La dernière scène de draft reçue : la racine écoute l'événement `draft` une seule fois pour la vie de
+/// la page, l'écran lit ce signal.
+#[derive(Clone, Copy)]
+pub(crate) struct DraftFeed(pub(crate) RwSignal<Option<StageView>>);
+
+/// Aperçu du pick survolé : il remplace le nom et le portrait de mon emplacement jusqu'à la prochaine
+/// scène (`hoverPick`).
+#[derive(Clone, PartialEq)]
+struct Preview {
+    name: String,
+    image: Option<String>,
+}
+
+/// L'état local de l'écran, copiable : des signaux et des valeurs retenues.
+#[derive(Clone, Copy)]
+struct Local {
+    /// La scène dessinée.
+    stage: RwSignal<Option<StageView>>,
+    /// Son état, qui ne notifie que s'il change.
+    state: Memo<Option<StageState>>,
+    /// Le pick sélectionné.
+    sel: RwSignal<Option<u32>>,
+    /// Le ban visé.
+    ban_sel: RwSignal<Option<u32>>,
+    /// Nom du ban visé.
+    ban_name: RwSignal<Option<String>>,
+    /// Nom du pick survolé.
+    pick_name: RwSignal<Option<String>>,
+    /// Jusqu'à cet instant (ms), mon survol prime sur ce que le client annonçait.
+    hover_until: StoredValue<f64>,
+    /// Instant de la dernière scène reçue, ms.
+    received: RwSignal<f64>,
+    /// Horloge du chrono, ms.
+    now: RwSignal<f64>,
+    /// Probabilité écrite sur la jauge.
+    shown: RwSignal<Option<f64>>,
+    /// Dernière probabilité tracée sur la jauge.
+    fill: RwSignal<Option<f64>>,
+    /// Génération de la glissade de la jauge en cours.
+    pulse: StoredValue<u32>,
+    /// Transformation de l'échelle de l'écran.
+    transform: RwSignal<String>,
+    /// Bandeaux de refus.
+    toasts: RwSignal<Vec<(u32, String)>>,
+    /// Numéro du dernier bandeau.
+    toast_seq: StoredValue<u32>,
+    /// Le grimoire ouvert.
+    grid: RwSignal<Option<GrimoireView>>,
+    /// Aperçu du pick survolé.
+    preview: RwSignal<Option<Preview>>,
+    /// Les adversaires arrivent après les bans : leur entrée prend le décalage de la révélation.
+    reveal: StoredValue<bool>,
+    /// Rang du prochain adversaire à entrer pendant la révélation.
+    reveal_index: StoredValue<u32>,
+    /// La page a joué ses animations d'entrée : un bloc qui arrive ensuite s'anime seul.
+    ready: StoredValue<bool>,
+    /// Une draft en cours est dessinée (l'accusé `rendered` n'est envoyé qu'une fois).
+    drawn: StoredValue<bool>,
+}
+
+impl Local {
+    fn new() -> Self {
+        let stage = RwSignal::new(None::<StageView>);
+        Self {
+            stage,
+            state: Memo::new(move |_| {
+                stage.with(|view| {
+                    view.as_ref()
+                        .and_then(StageView::stage)
+                        .map(|s| s.state.clone())
+                })
+            }),
+            sel: RwSignal::new(None),
+            ban_sel: RwSignal::new(None),
+            ban_name: RwSignal::new(None),
+            pick_name: RwSignal::new(None),
+            hover_until: StoredValue::new(0.0),
+            received: RwSignal::new(now_ms()),
+            now: RwSignal::new(now_ms()),
+            shown: RwSignal::new(None),
+            fill: RwSignal::new(None),
+            pulse: StoredValue::new(0),
+            transform: RwSignal::new(String::new()),
+            toasts: RwSignal::new(Vec::new()),
+            toast_seq: StoredValue::new(0),
+            grid: RwSignal::new(None),
+            preview: RwSignal::new(None),
+            reveal: StoredValue::new(false),
+            reveal_index: StoredValue::new(0),
+            ready: StoredValue::new(false),
+            drawn: StoredValue::new(false),
+        }
+    }
+
+    /// L'écran est-il encore là ? Un rappel différé (image suivante, réponse d'une commande) peut arriver
+    /// après son départ : lire alors un signal libéré ferait tomber toute l'interface.
+    fn alive(self) -> bool {
+        !self.stage.is_disposed()
+    }
+
+    /// Une scène arrive : l'état local la suit (`readState`, `paintRow`), puis elle se dessine.
+    fn apply(self, view: StageView) {
+        let previous = self.state.get_untracked();
+        if let Some(state) = view.stage().map(|stage| &stage.state) {
+            self.received.set(now_ms());
+            // Un survol que je viens de lancer prime quelques secondes sur ce que le client annonçait.
+            let holding = self.hover_until.get_value() > now_ms();
+            if state.locked_id != 0 {
+                self.sel.set(Some(state.locked_id));
+            }
+            let sel = self.sel.get_untracked().filter(|sel| *sel != 0);
+            if state.locked_id == 0 {
+                // Avant le verrouillage la sélection ne vient que de mes clics.
+            } else if state.hover_id != 0 && !(holding && sel.is_some()) {
+                self.sel.set(Some(state.hover_id));
+            } else if sel.is_none() {
+                self.sel.set(state.recs.first().copied().flatten());
+            }
+            if state.kind.as_deref() == Some("ban") {
+                let clicked = self.ban_sel.get_untracked();
+                self.ban_sel
+                    .set(crate::ban_logic::target(state.into(), clicked));
+            } else {
+                self.ban_sel.set(None);
+            }
+            let was_banning = previous
+                .as_ref()
+                .is_some_and(|known| known.kind.as_deref() == Some("ban"));
+            self.reveal
+                .set_value(was_banning && state.kind.as_deref() != Some("ban"));
+            self.reveal_index.set_value(0);
+            if previous.as_ref().is_some_and(|known| known.locked_id == 0) && state.locked_id != 0 {
+                request_animation_frame(actions::seal_moment);
+            }
+            actions::render_balance(self, state);
+        }
+        self.stage.set(Some(view));
+        let local = self;
+        request_animation_frame(move || local.reveal.set_value(false));
+    }
+}
+
+/// L'instant, en ms depuis l'époque Unix.
+fn now_ms() -> f64 {
+    js_sys::Date::now()
+}
+
+/// Le premier élément de la page qui répond à `selector`.
+fn query(selector: &str) -> Option<Element> {
+    web_sys::window()?
+        .document()?
+        .query_selector(selector)
+        .ok()
+        .flatten()
+}
+
+/// Mise à l'échelle : la scène de 1 920 × 950 rétrécit pour tenir dans la page, centrée (`fit`).
+fn fit(local: Local, root: &Element) {
+    let (width, height) = DRAFT_STAGE_SIZE;
+    let (width, height) = (f64::from(width), f64::from(height));
+    let (available_w, available_h) = (
+        f64::from(root.client_width()),
+        f64::from(root.client_height()),
+    );
+    let k = (available_w / width).min(available_h / height).min(1.0);
+    let x = (available_w - width * k) / 2.0;
+    let y = (available_h - height * k) / 2.0;
+    local
+        .transform
+        .set(format!("translate({x}px, {y}px) scale({k})"));
+}
+
+/// L'écran de draft.
+#[component]
+pub(crate) fn Draft() -> impl IntoView {
+    let feed = expect_context::<DraftFeed>().0;
+    let local = Local::new();
+    let failure = RwSignal::new(None::<String>);
+    let page = NodeRef::<Main>::new();
+    let root = NodeRef::<Div>::new();
+
+    // Les scènes publiées pendant que l'écran est ouvert ; celle d'avant l'ouverture est lue par commande.
+    let heard = StoredValue::new(false);
+    Effect::new(move |first: Option<()>| {
+        let latest = feed.get();
+        if first.is_some() {
+            heard.set_value(true);
+            if let Some(view) = latest {
+                local.apply(view);
+            }
+        }
+    });
+    leptos::task::spawn_local(async move {
+        let latest = api::draft_view().await;
+        if !local.alive() {
+            return;
+        }
+        match latest {
+            Ok(view) if !heard.get_value() => local.apply(view),
+            Ok(_) => {}
+            Err(refusal) => failure.set(Some(refusal.message)),
+        }
+    });
+
+    // Le contenu arrive après la première image : il joue ses animations d'entrée à son tour, puis les
+    // blocs qui arrivent ensuite s'animent un par un.
+    let started = StoredValue::new(false);
+    Effect::new(move |_| {
+        if local.stage.get().is_some() && !started.get_value() {
+            started.set_value(true);
+            replay(page);
+            request_animation_frame(move || local.ready.set_value(true));
+        }
+    });
+
+    // L'accusé `rendered` : une draft en cours est dessinée, une fois par draft.
+    Effect::new(move |_| {
+        let full = local
+            .stage
+            .with(|view| view.as_ref().and_then(StageView::stage).is_some());
+        if !full {
+            local.drawn.set_value(false);
+        } else if !local.drawn.get_value() {
+            local.drawn.set_value(true);
+            request_animation_frame(|| {
+                leptos::task::spawn_local(async {
+                    if let Err(refusal) = api::rendered().await {
+                        leptos::logging::warn!("{}", refusal.message);
+                    }
+                });
+            });
+        }
+    });
+
+    // Chrono et mise à l'échelle.
+    if let Ok(handle) = set_interval_with_handle(
+        move || local.now.set(now_ms()),
+        Duration::from_millis(u64::from(DRAFT_TICK_MS)),
+    ) {
+        on_cleanup(move || handle.clear());
+    }
+    Effect::new(move |_| {
+        if let Some(root) = root.get() {
+            request_animation_frame(move || fit(local, &root));
+        }
+    });
+    let resized = window_event_listener(leptos::ev::resize, move |_| {
+        if let Some(root) = root.get_untracked() {
+            fit(local, &root);
+        }
+    });
+    on_cleanup(move || resized.remove());
+
+    let (width, height) = DRAFT_STAGE_SIZE;
+    move || match failure.get() {
+        Some(detail) => view! { <ErrorPage title="Draft" detail=detail /> }.into_any(),
+        None => view! {
+            <main class="page page-draft" node_ref=page>
+                <div
+                    class="draft"
+                    id="draft"
+                    data-stage-w=width.to_string()
+                    data-stage-h=height.to_string()
+                    node_ref=root
+                >
+                    <div
+                        class="draft-stage"
+                        id="draft-stage"
+                        data-quake=""
+                        style:transform=move || local.transform.get()
+                    >
+                        <div id="d-sync" data-sync="">
+                            <view::Content local=local />
+                        </div>
+                        <div id="d-overlays">
+                            <view::Toasts local=local />
+                            <grimoire::Overlay local=local />
+                        </div>
+                    </div>
+                </div>
+            </main>
+        }
+        .into_any(),
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use serde_json::Value;
+
+    use super::*;
+
+    /// Les commandes d'une scène de démo, lues dans les types que l'écran dessine.
+    fn read(scene: &str) -> (StageView, GrimoireView) {
+        let scene: Value = serde_json::from_str(scene).unwrap();
+        let commands = &scene["commands"];
+        (
+            serde_json::from_value(commands["draft_view"].clone()).unwrap(),
+            serde_json::from_value(commands["draft_grimoire"].clone()).unwrap(),
+        )
+    }
+
+    #[test]
+    fn chaque_scene_de_draft_se_lit_dans_les_types_de_l_ecran() {
+        let scenes = [
+            (
+                "draft-bans",
+                include_str!("../../../demo/draft-bans.json"),
+                "ban",
+            ),
+            (
+                "draft-pick",
+                include_str!("../../../demo/draft-pick.json"),
+                "pick_turn",
+            ),
+            (
+                "draft-lock",
+                include_str!("../../../demo/draft-lock.json"),
+                "final",
+            ),
+        ];
+        for (name, text, phase) in scenes {
+            let (stage, grimoire) = read(text);
+            let stage = stage
+                .stage()
+                .unwrap_or_else(|| panic!("{name} : scène vide"));
+            assert_eq!(stage.phase, phase, "{name}");
+            assert!(matches!(grimoire, GrimoireView::Full(_)), "{name}");
+        }
+    }
+}

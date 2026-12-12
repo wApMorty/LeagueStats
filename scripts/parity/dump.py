@@ -217,6 +217,10 @@ Sondes :
   analysées, à un instant fixe. Entrée : le compte, les axes, verdicts, photos de rang, prédictions et
   champions de la base du cas, l'instant ; sortie : la vue (la carte de rang réduite à ce que l'accueil
   lit).
+- `client_draft` (SPEC-67 §4.3, tâche 362, `client_draft.py`) : `stage_view` et `grimoire_view` du client
+  sur les 30 instantanés de la sonde `snapshot` (référencés, pas recopiés), plus le cas hors champ select.
+  Entrée : le numéro de l'instantané, l'introduction, les skins du client et les champions que Data Dragon
+  ne connaît pas ; sortie : `{stage, grimoire}`.
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -240,7 +244,7 @@ from types import SimpleNamespace
 from typing import Any
 from unittest import mock
 
-from scripts.parity import client_home, live_replay
+from scripts.parity import client_draft, client_home, live_replay
 from src.analysis import (
     blindability,
     calibration,
@@ -5290,6 +5294,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "loadout_target": _loadout_target_probe,
     "live_replay": live_replay.cases,
     "client_home": _client_home_probe,
+    "client_draft": client_draft.cases,
 }
 
 

@@ -21,6 +21,7 @@ anyhow = { workspace = true }
 clap = { workspace = true }
 ls-domain = { workspace = true }
 ls-db = { workspace = true }
+ls-draft = { workspace = true }
 ls-lcu = { workspace = true }
 ls-live = { workspace = true }
 ls-model = { workspace = true }
@@ -32,6 +33,7 @@ tauri = { workspace = true }
 tokio = { workspace = true, features = ["fs", "sync"] }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
+unicode-normalization = { workspace = true }
 
 [dev-dependencies]
 ls-parity = { workspace = true }

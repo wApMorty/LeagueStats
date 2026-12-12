@@ -2,7 +2,7 @@
 //! de particules, Web Animations ; rendu identique au client Python par construction). Ce module n'en
 //! fait que l'interface typée, appelée par les écrans ; les options passent en texte `JSON`.
 
-use js_sys::{Array, JSON, Reflect};
+use js_sys::{Array, JSON, Object, Reflect};
 use wasm_bindgen::prelude::*;
 use web_sys::Element;
 
@@ -32,6 +32,10 @@ extern "C" {
     fn js_flash(color: &str, peak: f64, duration: f64);
     #[wasm_bindgen(js_namespace = Motion, js_name = shake)]
     fn js_shake(el: &Element, amplitude: f64, duration: f64);
+    #[wasm_bindgen(js_namespace = Motion, js_name = bloom)]
+    fn js_bloom(el: &Element, opts: &JsValue);
+    #[wasm_bindgen(js_namespace = Motion, js_name = seal)]
+    fn js_seal(root: &Element, opts: &JsValue);
 
     /// Une animation du Web Animations API.
     type Animation;
@@ -66,6 +70,48 @@ pub fn intro(root: &Element) {
 /// Lance les animations sans fin (`data-spin`, `data-glow`…) du fragment `root`.
 pub fn ambient(root: &Element) {
     js_ambient(root, &js_opts());
+}
+
+/// Joue les animations d'entrée et sans fin de `node` et de ses descendants. `motion.js` ne parcourt que
+/// les descendants de sa racine : un faux nœud racine lui rend aussi `node` (`animate` de `draft.js`).
+pub fn animate_node(node: &Element) {
+    let target = node.clone();
+    let query = Closure::<dyn Fn(String) -> Array>::new(move |selector: String| {
+        let found = Array::new();
+        if target.matches(&selector).unwrap_or(false) {
+            found.push(&target);
+        }
+        if let Ok(list) = target.query_selector_all(&selector) {
+            for index in 0..list.length() {
+                if let Some(item) = list.item(index) {
+                    found.push(&item);
+                }
+            }
+        }
+        found
+    });
+    let root = Object::new();
+    if Reflect::set(&root, &"querySelectorAll".into(), query.as_ref()).is_ok() {
+        intro(root.unchecked_ref());
+        ambient(root.unchecked_ref());
+    }
+}
+
+/// Éclosion d'un élément qui vient d'être choisi.
+pub fn bloom(el: &Element) {
+    js_bloom(el, &js_opts());
+}
+
+/// Sceau apposé sur la scène : `root` porte les `data-seal`, `stage` reçoit l'aberration.
+pub fn seal(root: &Element, stage: &Element) {
+    let opts = js_opts();
+    let colors: Array = ["copper", "gold", "mint", "white"]
+        .iter()
+        .map(|name| JsValue::from_str(&color(name)))
+        .collect();
+    let _ = Reflect::set(&opts, &"target".into(), stage);
+    let _ = Reflect::set(&opts, &"colors".into(), &colors);
+    js_seal(root, &opts);
 }
 
 /// Fenêtre sans focus : les animations sans fin se figent.

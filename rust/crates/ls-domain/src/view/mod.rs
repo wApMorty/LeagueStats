@@ -2,9 +2,16 @@
 //! textes déjà formatés. Les champs portent les noms des dictionnaires du client Python, pour que son
 //! JSON serve de sortie attendue aux sondes de parité et de données au mode `demo`.
 
+mod draft;
+mod grimoire;
 mod home;
 mod status;
 
+pub use draft::{
+    Balance, BanCard, BanSlot, Empty, Me, Member, PickAdvice, RecCard, Seals, SkinCard, SkinRow,
+    Skipped, Stage, StageState, StageView, StrategyChoice, Strips, SwapButton, SwapRequest,
+};
+pub use grimoire::{Chip, Grimoire, GrimoireView, Tile};
 pub use home::{
     AxesView, FreeCard, GoalCard, GoalOption, GoalSlot, HomeView, LastGame, LastGames, Proposal,
     RankCard, ResultRow, ResultTable,

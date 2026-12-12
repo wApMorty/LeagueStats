@@ -3,9 +3,10 @@
 use leptos::prelude::*;
 use leptos_router::components::Router;
 use ls_domain::config::client::MOTION_DEFAULT;
+use ls_domain::view::StageView;
 
 use crate::api;
-use crate::screens::closed;
+use crate::screens::{DraftFeed, closed};
 use crate::shell::{MotionMode, Shell, Status};
 
 /// L'application entière.
@@ -18,6 +19,10 @@ pub fn App() -> impl IntoView {
     let motion = RwSignal::new(MOTION_DEFAULT.to_owned());
     provide_context(Status(status));
     provide_context(MotionMode(motion));
+    // La dernière scène de draft reçue : l'écran de draft la lit, il ne s'abonne pas lui-même.
+    let draft = RwSignal::new(None::<StageView>);
+    provide_context(DraftFeed(draft));
+    api::on_draft(move |stage| draft.set(Some(stage)));
 
     // Un événement arrivé avant la première lecture est plus récent qu'elle.
     let heard = StoredValue::new(false);

@@ -1,7 +1,7 @@
 //! Une fonction typée par commande de l'application : les écrans n'appellent que ce module.
 
 use ls_domain::ddragon::parse_asset_path;
-use ls_domain::view::{AxesView, ClientStatus, HomeView, Refusal};
+use ls_domain::view::{AxesView, ClientStatus, GrimoireView, HomeView, Refusal, StageView};
 use serde_json::json;
 
 use crate::backend::{Backend, Current};
@@ -116,6 +116,74 @@ pub async fn goal_set(
 /// [`Refusal`] si l'axe est inconnu ou déjà clos.
 pub async fn goal_drop(goal_id: i64) -> Result<AxesView, Refusal> {
     Current::invoke("goal_drop", &json!({ "goalId": goal_id })).await
+}
+
+/// La scène de la draft en cours, avec ses animations d'entrée.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn draft_view() -> Result<StageView, Refusal> {
+    Current::invoke("draft_view", &()).await
+}
+
+/// Appelle `on` à chaque nouvelle scène de la draft (vide à la sortie du champ select), **une seule
+/// fois pour toute la page** : à n'appeler que depuis la racine.
+pub fn on_draft(on: impl Fn(StageView) + 'static) {
+    Current::listen("draft", on);
+}
+
+/// Le grimoire des champions de la draft en cours.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn draft_grimoire() -> Result<GrimoireView, Refusal> {
+    Current::invoke("draft_grimoire", &()).await
+}
+
+/// Survoler, verrouiller ou bannir (`hover`, `lock`, `hover_ban`, `ban`) un champion.
+///
+/// # Errors
+///
+/// [`Refusal`] hors phase, hors tour, ou si le champion n'est pas disponible : rien n'est écrit.
+pub async fn draft_action(name: &str, champion_id: u32) -> Result<(), Refusal> {
+    Current::invoke(
+        "draft_action",
+        &json!({ "name": name, "championId": champion_id }),
+    )
+    .await
+}
+
+/// Corrige le poste d'un champion, au prochain tour du Live Coach.
+///
+/// # Errors
+///
+/// [`Refusal`] si le poste est inconnu.
+pub async fn set_role(champion_id: u32, lane: &str) -> Result<(), Refusal> {
+    Current::invoke(
+        "set_role",
+        &json!({ "championId": champion_id, "lane": lane }),
+    )
+    .await
+}
+
+/// Choisit la stratégie active : mémorisée, et appliquée à la draft en cours.
+///
+/// # Errors
+///
+/// [`Refusal`] si la stratégie est inconnue ou n'a pas pu être enregistrée.
+pub async fn set_strategy(name: &str) -> Result<(), Refusal> {
+    Current::invoke("set_strategy", &json!({ "name": name })).await
+}
+
+/// La draft vient d'être dessinée : l'application écrit le délai au journal, une fois par draft.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn rendered() -> Result<(), Refusal> {
+    Current::invoke("rendered", &()).await
 }
 
 /// Adresse d'une image désignée par une vue (`/assets/champion/Ahri.png`, comme le client Python) ;

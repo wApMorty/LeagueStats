@@ -5,6 +5,7 @@
     reason = "Tauri passe l'état et les paramètres par valeur"
 )]
 
+pub(crate) mod draft;
 pub(crate) mod home;
 pub(crate) mod live;
 pub(crate) mod prefs;

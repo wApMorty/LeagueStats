@@ -3,7 +3,6 @@
 
 use ls_db::Db;
 use ls_db::repo::coaching::{goals, set_goal_status};
-use ls_db::repo::reference::list_champions;
 use ls_domain::Role;
 use ls_domain::config::client::{GOAL_ORIGINS, GOAL_REFERENCES};
 use ls_domain::view::{AxesView, HomeView, Refusal};
@@ -19,17 +18,6 @@ use crate::views::home::{axes_view, home_view};
 fn failed(what: &str, error: &impl std::fmt::Display) -> Refusal {
     tracing::warn!("[ALERTE] {what} : {error}");
     Refusal::new(format!("{what} : {error}"))
-}
-
-/// Les champions de la base. Leur nom est l'identifiant de Data Dragon : le nom français de Data Dragon
-/// vient avec l'écran de draft (`views::champions`).
-async fn champions_of(db: &Db) -> Result<Champions, Refusal> {
-    let rows = list_champions(db)
-        .await
-        .map_err(|error| failed("Champions non lus", &error))?;
-    Ok(Champions::new(
-        rows.into_iter().map(|row| (row.id, row.slug, row.name)),
-    ))
 }
 
 /// Fixe un axe de travail ; `origin` et `reference` valent `player` et `norm` s'ils manquent.
@@ -80,7 +68,7 @@ async fn drop_axis(db: &Db, account: Option<i64>, goal_id: i64) -> Result<AxesVi
 pub(crate) async fn home(state: State<'_, AppState>) -> Result<HomeView, Refusal> {
     let db = &state.shared.db;
     let account = ls_live::played_account(&state.shared, &*state.lcu).await;
-    let champions = champions_of(db).await?;
+    let champions = Champions::load(db, &state.assets).await;
     home_view(db, account, &champions, state.shared.clock.now_ms(), None)
         .await
         .map_err(|error| failed("Accueil non lu", &error))

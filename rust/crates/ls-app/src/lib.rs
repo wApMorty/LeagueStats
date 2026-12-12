@@ -30,6 +30,9 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         .register_asynchronous_uri_scheme_protocol("ddragon", serve_image)
         .invoke_handler(tauri::generate_handler![
             commands::client_status,
+            commands::draft::draft_view,
+            commands::draft::draft_grimoire,
+            commands::draft::draft_action,
             commands::home::home,
             commands::home::goal_set,
             commands::home::goal_drop,
@@ -70,9 +73,11 @@ fn start_bridge(app: &tauri::AppHandle) {
             }
         }
     };
-    let shared = Arc::clone(&app.state::<AppState>().shared);
+    let state = app.state::<AppState>();
+    let shared = Arc::clone(&state.shared);
+    let assets = Arc::clone(&state.assets);
     let events = shared.events();
-    tauri::async_runtime::spawn(bridge::relay(shared, events, emitter()));
+    tauri::async_runtime::spawn(bridge::relay(shared, assets, events, emitter()));
     tauri::async_runtime::spawn(bridge::relay_lcu(emitter()));
 }
 

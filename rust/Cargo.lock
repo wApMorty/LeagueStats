@@ -2979,6 +2979,7 @@ dependencies = [
  "futures",
  "ls-db",
  "ls-domain",
+ "ls-draft",
  "ls-lcu",
  "ls-live",
  "ls-model",
@@ -2992,6 +2993,7 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
+ "unicode-normalization",
 ]
 
 [[package]]

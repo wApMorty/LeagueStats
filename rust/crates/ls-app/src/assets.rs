@@ -7,14 +7,14 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
 use std::sync::PoisonError;
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 
 use anyhow::Context as _;
 use ls_domain::config::client::{
-    ASSETS_BROWSER_CACHE_S, ASSETS_RETRY_S, ASSETS_TIMEOUT_S, ASSETS_VERSIONS_TTL_S,
+    ASSETS_BROWSER_CACHE_S, ASSETS_RETRY_S, ASSETS_TIMEOUT_S, ASSETS_VERSIONS_TTL_S, DDRAGON_LOCALE,
 };
 use ls_domain::ddragon::{Kind, is_version, media_type, parse_asset_path};
 
@@ -27,6 +27,9 @@ const PLACEHOLDER: [u8; 43] = [
 
 /// Nom du fichier des versions, dans le cache.
 const VERSIONS_FILE: &str = "versions.json";
+
+/// Un champion de Data Dragon : identifiant Riot, id du portrait et nom affiché.
+pub(crate) type DdragonChampion = (i64, String, String);
 
 /// Réponse à une demande d'image, prête à devenir une réponse `HTTP`.
 #[derive(Debug, PartialEq, Eq)]
@@ -52,6 +55,8 @@ pub(crate) struct Assets {
     /// Adresse échouée, et l'instant avant lequel elle n'est pas retentée.
     failed: Mutex<HashMap<String, Instant>>,
     partials: AtomicU64,
+    /// Les champions lus, par version de Data Dragon (`Assets._memo`).
+    champions: Mutex<Option<(String, Arc<Vec<DdragonChampion>>)>>,
 }
 
 impl Assets {
@@ -72,6 +77,7 @@ impl Assets {
             retry: Duration::from_secs_f64(ASSETS_RETRY_S),
             failed: Mutex::new(HashMap::new()),
             partials: AtomicU64::new(0),
+            champions: Mutex::new(None),
         })
     }
 
@@ -118,6 +124,29 @@ impl Assets {
         relative.extend(name.split('/'));
         let url = format!("{}/cdn/{}", self.base, kind.cdn_path(&version, name));
         self.file(&relative, &url).await
+    }
+
+    /// Tous les champions de Data Dragon en français (`champion.json`) ; `None` sans version, sans
+    /// fichier ni réseau, ou si le fichier est illisible. Lus une fois par version.
+    pub(crate) async fn champions(&self) -> Option<Arc<Vec<DdragonChampion>>> {
+        let version = self.version().await?;
+        if let Some((known, champions)) = &*self
+            .champions
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            && *known == version
+        {
+            return Some(Arc::clone(champions));
+        }
+        let relative = format!("{version}/data/{DDRAGON_LOCALE}/champion.json");
+        let url = format!("{}/cdn/{relative}", self.base);
+        let raw = self.file(Path::new(&relative), &url).await?;
+        let champions = Arc::new(parse_champions(&raw)?);
+        *self
+            .champions
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner) = Some((version, Arc::clone(&champions)));
+        Some(champions)
     }
 
     /// Version à servir : la plus récente de `versions.json`, gardée `ASSETS_VERSIONS_TTL_S`.
@@ -207,6 +236,20 @@ fn first_version(raw: &[u8]) -> Option<String> {
     let versions: Vec<serde_json::Value> = serde_json::from_slice(raw).ok()?;
     let first = versions.first()?.as_str()?;
     is_version(first).then(|| first.to_owned())
+}
+
+/// `{key, id, name}` de chaque entrée de `data` ; `None` si le fichier n'a pas la forme de Data Dragon.
+fn parse_champions(raw: &[u8]) -> Option<Vec<DdragonChampion>> {
+    let file: serde_json::Value = serde_json::from_slice(raw).ok()?;
+    let mut champions = Vec::new();
+    for champion in file.get("data")?.as_object()?.values() {
+        champions.push((
+            champion.get("key")?.as_str()?.parse().ok()?,
+            champion.get("id")?.as_str()?.to_owned(),
+            champion.get("name")?.as_str()?.to_owned(),
+        ));
+    }
+    Some(champions)
 }
 
 #[cfg(test)]
@@ -368,5 +411,26 @@ mod tests {
         assert_eq!(first_version(b"[]"), None);
         assert_eq!(first_version(b"pas du json"), None);
         assert_eq!(first_version(br#"["16.24.1"]"#).as_deref(), Some("16.24.1"));
+    }
+
+    #[tokio::test]
+    async fn les_champions_se_lisent_en_francais_une_fois_par_version() {
+        const FILE: &[u8] = br#"{"data":{"MonkeyKing":{"key":"62","id":"MonkeyKing","name":"Wukong"},"Ahri":{"key":"103","id":"Ahri","name":"Ahri"}}}"#;
+        let dir = tempfile::tempdir().unwrap();
+        let (base, hits) = server(vec![
+            ("/api/versions.json", 200, br#"["16.24.1"]"#),
+            ("/cdn/16.24.1/data/fr_FR/champion.json", 200, FILE),
+        ])
+        .await;
+        let assets = Assets::new(dir.path().join("cache"), &base).unwrap();
+        let champions = assets.champions().await.unwrap();
+        assert!(champions.contains(&(62, "MonkeyKing".to_owned(), "Wukong".to_owned())));
+        assert_eq!(champions.len(), 2);
+        assets.champions().await.unwrap();
+        assert_eq!(hits_of(&hits, "/cdn/16.24.1/data/fr_FR/champion.json"), 1);
+        // Hors ligne : le cache répond ; un fichier qui n'est pas de Data Dragon ne répond pas.
+        let offline = Assets::new(dir.path().join("cache"), "http://127.0.0.1:1").unwrap();
+        assert_eq!(offline.champions().await.unwrap().len(), 2);
+        assert_eq!(parse_champions(br#"{"data":{"X":{"key":"x"}}}"#), None);
     }
 }

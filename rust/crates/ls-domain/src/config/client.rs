@@ -187,3 +187,94 @@ pub const GOAL_ORIGIN_LABELS: [(&str, &str); 2] = [
 /// Accueil : parties à partir desquelles une ligne de tableau affiche son taux de victoires
 /// (`RESULTS_MIN_RATE_GAMES` de `home.py`) : deux moitiés de `MIN_TREND_SAMPLE` parties.
 pub const RESULTS_MIN_RATE_GAMES: usize = 2 * super::coaching::MIN_TREND_SAMPLE;
+
+/// Branches du pentacle de rayon 190 (pointe haute, puis dans le sens horaire), centre à (260, 260)
+/// (`STAR` de `draft_view.py`).
+pub const DRAFT_STAR: [(f64, f64); 5] = [
+    (0.0, -190.0),
+    (180.7, -58.7),
+    (111.7, 153.7),
+    (-111.7, 153.7),
+    (-180.7, -58.7),
+];
+
+/// Branches des alliés : moi à la pointe haute, les autres sur celles-ci (`ALLY_BRANCHES`).
+pub const DRAFT_ALLY_BRANCHES: [usize; 4] = [4, 3, 2, 1];
+
+/// Centre du pentacle et côté d'un portrait, en pixels (`CENTER`, `PORTRAIT`).
+pub const DRAFT_CENTER: f64 = 260.0;
+/// Côté d'un portrait du pentacle, en pixels.
+pub const DRAFT_PORTRAIT: f64 = 92.0;
+
+/// Teintes des cartes de pick (`REC_HUES`).
+pub const DRAFT_REC_HUES: [&str; 4] = [
+    "oklch(0.86 0.13 85)",
+    "oklch(0.8 0.12 165)",
+    "oklch(0.74 0.15 245)",
+    "oklch(0.7 0.2 290)",
+];
+
+/// Teintes des cartes de ban (`BAN_HUES`).
+pub const DRAFT_BAN_HUES: [&str; 4] = [
+    "oklch(0.72 0.22 345)",
+    "oklch(0.7 0.21 20)",
+    "oklch(0.72 0.2 290)",
+    "oklch(0.76 0.18 45)",
+];
+
+/// Termes de la ligne d'une carte, dans l'ordre d'affichage (`PART_LABELS`).
+pub const DRAFT_PART_LABELS: [(&str, &str); 4] = [
+    ("force", "force"),
+    ("duel", "duel"),
+    ("other", "hors lane"),
+    ("synergy", "synergie"),
+];
+
+/// Titre de chaque phase de l'écran (`PHASE_TITLES`).
+pub const DRAFT_PHASE_TITLES: [(&str, &str); 5] = [
+    ("ban", "Phase de bans — choisis ton ban"),
+    ("pick_turn", "Phase de picks — à toi de jouer"),
+    ("pick_wait", "Phase de picks — en attente"),
+    ("locked", "Verrouillé — en attente"),
+    ("final", "Finalisation — runes et skin"),
+];
+
+/// Conseil de chaque phase de l'écran (`PHASE_ADVICE`).
+pub const DRAFT_PHASE_ADVICE: [(&str, &str); 5] = [
+    ("ban", "Bannis la menace la plus forte contre ton pool"),
+    ("pick_turn", "C'est le moment de sécuriser votre champion !"),
+    (
+        "pick_wait",
+        "Prépare ton pick : survole les recommandations",
+    ),
+    ("locked", "Finalisez runes, sorts et skin"),
+    ("final", "Finalisez runes, sorts et skin"),
+];
+
+/// Puces de rôle du grimoire : clé, libellé, teinte (`ROLE_HUES` de `draft_grimoire.py`).
+pub const GRIMOIRE_ROLE_HUES: [(&str, &str, u32); 6] = [
+    ("all", "Tous", 70),
+    ("top", "Top", 55),
+    ("jungle", "Jungle", 150),
+    ("middle", "Mid", 290),
+    ("bottom", "Bot", 85),
+    ("support", "Support", 230),
+];
+
+/// Un survol ou un clic de l'écran de draft prime sur ce que le client annonçait avant, en ms.
+pub const DRAFT_HOLD_MS: f64 = 3000.0;
+
+/// Durée de la jauge qui glisse vers sa nouvelle valeur, en ms.
+pub const DRAFT_BALANCE_MS: f64 = 800.0;
+
+/// Durée d'un message de refus, en ms.
+pub const DRAFT_TOAST_MS: u32 = 3500;
+
+/// Pas du chrono de la draft, en ms.
+pub const DRAFT_TICK_MS: u32 = 250;
+
+/// Durée de phase supposée quand le client n'en annonce pas, en ms.
+pub const DRAFT_TIME_TOTAL_MS: f64 = 30_000.0;
+
+/// Circonférence du cercle du chrono de la draft (rayon 28), longueur de son trait.
+pub const DRAFT_TICK_RING: f64 = 175.93;
