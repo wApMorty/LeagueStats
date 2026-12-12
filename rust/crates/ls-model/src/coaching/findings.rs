@@ -131,7 +131,7 @@ fn count(n: usize) -> i64 {
 pub async fn analyze_game(
     db: &Db,
     record: &AnalysisRecord,
-    objective_fn: &dyn Fn(i64, Role) -> Objectives,
+    objective_fn: &(dyn Fn(i64, Role) -> Objectives + Sync),
 ) -> Result<Option<GameAnalysis>, ModelError> {
     let game: Game = serde_json::from_str(&record.game).map_err(|e| invalid("partie", e))?;
     let timeline = match record.timeline.as_deref().filter(|t| !t.is_empty()) {
@@ -307,7 +307,7 @@ pub async fn analyze_game(
 /// Erreur de lecture ou d'écriture de la base.
 pub async fn analyze_pending(
     db: &Db,
-    objective_fn: &dyn Fn(i64, Role) -> Objectives,
+    objective_fn: &(dyn Fn(i64, Role) -> Objectives + Sync),
 ) -> Result<Vec<GameAnalysis>, ModelError> {
     if has_stale_analysis(db, GRID_VERSION).await? {
         clear_analysis(db).await?;
