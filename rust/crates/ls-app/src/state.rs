@@ -7,7 +7,8 @@ use anyhow::Context as _;
 use clap::Parser;
 use ls_db::repo::reference::list_champions;
 use ls_db::{CrawlDb, Db};
-use ls_domain::config::client::PHASE_LABELS;
+use ls_domain::config::DDRAGON_BASE_URL;
+use ls_domain::config::client::{ASSETS_DIRNAME, PHASE_LABELS};
 use ls_domain::config::winprob::CRAWL_DB_FILENAME;
 use ls_domain::view::ClientStatus;
 use ls_lcu::LcuClient;
@@ -15,6 +16,8 @@ use ls_live::{Clock, Journal, Monitor, PhaseKind, Shared};
 use ls_model::shrink::read_shrink_k;
 use ls_scrape::source::HttpSource;
 use tokio::sync::watch;
+
+use crate::assets::Assets;
 
 /// Options de la ligne de commande.
 #[derive(Debug, Default, Parser)]
@@ -39,6 +42,8 @@ pub struct AppState {
     pub source: Arc<HttpSource>,
     /// Journal des tours de la boucle.
     pub journal: Journal,
+    /// Cache des images de Data Dragon, servies par le protocole `ddragon`.
+    pub(crate) assets: Arc<Assets>,
     /// Arrêt de la boucle ; vide tant qu'elle n'est pas lancée.
     stop: Mutex<Option<watch::Sender<bool>>>,
 }
@@ -124,6 +129,10 @@ impl AppState {
             lcu: Arc::new(LcuClient::new()?),
             source: Arc::new(HttpSource::new()?),
             journal: Journal::new(&logs),
+            assets: Arc::new(Assets::new(
+                path.with_file_name(ASSETS_DIRNAME),
+                DDRAGON_BASE_URL,
+            )?),
             stop: Mutex::new(None),
         })
     }

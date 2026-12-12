@@ -93,6 +93,23 @@ pub async fn list_settings(db: &Db) -> Result<Option<SettingsRow>, DbError> {
     .await?)
 }
 
+/// Mémorise le mode Motion, en créant la ligne de réglages si besoin : les autres colonnes restent
+/// vides, ce qui vaut « pas de ligne » pour la boucle (rien d'automatique, stratégie par défaut).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, écriture).
+pub async fn set_motion(db: &Db, mode: &str) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO settings (id, motion) VALUES (1, ?) \
+         ON CONFLICT (id) DO UPDATE SET motion = excluded.motion",
+        mode
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
 /// Écrit les stratégies dans `conn`.
 ///
 /// # Errors
@@ -133,4 +150,31 @@ pub async fn list_strategies(db: &Db) -> Result<Vec<StrategyRow>, DbError> {
     )
     .fetch_all(db.pool())
     .await?)
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn set_motion_cree_la_ligne_puis_la_met_a_jour_sans_toucher_au_reste() {
+        let db = Db::open_in_memory().await.unwrap();
+        assert_eq!(list_settings(&db).await.unwrap(), None);
+        set_motion(&db, "reduit").await.unwrap();
+        let row = list_settings(&db).await.unwrap().unwrap();
+        assert_eq!(row.motion.as_deref(), Some("reduit"));
+        assert_eq!((row.auto_hover, row.active_strategy), (None, None));
+
+        let mut tx = db.begin().await.unwrap();
+        sqlx::query!("UPDATE settings SET auto_hover = 1")
+            .execute(&mut *tx)
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        set_motion(&db, "complet").await.unwrap();
+        let row = list_settings(&db).await.unwrap().unwrap();
+        assert_eq!(row.motion.as_deref(), Some("complet"));
+        assert_eq!(row.auto_hover, Some(true));
+    }
 }

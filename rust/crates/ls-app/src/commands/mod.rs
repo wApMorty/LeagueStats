@@ -5,6 +5,9 @@
     reason = "Tauri passe l'état et les paramètres par valeur"
 )]
 
+pub(crate) mod prefs;
+pub(crate) mod window;
+
 use ls_domain::view::ClientStatus;
 use tauri::State;
 

@@ -1,10 +1,13 @@
 //! Application `Tauri` v2 : la fenêtre du Client `LeagueStats`, branchée sur la boucle du Live Coach
 //! (`ls-live`). Les écrans sont ceux de `ls-ui`, embarqués depuis son `dist/`.
 
+mod assets;
 mod commands;
 mod log;
 mod state;
 mod window;
+
+use std::sync::Arc;
 
 use anyhow::Context as _;
 use tauri::{Manager as _, RunEvent};
@@ -20,7 +23,18 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
     let state = tauri::async_runtime::block_on(AppState::open(cli))?;
     let app = tauri::Builder::default()
         .manage(state)
-        .invoke_handler(tauri::generate_handler![commands::client_status])
+        .manage(window::Placement::default())
+        .register_asynchronous_uri_scheme_protocol("ddragon", serve_image)
+        .invoke_handler(tauri::generate_handler![
+            commands::client_status,
+            commands::prefs::get_motion,
+            commands::prefs::set_motion,
+            commands::window::minimize,
+            commands::window::toggle_maximize,
+            commands::window::close,
+            commands::window::start_dragging,
+            commands::window::start_resize_dragging,
+        ])
         .setup(|app| {
             window::open_main(app)?;
             app.state::<AppState>().start_live_coach();
@@ -34,4 +48,34 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         }
     });
     Ok(())
+}
+
+/// Protocole `ddragon:` : `/<sorte>/<nom>`, rien d'autre. Le chemin est validé par
+/// [`ls_domain::ddragon::parse_asset_path`] avant tout accès au cache.
+#[allow(
+    clippy::needless_pass_by_value,
+    reason = "signature imposée par `register_asynchronous_uri_scheme_protocol`"
+)]
+fn serve_image(
+    context: tauri::UriSchemeContext<'_, tauri::Wry>,
+    request: tauri::http::Request<Vec<u8>>,
+    responder: tauri::UriSchemeResponder,
+) {
+    let assets = Arc::clone(&context.app_handle().state::<AppState>().assets);
+    let path = request.uri().path().to_owned();
+    tauri::async_runtime::spawn(async move {
+        let served = assets.serve(&path).await;
+        let response = tauri::http::Response::builder()
+            .status(served.status)
+            .header("Content-Type", served.media_type)
+            .header("Cache-Control", served.cache_control)
+            .body(served.body);
+        match response {
+            Ok(response) => responder.respond(response),
+            Err(error) => {
+                tracing::warn!("[ALERTE] Réponse d'image non construite : {error}");
+                responder.respond(tauri::http::Response::new(Vec::new()));
+            }
+        }
+    });
 }

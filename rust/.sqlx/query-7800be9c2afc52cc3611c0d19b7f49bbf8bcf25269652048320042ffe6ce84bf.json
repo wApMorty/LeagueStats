@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO settings (id, motion) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET motion = excluded.motion",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "7800be9c2afc52cc3611c0d19b7f49bbf8bcf25269652048320042ffe6ce84bf"
+}

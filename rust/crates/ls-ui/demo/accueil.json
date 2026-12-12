@@ -1,6 +1,15 @@
 {
   "commands": {
-    "client_status": { "kind": "idle", "label": "Hors partie", "open": true }
+    "client_status": { "kind": "idle", "label": "Hors partie", "open": true },
+    "get_motion": "reduit",
+    "set_motion": null,
+    "minimize": null,
+    "toggle_maximize": null,
+    "close": null,
+    "start_dragging": null,
+    "start_resize_dragging": null
   },
-  "events": {}
+  "events": {
+    "phase": { "kind": "idle", "label": "Hors partie", "open": true }
+  }
 }

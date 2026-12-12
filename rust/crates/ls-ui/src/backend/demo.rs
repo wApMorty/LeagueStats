@@ -94,6 +94,27 @@ mod tests {
     }
 
     #[test]
+    fn la_coquille_trouve_toutes_ses_commandes_et_son_evenement_dans_chaque_scene() {
+        // Les commandes de `api.rs` que la coquille appelle, et l'événement qu'elle écoute.
+        const SHELL: [&str; 8] = [
+            "client_status",
+            "get_motion",
+            "set_motion",
+            "minimize",
+            "toggle_maximize",
+            "close",
+            "start_dragging",
+            "start_resize_dragging",
+        ];
+        for (scene, _) in SCENES {
+            for command in SHELL {
+                read::<Value>(scene, "commands", command).unwrap();
+            }
+            read::<ClientStatus>(scene, "events", "phase").unwrap();
+        }
+    }
+
+    #[test]
     fn une_forme_inattendue_est_un_refus() {
         let refused = read::<Vec<i64>>("accueil", "commands", "client_status").unwrap_err();
         assert!(refused.message.starts_with("Réponse illisible"));

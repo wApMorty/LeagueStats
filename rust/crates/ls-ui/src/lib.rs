@@ -10,6 +10,11 @@
 pub mod api;
 mod app;
 mod backend;
+mod motion;
+mod nav;
+mod screens;
+mod shell;
+mod transition;
 
 pub use app::App;
 #[cfg(feature = "demo")]

@@ -27,6 +27,13 @@ pub const MOTION_DEFAULT: &str = "complet";
 /// Langue des données de Data Dragon.
 pub const DDRAGON_LOCALE: &str = "fr_FR";
 
+/// Nom du dossier du cache d'images, à côté de la base (`ASSETS_DIR`).
+pub const ASSETS_DIRNAME: &str = "client_assets";
+
+/// Version de Data Dragon du mode `demo`, dont les images viennent du CDN : figée pour que les captures
+/// ne changent pas d'un patch à l'autre.
+pub const DEMO_DDRAGON_VERSION: &str = "16.24.1";
+
 /// Délai d'un téléchargement de Data Dragon, en secondes.
 pub const ASSETS_TIMEOUT_S: f64 = 10.0;
 
@@ -47,6 +54,9 @@ pub const DRAFT_STAGE_SIZE: (u32, u32) = (1920, 950);
 
 /// Durée de garde des skins du champion verrouillé, en secondes.
 pub const SKINS_TTL_S: f64 = 60.0;
+
+/// Braises montantes par image (`EMBER_RATE` de `shell.js`).
+pub const EMBER_RATE: f64 = 0.35;
 
 /// Transition de page : durée d'assombrissement du contenu, en ms.
 pub const TRANSITION_DARKEN_MS: u32 = 560;

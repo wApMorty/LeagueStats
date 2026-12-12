@@ -25,10 +25,13 @@ ls-lcu = { workspace = true }
 ls-live = { workspace = true }
 ls-model = { workspace = true }
 ls-scrape = { workspace = true }
+reqwest = { workspace = true }
+serde_json = { workspace = true }
 tauri = { workspace = true }
-tokio = { workspace = true, features = ["sync"] }
+tokio = { workspace = true, features = ["fs", "sync"] }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 
 [dev-dependencies]
 tempfile = { workspace = true }
+tokio = { workspace = true, features = ["io-util", "net"] }
