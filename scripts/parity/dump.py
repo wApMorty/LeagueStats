@@ -240,6 +240,10 @@ Sondes :
   `meta_poste.py` et `aside_view` de `pool_swipe.py`, avec la logique des routes `/meta*` de `app.py`
   (génération, création, exclusion, échange, carte passée), sur `parity.db` et des pools et préférences
   écrits dans un dossier temporaire. Entrée discriminée par `op`.
+- `client_plans` (SPEC-68 §4, tâche 370, `client_plans.py`) : les écrans Stratégies et Plans de jeu du client.
+  `strategies_view` et `edit` de `strategies.py`, `page_view`, `_card` et `save_plan` de `game_plans.py` avec la
+  logique des routes `/strategies*` et `/plans*` de `app.py`, sur des préférences écrites dans un dossier
+  temporaire et une base en mémoire. Entrée discriminée par `op`.
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -270,6 +274,7 @@ from scripts.parity import (
     client_ingame,
     client_loadout,
     client_meta,
+    client_plans,
     client_pool,
     live_replay,
 )
@@ -5328,6 +5333,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "client_data": client_data.cases,
     "client_meta": client_meta.cases,
     "client_pool": client_pool.cases,
+    "client_plans": client_plans.cases,
 }
 
 

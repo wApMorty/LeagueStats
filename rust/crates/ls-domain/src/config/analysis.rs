@@ -127,6 +127,12 @@ pub const STRATEGY_WEIGHT_MAX: f64 = 3.0;
 /// (`draft_config.STRATEGY_NAME_MAX`) Longueur maximale d'un nom de stratégie, en caractères.
 pub const STRATEGY_NAME_MAX: usize = 14;
 
+/// (`draft_config.STRATEGY_WEIGHT_STEP`) Pas des curseurs de poids de l'écran Stratégies.
+pub const STRATEGY_WEIGHT_STEP: f64 = 0.25;
+
+/// (`draft_config.STRATEGY_MAX_COUNT`) Nombre maximal de stratégies, système comprises.
+pub const STRATEGY_MAX_COUNT: usize = 6;
+
 /// (`pool_stats_config.POOL_SWIPE_NOISE_PT`) Bruit entre deux scrapes sur la valeur d'un trio, en
 /// points de winrate : un gain sous ce seuil est signalé comme indiscernable du bruit.
 pub const POOL_SWIPE_NOISE_PT: f64 = 0.2;

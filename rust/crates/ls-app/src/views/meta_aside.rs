@@ -23,6 +23,7 @@ use ls_domain::view::{
 use ls_domain::{ChampionId, Role};
 use ls_draft::pool::{Pool, Pools, load_pools};
 use ls_model::blindability::draw_shifts;
+use ls_model::casefold;
 use ls_model::exposure::{exposure_tree, lane_popularity};
 use ls_model::game_eval::GameEvaluator;
 use ls_model::matrix::MatchupMatrix;
@@ -298,11 +299,6 @@ fn portrait(
     let name = name_of(labels, champion);
     let img = champions.by_name(&name).map(|(_, img)| img);
     Portrait { name, img }
-}
-
-/// Pliage de casse pour trier les noms (`str.casefold`).
-fn casefold(text: &str) -> String {
-    text.to_lowercase().replace('ß', "ss")
 }
 
 /// La carte d'échange prête pour le gabarit (`_card_view`).

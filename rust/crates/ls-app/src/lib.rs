@@ -22,7 +22,13 @@ pub use commands::meta::{
     generate_of as meta_generate_panel, pass_of as meta_pass_panel, take_of as meta_take_panel,
     view_of as meta_screen,
 };
+pub use commands::plans::{
+    delete_of as plan_delete_of, save_of as plan_save_of, view_of as plans_screen,
+};
 pub use commands::pool::{Edited, edit as edit_pool};
+pub use commands::strategies::{
+    Edited as StrategyEdited, edit as edit_strategy, view_of as strategies_screen,
+};
 pub use state::{AppState, Cli};
 
 /// Ouvre la base, la fenêtre et la boucle du Live Coach ; rend la main à la fermeture.
@@ -68,6 +74,11 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
             commands::meta::meta_exclude,
             commands::meta::meta_take,
             commands::meta::meta_pass,
+            commands::plans::plans_view,
+            commands::plans::plan_save,
+            commands::plans::plan_delete,
+            commands::strategies::strategies_view,
+            commands::strategies::strategy_edit,
             commands::pool::pool_view,
             commands::pool::pool_edit,
             commands::pool::pool_tree,

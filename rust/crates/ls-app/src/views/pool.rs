@@ -18,6 +18,7 @@ use ls_domain::view::{
 };
 use ls_domain::{ChampionId, Role};
 use ls_draft::pool::{Pool, PoolSource, Pools};
+use ls_model::casefold;
 use ls_model::exposure::{exposure_tree, lane_popularity};
 use ls_model::game_eval::GameEvaluator;
 use ls_model::matrix::MatchupMatrix;
@@ -36,11 +37,6 @@ const NO_LANE: &str = "Aucun poste pour ce pool";
 const EMPTY_POOL: &str = "Pool vide";
 /// Pourquoi l'arbre manque : la base n'a pas pu être lue (`DB_UNAVAILABLE` de `pool_swipe.py`).
 const DB_UNAVAILABLE: &str = "Base de données indisponible";
-
-/// Pliage de casse pour trier les noms (`str.casefold`).
-fn casefold(text: &str) -> String {
-    text.to_lowercase().replace('ß', "ss")
-}
 
 /// Les champions de la base, par nom (`champion_names`).
 ///

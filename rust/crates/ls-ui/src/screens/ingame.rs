@@ -14,7 +14,7 @@ use ls_domain::view::{
 };
 
 use super::{ErrorPage, replay};
-use crate::api;
+use crate::{api, transition};
 
 /// La dernière vue publiée : l'écran la lit, il ne s'abonne pas lui-même.
 #[derive(Clone, Copy)]
@@ -448,10 +448,13 @@ fn plan_panel(plan: PlanView) -> impl IntoView {
     });
     let duel = plan.duel.map(duel_block);
     let sheet = if plan.rubrics.is_empty() {
-        // Le lien vers l'écran Plans n'existe pas encore dans cette interface : il reste sans adresse.
+        let path = format!("/plans?role={}", plan.role.clone().unwrap_or_default());
         view! {
             <p class="empty">
-                "Pas de plan écrit pour ce matchup : " <a>"l'écrire"</a> " après la partie."
+                "Pas de plan écrit pour ce matchup : "
+                <a href=path.clone() on:click=transition::on_click(path)>
+                    "l'écrire"
+                </a> " après la partie."
             </p>
         }
         .into_any()

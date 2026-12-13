@@ -127,6 +127,26 @@ pub async fn set_active_strategy(db: &Db, name: &str) -> Result<(), DbError> {
     Ok(())
 }
 
+/// Mémorise la stratégie active dans `conn` (écran Stratégies : une écriture, une transaction), en créant
+/// la ligne de réglages si besoin. `name` n'est pas vérifié.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, écriture).
+pub async fn set_active_strategy_in(
+    conn: &mut SqliteConnection,
+    name: &str,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO settings (id, active_strategy) VALUES (1, ?) \
+         ON CONFLICT (id) DO UPDATE SET active_strategy = excluded.active_strategy",
+        name
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
 /// Mémorise l'ELO du prochain scrape, en créant la ligne de réglages si besoin. `tier` n'est pas vérifié :
 /// l'appelant l'a pris dans la liste des ELO proposés.
 ///
@@ -207,6 +227,43 @@ pub async fn insert_strategies(
     Ok(())
 }
 
+/// Remplace les poids et le mode de la stratégie `row.name`, dans `conn` ; rien si elle n'existe pas.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, écriture).
+pub async fn update_strategy(
+    conn: &mut SqliteConnection,
+    row: &StrategyRow,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "UPDATE strategies SET force = ?, duel = ?, other = ?, synergy = ?, mastery = ?, search = ? \
+         WHERE name = ?",
+        row.force,
+        row.duel,
+        row.other,
+        row.synergy,
+        row.mastery,
+        row.search,
+        row.name,
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
+/// Supprime la stratégie `name`, dans `conn` ; rien si elle n'existe pas.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, écriture).
+pub async fn delete_strategy(conn: &mut SqliteConnection, name: &str) -> Result<(), DbError> {
+    sqlx::query!("DELETE FROM strategies WHERE name = ?", name)
+        .execute(&mut *conn)
+        .await?;
+    Ok(())
+}
+
 /// Relit les stratégies, triées par nom.
 ///
 /// # Errors
@@ -277,5 +334,47 @@ mod tests {
         assert_eq!(row.meta_role.as_deref(), Some("top"));
         assert_eq!(row.motion.as_deref(), Some("reduit"));
         assert!(set_meta_role(&db, "mid").await.is_err());
+    }
+
+    #[tokio::test]
+    async fn une_strategie_se_cree_se_regle_et_se_supprime_avec_le_reglage_actif() {
+        let db = Db::open_in_memory().await.unwrap();
+        let row = |name: &str, force: f64, search: bool| StrategyRow {
+            name: name.to_owned(),
+            force,
+            duel: 1.0,
+            other: 1.0,
+            synergy: 0.5,
+            mastery: 1.0,
+            search,
+        };
+        let mut tx = db.begin().await.unwrap();
+        insert_strategies(
+            &mut tx,
+            &[row("Mienne", 1.0, false), row("Autre", 2.0, true)],
+        )
+        .await
+        .unwrap();
+        update_strategy(&mut tx, &row("Mienne", 2.5, true))
+            .await
+            .unwrap();
+        update_strategy(&mut tx, &row("Absente", 3.0, true))
+            .await
+            .unwrap();
+        set_active_strategy_in(&mut tx, "Mienne").await.unwrap();
+        tx.commit().await.unwrap();
+        let rows = list_strategies(&db).await.unwrap();
+        assert_eq!(rows, [row("Autre", 2.0, true), row("Mienne", 2.5, true)]);
+        let active = list_settings(&db).await.unwrap().unwrap().active_strategy;
+        assert_eq!(active.as_deref(), Some("Mienne"));
+
+        let mut tx = db.begin().await.unwrap();
+        delete_strategy(&mut tx, "Mienne").await.unwrap();
+        delete_strategy(&mut tx, "Mienne").await.unwrap();
+        tx.commit().await.unwrap();
+        assert_eq!(
+            list_strategies(&db).await.unwrap(),
+            [row("Autre", 2.0, true)]
+        );
     }
 }

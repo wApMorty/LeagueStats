@@ -200,7 +200,7 @@ async fn plan_for(state: &AppState, champion_id: u32) -> Option<PlanView> {
     let measured = opponent.map_or_else(Vec::new, |opponent| {
         expected(&indices, lane, champion, opponent)
     });
-    let view = plan_view(
+    let mut view = plan_view(
         sheet.as_ref(),
         &measured,
         &names,
@@ -208,6 +208,8 @@ async fn plan_for(state: &AppState, champion_id: u32) -> Option<PlanView> {
         opponent,
         duel.as_ref(),
     );
+    // Sans fiche, `plan_view` ne connaît pas le poste : le lien « l'écrire » l'emporte à l'écran Plans.
+    view.role.get_or_insert_with(|| lane.as_str().to_owned());
     view.champion.is_some().then_some(view)
 }
 

@@ -8,7 +8,7 @@ use leptos::prelude::*;
 use ls_domain::view::{DuelView, PlanView, Rubric};
 
 use super::Local;
-use crate::api;
+use crate::{api, transition};
 
 /// Recharge le plan quand le champion montré ou l'empreinte de la colonne change.
 pub(super) fn refresh(local: Local, champion: u32, loadout: &str) {
@@ -93,10 +93,13 @@ fn body(plan: &PlanView) -> impl IntoView + use<> {
             .as_ref()
             .map(|opponent| format!(" contre {opponent}"))
             .unwrap_or_default();
-        // Le lien vers l'écran Plans n'existe pas encore dans cette interface : il reste sans adresse.
+        let path = format!("/plans?role={}", plan.role.clone().unwrap_or_default());
         view! {
             <p class="lo-plan-line">
-                {format!("Pas de plan pour {champion}{against} — ")} <a>"l'écrire"</a>
+                {format!("Pas de plan pour {champion}{against} — ")}
+                <a href=path.clone() on:click=transition::on_click(path)>
+                    "l'écrire"
+                </a>
             </p>
         }
         .into_any()

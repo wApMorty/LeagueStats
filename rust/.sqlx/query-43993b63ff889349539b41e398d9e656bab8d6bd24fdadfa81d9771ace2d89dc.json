@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT enemy_id FROM matchups WHERE champion_id = ? AND role = ? ORDER BY pickrate DESC, enemy_id",
+  "describe": {
+    "columns": [
+      {
+        "name": "enemy_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "matchups",
+            "name": "enemy_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "43993b63ff889349539b41e398d9e656bab8d6bd24fdadfa81d9771ace2d89dc"
+}

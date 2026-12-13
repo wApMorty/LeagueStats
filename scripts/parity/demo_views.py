@@ -42,6 +42,7 @@ from scripts.parity import (  # noqa: E402
     client_ingame,
     client_loadout,
     client_meta,
+    client_plans,
     client_pool,
 )
 from src import pool_manager, user_prefs  # noqa: E402
@@ -99,6 +100,8 @@ SCREENS = {
     "donnees-en-cours": ("accueil", "/donnees", client_data.demo_commands),
     "pool": ("accueil", "/pool", client_pool.demo_commands),
     "meta": ("accueil", "/meta", client_meta.demo_commands),
+    "plans": ("accueil", "/plans", client_plans.demo_commands),
+    "strategies": ("accueil", "/strategies", client_plans.demo_commands),
 }
 # La file de la barre de titre se montre sur l'accueil (le scénario de `scripts/demo/` ouvre `/lobby`,
 # écran de la phase 6b).
@@ -530,7 +533,11 @@ def serve(scene: str) -> None:
             handle = demo.start_demo(
                 screen[0] if screen else ("en-partie" if scene == "fin" else scene),
                 window=False,
-                db_src=_with_plans(database) if scene.startswith("draft") else database,
+                db_src=(
+                    _with_plans(database)
+                    if scene.startswith("draft")
+                    else client_plans.demo_database(database) if scene == "plans" else database
+                ),
             )
             if handle is None:
                 raise RuntimeError(f"démo impossible pour la scène {scene}")
@@ -542,6 +549,10 @@ def serve(scene: str) -> None:
                 if scene == "meta":  # le pool de la démo et le pool généré, déjà calculé
                     client_pool.demo_setup(database)
                     client_meta.demo_prime(database)
+                if scene == "plans":  # le pool de la démo, ses fiches de plan
+                    client_pool.demo_setup(database)
+                if scene == "strategies":  # des stratégies perso, dans les préférences isolées
+                    client_plans.demo_strategies()
                 if scene in ("en-partie", "fin"):
                     over = float(handle.fake.scenario["game"]["duration_s"])
                     _wait(

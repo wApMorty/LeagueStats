@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM game_plans WHERE champion_id = ? AND role = ? AND opponent_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "bea39bdad76e23e75db3799e30739c47207e3a18044b38c478ef42867b4ecde9"
+}

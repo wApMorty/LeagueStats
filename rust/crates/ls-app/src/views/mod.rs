@@ -13,8 +13,10 @@ pub mod loadout;
 pub mod meta;
 pub mod meta_aside;
 pub mod plan;
+pub mod plans;
 pub mod pool;
 pub mod queue;
+pub mod strategies;
 pub mod text;
 
 pub use champions::Champions;

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE strategies SET force = ?, duel = ?, other = ?, synergy = ?, mastery = ?, search = ? WHERE name = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "1a1255eb2dd1c359e1da9a88070a0e686a7d48147e80f8e49b80234ffbb80727"
+}

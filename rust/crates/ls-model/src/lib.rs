@@ -34,6 +34,7 @@ pub use matrix::MatchupMatrix;
 
 /// Pliage de casse pour départager les classements (`str.casefold` du Python). Les noms de
 /// champions et de stratégies sont courts et presque ASCII : `to_lowercase` suffit, `ß` mis à part.
-pub(crate) fn casefold(text: &str) -> String {
+#[must_use]
+pub fn casefold(text: &str) -> String {
     text.to_lowercase().replace('ß', "ss")
 }

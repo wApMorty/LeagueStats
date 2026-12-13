@@ -3,8 +3,8 @@
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
     AxesView, ClientStatus, DataView, FoundState, GrimoireView, HomeView, IngameView, LoadoutPages,
-    LoadoutPlan, MetaAside, MetaView, PlanView, PoolTreeView, PoolView, QueueState, Refusal,
-    RunePage, RunesPayload, SendOutcome, StageView,
+    LoadoutPlan, MetaAside, MetaView, PlanCard, PlanSheet, PlanView, PlansView, PoolTreeView,
+    PoolView, QueueState, Refusal, RunePage, RunesPayload, SendOutcome, StageView, StrategiesView,
 };
 use serde_json::json;
 
@@ -275,6 +275,60 @@ pub async fn pool_edit(action: &str, name: &str, arg: &str) -> Result<PoolView, 
 /// [`Refusal`] si le pool n'existe pas.
 pub async fn pool_tree(nom: &str) -> Result<PoolTreeView, Refusal> {
     Current::invoke("pool_tree", &json!({ "nom": nom })).await
+}
+
+/// L'écran Stratégies : la stratégie `nom` ouverte (l'active à défaut) et la liste des stratégies.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn strategies_view(nom: Option<&str>) -> Result<StrategiesView, Refusal> {
+    Current::invoke("strategies_view", &json!({ "nom": nom })).await
+}
+
+/// Agit sur une stratégie (`actif`, `dupliquer`, `modifier`, `supprimer`) ; `form` est le corps du
+/// formulaire (`nom` de la copie, poids et `search`). Rend l'écran à jour, avec la note de l'action ou son
+/// refus.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn strategy_edit(
+    action: &str,
+    name: &str,
+    form: &impl serde::Serialize,
+) -> Result<StrategiesView, Refusal> {
+    let args = json!({ "action": action, "name": name, "form": form });
+    Current::invoke("strategy_edit", &args).await
+}
+
+/// L'écran Plans de jeu : les fiches des champions du pool du poste `role` (à défaut le poste mémorisé).
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn plans_view(role: Option<&str>) -> Result<PlansView, Refusal> {
+    Current::invoke("plans_view", &json!({ "role": role })).await
+}
+
+/// Enregistre une fiche (`add` : l'ajout d'un matchup, qui ne remplace pas une fiche déjà saisie) et rend
+/// sa carte, avec le motif d'une saisie refusée ; `None` : rien à ajouter.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible ou ne s'écrit pas.
+pub async fn plan_save(plan: &PlanSheet, add: bool) -> Result<Option<PlanCard>, Refusal> {
+    Current::invoke("plan_save", &json!({ "plan": plan, "add": add })).await
+}
+
+/// Supprime la fiche de matchup `champion` contre `opponent` au poste `role`.
+///
+/// # Errors
+///
+/// [`Refusal`] pour la fiche d'un champion, ou si la base ne s'écrit pas.
+pub async fn plan_delete(champion: i64, role: &str, opponent: i64) -> Result<(), Refusal> {
+    let args = json!({ "champion": champion, "role": role, "opponent": opponent });
+    Current::invoke("plan_delete", &args).await
 }
 
 /// L'écran Méta du poste : le poste `poste` s'il est valide (il est alors mémorisé), sinon le poste

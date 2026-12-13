@@ -9,9 +9,11 @@ mod home;
 mod ingame;
 mod meta;
 mod overlay;
+mod plans;
 mod pool;
 mod queue;
 mod status;
+mod strategies;
 
 use leptos::html::ElementType;
 use leptos::leptos_dom::helpers::request_animation_frame;
@@ -35,7 +37,9 @@ use error::ErrorPage;
 use home::Home;
 use ingame::InGame;
 use meta::{Meta, MetaRedirect};
+use plans::Plans;
 use pool::Pool;
+use strategies::Strategies;
 
 use crate::motion;
 
@@ -79,6 +83,8 @@ pub(crate) fn Screens() -> impl IntoView {
             <Route path=path!("/meta") view=Meta />
             <Route path=path!("/blindabilite") view=MetaRedirect />
             <Route path=path!("/pool/suggestions") view=MetaRedirect />
+            <Route path=path!("/plans") view=Plans />
+            <Route path=path!("/strategies") view=Strategies />
             <Route path=path!("/en-partie") view=InGame />
         </Routes>
     }

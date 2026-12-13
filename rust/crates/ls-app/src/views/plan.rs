@@ -9,7 +9,9 @@ use std::collections::HashMap;
 use std::hash::BuildHasher;
 
 use ls_db::repo::plans::GamePlanRow;
-use ls_domain::config::client::DUEL_GAP_LABELS;
+use ls_domain::config::client::{
+    DUEL_GAP_LABELS, PLAN_PRIOS as PRIO_LABELS, PLAN_WAVES as WAVE_LABELS,
+};
 use ls_domain::config::draft::DUEL_SOLO_KILL_MINUTES;
 use ls_domain::view::{DuelView, GapCell, GapRow, IndexLine, PlanView, Rubric};
 use ls_draft::duel::DuelSummary;
@@ -37,15 +39,6 @@ const FIELDS: [&str; 11] = [
 /// Les rubriques que seule la fiche du champion porte.
 const CHAMPION_ONLY: [&str; 2] = ["identity", "power_spikes"];
 const PRIO_FIELDS: [&str; 3] = ["prio_1", "prio_2", "prio_3"];
-const PRIO_LABELS: [(&str, &str); 3] = [("moi", "Moi"), ("lui", "Lui"), ("egal", "Égal")];
-const WAVE_LABELS: [(&str, &str); 6] = [
-    ("crash_2", "Crash vague 2"),
-    ("crash_3", "Crash vague 3"),
-    ("crash_5", "Crash vague 5"),
-    ("slow_push", "Slow push"),
-    ("freeze", "Freeze"),
-    ("let_push", "Laisser pousser"),
-];
 const RUBRIC_LABELS: [(&str, &str); 11] = [
     ("identity", "Identité et repères"),
     ("power_spikes", "Pics de puissance"),

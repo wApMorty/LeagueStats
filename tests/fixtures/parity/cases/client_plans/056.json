@@ -1,0 +1,428 @@
+{
+ "input": {
+  "active": "Mes mids",
+  "by_role": {
+   "top": "Mon top"
+  },
+  "champion_rows": [
+   [
+    1,
+    "Ahri"
+   ],
+   [
+    2,
+    "Annie"
+   ],
+   [
+    3,
+    "Ashe"
+   ],
+   [
+    4,
+    "Garen"
+   ],
+   [
+    5,
+    "Jax"
+   ],
+   [
+    6,
+    "Lux"
+   ],
+   [
+    7,
+    "Nami"
+   ],
+   [
+    8,
+    "Zed"
+   ]
+  ],
+  "champions": [
+   "Ahri",
+   "Annie",
+   "Ashe",
+   "Garen",
+   "Jax",
+   "Lux",
+   "Nami",
+   "Zed"
+  ],
+  "indices": {},
+  "label": "page sans_fiches",
+  "matchups": [
+   [
+    1,
+    8,
+    "middle",
+    9.0
+   ],
+   [
+    1,
+    2,
+    "middle",
+    6.5
+   ],
+   [
+    1,
+    6,
+    "middle",
+    4.0
+   ],
+   [
+    1,
+    5,
+    "middle",
+    1.0
+   ],
+   [
+    8,
+    1,
+    "middle",
+    9.0
+   ],
+   [
+    2,
+    1,
+    "middle",
+    7.0
+   ],
+   [
+    6,
+    1,
+    "middle",
+    5.0
+   ],
+   [
+    4,
+    5,
+    "top",
+    5.0
+   ],
+   [
+    4,
+    8,
+    "top",
+    2.0
+   ],
+   [
+    5,
+    4,
+    "top",
+    3.0
+   ],
+   [
+    3,
+    7,
+    "bottom",
+    6.0
+   ],
+   [
+    7,
+    3,
+    "support",
+    6.0
+   ]
+  ],
+  "meta_lane": "middle",
+  "op": "page",
+  "plans": [],
+  "pools": [
+   {
+    "champions": [
+     "Zed",
+     "Ahri"
+    ],
+    "description": "",
+    "name": "Mes mids",
+    "role": "mid"
+   },
+   {
+    "champions": [
+     "Jax",
+     "Garen"
+    ],
+    "description": "",
+    "name": "Mon top",
+    "role": "custom"
+   }
+  ],
+  "role": "middle",
+  "system": {
+   "bottom": [
+    "Ashe"
+   ],
+   "middle": [
+    "Ahri",
+    "Annie",
+    "Lux",
+    "Zed"
+   ],
+   "support": [
+    "Nami"
+   ],
+   "top": [
+    "Garen",
+    "Jax"
+   ]
+  }
+ },
+ "output": {
+  "cards": [
+   {
+    "addable": [
+     {
+      "id": 1,
+      "name": "Ahri"
+     }
+    ],
+    "card": {
+     "notice": null,
+     "own": {
+      "champion": 8,
+      "identity": null,
+      "mid_game": null,
+      "opponent": 0,
+      "power_spikes": null,
+      "prio_1": null,
+      "prio_2": null,
+      "prio_3": null,
+      "prio_note": null,
+      "role": "middle",
+      "source": null,
+      "threats": null,
+      "wave_note": null,
+      "wave_plan": null
+     },
+     "v": {
+      "champion": "Zed",
+      "duel": null,
+      "indices": [],
+      "opponent": null,
+      "role": "middle",
+      "rubrics": [
+       {
+        "inherited": false,
+        "key": "identity",
+        "label": "Identité et repères",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "power_spikes",
+        "label": "Pics de puissance",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_1",
+        "label": "Prio niveau 1",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_2",
+        "label": "Prio niveau 2",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_3",
+        "label": "Prio niveau 3",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_note",
+        "label": "Note de prio",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "wave_plan",
+        "label": "Plan de vagues",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "wave_note",
+        "label": "Note de vagues",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "threats",
+        "label": "Menaces et fenêtres",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "mid_game",
+        "label": "Mid game",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "source",
+        "label": "Source",
+        "text": null
+       }
+      ]
+     }
+    },
+    "id": 8,
+    "matchups": [],
+    "name": "Zed"
+   },
+   {
+    "addable": [
+     {
+      "id": 8,
+      "name": "Zed"
+     },
+     {
+      "id": 2,
+      "name": "Annie"
+     },
+     {
+      "id": 6,
+      "name": "Lux"
+     },
+     {
+      "id": 5,
+      "name": "Jax"
+     }
+    ],
+    "card": {
+     "notice": null,
+     "own": {
+      "champion": 1,
+      "identity": null,
+      "mid_game": null,
+      "opponent": 0,
+      "power_spikes": null,
+      "prio_1": null,
+      "prio_2": null,
+      "prio_3": null,
+      "prio_note": null,
+      "role": "middle",
+      "source": null,
+      "threats": null,
+      "wave_note": null,
+      "wave_plan": null
+     },
+     "v": {
+      "champion": "Ahri",
+      "duel": null,
+      "indices": [],
+      "opponent": null,
+      "role": "middle",
+      "rubrics": [
+       {
+        "inherited": false,
+        "key": "identity",
+        "label": "Identité et repères",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "power_spikes",
+        "label": "Pics de puissance",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_1",
+        "label": "Prio niveau 1",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_2",
+        "label": "Prio niveau 2",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_3",
+        "label": "Prio niveau 3",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_note",
+        "label": "Note de prio",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "wave_plan",
+        "label": "Plan de vagues",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "wave_note",
+        "label": "Note de vagues",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "threats",
+        "label": "Menaces et fenêtres",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "mid_game",
+        "label": "Mid game",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "source",
+        "label": "Source",
+        "text": null
+       }
+      ]
+     }
+    },
+    "id": 1,
+    "matchups": [],
+    "name": "Ahri"
+   }
+  ],
+  "lanes": [
+   {
+    "key": "top",
+    "label": "Top",
+    "on": false
+   },
+   {
+    "key": "jungle",
+    "label": "Jungle",
+    "on": false
+   },
+   {
+    "key": "middle",
+    "label": "Mid",
+    "on": true
+   },
+   {
+    "key": "bottom",
+    "label": "ADC",
+    "on": false
+   },
+   {
+    "key": "support",
+    "label": "Support",
+    "on": false
+   }
+  ],
+  "role": "middle"
+ },
+ "probe": "client_plans",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

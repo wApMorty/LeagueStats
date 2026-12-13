@@ -1,0 +1,120 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "minimize": null,
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "strategies_view": {
+      "active": "Équilibre",
+      "count": 6,
+      "help": "1 = valeur calibrée, 0 = terme coupé. Les % de victoire ne changent pas.",
+      "limits": {
+        "max_count": 6,
+        "name_max": 14,
+        "weight_max": 3.0,
+        "weight_step": 0.25
+      },
+      "notice": null,
+      "selected": {
+        "active": true,
+        "editable": true,
+        "mode": "Anticipation",
+        "name": "Équilibre",
+        "search": true,
+        "system": false,
+        "tree": false,
+        "weights": [
+          {
+            "key": "force",
+            "label": "Force",
+            "text": "1,00",
+            "value": 1.0
+          },
+          {
+            "key": "duel",
+            "label": "Duel de lane",
+            "text": "1,00",
+            "value": 1.0
+          },
+          {
+            "key": "other",
+            "label": "Matchups hors lane",
+            "text": "1,00",
+            "value": 1.0
+          },
+          {
+            "key": "synergy",
+            "label": "Synergie",
+            "text": "0,50",
+            "value": 0.5
+          },
+          {
+            "key": "mastery",
+            "label": "Maîtrise",
+            "text": "1,50",
+            "value": 1.5
+          }
+        ]
+      },
+      "strategies": [
+        {
+          "active": false,
+          "mode": "Immédiat",
+          "name": "Simple",
+          "open": false,
+          "system": true
+        },
+        {
+          "active": false,
+          "mode": "Immédiat",
+          "name": "Counter",
+          "open": false,
+          "system": true
+        },
+        {
+          "active": false,
+          "mode": "Anticipation",
+          "name": "Complet",
+          "open": false,
+          "system": true
+        },
+        {
+          "active": false,
+          "mode": "Arbre",
+          "name": "Arbre",
+          "open": false,
+          "system": true
+        },
+        {
+          "active": false,
+          "mode": "Immédiat",
+          "name": "Counter+",
+          "open": false,
+          "system": false
+        },
+        {
+          "active": true,
+          "mode": "Anticipation",
+          "name": "Équilibre",
+          "open": true,
+          "system": false
+        }
+      ]
+    },
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

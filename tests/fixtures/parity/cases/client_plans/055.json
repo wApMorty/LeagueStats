@@ -1,0 +1,754 @@
+{
+ "input": {
+  "active": "Mes mids",
+  "by_role": {
+   "top": "Mon top"
+  },
+  "champion_rows": [
+   [
+    1,
+    "Ahri"
+   ],
+   [
+    2,
+    "Annie"
+   ],
+   [
+    3,
+    "Ashe"
+   ],
+   [
+    4,
+    "Garen"
+   ],
+   [
+    5,
+    "Jax"
+   ],
+   [
+    6,
+    "Lux"
+   ],
+   [
+    7,
+    "Nami"
+   ],
+   [
+    8,
+    "Zed"
+   ]
+  ],
+  "champions": [
+   "Ahri",
+   "Annie",
+   "Ashe",
+   "Garen",
+   "Jax",
+   "Lux",
+   "Nami",
+   "Zed"
+  ],
+  "indices": {
+   "effects": {
+    "middle": {
+     "1": {
+      "cs_5": [
+       4.2,
+       12345
+      ],
+      "kills_6": [
+       0.5,
+       400
+      ],
+      "xp_3": [
+       -1.5,
+       9876
+      ]
+     },
+     "2": {
+      "cs_5": [
+       1.0,
+       20
+      ],
+      "kills_6": [
+       0.0,
+       20
+      ],
+      "xp_3": [
+       1.0,
+       20
+      ]
+     },
+     "8": {
+      "cs_5": [
+       -0.3,
+       987
+      ],
+      "kills_6": [
+       0.1,
+       50
+      ],
+      "xp_3": [
+       2.25,
+       654
+      ]
+     }
+    },
+    "top": {
+     "4": {
+      "cs_5": [
+       1.0,
+       5
+      ]
+     },
+     "5": {
+      "cs_5": [
+       3.0,
+       7
+      ]
+     }
+    }
+   },
+   "gain": {
+    "middle": {
+     "cs_5": 0.05,
+     "kills_6": 0.005,
+     "xp_3": 0.02
+    },
+    "top": {
+     "cs_5": 0.5
+    }
+   },
+   "games": {
+    "middle": 120
+   }
+  },
+  "label": "page poste_inconnu",
+  "matchups": [
+   [
+    1,
+    8,
+    "middle",
+    9.0
+   ],
+   [
+    1,
+    2,
+    "middle",
+    6.5
+   ],
+   [
+    1,
+    6,
+    "middle",
+    4.0
+   ],
+   [
+    1,
+    5,
+    "middle",
+    1.0
+   ],
+   [
+    8,
+    1,
+    "middle",
+    9.0
+   ],
+   [
+    2,
+    1,
+    "middle",
+    7.0
+   ],
+   [
+    6,
+    1,
+    "middle",
+    5.0
+   ],
+   [
+    4,
+    5,
+    "top",
+    5.0
+   ],
+   [
+    4,
+    8,
+    "top",
+    2.0
+   ],
+   [
+    5,
+    4,
+    "top",
+    3.0
+   ],
+   [
+    3,
+    7,
+    "bottom",
+    6.0
+   ],
+   [
+    7,
+    3,
+    "support",
+    6.0
+   ]
+  ],
+  "meta_lane": "middle",
+  "op": "page",
+  "plans": [
+   {
+    "champion": 1,
+    "identity": "Mage à burst",
+    "mid_game": "Split",
+    "opponent": 0,
+    "power_spikes": "6 et 11",
+    "prio_1": "moi",
+    "prio_2": "egal",
+    "prio_note": "Prio de base",
+    "role": "middle",
+    "source": "perso",
+    "threats": "Gank jungle",
+    "wave_plan": "freeze"
+   },
+   {
+    "champion": 1,
+    "identity": "Ignoré",
+    "opponent": 8,
+    "prio_1": "lui",
+    "prio_3": "lui",
+    "role": "middle",
+    "threats": "Zed all-in",
+    "wave_plan": "crash_3"
+   },
+   {
+    "champion": 1,
+    "opponent": 2,
+    "prio_2": "moi",
+    "role": "middle"
+   },
+   {
+    "champion": 8,
+    "identity": "Assassin",
+    "opponent": 0,
+    "role": "middle"
+   },
+   {
+    "champion": 4,
+    "opponent": 0,
+    "prio_1": "moi",
+    "role": "top"
+   },
+   {
+    "champion": 1,
+    "identity": "Autre poste",
+    "opponent": 0,
+    "role": "jungle"
+   }
+  ],
+  "pools": [
+   {
+    "champions": [
+     "Zed",
+     "Ahri"
+    ],
+    "description": "",
+    "name": "Mes mids",
+    "role": "mid"
+   },
+   {
+    "champions": [
+     "Jax",
+     "Garen"
+    ],
+    "description": "",
+    "name": "Mon top",
+    "role": "custom"
+   }
+  ],
+  "role": "mid",
+  "system": {
+   "bottom": [
+    "Ashe"
+   ],
+   "middle": [
+    "Ahri",
+    "Annie",
+    "Lux",
+    "Zed"
+   ],
+   "support": [
+    "Nami"
+   ],
+   "top": [
+    "Garen",
+    "Jax"
+   ]
+  }
+ },
+ "output": {
+  "cards": [
+   {
+    "addable": [
+     {
+      "id": 1,
+      "name": "Ahri"
+     }
+    ],
+    "card": {
+     "notice": null,
+     "own": {
+      "champion": 8,
+      "identity": "Assassin",
+      "mid_game": null,
+      "opponent": 0,
+      "power_spikes": null,
+      "prio_1": null,
+      "prio_2": null,
+      "prio_3": null,
+      "prio_note": null,
+      "role": "middle",
+      "source": null,
+      "threats": null,
+      "wave_note": null,
+      "wave_plan": null
+     },
+     "v": {
+      "champion": "Zed",
+      "duel": null,
+      "indices": [],
+      "opponent": null,
+      "role": "middle",
+      "rubrics": [
+       {
+        "inherited": false,
+        "key": "identity",
+        "label": "Identité et repères",
+        "text": "Assassin"
+       },
+       {
+        "inherited": false,
+        "key": "power_spikes",
+        "label": "Pics de puissance",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_1",
+        "label": "Prio niveau 1",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_2",
+        "label": "Prio niveau 2",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_3",
+        "label": "Prio niveau 3",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_note",
+        "label": "Note de prio",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "wave_plan",
+        "label": "Plan de vagues",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "wave_note",
+        "label": "Note de vagues",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "threats",
+        "label": "Menaces et fenêtres",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "mid_game",
+        "label": "Mid game",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "source",
+        "label": "Source",
+        "text": null
+       }
+      ]
+     }
+    },
+    "id": 8,
+    "matchups": [],
+    "name": "Zed"
+   },
+   {
+    "addable": [
+     {
+      "id": 6,
+      "name": "Lux"
+     },
+     {
+      "id": 5,
+      "name": "Jax"
+     }
+    ],
+    "card": {
+     "notice": null,
+     "own": {
+      "champion": 1,
+      "identity": "Mage à burst",
+      "mid_game": "Split",
+      "opponent": 0,
+      "power_spikes": "6 et 11",
+      "prio_1": "moi",
+      "prio_2": "egal",
+      "prio_3": null,
+      "prio_note": "Prio de base",
+      "role": "middle",
+      "source": "perso",
+      "threats": "Gank jungle",
+      "wave_note": null,
+      "wave_plan": "freeze"
+     },
+     "v": {
+      "champion": "Ahri",
+      "duel": null,
+      "indices": [],
+      "opponent": null,
+      "role": "middle",
+      "rubrics": [
+       {
+        "inherited": false,
+        "key": "identity",
+        "label": "Identité et repères",
+        "text": "Mage à burst"
+       },
+       {
+        "inherited": false,
+        "key": "power_spikes",
+        "label": "Pics de puissance",
+        "text": "6 et 11"
+       },
+       {
+        "inherited": false,
+        "key": "prio_1",
+        "label": "Prio niveau 1",
+        "text": "Moi"
+       },
+       {
+        "inherited": false,
+        "key": "prio_2",
+        "label": "Prio niveau 2",
+        "text": "Égal"
+       },
+       {
+        "inherited": false,
+        "key": "prio_3",
+        "label": "Prio niveau 3",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "prio_note",
+        "label": "Note de prio",
+        "text": "Prio de base"
+       },
+       {
+        "inherited": false,
+        "key": "wave_plan",
+        "label": "Plan de vagues",
+        "text": "Freeze"
+       },
+       {
+        "inherited": false,
+        "key": "wave_note",
+        "label": "Note de vagues",
+        "text": null
+       },
+       {
+        "inherited": false,
+        "key": "threats",
+        "label": "Menaces et fenêtres",
+        "text": "Gank jungle"
+       },
+       {
+        "inherited": false,
+        "key": "mid_game",
+        "label": "Mid game",
+        "text": "Split"
+       },
+       {
+        "inherited": false,
+        "key": "source",
+        "label": "Source",
+        "text": "perso"
+       }
+      ]
+     }
+    },
+    "id": 1,
+    "matchups": [
+     {
+      "notice": null,
+      "own": {
+       "champion": 1,
+       "identity": null,
+       "mid_game": null,
+       "opponent": 2,
+       "power_spikes": null,
+       "prio_1": null,
+       "prio_2": "moi",
+       "prio_3": null,
+       "prio_note": null,
+       "role": "middle",
+       "source": null,
+       "threats": null,
+       "wave_note": null,
+       "wave_plan": null
+      },
+      "v": {
+       "champion": "Ahri",
+       "duel": null,
+       "indices": [
+        {
+         "label": "CS à 5 min",
+         "sample": "Ahri 12 345 parties, Annie 20",
+         "value": "+3,2 pour toi"
+        },
+        {
+         "label": "XP à 3 min",
+         "sample": "Ahri 9 876 parties, Annie 20",
+         "value": "−2,5 pour lui"
+        }
+       ],
+       "opponent": "Annie",
+       "role": "middle",
+       "rubrics": [
+        {
+         "inherited": true,
+         "key": "identity",
+         "label": "Identité et repères",
+         "text": "Mage à burst"
+        },
+        {
+         "inherited": true,
+         "key": "power_spikes",
+         "label": "Pics de puissance",
+         "text": "6 et 11"
+        },
+        {
+         "inherited": true,
+         "key": "prio_1",
+         "label": "Prio niveau 1",
+         "text": "Moi"
+        },
+        {
+         "inherited": false,
+         "key": "prio_2",
+         "label": "Prio niveau 2",
+         "text": "Moi"
+        },
+        {
+         "inherited": false,
+         "key": "prio_3",
+         "label": "Prio niveau 3",
+         "text": null
+        },
+        {
+         "inherited": true,
+         "key": "prio_note",
+         "label": "Note de prio",
+         "text": "Prio de base"
+        },
+        {
+         "inherited": true,
+         "key": "wave_plan",
+         "label": "Plan de vagues",
+         "text": "Freeze"
+        },
+        {
+         "inherited": false,
+         "key": "wave_note",
+         "label": "Note de vagues",
+         "text": null
+        },
+        {
+         "inherited": true,
+         "key": "threats",
+         "label": "Menaces et fenêtres",
+         "text": "Gank jungle"
+        },
+        {
+         "inherited": true,
+         "key": "mid_game",
+         "label": "Mid game",
+         "text": "Split"
+        },
+        {
+         "inherited": true,
+         "key": "source",
+         "label": "Source",
+         "text": "perso"
+        }
+       ]
+      }
+     },
+     {
+      "notice": null,
+      "own": {
+       "champion": 1,
+       "identity": "Ignoré",
+       "mid_game": null,
+       "opponent": 8,
+       "power_spikes": null,
+       "prio_1": "lui",
+       "prio_2": null,
+       "prio_3": "lui",
+       "prio_note": null,
+       "role": "middle",
+       "source": null,
+       "threats": "Zed all-in",
+       "wave_note": null,
+       "wave_plan": "crash_3"
+      },
+      "v": {
+       "champion": "Ahri",
+       "duel": null,
+       "indices": [
+        {
+         "label": "CS à 5 min",
+         "sample": "Ahri 12 345 parties, Zed 987",
+         "value": "+4,5 pour toi"
+        },
+        {
+         "label": "XP à 3 min",
+         "sample": "Ahri 9 876 parties, Zed 654",
+         "value": "−3,8 pour lui"
+        }
+       ],
+       "opponent": "Zed",
+       "role": "middle",
+       "rubrics": [
+        {
+         "inherited": true,
+         "key": "identity",
+         "label": "Identité et repères",
+         "text": "Mage à burst"
+        },
+        {
+         "inherited": true,
+         "key": "power_spikes",
+         "label": "Pics de puissance",
+         "text": "6 et 11"
+        },
+        {
+         "inherited": false,
+         "key": "prio_1",
+         "label": "Prio niveau 1",
+         "text": "Lui"
+        },
+        {
+         "inherited": true,
+         "key": "prio_2",
+         "label": "Prio niveau 2",
+         "text": "Égal"
+        },
+        {
+         "inherited": false,
+         "key": "prio_3",
+         "label": "Prio niveau 3",
+         "text": "Lui"
+        },
+        {
+         "inherited": true,
+         "key": "prio_note",
+         "label": "Note de prio",
+         "text": "Prio de base"
+        },
+        {
+         "inherited": false,
+         "key": "wave_plan",
+         "label": "Plan de vagues",
+         "text": "Crash vague 3"
+        },
+        {
+         "inherited": false,
+         "key": "wave_note",
+         "label": "Note de vagues",
+         "text": null
+        },
+        {
+         "inherited": false,
+         "key": "threats",
+         "label": "Menaces et fenêtres",
+         "text": "Zed all-in"
+        },
+        {
+         "inherited": true,
+         "key": "mid_game",
+         "label": "Mid game",
+         "text": "Split"
+        },
+        {
+         "inherited": true,
+         "key": "source",
+         "label": "Source",
+         "text": "perso"
+        }
+       ]
+      }
+     }
+    ],
+    "name": "Ahri"
+   }
+  ],
+  "lanes": [
+   {
+    "key": "top",
+    "label": "Top",
+    "on": false
+   },
+   {
+    "key": "jungle",
+    "label": "Jungle",
+    "on": false
+   },
+   {
+    "key": "middle",
+    "label": "Mid",
+    "on": true
+   },
+   {
+    "key": "bottom",
+    "label": "ADC",
+    "on": false
+   },
+   {
+    "key": "support",
+    "label": "Support",
+    "on": false
+   }
+  ],
+  "role": "middle"
+ },
+ "probe": "client_plans",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -238,6 +238,20 @@ pub const POOL_ROLE_LABELS: [(&str, &str); 5] = [
     ("support", "Support"),
 ];
 
+/// Écran Plans de jeu : les priorités d'une fiche, valeur enregistrée et libellé (`PRIO_LABELS` de
+/// `repositories/game_plans.py`).
+pub const PLAN_PRIOS: [(&str, &str); 3] = [("moi", "Moi"), ("lui", "Lui"), ("egal", "Égal")];
+
+/// Écran Plans de jeu : les plans de vagues d'une fiche, valeur enregistrée et libellé (`WAVE_LABELS`).
+pub const PLAN_WAVES: [(&str, &str); 6] = [
+    ("crash_2", "Crash vague 2"),
+    ("crash_3", "Crash vague 3"),
+    ("crash_5", "Crash vague 5"),
+    ("slow_push", "Slow push"),
+    ("freeze", "Freeze"),
+    ("let_push", "Laisser pousser"),
+];
+
 /// Écran Données : au plus une émission de l'événement `scrape` par ce délai, en ms (hors changement
 /// d'étape et fin de run).
 pub const DATA_EMIT_MS: u64 = 500;

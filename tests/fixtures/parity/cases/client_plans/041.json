@@ -1,0 +1,124 @@
+{
+ "input": {
+  "action": "modifier",
+  "active": "Alpha",
+  "custom": [
+   {
+    "duel": 2.0,
+    "force": 1.5,
+    "mastery": 1.0,
+    "name": "Alpha",
+    "other": 0.5,
+    "search": false,
+    "synergy": 0.0
+   }
+  ],
+  "form": {
+   "duel": "0",
+   "force": "0",
+   "mastery": "0",
+   "other": "0",
+   "synergy": "0"
+  },
+  "label": "modifier Alpha tout a zero",
+  "name": "Alpha",
+  "op": "edit"
+ },
+ "output": {
+  "reload": false,
+  "view": {
+   "active": "Alpha",
+   "count": 5,
+   "help": "1 = valeur calibrée, 0 = terme coupé. Les % de victoire ne changent pas.",
+   "limits": {
+    "max_count": 6,
+    "name_max": 14,
+    "weight_max": 3.0,
+    "weight_step": 0.25
+   },
+   "notice": "Stratégie refusée : au moins un poids doit être non nul",
+   "selected": {
+    "active": true,
+    "editable": true,
+    "mode": "Immédiat",
+    "name": "Alpha",
+    "search": false,
+    "system": false,
+    "tree": false,
+    "weights": [
+     {
+      "key": "force",
+      "label": "Force",
+      "text": "1,50",
+      "value": 1.5
+     },
+     {
+      "key": "duel",
+      "label": "Duel de lane",
+      "text": "2,00",
+      "value": 2.0
+     },
+     {
+      "key": "other",
+      "label": "Matchups hors lane",
+      "text": "0,50",
+      "value": 0.5
+     },
+     {
+      "key": "synergy",
+      "label": "Synergie",
+      "text": "0,00",
+      "value": 0.0
+     },
+     {
+      "key": "mastery",
+      "label": "Maîtrise",
+      "text": "1,00",
+      "value": 1.0
+     }
+    ]
+   },
+   "strategies": [
+    {
+     "active": false,
+     "mode": "Immédiat",
+     "name": "Simple",
+     "open": false,
+     "system": true
+    },
+    {
+     "active": false,
+     "mode": "Immédiat",
+     "name": "Counter",
+     "open": false,
+     "system": true
+    },
+    {
+     "active": false,
+     "mode": "Anticipation",
+     "name": "Complet",
+     "open": false,
+     "system": true
+    },
+    {
+     "active": false,
+     "mode": "Arbre",
+     "name": "Arbre",
+     "open": false,
+     "system": true
+    },
+    {
+     "active": true,
+     "mode": "Immédiat",
+     "name": "Alpha",
+     "open": true,
+     "system": false
+    }
+   ]
+  }
+ },
+ "probe": "client_plans",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

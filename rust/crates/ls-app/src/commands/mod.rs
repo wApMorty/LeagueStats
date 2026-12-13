@@ -14,10 +14,12 @@ pub(crate) mod live;
 pub(crate) mod loadout;
 pub(crate) mod meta;
 pub(crate) mod overlay;
+pub(crate) mod plans;
 pub(crate) mod pool;
 pub(crate) mod prefs;
 pub(crate) mod queue;
 pub(crate) mod skins;
+pub(crate) mod strategies;
 pub(crate) mod swaps;
 pub(crate) mod window;
 
