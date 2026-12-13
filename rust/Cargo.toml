@@ -87,6 +87,14 @@ ls-ui = { path = "crates/ls-ui" }
 ls-app = { path = "crates/ls-app" }
 ls-parity = { path = "crates/ls-parity" }
 
+# Débogage allégé : numéros de ligne pour nos crates, rien pour les dépendances. Mesuré le 2026-12-13 sur
+# `cargo test --workspace --no-run` : 332 s → 215 s à froid, 111 s → 56 s après `ls-db`, 30 Go → 10 Go.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
 # Les tests de parité de la recommandation déroulent ~5 300 préfixes : le moteur et le modèle
 # s'exécutent optimisés même en debug (le reste du workspace reste en opt-level 0).
 [profile.dev.package.ls-model]
