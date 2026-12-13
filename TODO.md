@@ -92,7 +92,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | ✅ |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟠 implémentée, recette à faire |
 | 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟠 code livré, parties réelles à faire |
-| 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟡 rédigée |
+| 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟠 code livré, recette et 20 drafts réelles à faire |
 | 6b | Écrans hors partie | SPEC-68 | 🟡 rédigée |
 | 7 | Bascule : import des données, exécutable, suppression du Python | SPEC-69 | 🟡 rédigée |
 
@@ -211,7 +211,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 364 | File, partie trouvée, en partie (sonde `client_ingame`, 71 cas) | 5 | 361 | ✅ |
 | 365 | Overlay : seconde fenêtre, clics traversants (Windows), absente sous Linux | 3 | 364 | ✅ texte et décisions testés, fond transparent vérifié en capture ; jamais ouvert en vrai : clics et premier plan à voir en recette |
 | 366 | `cargo xtask shots` (Rust et Python, deux tailles) et données `demo/` des écrans 6a | 5 | 360 | ✅ 9 scènes du client Python, dump reproductible, 36 captures aux deux tailles ; accueil identique des deux côtés |
-| 367 | Mesure de la draft vue, recette de @pj35, BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 362 à 366 | ⬜ |
+| 367 | Mesure de la draft vue, recette de @pj35, BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 362 à 366 | 🟠 grille `RECETTE_6A.md`, section « Phase 6a » de BASELINE.md et ADR-005 prêts ; restent la recette de @pj35, 20 drafts réelles (draft affichée p90 ≤ 1 s) et une soirée en Rust seul |
 
 ### SPEC-68 — Phase 6b : écrans hors partie
 

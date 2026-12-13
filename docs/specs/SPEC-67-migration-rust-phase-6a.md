@@ -1,6 +1,9 @@
 # SPEC-67 — Migration Rust, phase 6a : socle Tauri + Leptos, écrans de partie, overlay
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
+**Statut** : 🟠 Code livré le 2026-12-13 (359 à 367, écarts en §8) ; restent la recette de @pj35
+([RECETTE_6A.md](../migration/RECETTE_6A.md), critère 6), 20 drafts réelles (critère 7) et la partie Linux des
+critères 1 et 3, jouée par la CI au prochain push. Rédigée le 2026-12-11, arbitrages validés par @pj35 le
+2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 6 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) (« `ls-ui` + `ls-app` : écrans du Client LeagueStats,
@@ -147,3 +150,33 @@ calcule médiane, p90, max. Bloquant : p90 ≤ 1 s sur au moins 20 drafts réell
 - ❌ Nouvelle navigation (audit §5.4) ou nouvel écran : gel des fonctionnalités.
 - ❌ Paquet distribuable : phase 7.
 - ❌ Sonde sur la fenêtre réelle de @pj35 : seule la recette manuelle la touche.
+
+## 8. Écarts et décisions d'implémentation
+
+**Décidé avec le plan (validé par @pj35 le 2026-12-12)**
+
+- `motion.js` gardé tel quel (animations, aucune logique métier) ; tous les autres scripts sont en Rust.
+- Quatre exceptions MPL-2.0 nominatives dans `deny.toml`, plus BSL-1.0 et `Apache-2.0 WITH LLVM-exception` ;
+  CC0-1.0 (`base16`, tiré par Leptos) ajouté en route.
+- Entrées de menu des écrans 6b visibles et grisées.
+- Bouton « Overlay » dans l'en-tête d'« En partie » : seul ajout visible, le Python lançait l'overlay à la main.
+
+**Différences avec le Python**
+
+- « Draft affichée » s'ajoute au journal des tours : le Python ne mesurait que la première lecture. C'est sur
+  elle que porte le seuil du critère 7.
+- L'overlay lit la même partie que l'écran « En partie » au lieu d'interroger une seconde fois le port 2999. Il
+  écrit « 54 % » (le Python : « 54% »).
+- Le bandeau « données en cours de mise à jour » dépend du pipeline : 6b. Le lien « l'écrire » d'une fiche de
+  plan absente n'a pas d'adresse jusque-là.
+- Critère 5 : l'overlay n'a de capture que côté Rust, une fenêtre `tkinter` ne se capture pas en headless.
+
+**Trouvé en route**
+
+- Lire un signal Leptos libéré fait tomber toute l'interface WASM : écouteurs et minuteries sont retirés au
+  départ de l'écran, les rappels différés vérifient qu'il existe encore.
+- `color-scheme: dark` faisait peindre un fond opaque sous l'overlay transparent.
+- Le dump de la scène `draft-lock` interrogeait le vrai OneTricks : il est maintenant hors ligne, reproductible.
+
+**Jamais exercé** : l'application n'a pas été ouverte sur le poste de @pj35, ni branchée au vrai client. Écritures
+dans le client LoL, gestes de la fenêtre, clics traversants et séquence « Acceptée » sont dans la recette.

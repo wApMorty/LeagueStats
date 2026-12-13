@@ -67,6 +67,16 @@ Amendement (SPEC-66, 2026-12-12) : la boucle du Live Coach a son propre crate, `
 `ls-draft`, `ls-scrape` et `ls-lcu`, sous `ls-app`. `ls-lcu` reste un client pur (il ne dépend que de
 `ls-domain`), et l'interface ne reçoit que des événements.
 
+Amendement (SPEC-67, 2026-12-13) :
+
+- `ls-app` ne dépend pas de `ls-ui` : il n'embarque que son `dist/`, compilé par `trunk`. Les vues sont
+  construites dans `ls-app` (fonctions pures, comparées au Python par les sondes `client_*`), leurs types sont
+  dans `ls-domain::view`, et `ls-ui` ne dépend que de `ls-domain`.
+- `motion.js` (moteur d'animations, sans logique métier) est gardé tel quel, appelé par `wasm-bindgen` depuis un
+  seul module (`motion.rs`). Les autres scripts du client Python sont portés en Rust.
+- Licences : quatre dépendances MPL-2.0 de Tauri sont acceptées une par une dans `deny.toml`, plus BSL-1.0,
+  `Apache-2.0 WITH LLVM-exception` et CC0-1.0.
+
 ### Banc de parité
 
 Un script Python gelé rejoue des fixtures (base de test, drafts enregistrées de @pj35) et écrit les
@@ -106,6 +116,11 @@ pour les flottants. Un écart est soit un bug Rust, soit un bug Python document�
 - Phase 5, code livré le 2026-12-12 (SPEC-66) : `ls-lcu` (certificat Riot épinglé, `trait Lcu`) et `ls-live`
   (boucle, après-partie, collecte et éclaireur en tâches `tokio` relancées après un `panic`), décisions égales
   au Python sur deux enregistrements synthétiques. Restent les parties réelles, par `ls-coach`.
+
+- Phase 6a, code livré le 2026-12-13 (SPEC-67) : application Tauri v2 et Leptos (accueil, file, partie trouvée,
+  draft, en partie, overlay), vues égales au Python sur quatre sondes, captures des deux clients côte à côte
+  ([shots/index.html](../migration/shots/index.html)). Restent la recette
+  ([RECETTE_6A.md](../migration/RECETTE_6A.md)) et 20 drafts réelles.
 
 - Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
 - Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.

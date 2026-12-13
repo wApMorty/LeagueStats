@@ -33,7 +33,7 @@ use ingame::InGame;
 use crate::motion;
 
 /// Joue, à l'image suivante, les animations d'entrée et sans fin d'un fragment qui vient d'arriver
-/// (`htmx:load` de `shell.js`) ; sans effet si l'écran a été quitté entre-temps.
+/// (comme `shell.js`) ; sans effet si l'écran a été quitté entre-temps.
 fn replay<E>(node: NodeRef<E>)
 where
     E: ElementType + 'static,

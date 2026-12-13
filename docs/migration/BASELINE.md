@@ -119,3 +119,21 @@ et maximum par étape. Seuil du critère 7 : aucun tour au-delà de `TICK_ALERT_
 |---|---|---|
 | Délai « draft vue » (médiane) | voir plus haut | à mesurer |
 | Tours lents | voir plus haut | à mesurer |
+
+## Phase 6a : draft vue dans l'application (SPEC-67 §4.5)
+
+À remplir après au moins 20 drafts réelles de @pj35 avec l'application Rust (client et Live Coach Python
+fermés). Deux délais, comptés depuis l'entrée en champ select :
+
+- **draft vue** : première lecture de la draft par la boucle, seule mesure du Python ;
+- **draft affichée** : accusé du front une fois la scène dessinée, écrit une fois par draft. C'est sur elle que
+  porte le seuil bloquant du critère 7 : **p90 ≤ 1 s**. Une draft regardée depuis un autre écran ne compte pas.
+
+```bash
+python scripts/parity/baseline.py --logs <dossier de la base>/logs
+```
+
+| Mesure | Python | Rust |
+|---|---|---|
+| Draft vue (médiane, p90, max) | voir plus haut | à mesurer |
+| Draft affichée (médiane, p90, max) | non mesurée | à mesurer |

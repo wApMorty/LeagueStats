@@ -3,7 +3,7 @@
 //! pour que `style.css` et `motion.js` s'appliquent sans retouche.
 //!
 //! La vue se lit une fois à l'ouverture de l'écran (le Python ne la recharge pas non plus) ; fixer ou
-//! clore un axe ne remplace que les places d'axe, comme le fragment `htmx` du Python. Les liens vers les
+//! clore un axe ne remplace que les places d'axe, comme le fragment du Python. Les liens vers les
 //! écrans de la phase 6b (carte de rang, partie) n'ont pas de `href` jusqu'à eux.
 
 use super::{ErrorPage, replay};

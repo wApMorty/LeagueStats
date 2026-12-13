@@ -48,7 +48,7 @@ fn sync_embers() {
     motion::idle(idle);
 }
 
-/// La page vient de changer : elle joue ses animations d'entrée (`htmx:load` de `shell.js`).
+/// La page vient de changer : elle joue ses animations d'entrée (comme `shell.js`).
 fn page_loaded() {
     let view = web_sys::window()
         .and_then(|window| window.document())
