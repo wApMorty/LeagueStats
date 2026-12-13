@@ -5,7 +5,7 @@ use leptos_router::components::Router;
 use ls_domain::config::client::MOTION_DEFAULT;
 use ls_domain::view::{IngameView, StageView};
 
-use crate::screens::{ChampSelect, DraftFeed, IngameFeed, LcuFeed, closed};
+use crate::screens::{ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, closed};
 use crate::shell::{MotionMode, Shell, Status};
 use crate::{api, transition};
 
@@ -19,12 +19,33 @@ fn switch_to_game(last: Option<&str>, kind: &str, path: &str) -> bool {
     last == Some("draft") && kind == "game" && path != INGAME_PATH
 }
 
-/// L'application entière.
+/// Page de la fenêtre de l'overlay.
+const OVERLAY_PATH: &str = "/overlay";
+
+/// La page est-elle celle de l'overlay ? Elle n'a ni coque ni routeur.
+fn is_overlay(path: &str) -> bool {
+    path.trim_end_matches('/') == OVERLAY_PATH
+}
+
+/// L'application entière : l'overlay seul à son adresse, le client partout ailleurs.
+#[component]
+pub fn App() -> impl IntoView {
+    let path = web_sys::window()
+        .and_then(|window| window.location().pathname().ok())
+        .unwrap_or_default();
+    if is_overlay(&path) {
+        view! { <Overlay /> }.into_any()
+    } else {
+        view! { <Client /> }.into_any()
+    }
+}
+
+/// Le client entier.
 ///
 /// C'est ici, et nulle part ailleurs, que les événements de l'application sont écoutés : une seule
 /// écoute par sujet pour toute la vie de la page.
 #[component]
-pub fn App() -> impl IntoView {
+fn Client() -> impl IntoView {
     let status = RwSignal::new(closed());
     let motion = RwSignal::new(MOTION_DEFAULT.to_owned());
     provide_context(Status(status));
@@ -83,6 +104,15 @@ pub fn App() -> impl IntoView {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn l_overlay_n_a_que_sa_propre_adresse() {
+        assert!(is_overlay("/overlay"));
+        assert!(is_overlay("/overlay/"));
+        for path in ["", "/", "/en-partie", "/overlay2", "/x/overlay"] {
+            assert!(!is_overlay(path), "{path}");
+        }
+    }
 
     #[test]
     fn l_ecran_en_partie_s_ouvre_au_passage_de_la_draft_a_la_partie_seulement() {

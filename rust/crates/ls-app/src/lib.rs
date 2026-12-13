@@ -5,6 +5,7 @@ mod assets;
 mod bridge;
 mod commands;
 mod log;
+mod overlay;
 mod state;
 mod window;
 
@@ -60,7 +61,19 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
             commands::window::close,
             commands::window::start_dragging,
             commands::window::start_resize_dragging,
+            commands::overlay::overlay_available,
+            commands::overlay::overlay_toggle,
         ])
+        .on_window_event(|window, event| {
+            // Traversé par les clics, l'overlay ne peut pas se fermer seul : il part avec la principale,
+            // sinon l'application ne s'arrêterait jamais.
+            if window.label() == window::MAIN
+                && matches!(event, tauri::WindowEvent::Destroyed)
+                && let Err(refusal) = overlay::close(window.app_handle())
+            {
+                tracing::warn!("[ALERTE] {}", refusal.message);
+            }
+        })
         .setup(|app| {
             window::open_main(app)?;
             start_bridge(app.handle());

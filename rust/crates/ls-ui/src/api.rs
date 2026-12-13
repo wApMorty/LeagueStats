@@ -90,6 +90,24 @@ pub async fn ingame_view() -> Result<IngameView, Refusal> {
     Current::invoke("ingame", &()).await
 }
 
+/// L'overlay de win chance existe-t-il sur ce système ?
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn overlay_available() -> Result<bool, Refusal> {
+    Current::invoke("overlay_available", &()).await
+}
+
+/// Ouvre l'overlay de win chance, ou le ferme s'il est ouvert.
+///
+/// # Errors
+///
+/// [`Refusal`] hors Windows, ou si la fenêtre ne peut pas être ouverte traversée par les clics.
+pub async fn overlay_toggle() -> Result<(), Refusal> {
+    Current::invoke("overlay_toggle", &()).await
+}
+
 /// Le réglage Motion (`systeme`, `complet` ou `reduit`).
 ///
 /// # Errors

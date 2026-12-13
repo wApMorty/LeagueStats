@@ -10,7 +10,8 @@ USAGE (depuis la racine) :
     python -m scripts.parity.demo_views --serve draft-pick # sert la scène, écrit son URL, attend la
                                                            # fermeture de l'entrée standard
 
-`--dump` : un fichier `{"commands": …, "events": …}` par scène, lu par `DemoBackend` (`ls-ui`). Les noms
+`--dump` : un fichier `{"commands": …, "events": …}` par scène, lu par `DemoBackend` (`ls-ui`), plus
+`overlay`, copie d'`en-partie` (Rust seul : la fenêtre `tkinter` ne se capture pas). Les noms
 de commandes (`draft_view`, `draft_grimoire`, `queue`, `found`, `ingame`) sont ceux du plan ; les vues
 sont celles du Python telles quelles (`Markup` en texte), les tâches 362 à 364 les ajusteront.
 `--serve` : le client Python lui-même, sur le faux LCU, pour la capture (`cargo xtask shots --python`).
@@ -400,7 +401,7 @@ def _isolated(workdir: Path) -> Iterator[None]:
 
 
 def dump() -> None:
-    """Écrit les neuf scènes."""
+    """Écrit les neuf scènes, et `overlay` (Rust seul : la fenêtre `tkinter` ne se capture pas)."""
     with tempfile.TemporaryDirectory(
         prefix="leaguestats-demo-views-", ignore_cleanup_errors=True
     ) as tmp:
@@ -441,6 +442,8 @@ def dump() -> None:
                             **_scene_commands(scene, handle, assets, home, proxy, scene_db),
                         }
                         _write(scene, commands, _status(phase))
+                        if scene == "en-partie":  # l'overlay lit la même commande `ingame`
+                            _write("overlay", commands, _status(phase))
                         print(f"[OK] {scene}")
                     finally:
                         handle.stop()

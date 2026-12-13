@@ -195,6 +195,9 @@ pub const OVERLAY_POSITION: (f64, f64) = (20.0, 120.0);
 /// (`WinprobConfig.OVERLAY_FONT_SIZE`) Taille du texte de l'overlay, en points.
 pub const OVERLAY_FONT_SIZE: u32 = 20;
 
+/// Taille de la fenêtre de l'overlay, en pixels logiques : juste assez large pour sa ligne de texte.
+pub const OVERLAY_SIZE: (f64, f64) = (500.0, 44.0);
+
 /// Journal de l'application, dans `logs/` à côté de la base ; recommencé à chaque lancement.
 pub const APP_LOG_FILENAME: &str = "leaguestats.log";
 

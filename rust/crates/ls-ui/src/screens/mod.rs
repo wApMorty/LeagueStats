@@ -6,6 +6,7 @@ mod error;
 mod found;
 mod home;
 mod ingame;
+mod overlay;
 mod queue;
 mod status;
 
@@ -20,6 +21,7 @@ use web_sys::Element;
 pub(crate) use draft::DraftFeed;
 pub(crate) use found::{CenterPill, ChampSelect, Found};
 pub(crate) use ingame::IngameFeed;
+pub(crate) use overlay::Overlay;
 pub(crate) use queue::QueueChips;
 pub(crate) use status::{ClientChip, PhasePill, closed};
 

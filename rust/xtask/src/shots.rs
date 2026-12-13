@@ -13,7 +13,10 @@ use std::time::Duration;
 
 use anyhow::{Context, Result, anyhow, bail};
 use chromiumoxide::browser::{Browser, BrowserConfig};
-use chromiumoxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
+use chromiumoxide::cdp::browser_protocol::dom::Rgba;
+use chromiumoxide::cdp::browser_protocol::emulation::{
+    SetDefaultBackgroundColorOverrideParams, SetDeviceMetricsOverrideParams,
+};
 use chromiumoxide::cdp::browser_protocol::page::CaptureScreenshotFormat;
 use chromiumoxide::page::{Page, ScreenshotParams};
 use futures::StreamExt;
@@ -96,13 +99,16 @@ const SCENES: [Scene; 10] = [
         name: "fin",
         route: "/en-partie",
     },
-    // Côté Rust seulement, à partir de la tâche 365 ; le Python n'a qu'une fenêtre `tkinter`.
+    // Côté Rust seulement : le Python n'a qu'une fenêtre `tkinter`.
     Scene {
         screen: "overlay",
         name: "overlay",
         route: "/overlay",
     },
 ];
+
+/// Fond derrière l'overlay, dont la page est transparente : sans lui, du texte blanc sur du blanc.
+const OVERLAY_BACKDROP: (u8, u8, u8) = (40, 50, 60);
 
 /// Ce que dit l'index à la place de l'overlay Python.
 const OVERLAY_PYTHON_NOTE: &str =
@@ -264,12 +270,13 @@ async fn serve_python(root: &Path, scene: &str) -> Result<(Child, String)> {
     }
 }
 
-/// Lit l'état de la page : chargée, images en attente, nombre d'éléments, barre de titre dessinée.
+/// Lit l'état de la page : chargée, images en attente, nombre d'éléments, barre de titre (ou ligne de
+/// l'overlay) dessinée.
 const STATE_JS: &str = r"async () => {
   await document.fonts.ready;
   const images = [...document.images];
   const waiting = images.filter(image => !image.complete).length;
-  const ready = document.readyState === 'complete' && document.querySelector('.titlebar') !== null;
+  const ready = document.readyState === 'complete' && (document.querySelector('.titlebar') ?? document.getElementById('overlay-text')) !== null;
   return [ready, waiting, images.length, document.getElementsByTagName('*').length].join(':');
 }";
 
@@ -304,6 +311,16 @@ async fn capture(browser: &Browser, url: &str, out: &Path, scene: &str, side: &s
         let metrics =
             SetDeviceMetricsOverrideParams::new(i64::from(size.0), i64::from(size.1), 1.0, false);
         page.execute(metrics).await?;
+        if scene == "overlay" {
+            let (r, g, b) = OVERLAY_BACKDROP;
+            let color = Rgba::new(r, g, b);
+            page.execute(
+                SetDefaultBackgroundColorOverrideParams::builder()
+                    .color(color)
+                    .build(),
+            )
+            .await?;
+        }
         page.goto(url).await?;
         settle(&page, url).await?;
         let params = ScreenshotParams::builder()
@@ -326,7 +343,7 @@ fn selected(options: &Options, demo: &Path) -> Vec<&'static Scene> {
             let present = demo.join(format!("{}.json", scene.name)).exists();
             if !present {
                 println!(
-                    "[INFO] {} : pas de données demo/, côté Rust ignoré (tâche 365)",
+                    "[INFO] {} : pas de données demo/, côté Rust ignoré",
                     scene.name
                 );
             }
@@ -498,9 +515,9 @@ mod tests {
     }
 
     #[test]
-    fn chaque_scene_a_ses_donnees_sauf_l_overlay_de_la_tache_365() {
+    fn chaque_scene_a_ses_donnees() {
         let demo = repo_root().unwrap().join("rust/crates/ls-ui/demo");
-        for scene in SCENES.iter().filter(|s| s.screen != "overlay") {
+        for scene in &SCENES {
             assert!(
                 demo.join(format!("{}.json", scene.name)).exists(),
                 "{}",

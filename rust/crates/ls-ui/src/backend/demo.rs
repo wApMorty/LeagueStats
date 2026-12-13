@@ -21,6 +21,7 @@ pub(crate) const SCENES: &[(&str, &str)] = &[
     ("chargement", include_str!("../../demo/chargement.json")),
     ("en-partie", include_str!("../../demo/en-partie.json")),
     ("fin", include_str!("../../demo/fin.json")),
+    ("overlay", include_str!("../../demo/overlay.json")),
 ];
 
 /// La charge `name` de la section `section` (`commands` ou `events`) de la scène.
@@ -166,7 +167,7 @@ mod tests {
 
     #[test]
     fn les_scenes_de_partie_se_lisent_dans_les_types_de_ls_domain() {
-        for scene in ["chargement", "en-partie", "fin"] {
+        for scene in ["chargement", "en-partie", "fin", "overlay"] {
             let view: IngameView = read(scene, "commands", "ingame").unwrap();
             assert!(matches!(view, IngameView::Live(_)), "{scene}");
         }

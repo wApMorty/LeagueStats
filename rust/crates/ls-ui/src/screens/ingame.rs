@@ -599,6 +599,49 @@ fn Live(view: RwSignal<Option<IngameView>>) -> impl IntoView {
     }
 }
 
+/// Le bouton « Overlay » de l'en-tête : montré seulement si l'application dit que l'overlay existe ici
+/// (jamais en `demo`, ni hors Windows). Un refus s'écrit dans son infobulle.
+#[component]
+fn OverlayButton() -> impl IntoView {
+    let available = RwSignal::new(false);
+    let refusal = RwSignal::new(None::<String>);
+    leptos::task::spawn_local(async move {
+        let read = api::overlay_available().await;
+        if !available.is_disposed() {
+            available.set(read.unwrap_or(false));
+        }
+    });
+    let toggle = move |_| {
+        leptos::task::spawn_local(async move {
+            let done = api::overlay_toggle().await;
+            if !refusal.is_disposed() {
+                refusal.set(done.err().map(|refusal| refusal.message));
+            }
+        });
+    };
+    move || {
+        available.get().then(|| {
+            view! {
+                <button
+                    type="button"
+                    class="btn-ghost"
+                    title=move || {
+                        refusal
+                            .get()
+                            .unwrap_or_else(|| {
+                                "Ouvrir ou fermer l'overlay de win chance au-dessus du jeu"
+                                    .to_owned()
+                            })
+                    }
+                    on:click=toggle
+                >
+                    "Overlay"
+                </button>
+            }
+        })
+    }
+}
+
 /// L'écran En partie.
 #[component]
 pub(crate) fn InGame() -> impl IntoView {
@@ -655,6 +698,7 @@ pub(crate) fn InGame() -> impl IntoView {
                         <div class="kicker">"Partie"</div>
                         <h1 data-spell="1">"En partie"</h1>
                     </div>
+                    <OverlayButton />
                 </header>
                 <div id="en-partie-body" data-fade="1" data-delay="100">
                     {move || match kind.get() {
