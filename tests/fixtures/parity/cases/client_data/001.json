@@ -1,0 +1,86 @@
+{
+ "input": {
+  "last": {
+   "finished": null,
+   "lanes": {},
+   "matchups": 0,
+   "status": null,
+   "synergies": 0
+  },
+  "name": "jamais_scrape",
+  "now": "2026-12-12 15:00:00",
+  "phase": "idle",
+  "snapshot": {
+   "detail": "",
+   "elapsed_s": 0.0,
+   "error": null,
+   "eta_s": null,
+   "lanes": [],
+   "report": "",
+   "started_at": 0.0,
+   "state": "idle",
+   "step": "idle"
+  },
+  "tier": "master_plus"
+ },
+ "output": {
+  "can_start": true,
+  "elapsed": null,
+  "eta": null,
+  "lanes": [],
+  "last": {
+   "lanes": [],
+   "matchups": "0",
+   "status": "Inconnu",
+   "synergies": "0",
+   "when": "Jamais"
+  },
+  "outcome": null,
+  "reason": null,
+  "running": false,
+  "step": "En attente",
+  "tier": "master_plus",
+  "tiers": [
+   [
+    "all",
+    "Tous les rangs"
+   ],
+   [
+    "gold_plus",
+    "Or+"
+   ],
+   [
+    "platinum_plus",
+    "Platine+"
+   ],
+   [
+    "emerald_plus",
+    "Émeraude+"
+   ],
+   [
+    "diamond_plus",
+    "Diamant+"
+   ],
+   [
+    "d2_plus",
+    "Diamant 2+"
+   ],
+   [
+    "master_plus",
+    "Maître+"
+   ],
+   [
+    "grandmaster_plus",
+    "Grand Maître+"
+   ],
+   [
+    "challenger",
+    "Challenger"
+   ]
+  ]
+ },
+ "probe": "client_data",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

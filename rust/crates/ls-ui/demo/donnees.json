@@ -1,0 +1,100 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "data_status": {
+      "can_start": true,
+      "elapsed": null,
+      "eta": null,
+      "lanes": [],
+      "last": {
+        "lanes": [
+          {
+            "label": "Top",
+            "text": "85/85 en 15 min, 0 échec"
+          },
+          {
+            "label": "Jungle",
+            "text": "71/71 en 14 min, 0 échec"
+          },
+          {
+            "label": "Mid",
+            "text": "74/74 en 16 min, 0 échec"
+          },
+          {
+            "label": "Bot",
+            "text": "45/45 en 12 min, 0 échec"
+          },
+          {
+            "label": "Support",
+            "text": "60/60 en 21 min, 0 échec"
+          }
+        ],
+        "matchups": "57 153",
+        "status": "OK",
+        "synergies": "49 383",
+        "when": "25 nov. (il y a 15 j)"
+      },
+      "outcome": null,
+      "reason": null,
+      "running": false,
+      "step": "En attente",
+      "tier": "master_plus",
+      "tiers": [
+        [
+          "all",
+          "Tous les rangs"
+        ],
+        [
+          "gold_plus",
+          "Or+"
+        ],
+        [
+          "platinum_plus",
+          "Platine+"
+        ],
+        [
+          "emerald_plus",
+          "Émeraude+"
+        ],
+        [
+          "diamond_plus",
+          "Diamant+"
+        ],
+        [
+          "d2_plus",
+          "Diamant 2+"
+        ],
+        [
+          "master_plus",
+          "Maître+"
+        ],
+        [
+          "grandmaster_plus",
+          "Grand Maître+"
+        ],
+        [
+          "challenger",
+          "Challenger"
+        ]
+      ]
+    },
+    "get_motion": "reduit",
+    "minimize": null,
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

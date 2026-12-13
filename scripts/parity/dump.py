@@ -229,6 +229,9 @@ Sondes :
   client. `en_partie_view` sur une partie, une analyse de fin de draft, les objets, les champions et la
   forme des joueurs de l'entrée ; `file_state` et `state` de la partie trouvée sur les réponses du client
   par chemin. Entrée discriminée par `op`.
+- `client_data` (SPEC-68 §4, tâche 368 b, `client_data.py`) : `donnees_view` du client, l'écran Données, sur
+  un état de run et un dernier passage écrits dans l'entrée, à un instant fixe. Sortie : la vue, plus
+  l'ELO choisi et ceux qui sont proposés.
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -252,7 +255,14 @@ from types import SimpleNamespace
 from typing import Any
 from unittest import mock
 
-from scripts.parity import client_draft, client_home, client_ingame, client_loadout, live_replay
+from scripts.parity import (
+    client_data,
+    client_draft,
+    client_home,
+    client_ingame,
+    client_loadout,
+    live_replay,
+)
 from src.analysis import (
     blindability,
     calibration,
@@ -5305,6 +5315,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "client_draft": client_draft.cases,
     "client_loadout": client_loadout.cases,
     "client_ingame": client_ingame.cases,
+    "client_data": client_data.cases,
 }
 
 

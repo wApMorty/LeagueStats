@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO settings (id, scrape_tier) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET scrape_tier = excluded.scrape_tier",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "0a9834ef24ded7de51215062b3e4e2939c5f22c982cc4aeb072f8ee18d21c327"
+}

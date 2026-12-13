@@ -2,6 +2,7 @@
 //! redimensionnement, réglage Motion appliqué à la page, braises, animations d'entrée de chaque page.
 
 use leptos::ev::{self, MouseEvent};
+use leptos::html::Dialog;
 use leptos::leptos_dom::helpers::{request_animation_frame, window_event_listener};
 use leptos::prelude::*;
 use leptos_router::hooks::use_location;
@@ -11,7 +12,7 @@ use wasm_bindgen::JsCast as _;
 use wasm_bindgen::prelude::Closure;
 
 use crate::nav::{self, Nav};
-use crate::screens::{CenterPill, ClientChip, Found, PhasePill, QueueChips, Screens};
+use crate::screens::{CenterPill, ClientChip, Found, PhasePill, QueueChips, ScrapeFeed, Screens};
 use crate::{api, motion, transition};
 
 /// Les huit bords et coins redimensionnables, dans l'ordre du gabarit.
@@ -87,9 +88,23 @@ fn drag_or_maximize(event: &MouseEvent) {
     }
 }
 
-/// La barre de titre.
+/// La barre de titre, et la confirmation de fermeture pendant une mise à jour des données.
 #[component]
 fn Titlebar() -> impl IntoView {
+    let scrape = expect_context::<ScrapeFeed>().0;
+    let confirm = NodeRef::<Dialog>::new();
+    // Une mise à jour en cours : fermer l'arrête (la base reste inchangée), donc on demande d'abord.
+    let close = move |_| {
+        let running = scrape.with_untracked(|view| view.as_ref().is_some_and(|view| view.running));
+        match confirm.get_untracked() {
+            Some(dialog) if running => {
+                if dialog.show_modal().is_err() {
+                    gesture(api::close());
+                }
+            }
+            _ => gesture(api::close()),
+        }
+    };
     view! {
         <header class="titlebar">
             <div class="titlebar-drag" id="titlebar-drag" on:mousedown=|event| drag_or_maximize(&event)>
@@ -136,7 +151,7 @@ fn Titlebar() -> impl IntoView {
                     type="button"
                     title="Fermer"
                     aria-label="Fermer"
-                    on:click=|_| gesture(api::close())
+                    on:click=close
                 >
                     <svg viewBox="0 0 12 12" aria-hidden="true">
                         <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" />
@@ -144,6 +159,25 @@ fn Titlebar() -> impl IntoView {
                 </button>
             </div>
         </header>
+        <dialog
+            id="close-confirm"
+            node_ref=confirm
+            style="background: var(--surface-pop); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 18px 24px;"
+        >
+            <p>
+                <b>"Mise à jour en cours"</b>
+            </p>
+            <p>"Fermer arrête la mise à jour, la base reste inchangée."</p>
+            <form method="dialog">
+                <button type="submit" class="btn-ghost">
+                    "Annuler"
+                </button>
+                " "
+                <button type="button" class="btn-primary" on:click=|_| gesture(api::close())>
+                    "Fermer"
+                </button>
+            </form>
+        </dialog>
     }
 }
 

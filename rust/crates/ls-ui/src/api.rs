@@ -2,7 +2,7 @@
 
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
-    AxesView, ClientStatus, FoundState, GrimoireView, HomeView, IngameView, LoadoutPages,
+    AxesView, ClientStatus, DataView, FoundState, GrimoireView, HomeView, IngameView, LoadoutPages,
     LoadoutPlan, PlanView, QueueState, Refusal, RunePage, RunesPayload, SendOutcome, StageView,
 };
 use serde_json::json;
@@ -203,6 +203,48 @@ pub async fn goal_set(
 /// [`Refusal`] si l'axe est inconnu ou déjà clos.
 pub async fn goal_drop(goal_id: i64) -> Result<AxesView, Refusal> {
     Current::invoke("goal_drop", &json!({ "goalId": goal_id })).await
+}
+
+/// L'écran Données : l'état du run, le dernier passage, l'ELO du prochain scrape.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn data_status() -> Result<DataView, Refusal> {
+    Current::invoke("data_status", &()).await
+}
+
+/// Lance une mise à jour des données ; sa progression arrive par l'événement `scrape`.
+///
+/// # Errors
+///
+/// [`Refusal`] pendant une draft, une partie ou un autre run.
+pub async fn data_refresh() -> Result<DataView, Refusal> {
+    Current::invoke("data_refresh", &()).await
+}
+
+/// Demande l'arrêt de la mise à jour : le référentiel reste inchangé.
+///
+/// # Errors
+///
+/// [`Refusal`] si aucune mise à jour ne tourne.
+pub async fn data_stop() -> Result<(), Refusal> {
+    Current::invoke("data_stop", &()).await
+}
+
+/// Choisit l'ELO du prochain scrape ; rend l'écran à jour.
+///
+/// # Errors
+///
+/// [`Refusal`] pendant un run, ou si l'ELO n'est pas proposé.
+pub async fn data_elo(tier: &str) -> Result<DataView, Refusal> {
+    Current::invoke("data_elo", &json!({ "tier": tier })).await
+}
+
+/// Appelle `on` à chaque progression de la mise à jour des données (changement d'étape, une fois par demi
+/// seconde, fin du run), **une seule fois pour toute la page** : à n'appeler que depuis la racine.
+pub fn on_scrape(on: impl Fn(DataView) + 'static) {
+    Current::listen("scrape", on);
 }
 
 /// La scène de la draft en cours, avec ses animations d'entrée.

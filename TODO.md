@@ -219,7 +219,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
-| 368 | Données : écran, actualisation en tâche, progression, arrêt, Elo | 5 | SPEC-67 | ⬜ |
+| 368 | Données : écran, actualisation en tâche, progression, arrêt, Elo | 5 | SPEC-67 | ✅ |
 | 369 | Préparer (1/2) : pool, arbre, suggestions à swiper | 5 | SPEC-67 | ⬜ |
 | 370 | Préparer (2/2) : méta du poste, stratégies, plans, blindabilité | 3 | 369 | ⬜ |
 | 371 | Progresser : parties, détail, LP, après-partie, graphiques SVG | 5 | SPEC-67 | ⬜ |

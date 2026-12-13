@@ -1,6 +1,7 @@
 //! Les écrans, par route, et les éléments de la coque qui vivent hors du routeur (file, partie trouvée).
-//! Ceux de la phase 6b n'ont pas de route : leur entrée de navigation est grisée.
+//! Ceux de la phase 6b n'ont pas tous leur route : leur entrée de navigation est alors grisée.
 
+mod data;
 mod draft;
 mod error;
 mod found;
@@ -18,6 +19,7 @@ use leptos_router::path;
 use wasm_bindgen::JsCast;
 use web_sys::Element;
 
+pub(crate) use data::ScrapeFeed;
 pub(crate) use draft::{AutoOpened, DraftFeed};
 pub(crate) use found::{CenterPill, ChampSelect, Found};
 pub(crate) use ingame::IngameFeed;
@@ -25,6 +27,7 @@ pub(crate) use overlay::Overlay;
 pub(crate) use queue::QueueChips;
 pub(crate) use status::{ClientChip, PhasePill, closed};
 
+use data::Data;
 use draft::Draft;
 use error::ErrorPage;
 use home::Home;
@@ -67,6 +70,7 @@ pub(crate) fn Screens() -> impl IntoView {
         }>
             <Route path=path!("/") view=Home />
             <Route path=path!("/draft") view=Draft />
+            <Route path=path!("/donnees") view=Data />
             <Route path=path!("/en-partie") view=InGame />
         </Routes>
     }

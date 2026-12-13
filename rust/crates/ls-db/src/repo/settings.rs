@@ -127,6 +127,23 @@ pub async fn set_active_strategy(db: &Db, name: &str) -> Result<(), DbError> {
     Ok(())
 }
 
+/// Mémorise l'ELO du prochain scrape, en créant la ligne de réglages si besoin. `tier` n'est pas vérifié :
+/// l'appelant l'a pris dans la liste des ELO proposés.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, écriture).
+pub async fn set_scrape_tier(db: &Db, tier: &str) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO settings (id, scrape_tier) VALUES (1, ?) \
+         ON CONFLICT (id) DO UPDATE SET scrape_tier = excluded.scrape_tier",
+        tier
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
 /// Écrit les stratégies dans `conn`.
 ///
 /// # Errors
@@ -195,5 +212,20 @@ mod tests {
         assert_eq!(row.motion.as_deref(), Some("complet"));
         assert_eq!(row.active_strategy.as_deref(), Some("Simple"));
         assert_eq!(row.auto_hover, Some(true));
+    }
+
+    #[tokio::test]
+    async fn set_scrape_tier_cree_la_ligne_puis_la_met_a_jour_sans_toucher_au_reste() {
+        let db = Db::open_in_memory().await.unwrap();
+        set_scrape_tier(&db, "diamond_plus").await.unwrap();
+        let row = list_settings(&db).await.unwrap().unwrap();
+        assert_eq!(row.scrape_tier.as_deref(), Some("diamond_plus"));
+        assert_eq!((row.motion, row.active_strategy), (None, None));
+
+        set_motion(&db, "reduit").await.unwrap();
+        set_scrape_tier(&db, "all").await.unwrap();
+        let row = list_settings(&db).await.unwrap().unwrap();
+        assert_eq!(row.scrape_tier.as_deref(), Some("all"));
+        assert_eq!(row.motion.as_deref(), Some("reduit"));
     }
 }

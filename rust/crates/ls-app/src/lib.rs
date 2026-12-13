@@ -9,6 +9,7 @@ mod overlay;
 mod state;
 mod window;
 
+pub mod update;
 pub mod views;
 
 use std::sync::Arc;
@@ -48,6 +49,10 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
             commands::queue::queue,
             commands::queue::queue_start,
             commands::queue::queue_cancel,
+            commands::data::data_status,
+            commands::data::data_refresh,
+            commands::data::data_stop,
+            commands::data::data_elo,
             commands::home::home,
             commands::home::goal_set,
             commands::home::goal_drop,
@@ -84,7 +89,10 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
         .context("ouverture de la fenêtre")?;
     app.run(|app, event| {
         if matches!(event, RunEvent::Exit) {
-            app.state::<AppState>().stop_live_coach();
+            let state = app.state::<AppState>();
+            // Sans l'attendre : le run s'arrête à sa prochaine requête, le référentiel reste intact.
+            state.update.stop();
+            state.stop_live_coach();
         }
     });
     Ok(())

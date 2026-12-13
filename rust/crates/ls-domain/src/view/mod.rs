@@ -2,6 +2,7 @@
 //! textes déjà formatés. Les champs portent les noms des dictionnaires du client Python, pour que son
 //! JSON serve de sortie attendue aux sondes de parité et de données au mode `demo`.
 
+mod data;
 mod draft;
 mod grimoire;
 mod home;
@@ -11,6 +12,7 @@ mod plan;
 mod queue;
 mod status;
 
+pub use data::{DataLane, DataLast, DataLastLane, DataOutcome, DataView};
 pub use draft::{
     Balance, BanCard, BanSlot, Empty, Me, Member, PickAdvice, RecCard, Seals, SkinCard, SkinRow,
     Skipped, Stage, StageState, StageView, StrategyChoice, Strips, SwapButton, SwapRequest,

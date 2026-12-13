@@ -1,0 +1,28 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT (SELECT COUNT(*) FROM matchups) AS \"matchups!: i64\", (SELECT COUNT(*) FROM synergies) AS \"synergies!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "matchups!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "synergies!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "428c7e051977795b6f25bf2134fb6c84a12adbb1c498262d7fdad74e12d0126a"
+}

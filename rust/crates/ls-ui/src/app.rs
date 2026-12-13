@@ -3,9 +3,11 @@
 use leptos::prelude::*;
 use leptos_router::components::Router;
 use ls_domain::config::client::MOTION_DEFAULT;
-use ls_domain::view::{IngameView, StageView};
+use ls_domain::view::{DataView, IngameView, StageView};
 
-use crate::screens::{AutoOpened, ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, closed};
+use crate::screens::{
+    AutoOpened, ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, ScrapeFeed, closed,
+};
 use crate::shell::{MotionMode, Shell, Status};
 use crate::{api, transition};
 
@@ -62,6 +64,11 @@ fn Client() -> impl IntoView {
     let lcu = RwSignal::new(String::new());
     provide_context(LcuFeed(lcu));
     api::on_lcu(move |uri| lcu.set(uri));
+    // La dernière vue de la mise à jour des données : l'écran Données, le bandeau de la draft et la
+    // fermeture de la fenêtre la lisent.
+    let scrape = RwSignal::new(None::<DataView>);
+    provide_context(ScrapeFeed(scrape));
+    api::on_scrape(move |view| scrape.set(Some(view)));
     provide_context(ChampSelect(RwSignal::new(false)));
 
     // Un événement arrivé avant la première lecture est plus récent qu'elle.

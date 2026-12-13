@@ -35,8 +35,11 @@ use ls_domain::config::client::{DRAFT_STAGE_SIZE, DRAFT_TICK_MS};
 use ls_domain::view::{GrimoireView, StageState, StageView};
 use web_sys::Element;
 
-use super::{ErrorPage, replay};
+use super::{ErrorPage, ScrapeFeed, replay};
 use crate::api;
+
+/// Bandeau pendant une mise à jour des données lancée avant la draft.
+const UPDATING: &str = "Données en cours de mise à jour : recommandations sur une base incomplète";
 
 /// La dernière scène de draft reçue : la racine écoute l'événement `draft` une seule fois pour la vie de
 /// la page, l'écran lit ce signal.
@@ -335,6 +338,10 @@ pub(crate) fn Draft() -> impl IntoView {
 
     clock(local, root);
 
+    // Texte du client Python ; ici le référentiel reste entier jusqu'à la fin du run (une transaction).
+    let scrape = expect_context::<ScrapeFeed>().0;
+    let updating = move || scrape.with(|view| view.as_ref().is_some_and(|view| view.running));
+
     let (width, height) = DRAFT_STAGE_SIZE;
     move || match failure.get() {
         Some(detail) => view! { <ErrorPage title="Draft" detail=detail /> }.into_any(),
@@ -354,6 +361,11 @@ pub(crate) fn Draft() -> impl IntoView {
                         style:transform=move || local.transform.get()
                     >
                         <div id="d-sync" data-sync="">
+                            <Show when=updating>
+                                <p class="draft-updating" role="status">
+                                    {UPDATING}
+                                </p>
+                            </Show>
                             <view::Content local=local />
                         </div>
                         <div id="d-overlays">

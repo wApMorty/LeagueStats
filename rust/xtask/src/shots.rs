@@ -52,8 +52,9 @@ struct Scene {
 }
 
 /// Les écrans, dans l'ordre de l'index ; `route` est celle du scénario de `scripts/demo/`, sauf `file` :
-/// la file se montre dans la barre de titre de l'accueil (`ROUTES` de `demo_views.py`).
-const SCENES: [Scene; 10] = [
+/// la file se montre dans la barre de titre de l'accueil (`ROUTES` de `demo_views.py`). Les scènes des écrans
+/// de la phase 6b sont celles de `SCREENS` de `demo_views.py`, avec leur route.
+const SCENES: [Scene; 12] = [
     Scene {
         screen: "home",
         name: "accueil",
@@ -104,6 +105,16 @@ const SCENES: [Scene; 10] = [
         screen: "overlay",
         name: "overlay",
         route: "/overlay",
+    },
+    Scene {
+        screen: "data",
+        name: "donnees",
+        route: "/donnees",
+    },
+    Scene {
+        screen: "data",
+        name: "donnees-en-cours",
+        route: "/donnees",
     },
 ];
 
@@ -493,7 +504,9 @@ mod tests {
         let options = parse(&[], Path::new("/depot")).unwrap();
         assert_eq!(
             options.screens,
-            ["home", "queue", "found", "draft", "ingame", "overlay"]
+            [
+                "home", "queue", "found", "draft", "ingame", "overlay", "data"
+            ]
         );
         assert_eq!(options.out, Path::new("/depot").join(DEFAULT_OUT));
         assert!(!options.python);

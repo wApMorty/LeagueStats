@@ -20,6 +20,7 @@ use tokio::sync::watch;
 use crate::assets::Assets;
 use crate::commands::loadout::PageCache;
 use crate::commands::skins::SkinBook;
+use crate::update::UpdateJob;
 
 /// Options de la ligne de commande.
 #[derive(Debug, Default, Parser)]
@@ -50,6 +51,8 @@ pub struct AppState {
     pub(crate) pages: PageCache,
     /// Skins du champion verrouillé, gardés quelques secondes.
     pub(crate) skins: Arc<SkinBook>,
+    /// La mise à jour des données de l'écran Données.
+    pub(crate) update: Arc<UpdateJob>,
     /// Entrée en champ select de la dernière draft dont l'affichage est au journal.
     displayed: Mutex<Option<i64>>,
     /// Arrêt de la boucle ; vide tant qu'elle n'est pas lancée.
@@ -143,6 +146,7 @@ impl AppState {
             )?),
             pages: PageCache::default(),
             skins: Arc::new(SkinBook::default()),
+            update: Arc::new(UpdateJob::default()),
             displayed: Mutex::new(None),
             stop: Mutex::new(None),
         })

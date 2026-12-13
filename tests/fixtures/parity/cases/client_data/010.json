@@ -1,0 +1,138 @@
+{
+ "input": {
+  "last": {
+   "finished": null,
+   "lanes": {},
+   "matchups": 0,
+   "status": null,
+   "synergies": 0
+  },
+  "name": "echec_sans_motif",
+  "now": "2026-12-12 15:00:00",
+  "phase": "idle",
+  "snapshot": {
+   "detail": "",
+   "elapsed_s": 330.0,
+   "error": null,
+   "eta_s": null,
+   "lanes": [
+    {
+     "current": [
+      "Aatrox",
+      "Ahri"
+     ],
+     "done": 38,
+     "failed": 1,
+     "lane": "top",
+     "total": 85
+    },
+    {
+     "current": [
+      "Elise"
+     ],
+     "done": 3,
+     "failed": 2,
+     "lane": "jungle",
+     "total": 71
+    },
+    {
+     "current": [],
+     "done": 0,
+     "failed": 0,
+     "lane": "middle",
+     "total": 74
+    }
+   ],
+   "report": "",
+   "started_at": 0.0,
+   "state": "failed",
+   "step": "plan"
+  },
+  "tier": "master_plus"
+ },
+ "output": {
+  "can_start": true,
+  "elapsed": "6 min",
+  "eta": null,
+  "lanes": [
+   {
+    "current": "Aatrox, Ahri",
+    "done": 38,
+    "failed": 1,
+    "label": "Top",
+    "total": 85
+   },
+   {
+    "current": "Elise",
+    "done": 3,
+    "failed": 2,
+    "label": "Jungle",
+    "total": 71
+   },
+   {
+    "current": "",
+    "done": 0,
+    "failed": 0,
+    "label": "Mid",
+    "total": 74
+   }
+  ],
+  "last": {
+   "lanes": [],
+   "matchups": "0",
+   "status": "Inconnu",
+   "synergies": "0",
+   "when": "Jamais"
+  },
+  "outcome": {
+   "kind": "failed",
+   "text": "Échec : raison inconnue"
+  },
+  "reason": null,
+  "running": false,
+  "step": "Scrape",
+  "tier": "master_plus",
+  "tiers": [
+   [
+    "all",
+    "Tous les rangs"
+   ],
+   [
+    "gold_plus",
+    "Or+"
+   ],
+   [
+    "platinum_plus",
+    "Platine+"
+   ],
+   [
+    "emerald_plus",
+    "Émeraude+"
+   ],
+   [
+    "diamond_plus",
+    "Diamant+"
+   ],
+   [
+    "d2_plus",
+    "Diamant 2+"
+   ],
+   [
+    "master_plus",
+    "Maître+"
+   ],
+   [
+    "grandmaster_plus",
+    "Grand Maître+"
+   ],
+   [
+    "challenger",
+    "Challenger"
+   ]
+  ]
+ },
+ "probe": "client_data",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

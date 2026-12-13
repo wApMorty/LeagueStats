@@ -1,4 +1,4 @@
-"""Données `demo/` des écrans de partie et capture du client Python (SPEC-67 §4.3, tâche 366).
+"""Données `demo/` des écrans et capture du client Python (SPEC-67 §4.3, tâche 366 ; SPEC-68).
 
 Les vues sont celles du client Python (`src/client`), sur la démo de `scripts/demo_client.py` (faux LCU,
 scénario de `scripts/demo/`) et une COPIE de `tests/fixtures/parity/parity.db` : jamais `data/db.db`, ni
@@ -36,7 +36,7 @@ sys.path.insert(0, str(ROOT))
 
 # pylint: disable=wrong-import-position
 from scripts import demo_client as demo  # noqa: E402
-from scripts.parity import client_home, client_ingame, client_loadout  # noqa: E402
+from scripts.parity import client_data, client_home, client_ingame, client_loadout  # noqa: E402
 from src import pool_manager, user_prefs  # noqa: E402
 from src.client import app as client_app  # noqa: E402
 from src.client import draft_loadout  # noqa: E402
@@ -85,6 +85,12 @@ DEMO_DDRAGON_VERSION = (
     "16.24.1"  # `DEMO_DDRAGON_VERSION` de `ls-domain` : mêmes images des deux côtés
 )
 MOTION = "reduit"
+# Les écrans hors partie (SPEC-68) : scène -> (scène du faux LCU qui sert de base, route, commandes de la
+# scène `(scène, base de données, instant) -> {commande: réponse}`). Chaque lot en ajoute.
+SCREENS = {
+    "donnees": ("accueil", "/donnees", client_data.demo_commands),
+    "donnees-en-cours": ("accueil", "/donnees", client_data.demo_commands),
+}
 # La file de la barre de titre se montre sur l'accueil (le scénario de `scripts/demo/` ouvre `/lobby`,
 # écran de la phase 6b).
 ROUTES = {"file": "/"}
@@ -407,7 +413,7 @@ def dump() -> None:
     ) as tmp:
         workdir = Path(tmp)
         with _isolated(workdir):
-            database, _, home, champions = build_database(workdir)
+            database, now, home, champions = build_database(workdir)
             assets = SimpleNamespace(
                 champions=lambda: [
                     {"key": key, "id": ddragon, "name": name, "tags": []}
@@ -447,6 +453,22 @@ def dump() -> None:
                         print(f"[OK] {scene}")
                     finally:
                         handle.stop()
+                for scene, (base, _route, view) in SCREENS.items():
+                    handle = demo.start_demo(base, window=False, db_src=database)
+                    if handle is None:
+                        raise RuntimeError(f"démo impossible pour la scène {scene}")
+                    try:
+                        phase = handle.fake.phase()
+                        commands = {
+                            "client_status": _status(phase),
+                            "get_motion": MOTION,
+                            **dict.fromkeys(SHELL_UNIT),
+                            **view(scene, database, now),
+                        }
+                        _write(scene, commands, _status(phase))
+                        print(f"[OK] {scene}")
+                    finally:
+                        handle.stop()
 
 
 def _wait(ready: Callable[[], Any], what: str) -> None:
@@ -481,8 +503,17 @@ def serve(scene: str) -> None:
                 (demo.demo_config, "INGAME_FRAME_PERIOD_S", FAST_FRAME_PERIOD_S),
             ):
                 stack.enter_context(mock.patch.object(target, name, value))
+            screen = SCREENS.get(scene)
+            if scene in client_data.DEMO_RUNS:  # l'écran Données montre un run figé
+                stack.enter_context(
+                    mock.patch.object(
+                        client_app,
+                        "UpdateJob",
+                        lambda: client_data.StubJob(client_data.DEMO_RUNS[scene]),
+                    )
+                )
             handle = demo.start_demo(
-                "en-partie" if scene == "fin" else scene,
+                screen[0] if screen else ("en-partie" if scene == "fin" else scene),
                 window=False,
                 db_src=_with_plans(database) if scene.startswith("draft") else database,
             )
@@ -501,8 +532,11 @@ def serve(scene: str) -> None:
                         lambda: ((handle.bus.latest("ingame") or {}).get("state") == "ended"),
                         "fin",
                     )
-                route = ROUTES.get(scene) or next(
-                    s["route"] for s in handle.fake.scenes if s["name"] == scene
+                route = (
+                    screen[1]
+                    if screen
+                    else ROUTES.get(scene)
+                    or next(s["route"] for s in handle.fake.scenes if s["name"] == scene)
                 )
                 print(handle.url + route, flush=True)
                 sys.stdin.read()  # la capture ferme l'entrée : arrêt propre
@@ -515,7 +549,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Vues du client Python pour `ls-ui` (SPEC-67)")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--dump", action="store_true", help="écrit rust/crates/ls-ui/demo/*.json")
-    action.add_argument("--serve", choices=SCENES, metavar="SCÈNE", help="sert la scène")
+    action.add_argument(
+        "--serve", choices=SCENES + tuple(SCREENS), metavar="SCÈNE", help="sert la scène"
+    )
     args = parser.parse_args()
     if args.dump:
         dump()

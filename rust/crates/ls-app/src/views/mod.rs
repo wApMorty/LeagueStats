@@ -4,6 +4,7 @@
 
 pub mod champions;
 pub mod charts;
+pub mod data;
 pub mod draft;
 pub mod grimoire;
 pub mod home;

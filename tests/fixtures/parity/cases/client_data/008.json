@@ -1,0 +1,176 @@
+{
+ "input": {
+  "last": {
+   "finished": "2026-12-09 09:30:00",
+   "lanes": {
+    "bottom": {
+     "duration_s": 29.0,
+     "failed": 1,
+     "success": 44,
+     "total": 45
+    },
+    "jungle": {
+     "duration_s": 150.0,
+     "failed": 2,
+     "success": 69,
+     "total": 71
+    },
+    "middle": {
+     "duration_s": 90.0,
+     "failed": 0,
+     "success": 74,
+     "total": 74
+    },
+    "support": {
+     "duration_s": 3600.0,
+     "failed": 0,
+     "success": 60,
+     "total": 60
+    },
+    "top": {
+     "duration_s": 908.4,
+     "failed": 0,
+     "success": 85,
+     "total": 85
+    }
+   },
+   "matchups": 57153,
+   "status": "partial",
+   "synergies": 49383
+  },
+  "name": "termine_partiel",
+  "now": "2026-12-12 15:00:00",
+  "phase": "idle",
+  "snapshot": {
+   "detail": "",
+   "elapsed_s": 2.0,
+   "error": null,
+   "eta_s": null,
+   "lanes": [
+    {
+     "current": [
+      "Aatrox",
+      "Ahri"
+     ],
+     "done": 38,
+     "failed": 1,
+     "lane": "top",
+     "total": 85
+    },
+    {
+     "current": [
+      "Elise"
+     ],
+     "done": 3,
+     "failed": 2,
+     "lane": "jungle",
+     "total": 71
+    }
+   ],
+   "report": "",
+   "started_at": 0.0,
+   "state": "partial",
+   "step": "recalcul"
+  },
+  "tier": "master_plus"
+ },
+ "output": {
+  "can_start": true,
+  "elapsed": "1 min",
+  "eta": null,
+  "lanes": [
+   {
+    "current": "Aatrox, Ahri",
+    "done": 38,
+    "failed": 1,
+    "label": "Top",
+    "total": 85
+   },
+   {
+    "current": "Elise",
+    "done": 3,
+    "failed": 2,
+    "label": "Jungle",
+    "total": 71
+   }
+  ],
+  "last": {
+   "lanes": [
+    {
+     "label": "Top",
+     "text": "85/85 en 15 min, 0 échec"
+    },
+    {
+     "label": "Jungle",
+     "text": "69/71 en 2 min, 2 échecs"
+    },
+    {
+     "label": "Mid",
+     "text": "74/74 en 2 min, 0 échec"
+    },
+    {
+     "label": "Bot",
+     "text": "44/45 en 1 min, 1 échec"
+    },
+    {
+     "label": "Support",
+     "text": "60/60 en 60 min, 0 échec"
+    }
+   ],
+   "matchups": "57 153",
+   "status": "Partiel",
+   "synergies": "49 383",
+   "when": "9 déc. (il y a 3 j)"
+  },
+  "outcome": {
+   "kind": "partial",
+   "text": "Terminée avec des manques (voir le rapport)"
+  },
+  "reason": null,
+  "running": false,
+  "step": "Recalcul des scores et des bans",
+  "tier": "master_plus",
+  "tiers": [
+   [
+    "all",
+    "Tous les rangs"
+   ],
+   [
+    "gold_plus",
+    "Or+"
+   ],
+   [
+    "platinum_plus",
+    "Platine+"
+   ],
+   [
+    "emerald_plus",
+    "Émeraude+"
+   ],
+   [
+    "diamond_plus",
+    "Diamant+"
+   ],
+   [
+    "d2_plus",
+    "Diamant 2+"
+   ],
+   [
+    "master_plus",
+    "Maître+"
+   ],
+   [
+    "grandmaster_plus",
+    "Grand Maître+"
+   ],
+   [
+    "challenger",
+    "Challenger"
+   ]
+  ]
+ },
+ "probe": "client_data",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

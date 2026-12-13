@@ -210,6 +210,27 @@ pub const ROLE_LABELS: [(&str, &str); 5] = [
     ("support", "Support"),
 ];
 
+/// Écran Données : au plus une émission de l'événement `scrape` par ce délai, en ms (hors changement
+/// d'étape et fin de run).
+pub const DATA_EMIT_MS: u64 = 500;
+
+/// Écran Données : pages lues avant d'estimer le temps restant (`DONNEES_ETA_MIN_PAGES`).
+pub const DONNEES_ETA_MIN_PAGES: usize = 5;
+
+/// ELO du scrape proposés sur l'écran Données : valeur du paramètre `tier=` de `Lolalytics`, libellé
+/// (`SCRAPE_TIERS`).
+pub const SCRAPE_TIERS: [(&str, &str); 9] = [
+    ("all", "Tous les rangs"),
+    ("gold_plus", "Or+"),
+    ("platinum_plus", "Platine+"),
+    ("emerald_plus", "Émeraude+"),
+    ("diamond_plus", "Diamant+"),
+    ("d2_plus", "Diamant 2+"),
+    ("master_plus", "Maître+"),
+    ("grandmaster_plus", "Grand Maître+"),
+    ("challenger", "Challenger"),
+];
+
 /// Mois abrégés d'une date (`FR_MONTHS` de `data.py`).
 pub const FR_MONTHS: [&str; 12] = [
     "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.",

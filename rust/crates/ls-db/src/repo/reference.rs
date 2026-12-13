@@ -256,6 +256,21 @@ pub async fn list_synergies(db: &Db) -> Result<Vec<SynergyRow>, DbError> {
     .await?)
 }
 
+/// Nombre de matchups et de synergies en base (écran Données), sans relire les lignes.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn count_matchups_synergies(db: &Db) -> Result<(i64, i64), DbError> {
+    let row = sqlx::query!(
+        "SELECT (SELECT COUNT(*) FROM matchups) AS \"matchups!: i64\", \
+         (SELECT COUNT(*) FROM synergies) AS \"synergies!: i64\""
+    )
+    .fetch_one(db.pool())
+    .await?;
+    Ok((row.matchups, row.synergies))
+}
+
 /// Écrit les scores dans `conn`.
 ///
 /// # Errors

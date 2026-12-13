@@ -1,6 +1,6 @@
 //! Navigation latérale (`partials/nav.html`, `NAV` de `src/client/app.py`) et réglage Motion.
 //!
-//! Les écrans de la phase 6b n'existent pas encore : leur entrée reste visible mais grisée, sans `href`.
+//! Les écrans de la phase 6b pas encore portés gardent leur entrée visible mais grisée, sans `href`.
 
 use leptos::prelude::*;
 use leptos_router::hooks::use_location;
@@ -41,8 +41,8 @@ const fn item(
     }
 }
 
-/// La navigation : mêmes groupes, entrées, runes et teintes que le client Python. Seuls l'accueil, la
-/// draft et « En partie » ont leur écran dans la phase 6a.
+/// La navigation : mêmes groupes, entrées, runes et teintes que le client Python. Seuls les écrans déjà
+/// portés ont leur lien.
 pub(crate) const NAV: [NavGroup; 3] = [
     NavGroup {
         label: "Coaching",
@@ -54,7 +54,7 @@ pub(crate) const NAV: [NavGroup; 3] = [
             item("parties", "Parties", "ᛗ", 85, None),
             item("calibration", "Calibration", "ᛉ", 345, None),
             item("meta", "Méta du poste", "ᛒ", 120, None),
-            item("donnees", "Données", "ᛚ", 205, None),
+            item("donnees", "Données", "ᛚ", 205, Some("/donnees")),
         ],
     },
     NavGroup {
@@ -201,6 +201,7 @@ mod tests {
             ("/draft", Some("draft")),
             ("/en-partie", Some("en-partie")),
             ("/en-partie/stage", Some("en-partie")),
+            ("/donnees", Some("donnees")),
             ("/rang", None),
             ("/inconnue", None),
             ("", None),
@@ -210,13 +211,13 @@ mod tests {
     }
 
     #[test]
-    fn seuls_les_ecrans_de_la_phase_6a_ont_un_lien() {
+    fn seuls_les_ecrans_portes_ont_un_lien() {
         let linked: Vec<_> = NAV
             .iter()
             .flat_map(|group| group.items)
             .filter_map(|item| item.href)
             .collect();
-        assert_eq!(linked, ["/", "/draft", "/en-partie"]);
+        assert_eq!(linked, ["/", "/donnees", "/draft", "/en-partie"]);
         let total: usize = NAV.iter().map(|group| group.items.len()).sum();
         assert_eq!(
             total, 18,
