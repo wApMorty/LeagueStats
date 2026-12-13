@@ -1,0 +1,30 @@
+{
+ "input": {
+  "active": null,
+  "by_role": {},
+  "k": [
+   1552.0,
+   5854.9
+  ],
+  "label": "pool_vide",
+  "name": "Vide",
+  "op": "tree",
+  "pools": [
+   {
+    "champions": [],
+    "description": "",
+    "name": "Vide",
+    "role": "top"
+   }
+  ],
+  "system": {}
+ },
+ "output": {
+  "message": "Pool vide",
+  "t": null
+ },
+ "probe": "client_pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

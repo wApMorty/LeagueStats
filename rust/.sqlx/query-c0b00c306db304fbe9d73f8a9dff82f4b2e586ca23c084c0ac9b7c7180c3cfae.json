@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO pools (name, role, description) VALUES (?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "c0b00c306db304fbe9d73f8a9dff82f4b2e586ca23c084c0ac9b7c7180c3cfae"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO settings (id, active_pool_id) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET active_pool_id = excluded.active_pool_id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "8b77a308bb7aafd7853337825e5221b8b1511a85f549a2a2eaefb4c0e756afa8"
+}

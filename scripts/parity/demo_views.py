@@ -36,7 +36,13 @@ sys.path.insert(0, str(ROOT))
 
 # pylint: disable=wrong-import-position
 from scripts import demo_client as demo  # noqa: E402
-from scripts.parity import client_data, client_home, client_ingame, client_loadout  # noqa: E402
+from scripts.parity import (  # noqa: E402
+    client_data,
+    client_home,
+    client_ingame,
+    client_loadout,
+    client_pool,
+)
 from src import pool_manager, user_prefs  # noqa: E402
 from src.client import app as client_app  # noqa: E402
 from src.client import draft_loadout  # noqa: E402
@@ -90,6 +96,7 @@ MOTION = "reduit"
 SCREENS = {
     "donnees": ("accueil", "/donnees", client_data.demo_commands),
     "donnees-en-cours": ("accueil", "/donnees", client_data.demo_commands),
+    "pool": ("accueil", "/pool", client_pool.demo_commands),
 }
 # La file de la barre de titre se montre sur l'accueil (le scénario de `scripts/demo/` ouvre `/lobby`,
 # écran de la phase 6b).
@@ -403,6 +410,12 @@ def _isolated(workdir: Path) -> Iterator[None]:
     with contextlib.ExitStack() as stack:
         for module in (pool_manager, user_prefs, client_app):
             stack.enter_context(mock.patch.object(module, "get_user_data_path", user_path))
+        # L'ancien emplacement des pools (un cran au-dessus du dépôt) n'est jamais touché.
+        stack.enter_context(
+            mock.patch.object(
+                pool_manager, "get_legacy_pools_path", lambda: user_path("absent.json")
+            )
+        )
         yield
 
 
@@ -520,6 +533,10 @@ def serve(scene: str) -> None:
             if handle is None:
                 raise RuntimeError(f"démo impossible pour la scène {scene}")
             try:
+                if (
+                    scene == "pool"
+                ):  # le pool de la démo, dans les pools et préférences du dossier isolé
+                    client_pool.demo_setup(database)
                 if scene in ("en-partie", "fin"):
                     over = float(handle.fake.scenario["game"]["duration_s"])
                     _wait(

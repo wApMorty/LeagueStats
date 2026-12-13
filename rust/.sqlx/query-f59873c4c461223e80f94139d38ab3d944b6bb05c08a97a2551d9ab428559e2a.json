@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM pool_champions WHERE pool_id = ? AND champion_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "f59873c4c461223e80f94139d38ab3d944b6bb05c08a97a2551d9ab428559e2a"
+}

@@ -1,0 +1,223 @@
+{
+ "input": {
+  "action": "creer",
+  "active": "Mes mids",
+  "arg": "All Top Champions",
+  "by_role": {
+   "top": "Mon top"
+  },
+  "champions": [
+   "Ahri",
+   "Annie",
+   "Ashe",
+   "Garen",
+   "Jax",
+   "Lux",
+   "Nami",
+   "Sejuani",
+   "Teemo",
+   "Zed"
+  ],
+  "label": "creer  All Top Champions",
+  "name": "",
+  "op": "edit",
+  "pools": [
+   {
+    "champions": [
+     "Zed",
+     "Ahri"
+    ],
+    "description": "",
+    "name": "Mes mids",
+    "role": "mid"
+   },
+   {
+    "champions": [
+     "Garen",
+     "Jax"
+    ],
+    "description": "Pour les matchs de lane",
+    "name": "Mon top",
+    "role": "custom"
+   }
+  ],
+  "system": {
+   "bottom": [
+    "Ashe",
+    "Lux"
+   ],
+   "jungle": [
+    "Sejuani",
+    "Zed"
+   ],
+   "middle": [
+    "Ahri",
+    "Annie",
+    "Lux",
+    "Zed"
+   ],
+   "support": [
+    "Lux",
+    "Nami"
+   ],
+   "top": [
+    "Garen",
+    "Jax",
+    "Teemo"
+   ]
+  }
+ },
+ "output": {
+  "reload": false,
+  "view": {
+   "active": "Mes mids",
+   "notice": "Nom de pool vide ou déjà pris",
+   "pools": [
+    {
+     "active": true,
+     "name": "Mes mids",
+     "open": true,
+     "roles": [],
+     "size": 2,
+     "system": false
+    },
+    {
+     "active": false,
+     "name": "Mon top",
+     "open": false,
+     "roles": [
+      "Top"
+     ],
+     "size": 2,
+     "system": false
+    },
+    {
+     "active": false,
+     "name": "All ADC Champions",
+     "open": false,
+     "roles": [],
+     "size": 2,
+     "system": true
+    },
+    {
+     "active": false,
+     "name": "All Jungle Champions",
+     "open": false,
+     "roles": [],
+     "size": 2,
+     "system": true
+    },
+    {
+     "active": false,
+     "name": "All Mid Champions",
+     "open": false,
+     "roles": [],
+     "size": 4,
+     "system": true
+    },
+    {
+     "active": false,
+     "name": "All Support Champions",
+     "open": false,
+     "roles": [],
+     "size": 2,
+     "system": true
+    },
+    {
+     "active": false,
+     "name": "All Top Champions",
+     "open": false,
+     "roles": [],
+     "size": 3,
+     "system": true
+    }
+   ],
+   "roles": [
+    {
+     "label": "Top",
+     "lane": "top",
+     "pool": "Mon top",
+     "source": "poste"
+    },
+    {
+     "label": "Jungle",
+     "lane": "jungle",
+     "pool": "All Jungle Champions",
+     "source": "système"
+    },
+    {
+     "label": "Mid",
+     "lane": "middle",
+     "pool": "Mes mids",
+     "source": "défaut"
+    },
+    {
+     "label": "ADC",
+     "lane": "bottom",
+     "pool": "All ADC Champions",
+     "source": "système"
+    },
+    {
+     "label": "Support",
+     "lane": "support",
+     "pool": "All Support Champions",
+     "source": "système"
+    }
+   ],
+   "selected": {
+    "active": true,
+    "champions": [
+     {
+      "name": "Ahri",
+      "on": true
+     },
+     {
+      "name": "Annie",
+      "on": false
+     },
+     {
+      "name": "Ashe",
+      "on": false
+     },
+     {
+      "name": "Garen",
+      "on": false
+     },
+     {
+      "name": "Jax",
+      "on": false
+     },
+     {
+      "name": "Lux",
+      "on": false
+     },
+     {
+      "name": "Nami",
+      "on": false
+     },
+     {
+      "name": "Sejuani",
+      "on": false
+     },
+     {
+      "name": "Teemo",
+      "on": false
+     },
+     {
+      "name": "Zed",
+      "on": true
+     }
+    ],
+    "description": "",
+    "editable": true,
+    "name": "Mes mids",
+    "roles_on": [],
+    "size": 2
+   }
+  }
+ },
+ "probe": "client_pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

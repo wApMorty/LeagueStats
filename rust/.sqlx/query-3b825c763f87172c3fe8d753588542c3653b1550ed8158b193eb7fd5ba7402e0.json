@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO pool_champions (pool_id, position, champion_id) SELECT ?, COALESCE(MAX(position) + 1, 0), ? FROM pool_champions WHERE pool_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "3b825c763f87172c3fe8d753588542c3653b1550ed8158b193eb7fd5ba7402e0"
+}

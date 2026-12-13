@@ -1,0 +1,199 @@
+{
+ "input": {
+  "active": "Mes mids",
+  "by_role": {},
+  "champions": [
+   "Ahri",
+   "Annie",
+   "Ashe",
+   "Garen",
+   "Jax",
+   "Lux",
+   "Nami",
+   "Sejuani",
+   "Teemo",
+   "Zed"
+  ],
+  "label": "un_champion",
+  "notice": null,
+  "op": "view",
+  "pools": [
+   {
+    "champions": [
+     "Lux"
+    ],
+    "name": "Seul",
+    "role": "custom"
+   }
+  ],
+  "selected": "Seul",
+  "system": {
+   "bottom": [
+    "Ashe",
+    "Lux"
+   ],
+   "jungle": [
+    "Sejuani",
+    "Zed"
+   ],
+   "middle": [
+    "Ahri",
+    "Annie",
+    "Lux",
+    "Zed"
+   ],
+   "support": [
+    "Lux",
+    "Nami"
+   ],
+   "top": [
+    "Garen",
+    "Jax",
+    "Teemo"
+   ]
+  }
+ },
+ "output": {
+  "reload": false,
+  "view": {
+   "active": null,
+   "notice": null,
+   "pools": [
+    {
+     "active": false,
+     "name": "Seul",
+     "open": true,
+     "roles": [],
+     "size": 1,
+     "system": false
+    },
+    {
+     "active": false,
+     "name": "All ADC Champions",
+     "open": false,
+     "roles": [],
+     "size": 2,
+     "system": true
+    },
+    {
+     "active": false,
+     "name": "All Jungle Champions",
+     "open": false,
+     "roles": [],
+     "size": 2,
+     "system": true
+    },
+    {
+     "active": false,
+     "name": "All Mid Champions",
+     "open": false,
+     "roles": [],
+     "size": 4,
+     "system": true
+    },
+    {
+     "active": false,
+     "name": "All Support Champions",
+     "open": false,
+     "roles": [],
+     "size": 2,
+     "system": true
+    },
+    {
+     "active": false,
+     "name": "All Top Champions",
+     "open": false,
+     "roles": [],
+     "size": 3,
+     "system": true
+    }
+   ],
+   "roles": [
+    {
+     "label": "Top",
+     "lane": "top",
+     "pool": "All Top Champions",
+     "source": "système"
+    },
+    {
+     "label": "Jungle",
+     "lane": "jungle",
+     "pool": "All Jungle Champions",
+     "source": "système"
+    },
+    {
+     "label": "Mid",
+     "lane": "middle",
+     "pool": "All Mid Champions",
+     "source": "système"
+    },
+    {
+     "label": "ADC",
+     "lane": "bottom",
+     "pool": "All ADC Champions",
+     "source": "système"
+    },
+    {
+     "label": "Support",
+     "lane": "support",
+     "pool": "All Support Champions",
+     "source": "système"
+    }
+   ],
+   "selected": {
+    "active": false,
+    "champions": [
+     {
+      "name": "Ahri",
+      "on": false
+     },
+     {
+      "name": "Annie",
+      "on": false
+     },
+     {
+      "name": "Ashe",
+      "on": false
+     },
+     {
+      "name": "Garen",
+      "on": false
+     },
+     {
+      "name": "Jax",
+      "on": false
+     },
+     {
+      "name": "Lux",
+      "on": true
+     },
+     {
+      "name": "Nami",
+      "on": false
+     },
+     {
+      "name": "Sejuani",
+      "on": false
+     },
+     {
+      "name": "Teemo",
+      "on": false
+     },
+     {
+      "name": "Zed",
+      "on": false
+     }
+    ],
+    "description": "",
+    "editable": true,
+    "name": "Seul",
+    "roles_on": [],
+    "size": 1
+   }
+  }
+ },
+ "probe": "client_pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

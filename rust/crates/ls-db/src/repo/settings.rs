@@ -144,6 +144,25 @@ pub async fn set_scrape_tier(db: &Db, tier: &str) -> Result<(), DbError> {
     Ok(())
 }
 
+/// Mémorise le pool par défaut (`None` : aucun), dans `conn`, en créant la ligne de réglages si besoin.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (pool inconnu, connexion).
+pub async fn set_active_pool(
+    conn: &mut SqliteConnection,
+    pool_id: Option<i64>,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO settings (id, active_pool_id) VALUES (1, ?) \
+         ON CONFLICT (id) DO UPDATE SET active_pool_id = excluded.active_pool_id",
+        pool_id
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
 /// Écrit les stratégies dans `conn`.
 ///
 /// # Errors

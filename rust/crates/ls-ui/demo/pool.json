@@ -1,0 +1,1520 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "minimize": null,
+    "pool_tree": {
+      "message": null,
+      "t": {
+        "blind": [
+          {
+            "img": "/assets/champion/Kennen.png",
+            "name": "Kennen",
+            "value": "−3,60"
+          },
+          {
+            "img": "/assets/champion/Riven.png",
+            "name": "Riven",
+            "value": "−4,27"
+          },
+          {
+            "img": "/assets/champion/Olaf.png",
+            "name": "Olaf",
+            "value": "−5,05"
+          },
+          {
+            "img": "/assets/champion/Ambessa.png",
+            "name": "Ambessa",
+            "value": "−5,38"
+          },
+          {
+            "img": "/assets/champion/Yorick.png",
+            "name": "Yorick",
+            "value": "−7,51"
+          }
+        ],
+        "rows": [
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Yone.png",
+              "name": "Yone"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−0,57",
+            "popularity": "3,7 %",
+            "value": "+0,05"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Darius.png",
+              "name": "Darius"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−1,50",
+            "popularity": "3,7 %",
+            "value": "−0,97"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "enemy": {
+              "img": "/assets/champion/Malphite.png",
+              "name": "Malphite"
+            },
+            "fallback": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "fallback_value": "−3,37",
+            "popularity": "3,5 %",
+            "value": "−1,64"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Garen.png",
+              "name": "Garen"
+            },
+            "fallback": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "fallback_value": "−3,06",
+            "popularity": "3,4 %",
+            "value": "−0,78"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Jax.png",
+              "name": "Jax"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−2,00",
+            "popularity": "3,4 %",
+            "value": "−0,36"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Renekton.png",
+              "name": "Renekton"
+            },
+            "fallback": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback_value": "−2,45",
+            "popularity": "3,3 %",
+            "value": "−0,84"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Aatrox.png",
+              "name": "Aatrox"
+            },
+            "fallback": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "fallback_value": "−0,56",
+            "popularity": "3,2 %",
+            "value": "+0,88"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "enemy": {
+              "img": "/assets/champion/Jayce.png",
+              "name": "Jayce"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−2,80",
+            "popularity": "2,9 %",
+            "value": "−1,95"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Sett.png",
+              "name": "Sett"
+            },
+            "fallback": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "fallback_value": "−0,94",
+            "popularity": "2,9 %",
+            "value": "+0,66"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Mordekaiser.png",
+              "name": "Mordekaiser"
+            },
+            "fallback": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback_value": "−0,63",
+            "popularity": "2,6 %",
+            "value": "−0,63"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Gangplank.png",
+              "name": "Gangplank"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−2,99",
+            "popularity": "2,5 %",
+            "value": "−1,35"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Camille.png",
+              "name": "Camille"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−2,78",
+            "popularity": "2,4 %",
+            "value": "−2,00"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/KSante.png",
+              "name": "KSante"
+            },
+            "fallback": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "fallback_value": "−2,75",
+            "popularity": "2,4 %",
+            "value": "−1,21"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Gnar.png",
+              "name": "Gnar"
+            },
+            "fallback": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback_value": "−2,29",
+            "popularity": "2,3 %",
+            "value": "−1,52"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Irelia.png",
+              "name": "Irelia"
+            },
+            "fallback": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback_value": "−2,82",
+            "popularity": "2,3 %",
+            "value": "+0,53"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "enemy": {
+              "img": "/assets/champion/Fiora.png",
+              "name": "Fiora"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−1,87",
+            "popularity": "2,2 %",
+            "value": "−1,06"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−1,72",
+            "popularity": "2,2 %",
+            "value": "−1,02"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "enemy": {
+              "img": "/assets/champion/Ornn.png",
+              "name": "Ornn"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−2,13",
+            "popularity": "2,0 %",
+            "value": "−1,35"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Sion.png",
+              "name": "Sion"
+            },
+            "fallback": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "fallback_value": "−1,86",
+            "popularity": "2,0 %",
+            "value": "−1,36"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Volibear.png",
+              "name": "Volibear"
+            },
+            "fallback": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback_value": "−2,47",
+            "popularity": "1,9 %",
+            "value": "+1,22"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Akali.png",
+              "name": "Akali"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−1,97",
+            "popularity": "1,9 %",
+            "value": "−1,20"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "enemy": {
+              "img": "/assets/champion/Teemo.png",
+              "name": "Teemo"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−1,32",
+            "popularity": "1,9 %",
+            "value": "+1,13"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Pantheon.png",
+              "name": "Pantheon"
+            },
+            "fallback": {
+              "img": "/assets/champion/Yorick.png",
+              "name": "Yorick"
+            },
+            "fallback_value": "−2,27",
+            "popularity": "1,8 %",
+            "value": "−1,96"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−2,56",
+            "popularity": "1,8 %",
+            "value": "−2,37"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "enemy": {
+              "img": "/assets/champion/DrMundo.png",
+              "name": "DrMundo"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−1,68",
+            "popularity": "1,8 %",
+            "value": "−0,19"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Shen.png",
+              "name": "Shen"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−2,26",
+            "popularity": "1,8 %",
+            "value": "−1,52"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Zaahen.png",
+              "name": "Zaahen"
+            },
+            "fallback": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback_value": "−3,45",
+            "popularity": "1,8 %",
+            "value": "−2,71"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "enemy": {
+              "img": "/assets/champion/Nasus.png",
+              "name": "Nasus"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−2,49",
+            "popularity": "1,6 %",
+            "value": "−1,40"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "enemy": {
+              "img": "/assets/champion/Yasuo.png",
+              "name": "Yasuo"
+            },
+            "fallback": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "fallback_value": "−1,00",
+            "popularity": "1,6 %",
+            "value": "−0,53"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Gwen.png",
+              "name": "Gwen"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−0,54",
+            "popularity": "1,6 %",
+            "value": "−0,03"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Chogath.png",
+              "name": "Chogath"
+            },
+            "fallback": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback_value": "−2,43",
+            "popularity": "1,5 %",
+            "value": "−2,34"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Tryndamere.png",
+              "name": "Tryndamere"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−2,67",
+            "popularity": "1,5 %",
+            "value": "−1,67"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Kayle.png",
+              "name": "Kayle"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−1,82",
+            "popularity": "1,5 %",
+            "value": "−0,76"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "enemy": {
+              "img": "/assets/champion/Yorick.png",
+              "name": "Yorick"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−2,96",
+            "popularity": "1,4 %",
+            "value": "−2,59"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Illaoi.png",
+              "name": "Illaoi"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−2,63",
+            "popularity": "1,3 %",
+            "value": "−1,18"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "fallback_value": "−3,29",
+            "popularity": "1,3 %",
+            "value": "−0,64"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Gragas.png",
+              "name": "Gragas"
+            },
+            "fallback": {
+              "img": "/assets/champion/Yorick.png",
+              "name": "Yorick"
+            },
+            "fallback_value": "−2,33",
+            "popularity": "1,2 %",
+            "value": "−1,82"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Olaf.png",
+              "name": "Olaf"
+            },
+            "enemy": {
+              "img": "/assets/champion/Urgot.png",
+              "name": "Urgot"
+            },
+            "fallback": {
+              "img": "/assets/champion/Ambessa.png",
+              "name": "Ambessa"
+            },
+            "fallback_value": "−1,80",
+            "popularity": "1,1 %",
+            "value": "−1,61"
+          },
+          {
+            "choice": {
+              "img": "/assets/champion/Kennen.png",
+              "name": "Kennen"
+            },
+            "enemy": {
+              "img": "/assets/champion/Singed.png",
+              "name": "Singed"
+            },
+            "fallback": {
+              "img": "/assets/champion/Riven.png",
+              "name": "Riven"
+            },
+            "fallback_value": "−1,72",
+            "popularity": "1,1 %",
+            "value": "−1,04"
+          }
+        ]
+      }
+    },
+    "pool_view": {
+      "active": "Mon top",
+      "notice": null,
+      "pools": [
+        {
+          "active": true,
+          "name": "Mon top",
+          "open": true,
+          "roles": [
+            "Top"
+          ],
+          "size": 5,
+          "system": false
+        },
+        {
+          "active": false,
+          "name": "All ADC Champions",
+          "open": false,
+          "roles": [],
+          "size": 45,
+          "system": true
+        },
+        {
+          "active": false,
+          "name": "All Jungle Champions",
+          "open": false,
+          "roles": [],
+          "size": 71,
+          "system": true
+        },
+        {
+          "active": false,
+          "name": "All Mid Champions",
+          "open": false,
+          "roles": [],
+          "size": 74,
+          "system": true
+        },
+        {
+          "active": false,
+          "name": "All Support Champions",
+          "open": false,
+          "roles": [],
+          "size": 60,
+          "system": true
+        },
+        {
+          "active": false,
+          "name": "All Top Champions",
+          "open": false,
+          "roles": [],
+          "size": 85,
+          "system": true
+        },
+        {
+          "active": false,
+          "name": "Meta Picks",
+          "open": false,
+          "roles": [],
+          "size": 31,
+          "system": true
+        }
+      ],
+      "roles": [
+        {
+          "label": "Top",
+          "lane": "top",
+          "pool": "Mon top",
+          "source": "poste"
+        },
+        {
+          "label": "Jungle",
+          "lane": "jungle",
+          "pool": "All Jungle Champions",
+          "source": "système"
+        },
+        {
+          "label": "Mid",
+          "lane": "middle",
+          "pool": "All Mid Champions",
+          "source": "système"
+        },
+        {
+          "label": "ADC",
+          "lane": "bottom",
+          "pool": "All ADC Champions",
+          "source": "système"
+        },
+        {
+          "label": "Support",
+          "lane": "support",
+          "pool": "All Support Champions",
+          "source": "système"
+        }
+      ],
+      "selected": {
+        "active": true,
+        "champions": [
+          {
+            "name": "Aatrox",
+            "on": false
+          },
+          {
+            "name": "Ahri",
+            "on": false
+          },
+          {
+            "name": "Akali",
+            "on": false
+          },
+          {
+            "name": "Akshan",
+            "on": false
+          },
+          {
+            "name": "Alistar",
+            "on": false
+          },
+          {
+            "name": "Ambessa",
+            "on": true
+          },
+          {
+            "name": "Amumu",
+            "on": false
+          },
+          {
+            "name": "Anivia",
+            "on": false
+          },
+          {
+            "name": "Annie",
+            "on": false
+          },
+          {
+            "name": "Aphelios",
+            "on": false
+          },
+          {
+            "name": "Ashe",
+            "on": false
+          },
+          {
+            "name": "AurelionSol",
+            "on": false
+          },
+          {
+            "name": "Aurora",
+            "on": false
+          },
+          {
+            "name": "Azir",
+            "on": false
+          },
+          {
+            "name": "Bard",
+            "on": false
+          },
+          {
+            "name": "Belveth",
+            "on": false
+          },
+          {
+            "name": "Blitzcrank",
+            "on": false
+          },
+          {
+            "name": "Brand",
+            "on": false
+          },
+          {
+            "name": "Braum",
+            "on": false
+          },
+          {
+            "name": "Briar",
+            "on": false
+          },
+          {
+            "name": "Caitlyn",
+            "on": false
+          },
+          {
+            "name": "Camille",
+            "on": false
+          },
+          {
+            "name": "Cassiopeia",
+            "on": false
+          },
+          {
+            "name": "Chogath",
+            "on": false
+          },
+          {
+            "name": "Corki",
+            "on": false
+          },
+          {
+            "name": "Darius",
+            "on": false
+          },
+          {
+            "name": "Diana",
+            "on": false
+          },
+          {
+            "name": "Draven",
+            "on": false
+          },
+          {
+            "name": "DrMundo",
+            "on": false
+          },
+          {
+            "name": "Ekko",
+            "on": false
+          },
+          {
+            "name": "Elise",
+            "on": false
+          },
+          {
+            "name": "Evelynn",
+            "on": false
+          },
+          {
+            "name": "Ezreal",
+            "on": false
+          },
+          {
+            "name": "Fiddlesticks",
+            "on": false
+          },
+          {
+            "name": "Fiora",
+            "on": false
+          },
+          {
+            "name": "Fizz",
+            "on": false
+          },
+          {
+            "name": "Galio",
+            "on": false
+          },
+          {
+            "name": "Gangplank",
+            "on": false
+          },
+          {
+            "name": "Garen",
+            "on": false
+          },
+          {
+            "name": "Gnar",
+            "on": false
+          },
+          {
+            "name": "Gragas",
+            "on": false
+          },
+          {
+            "name": "Graves",
+            "on": false
+          },
+          {
+            "name": "Gwen",
+            "on": false
+          },
+          {
+            "name": "Hecarim",
+            "on": false
+          },
+          {
+            "name": "Heimerdinger",
+            "on": false
+          },
+          {
+            "name": "Hwei",
+            "on": false
+          },
+          {
+            "name": "Illaoi",
+            "on": false
+          },
+          {
+            "name": "Irelia",
+            "on": false
+          },
+          {
+            "name": "Ivern",
+            "on": false
+          },
+          {
+            "name": "Janna",
+            "on": false
+          },
+          {
+            "name": "JarvanIV",
+            "on": false
+          },
+          {
+            "name": "Jax",
+            "on": false
+          },
+          {
+            "name": "Jayce",
+            "on": false
+          },
+          {
+            "name": "Jhin",
+            "on": false
+          },
+          {
+            "name": "Jinx",
+            "on": false
+          },
+          {
+            "name": "Kaisa",
+            "on": false
+          },
+          {
+            "name": "Kalista",
+            "on": false
+          },
+          {
+            "name": "Karma",
+            "on": false
+          },
+          {
+            "name": "Karthus",
+            "on": false
+          },
+          {
+            "name": "Kassadin",
+            "on": false
+          },
+          {
+            "name": "Katarina",
+            "on": false
+          },
+          {
+            "name": "Kayle",
+            "on": false
+          },
+          {
+            "name": "Kayn",
+            "on": false
+          },
+          {
+            "name": "Kennen",
+            "on": true
+          },
+          {
+            "name": "Khazix",
+            "on": false
+          },
+          {
+            "name": "Kindred",
+            "on": false
+          },
+          {
+            "name": "Kled",
+            "on": false
+          },
+          {
+            "name": "KogMaw",
+            "on": false
+          },
+          {
+            "name": "KSante",
+            "on": false
+          },
+          {
+            "name": "Leblanc",
+            "on": false
+          },
+          {
+            "name": "LeeSin",
+            "on": false
+          },
+          {
+            "name": "Leona",
+            "on": false
+          },
+          {
+            "name": "Lillia",
+            "on": false
+          },
+          {
+            "name": "Lissandra",
+            "on": false
+          },
+          {
+            "name": "Locke",
+            "on": false
+          },
+          {
+            "name": "Lucian",
+            "on": false
+          },
+          {
+            "name": "Lulu",
+            "on": false
+          },
+          {
+            "name": "Lux",
+            "on": false
+          },
+          {
+            "name": "Malphite",
+            "on": false
+          },
+          {
+            "name": "Malzahar",
+            "on": false
+          },
+          {
+            "name": "Maokai",
+            "on": false
+          },
+          {
+            "name": "MasterYi",
+            "on": false
+          },
+          {
+            "name": "Mel",
+            "on": false
+          },
+          {
+            "name": "Milio",
+            "on": false
+          },
+          {
+            "name": "MissFortune",
+            "on": false
+          },
+          {
+            "name": "MonkeyKing",
+            "on": false
+          },
+          {
+            "name": "Mordekaiser",
+            "on": false
+          },
+          {
+            "name": "Morgana",
+            "on": false
+          },
+          {
+            "name": "Naafiri",
+            "on": false
+          },
+          {
+            "name": "Nami",
+            "on": false
+          },
+          {
+            "name": "Nasus",
+            "on": false
+          },
+          {
+            "name": "Nautilus",
+            "on": false
+          },
+          {
+            "name": "Neeko",
+            "on": false
+          },
+          {
+            "name": "Nidalee",
+            "on": false
+          },
+          {
+            "name": "Nilah",
+            "on": false
+          },
+          {
+            "name": "Nocturne",
+            "on": false
+          },
+          {
+            "name": "Nunu",
+            "on": false
+          },
+          {
+            "name": "Olaf",
+            "on": true
+          },
+          {
+            "name": "Orianna",
+            "on": false
+          },
+          {
+            "name": "Ornn",
+            "on": false
+          },
+          {
+            "name": "Pantheon",
+            "on": false
+          },
+          {
+            "name": "Poppy",
+            "on": false
+          },
+          {
+            "name": "Pyke",
+            "on": false
+          },
+          {
+            "name": "Qiyana",
+            "on": false
+          },
+          {
+            "name": "Quinn",
+            "on": false
+          },
+          {
+            "name": "Rakan",
+            "on": false
+          },
+          {
+            "name": "Rammus",
+            "on": false
+          },
+          {
+            "name": "RekSai",
+            "on": false
+          },
+          {
+            "name": "Rell",
+            "on": false
+          },
+          {
+            "name": "Renata",
+            "on": false
+          },
+          {
+            "name": "Renekton",
+            "on": false
+          },
+          {
+            "name": "Rengar",
+            "on": false
+          },
+          {
+            "name": "Riven",
+            "on": true
+          },
+          {
+            "name": "Rumble",
+            "on": false
+          },
+          {
+            "name": "Ryze",
+            "on": false
+          },
+          {
+            "name": "Samira",
+            "on": false
+          },
+          {
+            "name": "Sejuani",
+            "on": false
+          },
+          {
+            "name": "Senna",
+            "on": false
+          },
+          {
+            "name": "Seraphine",
+            "on": false
+          },
+          {
+            "name": "Sett",
+            "on": false
+          },
+          {
+            "name": "Shaco",
+            "on": false
+          },
+          {
+            "name": "Shen",
+            "on": false
+          },
+          {
+            "name": "Shyvana",
+            "on": false
+          },
+          {
+            "name": "Singed",
+            "on": false
+          },
+          {
+            "name": "Sion",
+            "on": false
+          },
+          {
+            "name": "Sivir",
+            "on": false
+          },
+          {
+            "name": "Skarner",
+            "on": false
+          },
+          {
+            "name": "Smolder",
+            "on": false
+          },
+          {
+            "name": "Sona",
+            "on": false
+          },
+          {
+            "name": "Soraka",
+            "on": false
+          },
+          {
+            "name": "Swain",
+            "on": false
+          },
+          {
+            "name": "Sylas",
+            "on": false
+          },
+          {
+            "name": "Syndra",
+            "on": false
+          },
+          {
+            "name": "TahmKench",
+            "on": false
+          },
+          {
+            "name": "Taliyah",
+            "on": false
+          },
+          {
+            "name": "Talon",
+            "on": false
+          },
+          {
+            "name": "Taric",
+            "on": false
+          },
+          {
+            "name": "Teemo",
+            "on": false
+          },
+          {
+            "name": "Thresh",
+            "on": false
+          },
+          {
+            "name": "Tristana",
+            "on": false
+          },
+          {
+            "name": "Trundle",
+            "on": false
+          },
+          {
+            "name": "Tryndamere",
+            "on": false
+          },
+          {
+            "name": "TwistedFate",
+            "on": false
+          },
+          {
+            "name": "Twitch",
+            "on": false
+          },
+          {
+            "name": "Udyr",
+            "on": false
+          },
+          {
+            "name": "Urgot",
+            "on": false
+          },
+          {
+            "name": "Varus",
+            "on": false
+          },
+          {
+            "name": "Vayne",
+            "on": false
+          },
+          {
+            "name": "Veigar",
+            "on": false
+          },
+          {
+            "name": "Velkoz",
+            "on": false
+          },
+          {
+            "name": "Vex",
+            "on": false
+          },
+          {
+            "name": "Vi",
+            "on": false
+          },
+          {
+            "name": "Viego",
+            "on": false
+          },
+          {
+            "name": "Viktor",
+            "on": false
+          },
+          {
+            "name": "Vladimir",
+            "on": false
+          },
+          {
+            "name": "Volibear",
+            "on": false
+          },
+          {
+            "name": "Warwick",
+            "on": false
+          },
+          {
+            "name": "Xayah",
+            "on": false
+          },
+          {
+            "name": "Xerath",
+            "on": false
+          },
+          {
+            "name": "XinZhao",
+            "on": false
+          },
+          {
+            "name": "Yasuo",
+            "on": false
+          },
+          {
+            "name": "Yone",
+            "on": false
+          },
+          {
+            "name": "Yorick",
+            "on": true
+          },
+          {
+            "name": "Yunara",
+            "on": false
+          },
+          {
+            "name": "Yuumi",
+            "on": false
+          },
+          {
+            "name": "Zaahen",
+            "on": false
+          },
+          {
+            "name": "Zac",
+            "on": false
+          },
+          {
+            "name": "Zed",
+            "on": false
+          },
+          {
+            "name": "Zeri",
+            "on": false
+          },
+          {
+            "name": "Ziggs",
+            "on": false
+          },
+          {
+            "name": "Zilean",
+            "on": false
+          },
+          {
+            "name": "Zoe",
+            "on": false
+          },
+          {
+            "name": "Zyra",
+            "on": false
+          }
+        ],
+        "description": "Mes champions du top",
+        "editable": true,
+        "name": "Mon top",
+        "roles_on": [
+          "top"
+        ],
+        "size": 5
+      }
+    },
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

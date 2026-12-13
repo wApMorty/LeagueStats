@@ -1,0 +1,610 @@
+{
+ "input": {
+  "active": null,
+  "by_role": {},
+  "k": [
+   1552.0,
+   5854.9
+  ],
+  "label": "poste_dominant",
+  "name": "Arbre sans poste",
+  "op": "tree",
+  "pools": [
+   {
+    "champions": [
+     "Nami",
+     "Seraphine",
+     "Karma",
+     "Soraka",
+     "Janna"
+    ],
+    "description": "",
+    "name": "Arbre sans poste",
+    "role": "custom"
+   }
+  ],
+  "system": {}
+ },
+ "output": {
+  "message": null,
+  "t": {
+   "blind": [
+    {
+     "img": "/assets/champion/Janna.png",
+     "name": "Janna",
+     "value": "−1,72"
+    },
+    {
+     "img": "/assets/champion/Soraka.png",
+     "name": "Soraka",
+     "value": "−2,81"
+    },
+    {
+     "img": "/assets/champion/Nami.png",
+     "name": "Nami",
+     "value": "−2,99"
+    },
+    {
+     "img": "/assets/champion/Seraphine.png",
+     "name": "Seraphine",
+     "value": "−4,65"
+    },
+    {
+     "img": "/assets/champion/Karma.png",
+     "name": "Karma",
+     "value": "−5,90"
+    }
+   ],
+   "rows": [
+    {
+     "choice": {
+      "img": "/assets/champion/Seraphine.png",
+      "name": "Seraphine"
+     },
+     "enemy": {
+      "img": "/assets/champion/Thresh.png",
+      "name": "Thresh"
+     },
+     "fallback": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "fallback_value": "−1,93",
+     "popularity": "6,9 %",
+     "value": "−1,75"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Lulu.png",
+      "name": "Lulu"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−1,65",
+     "popularity": "6,4 %",
+     "value": "−1,16"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Nautilus.png",
+      "name": "Nautilus"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−1,78",
+     "popularity": "5,8 %",
+     "value": "−1,48"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−2,36",
+     "popularity": "5,1 %",
+     "value": "−1,14"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Leona.png",
+      "name": "Leona"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−0,14",
+     "popularity": "4,3 %",
+     "value": "+0,80"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Karma.png",
+      "name": "Karma"
+     },
+     "fallback": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "fallback_value": "−0,97",
+     "popularity": "4,2 %",
+     "value": "−0,93"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Blitzcrank.png",
+      "name": "Blitzcrank"
+     },
+     "fallback": {
+      "img": "/assets/champion/Seraphine.png",
+      "name": "Seraphine"
+     },
+     "fallback_value": "−1,57",
+     "popularity": "3,9 %",
+     "value": "−0,45"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Seraphine.png",
+      "name": "Seraphine"
+     },
+     "fallback": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "fallback_value": "−0,61",
+     "popularity": "3,7 %",
+     "value": "+0,15"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Alistar.png",
+      "name": "Alistar"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−1,24",
+     "popularity": "3,5 %",
+     "value": "+0,15"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Lux.png",
+      "name": "Lux"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "+0,59",
+     "popularity": "3,2 %",
+     "value": "+1,13"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Milio.png",
+      "name": "Milio"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "−1,86",
+     "popularity": "3,2 %",
+     "value": "−1,76"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Senna.png",
+      "name": "Senna"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "−2,36",
+     "popularity": "3,0 %",
+     "value": "+0,68"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "enemy": {
+      "img": "/assets/champion/Pyke.png",
+      "name": "Pyke"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "+0,08",
+     "popularity": "2,9 %",
+     "value": "+0,34"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Yuumi.png",
+      "name": "Yuumi"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "−2,87",
+     "popularity": "2,8 %",
+     "value": "−0,98"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Rakan.png",
+      "name": "Rakan"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "−0,33",
+     "popularity": "2,6 %",
+     "value": "+0,47"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Braum.png",
+      "name": "Braum"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−1,13",
+     "popularity": "2,6 %",
+     "value": "−0,41"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "fallback_value": "−0,36",
+     "popularity": "2,3 %",
+     "value": "−0,35"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Bard.png",
+      "name": "Bard"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−1,39",
+     "popularity": "2,2 %",
+     "value": "−0,32"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−2,13",
+     "popularity": "2,2 %",
+     "value": "−1,33"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Morgana.png",
+      "name": "Morgana"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "+0,01",
+     "popularity": "2,1 %",
+     "value": "+0,53"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Rell.png",
+      "name": "Rell"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "−0,49",
+     "popularity": "2,0 %",
+     "value": "−0,39"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "enemy": {
+      "img": "/assets/champion/Sona.png",
+      "name": "Sona"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "−0,19",
+     "popularity": "1,9 %",
+     "value": "−0,08"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Velkoz.png",
+      "name": "Velkoz"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "+0,52",
+     "popularity": "1,7 %",
+     "value": "+0,89"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "enemy": {
+      "img": "/assets/champion/Pantheon.png",
+      "name": "Pantheon"
+     },
+     "fallback": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "fallback_value": "−0,11",
+     "popularity": "1,7 %",
+     "value": "−0,11"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Swain.png",
+      "name": "Swain"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "+0,78",
+     "popularity": "1,5 %",
+     "value": "+2,14"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Zilean.png",
+      "name": "Zilean"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−0,99",
+     "popularity": "1,5 %",
+     "value": "+0,76"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Xerath.png",
+      "name": "Xerath"
+     },
+     "fallback": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "fallback_value": "+0,47",
+     "popularity": "1,4 %",
+     "value": "+1,53"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Zyra.png",
+      "name": "Zyra"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−0,65",
+     "popularity": "1,4 %",
+     "value": "−0,30"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "enemy": {
+      "img": "/assets/champion/Neeko.png",
+      "name": "Neeko"
+     },
+     "fallback": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "fallback_value": "−0,09",
+     "popularity": "1,1 %",
+     "value": "+0,03"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/TahmKench.png",
+      "name": "TahmKench"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "+0,32",
+     "popularity": "1,1 %",
+     "value": "+1,15"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Janna.png",
+      "name": "Janna"
+     },
+     "enemy": {
+      "img": "/assets/champion/Renata.png",
+      "name": "Renata"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−0,07",
+     "popularity": "1,1 %",
+     "value": "+1,31"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Nami.png",
+      "name": "Nami"
+     },
+     "enemy": {
+      "img": "/assets/champion/Brand.png",
+      "name": "Brand"
+     },
+     "fallback": {
+      "img": "/assets/champion/Soraka.png",
+      "name": "Soraka"
+     },
+     "fallback_value": "−0,05",
+     "popularity": "1,1 %",
+     "value": "+0,00"
+    }
+   ]
+  }
+ },
+ "probe": "client_pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

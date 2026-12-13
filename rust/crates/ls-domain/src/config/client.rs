@@ -210,6 +210,16 @@ pub const ROLE_LABELS: [(&str, &str); 5] = [
     ("support", "Support"),
 ];
 
+/// Écran Pool : libellé de chaque poste, dans l'ordre de l'écran (`ROLE_LABELS` de `pools.py`, qui dit
+/// « ADC » là où la draft dit « Bot »).
+pub const POOL_ROLE_LABELS: [(&str, &str); 5] = [
+    ("top", "Top"),
+    ("jungle", "Jungle"),
+    ("middle", "Mid"),
+    ("bottom", "ADC"),
+    ("support", "Support"),
+];
+
 /// Écran Données : au plus une émission de l'événement `scrape` par ce délai, en ms (hors changement
 /// d'étape et fin de run).
 pub const DATA_EMIT_MS: u64 = 500;

@@ -232,6 +232,10 @@ Sondes :
 - `client_data` (SPEC-68 §4, tâche 368 b, `client_data.py`) : `donnees_view` du client, l'écran Données, sur
   un état de run et un dernier passage écrits dans l'entrée, à un instant fixe. Sortie : la vue, plus
   l'ELO choisi et ceux qui sont proposés.
+- `client_pool` (SPEC-68 §4, tâche 369 a, `client_pool.py`) : l'écran Pool du client. `pools_view` et
+  `edit` de `pools.py` (avec la logique de la route `/pool/{action}`) sur des pools et des préférences
+  écrits dans un dossier temporaire, puis `tree_view` de `pool_tree.py` sur `parity.db`. Entrée
+  discriminée par `op` (`view`, `edit`, `tree`).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -261,6 +265,7 @@ from scripts.parity import (
     client_home,
     client_ingame,
     client_loadout,
+    client_pool,
     live_replay,
 )
 from src.analysis import (
@@ -5316,6 +5321,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "client_loadout": client_loadout.cases,
     "client_ingame": client_ingame.cases,
     "client_data": client_data.cases,
+    "client_pool": client_pool.cases,
 }
 
 

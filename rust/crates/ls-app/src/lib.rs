@@ -17,6 +17,7 @@ use std::sync::Arc;
 use anyhow::Context as _;
 use tauri::{Emitter as _, Manager as _, RunEvent};
 
+pub use commands::pool::{Edited, edit as edit_pool};
 pub use state::{AppState, Cli};
 
 /// Ouvre la base, la fenêtre et la boucle du Live Coach ; rend la main à la fermeture.
@@ -56,6 +57,9 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
             commands::home::home,
             commands::home::goal_set,
             commands::home::goal_drop,
+            commands::pool::pool_view,
+            commands::pool::pool_edit,
+            commands::pool::pool_tree,
             commands::live::set_role,
             commands::live::set_strategy,
             commands::live::rendered,

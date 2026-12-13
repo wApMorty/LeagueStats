@@ -19,8 +19,12 @@ use crate::error::DraftError;
 /// Un pool de champions, dans l'ordre de la liste.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Pool {
+    /// Identifiant en base ; `None` pour un pool système, qui n'y est pas stocké.
+    pub id: Option<i64>,
     /// Nom unique.
     pub name: String,
+    /// Description libre ; vide sans.
+    pub description: String,
     /// Poste du pool ; `None` : pool sans poste unique (« custom »).
     pub role: Option<Role>,
     /// Champions, sans doublon, dans l'ordre conservé du pool.
@@ -69,6 +73,12 @@ impl Pools {
         &self.list
     }
 
+    /// Le pool désigné pour le poste, s'il y en a un.
+    #[must_use]
+    pub fn designated(&self, lane: Role) -> Option<&Pool> {
+        self.designated.get(&lane).and_then(|&i| self.list.get(i))
+    }
+
     /// Le pool par défaut (pool actif des réglages), s'il existe.
     #[must_use]
     pub fn default_pool(&self) -> Option<&Pool> {
@@ -87,7 +97,7 @@ impl Pools {
         let Some(lane) = lane else {
             return (default, PoolSource::Default);
         };
-        if let Some(pool) = self.designated.get(&lane).and_then(|&i| self.list.get(i)) {
+        if let Some(pool) = self.designated(lane) {
             return (Some(pool), PoolSource::Lane);
         }
         if let Some(pool) = default.filter(|pool| pool.role == Some(lane)) {
@@ -128,6 +138,17 @@ fn label(role: Role) -> &'static str {
     }
 }
 
+/// Description d'un pool système (`_ROLE_DESCRIPTIONS`).
+fn system_description(role: Role) -> &'static str {
+    match role {
+        Role::Top => "Complete list of viable top lane champions",
+        Role::Jungle => "Complete list of viable jungle champions",
+        Role::Middle => "Complete list of viable mid lane champions",
+        Role::Bottom => "Complete list of viable ADC champions",
+        Role::Support => "Complete list of viable support champions",
+    }
+}
+
 /// Pools système : pour chaque poste qui a des matchups, ses champions triés par nom. L'ordre des
 /// postes est celui de [`Role::ALL`].
 fn system_pools(champions: &[(ChampionId, String)], matchups: &[MatchupRow]) -> Vec<Pool> {
@@ -149,7 +170,9 @@ fn system_pools(champions: &[(ChampionId, String)], matchups: &[MatchupRow]) -> 
                 .map(|(id, _)| *id)
                 .collect();
             Some(Pool {
+                id: None,
                 name: format!("All {} Champions", label(role)),
+                description: system_description(role).to_owned(),
                 role: Some(role),
                 champions,
                 system: true,
@@ -182,7 +205,9 @@ pub async fn load_pools(db: &Db) -> Result<Pools, DraftError> {
     for row in list_pools(db).await? {
         index_of.insert(row.id, pools.len());
         pools.push(Pool {
+            id: Some(row.id),
             name: row.name,
+            description: row.description.unwrap_or_default(),
             role: row.role.and_then(|role| role.parse().ok()),
             champions: members.remove(&row.id).unwrap_or_default(),
             system: false,

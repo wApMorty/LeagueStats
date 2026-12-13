@@ -8,6 +8,7 @@ mod found;
 mod home;
 mod ingame;
 mod overlay;
+mod pool;
 mod queue;
 mod status;
 
@@ -32,6 +33,7 @@ use draft::Draft;
 use error::ErrorPage;
 use home::Home;
 use ingame::InGame;
+use pool::Pool;
 
 use crate::motion;
 
@@ -71,6 +73,7 @@ pub(crate) fn Screens() -> impl IntoView {
             <Route path=path!("/") view=Home />
             <Route path=path!("/draft") view=Draft />
             <Route path=path!("/donnees") view=Data />
+            <Route path=path!("/pool") view=Pool />
             <Route path=path!("/en-partie") view=InGame />
         </Routes>
     }

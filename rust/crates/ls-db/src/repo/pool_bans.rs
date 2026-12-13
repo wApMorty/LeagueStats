@@ -1,5 +1,7 @@
 //! Dépôt du cache des bans par pool (`0005_pool_bans.sql`) : `pool_bans`.
 
+use sqlx::SqliteConnection;
+
 use crate::{Db, DbError};
 
 /// Ligne de `pool_bans` : une menace contre un pool.
@@ -52,6 +54,18 @@ pub async fn replace_pool_bans(
         .await?;
     }
     tx.commit().await?;
+    Ok(())
+}
+
+/// Efface les bans en cache de `pool_id`, dans `conn` : la draft les recalcule à la volée.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion).
+pub async fn clear_pool_bans(conn: &mut SqliteConnection, pool_id: i64) -> Result<(), DbError> {
+    sqlx::query!("DELETE FROM pool_bans WHERE pool_id = ?", pool_id)
+        .execute(&mut *conn)
+        .await?;
     Ok(())
 }
 

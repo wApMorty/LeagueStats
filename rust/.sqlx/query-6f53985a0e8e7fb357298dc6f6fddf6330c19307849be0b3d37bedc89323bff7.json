@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO role_pools (role, pool_id) VALUES (?, ?) ON CONFLICT (role) DO UPDATE SET pool_id = excluded.pool_id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "6f53985a0e8e7fb357298dc6f6fddf6330c19307849be0b3d37bedc89323bff7"
+}

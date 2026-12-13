@@ -12,6 +12,7 @@ use std::time::Duration;
 
 use leptos::ev::MouseEvent;
 use leptos::leptos_dom::helpers::{request_animation_frame, set_timeout};
+use leptos::prelude::{ArcRwSignal, Get as _, Update as _};
 use leptos_router::NavigateOptions;
 use leptos_router::hooks::use_navigate;
 use ls_domain::config::client::{
@@ -109,6 +110,14 @@ thread_local! {
     static NAVIGATE: RefCell<Option<Navigator>> = const { RefCell::new(None) };
     /// La transition est partie de la draft (sans navigation) : la navigation reviendra en glissant.
     static FROM_DRAFT: Cell<bool> = const { Cell::new(false) };
+    /// Combien de fois un lien a mené à l'adresse déjà ouverte.
+    static REVISITS: ArcRwSignal<u32> = ArcRwSignal::new(0);
+}
+
+/// À lire dans l'effet qui charge un écran : le routeur ne prévient pas quand un lien mène à l'adresse déjà
+/// ouverte, alors que l'écran a pu changer sans elle (un pool créé puis ouvert).
+pub(crate) fn track_revisits() {
+    REVISITS.with(ArcRwSignal::get);
 }
 
 /// Branche le routeur : à appeler une fois, sous le `Router`.
@@ -133,7 +142,19 @@ pub(crate) fn on_click(path: String) -> impl Fn(MouseEvent) + 'static {
     }
 }
 
+/// Vrai si `path` est l'adresse déjà ouverte.
+fn is_current(path: &str) -> bool {
+    let Some(href) = web_sys::window().and_then(|window| window.location().href().ok()) else {
+        return false;
+    };
+    web_sys::Url::new_with_base(path, &href).is_ok_and(|target| target.href() == href)
+}
+
 fn navigate(path: &str) {
+    if is_current(path) {
+        REVISITS.with(|count| count.update(|count| *count += 1));
+        return;
+    }
     NAVIGATE.with(|slot| {
         if let Some(navigate) = slot.borrow().as_ref() {
             navigate(path);

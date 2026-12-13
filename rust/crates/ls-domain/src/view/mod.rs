@@ -9,6 +9,7 @@ mod home;
 mod ingame;
 mod loadout;
 mod plan;
+mod pool;
 mod queue;
 mod status;
 
@@ -32,5 +33,9 @@ pub use loadout::{
     RuneStyle, RunesPayload, SendOutcome, ShardRow, SpellOption, Unavailable,
 };
 pub use plan::{DuelView, GapCell, GapRow, IndexLine, PlanView, Rubric};
+pub use pool::{
+    PoolChampion, PoolDetail, PoolItem, PoolRole, PoolTreeView, PoolView, Portrait, TreeBlind,
+    TreePayload, TreeRow,
+};
 pub use queue::{FoundState, QueueState, ReadyCheck};
 pub use status::{ClientStatus, Refusal};

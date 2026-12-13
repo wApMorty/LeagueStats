@@ -1,0 +1,518 @@
+{
+ "input": {
+  "active": null,
+  "by_role": {},
+  "k": [
+   1552.0,
+   5854.9
+  ],
+  "label": "un_seul_champion",
+  "name": "Seul",
+  "op": "tree",
+  "pools": [
+   {
+    "champions": [
+     "Ahri"
+    ],
+    "description": "",
+    "name": "Seul",
+    "role": "mid"
+   }
+  ],
+  "system": {}
+ },
+ "output": {
+  "message": null,
+  "t": {
+   "blind": [
+    {
+     "img": "/assets/champion/Ahri.png",
+     "name": "Ahri",
+     "value": "−2,83"
+    }
+   ],
+   "rows": [
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Syndra.png",
+      "name": "Syndra"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "4,4 %",
+     "value": "−2,04"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Viktor.png",
+      "name": "Viktor"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "4,1 %",
+     "value": "−1,84"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Akali.png",
+      "name": "Akali"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "4,0 %",
+     "value": "−1,20"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Zed.png",
+      "name": "Zed"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "4,0 %",
+     "value": "−2,89"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Yasuo.png",
+      "name": "Yasuo"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "3,9 %",
+     "value": "−2,43"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Yone.png",
+      "name": "Yone"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "3,6 %",
+     "value": "+1,45"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/TwistedFate.png",
+      "name": "TwistedFate"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "3,5 %",
+     "value": "−1,14"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Sylas.png",
+      "name": "Sylas"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "3,3 %",
+     "value": "−2,13"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Katarina.png",
+      "name": "Katarina"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "3,2 %",
+     "value": "−2,63"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Locke.png",
+      "name": "Locke"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,9 %",
+     "value": "−1,85"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Ekko.png",
+      "name": "Ekko"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,8 %",
+     "value": "−0,39"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Lissandra.png",
+      "name": "Lissandra"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,8 %",
+     "value": "−1,52"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Leblanc.png",
+      "name": "Leblanc"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,7 %",
+     "value": "−2,54"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Orianna.png",
+      "name": "Orianna"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,6 %",
+     "value": "−1,29"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Fizz.png",
+      "name": "Fizz"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,4 %",
+     "value": "−1,62"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Galio.png",
+      "name": "Galio"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,4 %",
+     "value": "+1,76"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Malzahar.png",
+      "name": "Malzahar"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,4 %",
+     "value": "−0,48"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Vladimir.png",
+      "name": "Vladimir"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,1 %",
+     "value": "−2,22"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Xerath.png",
+      "name": "Xerath"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,1 %",
+     "value": "−0,93"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Lux.png",
+      "name": "Lux"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "2,0 %",
+     "value": "−1,62"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Hwei.png",
+      "name": "Hwei"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,9 %",
+     "value": "−0,21"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Diana.png",
+      "name": "Diana"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,7 %",
+     "value": "−2,56"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Kassadin.png",
+      "name": "Kassadin"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,7 %",
+     "value": "−2,62"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Veigar.png",
+      "name": "Veigar"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,6 %",
+     "value": "−2,17"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Zoe.png",
+      "name": "Zoe"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,5 %",
+     "value": "−2,65"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Vex.png",
+      "name": "Vex"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,4 %",
+     "value": "−0,91"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Taliyah.png",
+      "name": "Taliyah"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,3 %",
+     "value": "−1,64"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Aurora.png",
+      "name": "Aurora"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,3 %",
+     "value": "−2,56"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Annie.png",
+      "name": "Annie"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,3 %",
+     "value": "−3,52"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Irelia.png",
+      "name": "Irelia"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,3 %",
+     "value": "−1,42"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Azir.png",
+      "name": "Azir"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,3 %",
+     "value": "−0,58"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Akshan.png",
+      "name": "Akshan"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,2 %",
+     "value": "−3,49"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Anivia.png",
+      "name": "Anivia"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,1 %",
+     "value": "−0,46"
+    },
+    {
+     "choice": {
+      "img": "/assets/champion/Ahri.png",
+      "name": "Ahri"
+     },
+     "enemy": {
+      "img": "/assets/champion/Qiyana.png",
+      "name": "Qiyana"
+     },
+     "fallback": null,
+     "fallback_value": null,
+     "popularity": "1,1 %",
+     "value": "−3,16"
+    }
+   ]
+  }
+ },
+ "probe": "client_pool",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

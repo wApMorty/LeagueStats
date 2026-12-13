@@ -3,7 +3,8 @@
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
     AxesView, ClientStatus, DataView, FoundState, GrimoireView, HomeView, IngameView, LoadoutPages,
-    LoadoutPlan, PlanView, QueueState, Refusal, RunePage, RunesPayload, SendOutcome, StageView,
+    LoadoutPlan, PlanView, PoolTreeView, PoolView, QueueState, Refusal, RunePage, RunesPayload,
+    SendOutcome, StageView,
 };
 use serde_json::json;
 
@@ -245,6 +246,35 @@ pub async fn data_elo(tier: &str) -> Result<DataView, Refusal> {
 /// seconde, fin du run), **une seule fois pour toute la page** : à n'appeler que depuis la racine.
 pub fn on_scrape(on: impl Fn(DataView) + 'static) {
     Current::listen("scrape", on);
+}
+
+/// L'écran Pool : le pool `nom` (à défaut le pool par défaut) et la liste des pools.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn pool_view(nom: Option<&str>) -> Result<PoolView, Refusal> {
+    Current::invoke("pool_view", &json!({ "nom": nom })).await
+}
+
+/// Édite les pools (`actif`, `role`, `creer`, `dupliquer`, `supprimer`, `ajouter`, `retirer`) ; rend
+/// l'écran à jour, avec la note de l'édition ou son refus.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn pool_edit(action: &str, name: &str, arg: &str) -> Result<PoolView, Refusal> {
+    let args = json!({ "action": action, "name": name, "arg": arg });
+    Current::invoke("pool_edit", &args).await
+}
+
+/// L'arbre de décision du pool `nom`, chargé après l'écran.
+///
+/// # Errors
+///
+/// [`Refusal`] si le pool n'existe pas.
+pub async fn pool_tree(nom: &str) -> Result<PoolTreeView, Refusal> {
+    Current::invoke("pool_tree", &json!({ "nom": nom })).await
 }
 
 /// La scène de la draft en cours, avec ses animations d'entrée.

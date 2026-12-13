@@ -11,6 +11,7 @@ pub mod home;
 pub mod ingame;
 pub mod loadout;
 pub mod plan;
+pub mod pool;
 pub mod queue;
 pub mod text;
 

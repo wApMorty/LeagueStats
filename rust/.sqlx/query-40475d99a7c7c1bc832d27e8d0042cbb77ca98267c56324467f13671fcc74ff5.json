@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM role_pools WHERE role = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "40475d99a7c7c1bc832d27e8d0042cbb77ca98267c56324467f13671fcc74ff5"
+}
