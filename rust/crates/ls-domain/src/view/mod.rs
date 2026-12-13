@@ -5,8 +5,10 @@
 mod draft;
 mod grimoire;
 mod home;
+mod ingame;
 mod loadout;
 mod plan;
+mod queue;
 mod status;
 
 pub use draft::{
@@ -18,9 +20,15 @@ pub use home::{
     AxesView, FreeCard, GoalCard, GoalOption, GoalSlot, HomeView, LastGame, LastGames, Proposal,
     RankCard, ResultRow, ResultTable,
 };
+pub use ingame::{
+    AnalysisView, BuildBlock, BuildItem, BuildMissing, BuildPlan, BuildSkills, BuildSub, BuildView,
+    CurveView, FaceDuel, FaceRow, FaceScore, FormPill, IngameIdle, IngameLive, IngameView,
+    NextItem, RealityLine,
+};
 pub use loadout::{
     ItemBlock, LoadoutPages, LoadoutPlan, PageChoice, PagesReady, PlanReady, Rune, RunePage,
     RuneStyle, RunesPayload, SendOutcome, ShardRow, SpellOption, Unavailable,
 };
 pub use plan::{DuelView, GapCell, GapRow, IndexLine, PlanView, Rubric};
+pub use queue::{FoundState, QueueState, ReadyCheck};
 pub use status::{ClientStatus, Refusal};

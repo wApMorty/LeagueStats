@@ -1,0 +1,29 @@
+{
+ "input": {
+  "auto_accept": false,
+  "name": "sans_minuteur",
+  "op": "found",
+  "replies": {
+   "/lol-gameflow/v1/gameflow-phase": "ReadyCheck",
+   "/lol-matchmaking/v1/ready-check": {
+    "state": "Invalid"
+   }
+  }
+ },
+ "output": {
+  "auto_accept": false,
+  "enter_wait": 1.5,
+  "hold_max": 30.0,
+  "phase": "ReadyCheck",
+  "ready_check": {
+   "response": null,
+   "state": "Invalid"
+  },
+  "remaining": 10.0,
+  "total": 10.0
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "input": {
+  "auto_accept": true,
+  "name": "partie_trouvee",
+  "op": "found",
+  "replies": {
+   "/lol-gameflow/v1/gameflow-phase": "ReadyCheck",
+   "/lol-matchmaking/v1/ready-check": {
+    "playerResponse": "None",
+    "state": "InProgress",
+    "timer": 3.5
+   }
+  }
+ },
+ "output": {
+  "auto_accept": true,
+  "enter_wait": 1.5,
+  "hold_max": 30.0,
+  "phase": "ReadyCheck",
+  "ready_check": {
+   "response": "None",
+   "state": "InProgress"
+  },
+  "remaining": 6.5,
+  "total": 10.0
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

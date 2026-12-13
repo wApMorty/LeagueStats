@@ -48,7 +48,8 @@ struct Scene {
     route: &'static str,
 }
 
-/// Les écrans, dans l'ordre de l'index ; `route` est celle du scénario de `scripts/demo/`.
+/// Les écrans, dans l'ordre de l'index ; `route` est celle du scénario de `scripts/demo/`, sauf `file` :
+/// la file se montre dans la barre de titre de l'accueil (`ROUTES` de `demo_views.py`).
 const SCENES: [Scene; 10] = [
     Scene {
         screen: "home",
@@ -58,7 +59,7 @@ const SCENES: [Scene; 10] = [
     Scene {
         screen: "queue",
         name: "file",
-        route: "/lobby",
+        route: "/",
     },
     Scene {
         screen: "found",

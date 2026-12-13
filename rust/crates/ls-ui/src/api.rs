@@ -2,8 +2,8 @@
 
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
-    AxesView, ClientStatus, GrimoireView, HomeView, LoadoutPages, LoadoutPlan, PlanView, Refusal,
-    RunePage, RunesPayload, SendOutcome, StageView,
+    AxesView, ClientStatus, FoundState, GrimoireView, HomeView, IngameView, LoadoutPages,
+    LoadoutPlan, PlanView, QueueState, Refusal, RunePage, RunesPayload, SendOutcome, StageView,
 };
 use serde_json::json;
 
@@ -22,6 +22,72 @@ pub async fn client_status() -> Result<ClientStatus, Refusal> {
 /// n'appeler que depuis la racine.
 pub fn on_phase(on: impl Fn(ClientStatus) + 'static) {
     Current::listen("phase", on);
+}
+
+/// Appelle `on` avec l'adresse de chaque ressource du client `LoL` qui change, **une seule fois pour
+/// toute la page** : à n'appeler que depuis la racine.
+pub fn on_lcu(on: impl Fn(String) + 'static) {
+    Current::listen("lcu", on);
+}
+
+/// Appelle `on` à chaque nouvelle vue de l'écran « En partie » (partie, analyse de la draft ou forme des
+/// joueurs qui change), **une seule fois pour toute la page** : à n'appeler que depuis la racine.
+pub fn on_ingame(on: impl Fn(IngameView) + 'static) {
+    Current::listen("ingame", on);
+}
+
+/// La file d'attente de la barre de titre : lancer, ou la recherche en cours.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn queue_state() -> Result<QueueState, Refusal> {
+    Current::invoke("queue", &()).await
+}
+
+/// Lance la recherche de partie du lobby.
+///
+/// # Errors
+///
+/// [`Refusal`] hors lobby, hors chef du groupe, ou si la recherche est déjà lancée.
+pub async fn queue_start() -> Result<(), Refusal> {
+    Current::invoke("queue_start", &()).await
+}
+
+/// Annule la recherche de partie en cours.
+///
+/// # Errors
+///
+/// [`Refusal`] hors recherche : jamais pendant une partie trouvée.
+pub async fn queue_cancel() -> Result<(), Refusal> {
+    Current::invoke("queue_cancel", &()).await
+}
+
+/// La phase du client et, pendant la partie trouvée, ce qu'il reste pour répondre.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn found_state() -> Result<FoundState, Refusal> {
+    Current::invoke("found", &()).await
+}
+
+/// Accepte (`accept`) ou refuse (`decline`) la partie trouvée.
+///
+/// # Errors
+///
+/// [`Refusal`] hors de la partie trouvée, ou si le client refuse la réponse.
+pub async fn found_answer(name: &str) -> Result<(), Refusal> {
+    Current::invoke("found_answer", &json!({ "name": name })).await
+}
+
+/// L'écran « En partie » : la partie, l'analyse de la draft, le plan de jeu.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn ingame_view() -> Result<IngameView, Refusal> {
+    Current::invoke("ingame", &()).await
 }
 
 /// Le réglage Motion (`systeme`, `complet` ou `reduit`).

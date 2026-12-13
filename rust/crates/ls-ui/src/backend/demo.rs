@@ -88,7 +88,7 @@ pub use source::DemoBackend;
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use ls_domain::view::{AxesView, ClientStatus, HomeView};
+    use ls_domain::view::{AxesView, ClientStatus, FoundState, HomeView, IngameView, QueueState};
 
     use super::*;
 
@@ -127,7 +127,6 @@ mod tests {
 
     #[test]
     fn chaque_scene_se_lit_dans_les_types_de_ls_domain() {
-        // Les vues pas encore écrites (draft, file, partie trouvée, en partie) viennent avec 362 à 364.
         for (scene, _) in SCENES {
             let status: ClientStatus = read(scene, "events", "phase").unwrap();
             assert_eq!(
@@ -144,6 +143,32 @@ mod tests {
         assert!(home.axes.is_some() && !home.last.games.is_empty());
         for command in ["goal_set", "goal_drop"] {
             read::<AxesView>("accueil", "commands", command).unwrap();
+        }
+    }
+
+    #[test]
+    fn la_file_et_la_partie_trouvee_se_lisent_dans_les_types_de_ls_domain() {
+        let queue: QueueState = read("file", "commands", "queue").unwrap();
+        assert!(queue.searching && queue.in_lobby && queue.elapsed > 0.0);
+        let found: FoundState = read("trouvee", "commands", "found").unwrap();
+        assert_eq!(found.phase.as_deref(), Some("ReadyCheck"));
+        assert!(found.ready_check.is_some() && found.remaining > 0.0);
+        // Lancer, annuler et répondre sont refusés en démo : absents de la scène.
+        for (scene, command) in [
+            ("file", "queue_start"),
+            ("file", "queue_cancel"),
+            ("trouvee", "found_answer"),
+        ] {
+            let refused = read::<()>(scene, "commands", command).unwrap_err();
+            assert!(refused.message.contains(command), "{command}");
+        }
+    }
+
+    #[test]
+    fn les_scenes_de_partie_se_lisent_dans_les_types_de_ls_domain() {
+        for scene in ["chargement", "en-partie", "fin"] {
+            let view: IngameView = read(scene, "commands", "ingame").unwrap();
+            assert!(matches!(view, IngameView::Live(_)), "{scene}");
         }
     }
 

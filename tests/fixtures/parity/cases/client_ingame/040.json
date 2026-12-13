@@ -1,0 +1,737 @@
+{
+ "input": {
+  "analysis": {
+   "draft_diff": 3.449,
+   "draft_probability": 0.5,
+   "evaluation": "Légèrement favorable",
+   "lines": [
+    {
+     "ally": {
+      "matchup": 1.8,
+      "name": "Wukong",
+      "synergy": 0.6,
+      "total": 2.4
+     },
+     "duel": 3.4,
+     "enemy": {
+      "matchup": -0.0,
+      "name": "Darius",
+      "synergy": 1.25,
+      "total": 1.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": 0.8,
+      "name": "Ahri",
+      "synergy": 0.6,
+      "total": 1.4
+     },
+     "duel": -0.4,
+     "enemy": {
+      "matchup": -0.5,
+      "name": "Garen",
+      "synergy": 1.25,
+      "total": 0.75
+     }
+    },
+    {
+     "ally": {
+      "matchup": -0.19999999999999996,
+      "name": "Lee Sin",
+      "synergy": 0.6,
+      "total": 0.4
+     },
+     "duel": 1.5,
+     "enemy": {
+      "matchup": -1.0,
+      "name": "Maître Yi",
+      "synergy": 1.25,
+      "total": 0.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": -1.2,
+      "name": "Ashe",
+      "synergy": 0.6,
+      "total": -0.6
+     },
+     "duel": -2.2,
+     "enemy": {
+      "matchup": -1.5,
+      "name": "Caitlyn",
+      "synergy": 1.25,
+      "total": -0.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": -2.2,
+      "name": "Thresh",
+      "synergy": 0.6,
+      "total": -1.6
+     },
+     "duel": null,
+     "enemy": {
+      "matchup": -2.0,
+      "name": "Leona",
+      "synergy": 1.25,
+      "total": -0.75
+     }
+    }
+   ],
+   "loadout": {
+    "boots": [
+     3006,
+     3047
+    ],
+    "item_blocks": [
+     {
+      "items": [
+       1055,
+       2003
+      ],
+      "title": "Départ (40%)"
+     },
+     {
+      "items": [
+       3071,
+       3047,
+       6630
+      ],
+      "title": "Core (45%)"
+     },
+     {
+      "items": [
+       3006,
+       3047
+      ],
+      "title": "Bottes"
+     },
+     {
+      "items": [],
+      "title": "Situationnels"
+     }
+    ],
+    "item_names": {
+     "1055": "Lame de Doran",
+     "2003": "Potion de soin",
+     "3047": "Bottes"
+    },
+    "label": "Wukong top",
+    "skills": {
+     "levels": [
+      "Q",
+      "E",
+      "W",
+      "Q",
+      "Q",
+      "R"
+     ],
+     "max_order": [
+      "Q",
+      "E",
+      "W"
+     ],
+     "playrate": 0.555
+    },
+    "substitutions": [
+     {
+      "category": "Bottes",
+      "duel_games": 80,
+      "duel_share": 0.4,
+      "general_listed": false,
+      "general_share": 0.09,
+      "new": "Bottes de berserker",
+      "old": "Sandales de Mercure",
+      "reason": "40 % contre 9 % en général (80 parties)"
+     },
+     {
+      "category": "Core",
+      "duel_games": 12,
+      "duel_share": 0.5,
+      "general_listed": true,
+      "general_share": 0.2,
+      "new": "Fendeur d'âme",
+      "old": null,
+      "reason": "Seul choix mesuré"
+     }
+    ]
+   },
+   "plan": null,
+   "reality": null,
+   "win_probability": 0.5712
+  },
+  "champions": [
+   [
+    62,
+    "MonkeyKing",
+    "Wukong"
+   ],
+   [
+    103,
+    "Ahri",
+    "Ahri"
+   ],
+   [
+    64,
+    "LeeSin",
+    "Lee Sin"
+   ],
+   [
+    22,
+    "Ashe",
+    "Ashe"
+   ],
+   [
+    412,
+    "Thresh",
+    "Thresh"
+   ],
+   [
+    122,
+    "Darius",
+    "Darius"
+   ],
+   [
+    86,
+    "Garen",
+    "Garen"
+   ],
+   [
+    11,
+    "MasterYi",
+    "Maître Yi"
+   ],
+   [
+    51,
+    "Caitlyn",
+    "Caitlyn"
+   ],
+   [
+    89,
+    "Leona",
+    "Leona"
+   ]
+  ],
+  "ingame": {
+   "delta": 0.035,
+   "game_time": 754.0,
+   "me": {
+    "abilities": {
+     "E": 3,
+     "Q": 5,
+     "R": 0,
+     "W": 1
+    },
+    "champion": "Wukong",
+    "gold": 1500.9,
+    "items": [
+     {
+      "count": null,
+      "id": 3047,
+      "name": "3047",
+      "price": 0,
+      "slot": 0
+     }
+    ],
+    "level": 9,
+    "position": "TOP",
+    "team": "ORDER"
+   },
+   "objectives": [],
+   "p": 0.62,
+   "roster": [],
+   "series": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     10.0,
+     0.51
+    ],
+    [
+     20.0,
+     0.52
+    ],
+    [
+     30.0,
+     0.53
+    ],
+    [
+     40.0,
+     0.54
+    ],
+    [
+     50.0,
+     0.55
+    ],
+    [
+     60.0,
+     0.56
+    ],
+    [
+     70.0,
+     0.5700000000000001
+    ],
+    [
+     80.0,
+     0.58
+    ],
+    [
+     90.0,
+     0.59
+    ],
+    [
+     100.0,
+     0.6
+    ],
+    [
+     110.0,
+     0.61
+    ],
+    [
+     120.0,
+     0.62
+    ],
+    [
+     130.0,
+     0.63
+    ],
+    [
+     140.0,
+     0.64
+    ],
+    [
+     150.0,
+     0.65
+    ],
+    [
+     160.0,
+     0.66
+    ],
+    [
+     170.0,
+     0.67
+    ],
+    [
+     180.0,
+     0.6799999999999999
+    ],
+    [
+     190.0,
+     0.69
+    ],
+    [
+     200.0,
+     0.7
+    ],
+    [
+     210.0,
+     0.71
+    ],
+    [
+     220.0,
+     0.72
+    ],
+    [
+     230.0,
+     0.73
+    ],
+    [
+     240.0,
+     0.74
+    ],
+    [
+     250.0,
+     0.75
+    ],
+    [
+     260.0,
+     0.76
+    ],
+    [
+     270.0,
+     0.77
+    ],
+    [
+     280.0,
+     0.78
+    ],
+    [
+     290.0,
+     0.79
+    ],
+    [
+     300.0,
+     0.8
+    ],
+    [
+     310.0,
+     0.81
+    ],
+    [
+     320.0,
+     0.8200000000000001
+    ],
+    [
+     330.0,
+     0.8300000000000001
+    ],
+    [
+     340.0,
+     0.8400000000000001
+    ],
+    [
+     350.0,
+     0.8500000000000001
+    ],
+    [
+     360.0,
+     0.86
+    ],
+    [
+     370.0,
+     0.87
+    ],
+    [
+     380.0,
+     0.88
+    ],
+    [
+     390.0,
+     0.89
+    ]
+   ],
+   "state": "live"
+  },
+  "items": {
+   "1001": {
+    "base": 300,
+    "name": "Bottes",
+    "parts": [],
+    "total": 300
+   },
+   "1037": {
+    "base": 875,
+    "name": "Pioche",
+    "parts": [],
+    "total": 875
+   },
+   "3006": {
+    "base": 600,
+    "name": "Bottes de berserker",
+    "parts": [
+     1001
+    ],
+    "total": 1100
+   },
+   "3044": {
+    "base": 1100,
+    "name": "Fouet",
+    "parts": [],
+    "total": 1100
+   },
+   "3047": {
+    "base": 1100,
+    "name": "Sandales de Mercure",
+    "parts": [],
+    "total": 1100
+   },
+   "3071": {
+    "base": 850,
+    "name": "Fendoir noir",
+    "parts": [
+     3133,
+     1037
+    ],
+    "total": 3000
+   },
+   "3133": {
+    "base": 1100,
+    "name": "Marteau de Caulfield",
+    "parts": [],
+    "total": 1100
+   },
+   "6630": {
+    "base": 700,
+    "name": "Fendeur d'âme",
+    "parts": [
+     3133,
+     3044
+    ],
+    "total": 3300
+   }
+  },
+  "name": "build_bottes_prises",
+  "op": "ingame",
+  "players": null
+ },
+ "output": {
+  "analysis": {
+   "diff": "+3.4",
+   "evaluation": "Légèrement favorable",
+   "probability": 57.1,
+   "reality": null,
+   "rows": [
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups +1.8 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/MonkeyKing.png",
+      "matchup": "+1.8",
+      "name": "Wukong",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+2.4"
+     },
+     "duel": {
+      "chevrons": 3,
+      "side": "ally",
+      "text": "+3.4"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -0.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Darius.png",
+      "matchup": "-0.0",
+      "name": "Darius",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+1.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups +0.8 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Ahri.png",
+      "matchup": "+0.8",
+      "name": "Ahri",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+1.4"
+     },
+     "duel": {
+      "chevrons": 0,
+      "side": "even",
+      "text": "-0.4"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -0.5 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Garen.png",
+      "matchup": "-0.5",
+      "name": "Garen",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+0.8"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -0.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/LeeSin.png",
+      "matchup": "-0.2",
+      "name": "Lee Sin",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+0.4"
+     },
+     "duel": {
+      "chevrons": 1,
+      "side": "ally",
+      "text": "+1.5"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -1.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/MasterYi.png",
+      "matchup": "-1.0",
+      "name": "Maître Yi",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+0.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -1.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Ashe.png",
+      "matchup": "-1.2",
+      "name": "Ashe",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "-0.6"
+     },
+     "duel": {
+      "chevrons": 2,
+      "side": "enemy",
+      "text": "-2.2"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -1.5 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Caitlyn.png",
+      "matchup": "-1.5",
+      "name": "Caitlyn",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "-0.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -2.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Thresh.png",
+      "matchup": "-2.2",
+      "name": "Thresh",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "-1.6"
+     },
+     "duel": {
+      "chevrons": 0,
+      "side": "none",
+      "text": "?"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -2.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Leona.png",
+      "matchup": "-2.0",
+      "name": "Leona",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "-0.8"
+     }
+    }
+   ]
+  },
+  "build": {
+   "available": true,
+   "blocks": [
+    {
+     "items": [
+      {
+       "id": 1055,
+       "img": "/assets/item/1055.png",
+       "name": "Lame de Doran",
+       "owned": false
+      },
+      {
+       "id": 2003,
+       "img": "/assets/item/2003.png",
+       "name": "Potion de soin",
+       "owned": false
+      }
+     ],
+     "title": "Départ (40%)"
+    },
+    {
+     "items": [
+      {
+       "id": 3071,
+       "img": "/assets/item/3071.png",
+       "name": "Fendoir noir",
+       "owned": false
+      },
+      {
+       "id": 3047,
+       "img": "/assets/item/3047.png",
+       "name": "Sandales de Mercure",
+       "owned": true
+      },
+      {
+       "id": 6630,
+       "img": "/assets/item/6630.png",
+       "name": "Fendeur d'âme",
+       "owned": false
+      }
+     ],
+     "title": "Core (45%)"
+    },
+    {
+     "items": [
+      {
+       "id": 3006,
+       "img": "/assets/item/3006.png",
+       "name": "Bottes de berserker",
+       "owned": false
+      },
+      {
+       "id": 3047,
+       "img": "/assets/item/3047.png",
+       "name": "Sandales de Mercure",
+       "owned": true
+      }
+     ],
+     "title": "Bottes"
+    }
+   ],
+   "complete": false,
+   "label": "Wukong top",
+   "next": {
+    "cost": 2825,
+    "gold": 1500,
+    "id": 3071,
+    "img": "/assets/item/3071.png",
+    "missing": 1325,
+    "name": "Fendoir noir",
+    "owned": false
+   },
+   "skills": {
+    "current": "Q 5 W 1 E 3",
+    "levels": "Q E W Q Q R",
+    "max_order": "Q > E > W",
+    "playrate": 56
+   },
+   "substitutions": [
+    {
+     "category": "Bottes",
+     "new": "Bottes de berserker",
+     "old": "Sandales de Mercure",
+     "reason": "40 % contre 9 % en général (80 parties)"
+    },
+    {
+     "category": "Core",
+     "new": "Fendeur d'âme",
+     "old": null,
+     "reason": "Seul choix mesuré"
+    }
+   ],
+   "tracking": true
+  },
+  "clock": "12:34",
+  "curve": {
+   "chart": "<svg class=\"chart\" viewBox=\"0 0 736 220\" role=\"img\" aria-labelledby=\"enpartie-t enpartie-d\"><title id=\"enpartie-t\">Chance de victoire en direct</title><desc id=\"enpartie-d\">Probabilité de victoire de ton équipe depuis 0 min, 89 % maintenant</desc><defs><linearGradient id=\"enpartie-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"70.0\" x2=\"702.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"0.333333\" style=\"stop-color:var(--violet)\"/><stop offset=\"0.666667\" style=\"stop-color:var(--mint)\"/><stop offset=\"1\" style=\"stop-color:oklch(0.9 0.14 95)\"/></linearGradient><linearGradient id=\"enpartie-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"50.0\" y2=\"160.0\"><stop offset=\"0\" style=\"stop-color:var(--mint);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--blue);stop-opacity:0\"/></linearGradient></defs><rect x=\"70\" y=\"50.0\" width=\"632\" height=\"55.0\" style=\"fill:oklch(0.82 0.15 165 / 0.05)\"/><rect x=\"70\" y=\"105.0\" width=\"632\" height=\"55.0\" style=\"fill:oklch(0.72 0.21 345 / 0.06)\"/><line x1=\"70\" x2=\"702\" y1=\"160.0\" y2=\"160.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.12)\"/><text class=\"ch-tick\" x=\"58\" y=\"164.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">0 %</text><line x1=\"70\" x2=\"702\" y1=\"105.0\" y2=\"105.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.45);stroke-dasharray:4 5\"/><text class=\"ch-tick\" x=\"58\" y=\"109.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">50 %</text><line x1=\"70\" x2=\"702\" y1=\"50.0\" y2=\"50.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.12)\"/><text class=\"ch-tick\" x=\"58\" y=\"54.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">100 %</text><text class=\"ch-tick\" x=\"70.0\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">0 min</text><text class=\"ch-tick\" x=\"556.2\" y=\"190\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 min</text><path data-fade=\"1\" data-delay=\"900\" d=\"M70.0,105.0 L86.2,103.9 L102.4,102.8 L118.6,101.7 L134.8,100.6 L151.0,99.5 L167.2,98.4 L183.4,97.3 L199.6,96.2 L215.8,95.1 L232.1,94.0 L248.3,92.9 L264.5,91.8 L280.7,90.7 L296.9,89.6 L313.1,88.5 L329.3,87.4 L345.5,86.3 L361.7,85.2 L377.9,84.1 L394.1,83.0 L410.3,81.9 L426.5,80.8 L442.7,79.7 L458.9,78.6 L475.1,77.5 L491.3,76.4 L507.5,75.3 L523.7,74.2 L539.9,73.1 L556.2,72.0 L572.4,70.9 L588.6,69.8 L604.8,68.7 L621.0,67.6 L637.2,66.5 L653.4,65.4 L669.6,64.3 L685.8,63.2 L702.0,62.1 L702.0,160.0 L70.0,160.0 Z\" style=\"fill:url(#enpartie-a0)\"/><path class=\"ch-line\" data-trace=\"1200\" data-delay=\"200\" d=\"M70.0,105.0 L86.2,103.9 L102.4,102.8 L118.6,101.7 L134.8,100.6 L151.0,99.5 L167.2,98.4 L183.4,97.3 L199.6,96.2 L215.8,95.1 L232.1,94.0 L248.3,92.9 L264.5,91.8 L280.7,90.7 L296.9,89.6 L313.1,88.5 L329.3,87.4 L345.5,86.3 L361.7,85.2 L377.9,84.1 L394.1,83.0 L410.3,81.9 L426.5,80.8 L442.7,79.7 L458.9,78.6 L475.1,77.5 L491.3,76.4 L507.5,75.3 L523.7,74.2 L539.9,73.1 L556.2,72.0 L572.4,70.9 L588.6,69.8 L604.8,68.7 L621.0,67.6 L637.2,66.5 L653.4,65.4 L669.6,64.3 L685.8,63.2 L702.0,62.1\" style=\"stroke:url(#enpartie-g0);stroke-width:3\"/><circle class=\"ch-end\" data-pop=\"1\" data-delay=\"1400\" cx=\"702.0\" cy=\"62.1\" r=\"9\"/><g data-fade=\"1\" data-delay=\"1500\"><rect class=\"ch-label-box\" x=\"665.6\" y=\"12.1\" width=\"56.4\" height=\"30\" rx=\"4\"/><text class=\"ch-label\" x=\"678.6\" y=\"32.1\">89 %</text></g></svg>",
+   "note": null
+  },
+  "delta": 4,
+  "model_missing": false,
+  "p": 62,
+  "plan": null,
+  "points": 40,
+  "state": "live",
+  "train_command": "python -m src.winprob.retrain --force"
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

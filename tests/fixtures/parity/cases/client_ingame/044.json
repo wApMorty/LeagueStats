@@ -1,0 +1,681 @@
+{
+ "input": {
+  "analysis": {
+   "draft_diff": 3.449,
+   "draft_probability": 0.5,
+   "evaluation": "Légèrement favorable",
+   "lines": [
+    {
+     "ally": {
+      "matchup": 1.8,
+      "name": "Wukong",
+      "synergy": 0.6,
+      "total": 2.4
+     },
+     "duel": 3.4,
+     "enemy": {
+      "matchup": -0.0,
+      "name": "Darius",
+      "synergy": 1.25,
+      "total": 1.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": 0.8,
+      "name": "Ahri",
+      "synergy": 0.6,
+      "total": 1.4
+     },
+     "duel": -0.4,
+     "enemy": {
+      "matchup": -0.5,
+      "name": "Garen",
+      "synergy": 1.25,
+      "total": 0.75
+     }
+    },
+    {
+     "ally": {
+      "matchup": -0.19999999999999996,
+      "name": "Lee Sin",
+      "synergy": 0.6,
+      "total": 0.4
+     },
+     "duel": 1.5,
+     "enemy": {
+      "matchup": -1.0,
+      "name": "Maître Yi",
+      "synergy": 1.25,
+      "total": 0.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": -1.2,
+      "name": "Ashe",
+      "synergy": 0.6,
+      "total": -0.6
+     },
+     "duel": -2.2,
+     "enemy": {
+      "matchup": -1.5,
+      "name": "Caitlyn",
+      "synergy": 1.25,
+      "total": -0.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": -2.2,
+      "name": "Thresh",
+      "synergy": 0.6,
+      "total": -1.6
+     },
+     "duel": null,
+     "enemy": {
+      "matchup": -2.0,
+      "name": "Leona",
+      "synergy": 1.25,
+      "total": -0.75
+     }
+    }
+   ],
+   "loadout": null,
+   "plan": {
+    "champion": 5,
+    "duel": {
+     "by_duration": [
+      [
+       "< 15",
+       0,
+       0
+      ],
+      [
+       "15-20",
+       5,
+       7
+      ],
+      [
+       "20-25",
+       10,
+       17
+      ],
+      [
+       "25-30",
+       13,
+       28
+      ],
+      [
+       "30-35",
+       12,
+       24
+      ],
+      [
+       "35+",
+       11,
+       17
+      ]
+     ],
+     "fight_win_rate": 0.528957528957529,
+     "games": 93,
+     "gaps": [
+      [
+       5,
+       "gold",
+       115.86021505376344,
+       70.92685378240029,
+       93
+      ],
+      [
+       5,
+       "cs",
+       5.78494623655914,
+       1.6554082243032724,
+       93
+      ],
+      [
+       5,
+       "xp",
+       65.78494623655914,
+       62.0115842438798,
+       93
+      ],
+      [
+       10,
+       "gold",
+       279.0860215053763,
+       152.64471859263068,
+       93
+      ],
+      [
+       10,
+       "cs",
+       11.806451612903226,
+       3.4729150238685573,
+       93
+      ],
+      [
+       10,
+       "xp",
+       219.50537634408602,
+       147.53205899112987,
+       93
+      ],
+      [
+       15,
+       "gold",
+       553.5591397849462,
+       293.39973532925376,
+       93
+      ],
+      [
+       15,
+       "cs",
+       18.827956989247312,
+       5.2943511332552555,
+       93
+      ],
+      [
+       15,
+       "xp",
+       668.8387096774194,
+       306.6396227035802,
+       93
+      ]
+     ],
+     "gold_diff_15": 554.0,
+     "opponent": "Darius",
+     "solo_deaths": 39,
+     "solo_kills": 39,
+     "win_rate": 0.5483870967741935
+    },
+    "indices": [
+     {
+      "label": "CS à 5 min",
+      "metric": "cs_5",
+      "n_me": 12345,
+      "n_them": 987,
+      "value": 4.2
+     },
+     {
+      "label": "Kills en lane avant 6 min",
+      "metric": "kills_6",
+      "n_me": 50,
+      "n_them": 1000000,
+      "value": -0.037
+     },
+     {
+      "label": "XP à 3 min",
+      "metric": "xp_3",
+      "n_me": 3,
+      "n_them": 4,
+      "value": 0.0
+     }
+    ],
+    "names": {
+     "5": "Cho'Gath",
+     "6": "Urgot",
+     "7": "Darius",
+     "8": "Fiora",
+     "9": "Garen"
+    },
+    "opponent": 7,
+    "plan": {
+     "champion": 5,
+     "identity": "Combattant",
+     "inherited": [
+      "identity",
+      "power_spikes",
+      "prio_note"
+     ],
+     "mid_game": "Matchup mid_game",
+     "opponent": 7,
+     "power_spikes": "6 et 11",
+     "prio_1": "lui",
+     "prio_2": "moi",
+     "prio_3": "egal",
+     "prio_note": "Prio de base",
+     "role": "top",
+     "source": "Matchup source",
+     "threats": "Matchup threats",
+     "wave_note": null,
+     "wave_plan": "crash_3"
+    },
+    "role": "top"
+   },
+   "reality": null,
+   "win_probability": 0.5712
+  },
+  "champions": [
+   [
+    62,
+    "MonkeyKing",
+    "Wukong"
+   ],
+   [
+    103,
+    "Ahri",
+    "Ahri"
+   ],
+   [
+    64,
+    "LeeSin",
+    "Lee Sin"
+   ],
+   [
+    22,
+    "Ashe",
+    "Ashe"
+   ],
+   [
+    412,
+    "Thresh",
+    "Thresh"
+   ],
+   [
+    122,
+    "Darius",
+    "Darius"
+   ],
+   [
+    86,
+    "Garen",
+    "Garen"
+   ],
+   [
+    11,
+    "MasterYi",
+    "Maître Yi"
+   ],
+   [
+    51,
+    "Caitlyn",
+    "Caitlyn"
+   ],
+   [
+    89,
+    "Leona",
+    "Leona"
+   ]
+  ],
+  "ingame": null,
+  "items": {
+   "1001": {
+    "base": 300,
+    "name": "Bottes",
+    "parts": [],
+    "total": 300
+   },
+   "1037": {
+    "base": 875,
+    "name": "Pioche",
+    "parts": [],
+    "total": 875
+   },
+   "3006": {
+    "base": 600,
+    "name": "Bottes de berserker",
+    "parts": [
+     1001
+    ],
+    "total": 1100
+   },
+   "3044": {
+    "base": 1100,
+    "name": "Fouet",
+    "parts": [],
+    "total": 1100
+   },
+   "3047": {
+    "base": 1100,
+    "name": "Sandales de Mercure",
+    "parts": [],
+    "total": 1100
+   },
+   "3071": {
+    "base": 850,
+    "name": "Fendoir noir",
+    "parts": [
+     3133,
+     1037
+    ],
+    "total": 3000
+   },
+   "3133": {
+    "base": 1100,
+    "name": "Marteau de Caulfield",
+    "parts": [],
+    "total": 1100
+   },
+   "6630": {
+    "base": 700,
+    "name": "Fendeur d'âme",
+    "parts": [
+     3133,
+     3044
+    ],
+    "total": 3300
+   }
+  },
+  "name": "fiche_et_duel",
+  "op": "ingame",
+  "players": null
+ },
+ "output": {
+  "analysis": {
+   "diff": "+3.4",
+   "evaluation": "Légèrement favorable",
+   "probability": 57.1,
+   "reality": null,
+   "rows": [
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups +1.8 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/MonkeyKing.png",
+      "matchup": "+1.8",
+      "name": "Wukong",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+2.4"
+     },
+     "duel": {
+      "chevrons": 3,
+      "side": "ally",
+      "text": "+3.4"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -0.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Darius.png",
+      "matchup": "-0.0",
+      "name": "Darius",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+1.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups +0.8 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Ahri.png",
+      "matchup": "+0.8",
+      "name": "Ahri",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+1.4"
+     },
+     "duel": {
+      "chevrons": 0,
+      "side": "even",
+      "text": "-0.4"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -0.5 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Garen.png",
+      "matchup": "-0.5",
+      "name": "Garen",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+0.8"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -0.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/LeeSin.png",
+      "matchup": "-0.2",
+      "name": "Lee Sin",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+0.4"
+     },
+     "duel": {
+      "chevrons": 1,
+      "side": "ally",
+      "text": "+1.5"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -1.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/MasterYi.png",
+      "matchup": "-1.0",
+      "name": "Maître Yi",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+0.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -1.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Ashe.png",
+      "matchup": "-1.2",
+      "name": "Ashe",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "-0.6"
+     },
+     "duel": {
+      "chevrons": 2,
+      "side": "enemy",
+      "text": "-2.2"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -1.5 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Caitlyn.png",
+      "matchup": "-1.5",
+      "name": "Caitlyn",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "-0.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -2.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Thresh.png",
+      "matchup": "-2.2",
+      "name": "Thresh",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "-1.6"
+     },
+     "duel": {
+      "chevrons": 0,
+      "side": "none",
+      "text": "?"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -2.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Leona.png",
+      "matchup": "-2.0",
+      "name": "Leona",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "-0.8"
+     }
+    }
+   ]
+  },
+  "plan": {
+   "champion": "Cho'Gath",
+   "duel": {
+    "durations": [
+     "15-20 min : 71 % (5/7)",
+     "20-25 min : 59 % (10/17)",
+     "25-30 min : 46 % (13/28)",
+     "30-35 min : 50 % (12/24)",
+     "35+ min : 65 % (11/17)"
+    ],
+    "gaps": [
+     {
+      "cells": [
+       {
+        "minute": 5,
+        "text": "+116 ± 71"
+       },
+       {
+        "minute": 10,
+        "text": "+279 ± 153"
+       },
+       {
+        "minute": 15,
+        "text": "+554 ± 293"
+       }
+      ],
+      "label": "Or"
+     },
+     {
+      "cells": [
+       {
+        "minute": 5,
+        "text": "+5,8 ± 1,7"
+       },
+       {
+        "minute": 10,
+        "text": "+11,8 ± 3,5"
+       },
+       {
+        "minute": 15,
+        "text": "+18,8 ± 5,3"
+       }
+      ],
+      "label": "CS"
+     },
+     {
+      "cells": [
+       {
+        "minute": 5,
+        "text": "+66 ± 62"
+       },
+       {
+        "minute": 10,
+        "text": "+220 ± 148"
+       },
+       {
+        "minute": 15,
+        "text": "+669 ± 307"
+       }
+      ],
+      "label": "XP"
+     }
+    ],
+    "solo": "Solo kills avant 6 min : 39 pour, 39 contre",
+    "summary": "55 % de victoires · +554 or à 15 min · 53 % des combats en solo gagnés",
+    "title": "One-tricks Cho'Gath contre Darius, 93 parties"
+   },
+   "indices": [
+    {
+     "label": "CS à 5 min",
+     "sample": "Cho'Gath 12 345 parties, Darius 987",
+     "value": "+4,2 pour toi"
+    },
+    {
+     "label": "Kills en lane avant 6 min",
+     "sample": "Cho'Gath 50 parties, Darius 1 000 000",
+     "value": "−0,04 pour lui"
+    },
+    {
+     "label": "XP à 3 min",
+     "sample": "Cho'Gath 3 parties, Darius 4",
+     "value": "+0,0 égal"
+    }
+   ],
+   "opponent": "Darius",
+   "role": "top",
+   "rubrics": [
+    {
+     "inherited": true,
+     "key": "identity",
+     "label": "Identité et repères",
+     "text": "Combattant"
+    },
+    {
+     "inherited": true,
+     "key": "power_spikes",
+     "label": "Pics de puissance",
+     "text": "6 et 11"
+    },
+    {
+     "inherited": false,
+     "key": "prio_1",
+     "label": "Prio niveau 1",
+     "text": "Lui"
+    },
+    {
+     "inherited": false,
+     "key": "prio_2",
+     "label": "Prio niveau 2",
+     "text": "Moi"
+    },
+    {
+     "inherited": false,
+     "key": "prio_3",
+     "label": "Prio niveau 3",
+     "text": "Égal"
+    },
+    {
+     "inherited": true,
+     "key": "prio_note",
+     "label": "Note de prio",
+     "text": "Prio de base"
+    },
+    {
+     "inherited": false,
+     "key": "wave_plan",
+     "label": "Plan de vagues",
+     "text": "Crash vague 3"
+    },
+    {
+     "inherited": false,
+     "key": "wave_note",
+     "label": "Note de vagues",
+     "text": null
+    },
+    {
+     "inherited": false,
+     "key": "threats",
+     "label": "Menaces et fenêtres",
+     "text": "Matchup threats"
+    },
+    {
+     "inherited": false,
+     "key": "mid_game",
+     "label": "Mid game",
+     "text": "Matchup mid_game"
+    },
+    {
+     "inherited": false,
+     "key": "source",
+     "label": "Source",
+     "text": "Matchup source"
+    }
+   ]
+  },
+  "state": "idle",
+  "train_command": "python -m src.winprob.retrain --force"
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

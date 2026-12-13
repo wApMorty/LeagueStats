@@ -1,8 +1,12 @@
-//! Les écrans, par route. Ceux de la phase 6b n'ont pas de route : leur entrée de navigation est grisée.
+//! Les écrans, par route, et les éléments de la coque qui vivent hors du routeur (file, partie trouvée).
+//! Ceux de la phase 6b n'ont pas de route : leur entrée de navigation est grisée.
 
 mod draft;
 mod error;
+mod found;
 mod home;
+mod ingame;
+mod queue;
 mod status;
 
 use leptos::html::ElementType;
@@ -14,11 +18,15 @@ use wasm_bindgen::JsCast;
 use web_sys::Element;
 
 pub(crate) use draft::DraftFeed;
+pub(crate) use found::{CenterPill, ChampSelect, Found};
+pub(crate) use ingame::IngameFeed;
+pub(crate) use queue::QueueChips;
 pub(crate) use status::{ClientChip, PhasePill, closed};
 
 use draft::Draft;
 use error::ErrorPage;
 use home::Home;
+use ingame::InGame;
 
 use crate::motion;
 
@@ -38,20 +46,10 @@ where
     });
 }
 
-/// Écran en attente de sa tâche : l'en-tête de la page, rien dessous.
-#[component]
-fn Pending(title: &'static str) -> impl IntoView {
-    view! {
-        <main class="page page-client">
-            <header class="page-head" data-rise="1">
-                <div class="page-titles">
-                    <div class="kicker">"LeagueStats"</div>
-                    <h1 data-spell="1">{title}</h1>
-                </div>
-            </header>
-        </main>
-    }
-}
+/// L'adresse de la ressource du client `LoL` qui vient de changer, tenue par la racine : la file de la
+/// barre de titre et la partie trouvée la lisent, elles ne s'abonnent pas elles-mêmes.
+#[derive(Clone, Copy)]
+pub(crate) struct LcuFeed(pub(crate) RwSignal<String>);
 
 /// L'écran de la route courante.
 #[component]
@@ -67,7 +65,7 @@ pub(crate) fn Screens() -> impl IntoView {
         }>
             <Route path=path!("/") view=Home />
             <Route path=path!("/draft") view=Draft />
-            <Route path=path!("/en-partie") view=|| view! { <Pending title="En partie" /> } />
+            <Route path=path!("/en-partie") view=InGame />
         </Routes>
     }
 }

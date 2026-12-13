@@ -35,13 +35,14 @@ sys.path.insert(0, str(ROOT))
 
 # pylint: disable=wrong-import-position
 from scripts import demo_client as demo  # noqa: E402
-from scripts.parity import client_home, client_loadout  # noqa: E402
+from scripts.parity import client_home, client_ingame, client_loadout  # noqa: E402
 from src import pool_manager, user_prefs  # noqa: E402
 from src.client import app as client_app  # noqa: E402
 from src.client import draft_loadout  # noqa: E402
 from src.client.assets import Assets  # noqa: E402
 from src.client.db import read_only  # noqa: E402
 from src.client.game_plans import _names, plan_view  # noqa: E402
+from src.draft import final_analysis, loadout_import  # noqa: E402
 from src.draft import loadout as onetricks  # noqa: E402
 from src.draft.duel_summary import read as read_duel  # noqa: E402
 from src.analysis.lane_indices import expected, load_indices  # noqa: E402
@@ -83,6 +84,10 @@ DEMO_DDRAGON_VERSION = (
     "16.24.1"  # `DEMO_DDRAGON_VERSION` de `ls-domain` : mêmes images des deux côtés
 )
 MOTION = "reduit"
+# La file de la barre de titre se montre sur l'accueil (le scénario de `scripts/demo/` ouvre `/lobby`,
+# écran de la phase 6b).
+ROUTES = {"file": "/"}
+HOME_SCENES = ("accueil", "file", "trouvee")
 # Commandes de la coquille sans réponse (`api.rs`) : `null`.
 SHELL_UNIT = (
     "set_motion",
@@ -202,11 +207,47 @@ def _status(phase: str) -> Dict[str, Any]:
     return {"kind": kind, "label": client_config.PHASE_LABELS[kind], "open": True}
 
 
+# Taux de victoire des dix derniers matchs de chaque joueur de la draft (alliés puis ennemis, dans l'ordre
+# des lignes) : ce que l'éclaireur du Python lit dans l'historique du faux LCU.
+SCOUT_RATES = ((0.4, 0.5, 0.3, 0.6, 0.3), (0.6, 0.7, 0.9, 0.0, 0.5))
+# La démo ouvre le client sur une partie déjà lancée depuis 1:30 (`INGAME_LATE_START_S`), comme la capture.
+LATE_START_S = 90.0
+CHECKED_POSTS = 10
+
+
+def _scouts(analysis: Dict[str, Any], source: Any, ready: bool) -> Dict[str, Any]:
+    """Les pastilles de forme : un joueur par champion de la draft ; `ready` faux pour les ennemis (lecture
+    en cours, comme au chargement de la partie)."""
+    champions = Champions(source)
+    ids = {c["name"]: c["key"] for c in source.champions()}
+    players: Dict[str, Any] = {}
+    for side, team in enumerate(("ally", "enemy")):
+        for row, line in zip(SCOUT_RATES[side], analysis["lines"]):
+            known = champions.by_name(line[team]["name"])
+            windows = {n: client_ingame.form(10, None, 0, row) for n in (5, 10, 20)}
+            players[f"{team}-{known['name']}"] = client_ingame.player(
+                ids[known["name"]],
+                windows if ready or side == 0 else None,
+                team=100 + 100 * side,
+                ready=ready or side == 0,
+            )
+    return players
+
+
 def _game_view(handle: Any, scene: str, assets: Any, analysis: Dict[str, Any]) -> Dict[str, Any]:
-    """L'écran « En partie » : la partie simulée rejouée trame par trame (30 s de jeu), sans fil."""
+    """L'écran « En partie » : la partie simulée rejouée trame par trame (30 s de jeu), sans fil.
+
+    Noms et objets sortent du cache Data Dragon de `data/client_assets` (hors ligne, comme le client) ; à
+    défaut, les noms de la démo et pas d'objets. Éclaireur et vérification des postes y sont écrits comme
+    le Live Coach les publie.
+    """
+    real = Assets(ROOT / client_config.ASSETS_DIR, fetch=lambda _url: None)
+    with mock.patch.object(client_config, "DDRAGON_VERSION", DEMO_DDRAGON_VERSION):
+        source = real if real.champions() else assets
+        items = real.items()
     scenario = handle.fake.scenario
     template = json.loads(demo.ALLGAMEDATA_PATH.read_text(encoding="utf-8"))
-    state = {"time": 0.0, "phase": "InProgress"}
+    state = {"time": 0.0 if scene == "chargement" else LATE_START_S, "phase": "InProgress"}
     bus = EventBus()
     game = LiveGame(
         bus,
@@ -222,8 +263,20 @@ def _game_view(handle: Any, scene: str, assets: Any, analysis: Dict[str, Any]) -
     if scene == "fin":
         state["phase"] = "EndOfGame"
         game.tick()
-    items: Dict[int, Any] = {}
-    return en_partie_view(bus.latest("ingame"), analysis, items, Champions(assets), None)
+    if (
+        scene != "chargement"
+    ):  # `RealityCheck._confirm` : aucun écart, le constat à côté de l'analyse
+        analysis = {
+            **analysis,
+            "reality": {
+                "state": "ok",
+                "checked": CHECKED_POSTS,
+                "mismatches": [],
+                "at": LATE_START_S,
+            },
+        }
+    scouts = _scouts(analysis, source, ready=scene != "chargement")
+    return en_partie_view(bus.latest("ingame"), analysis, items, Champions(source), scouts)
 
 
 def _with_plans(database: Path) -> Path:
@@ -250,8 +303,12 @@ def _offline_loadout() -> Iterator[None]:
     def get_page(_champion: str, _lane: Any, opponent: Any = None) -> Any:
         return pages.get(opponent)
 
+    # Le Live Coach importe `get_page` par son nom : sans ces deux remplacements, sa build et son plan
+    # viendraient du vrai site OneTricks, et les scènes changeraient d'une génération à l'autre.
     with (
         mock.patch.object(onetricks, "get_page", get_page),
+        mock.patch.object(loadout_import, "get_page", get_page),
+        mock.patch.object(final_analysis, "get_page", get_page),
         mock.patch.object(Assets, "rune_styles", lambda _self: tree),
     ):
         yield
@@ -303,17 +360,19 @@ def _scene_commands(
 ) -> Dict[str, Any]:
     """Les commandes propres à la scène, sur l'état de la démo."""
     bus = handle.bus
-    if scene == "accueil":
+    if scene in HOME_SCENES:  # la file et la partie trouvée se montrent sur l'accueil (route `/`)
         # Sans message d'écriture : l'accueil s'ouvre sans (comme `home_view` du Python), et le test de
         # `screens/home.rs` veut les trois vues d'axes égales.
         axes = {**home["axes"], "notice": None}
-        return {"home": {**home, "axes": axes}, "goal_set": axes, "goal_drop": axes}
-    if scene == "file":
-        return {"queue": lobby.file_state(proxy)}
-    if scene == "trouvee":
-        return {"found": found.state(proxy)}
+        commands = {"home": {**home, "axes": axes}, "goal_set": axes, "goal_drop": axes}
+        if scene == "file":
+            return {**commands, "queue": client_ingame.file_json(lobby.file_state(proxy))}
+        if scene == "trouvee":
+            return {**commands, "found": found.state(proxy)}
+        return commands
     if scene in GAME_SCENES:
-        return {"ingame": _game_view(handle, scene, assets, bus.latest("game"))}
+        view = _game_view(handle, scene, assets, bus.latest("game"))
+        return {"ingame": client_ingame.ingame_json(view)}
     snapshot = bus.latest("draft")
     me = next((p for p in snapshot["allies"] if p["is_local"]), None)
     skins = SkinBook(proxy).skins(me["champion_id"]) if me and me["champion_id"] else None
@@ -439,7 +498,9 @@ def serve(scene: str) -> None:
                         lambda: ((handle.bus.latest("ingame") or {}).get("state") == "ended"),
                         "fin",
                     )
-                route = next(s["route"] for s in handle.fake.scenes if s["name"] == scene)
+                route = ROUTES.get(scene) or next(
+                    s["route"] for s in handle.fake.scenes if s["name"] == scene
+                )
                 print(handle.url + route, flush=True)
                 sys.stdin.read()  # la capture ferme l'entrée : arrêt propre
             finally:

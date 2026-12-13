@@ -6,10 +6,13 @@
 )]
 
 pub(crate) mod draft;
+pub(crate) mod found;
 pub(crate) mod home;
+pub(crate) mod ingame;
 pub(crate) mod live;
 pub(crate) mod loadout;
 pub(crate) mod prefs;
+pub(crate) mod queue;
 pub(crate) mod skins;
 pub(crate) mod swaps;
 pub(crate) mod window;

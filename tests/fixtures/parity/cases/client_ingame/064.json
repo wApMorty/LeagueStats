@@ -1,0 +1,21 @@
+{
+ "input": {
+  "auto_accept": false,
+  "name": "client_ferme",
+  "op": "found",
+  "replies": {}
+ },
+ "output": {
+  "auto_accept": false,
+  "enter_wait": 1.5,
+  "hold_max": 30.0,
+  "phase": null,
+  "ready_check": null,
+  "remaining": 0.0,
+  "total": 10.0
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "input": {
+  "auto_accept": false,
+  "name": "check_illisible",
+  "op": "found",
+  "replies": {
+   "/lol-gameflow/v1/gameflow-phase": "ReadyCheck"
+  }
+ },
+ "output": {
+  "auto_accept": false,
+  "enter_wait": 1.5,
+  "hold_max": 30.0,
+  "phase": "ReadyCheck",
+  "ready_check": null,
+  "remaining": 0.0,
+  "total": 10.0
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

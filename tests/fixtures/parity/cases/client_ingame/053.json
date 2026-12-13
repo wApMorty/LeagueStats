@@ -1,0 +1,43 @@
+{
+ "input": {
+  "auto_accept": false,
+  "name": "file_nommee_par_le_client",
+  "op": "file",
+  "replies": {
+   "/lol-game-queues/v1/queues": [
+    {
+     "id": 9,
+     "name": "Maison"
+    },
+    {
+     "id": 8,
+     "name": ""
+    }
+   ],
+   "/lol-gameflow/v1/gameflow-phase": "Lobby",
+   "/lol-lobby/v2/lobby": {
+    "canStartActivity": true,
+    "gameConfig": {
+     "queueId": 9
+    },
+    "localMember": {
+     "allowedStartActivity": true
+    }
+   }
+  }
+ },
+ "output": {
+  "auto_accept": false,
+  "can_start": true,
+  "elapsed": 0.0,
+  "estimated": 0.0,
+  "in_lobby": true,
+  "phase": "Lobby",
+  "queue": "Maison",
+  "searching": false
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -14,6 +14,7 @@ use ls_domain::config::draft::DUEL_SOLO_KILL_MINUTES;
 use ls_domain::view::{DuelView, GapCell, GapRow, IndexLine, PlanView, Rubric};
 use ls_draft::duel::DuelSummary;
 use ls_model::lane_indices::Expected;
+use serde_json::Value;
 
 use super::draft::games_count;
 use super::text::{fr, signed};
@@ -98,6 +99,97 @@ impl GamePlan {
             inherited: Vec::new(),
         }
     }
+}
+
+impl GamePlan {
+    /// La fiche d'une charge de l'analyse de fin de draft, `{champion, role, opponent, <rubriques>,
+    /// inherited}` (`GamePlan(**raw)`) ; `None` si une clé est inconnue, si `champion` ou `role`
+    /// manque, ou si une rubrique n'est pas du texte.
+    #[must_use]
+    pub fn from_value(raw: &Value) -> Option<Self> {
+        let given = raw.as_object()?;
+        let known = |key: &str| matches!(key, "champion" | "role" | "opponent" | "inherited");
+        if !given
+            .keys()
+            .all(|key| known(key) || FIELDS.contains(&key.as_str()))
+        {
+            return None;
+        }
+        let mut fields: [Option<String>; 11] = Default::default();
+        for (slot, name) in fields.iter_mut().zip(FIELDS) {
+            *slot = match given.get(name) {
+                None | Some(Value::Null) => None,
+                Some(Value::String(text)) => Some(text.clone()),
+                Some(_) => return None,
+            };
+        }
+        let inherited = match given.get("inherited") {
+            None | Some(Value::Null) => Vec::new(),
+            Some(Value::Array(names)) => names
+                .iter()
+                .filter_map(|name| FIELDS.iter().find(|known| Some(**known) == name.as_str()))
+                .copied()
+                .collect(),
+            Some(_) => return None,
+        };
+        Some(Self {
+            champion: given.get("champion")?.as_i64()?,
+            role: given.get("role")?.as_str()?.to_owned(),
+            opponent: given.get("opponent").map_or(Some(0), Value::as_i64)?,
+            fields,
+            inherited,
+        })
+    }
+}
+
+/// Le duel d'une charge `asdict(DuelSummary)` ; `None` si elle est illisible (le bloc « One-tricks »
+/// n'est alors pas montré, comme `duel_view` du Python).
+#[must_use]
+pub fn duel_from_value(raw: &Value) -> Option<DuelSummary> {
+    let int = |value: &Value| value.as_i64();
+    let gaps = raw["gaps"]
+        .as_array()?
+        .iter()
+        .map(|gap| {
+            let gap = gap.as_array()?;
+            let metric = DUEL_GAP_LABELS
+                .iter()
+                .find_map(|(known, _)| (Some(*known) == gap.get(1)?.as_str()).then_some(*known))?;
+            Some((
+                usize::try_from(gap.first()?.as_u64()?).ok()?,
+                metric,
+                gap.get(2)?.as_f64()?,
+                gap.get(3)?.as_f64()?,
+                int(gap.get(4)?)?,
+            ))
+        })
+        .collect::<Option<Vec<_>>>()?;
+    let by_duration = raw["by_duration"]
+        .as_array()?
+        .iter()
+        .map(|row| {
+            let row = row.as_array()?;
+            Some((
+                row.first()?.as_str()?.to_owned(),
+                int(row.get(1)?)?,
+                int(row.get(2)?)?,
+            ))
+        })
+        .collect::<Option<Vec<_>>>()?;
+    Some(DuelSummary {
+        opponent: raw["opponent"].as_str()?.to_owned(),
+        games: int(&raw["games"])?,
+        win_rate: raw["win_rate"].as_f64()?,
+        gold_diff_15: raw["gold_diff_15"].as_f64()?,
+        fight_win_rate: match &raw["fight_win_rate"] {
+            Value::Null => None,
+            value => Some(value.as_f64()?),
+        },
+        gaps,
+        solo_kills: int(&raw["solo_kills"])?,
+        solo_deaths: int(&raw["solo_deaths"])?,
+        by_duration,
+    })
 }
 
 /// La fiche (champion, poste, adversaire) parmi `rows`.

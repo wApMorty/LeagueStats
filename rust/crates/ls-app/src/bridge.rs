@@ -15,6 +15,7 @@ use tokio::sync::broadcast;
 use tokio::sync::broadcast::error::RecvError;
 
 use crate::assets::Assets;
+use crate::commands::ingame::view as ingame_view;
 use crate::commands::skins::{SkinBook, locked_skins};
 use crate::state::status_of;
 use crate::views::Champions;
@@ -24,6 +25,9 @@ use crate::views::draft::stage_view;
 const PHASE: &str = "phase";
 /// Scène de la draft : un [`ls_domain::view::StageView`], vide quand la draft est quittée.
 const DRAFT: &str = "draft";
+/// La partie en cours et l'analyse de la draft : un [`ls_domain::view::IngameView`], republié à chaque
+/// changement de la partie, de l'analyse ou de la forme des joueurs.
+const INGAME: &str = "ingame";
 /// Alerte à montrer : son texte.
 const ALERT: &str = "alert";
 /// Ressource du client `LoL` qui vient de changer : son `URI`.
@@ -82,11 +86,15 @@ pub(crate) async fn relay<L: Lcu>(
                     .await
                 ),
             ),
+            Ok(Event::InGame(_) | Event::Final(_) | Event::Scout(_)) => {
+                emit(INGAME, json!(ingame_view(&shared, &assets).await));
+            }
             Ok(Event::Alert(message)) => emit(ALERT, json!(message)),
             Ok(_) => {}
             Err(RecvError::Lagged(missed)) => {
                 tracing::warn!("[ALERTE] Écrans en retard de {missed} événements, état republié");
                 emit(PHASE, phase(&shared));
+                emit(INGAME, json!(ingame_view(&shared, &assets).await));
                 let latest = shared.latest().draft;
                 emit(
                     DRAFT,
@@ -211,7 +219,49 @@ mod tests {
     async fn un_pont_en_retard_republie_le_dernier_etat() {
         let log = relayed(|shared| enter(shared, PhaseKind::Draft), true).await;
         let draft = json!({"kind": "draft", "label": "Champion select", "open": true});
-        assert_eq!(log, [(PHASE, draft), (DRAFT, json!({"empty": true}))]);
+        let idle = json!(ingame_view_idle());
+        assert_eq!(
+            log,
+            [
+                (PHASE, draft),
+                (INGAME, idle),
+                (DRAFT, json!({"empty": true}))
+            ]
+        );
+    }
+
+    /// L'écran sans partie ni analyse.
+    fn ingame_view_idle() -> ls_domain::view::IngameView {
+        crate::views::ingame::en_partie_view(None, None, None, None, None)
+    }
+
+    #[tokio::test]
+    async fn la_partie_l_analyse_et_la_forme_des_joueurs_republient_l_ecran_en_partie() {
+        let log = relayed(
+            |shared| {
+                shared.publish(Event::Final(None));
+                shared.publish(Event::Scout(None));
+                shared.publish(Event::InGame(Box::new(ls_live::InGame {
+                    state: ls_live::LiveState::Live,
+                    game_time: 125.0,
+                    p: Some(0.5),
+                    delta: None,
+                    series: Vec::new(),
+                    objectives: Vec::new(),
+                    me: None,
+                    roster: Vec::new(),
+                })));
+            },
+            false,
+        )
+        .await;
+        assert_eq!(log.len(), 3);
+        assert!(log.iter().all(|(topic, _)| *topic == INGAME));
+        assert_eq!(
+            log[0].1,
+            json!(ingame_view_idle()),
+            "sans partie : l'écran vide"
+        );
     }
 
     #[tokio::test]

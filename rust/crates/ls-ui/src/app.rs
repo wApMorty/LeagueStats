@@ -3,11 +3,21 @@
 use leptos::prelude::*;
 use leptos_router::components::Router;
 use ls_domain::config::client::MOTION_DEFAULT;
-use ls_domain::view::StageView;
+use ls_domain::view::{IngameView, StageView};
 
-use crate::api;
-use crate::screens::{DraftFeed, closed};
+use crate::screens::{ChampSelect, DraftFeed, IngameFeed, LcuFeed, closed};
 use crate::shell::{MotionMode, Shell, Status};
+use crate::{api, transition};
+
+/// Écran de la partie en cours.
+const INGAME_PATH: &str = "/en-partie";
+
+/// La phase passe de la draft à la partie, ailleurs que sur l'écran de la partie : l'écran « En partie »
+/// s'ouvre (`watchPhase` de `found.js`). Le premier événement vu n'a pas de précédent : jamais
+/// d'arrachage d'une page ouverte en pleine partie.
+fn switch_to_game(last: Option<&str>, kind: &str, path: &str) -> bool {
+    last == Some("draft") && kind == "game" && path != INGAME_PATH
+}
 
 /// L'application entière.
 ///
@@ -23,16 +33,37 @@ pub fn App() -> impl IntoView {
     let draft = RwSignal::new(None::<StageView>);
     provide_context(DraftFeed(draft));
     api::on_draft(move |stage| draft.set(Some(stage)));
+    // La dernière vue de l'écran « En partie », et la dernière ressource du client `LoL` qui a changé.
+    let ingame = RwSignal::new(None::<IngameView>);
+    provide_context(IngameFeed(ingame));
+    api::on_ingame(move |view| ingame.set(Some(view)));
+    let lcu = RwSignal::new(String::new());
+    provide_context(LcuFeed(lcu));
+    api::on_lcu(move |uri| lcu.set(uri));
+    provide_context(ChampSelect(RwSignal::new(false)));
 
     // Un événement arrivé avant la première lecture est plus récent qu'elle.
     let heard = StoredValue::new(false);
+    let last_kind = StoredValue::new(None::<String>);
     api::on_phase(move |phase| {
         heard.set_value(true);
+        let here = web_sys::window()
+            .and_then(|window| window.location().pathname().ok())
+            .unwrap_or_default();
+        let switching =
+            last_kind.with_value(|last| switch_to_game(last.as_deref(), &phase.kind, &here));
+        last_kind.set_value(Some(phase.kind.clone()));
         status.set(phase);
+        if switching {
+            transition::go(INGAME_PATH);
+        }
     });
     leptos::task::spawn_local(async move {
         match api::client_status().await {
-            Ok(phase) if !heard.get_value() => status.set(phase),
+            Ok(phase) if !heard.get_value() => {
+                last_kind.set_value(Some(phase.kind.clone()));
+                status.set(phase);
+            }
             Ok(_) => {}
             Err(refusal) => leptos::logging::error!("{}", refusal.message),
         }
@@ -46,5 +77,22 @@ pub fn App() -> impl IntoView {
         <Router>
             <Shell />
         </Router>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn l_ecran_en_partie_s_ouvre_au_passage_de_la_draft_a_la_partie_seulement() {
+        assert!(switch_to_game(Some("draft"), "game", "/"));
+        assert!(switch_to_game(Some("draft"), "game", "/draft"));
+        // Déjà sur l'écran, ou premier événement vu, ou autre passage : la page ne change pas.
+        assert!(!switch_to_game(Some("draft"), "game", INGAME_PATH));
+        assert!(!switch_to_game(None, "game", "/"));
+        assert!(!switch_to_game(Some("queue"), "game", "/"));
+        assert!(!switch_to_game(Some("game"), "post", "/"));
+        assert!(!switch_to_game(Some("draft"), "draft", "/"));
     }
 }

@@ -11,7 +11,7 @@ use wasm_bindgen::JsCast as _;
 use wasm_bindgen::prelude::Closure;
 
 use crate::nav::{self, Nav};
-use crate::screens::{ClientChip, PhasePill, Screens};
+use crate::screens::{CenterPill, ClientChip, Found, PhasePill, QueueChips, Screens};
 use crate::{api, motion, transition};
 
 /// Les huit bords et coins redimensionnables, dans l'ordre du gabarit.
@@ -101,7 +101,9 @@ fn Titlebar() -> impl IntoView {
                     "LeagueStats"
                 </span>
             </div>
+            <CenterPill />
             <PhasePill />
+            <QueueChips />
             <ClientChip />
             <div class="titlebar-buttons">
                 <button
@@ -215,5 +217,6 @@ pub fn Shell() -> impl IntoView {
             <Screens />
         </div>
         <ResizeHandles />
+        <Found />
     }
 }

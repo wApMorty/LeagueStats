@@ -1,0 +1,33 @@
+{
+ "input": {
+  "auto_accept": false,
+  "name": "lobby_membre",
+  "op": "file",
+  "replies": {
+   "/lol-gameflow/v1/gameflow-phase": "Lobby",
+   "/lol-lobby/v2/lobby": {
+    "canStartActivity": true,
+    "gameConfig": {
+     "queueId": 420
+    },
+    "localMember": {
+     "allowedStartActivity": false
+    }
+   }
+  }
+ },
+ "output": {
+  "auto_accept": false,
+  "can_start": false,
+  "elapsed": 0.0,
+  "estimated": 0.0,
+  "in_lobby": true,
+  "phase": "Lobby",
+  "queue": "Classée solo/duo",
+  "searching": false
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

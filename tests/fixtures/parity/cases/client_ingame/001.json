@@ -1,0 +1,536 @@
+{
+ "input": {
+  "analysis": {
+   "draft_diff": 3.449,
+   "draft_probability": 0.5,
+   "evaluation": "Légèrement favorable",
+   "lines": [
+    {
+     "ally": {
+      "matchup": 1.8,
+      "name": "Wukong",
+      "synergy": 0.6,
+      "total": 2.4
+     },
+     "duel": 3.4,
+     "enemy": {
+      "matchup": -0.0,
+      "name": "Darius",
+      "synergy": 1.25,
+      "total": 1.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": 0.8,
+      "name": "Ahri",
+      "synergy": 0.6,
+      "total": 1.4
+     },
+     "duel": -0.4,
+     "enemy": {
+      "matchup": -0.5,
+      "name": "Garen",
+      "synergy": 1.25,
+      "total": 0.75
+     }
+    },
+    {
+     "ally": {
+      "matchup": -0.19999999999999996,
+      "name": "Lee Sin",
+      "synergy": 0.6,
+      "total": 0.4
+     },
+     "duel": 1.5,
+     "enemy": {
+      "matchup": -1.0,
+      "name": "Maître Yi",
+      "synergy": 1.25,
+      "total": 0.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": -1.2,
+      "name": "Ashe",
+      "synergy": 0.6,
+      "total": -0.6
+     },
+     "duel": -2.2,
+     "enemy": {
+      "matchup": -1.5,
+      "name": "Caitlyn",
+      "synergy": 1.25,
+      "total": -0.25
+     }
+    },
+    {
+     "ally": {
+      "matchup": -2.2,
+      "name": "Thresh",
+      "synergy": 0.6,
+      "total": -1.6
+     },
+     "duel": null,
+     "enemy": {
+      "matchup": -2.0,
+      "name": "Leona",
+      "synergy": 1.25,
+      "total": -0.75
+     }
+    }
+   ],
+   "loadout": null,
+   "plan": null,
+   "reality": null,
+   "win_probability": 0.5712
+  },
+  "champions": [
+   [
+    62,
+    "MonkeyKing",
+    "Wukong"
+   ],
+   [
+    103,
+    "Ahri",
+    "Ahri"
+   ],
+   [
+    64,
+    "LeeSin",
+    "Lee Sin"
+   ],
+   [
+    22,
+    "Ashe",
+    "Ashe"
+   ],
+   [
+    412,
+    "Thresh",
+    "Thresh"
+   ],
+   [
+    122,
+    "Darius",
+    "Darius"
+   ],
+   [
+    86,
+    "Garen",
+    "Garen"
+   ],
+   [
+    11,
+    "MasterYi",
+    "Maître Yi"
+   ],
+   [
+    51,
+    "Caitlyn",
+    "Caitlyn"
+   ],
+   [
+    89,
+    "Leona",
+    "Leona"
+   ]
+  ],
+  "ingame": {
+   "delta": 0.035,
+   "game_time": 754.0,
+   "me": null,
+   "objectives": [],
+   "p": 0.62,
+   "roster": [],
+   "series": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     10.0,
+     0.51
+    ],
+    [
+     20.0,
+     0.52
+    ],
+    [
+     30.0,
+     0.53
+    ],
+    [
+     40.0,
+     0.54
+    ],
+    [
+     50.0,
+     0.55
+    ],
+    [
+     60.0,
+     0.56
+    ],
+    [
+     70.0,
+     0.5700000000000001
+    ],
+    [
+     80.0,
+     0.58
+    ],
+    [
+     90.0,
+     0.59
+    ],
+    [
+     100.0,
+     0.6
+    ],
+    [
+     110.0,
+     0.61
+    ],
+    [
+     120.0,
+     0.62
+    ],
+    [
+     130.0,
+     0.63
+    ],
+    [
+     140.0,
+     0.64
+    ],
+    [
+     150.0,
+     0.65
+    ],
+    [
+     160.0,
+     0.66
+    ],
+    [
+     170.0,
+     0.67
+    ],
+    [
+     180.0,
+     0.6799999999999999
+    ],
+    [
+     190.0,
+     0.69
+    ],
+    [
+     200.0,
+     0.7
+    ],
+    [
+     210.0,
+     0.71
+    ],
+    [
+     220.0,
+     0.72
+    ],
+    [
+     230.0,
+     0.73
+    ],
+    [
+     240.0,
+     0.74
+    ],
+    [
+     250.0,
+     0.75
+    ],
+    [
+     260.0,
+     0.76
+    ],
+    [
+     270.0,
+     0.77
+    ],
+    [
+     280.0,
+     0.78
+    ],
+    [
+     290.0,
+     0.79
+    ],
+    [
+     300.0,
+     0.8
+    ],
+    [
+     310.0,
+     0.81
+    ],
+    [
+     320.0,
+     0.8200000000000001
+    ],
+    [
+     330.0,
+     0.8300000000000001
+    ],
+    [
+     340.0,
+     0.8400000000000001
+    ],
+    [
+     350.0,
+     0.8500000000000001
+    ],
+    [
+     360.0,
+     0.86
+    ],
+    [
+     370.0,
+     0.87
+    ],
+    [
+     380.0,
+     0.88
+    ],
+    [
+     390.0,
+     0.89
+    ]
+   ],
+   "state": "idle"
+  },
+  "items": {
+   "1001": {
+    "base": 300,
+    "name": "Bottes",
+    "parts": [],
+    "total": 300
+   },
+   "1037": {
+    "base": 875,
+    "name": "Pioche",
+    "parts": [],
+    "total": 875
+   },
+   "3006": {
+    "base": 600,
+    "name": "Bottes de berserker",
+    "parts": [
+     1001
+    ],
+    "total": 1100
+   },
+   "3044": {
+    "base": 1100,
+    "name": "Fouet",
+    "parts": [],
+    "total": 1100
+   },
+   "3047": {
+    "base": 1100,
+    "name": "Sandales de Mercure",
+    "parts": [],
+    "total": 1100
+   },
+   "3071": {
+    "base": 850,
+    "name": "Fendoir noir",
+    "parts": [
+     3133,
+     1037
+    ],
+    "total": 3000
+   },
+   "3133": {
+    "base": 1100,
+    "name": "Marteau de Caulfield",
+    "parts": [],
+    "total": 1100
+   },
+   "6630": {
+    "base": 700,
+    "name": "Fendeur d'âme",
+    "parts": [
+     3133,
+     3044
+    ],
+    "total": 3300
+   }
+  },
+  "name": "sans_partie_idle",
+  "op": "ingame",
+  "players": null
+ },
+ "output": {
+  "analysis": {
+   "diff": "+3.4",
+   "evaluation": "Légèrement favorable",
+   "probability": 57.1,
+   "reality": null,
+   "rows": [
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups +1.8 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/MonkeyKing.png",
+      "matchup": "+1.8",
+      "name": "Wukong",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+2.4"
+     },
+     "duel": {
+      "chevrons": 3,
+      "side": "ally",
+      "text": "+3.4"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -0.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Darius.png",
+      "matchup": "-0.0",
+      "name": "Darius",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+1.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups +0.8 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Ahri.png",
+      "matchup": "+0.8",
+      "name": "Ahri",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+1.4"
+     },
+     "duel": {
+      "chevrons": 0,
+      "side": "even",
+      "text": "-0.4"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -0.5 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Garen.png",
+      "matchup": "-0.5",
+      "name": "Garen",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+0.8"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -0.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/LeeSin.png",
+      "matchup": "-0.2",
+      "name": "Lee Sin",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "+0.4"
+     },
+     "duel": {
+      "chevrons": 1,
+      "side": "ally",
+      "text": "+1.5"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -1.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/MasterYi.png",
+      "matchup": "-1.0",
+      "name": "Maître Yi",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "+0.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -1.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Ashe.png",
+      "matchup": "-1.2",
+      "name": "Ashe",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "-0.6"
+     },
+     "duel": {
+      "chevrons": 2,
+      "side": "enemy",
+      "text": "-2.2"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -1.5 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Caitlyn.png",
+      "matchup": "-1.5",
+      "name": "Caitlyn",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "-0.2"
+     }
+    },
+    {
+     "ally": {
+      "corrected": false,
+      "detail": "Matchups -2.2 · Synergies +0.6",
+      "form": null,
+      "img": "/assets/champion/Thresh.png",
+      "matchup": "-2.2",
+      "name": "Thresh",
+      "synergy": "+0.6",
+      "thin": false,
+      "total": "-1.6"
+     },
+     "duel": {
+      "chevrons": 0,
+      "side": "none",
+      "text": "?"
+     },
+     "enemy": {
+      "corrected": false,
+      "detail": "Matchups -2.0 · Synergies +1.2",
+      "form": null,
+      "img": "/assets/champion/Leona.png",
+      "matchup": "-2.0",
+      "name": "Leona",
+      "synergy": "+1.2",
+      "thin": false,
+      "total": "-0.8"
+     }
+    }
+   ]
+  },
+  "plan": null,
+  "state": "idle",
+  "train_command": "python -m src.winprob.retrain --force"
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

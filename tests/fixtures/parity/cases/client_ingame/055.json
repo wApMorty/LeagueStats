@@ -1,0 +1,33 @@
+{
+ "input": {
+  "auto_accept": false,
+  "name": "file_inconnue",
+  "op": "file",
+  "replies": {
+   "/lol-gameflow/v1/gameflow-phase": "Lobby",
+   "/lol-lobby/v2/lobby": {
+    "canStartActivity": true,
+    "gameConfig": {
+     "queueId": 77
+    },
+    "localMember": {
+     "allowedStartActivity": true
+    }
+   }
+  }
+ },
+ "output": {
+  "auto_accept": false,
+  "can_start": true,
+  "elapsed": 0.0,
+  "estimated": 0.0,
+  "in_lobby": true,
+  "phase": "Lobby",
+  "queue": "File 77",
+  "searching": false
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

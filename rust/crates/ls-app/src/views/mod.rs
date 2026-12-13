@@ -7,8 +7,10 @@ pub mod charts;
 pub mod draft;
 pub mod grimoire;
 pub mod home;
+pub mod ingame;
 pub mod loadout;
 pub mod plan;
+pub mod queue;
 pub mod text;
 
 pub use champions::Champions;

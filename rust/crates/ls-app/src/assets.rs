@@ -31,6 +31,20 @@ const VERSIONS_FILE: &str = "versions.json";
 /// Un champion de Data Dragon : identifiant Riot, id du portrait et nom affiché.
 pub(crate) type DdragonChampion = (i64, String, String);
 
+/// Un objet de Data Dragon : son nom, son coût d'assemblage et ses composants (`Assets.items()`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ItemInfo {
+    /// Nom affiché.
+    pub name: String,
+    /// Coût d'assemblage, composants non compris.
+    pub base: i64,
+    /// Identifiants des composants.
+    pub parts: Vec<i64>,
+}
+
+/// Les objets de Data Dragon par identifiant.
+pub type Items = HashMap<i64, ItemInfo>;
+
 /// Réponse à une demande d'image, prête à devenir une réponse `HTTP`.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) struct Served {
@@ -59,6 +73,8 @@ pub(crate) struct Assets {
     champions: Mutex<Option<(String, Arc<Vec<DdragonChampion>>)>>,
     /// Les arbres de runes lus, par version de Data Dragon.
     runes: Mutex<Option<(String, Arc<Vec<serde_json::Value>>)>>,
+    /// Les objets lus, par version de Data Dragon.
+    items: Mutex<Option<(String, Arc<Items>)>>,
 }
 
 impl Assets {
@@ -81,6 +97,7 @@ impl Assets {
             partials: AtomicU64::new(0),
             champions: Mutex::new(None),
             runes: Mutex::new(None),
+            items: Mutex::new(None),
         })
     }
 
@@ -169,6 +186,24 @@ impl Assets {
         *self.runes.lock().unwrap_or_else(PoisonError::into_inner) =
             Some((version, Arc::clone(&styles)));
         Some(styles)
+    }
+
+    /// Les objets en français (`item.json`) ; `None` sans version, sans fichier ni réseau, ou si le
+    /// fichier est illisible. Lus une fois par version.
+    pub(crate) async fn items(&self) -> Option<Arc<Items>> {
+        let version = self.version().await?;
+        if let Some((known, items)) = &*self.items.lock().unwrap_or_else(PoisonError::into_inner)
+            && *known == version
+        {
+            return Some(Arc::clone(items));
+        }
+        let relative = format!("{version}/data/{DDRAGON_LOCALE}/item.json");
+        let url = format!("{}/cdn/{relative}", self.base);
+        let raw = self.file(Path::new(&relative), &url).await?;
+        let items = Arc::new(parse_items(&raw)?);
+        *self.items.lock().unwrap_or_else(PoisonError::into_inner) =
+            Some((version, Arc::clone(&items)));
+        Some(items)
     }
 
     /// Version à servir : la plus récente de `versions.json`, gardée `ASSETS_VERSIONS_TTL_S`.
@@ -272,6 +307,44 @@ fn parse_champions(raw: &[u8]) -> Option<Vec<DdragonChampion>> {
         ));
     }
     Some(champions)
+}
+
+/// Les objets de `data` ; `None` si le fichier n'a pas la forme de Data Dragon. Un objet illisible est
+/// passé, les autres restent (`Assets.items`).
+fn parse_items(raw: &[u8]) -> Option<Items> {
+    let file: serde_json::Value = serde_json::from_slice(raw).ok()?;
+    let items = file
+        .get("data")?
+        .as_object()?
+        .iter()
+        .filter_map(|(key, item)| {
+            let parts = item
+                .get("from")
+                .and_then(serde_json::Value::as_array)
+                .map_or_else(
+                    || Some(Vec::new()),
+                    |parts| {
+                        parts
+                            .iter()
+                            .map(|part| part.as_str()?.parse().ok())
+                            .collect::<Option<Vec<i64>>>()
+                    },
+                )?;
+            let info = ItemInfo {
+                name: item
+                    .get("name")
+                    .and_then(serde_json::Value::as_str)
+                    .unwrap_or(key)
+                    .to_owned(),
+                base: item
+                    .pointer("/gold/base")
+                    .and_then(serde_json::Value::as_i64)
+                    .unwrap_or(0),
+                parts,
+            };
+            Some((key.parse().ok()?, info))
+        });
+    Some(items.collect())
 }
 
 #[cfg(test)]
@@ -482,5 +555,41 @@ mod tests {
         .await;
         let other = Assets::new(dir.path().join("autre"), &base).unwrap();
         assert!(other.rune_styles().await.is_none());
+    }
+
+    #[tokio::test]
+    async fn les_objets_se_lisent_une_fois_par_version_et_un_objet_illisible_est_passe() {
+        const FILE: &[u8] = br#"{"data":{
+            "3071":{"name":"Fendoir noir","gold":{"base":850,"total":3000},"from":["3133","1037"]},
+            "1037":{"name":"Pioche","gold":{"base":875,"total":875}},
+            "9":{"gold":{"base":10},"from":["x"]},
+            "pas-un-nombre":{"name":"Intrus"}}}"#;
+        let dir = tempfile::tempdir().unwrap();
+        let (base, hits) = server(vec![
+            ("/api/versions.json", 200, br#"["16.24.1"]"#),
+            ("/cdn/16.24.1/data/fr_FR/item.json", 200, FILE),
+        ])
+        .await;
+        let assets = Assets::new(dir.path().join("cache"), &base).unwrap();
+        let items = assets.items().await.unwrap();
+        assert_eq!(items.len(), 2, "{items:?}");
+        let black = &items[&3071];
+        assert_eq!(
+            (black.name.as_str(), black.base, black.parts.as_slice()),
+            ("Fendoir noir", 850, [3133, 1037].as_slice())
+        );
+        assert_eq!(items[&1037].parts, Vec::<i64>::new());
+        assets.items().await.unwrap();
+        assert_eq!(hits_of(&hits, "/cdn/16.24.1/data/fr_FR/item.json"), 1);
+        // Hors ligne : le cache répond ; un fichier qui n'est pas de Data Dragon ne répond pas.
+        let offline = Assets::new(dir.path().join("cache"), "http://127.0.0.1:1").unwrap();
+        assert_eq!(offline.items().await.unwrap().len(), 2);
+        let (base, _) = server(vec![
+            ("/api/versions.json", 200, br#"["16.24.1"]"#),
+            ("/cdn/16.24.1/data/fr_FR/item.json", 200, b"[]"),
+        ])
+        .await;
+        let other = Assets::new(dir.path().join("autre"), &base).unwrap();
+        assert!(other.items().await.is_none());
     }
 }

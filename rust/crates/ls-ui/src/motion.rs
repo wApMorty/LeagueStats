@@ -36,11 +36,15 @@ extern "C" {
     fn js_bloom(el: &Element, opts: &JsValue);
     #[wasm_bindgen(js_namespace = Motion, js_name = seal)]
     fn js_seal(root: &Element, opts: &JsValue);
+    #[wasm_bindgen(js_namespace = Motion, js_name = impact)]
+    fn js_impact(x: f64, y: f64, opts: &JsValue);
 
     /// Une animation du Web Animations API.
     type Animation;
     #[wasm_bindgen(method, js_name = cancel)]
     fn js_cancel(this: &Animation);
+    #[wasm_bindgen(method, setter, js_name = playbackRate)]
+    fn js_set_rate(this: &Animation, rate: f64);
     /// `Element.animate` et `getAnimations`, que `web-sys` ne donne qu'en API instable.
     type Animatable;
     #[wasm_bindgen(method, js_name = animate)]
@@ -104,14 +108,51 @@ pub fn bloom(el: &Element) {
 
 /// Sceau apposé sur la scène : `root` porte les `data-seal`, `stage` reçoit l'aberration.
 pub fn seal(root: &Element, stage: &Element) {
+    seal_with(root, Some(stage), &["copper", "gold", "mint", "white"]);
+}
+
+/// Sceau apposé : `target` reçoit l'aberration (aucune sans cible), `colors` sont des noms de `Motion.C`.
+pub fn seal_with(root: &Element, target: Option<&Element>, colors: &[&str]) {
     let opts = js_opts();
-    let colors: Array = ["copper", "gold", "mint", "white"]
+    let colors: Array = colors
         .iter()
         .map(|name| JsValue::from_str(&color(name)))
         .collect();
-    let _ = Reflect::set(&opts, &"target".into(), stage);
+    if let Some(target) = target {
+        let _ = Reflect::set(&opts, &"target".into(), target);
+    }
     let _ = Reflect::set(&opts, &"colors".into(), &colors);
     js_seal(root, &opts);
+}
+
+/// Images de choc en (`x`, `y`) ; `opts` : objet `JSON` (`color`, `comp`, `frameMs`), `target` reçoit
+/// l'aberration chromatique. Sans effet en mode Réduit.
+pub fn impact(x: f64, y: f64, opts: &str, target: Option<&Element>) {
+    let opts = json(opts);
+    if let Some(target) = target {
+        let _ = Reflect::set(&opts, &"target".into(), target);
+    }
+    js_impact(x, y, &opts);
+}
+
+/// Vitesse de lecture des animations des descendants de `root` qui répondent à `selector`.
+pub fn set_playback_rate(root: &Element, selector: &str, rate: f64) {
+    let Ok(list) = root.query_selector_all(selector) else {
+        return;
+    };
+    for index in 0..list.length() {
+        let Some(node) = list.item(index) else {
+            continue;
+        };
+        let options = json(r#"{"subtree":false}"#);
+        for animation in node
+            .unchecked_ref::<Animatable>()
+            .js_get_animations(&options)
+            .iter()
+        {
+            animation.unchecked_into::<Animation>().js_set_rate(rate);
+        }
+    }
 }
 
 /// Fenêtre sans focus : les animations sans fin se figent.

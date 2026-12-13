@@ -121,8 +121,55 @@ pub const TIERS: [(&str, &str, u32); 10] = [
 /// Taille de la courbe de win chance de l'écran « En partie ».
 pub const INGAME_CURVE_SIZE: (f64, f64) = (736.0, 220.0);
 
-/// Marges d'une courbe de partie : gauche, droite, haut, bas.
+/// Marges d'une courbe de partie : gauche, haut, droite, bas.
 pub const GAME_CURVE_MARGIN: (f64, f64, f64, f64) = (70.0, 50.0, 34.0, 60.0);
+
+/// Objectifs marqués au plus sur la courbe d'une partie (les derniers).
+pub const GAME_MARKS: usize = 10;
+
+/// Objectifs marqués sur la courbe d'une partie : famille de la Live Client API, couleur (`KIND_COLORS`
+/// de `review.py`) et libellé du repère (`MARK_LABEL`).
+pub const GAME_MARK_KINDS: [(&str, &str, &str); 5] = [
+    ("dragon", "oklch(0.76 0.18 45)", "Dragon"),
+    ("herald", "oklch(0.76 0.15 230)", "Héraut"),
+    ("baron", "oklch(0.74 0.22 310)", "Nashor"),
+    ("turret", "oklch(0.88 0.14 85)", "Tour"),
+    ("inhibitor", "oklch(0.86 0.15 110)", "Inhib."),
+];
+
+/// Couleur du repère d'un objectif adverse (`COST_COLOR`).
+pub const GAME_COST_COLOR: &str = "var(--rose)";
+
+/// Dégradé de la courbe de win chance, de gauche à droite (`CURVE_STOPS`).
+pub const GAME_CURVE_STOPS: [&str; 4] = [
+    "var(--blue)",
+    "var(--violet)",
+    "var(--mint)",
+    "oklch(0.9 0.14 95)",
+];
+
+/// Nom affiché de chaque file de jeu (`GAME_QUEUE_NAMES`).
+pub const GAME_QUEUE_NAMES: [(i64, &str); 8] = [
+    (400, "Normale (draft)"),
+    (420, "Classée solo/duo"),
+    (430, "Normale (à l'aveugle)"),
+    (440, "Classée flexible"),
+    (450, "ARAM"),
+    (480, "Partie rapide"),
+    (700, "Clash"),
+    (1700, "Arena"),
+];
+
+/// (`WinProbConfig.SCOUT_BADGE_WINDOW`) Fenêtre de parties de la pastille de forme d'un champion.
+pub const SCOUT_BADGE_WINDOW: usize = 10;
+
+/// (`WinProbConfig.SCOUT_MIN_IMPACT_GAMES`) Parties à impact lu à partir desquelles la pastille affiche
+/// le ΔP moyen plutôt que le taux de victoire.
+pub const SCOUT_MIN_IMPACT_GAMES: usize = 3;
+
+/// (`WinProbConfig.SCOUT_IMPACT_QUARTILES`) Premier et dernier quartiles mesurés du ΔP moyen : en deçà
+/// la pastille est basse, au-delà haute.
+pub const SCOUT_IMPACT_QUARTILES: (f64, f64) = (-3.8, 4.0);
 
 /// Pas des repères de temps d'une courbe de partie, en minutes.
 pub const GAME_CURVE_X_STEP_MIN: u32 = 5;

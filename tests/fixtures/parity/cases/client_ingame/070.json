@@ -1,0 +1,28 @@
+{
+ "input": {
+  "auto_accept": false,
+  "name": "hors_partie_trouvee",
+  "op": "found",
+  "replies": {
+   "/lol-gameflow/v1/gameflow-phase": "ChampSelect",
+   "/lol-matchmaking/v1/ready-check": {
+    "playerResponse": "None",
+    "state": "InProgress",
+    "timer": 3.5
+   }
+  }
+ },
+ "output": {
+  "auto_accept": false,
+  "enter_wait": 1.5,
+  "hold_max": 30.0,
+  "phase": "ChampSelect",
+  "ready_check": null,
+  "remaining": 0.0,
+  "total": 10.0
+ },
+ "probe": "client_ingame",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
