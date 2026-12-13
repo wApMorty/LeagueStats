@@ -43,6 +43,39 @@ use crate::api;
 #[derive(Clone, Copy)]
 pub(crate) struct DraftFeed(pub(crate) RwSignal<Option<StageView>>);
 
+/// L'application vient d'ouvrir l'écran de draft elle-même (partie trouvée) : l'écran le lit à son
+/// ouverture et l'efface.
+#[derive(Clone, Copy)]
+pub(crate) struct AutoOpened(pub(crate) StoredValue<bool>);
+
+/// L'accusé d'affichage, envoyé une fois par draft. Il ne mesure quelque chose que si l'écran était déjà
+/// ouvert quand la draft a commencé, ou si l'application l'a ouvert : une draft que je viens voir plus
+/// tard n'est pas comptée (critère 7 de SPEC-67).
+#[derive(Debug, Clone, Copy)]
+struct Ack {
+    counted: bool,
+    drawn: bool,
+}
+
+impl Ack {
+    fn new(auto_opened: bool) -> Self {
+        Self {
+            counted: auto_opened,
+            drawn: false,
+        }
+    }
+
+    /// La scène change (`running` : une draft est en cours) ; vrai s'il faut envoyer l'accusé.
+    fn next(&mut self, running: bool) -> bool {
+        if !running {
+            // L'écran est ouvert hors draft : la prochaine compte.
+            *self = Self::new(true);
+            return false;
+        }
+        !std::mem::replace(&mut self.drawn, true) && self.counted
+    }
+}
+
 /// Aperçu du pick survolé : il remplace le nom et le portrait de mon emplacement jusqu'à la prochaine
 /// scène (`hoverPick`).
 #[derive(Clone, PartialEq)]
@@ -94,8 +127,6 @@ struct Local {
     reveal_index: StoredValue<u32>,
     /// La page a joué ses animations d'entrée : un bloc qui arrive ensuite s'anime seul.
     ready: StoredValue<bool>,
-    /// Une draft en cours est dessinée (l'accusé `rendered` n'est envoyé qu'une fois).
-    drawn: StoredValue<bool>,
     /// Mon dernier clic sur un skin, tenu quelques secondes.
     skin_pick: RwSignal<Option<skins::Pick>>,
     /// La colonne loadout : copie de travail, éditeur, pages `OneTricks`, plan de jeu.
@@ -132,7 +163,6 @@ impl Local {
             reveal: StoredValue::new(false),
             reveal_index: StoredValue::new(0),
             ready: StoredValue::new(false),
-            drawn: StoredValue::new(false),
             skin_pick: RwSignal::new(None),
             loadout: loadout::Model::new(),
         }
@@ -285,14 +315,14 @@ pub(crate) fn Draft() -> impl IntoView {
     });
 
     // L'accusé `rendered` : une draft en cours est dessinée, une fois par draft.
+    let auto = expect_context::<AutoOpened>().0;
+    let mut ack = Ack::new(auto.get_value());
+    auto.set_value(false);
     Effect::new(move |_| {
-        let full = local
+        let running = local
             .stage
-            .with(|view| view.as_ref().and_then(StageView::stage).is_some());
-        if !full {
-            local.drawn.set_value(false);
-        } else if !local.drawn.get_value() {
-            local.drawn.set_value(true);
+            .with(|view| view.as_ref().map(|view| view.stage().is_some()));
+        if running.is_some_and(|running| ack.next(running)) {
             request_animation_frame(|| {
                 leptos::task::spawn_local(async {
                     if let Err(refusal) = api::rendered().await {
@@ -346,6 +376,26 @@ mod tests {
     use serde_json::Value;
 
     use super::*;
+
+    #[test]
+    fn l_accuse_part_une_fois_par_draft_et_jamais_pour_une_draft_ouverte_apres_coup() {
+        // Écran déjà ouvert quand la draft commence, puis draft suivante.
+        let mut ack = Ack::new(false);
+        let scenes = [false, true, true, false, true];
+        assert_eq!(
+            scenes.map(|running| ack.next(running)),
+            [false, true, false, false, true]
+        );
+        // Ouvert par l'application en pleine draft : compté une fois.
+        let mut ack = Ack::new(true);
+        assert_eq!([ack.next(true), ack.next(true)], [true, false]);
+        // Ouvert par moi en pleine draft : cette draft ne compte pas, la suivante oui.
+        let mut ack = Ack::new(false);
+        assert_eq!(
+            [true, true, false, true].map(|running| ack.next(running)),
+            [false, false, false, true]
+        );
+    }
 
     /// Les commandes d'une scène de démo, lues dans les types que l'écran dessine.
     fn read(scene: &str) -> (StageView, GrimoireView) {

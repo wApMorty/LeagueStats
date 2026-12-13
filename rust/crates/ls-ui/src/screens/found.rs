@@ -27,7 +27,7 @@ use serde_json::json;
 use wasm_bindgen::JsCast as _;
 use web_sys::Element;
 
-use super::LcuFeed;
+use super::{AutoOpened, LcuFeed};
 use crate::{api, motion};
 
 /// Message d'une partie qui n'a pas abouti après l'acceptation.
@@ -269,6 +269,7 @@ struct Ctx {
     /// L'écran est démonté : plus rien ne s'exécute.
     dead: Arc<AtomicBool>,
     champ_select: RwSignal<bool>,
+    auto_opened: StoredValue<bool>,
     navigate: Rc<dyn Fn(&str)>,
 }
 
@@ -315,6 +316,7 @@ fn go_draft(ctx: &Ctx) -> bool {
     if here.as_deref() == Some("/draft") {
         return false;
     }
+    ctx.auto_opened.set_value(true);
     (ctx.navigate)("/draft");
     true
 }
@@ -738,6 +740,7 @@ pub(crate) fn Found() -> impl IntoView {
         busy: Cell::new(false),
         dead: Arc::clone(&dead),
         champ_select: expect_context::<ChampSelect>().0,
+        auto_opened: expect_context::<AutoOpened>().0,
         navigate: Rc::new(move |to| navigate(to, NavigateOptions::default())),
     });
 

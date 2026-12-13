@@ -5,7 +5,7 @@ use leptos_router::components::Router;
 use ls_domain::config::client::MOTION_DEFAULT;
 use ls_domain::view::{IngameView, StageView};
 
-use crate::screens::{ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, closed};
+use crate::screens::{AutoOpened, ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, closed};
 use crate::shell::{MotionMode, Shell, Status};
 use crate::{api, transition};
 
@@ -53,6 +53,7 @@ fn Client() -> impl IntoView {
     // La dernière scène de draft reçue : l'écran de draft la lit, il ne s'abonne pas lui-même.
     let draft = RwSignal::new(None::<StageView>);
     provide_context(DraftFeed(draft));
+    provide_context(AutoOpened(StoredValue::new(false)));
     api::on_draft(move |stage| draft.set(Some(stage)));
     // La dernière vue de l'écran « En partie », et la dernière ressource du client `LoL` qui a changé.
     let ingame = RwSignal::new(None::<IngameView>);

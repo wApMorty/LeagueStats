@@ -18,7 +18,7 @@ use leptos_router::path;
 use wasm_bindgen::JsCast;
 use web_sys::Element;
 
-pub(crate) use draft::DraftFeed;
+pub(crate) use draft::{AutoOpened, DraftFeed};
 pub(crate) use found::{CenterPill, ChampSelect, Found};
 pub(crate) use ingame::IngameFeed;
 pub(crate) use overlay::Overlay;

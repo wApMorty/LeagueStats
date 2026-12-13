@@ -127,7 +127,8 @@ fermés). Deux délais, comptés depuis l'entrée en champ select :
 
 - **draft vue** : première lecture de la draft par la boucle, seule mesure du Python ;
 - **draft affichée** : accusé du front une fois la scène dessinée, écrit une fois par draft. C'est sur elle que
-  porte le seuil bloquant du critère 7 : **p90 ≤ 1 s**. Une draft regardée depuis un autre écran ne compte pas.
+  porte le seuil bloquant du critère 7 : **p90 ≤ 1 s**. Ne comptent que les drafts dont l'écran était déjà
+  ouvert, ou que l'application a ouvert seule (partie trouvée).
 
 ```bash
 python scripts/parity/baseline.py --logs <dossier de la base>/logs
