@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM scrape_archives WHERE id NOT IN (SELECT id FROM scrape_archives ORDER BY id DESC LIMIT ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "ba7eedfeb90109844316d53c93d587e6ff39b10e3ff7f8ea1e76f42dabd98ff1"
+}

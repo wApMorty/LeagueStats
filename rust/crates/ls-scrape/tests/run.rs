@@ -15,6 +15,7 @@ use ls_db::repo::reference::{
     ChampionRow, ChampionScoreRow, MatchupRow, insert_champion_scores, insert_champions,
     insert_matchups, list_champion_scores, list_champions, list_matchups, list_synergies,
 };
+use ls_db::repo::scrape_archives::list_archives;
 use ls_db::repo::scrape_runs::list_scrape_runs;
 use ls_domain::Role;
 use ls_scrape::rules::Thresholds;
@@ -195,7 +196,7 @@ async fn run_complet_ecrit_le_referentiel_et_un_run_ok() {
     let source = FakeSource::new(Arc::clone(&stop));
     let pages = AtomicUsize::new(0);
     let progress = |event: ScrapeEvent| {
-        if let ScrapeEvent::Plan { pages: n } = event {
+        if let ScrapeEvent::Plan { pages: n, .. } = event {
             pages.store(n, Ordering::SeqCst);
         }
     };
@@ -283,6 +284,7 @@ async fn completude_bloquante_laisse_le_referentiel_intact() {
     assert_eq!(list_matchups(&db).await.unwrap(), avant);
     assert_eq!(list_champions(&db).await.unwrap().len(), 2);
     assert_eq!(list_scrape_runs(&db).await.unwrap(), vec![row]);
+    assert!(list_archives(&db).await.unwrap().is_empty());
 }
 
 #[tokio::test]
@@ -300,6 +302,7 @@ async fn arret_avant_la_deuxieme_requete_n_ecrit_rien() {
     assert!(matches!(err, ScrapeError::Stopped), "{err:?}");
     assert_eq!(source.requests.load(Ordering::SeqCst), 1);
     assert_eq!(list_matchups(&db).await.unwrap(), avant);
+    assert!(list_archives(&db).await.unwrap().is_empty());
     let runs = list_scrape_runs(&db).await.unwrap();
     assert_eq!(runs.len(), 1);
     assert_eq!(runs[0].status, "failed");
@@ -370,4 +373,68 @@ async fn page_d_un_autre_poste_comptee_en_echec() {
             .iter()
             .any(|m| m.champion_id == 126 && m.role == "middle")
     );
+}
+
+/// Cinq scrapes : le référentiel importé (archive 0) puis quatre remplacés, dont trois gardés.
+#[tokio::test]
+async fn chaque_scrape_archive_le_referentiel_remplace_et_garde_les_trois_derniers() {
+    let db = base_existante().await;
+    let importe = list_matchups(&db).await.unwrap();
+    let stop = Arc::new(AtomicBool::new(false));
+    let source = FakeSource::new(Arc::clone(&stop));
+    let mut ends = Vec::new();
+    for pass in 0..5 {
+        let row = run(&db, &source, "master_plus", &low(), &quiet, &stop)
+            .await
+            .unwrap();
+        ends.push(row.finished_ms);
+        if pass == 0 {
+            let archives = list_archives(&db).await.unwrap();
+            assert_eq!(archives.len(), 1);
+            assert_eq!(archives[0].scraped_ms, 0);
+            assert_eq!(archives[0].content.matchups, importe);
+        }
+    }
+
+    let archives = list_archives(&db).await.unwrap();
+
+    let kept: Vec<i64> = archives.iter().map(|a| a.scraped_ms).collect();
+    assert_eq!(kept, [ends[3], ends[2], ends[1]]);
+    assert_eq!(
+        archives[0].content.synergies,
+        list_synergies(&db).await.unwrap()
+    );
+    assert!(!archives[0].content.roles.is_empty());
+}
+
+#[tokio::test]
+async fn la_progression_donne_les_pages_par_poste_et_le_debut_de_chacune() {
+    let db = Db::open_in_memory().await.unwrap();
+    let stop = Arc::new(AtomicBool::new(false));
+    let source = FakeSource::new(Arc::clone(&stop));
+    let events = std::sync::Mutex::new(Vec::new());
+    let progress = |event: ScrapeEvent| events.lock().unwrap().push(event);
+
+    run(&db, &source, "master_plus", &low(), &progress, &stop)
+        .await
+        .unwrap();
+
+    let events = events.into_inner().unwrap();
+    // 3 champions, joués top, jungle et middle.
+    assert!(events.contains(&ScrapeEvent::Plan {
+        pages: 9,
+        lanes: [3, 3, 3, 0, 0],
+    }));
+    let pages: Vec<_> = events
+        .iter()
+        .enumerate()
+        .filter_map(|(at, event)| match event {
+            ScrapeEvent::Page { champion, lane, .. } => Some((at, *champion, *lane)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(pages.len(), 9);
+    for (at, champion, lane) in pages {
+        assert!(events[..at].contains(&ScrapeEvent::Start { champion, lane }));
+    }
 }

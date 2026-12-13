@@ -3,6 +3,7 @@
 //! Les `insert_*` écrivent dans une connexion fournie (typiquement une transaction de
 //! [`Db::begin`](crate::Db::begin)) ; les `list_*` relisent la base, triées par clé.
 
+use serde::{Deserialize, Serialize};
 use sqlx::SqliteConnection;
 
 use crate::{Db, DbError};
@@ -21,7 +22,7 @@ pub struct ChampionRow {
 }
 
 /// Ligne de `champion_roles` : part d'un champion dans un poste.
-#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 pub struct ChampionRoleRow {
     /// Champion concerné.
     pub champion_id: i64,
@@ -32,7 +33,7 @@ pub struct ChampionRoleRow {
 }
 
 /// Ligne de `matchups` : mesures d'un champion face à un adversaire dans un poste.
-#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 pub struct MatchupRow {
     /// Champion mesuré.
     pub champion_id: i64,
@@ -53,7 +54,7 @@ pub struct MatchupRow {
 }
 
 /// Ligne de `synergies` : mesures d'un champion avec un allié dans un poste.
-#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, sqlx::FromRow)]
 pub struct SynergyRow {
     /// Champion mesuré.
     pub champion_id: i64,

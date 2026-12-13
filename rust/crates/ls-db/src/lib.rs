@@ -82,11 +82,15 @@ impl Db {
 
     /// Ouvre une transaction : les dépôts y écrivent, rien n'est visible avant `commit`.
     ///
+    /// `IMMEDIATE` : le verrou d'écriture est pris tout de suite, en attendant son tour. Une
+    /// transaction différée qui lit avant d'écrire échouerait sans attendre si une autre connexion a
+    /// validé entre-temps (`SQLITE_BUSY_SNAPSHOT`).
+    ///
     /// # Errors
     ///
     /// Échec d'acquisition de la connexion.
     pub async fn begin(&self) -> Result<Transaction<'static, Sqlite>, DbError> {
-        Ok(self.pool.begin().await?)
+        Ok(self.pool.begin_with("BEGIN IMMEDIATE").await?)
     }
 
     /// Bruts d'une partie, décompressés ; `None` si la partie n'est pas enregistrée.

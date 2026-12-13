@@ -35,3 +35,33 @@ async fn base_en_memoire_garde_ses_donnees_entre_deux_requetes() {
     .unwrap();
     assert_eq!(tables, 1);
 }
+
+/// Une transaction qui lit puis écrit (archive du scrape) ne doit pas échouer parce que la boucle du
+/// Live Coach a écrit entre-temps : l'autre écriture attend son tour.
+#[tokio::test]
+async fn une_transaction_qui_lit_avant_d_ecrire_garde_son_tour() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("leaguestats.db");
+    let db = Db::open(&path).await.unwrap();
+    let other = Db::open(&path).await.unwrap();
+    let mut tx = db.begin().await.unwrap();
+    sqlx::query_scalar!("SELECT id FROM champions ORDER BY id LIMIT 1")
+        .fetch_optional(&mut *tx)
+        .await
+        .unwrap();
+    let concurrent = tokio::spawn(async move {
+        let mut tx = other.begin().await?;
+        sqlx::query!("INSERT INTO champions (id, slug, name) VALUES (9, 'Autre', 'Autre')")
+            .execute(&mut *tx)
+            .await?;
+        tx.commit().await.map_err(ls_db::DbError::from)
+    });
+    tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+
+    sqlx::query!("DELETE FROM synergies")
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    concurrent.await.unwrap().unwrap();
+}

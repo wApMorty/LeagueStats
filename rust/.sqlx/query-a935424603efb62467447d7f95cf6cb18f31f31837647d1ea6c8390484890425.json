@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT finished_ms FROM scrape_runs WHERE status IN ('ok', 'partial') ORDER BY id DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "finished_ms",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_runs",
+            "name": "finished_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a935424603efb62467447d7f95cf6cb18f31f31837647d1ea6c8390484890425"
+}

@@ -31,6 +31,10 @@ pub const SCRAPE_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) A
 /// Nombre de pages scrapées en parallèle.
 pub const SCRAPE_CONCURRENCY: usize = 4;
 
+/// (`data_quality_config.BACKUP_RETENTION`) Référentiels remplacés gardés en archive, pour la
+/// moyenne du générateur de pool.
+pub const SCRAPE_ARCHIVES_KEPT: i64 = 3;
+
 /// Pause en millisecondes avant chaque requête de scrape.
 pub const SCRAPE_REQUEST_DELAY_MS: u64 = 250;
 

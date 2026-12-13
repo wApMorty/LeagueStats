@@ -109,10 +109,11 @@ impl Progress {
     fn report(&self, event: ScrapeEvent) {
         match event {
             ScrapeEvent::Step(name) => println!("[INFO] étape : {name}"),
-            ScrapeEvent::Plan { pages } => {
+            ScrapeEvent::Plan { pages, .. } => {
                 self.total.store(pages, Ordering::Relaxed);
                 println!("[INFO] Plan : {pages} pages");
             }
+            ScrapeEvent::Start { .. } => {}
             ScrapeEvent::Page { .. } => {
                 let done = self.done.fetch_add(1, Ordering::Relaxed) + 1;
                 let total = self.total.load(Ordering::Relaxed);

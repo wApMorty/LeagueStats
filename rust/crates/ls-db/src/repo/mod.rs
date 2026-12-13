@@ -12,5 +12,6 @@ pub mod pools;
 pub mod predictions;
 pub mod ranks;
 pub mod reference;
+pub mod scrape_archives;
 pub mod scrape_runs;
 pub mod settings;

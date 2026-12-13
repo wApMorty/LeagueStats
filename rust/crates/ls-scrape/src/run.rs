@@ -10,6 +10,7 @@ use ls_db::Db;
 use ls_db::repo::reference::{
     ChampionRoleRow, ChampionRow, MatchupRow, SynergyRow, replace_scraped,
 };
+use ls_db::repo::scrape_archives::archive_current;
 use ls_db::repo::scrape_runs::{ScrapeRunRow, insert_scrape_run};
 use ls_domain::champion_name::normalize_for_url;
 use ls_domain::config::{LOLALYTICS_WINDOW, SCRAPE_CONCURRENCY};
@@ -32,6 +33,15 @@ pub enum ScrapeEvent {
     Plan {
         /// Couples (champion, poste) retenus.
         pages: usize,
+        /// Les mêmes par poste, dans l'ordre de `Role::ALL`.
+        lanes: [usize; 5],
+    },
+    /// Un couple (champion, poste) part en lecture.
+    Start {
+        /// Champion scrapé.
+        champion: ChampionId,
+        /// Poste scrapé.
+        lane: Role,
     },
     /// Un couple (champion, poste) lu : page de build et équipes.
     Page {
@@ -189,7 +199,14 @@ async fn scrape(
     }
 
     progress(ScrapeEvent::Step("pages"));
-    progress(ScrapeEvent::Plan { pages: pairs.len() });
+    let mut lanes = [0; 5];
+    for (_, _, lane) in &pairs {
+        lanes[role_index(*lane)] += 1;
+    }
+    progress(ScrapeEvent::Plan {
+        pages: pairs.len(),
+        lanes,
+    });
     let outcomes = read_lanes(source, &pairs, tier, t, progress, stop).await?;
 
     let (matchups, synergies, dropped) = assemble(&outcomes, &known, &mut tally);
@@ -227,6 +244,7 @@ async fn scrape(
     check(stop)?;
     progress(ScrapeEvent::Step("écriture"));
     let mut tx = db.begin().await?;
+    archive_current(&mut tx).await?;
     replace_scraped(&mut tx, &champions, &roles, &matchups, &synergies).await?;
     tx.commit().await.map_err(ls_db::DbError::from)?;
     row.matchups = i64::try_from(matchups.len()).unwrap_or(i64::MAX);
@@ -283,6 +301,7 @@ async fn read_lanes(
     stream::iter(pairs.iter().map(|&(champion, slug, lane)| async move {
         let started = Instant::now();
         check(stop)?;
+        progress(ScrapeEvent::Start { champion, lane });
         let matchups = match source.build_page(slug, Some(lane), tier).await {
             Ok(html) => parse_build_page(&html)
                 .and_then(|page| {
