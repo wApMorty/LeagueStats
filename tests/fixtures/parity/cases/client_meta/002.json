@@ -1,0 +1,1356 @@
+{
+ "input": {
+  "active": null,
+  "by_role": {
+   "bottom": "Vide",
+   "jungle": "Vide",
+   "middle": "Vide",
+   "support": "Vide",
+   "top": "Mon top"
+  },
+  "champion": "",
+  "db": "parity",
+  "entrant": "",
+  "exclusions": {},
+  "k": [
+   1552.0,
+   5854.9
+  ],
+  "label": "page middle",
+  "meta_lane": null,
+  "mode": "",
+  "notice": null,
+  "op": "view",
+  "passes": {},
+  "pools": [
+   {
+    "champions": [
+     "Ambessa",
+     "Yorick",
+     "Olaf"
+    ],
+    "description": "",
+    "name": "Mon top",
+    "role": "top"
+   },
+   {
+    "champions": [],
+    "description": "",
+    "name": "Vide",
+    "role": "custom"
+   }
+  ],
+  "poste": "middle",
+  "retirer": "0",
+  "scrapes": [
+   1795624043814
+  ],
+  "sortant": "",
+  "system": {},
+  "taille": ""
+ },
+ "output": {
+  "after": {
+   "active": null,
+   "by_role": {
+    "bottom": "Vide",
+    "jungle": "Vide",
+    "middle": "Vide",
+    "support": "Vide",
+    "top": "Mon top"
+   },
+   "exclusions": {},
+   "meta_lane": "middle",
+   "passes": {},
+   "pools": {
+    "Mon top": [
+     "Ambessa",
+     "Yorick",
+     "Olaf"
+    ],
+    "Vide": []
+   }
+  },
+  "reload": false,
+  "view": {
+   "aside": {
+    "card": null,
+    "champion_names": [
+     "Aatrox",
+     "Ahri",
+     "Akali",
+     "Akshan",
+     "Alistar",
+     "Ambessa",
+     "Amumu",
+     "Anivia",
+     "Annie",
+     "Aphelios",
+     "Ashe",
+     "AurelionSol",
+     "Aurora",
+     "Azir",
+     "Bard",
+     "Belveth",
+     "Blitzcrank",
+     "Brand",
+     "Braum",
+     "Briar",
+     "Caitlyn",
+     "Camille",
+     "Cassiopeia",
+     "Chogath",
+     "Corki",
+     "Darius",
+     "Diana",
+     "DrMundo",
+     "Draven",
+     "Ekko",
+     "Elise",
+     "Evelynn",
+     "Ezreal",
+     "Fiddlesticks",
+     "Fiora",
+     "Fizz",
+     "Galio",
+     "Gangplank",
+     "Garen",
+     "Gnar",
+     "Gragas",
+     "Graves",
+     "Gwen",
+     "Hecarim",
+     "Heimerdinger",
+     "Hwei",
+     "Illaoi",
+     "Irelia",
+     "Ivern",
+     "Janna",
+     "JarvanIV",
+     "Jax",
+     "Jayce",
+     "Jhin",
+     "Jinx",
+     "KSante",
+     "Kaisa",
+     "Kalista",
+     "Karma",
+     "Karthus",
+     "Kassadin",
+     "Katarina",
+     "Kayle",
+     "Kayn",
+     "Kennen",
+     "Khazix",
+     "Kindred",
+     "Kled",
+     "KogMaw",
+     "Leblanc",
+     "LeeSin",
+     "Leona",
+     "Lillia",
+     "Lissandra",
+     "Locke",
+     "Lucian",
+     "Lulu",
+     "Lux",
+     "Malphite",
+     "Malzahar",
+     "Maokai",
+     "MasterYi",
+     "Mel",
+     "Milio",
+     "MissFortune",
+     "MonkeyKing",
+     "Mordekaiser",
+     "Morgana",
+     "Naafiri",
+     "Nami",
+     "Nasus",
+     "Nautilus",
+     "Neeko",
+     "Nidalee",
+     "Nilah",
+     "Nocturne",
+     "Nunu",
+     "Olaf",
+     "Orianna",
+     "Ornn",
+     "Pantheon",
+     "Poppy",
+     "Pyke",
+     "Qiyana",
+     "Quinn",
+     "Rakan",
+     "Rammus",
+     "RekSai",
+     "Rell",
+     "Renata",
+     "Renekton",
+     "Rengar",
+     "Riven",
+     "Rumble",
+     "Ryze",
+     "Samira",
+     "Sejuani",
+     "Senna",
+     "Seraphine",
+     "Sett",
+     "Shaco",
+     "Shen",
+     "Shyvana",
+     "Singed",
+     "Sion",
+     "Sivir",
+     "Skarner",
+     "Smolder",
+     "Sona",
+     "Soraka",
+     "Swain",
+     "Sylas",
+     "Syndra",
+     "TahmKench",
+     "Taliyah",
+     "Talon",
+     "Taric",
+     "Teemo",
+     "Thresh",
+     "Tristana",
+     "Trundle",
+     "Tryndamere",
+     "TwistedFate",
+     "Twitch",
+     "Udyr",
+     "Urgot",
+     "Varus",
+     "Vayne",
+     "Veigar",
+     "Velkoz",
+     "Vex",
+     "Vi",
+     "Viego",
+     "Viktor",
+     "Vladimir",
+     "Volibear",
+     "Warwick",
+     "Xayah",
+     "Xerath",
+     "XinZhao",
+     "Yasuo",
+     "Yone",
+     "Yorick",
+     "Yunara",
+     "Yuumi",
+     "Zaahen",
+     "Zac",
+     "Zed",
+     "Zeri",
+     "Ziggs",
+     "Zilean",
+     "Zoe",
+     "Zyra"
+    ],
+    "drag_px": 80,
+    "exclusions": [],
+    "generated": null,
+    "lane": "middle",
+    "message": "Aucun échange ne fait gagner ce pool sur les données du 25 nov.",
+    "mode": "moyenne",
+    "notice": null,
+    "pool": {
+     "champions": [],
+     "editable": true,
+     "name": "Vide"
+    },
+    "remaining": 0,
+    "size": 5,
+    "sizes": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "tree": {
+     "blind": [],
+     "rows": []
+    },
+    "version_label": "du 25 nov."
+   },
+   "empty": false,
+   "histogram": [
+    {
+     "champions": [],
+     "label": "≤ −1,00",
+     "tone": "down"
+    },
+    {
+     "champions": [],
+     "label": "",
+     "tone": "down"
+    },
+    {
+     "champions": [],
+     "label": "−0,80",
+     "tone": "down"
+    },
+    {
+     "champions": [],
+     "label": "",
+     "tone": "down"
+    },
+    {
+     "champions": [],
+     "label": "−0,60",
+     "tone": "down"
+    },
+    {
+     "champions": [],
+     "label": "",
+     "tone": "down"
+    },
+    {
+     "champions": [],
+     "label": "−0,40",
+     "tone": "down"
+    },
+    {
+     "champions": [],
+     "label": "",
+     "tone": "down"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Leblanc.png",
+       "mine": false,
+       "name": "Leblanc",
+       "value": "−0,16"
+      },
+      {
+       "img": "/assets/champion/Akali.png",
+       "mine": false,
+       "name": "Akali",
+       "value": "−0,16"
+      },
+      {
+       "img": "/assets/champion/Viktor.png",
+       "mine": false,
+       "name": "Viktor",
+       "value": "−0,16"
+      },
+      {
+       "img": "/assets/champion/Katarina.png",
+       "mine": false,
+       "name": "Katarina",
+       "value": "−0,17"
+      },
+      {
+       "img": "/assets/champion/Cassiopeia.png",
+       "mine": false,
+       "name": "Cassiopeia",
+       "value": "−0,18"
+      },
+      {
+       "img": "/assets/champion/Yasuo.png",
+       "mine": false,
+       "name": "Yasuo",
+       "value": "−0,21"
+      }
+     ],
+     "label": "−0,20",
+     "tone": "down"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Locke.png",
+       "mine": false,
+       "name": "Locke",
+       "value": "−0,06"
+      },
+      {
+       "img": "/assets/champion/Ryze.png",
+       "mine": false,
+       "name": "Ryze",
+       "value": "−0,08"
+      },
+      {
+       "img": "/assets/champion/Anivia.png",
+       "mine": false,
+       "name": "Anivia",
+       "value": "−0,08"
+      },
+      {
+       "img": "/assets/champion/Morgana.png",
+       "mine": false,
+       "name": "Morgana",
+       "value": "−0,09"
+      },
+      {
+       "img": "/assets/champion/Zed.png",
+       "mine": false,
+       "name": "Zed",
+       "value": "−0,09"
+      },
+      {
+       "img": "/assets/champion/Orianna.png",
+       "mine": false,
+       "name": "Orianna",
+       "value": "−0,09"
+      },
+      {
+       "img": "/assets/champion/Ahri.png",
+       "mine": false,
+       "name": "Ahri",
+       "value": "−0,09"
+      },
+      {
+       "img": "/assets/champion/Corki.png",
+       "mine": false,
+       "name": "Corki",
+       "value": "−0,09"
+      }
+     ],
+     "label": "",
+     "tone": "down"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Talon.png",
+       "mine": false,
+       "name": "Talon",
+       "value": "−0,00"
+      },
+      {
+       "img": "/assets/champion/Sylas.png",
+       "mine": false,
+       "name": "Sylas",
+       "value": "+0,01"
+      },
+      {
+       "img": "/assets/champion/Irelia.png",
+       "mine": false,
+       "name": "Irelia",
+       "value": "+0,01"
+      },
+      {
+       "img": "/assets/champion/Syndra.png",
+       "mine": false,
+       "name": "Syndra",
+       "value": "−0,01"
+      },
+      {
+       "img": "/assets/champion/Qiyana.png",
+       "mine": false,
+       "name": "Qiyana",
+       "value": "+0,01"
+      },
+      {
+       "img": "/assets/champion/Brand.png",
+       "mine": false,
+       "name": "Brand",
+       "value": "−0,02"
+      },
+      {
+       "img": "/assets/champion/Ezreal.png",
+       "mine": false,
+       "name": "Ezreal",
+       "value": "−0,02"
+      },
+      {
+       "img": "/assets/champion/Zoe.png",
+       "mine": false,
+       "name": "Zoe",
+       "value": "−0,02"
+      },
+      {
+       "img": "/assets/champion/Fizz.png",
+       "mine": false,
+       "name": "Fizz",
+       "value": "+0,02"
+      },
+      {
+       "img": "/assets/champion/Veigar.png",
+       "mine": false,
+       "name": "Veigar",
+       "value": "−0,02"
+      },
+      {
+       "img": "/assets/champion/KogMaw.png",
+       "mine": false,
+       "name": "KogMaw",
+       "value": "−0,02"
+      },
+      {
+       "img": "/assets/champion/Lux.png",
+       "mine": false,
+       "name": "Lux",
+       "value": "−0,03"
+      },
+      {
+       "img": "/assets/champion/Neeko.png",
+       "mine": false,
+       "name": "Neeko",
+       "value": "−0,03"
+      },
+      {
+       "img": "/assets/champion/Ekko.png",
+       "mine": false,
+       "name": "Ekko",
+       "value": "+0,04"
+      },
+      {
+       "img": "/assets/champion/Singed.png",
+       "mine": false,
+       "name": "Singed",
+       "value": "+0,04"
+      },
+      {
+       "img": "/assets/champion/Hwei.png",
+       "mine": false,
+       "name": "Hwei",
+       "value": "+0,04"
+      },
+      {
+       "img": "/assets/champion/Azir.png",
+       "mine": false,
+       "name": "Azir",
+       "value": "−0,04"
+      },
+      {
+       "img": "/assets/champion/Quinn.png",
+       "mine": false,
+       "name": "Quinn",
+       "value": "−0,04"
+      },
+      {
+       "img": "/assets/champion/Vladimir.png",
+       "mine": false,
+       "name": "Vladimir",
+       "value": "+0,05"
+      },
+      {
+       "img": "/assets/champion/Tristana.png",
+       "mine": false,
+       "name": "Tristana",
+       "value": "+0,05"
+      }
+     ],
+     "label": "+0,00",
+     "tone": ""
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Akshan.png",
+       "mine": false,
+       "name": "Akshan",
+       "value": "+0,05"
+      },
+      {
+       "img": "/assets/champion/Zilean.png",
+       "mine": false,
+       "name": "Zilean",
+       "value": "+0,06"
+      },
+      {
+       "img": "/assets/champion/Aurora.png",
+       "mine": false,
+       "name": "Aurora",
+       "value": "+0,08"
+      },
+      {
+       "img": "/assets/champion/Velkoz.png",
+       "mine": false,
+       "name": "Velkoz",
+       "value": "+0,08"
+      },
+      {
+       "img": "/assets/champion/Yone.png",
+       "mine": false,
+       "name": "Yone",
+       "value": "+0,08"
+      },
+      {
+       "img": "/assets/champion/Kayle.png",
+       "mine": false,
+       "name": "Kayle",
+       "value": "+0,08"
+      },
+      {
+       "img": "/assets/champion/Swain.png",
+       "mine": false,
+       "name": "Swain",
+       "value": "+0,09"
+      },
+      {
+       "img": "/assets/champion/Jayce.png",
+       "mine": false,
+       "name": "Jayce",
+       "value": "+0,09"
+      },
+      {
+       "img": "/assets/champion/Chogath.png",
+       "mine": false,
+       "name": "Chogath",
+       "value": "+0,10"
+      },
+      {
+       "img": "/assets/champion/TwistedFate.png",
+       "mine": false,
+       "name": "TwistedFate",
+       "value": "+0,10"
+      },
+      {
+       "img": "/assets/champion/Diana.png",
+       "mine": false,
+       "name": "Diana",
+       "value": "+0,10"
+      },
+      {
+       "img": "/assets/champion/Gwen.png",
+       "mine": false,
+       "name": "Gwen",
+       "value": "+0,11"
+      },
+      {
+       "img": "/assets/champion/Gangplank.png",
+       "mine": false,
+       "name": "Gangplank",
+       "value": "+0,12"
+      }
+     ],
+     "label": "",
+     "tone": "up"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Annie.png",
+       "mine": false,
+       "name": "Annie",
+       "value": "+0,15"
+      },
+      {
+       "img": "/assets/champion/Malzahar.png",
+       "mine": false,
+       "name": "Malzahar",
+       "value": "+0,15"
+      },
+      {
+       "img": "/assets/champion/Ziggs.png",
+       "mine": false,
+       "name": "Ziggs",
+       "value": "+0,16"
+      },
+      {
+       "img": "/assets/champion/Garen.png",
+       "mine": false,
+       "name": "Garen",
+       "value": "+0,17"
+      },
+      {
+       "img": "/assets/champion/Nunu.png",
+       "mine": false,
+       "name": "Nunu",
+       "value": "+0,17"
+      },
+      {
+       "img": "/assets/champion/Lissandra.png",
+       "mine": false,
+       "name": "Lissandra",
+       "value": "+0,17"
+      },
+      {
+       "img": "/assets/champion/Karthus.png",
+       "mine": false,
+       "name": "Karthus",
+       "value": "+0,19"
+      },
+      {
+       "img": "/assets/champion/Kassadin.png",
+       "mine": false,
+       "name": "Kassadin",
+       "value": "+0,19"
+      },
+      {
+       "img": "/assets/champion/AurelionSol.png",
+       "mine": false,
+       "name": "AurelionSol",
+       "value": "+0,19"
+      },
+      {
+       "img": "/assets/champion/Naafiri.png",
+       "mine": false,
+       "name": "Naafiri",
+       "value": "+0,22"
+      },
+      {
+       "img": "/assets/champion/Taliyah.png",
+       "mine": false,
+       "name": "Taliyah",
+       "value": "+0,22"
+      },
+      {
+       "img": "/assets/champion/Heimerdinger.png",
+       "mine": false,
+       "name": "Heimerdinger",
+       "value": "+0,23"
+      },
+      {
+       "img": "/assets/champion/Mel.png",
+       "mine": false,
+       "name": "Mel",
+       "value": "+0,25"
+      }
+     ],
+     "label": "+0,20",
+     "tone": "up"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Galio.png",
+       "mine": false,
+       "name": "Galio",
+       "value": "+0,26"
+      },
+      {
+       "img": "/assets/champion/Gragas.png",
+       "mine": false,
+       "name": "Gragas",
+       "value": "+0,29"
+      },
+      {
+       "img": "/assets/champion/Kennen.png",
+       "mine": false,
+       "name": "Kennen",
+       "value": "+0,33"
+      },
+      {
+       "img": "/assets/champion/Tryndamere.png",
+       "mine": false,
+       "name": "Tryndamere",
+       "value": "+0,34"
+      }
+     ],
+     "label": "",
+     "tone": "up"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Xerath.png",
+       "mine": false,
+       "name": "Xerath",
+       "value": "+0,35"
+      },
+      {
+       "img": "/assets/champion/Nasus.png",
+       "mine": false,
+       "name": "Nasus",
+       "value": "+0,43"
+      }
+     ],
+     "label": "+0,40",
+     "tone": "up"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Sion.png",
+       "mine": false,
+       "name": "Sion",
+       "value": "+0,50"
+      },
+      {
+       "img": "/assets/champion/Vex.png",
+       "mine": false,
+       "name": "Vex",
+       "value": "+0,52"
+      }
+     ],
+     "label": "",
+     "tone": "up"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Pantheon.png",
+       "mine": false,
+       "name": "Pantheon",
+       "value": "+0,57"
+      },
+      {
+       "img": "/assets/champion/Riven.png",
+       "mine": false,
+       "name": "Riven",
+       "value": "+0,62"
+      }
+     ],
+     "label": "+0,60",
+     "tone": "up"
+    },
+    {
+     "champions": [],
+     "label": "",
+     "tone": "up"
+    },
+    {
+     "champions": [],
+     "label": "+0,80",
+     "tone": "up"
+    },
+    {
+     "champions": [],
+     "label": "",
+     "tone": "up"
+    },
+    {
+     "champions": [
+      {
+       "img": "/assets/champion/Malphite.png",
+       "mine": false,
+       "name": "Malphite",
+       "value": "+1,84"
+      },
+      {
+       "img": "/assets/champion/Smolder.png",
+       "mine": false,
+       "name": "Smolder",
+       "value": "+2,79"
+      }
+     ],
+     "label": "≥ +1,00",
+     "tone": "up"
+    }
+   ],
+   "lanes": [
+    {
+     "key": "top",
+     "label": "Top",
+     "on": false
+    },
+    {
+     "key": "jungle",
+     "label": "Jungle",
+     "on": false
+    },
+    {
+     "key": "middle",
+     "label": "Mid",
+     "on": true
+    },
+    {
+     "key": "bottom",
+     "label": "Bot",
+     "on": false
+    },
+    {
+     "key": "support",
+     "label": "Support",
+     "on": false
+    }
+   ],
+   "matchups": {
+    "columns": [
+     {
+      "label": "Top",
+      "mine": false
+     },
+     {
+      "label": "Jungle",
+      "mine": false
+     },
+     {
+      "label": "Mid",
+      "mine": true
+     },
+     {
+      "label": "Bot",
+      "mine": false
+     },
+     {
+      "label": "Support",
+      "mine": false
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "alpha": 0.73,
+        "mine": false,
+        "text": "+73 %",
+        "title": "2,10 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.09,
+        "mine": false,
+        "text": "−9 %",
+        "title": "1,11 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.18,
+        "mine": true,
+        "text": "−18 %",
+        "title": "0,99 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.25,
+        "mine": false,
+        "text": "−25 %",
+        "title": "0,92 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.22,
+        "mine": false,
+        "text": "−22 %",
+        "title": "0,95 pp de dispersion",
+        "tone": "down"
+       }
+      ],
+      "label": "Top",
+      "mine": false
+     },
+     {
+      "cells": [
+       {
+        "alpha": 0.13,
+        "mine": false,
+        "text": "−13 %",
+        "title": "1,04 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.21,
+        "mine": false,
+        "text": "+21 %",
+        "title": "1,45 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.0,
+        "mine": true,
+        "text": "+0 %",
+        "title": "1,20 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.13,
+        "mine": false,
+        "text": "−13 %",
+        "title": "1,04 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.05,
+        "mine": false,
+        "text": "+5 %",
+        "title": "1,26 pp de dispersion",
+        "tone": "up"
+       }
+      ],
+      "label": "Jungle",
+      "mine": false
+     },
+     {
+      "cells": [
+       {
+        "alpha": 0.16,
+        "mine": true,
+        "text": "−16 %",
+        "title": "1,06 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.03,
+        "mine": true,
+        "text": "+3 %",
+        "title": "1,30 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.51,
+        "mine": true,
+        "text": "+51 %",
+        "title": "1,90 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.23,
+        "mine": true,
+        "text": "−23 %",
+        "title": "0,97 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.16,
+        "mine": true,
+        "text": "−16 %",
+        "title": "1,06 pp de dispersion",
+        "tone": "down"
+       }
+      ],
+      "label": "Mid",
+      "mine": true
+     },
+     {
+      "cells": [
+       {
+        "alpha": 0.19,
+        "mine": false,
+        "text": "−19 %",
+        "title": "0,94 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.03,
+        "mine": false,
+        "text": "−3 %",
+        "title": "1,13 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.17,
+        "mine": true,
+        "text": "−17 %",
+        "title": "0,97 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.14,
+        "mine": false,
+        "text": "+14 %",
+        "title": "1,33 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.26,
+        "mine": false,
+        "text": "+26 %",
+        "title": "1,47 pp de dispersion",
+        "tone": "up"
+       }
+      ],
+      "label": "Bot",
+      "mine": false
+     },
+     {
+      "cells": [
+       {
+        "alpha": 0.32,
+        "mine": false,
+        "text": "−32 %",
+        "title": "0,82 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.07,
+        "mine": false,
+        "text": "+7 %",
+        "title": "1,28 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.14,
+        "mine": true,
+        "text": "−14 %",
+        "title": "1,03 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.13,
+        "mine": false,
+        "text": "+13 %",
+        "title": "1,36 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.27,
+        "mine": false,
+        "text": "+27 %",
+        "title": "1,52 pp de dispersion",
+        "tone": "up"
+       }
+      ],
+      "label": "Support",
+      "mine": false
+     }
+    ]
+   },
+   "picks": [
+    {
+     "label": "Bot",
+     "mine": false,
+     "side": "blue",
+     "slot": 1
+    },
+    {
+     "label": "Support",
+     "mine": false,
+     "side": "red",
+     "slot": 2
+    },
+    {
+     "label": "Bot",
+     "mine": false,
+     "side": "red",
+     "slot": 3
+    },
+    {
+     "label": "Support",
+     "mine": false,
+     "side": "blue",
+     "slot": 4
+    },
+    {
+     "label": "Jungle",
+     "mine": false,
+     "side": "blue",
+     "slot": 5
+    },
+    {
+     "label": "Jungle",
+     "mine": false,
+     "side": "red",
+     "slot": 6
+    },
+    {
+     "label": "Mid",
+     "mine": true,
+     "side": "red",
+     "slot": 7
+    },
+    {
+     "label": "Mid",
+     "mine": true,
+     "side": "blue",
+     "slot": 8
+    },
+    {
+     "label": "Top",
+     "mine": false,
+     "side": "blue",
+     "slot": 9
+    },
+    {
+     "label": "Top",
+     "mine": false,
+     "side": "red",
+     "slot": 10
+    }
+   ],
+   "synergies": {
+    "columns": [
+     {
+      "label": "Top",
+      "mine": false
+     },
+     {
+      "label": "Jungle",
+      "mine": false
+     },
+     {
+      "label": "Mid",
+      "mine": true
+     },
+     {
+      "label": "Bot",
+      "mine": false
+     },
+     {
+      "label": "Support",
+      "mine": false
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       null,
+       {
+        "alpha": 0.44,
+        "mine": false,
+        "text": "+44 %",
+        "title": "0,62 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.11,
+        "mine": true,
+        "text": "+11 %",
+        "title": "0,48 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.43,
+        "mine": false,
+        "text": "−43 %",
+        "title": "0,25 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.12,
+        "mine": false,
+        "text": "−12 %",
+        "title": "0,38 pp de dispersion",
+        "tone": "down"
+       }
+      ],
+      "label": "Top",
+      "mine": false
+     },
+     {
+      "cells": [
+       {
+        "alpha": 0.09,
+        "mine": false,
+        "text": "−9 %",
+        "title": "0,56 pp de dispersion",
+        "tone": "down"
+       },
+       null,
+       {
+        "alpha": 0.24,
+        "mine": true,
+        "text": "+24 %",
+        "title": "0,77 pp de dispersion",
+        "tone": "up"
+       },
+       {
+        "alpha": 0.05,
+        "mine": false,
+        "text": "−5 %",
+        "title": "0,59 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.1,
+        "mine": false,
+        "text": "−10 %",
+        "title": "0,55 pp de dispersion",
+        "tone": "down"
+       }
+      ],
+      "label": "Jungle",
+      "mine": false
+     },
+     {
+      "cells": [
+       {
+        "alpha": 0.21,
+        "mine": true,
+        "text": "−21 %",
+        "title": "0,47 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.41,
+        "mine": true,
+        "text": "+41 %",
+        "title": "0,83 pp de dispersion",
+        "tone": "up"
+       },
+       null,
+       {
+        "alpha": 0.07,
+        "mine": true,
+        "text": "−7 %",
+        "title": "0,55 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.13,
+        "mine": true,
+        "text": "−13 %",
+        "title": "0,51 pp de dispersion",
+        "tone": "down"
+       }
+      ],
+      "label": "Mid",
+      "mine": true
+     },
+     {
+      "cells": [
+       {
+        "alpha": 0.59,
+        "mine": false,
+        "text": "−59 %",
+        "title": "0,28 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.1,
+        "mine": false,
+        "text": "−10 %",
+        "title": "0,62 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.13,
+        "mine": true,
+        "text": "−13 %",
+        "title": "0,59 pp de dispersion",
+        "tone": "down"
+       },
+       null,
+       {
+        "alpha": 0.82,
+        "mine": false,
+        "text": "+82 %",
+        "title": "1,24 pp de dispersion",
+        "tone": "up"
+       }
+      ],
+      "label": "Bot",
+      "mine": false
+     },
+     {
+      "cells": [
+       {
+        "alpha": 0.45,
+        "mine": false,
+        "text": "−45 %",
+        "title": "0,36 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.13,
+        "mine": false,
+        "text": "−13 %",
+        "title": "0,58 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.28,
+        "mine": true,
+        "text": "−28 %",
+        "title": "0,48 pp de dispersion",
+        "tone": "down"
+       },
+       {
+        "alpha": 0.87,
+        "mine": false,
+        "text": "+87 %",
+        "title": "1,24 pp de dispersion",
+        "tone": "up"
+       },
+       null
+      ],
+      "label": "Support",
+      "mine": false
+     }
+    ]
+   }
+  }
+ },
+ "probe": "client_meta",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

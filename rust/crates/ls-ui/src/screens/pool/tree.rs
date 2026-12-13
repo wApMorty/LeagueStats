@@ -48,7 +48,7 @@ fn counter_row(row: TreeRow) -> impl IntoView {
 }
 
 /// Le contenu du fragment : l'arbre, ou la raison de son absence, ou rien.
-fn content(tree: ls_domain::view::PoolTreeView) -> AnyView {
+pub(in crate::screens) fn content(tree: ls_domain::view::PoolTreeView) -> AnyView {
     match (tree.t, tree.message) {
         (Some(payload), _) if !payload.blind.is_empty() => {
             let table = if payload.rows.is_empty() {

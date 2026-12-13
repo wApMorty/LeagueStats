@@ -210,6 +210,24 @@ pub const ROLE_LABELS: [(&str, &str); 5] = [
     ("support", "Support"),
 ];
 
+/// (`BLINDABILITE_BIN_PP`) Largeur d'une colonne de l'histogramme de la Méta du poste, en points de winrate.
+pub const BLINDABILITE_BIN_PP: f64 = 0.1;
+
+/// (`BLINDABILITE_MAX_PP`) Borne de l'axe de l'histogramme de la Méta du poste, en points de winrate.
+pub const BLINDABILITE_MAX_PP: f64 = 1.0;
+
+/// Carte d'échange de la Méta du poste : durée de l'animation de sortie, en ms.
+pub const POOL_SWIPE_EXIT_MS: u64 = 220;
+
+/// Carte d'échange : distance de sortie, en largeurs de fenêtre.
+pub const POOL_SWIPE_EXIT_VW: i32 = 120;
+
+/// Carte d'échange : inclinaison de sortie, en degrés.
+pub const POOL_SWIPE_EXIT_DEG: i32 = 18;
+
+/// Carte d'échange : un degré d'inclinaison par ce nombre de pixels glissés.
+pub const POOL_SWIPE_TILT_PX: f64 = 20.0;
+
 /// Écran Pool : libellé de chaque poste, dans l'ordre de l'écran (`ROLE_LABELS` de `pools.py`, qui dit
 /// « ADC » là où la draft dit « Bot »).
 pub const POOL_ROLE_LABELS: [(&str, &str); 5] = [

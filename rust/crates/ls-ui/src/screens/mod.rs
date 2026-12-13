@@ -7,6 +7,7 @@ mod error;
 mod found;
 mod home;
 mod ingame;
+mod meta;
 mod overlay;
 mod pool;
 mod queue;
@@ -33,6 +34,7 @@ use draft::Draft;
 use error::ErrorPage;
 use home::Home;
 use ingame::InGame;
+use meta::{Meta, MetaRedirect};
 use pool::Pool;
 
 use crate::motion;
@@ -74,6 +76,9 @@ pub(crate) fn Screens() -> impl IntoView {
             <Route path=path!("/draft") view=Draft />
             <Route path=path!("/donnees") view=Data />
             <Route path=path!("/pool") view=Pool />
+            <Route path=path!("/meta") view=Meta />
+            <Route path=path!("/blindabilite") view=MetaRedirect />
+            <Route path=path!("/pool/suggestions") view=MetaRedirect />
             <Route path=path!("/en-partie") view=InGame />
         </Routes>
     }

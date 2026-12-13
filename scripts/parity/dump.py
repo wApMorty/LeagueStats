@@ -236,6 +236,10 @@ Sondes :
   `edit` de `pools.py` (avec la logique de la route `/pool/{action}`) sur des pools et des préférences
   écrits dans un dossier temporaire, puis `tree_view` de `pool_tree.py` sur `parity.db`. Entrée
   discriminée par `op` (`view`, `edit`, `tree`).
+- `client_meta` (SPEC-68 §4, tâche 369 b, `client_meta.py`) : l'écran Méta du poste du client. `meta_view` de
+  `meta_poste.py` et `aside_view` de `pool_swipe.py`, avec la logique des routes `/meta*` de `app.py`
+  (génération, création, exclusion, échange, carte passée), sur `parity.db` et des pools et préférences
+  écrits dans un dossier temporaire. Entrée discriminée par `op`.
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -265,6 +269,7 @@ from scripts.parity import (
     client_home,
     client_ingame,
     client_loadout,
+    client_meta,
     client_pool,
     live_replay,
 )
@@ -5321,6 +5326,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "client_loadout": client_loadout.cases,
     "client_ingame": client_ingame.cases,
     "client_data": client_data.cases,
+    "client_meta": client_meta.cases,
     "client_pool": client_pool.cases,
 }
 

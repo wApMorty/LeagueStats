@@ -144,6 +144,23 @@ pub async fn set_scrape_tier(db: &Db, tier: &str) -> Result<(), DbError> {
     Ok(())
 }
 
+/// Mémorise le poste de l'écran Méta du poste, en créant la ligne de réglages si besoin. `role` est l'un
+/// des cinq postes : la base refuse tout autre (`CHECK`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (poste inconnu, connexion, écriture).
+pub async fn set_meta_role(db: &Db, role: &str) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO settings (id, meta_role) VALUES (1, ?) \
+         ON CONFLICT (id) DO UPDATE SET meta_role = excluded.meta_role",
+        role
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
 /// Mémorise le pool par défaut (`None` : aucun), dans `conn`, en créant la ligne de réglages si besoin.
 ///
 /// # Errors
@@ -246,5 +263,19 @@ mod tests {
         let row = list_settings(&db).await.unwrap().unwrap();
         assert_eq!(row.scrape_tier.as_deref(), Some("all"));
         assert_eq!(row.motion.as_deref(), Some("reduit"));
+    }
+
+    #[tokio::test]
+    async fn set_meta_role_cree_la_ligne_puis_la_met_a_jour_sans_toucher_au_reste() {
+        let db = Db::open_in_memory().await.unwrap();
+        set_meta_role(&db, "support").await.unwrap();
+        let row = list_settings(&db).await.unwrap().unwrap();
+        assert_eq!(row.meta_role.as_deref(), Some("support"));
+        set_motion(&db, "reduit").await.unwrap();
+        set_meta_role(&db, "top").await.unwrap();
+        let row = list_settings(&db).await.unwrap().unwrap();
+        assert_eq!(row.meta_role.as_deref(), Some("top"));
+        assert_eq!(row.motion.as_deref(), Some("reduit"));
+        assert!(set_meta_role(&db, "mid").await.is_err());
     }
 }

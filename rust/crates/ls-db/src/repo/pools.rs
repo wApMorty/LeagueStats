@@ -202,6 +202,28 @@ pub async fn set_role_pool(
     Ok(())
 }
 
+/// Remplace `outgoing` par `incoming` dans le pool, à la même position, dans `conn`.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (`incoming` déjà dans le pool, connexion).
+pub async fn replace_pool_champion(
+    conn: &mut SqliteConnection,
+    pool_id: i64,
+    outgoing: i64,
+    incoming: i64,
+) -> Result<(), DbError> {
+    sqlx::query!(
+        "UPDATE pool_champions SET champion_id = ? WHERE pool_id = ? AND champion_id = ?",
+        incoming,
+        pool_id,
+        outgoing,
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
 /// Écrit les champions de pools dans `conn`.
 ///
 /// # Errors
@@ -306,6 +328,69 @@ pub async fn list_pool_exclusions(db: &Db) -> Result<Vec<PoolExclusionRow>, DbEr
     )
     .fetch_all(db.pool())
     .await?)
+}
+
+/// Exclut `champion_id` du générateur du poste `role` ; sans effet s'il l'est déjà.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (poste inconnu, connexion).
+pub async fn add_pool_exclusion(db: &Db, role: &str, champion_id: i64) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO pool_exclusions (role, champion_id) VALUES (?, ?) ON CONFLICT DO NOTHING",
+        role,
+        champion_id,
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
+/// Rétablit `champion_id` dans le générateur du poste `role` ; sans effet s'il n'était pas exclu.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion).
+pub async fn remove_pool_exclusion(db: &Db, role: &str, champion_id: i64) -> Result<(), DbError> {
+    sqlx::query!(
+        "DELETE FROM pool_exclusions WHERE role = ? AND champion_id = ?",
+        role,
+        champion_id,
+    )
+    .execute(db.pool())
+    .await?;
+    Ok(())
+}
+
+/// Passe `champion_id` pour le poste `role` sur la version `version_ms` des données. Les passes d'une
+/// autre version sont effacées dans la même transaction : elles repartent à zéro à chaque mise à jour.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (poste inconnu, connexion).
+pub async fn save_pool_swipe(
+    db: &Db,
+    role: &str,
+    champion_id: i64,
+    version_ms: i64,
+) -> Result<(), DbError> {
+    let mut tx = db.begin().await?;
+    sqlx::query!(
+        "DELETE FROM pool_swipes WHERE data_version_ms <> ?",
+        version_ms
+    )
+    .execute(&mut *tx)
+    .await?;
+    sqlx::query!(
+        "INSERT OR REPLACE INTO pool_swipes (role, champion_id, data_version_ms) VALUES (?, ?, ?)",
+        role,
+        champion_id,
+        version_ms,
+    )
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(())
 }
 
 /// Écrit les swipes dans `conn`.
@@ -427,5 +512,53 @@ mod tests {
         assert!(list_role_pools(&db).await.unwrap().is_empty());
         let active = list_settings(&db).await.unwrap().unwrap().active_pool_id;
         assert_eq!(active, None);
+    }
+
+    #[tokio::test]
+    async fn remplacer_un_champion_garde_sa_position_et_refuse_un_doublon() {
+        let db = Db::open_in_memory().await.unwrap();
+        let mut tx = db.begin().await.unwrap();
+        let id = create_pool(&mut tx, "Mon pool", None, None).await.unwrap();
+        for champion in [10, 20, 30] {
+            append_pool_champion(&mut tx, id, champion).await.unwrap();
+        }
+        replace_pool_champion(&mut tx, id, 20, 99).await.unwrap();
+        assert!(replace_pool_champion(&mut tx, id, 10, 30).await.is_err());
+        tx.commit().await.unwrap();
+        let rows = list_pool_champions(&db).await.unwrap();
+        let members: Vec<(i64, i64)> = rows.iter().map(|r| (r.position, r.champion_id)).collect();
+        assert_eq!(members, [(0, 10), (1, 99), (2, 30)]);
+    }
+
+    #[tokio::test]
+    async fn les_exclusions_s_ajoutent_sans_doublon_et_se_retirent() {
+        let db = Db::open_in_memory().await.unwrap();
+        add_pool_exclusion(&db, "top", 7).await.unwrap();
+        add_pool_exclusion(&db, "top", 7).await.unwrap();
+        add_pool_exclusion(&db, "jungle", 7).await.unwrap();
+        assert!(add_pool_exclusion(&db, "mid", 1).await.is_err());
+        let rows = list_pool_exclusions(&db).await.unwrap();
+        assert_eq!(rows.len(), 2);
+        remove_pool_exclusion(&db, "top", 7).await.unwrap();
+        remove_pool_exclusion(&db, "top", 7).await.unwrap();
+        let rows = list_pool_exclusions(&db).await.unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].role, "jungle");
+    }
+
+    #[tokio::test]
+    async fn une_passe_efface_celles_d_une_autre_version_des_donnees() {
+        let db = Db::open_in_memory().await.unwrap();
+        save_pool_swipe(&db, "top", 1, 100).await.unwrap();
+        save_pool_swipe(&db, "middle", 2, 100).await.unwrap();
+        save_pool_swipe(&db, "top", 1, 100).await.unwrap();
+        assert_eq!(list_pool_swipes(&db).await.unwrap().len(), 2);
+        save_pool_swipe(&db, "top", 3, 200).await.unwrap();
+        let rows = list_pool_swipes(&db).await.unwrap();
+        let kept: Vec<(&str, i64, i64)> = rows
+            .iter()
+            .map(|r| (r.role.as_str(), r.champion_id, r.data_version_ms))
+            .collect();
+        assert_eq!(kept, [("top", 3, 200)]);
     }
 }

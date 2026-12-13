@@ -54,7 +54,7 @@ struct Scene {
 /// Les écrans, dans l'ordre de l'index ; `route` est celle du scénario de `scripts/demo/`, sauf `file` :
 /// la file se montre dans la barre de titre de l'accueil (`ROUTES` de `demo_views.py`). Les scènes des écrans
 /// de la phase 6b sont celles de `SCREENS` de `demo_views.py`, avec leur route.
-const SCENES: [Scene; 13] = [
+const SCENES: [Scene; 14] = [
     Scene {
         screen: "home",
         name: "accueil",
@@ -120,6 +120,11 @@ const SCENES: [Scene; 13] = [
         screen: "pool",
         name: "pool",
         route: "/pool",
+    },
+    Scene {
+        screen: "meta",
+        name: "meta",
+        route: "/meta",
     },
 ];
 
@@ -291,6 +296,7 @@ async fn serve_python(root: &Path, scene: &str) -> Result<(Child, String)> {
 const STATE_JS: &str = r"async () => {
   await document.fonts.ready;
   const images = [...document.images];
+  for (const image of images) image.loading = 'eager'; // une image « lazy » hors écran n'arriverait jamais
   const waiting = images.filter(image => !image.complete).length;
   const ready = document.readyState === 'complete' && (document.querySelector('.titlebar') ?? document.getElementById('overlay-text')) !== null;
   return [ready, waiting, images.length, document.getElementsByTagName('*').length].join(':');
@@ -510,7 +516,7 @@ mod tests {
         assert_eq!(
             options.screens,
             [
-                "home", "queue", "found", "draft", "ingame", "overlay", "data", "pool"
+                "home", "queue", "found", "draft", "ingame", "overlay", "data", "pool", "meta"
             ]
         );
         assert_eq!(options.out, Path::new("/depot").join(DEFAULT_OUT));

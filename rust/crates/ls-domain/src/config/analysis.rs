@@ -135,6 +135,22 @@ pub const POOL_SWIPE_NOISE_PT: f64 = 0.2;
 /// (gagnés, perdus).
 pub const POOL_SWIPE_DUELS_SHOWN: usize = 3;
 
+/// (`pool_stats_config.POOL_SWIPE_DRAG_PX`) Glisser minimal, en pixels, qui vaut « prendre » ou « passer ».
+pub const POOL_SWIPE_DRAG_PX: u32 = 80;
+
+/// (`pool_stats_config.POOL_GEN_DEFAULT_SIZE`) Taille de pool proposée par défaut au générateur.
+pub const POOL_GEN_DEFAULT_SIZE: usize = 5;
+
+/// (`pool_stats_config.POOL_GEN_MIN_SIZE`) Plus petite taille de pool que le générateur propose.
+pub const POOL_GEN_MIN_SIZE: usize = 3;
+
+/// (`pool_stats_config.POOL_GEN_MAX_SIZE`) Plus grande taille de pool que le générateur propose.
+pub const POOL_GEN_MAX_SIZE: usize = 6;
+
+/// (`pool_stats_config.POOL_GEN_CACHE_MAX`) Résultats du générateur gardés en mémoire ; au-delà, le
+/// cache est vidé.
+pub const POOL_GEN_CACHE_MAX: usize = 32;
+
 /// (`analysis_config.MIN_GAMES_COMPETITIVE`) Parties minimales d'un champion pour être recommandé.
 pub const MIN_GAMES_COMPETITIVE: i64 = 4000;
 

@@ -16,6 +16,7 @@ mod nav;
 mod rune_logic;
 mod screens;
 mod shell;
+mod swipe_logic;
 mod transition;
 
 pub use app::App;

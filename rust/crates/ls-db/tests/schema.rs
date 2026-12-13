@@ -32,7 +32,7 @@ use ls_db::repo::reference::{
     list_champion_roles, list_champion_scores, list_champions, list_matchups, list_synergies,
     replace_scraped,
 };
-use ls_db::repo::scrape_archives::{archive_current, list_archives};
+use ls_db::repo::scrape_archives::{archive_current, list_archive_versions, list_archives};
 use ls_db::repo::scrape_runs::{ScrapeRunRow, insert_scrape_run, list_scrape_runs};
 use ls_db::repo::settings::{
     SettingsRow, StrategyRow, insert_settings, insert_strategies, list_settings, list_strategies,
@@ -1440,10 +1440,13 @@ async fn archive_vide_relue_et_illisible_ecartee() {
     let archives = list_archives(&db).await.unwrap();
     assert_eq!(archives.len(), 2);
     assert_eq!(archives[0].content.matchups, vec![matchup("top")]);
+    assert_eq!(list_archive_versions(&db).await.unwrap(), [0, 0]);
 
     sqlx::query!("UPDATE scrape_archives SET content = X'00' WHERE id = 1")
         .execute(db.pool())
         .await
         .unwrap();
     assert_eq!(list_archives(&db).await.unwrap().len(), 1);
+    // Les versions se lisent sans décoder le contenu : l'archive illisible y reste.
+    assert_eq!(list_archive_versions(&db).await.unwrap().len(), 2);
 }

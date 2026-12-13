@@ -1,0 +1,1726 @@
+{
+ "input": {
+  "active": null,
+  "by_role": {
+   "bottom": "Vide",
+   "jungle": "Vide",
+   "middle": "Vide",
+   "support": "Vide",
+   "top": "Mon top"
+  },
+  "champion": "",
+  "db": "deux",
+  "entrant": "",
+  "exclusions": {},
+  "k": [
+   1552.0,
+   5854.9
+  ],
+  "label": "génération deux scrapes",
+  "meta_lane": null,
+  "mode": "moyenne",
+  "notice": null,
+  "op": "generate",
+  "passes": {},
+  "pools": [
+   {
+    "champions": [
+     "Ambessa",
+     "Yorick",
+     "Olaf"
+    ],
+    "description": "",
+    "name": "Mon top",
+    "role": "top"
+   },
+   {
+    "champions": [],
+    "description": "",
+    "name": "Vide",
+    "role": "custom"
+   }
+  ],
+  "poste": "top",
+  "retirer": "0",
+  "scrapes": [
+   1795624043814,
+   1793527200000
+  ],
+  "sortant": "",
+  "system": {},
+  "taille": "3"
+ },
+ "output": {
+  "after": {
+   "active": null,
+   "by_role": {
+    "bottom": "Vide",
+    "jungle": "Vide",
+    "middle": "Vide",
+    "support": "Vide",
+    "top": "Mon top"
+   },
+   "exclusions": {},
+   "meta_lane": "top",
+   "passes": {},
+   "pools": {
+    "Mon top": [
+     "Ambessa",
+     "Yorick",
+     "Olaf"
+    ],
+    "Vide": []
+   }
+  },
+  "aside": {
+   "card": {
+    "below_noise": false,
+    "blind_gain": "+0,81",
+    "counter_gain": "+0,86",
+    "gain": "+1,68",
+    "incoming": {
+     "img": "/assets/champion/Singed.png",
+     "name": "Singed"
+    },
+    "losses": [
+     {
+      "delta": "−0,05",
+      "name": "Darius"
+     },
+     {
+      "delta": "−0,00",
+      "name": "Kennen"
+     }
+    ],
+    "outgoing": {
+     "img": "/assets/champion/Yorick.png",
+     "name": "Yorick"
+    },
+    "wins": [
+     {
+      "delta": "+4,66",
+      "name": "Jax"
+     },
+     {
+      "delta": "+4,96",
+      "name": "KSante"
+     },
+     {
+      "delta": "+3,11",
+      "name": "Irelia"
+     }
+    ]
+   },
+   "champion_names": [
+    "Aatrox",
+    "Ahri",
+    "Akali",
+    "Akshan",
+    "Alistar",
+    "Ambessa",
+    "Amumu",
+    "Anivia",
+    "Annie",
+    "Aphelios",
+    "Ashe",
+    "AurelionSol",
+    "Aurora",
+    "Azir",
+    "Bard",
+    "Belveth",
+    "Blitzcrank",
+    "Brand",
+    "Braum",
+    "Briar",
+    "Caitlyn",
+    "Camille",
+    "Cassiopeia",
+    "Chogath",
+    "Corki",
+    "Darius",
+    "Diana",
+    "DrMundo",
+    "Draven",
+    "Ekko",
+    "Elise",
+    "Evelynn",
+    "Ezreal",
+    "Fiddlesticks",
+    "Fiora",
+    "Fizz",
+    "Galio",
+    "Gangplank",
+    "Garen",
+    "Gnar",
+    "Gragas",
+    "Graves",
+    "Gwen",
+    "Hecarim",
+    "Heimerdinger",
+    "Hwei",
+    "Illaoi",
+    "Irelia",
+    "Ivern",
+    "Janna",
+    "JarvanIV",
+    "Jax",
+    "Jayce",
+    "Jhin",
+    "Jinx",
+    "KSante",
+    "Kaisa",
+    "Kalista",
+    "Karma",
+    "Karthus",
+    "Kassadin",
+    "Katarina",
+    "Kayle",
+    "Kayn",
+    "Kennen",
+    "Khazix",
+    "Kindred",
+    "Kled",
+    "KogMaw",
+    "Leblanc",
+    "LeeSin",
+    "Leona",
+    "Lillia",
+    "Lissandra",
+    "Locke",
+    "Lucian",
+    "Lulu",
+    "Lux",
+    "Malphite",
+    "Malzahar",
+    "Maokai",
+    "MasterYi",
+    "Mel",
+    "Milio",
+    "MissFortune",
+    "MonkeyKing",
+    "Mordekaiser",
+    "Morgana",
+    "Naafiri",
+    "Nami",
+    "Nasus",
+    "Nautilus",
+    "Neeko",
+    "Nidalee",
+    "Nilah",
+    "Nocturne",
+    "Nunu",
+    "Olaf",
+    "Orianna",
+    "Ornn",
+    "Pantheon",
+    "Poppy",
+    "Pyke",
+    "Qiyana",
+    "Quinn",
+    "Rakan",
+    "Rammus",
+    "RekSai",
+    "Rell",
+    "Renata",
+    "Renekton",
+    "Rengar",
+    "Riven",
+    "Rumble",
+    "Ryze",
+    "Samira",
+    "Sejuani",
+    "Senna",
+    "Seraphine",
+    "Sett",
+    "Shaco",
+    "Shen",
+    "Shyvana",
+    "Singed",
+    "Sion",
+    "Sivir",
+    "Skarner",
+    "Smolder",
+    "Sona",
+    "Soraka",
+    "Swain",
+    "Sylas",
+    "Syndra",
+    "TahmKench",
+    "Taliyah",
+    "Talon",
+    "Taric",
+    "Teemo",
+    "Thresh",
+    "Tristana",
+    "Trundle",
+    "Tryndamere",
+    "TwistedFate",
+    "Twitch",
+    "Udyr",
+    "Urgot",
+    "Varus",
+    "Vayne",
+    "Veigar",
+    "Velkoz",
+    "Vex",
+    "Vi",
+    "Viego",
+    "Viktor",
+    "Vladimir",
+    "Volibear",
+    "Warwick",
+    "Xayah",
+    "Xerath",
+    "XinZhao",
+    "Yasuo",
+    "Yone",
+    "Yorick",
+    "Yunara",
+    "Yuumi",
+    "Zaahen",
+    "Zac",
+    "Zed",
+    "Zeri",
+    "Ziggs",
+    "Zilean",
+    "Zoe",
+    "Zyra"
+   ],
+   "drag_px": 80,
+   "exclusions": [],
+   "generated": {
+    "candidates": 39,
+    "champions": [
+     {
+      "blind": "+0,26",
+      "counter_share": "38 %",
+      "img": "/assets/champion/Singed.png",
+      "name": "Singed"
+     },
+     {
+      "blind": "−0,08",
+      "counter_share": "31 %",
+      "img": "/assets/champion/Kayle.png",
+      "name": "Kayle"
+     },
+     {
+      "blind": "−1,35",
+      "counter_share": "32 %",
+      "img": "/assets/champion/Malphite.png",
+      "name": "Malphite"
+     }
+    ],
+    "gap": "+2,38",
+    "per_scrape": [
+     "+1,62",
+     "+1,99"
+    ],
+    "score": "+1,80",
+    "tree": {
+     "blind": [
+      {
+       "img": "/assets/champion/Singed.png",
+       "name": "Singed",
+       "value": "−3,57"
+      },
+      {
+       "img": "/assets/champion/Kayle.png",
+       "name": "Kayle",
+       "value": "−3,78"
+      },
+      {
+       "img": "/assets/champion/Malphite.png",
+       "name": "Malphite",
+       "value": "−5,83"
+      }
+     ],
+     "rows": [
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Yone.png",
+        "name": "Yone"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−1,54",
+       "popularity": "3,7 %",
+       "value": "−1,22"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Darius.png",
+        "name": "Darius"
+       },
+       "fallback": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "fallback_value": "−2,01",
+       "popularity": "3,7 %",
+       "value": "−1,34"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−4,45",
+       "popularity": "3,5 %",
+       "value": "+0,25"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Garen.png",
+        "name": "Garen"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−1,43",
+       "popularity": "3,4 %",
+       "value": "+2,72"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Jax.png",
+        "name": "Jax"
+       },
+       "fallback": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "fallback_value": "−1,34",
+       "popularity": "3,4 %",
+       "value": "+1,32"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Renekton.png",
+        "name": "Renekton"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−2,49",
+       "popularity": "3,3 %",
+       "value": "+1,90"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Aatrox.png",
+        "name": "Aatrox"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−0,31",
+       "popularity": "3,2 %",
+       "value": "−0,28"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Jayce.png",
+        "name": "Jayce"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−2,85",
+       "popularity": "2,9 %",
+       "value": "+0,07"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Sett.png",
+        "name": "Sett"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "+0,39",
+       "popularity": "2,9 %",
+       "value": "+1,07"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Mordekaiser.png",
+        "name": "Mordekaiser"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,44",
+       "popularity": "2,6 %",
+       "value": "−0,89"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Gangplank.png",
+        "name": "Gangplank"
+       },
+       "fallback": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "fallback_value": "−2,46",
+       "popularity": "2,5 %",
+       "value": "+0,99"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Camille.png",
+        "name": "Camille"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−2,36",
+       "popularity": "2,4 %",
+       "value": "−2,14"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/KSante.png",
+        "name": "KSante"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "+1,45",
+       "popularity": "2,4 %",
+       "value": "+1,97"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Gnar.png",
+        "name": "Gnar"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−1,01",
+       "popularity": "2,3 %",
+       "value": "+1,30"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Irelia.png",
+        "name": "Irelia"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "+0,82",
+       "popularity": "2,3 %",
+       "value": "+2,67"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Fiora.png",
+        "name": "Fiora"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,06",
+       "popularity": "2,2 %",
+       "value": "+0,42"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Ambessa.png",
+        "name": "Ambessa"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,35",
+       "popularity": "2,2 %",
+       "value": "−0,96"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Ornn.png",
+        "name": "Ornn"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,31",
+       "popularity": "2,0 %",
+       "value": "+1,65"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Sion.png",
+        "name": "Sion"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,67",
+       "popularity": "2,0 %",
+       "value": "−0,52"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Volibear.png",
+        "name": "Volibear"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−1,12",
+       "popularity": "1,9 %",
+       "value": "+0,53"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Akali.png",
+        "name": "Akali"
+       },
+       "fallback": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "fallback_value": "−2,24",
+       "popularity": "1,9 %",
+       "value": "−2,06"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Teemo.png",
+        "name": "Teemo"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−2,58",
+       "popularity": "1,9 %",
+       "value": "+0,76"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Pantheon.png",
+        "name": "Pantheon"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−0,24",
+       "popularity": "1,8 %",
+       "value": "+0,94"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Olaf.png",
+        "name": "Olaf"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−0,80",
+       "popularity": "1,8 %",
+       "value": "+0,74"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/DrMundo.png",
+        "name": "DrMundo"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,73",
+       "popularity": "1,8 %",
+       "value": "+0,02"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Shen.png",
+        "name": "Shen"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "+0,46",
+       "popularity": "1,8 %",
+       "value": "+0,83"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Zaahen.png",
+        "name": "Zaahen"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,25",
+       "popularity": "1,8 %",
+       "value": "−0,49"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Nasus.png",
+        "name": "Nasus"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−4,45",
+       "popularity": "1,6 %",
+       "value": "−3,31"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Yasuo.png",
+        "name": "Yasuo"
+       },
+       "fallback": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "fallback_value": "−0,98",
+       "popularity": "1,6 %",
+       "value": "+0,42"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Gwen.png",
+        "name": "Gwen"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,12",
+       "popularity": "1,6 %",
+       "value": "+0,43"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Chogath.png",
+        "name": "Chogath"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,56",
+       "popularity": "1,5 %",
+       "value": "−0,82"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Tryndamere.png",
+        "name": "Tryndamere"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,39",
+       "popularity": "1,5 %",
+       "value": "+2,41"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−4,03",
+       "popularity": "1,5 %",
+       "value": "+1,06"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Yorick.png",
+        "name": "Yorick"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−1,10",
+       "popularity": "1,4 %",
+       "value": "−0,25"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Illaoi.png",
+        "name": "Illaoi"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−1,10",
+       "popularity": "1,3 %",
+       "value": "+2,89"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "enemy": {
+        "img": "/assets/champion/Riven.png",
+        "name": "Riven"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−1,67",
+       "popularity": "1,3 %",
+       "value": "−1,00"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "enemy": {
+        "img": "/assets/champion/Gragas.png",
+        "name": "Gragas"
+       },
+       "fallback": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "fallback_value": "−2,32",
+       "popularity": "1,2 %",
+       "value": "−1,11"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Urgot.png",
+        "name": "Urgot"
+       },
+       "fallback": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback_value": "−3,02",
+       "popularity": "1,1 %",
+       "value": "+1,01"
+      },
+      {
+       "choice": {
+        "img": "/assets/champion/Kayle.png",
+        "name": "Kayle"
+       },
+       "enemy": {
+        "img": "/assets/champion/Singed.png",
+        "name": "Singed"
+       },
+       "fallback": {
+        "img": "/assets/champion/Malphite.png",
+        "name": "Malphite"
+       },
+       "fallback_value": "−3,88",
+       "popularity": "1,1 %",
+       "value": "+1,65"
+      }
+     ]
+    }
+   },
+   "lane": "top",
+   "message": null,
+   "mode": "moyenne",
+   "notice": null,
+   "pool": {
+    "champions": [
+     {
+      "img": "/assets/champion/Ambessa.png",
+      "name": "Ambessa"
+     },
+     {
+      "img": "/assets/champion/Yorick.png",
+      "name": "Yorick"
+     },
+     {
+      "img": "/assets/champion/Olaf.png",
+      "name": "Olaf"
+     }
+    ],
+    "editable": true,
+    "name": "Mon top"
+   },
+   "remaining": 33,
+   "size": 3,
+   "sizes": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "tree": {
+    "blind": [
+     {
+      "img": "/assets/champion/Olaf.png",
+      "name": "Olaf",
+      "value": "−5,05"
+     },
+     {
+      "img": "/assets/champion/Ambessa.png",
+      "name": "Ambessa",
+      "value": "−5,38"
+     },
+     {
+      "img": "/assets/champion/Yorick.png",
+      "name": "Yorick",
+      "value": "−7,51"
+     }
+    ],
+    "rows": [
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Yone.png",
+       "name": "Yone"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−2,46",
+      "popularity": "3,7 %",
+      "value": "−2,21"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "enemy": {
+       "img": "/assets/champion/Darius.png",
+       "name": "Darius"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−3,11",
+      "popularity": "3,7 %",
+      "value": "−2,52"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Malphite.png",
+       "name": "Malphite"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−3,37",
+      "popularity": "3,5 %",
+      "value": "−1,64"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Garen.png",
+       "name": "Garen"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−3,42",
+      "popularity": "3,4 %",
+      "value": "−3,06"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Jax.png",
+       "name": "Jax"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−4,54",
+      "popularity": "3,4 %",
+      "value": "−2,44"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Renekton.png",
+       "name": "Renekton"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−5,20",
+      "popularity": "3,3 %",
+      "value": "−2,45"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Aatrox.png",
+       "name": "Aatrox"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−4,66",
+      "popularity": "3,2 %",
+      "value": "−0,56"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Jayce.png",
+       "name": "Jayce"
+      },
+      "fallback": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback_value": "−3,40",
+      "popularity": "2,9 %",
+      "value": "−1,95"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Sett.png",
+       "name": "Sett"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−4,12",
+      "popularity": "2,9 %",
+      "value": "−0,94"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Mordekaiser.png",
+       "name": "Mordekaiser"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−1,40",
+      "popularity": "2,6 %",
+      "value": "−0,63"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Gangplank.png",
+       "name": "Gangplank"
+      },
+      "fallback": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback_value": "−4,24",
+      "popularity": "2,5 %",
+      "value": "−3,93"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "enemy": {
+       "img": "/assets/champion/Camille.png",
+       "name": "Camille"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−5,43",
+      "popularity": "2,4 %",
+      "value": "−4,18"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/KSante.png",
+       "name": "KSante"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−4,70",
+      "popularity": "2,4 %",
+      "value": "−2,75"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Gnar.png",
+       "name": "Gnar"
+      },
+      "fallback": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback_value": "−3,66",
+      "popularity": "2,3 %",
+      "value": "−2,29"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Irelia.png",
+       "name": "Irelia"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−6,16",
+      "popularity": "2,3 %",
+      "value": "−2,82"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Fiora.png",
+       "name": "Fiora"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−3,83",
+      "popularity": "2,2 %",
+      "value": "−1,06"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback_value": "−4,40",
+      "popularity": "2,2 %",
+      "value": "−3,54"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Ornn.png",
+       "name": "Ornn"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−2,29",
+      "popularity": "2,0 %",
+      "value": "−1,35"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Sion.png",
+       "name": "Sion"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−3,62",
+      "popularity": "2,0 %",
+      "value": "−1,86"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Volibear.png",
+       "name": "Volibear"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−3,70",
+      "popularity": "1,9 %",
+      "value": "−2,47"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "enemy": {
+       "img": "/assets/champion/Akali.png",
+       "name": "Akali"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−3,84",
+      "popularity": "1,9 %",
+      "value": "−2,91"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Teemo.png",
+       "name": "Teemo"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−4,50",
+      "popularity": "1,9 %",
+      "value": "+1,13"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "enemy": {
+       "img": "/assets/champion/Pantheon.png",
+       "name": "Pantheon"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−3,14",
+      "popularity": "1,8 %",
+      "value": "−2,27"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback_value": "−5,04",
+      "popularity": "1,8 %",
+      "value": "−3,42"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/DrMundo.png",
+       "name": "DrMundo"
+      },
+      "fallback": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback_value": "−1,93",
+      "popularity": "1,8 %",
+      "value": "−0,19"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Shen.png",
+       "name": "Shen"
+      },
+      "fallback": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback_value": "−4,35",
+      "popularity": "1,8 %",
+      "value": "−2,52"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Zaahen.png",
+       "name": "Zaahen"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−3,84",
+      "popularity": "1,8 %",
+      "value": "−3,45"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Nasus.png",
+       "name": "Nasus"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−3,15",
+      "popularity": "1,6 %",
+      "value": "−1,40"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Yasuo.png",
+       "name": "Yasuo"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−1,86",
+      "popularity": "1,6 %",
+      "value": "−1,27"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Gwen.png",
+       "name": "Gwen"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−4,21",
+      "popularity": "1,6 %",
+      "value": "−3,45"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Chogath.png",
+       "name": "Chogath"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−3,51",
+      "popularity": "1,5 %",
+      "value": "−2,43"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Tryndamere.png",
+       "name": "Tryndamere"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−6,24",
+      "popularity": "1,5 %",
+      "value": "−4,67"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "enemy": {
+       "img": "/assets/champion/Kayle.png",
+       "name": "Kayle"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−5,04",
+      "popularity": "1,5 %",
+      "value": "−3,43"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−3,70",
+      "popularity": "1,4 %",
+      "value": "−2,59"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "enemy": {
+       "img": "/assets/champion/Illaoi.png",
+       "name": "Illaoi"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−4,39",
+      "popularity": "1,3 %",
+      "value": "−4,03"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Riven.png",
+       "name": "Riven"
+      },
+      "fallback": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "fallback_value": "−3,84",
+      "popularity": "1,3 %",
+      "value": "−3,29"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Yorick.png",
+       "name": "Yorick"
+      },
+      "enemy": {
+       "img": "/assets/champion/Gragas.png",
+       "name": "Gragas"
+      },
+      "fallback": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "fallback_value": "−2,97",
+      "popularity": "1,2 %",
+      "value": "−2,33"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Urgot.png",
+       "name": "Urgot"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−1,80",
+      "popularity": "1,1 %",
+      "value": "−1,61"
+     },
+     {
+      "choice": {
+       "img": "/assets/champion/Olaf.png",
+       "name": "Olaf"
+      },
+      "enemy": {
+       "img": "/assets/champion/Singed.png",
+       "name": "Singed"
+      },
+      "fallback": {
+       "img": "/assets/champion/Ambessa.png",
+       "name": "Ambessa"
+      },
+      "fallback_value": "−4,06",
+      "popularity": "1,1 %",
+      "value": "−3,76"
+     }
+    ]
+   },
+   "version_label": "du 25 nov."
+  },
+  "reload": false
+ },
+ "probe": "client_meta",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -41,6 +41,7 @@ from scripts.parity import (  # noqa: E402
     client_home,
     client_ingame,
     client_loadout,
+    client_meta,
     client_pool,
 )
 from src import pool_manager, user_prefs  # noqa: E402
@@ -97,6 +98,7 @@ SCREENS = {
     "donnees": ("accueil", "/donnees", client_data.demo_commands),
     "donnees-en-cours": ("accueil", "/donnees", client_data.demo_commands),
     "pool": ("accueil", "/pool", client_pool.demo_commands),
+    "meta": ("accueil", "/meta", client_meta.demo_commands),
 }
 # La file de la barre de titre se montre sur l'accueil (le scénario de `scripts/demo/` ouvre `/lobby`,
 # écran de la phase 6b).
@@ -537,6 +539,9 @@ def serve(scene: str) -> None:
                     scene == "pool"
                 ):  # le pool de la démo, dans les pools et préférences du dossier isolé
                     client_pool.demo_setup(database)
+                if scene == "meta":  # le pool de la démo et le pool généré, déjà calculé
+                    client_pool.demo_setup(database)
+                    client_meta.demo_prime(database)
                 if scene in ("en-partie", "fin"):
                     over = float(handle.fake.scenario["game"]["duration_s"])
                     _wait(

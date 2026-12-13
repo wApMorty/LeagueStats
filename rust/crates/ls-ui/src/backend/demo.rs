@@ -28,6 +28,7 @@ pub(crate) const SCENES: &[(&str, &str)] = &[
         include_str!("../../demo/donnees-en-cours.json"),
     ),
     ("pool", include_str!("../../demo/pool.json")),
+    ("meta", include_str!("../../demo/meta.json")),
 ];
 
 /// La charge `name` de la section `section` (`commands` ou `events`) de la scène.

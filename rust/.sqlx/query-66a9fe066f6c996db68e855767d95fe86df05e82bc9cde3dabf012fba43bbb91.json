@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE pool_champions SET champion_id = ? WHERE pool_id = ? AND champion_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "66a9fe066f6c996db68e855767d95fe86df05e82bc9cde3dabf012fba43bbb91"
+}

@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT scraped_ms FROM scrape_archives ORDER BY id DESC",
+  "describe": {
+    "columns": [
+      {
+        "name": "scraped_ms",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "scrape_archives",
+            "name": "scraped_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ec7aeacd4789f63079f6acbd651a562097095854258b03adceed00ec8c5580c4"
+}

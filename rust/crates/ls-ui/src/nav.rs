@@ -53,7 +53,7 @@ pub(crate) const NAV: [NavGroup; 3] = [
             item("progression", "Progression", "ᛏ", 290, None),
             item("parties", "Parties", "ᛗ", 85, None),
             item("calibration", "Calibration", "ᛉ", 345, None),
-            item("meta", "Méta du poste", "ᛒ", 120, None),
+            item("meta", "Méta du poste", "ᛒ", 120, Some("/meta")),
             item("donnees", "Données", "ᛚ", 205, Some("/donnees")),
         ],
     },
@@ -203,6 +203,7 @@ mod tests {
             ("/en-partie/stage", Some("en-partie")),
             ("/donnees", Some("donnees")),
             ("/pool", Some("pool")),
+            ("/meta", Some("meta")),
             ("/rang", None),
             ("/inconnue", None),
             ("", None),
@@ -218,7 +219,10 @@ mod tests {
             .flat_map(|group| group.items)
             .filter_map(|item| item.href)
             .collect();
-        assert_eq!(linked, ["/", "/donnees", "/draft", "/pool", "/en-partie"]);
+        assert_eq!(
+            linked,
+            ["/", "/meta", "/donnees", "/draft", "/pool", "/en-partie"]
+        );
         let total: usize = NAV.iter().map(|group| group.items.len()).sum();
         assert_eq!(
             total, 18,

@@ -115,6 +115,20 @@ pub async fn list_archives(db: &Db) -> Result<Vec<ScrapeArchive>, DbError> {
         .collect())
 }
 
+/// Les versions des archives (`scraped_ms`), de la plus récente à la plus ancienne, sans les décoder :
+/// la clé du cache du générateur de pool les lit à chaque ouverture de l'écran.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn list_archive_versions(db: &Db) -> Result<Vec<i64>, DbError> {
+    Ok(
+        sqlx::query_scalar!("SELECT scraped_ms FROM scrape_archives ORDER BY id DESC")
+            .fetch_all(db.pool())
+            .await?,
+    )
+}
+
 fn decode(blob: &[u8]) -> Result<ArchivedReference, DbError> {
     Ok(serde_json::from_str(&decompress(blob)?)?)
 }

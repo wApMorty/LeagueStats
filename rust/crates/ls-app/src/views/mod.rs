@@ -10,6 +10,8 @@ pub mod grimoire;
 pub mod home;
 pub mod ingame;
 pub mod loadout;
+pub mod meta;
+pub mod meta_aside;
 pub mod plan;
 pub mod pool;
 pub mod queue;

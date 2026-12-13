@@ -27,6 +27,7 @@ ls-live = { workspace = true }
 ls-model = { workspace = true }
 ls-scrape = { workspace = true }
 futures = { workspace = true }
+jiff = { workspace = true, features = ["tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo"] }
 reqwest = { workspace = true }
 serde_json = { workspace = true }
 tauri = { workspace = true }

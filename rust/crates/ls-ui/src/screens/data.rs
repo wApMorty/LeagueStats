@@ -4,10 +4,10 @@
 //! La vue vient de la racine, qui écoute l'événement `scrape` une seule fois ([`ScrapeFeed`]) ; l'écran la
 //! lit à l'ouverture et chaque commande la remplace par sa réponse. « Arrêter » n'existe pas dans l'écran
 //! Python (il n'arrête que sur fermeture) : seul ajout visible de la phase 6b. Le lien « Voir la méta du
-//! poste » n'a pas de `href` jusqu'à l'écran Méta.
+//! poste » mène à l'écran Méta.
 
 use super::{ErrorPage, replay};
-use crate::api;
+use crate::{api, transition};
 use leptos::html::Main;
 use leptos::prelude::*;
 use ls_domain::view::{DataLane, DataView, Refusal};
@@ -175,7 +175,13 @@ fn Panel(feed: RwSignal<Option<DataView>>, notice: RwSignal<Option<String>>) -> 
                                 .then(|| {
                                     view! {
                                         <p>
-                                            <a class="btn-ghost">"Voir la méta du poste"</a>
+                                            <a
+                                                class="btn-ghost"
+                                                href="/meta"
+                                                on:click=transition::on_click("/meta".to_owned())
+                                            >
+                                                "Voir la méta du poste"
+                                            </a>
                                         </p>
                                     }
                                 })}

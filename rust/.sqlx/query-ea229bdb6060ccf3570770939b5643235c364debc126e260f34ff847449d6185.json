@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO settings (id, meta_role) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET meta_role = excluded.meta_role",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "ea229bdb6060ccf3570770939b5643235c364debc126e260f34ff847449d6185"
+}

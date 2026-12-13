@@ -4,9 +4,9 @@
 //!
 //! Le pool ouvert vient de `?nom=` ; chaque action remplace le corps de l'écran par la réponse de la
 //! commande, qui porte la note ou le refus (comme le fragment `htmx` du Python). Le lien « Méta du poste »
-//! n'a pas de `href` jusqu'à l'écran Méta.
+//! mène à l'écran Méta, au poste du pool.
 
-mod tree;
+pub(super) mod tree;
 
 use super::{ErrorPage, replay};
 use crate::{api, transition};
@@ -153,6 +153,25 @@ fn grid(
         .collect_view()
 }
 
+/// Le lien « Méta du poste » d'un pool à soi : au premier poste où le pool est désigné, sinon où il est
+/// résolu.
+fn meta_link(name: &str, roles: &[PoolRole], pool: &PoolDetail) -> Option<impl IntoView + use<>> {
+    let lane = pool.roles_on.first().cloned().or_else(|| {
+        roles
+            .iter()
+            .find(|role| role.pool.as_deref() == Some(name))
+            .map(|role| role.lane.clone())
+    });
+    lane.filter(|_| pool.editable).map(|lane| {
+        let path = format!("/meta?poste={lane}");
+        view! {
+            <a class="btn-ghost" href=path.clone() on:click=transition::on_click(path)>
+                "Méta du poste"
+            </a>
+        }
+    })
+}
+
 /// Le panneau du pool ouvert : en-tête, actions, postes et grille de champions.
 fn detail(feed: Feed, roles: &[PoolRole], pool: PoolDetail) -> impl IntoView + use<> {
     let name = pool.name.clone();
@@ -176,11 +195,7 @@ fn detail(feed: Feed, roles: &[PoolRole], pool: PoolDetail) -> impl IntoView + u
             </button>
         }
     });
-    // Le poste du lien « Méta du poste » : le premier où le pool est désigné, sinon où il est résolu.
-    let has_lane =
-        !pool.roles_on.is_empty() || roles.iter().any(|role| role.pool.as_deref() == Some(&name));
-    let meta =
-        (pool.editable && has_lane).then(|| view! { <a class="btn-ghost">"Méta du poste"</a> });
+    let meta = meta_link(&name, roles, &pool);
     let delete = pool.editable.then(|| {
         let name = name.clone();
         view! {
@@ -345,6 +360,9 @@ pub(crate) fn Pool() -> impl IntoView {
             }
             match reply {
                 Ok(view) => {
+                    if failure.with_untracked(Option::is_some) {
+                        failure.set(None);
+                    }
                     feed.set(Some(view));
                     // Le contenu arrive après la première image : il joue ses animations d'entrée.
                     replay(page);

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM pool_exclusions WHERE role = ? AND champion_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "3edf5749c06cae015639a0c449aeed1d3cea2a993075ca9937bcad39286cb7f2"
+}

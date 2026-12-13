@@ -3,8 +3,8 @@
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
     AxesView, ClientStatus, DataView, FoundState, GrimoireView, HomeView, IngameView, LoadoutPages,
-    LoadoutPlan, PlanView, PoolTreeView, PoolView, QueueState, Refusal, RunePage, RunesPayload,
-    SendOutcome, StageView,
+    LoadoutPlan, MetaAside, MetaView, PlanView, PoolTreeView, PoolView, QueueState, Refusal,
+    RunePage, RunesPayload, SendOutcome, StageView,
 };
 use serde_json::json;
 
@@ -275,6 +275,75 @@ pub async fn pool_edit(action: &str, name: &str, arg: &str) -> Result<PoolView, 
 /// [`Refusal`] si le pool n'existe pas.
 pub async fn pool_tree(nom: &str) -> Result<PoolTreeView, Refusal> {
     Current::invoke("pool_tree", &json!({ "nom": nom })).await
+}
+
+/// L'écran Méta du poste : le poste `poste` s'il est valide (il est alors mémorisé), sinon le poste
+/// mémorisé.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn meta_view(poste: Option<&str>) -> Result<MetaView, Refusal> {
+    Current::invoke("meta_view", &json!({ "poste": poste })).await
+}
+
+/// Génère un pool de `taille` champions pour le poste ; rend le panneau, avec le refus en note.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn meta_generate(poste: &str, taille: &str, mode: &str) -> Result<MetaAside, Refusal> {
+    let args = json!({ "poste": poste, "taille": taille, "mode": mode });
+    Current::invoke("meta_generate", &args).await
+}
+
+/// Crée le pool généré et le désigne au poste ; rend le panneau.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn meta_create(poste: &str, taille: &str, mode: &str) -> Result<MetaAside, Refusal> {
+    let args = json!({ "poste": poste, "taille": taille, "mode": mode });
+    Current::invoke("meta_create", &args).await
+}
+
+/// Exclut `champion` du générateur du poste, ou le rétablit (`retirer`) ; rend le panneau.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn meta_exclude(
+    poste: &str,
+    taille: &str,
+    mode: &str,
+    champion: &str,
+    retirer: bool,
+) -> Result<MetaAside, Refusal> {
+    let args = json!({
+        "poste": poste, "taille": taille, "mode": mode, "champion": champion,
+        "retirer": retirer.then_some("1"),
+    });
+    Current::invoke("meta_exclude", &args).await
+}
+
+/// Prend la suggestion : `entrant` remplace `sortant` dans le pool du poste ; rend le panneau.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn meta_take(poste: &str, entrant: &str, sortant: &str) -> Result<MetaAside, Refusal> {
+    let args = json!({ "poste": poste, "entrant": entrant, "sortant": sortant });
+    Current::invoke("meta_take", &args).await
+}
+
+/// Passe la suggestion `entrant` jusqu'à la prochaine mise à jour ; rend le panneau.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn meta_pass(poste: &str, entrant: &str) -> Result<MetaAside, Refusal> {
+    let args = json!({ "poste": poste, "entrant": entrant });
+    Current::invoke("meta_pass", &args).await
 }
 
 /// La scène de la draft en cours, avec ses animations d'entrée.

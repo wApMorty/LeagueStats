@@ -8,6 +8,7 @@ mod grimoire;
 mod home;
 mod ingame;
 mod loadout;
+mod meta;
 mod plan;
 mod pool;
 mod queue;
@@ -31,6 +32,10 @@ pub use ingame::{
 pub use loadout::{
     ItemBlock, LoadoutPages, LoadoutPlan, PageChoice, PagesReady, PlanReady, Rune, RunePage,
     RuneStyle, RunesPayload, SendOutcome, ShardRow, SpellOption, Unavailable,
+};
+pub use meta::{
+    AsidePool, Duel, GeneratedChampion, GeneratedView, MetaAside, MetaCell, MetaColumn, MetaDraw,
+    MetaHead, MetaLane, MetaMatrix, MetaPick, MetaRow, MetaView, SwapCardView,
 };
 pub use plan::{DuelView, GapCell, GapRow, IndexLine, PlanView, Rubric};
 pub use pool::{
