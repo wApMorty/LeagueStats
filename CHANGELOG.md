@@ -4,6 +4,12 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+## [9.4.0] - 2026-12-13
+
+Migration Rust, phase 6a (SPEC-67, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : les écrans de partie (accueil, draft, file d'attente, en partie) et l'overlay existent dans une application Rust (Tauri et Leptos), à partir des mêmes données que le client Python. Elle n'a pas encore été essayée avec le vrai client LoL : la recette (`docs/migration/RECETTE_6A.md`) reste à faire, et le client Python reste celui à utiliser. L'application Python est inchangée.
+
+Aucune action requise : ni migration Alembic, ni scrape.
+
 ## [9.3.0] - 2026-12-12
 
 Migration Rust, phase 5 (SPEC-66, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : la connexion au client LoL et la boucle du Live Coach tournent en Rust, en console (`ls-coach`). Au rejeu de deux enregistrements synthétiques, elles prennent les 38 mêmes décisions que le Python, au même instant. Reste à valider sur de vraies parties : le Live Coach Python reste celui à utiliser. L'application Python est inchangée.
