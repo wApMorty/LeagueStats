@@ -321,6 +321,20 @@ async fn import_histories(
     Ok(())
 }
 
+/// Refuse une base du crawl qui contient déjà des lignes.
+pub(super) async fn check_empty(conn: &mut SqliteConnection) -> Result<(), ImportError> {
+    for (table, sql) in [
+        ("crawl_games", "SELECT count(*) FROM crawl_games"),
+        ("crawl_players", "SELECT count(*) FROM crawl_players"),
+        ("crawl_histories", "SELECT count(*) FROM crawl_histories"),
+    ] {
+        if count(conn, sql).await? > 0 {
+            return Err(ImportError::DestinationNotEmpty { table });
+        }
+    }
+    Ok(())
+}
+
 /// Importe `crawl.db` du Python (`src`, ouvert en lecture seule) dans `dst`, en une seule
 /// transaction.
 ///
@@ -352,15 +366,7 @@ pub async fn import_crawl(src: &Path, dst: &CrawlDb) -> Result<ImportReport, Imp
     let mut report = ImportReport::default();
     let mut tx = dst.begin().await?;
     let conn: &mut SqliteConnection = &mut tx;
-    for (table, sql) in [
-        ("crawl_games", "SELECT count(*) FROM crawl_games"),
-        ("crawl_players", "SELECT count(*) FROM crawl_players"),
-        ("crawl_histories", "SELECT count(*) FROM crawl_histories"),
-    ] {
-        if count(conn, sql).await? > 0 {
-            return Err(ImportError::DestinationNotEmpty { table });
-        }
-    }
+    check_empty(conn).await?;
     import_games(src, &pool, has_read, conn, &mut report).await?;
     if has_players {
         import_players(&pool, conn, &mut report).await?;

@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT imported_from FROM settings WHERE id = 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "imported_from",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "settings",
+            "name": "imported_from"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "5549b20d1a86d93f79788a2ecd541732feb48b4a17307c86e5cb3a98bdb911ff"
+}

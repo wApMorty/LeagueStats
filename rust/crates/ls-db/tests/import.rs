@@ -5,8 +5,7 @@
 
 use std::path::{Path, PathBuf};
 
-use ls_db::Db;
-use ls_db::legacy::{ImportError, LegacySource, Scope, import, parse_timestamp_ms};
+use ls_db::legacy::{ImportError, LegacySource, Scope, import, import_final, parse_timestamp_ms};
 use ls_db::repo::artifacts::{ArtifactRow, list_artifacts};
 use ls_db::repo::coaching::{
     CoachingGoalRow, GameFindingRow, GoalVerdictRow, list_coaching_goals, list_game_findings,
@@ -26,7 +25,10 @@ use ls_db::repo::predictions::{
 };
 use ls_db::repo::ranks::{RankSnapshotRow, list_rank_snapshots};
 use ls_db::repo::reference::{ChampionRow, insert_champions, list_champions, list_matchups};
-use ls_db::repo::settings::{SettingsRow, StrategyRow, list_settings, list_strategies};
+use ls_db::repo::settings::{
+    SettingsRow, StrategyRow, imported_from, list_settings, list_strategies,
+};
+use ls_db::{CrawlDb, Db};
 use sqlx::sqlite::SqliteConnectOptions;
 use sqlx::{Connection, SqliteConnection};
 
@@ -863,4 +865,85 @@ async fn aller_retour_des_reglages_json() {
     assert_eq!(artifacts[0].version, "spec43-v1+cal1");
     assert_eq!(artifacts[0].content, calibration);
     assert!(artifacts[0].created_ms > 0);
+}
+
+/// `crawl_parity.db` du dépôt, depuis le `CARGO_MANIFEST_DIR` de ce crate.
+fn crawl_parity() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/parity/crawl_parity.db")
+}
+
+async fn crawl_games(db: &CrawlDb) -> i64 {
+    sqlx::query_scalar("SELECT count(*) FROM crawl_games")
+        .fetch_one(db.pool())
+        .await
+        .unwrap()
+}
+
+#[tokio::test]
+async fn import_final_importe_tout_et_note_l_origine() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = legacy_db(dir.path(), &[SEED_REFERENCE, SEED_PERSONAL]).await;
+    let db = Db::open_in_memory().await.unwrap();
+    let crawl = CrawlDb::open_in_memory().await.unwrap();
+
+    let (main, crawled) = import_final(
+        &source(path),
+        &crawl_parity(),
+        &db,
+        &crawl,
+        "2026-12-18 6493594",
+    )
+    .await
+    .unwrap();
+
+    assert!(main.tables.iter().all(|t| t.read == t.written), "{main}");
+    assert!(
+        crawled.tables.iter().all(|t| t.read == t.written),
+        "{crawled}"
+    );
+    assert_eq!(list_games(&db).await.unwrap().len(), 2);
+    assert_eq!(crawl_games(&crawl).await, 500);
+    assert_eq!(
+        imported_from(&db).await.unwrap().as_deref(),
+        Some("2026-12-18 6493594")
+    );
+}
+
+#[tokio::test]
+async fn relancer_import_final_echoue_sans_rien_ecrire() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = legacy_db(dir.path(), &[SEED_REFERENCE, SEED_PERSONAL]).await;
+    let db = Db::open_in_memory().await.unwrap();
+    let crawl = CrawlDb::open_in_memory().await.unwrap();
+    import_final(&source(path.clone()), &crawl_parity(), &db, &crawl, "a")
+        .await
+        .unwrap();
+
+    let err = import_final(&source(path.clone()), &crawl_parity(), &db, &crawl, "b")
+        .await
+        .unwrap_err();
+    assert!(
+        matches!(err, ImportError::DestinationNotEmpty { .. }),
+        "{err}"
+    );
+    assert_eq!(list_games(&db).await.unwrap().len(), 2);
+    assert_eq!(crawl_games(&crawl).await, 500);
+    assert_eq!(imported_from(&db).await.unwrap().as_deref(), Some("a"));
+
+    // Base principale vide, crawl déjà importé : refus avant toute écriture dans la base principale.
+    let fresh = Db::open_in_memory().await.unwrap();
+    let err = import_final(&source(path), &crawl_parity(), &fresh, &crawl, "c")
+        .await
+        .unwrap_err();
+    assert!(
+        matches!(
+            err,
+            ImportError::DestinationNotEmpty {
+                table: "crawl_games"
+            }
+        ),
+        "{err}"
+    );
+    assert!(list_champions(&fresh).await.unwrap().is_empty());
+    assert_eq!(imported_from(&fresh).await.unwrap(), None);
 }

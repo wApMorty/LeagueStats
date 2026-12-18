@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO settings (id, imported_from) VALUES (1, ?) ON CONFLICT (id) DO UPDATE SET imported_from = excluded.imported_from",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "48cbff396d1173dc2293d672149cb33e977280bbe4c3869181b7ecb2e3dab185"
+}

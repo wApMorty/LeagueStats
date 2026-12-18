@@ -2351,6 +2351,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
+ "jiff 1.1.1",
  "ls-db",
  "tempfile",
  "tokio",
@@ -2988,6 +2989,7 @@ dependencies = [
  "ls-scrape",
  "reqwest",
  "serde_json",
+ "sqlx",
  "tauri",
  "tauri-build",
  "tempfile",

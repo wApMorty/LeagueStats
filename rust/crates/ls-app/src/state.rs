@@ -33,6 +33,33 @@ pub struct Cli {
     /// Base de la collecte ; sans cette option, `crawl.db` à côté de la base.
     #[arg(long)]
     pub crawl: Option<PathBuf>,
+    /// Ouvre la base, applique et vérifie ses migrations, puis sort sans fenêtre (0 si tout va).
+    #[arg(long)]
+    pub check: bool,
+}
+
+/// Base `db`, ou celle du dossier de données de l'OS.
+fn db_path(db: Option<PathBuf>) -> anyhow::Result<PathBuf> {
+    match db {
+        Some(path) => Ok(path),
+        None => ls_db::default_path().context("dossier de données de l'OS"),
+    }
+}
+
+/// `--check` (SPEC-69 §4.2) : ouvre la base `db` (celle du dossier de l'OS sans chemin), applique et
+/// vérifie ses migrations, puis la referme. Rend son chemin.
+///
+/// # Errors
+///
+/// Dossier de données introuvable, fichier illisible ou qui n'est pas une base, ou migration en échec
+/// (y compris une base migrée par une version plus récente).
+pub async fn check(db: Option<PathBuf>) -> anyhow::Result<PathBuf> {
+    let path = db_path(db)?;
+    let opened = Db::open(&path)
+        .await
+        .with_context(|| format!("ouverture de {}", path.display()))?;
+    opened.pool().close().await;
+    Ok(path)
 }
 
 /// État de l'application, commun à toutes les commandes.
@@ -119,10 +146,7 @@ impl AppState {
     ///
     /// Dossier de données introuvable, base illisible, ou client `HTTP` non construit.
     pub async fn open(cli: Cli) -> anyhow::Result<Self> {
-        let path = match cli.db {
-            Some(path) => path,
-            None => ls_db::default_path().context("dossier de données de l'OS")?,
-        };
+        let path = db_path(cli.db)?;
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir)
                 .with_context(|| format!("création de {}", dir.display()))?;
@@ -222,6 +246,7 @@ mod tests {
         let cli = Cli {
             db: Some(dir.path().join("neuf").join("db.db")),
             crawl: None,
+            check: false,
         };
         let state = AppState::open(cli).await.unwrap();
         assert!(list_champions(&state.shared.db).await.unwrap().is_empty());
@@ -236,6 +261,7 @@ mod tests {
         let cli = Cli {
             db: Some(dir.path().join("db.db")),
             crawl: None,
+            check: false,
         };
         let state = AppState::open(cli).await.unwrap();
         let enter = |kind, since_ms| {

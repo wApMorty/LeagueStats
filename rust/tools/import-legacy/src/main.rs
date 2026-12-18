@@ -3,17 +3,23 @@
 //!
 //! Sans `--reference` ni `--personal`, les deux périmètres sont importés. `--crawl` importe
 //! `crawl.db` (seul, ou avec `--db`). `--dry-run` importe dans un fichier temporaire, imprime le
-//! rapport, puis l'efface.
+//! rapport, puis l'efface. `--final` (SPEC-69 §4.1) importe `--db`, `--json-dir` et `--crawl` dans
+//! deux destinations vides et note l'origine (date, commit du dépôt Python) ; relancé, il échoue
+//! sans rien écrire.
 
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, bail};
 use clap::Parser;
-use ls_db::legacy::{LegacySource, Scope, import, import_crawl};
+use ls_db::legacy::{LegacySource, Scope, import, import_crawl, import_final};
 use ls_db::{CrawlDb, Db};
 
 /// Options de la ligne de commande.
 #[derive(Debug, Parser)]
+#[allow(
+    clippy::struct_excessive_bools,
+    reason = "drapeaux de la ligne de commande"
+)]
 #[command(about = "Importe la base Python et ses JSON personnels dans la base Rust")]
 struct Args {
     /// Base Python `db.db`, ouverte en lecture seule.
@@ -43,11 +49,21 @@ struct Args {
     /// Importe les données personnelles.
     #[arg(long)]
     personal: bool,
+    /// Import définitif : tout, dans des destinations vides, origine notée.
+    #[arg(
+        long = "final",
+        requires_all = ["db", "json_dir", "crawl"],
+        conflicts_with_all = ["dry_run", "reference", "personal"]
+    )]
+    is_final: bool,
 }
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     let args = Args::parse();
+    if args.is_final {
+        return final_import(&args).await;
+    }
     // Le dossier temporaire reste en vie jusqu'à la fin de l'import et est effacé ensuite.
     let scratch = if args.dry_run {
         Some(tempfile::tempdir().context("dossier temporaire du --dry-run")?)
@@ -140,6 +156,82 @@ async fn import_crawl_file(crawl: &Path, out: &Path, dry_run: bool) -> anyhow::R
             bail!("import du crawl interrompu, rien n'a été écrit");
         }
     }
+}
+
+/// Import définitif : `--db`, `--json-dir` et `--crawl` (exigés par `clap`) vers deux destinations
+/// vides.
+async fn final_import(args: &Args) -> anyhow::Result<()> {
+    let (Some(db), Some(crawl)) = (&args.db, &args.crawl) else {
+        bail!("--final exige --db et --crawl");
+    };
+    let out = match &args.out {
+        Some(path) => path.clone(),
+        None => ls_db::default_path().context("dossier de données de l'OS")?,
+    };
+    let crawl_out = match &args.crawl_out {
+        Some(path) => path.clone(),
+        None => CrawlDb::default_path().context("dossier de données de l'OS")?,
+    };
+    let origin = format!(
+        "{} {}",
+        jiff::Timestamp::now().strftime("%Y-%m-%d"),
+        python_commit(db)
+    );
+    let src = LegacySource {
+        db: db.clone(),
+        json_dir: args.json_dir.clone(),
+        model: args.model.clone(),
+    };
+    let dst = Db::open(&out)
+        .await
+        .with_context(|| format!("ouverture de {}", out.display()))?;
+    let crawl_dst = CrawlDb::open(&crawl_out)
+        .await
+        .with_context(|| format!("ouverture de {}", crawl_out.display()))?;
+    let result = import_final(&src, crawl, &dst, &crawl_dst, &origin).await;
+    dst.pool().close().await;
+    crawl_dst.pool().close().await;
+    match result {
+        Ok((main, crawled)) => {
+            print!("{main}");
+            println!();
+            println!("[INFO] crawl.db : {}", crawl.display());
+            print!("{crawled}");
+            println!();
+            println!(
+                "[OK] import définitif terminé ({origin}) : {}",
+                out.display()
+            );
+            println!("[OK] crawl : {}", crawl_out.display());
+            Ok(())
+        }
+        Err(err) => {
+            eprintln!("[ERREUR] {err}");
+            bail!("import définitif interrompu");
+        }
+    }
+}
+
+/// Commit court du dépôt Python qui contient `db` (`git rev-parse`), « commit inconnu » sinon.
+fn python_commit(db: &Path) -> String {
+    let dir = db
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    std::process::Command::new("git")
+        .arg("-C")
+        .arg(dir)
+        .args(["rev-parse", "--short", "HEAD"])
+        .output()
+        .ok()
+        .filter(|out| out.status.success())
+        .and_then(|out| String::from_utf8(out.stdout).ok())
+        .map(|commit| commit.trim().to_owned())
+        .filter(|commit| !commit.is_empty())
+        .unwrap_or_else(|| {
+            println!("[ALERTE] commit du dépôt Python introuvable");
+            "commit inconnu".to_owned()
+        })
 }
 
 fn done(dry_run: bool, out: &Path) {

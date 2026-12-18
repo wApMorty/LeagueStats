@@ -12,7 +12,7 @@ mod report;
 mod source;
 
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 pub use convert::{Picks, parse_timestamp_ms, split_picks};
@@ -23,7 +23,6 @@ pub use report::{ImportReport, TableReport};
 
 use sqlx::{Sqlite, SqliteConnection};
 
-use crate::Db;
 use crate::DbError;
 use crate::repo::artifacts::insert_artifacts;
 use crate::repo::coaching::{insert_coaching_goals, insert_game_findings, insert_goal_verdicts};
@@ -39,7 +38,8 @@ use crate::repo::reference::{
     insert_champion_roles, insert_champion_scores, insert_champions, insert_matchups,
     insert_synergies, list_champions,
 };
-use crate::repo::settings::{insert_settings, insert_strategies};
+use crate::repo::settings::{insert_settings, insert_strategies, set_imported_from_in};
+use crate::{CrawlDb, Db};
 use convert::Converted;
 use json::JsonRows;
 use source::SourceRows;
@@ -195,6 +195,47 @@ pub async fn import(
     dst: &Db,
     scope: Scope,
 ) -> Result<ImportReport, ImportError> {
+    import_noting(src, dst, scope, None).await
+}
+
+/// Import définitif (SPEC-69 §4.1) : `db.db` et ses JSON en entier dans `dst`, origine
+/// `imported_from` (« date commit ») notée dans la même transaction, puis `crawl` dans `crawl_dst`.
+///
+/// Les deux destinations doivent être vides : la base du crawl est vérifiée avant toute écriture,
+/// la base principale dans sa transaction. Relancer échoue donc sans rien écrire.
+///
+/// # Errors
+///
+/// Celles de [`import`] et de [`import_crawl`]. Une erreur de la source du crawl, après l'écriture
+/// de la base principale, laisse celle-ci importée : relancer avec `--crawl` seul.
+// ponytail: deux fichiers, pas de transaction commune ; ATTACH si l'échec du crawl devient courant.
+pub async fn import_final(
+    src: &LegacySource,
+    crawl: &Path,
+    dst: &Db,
+    crawl_dst: &CrawlDb,
+    imported_from: &str,
+) -> Result<(ImportReport, ImportReport), ImportError> {
+    {
+        let mut conn = crawl_dst.pool().acquire().await?;
+        crawl::check_empty(&mut conn).await?;
+    }
+    let scope = Scope {
+        reference: true,
+        personal: true,
+    };
+    let main = import_noting(src, dst, scope, Some(imported_from)).await?;
+    let crawled = import_crawl(crawl, crawl_dst).await?;
+    Ok((main, crawled))
+}
+
+/// [`import`], avec l'origine de l'import définitif notée dans la même transaction.
+async fn import_noting(
+    src: &LegacySource,
+    dst: &Db,
+    scope: Scope,
+    imported_from: Option<&str>,
+) -> Result<ImportReport, ImportError> {
     let started = Instant::now();
     let pool = source::open(&src.db).await?;
     source::check_alembic(&pool).await?;
@@ -210,6 +251,9 @@ pub async fn import(
     write_reference(conn, &rows, &converted, scope, &mut report).await?;
     write_personal(conn, &rows, &converted, scope, &mut report).await?;
     write_json(conn, &json, scope, &mut report).await?;
+    if let Some(origin) = imported_from {
+        set_imported_from_in(conn, origin).await?;
+    }
     if scope.personal {
         report.raw_bytes_before = converted.raw_bytes_before;
         report.raw_bytes_after = raw_bytes_stored(conn).await?;

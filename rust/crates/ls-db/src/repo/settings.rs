@@ -93,6 +93,36 @@ pub async fn list_settings(db: &Db) -> Result<Option<SettingsRow>, DbError> {
     .await?)
 }
 
+/// Origine de l'import définitif (« date commit »), si la base en vient (SPEC-69 §4.1).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn imported_from(db: &Db) -> Result<Option<String>, DbError> {
+    Ok(
+        sqlx::query_scalar!("SELECT imported_from FROM settings WHERE id = 1")
+            .fetch_optional(db.pool())
+            .await?
+            .flatten(),
+    )
+}
+
+/// Note l'origine de l'import définitif dans `conn`, en créant la ligne de réglages si besoin.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, écriture).
+pub async fn set_imported_from_in(conn: &mut SqliteConnection, value: &str) -> Result<(), DbError> {
+    sqlx::query!(
+        "INSERT INTO settings (id, imported_from) VALUES (1, ?) \
+         ON CONFLICT (id) DO UPDATE SET imported_from = excluded.imported_from",
+        value
+    )
+    .execute(&mut *conn)
+    .await?;
+    Ok(())
+}
+
 /// Mémorise le mode Motion, en créant la ligne de réglages si besoin : les autres colonnes restent
 /// vides, ce qui vaut « pas de ligne » pour la boucle (rien d'automatique, stratégie par défaut).
 ///

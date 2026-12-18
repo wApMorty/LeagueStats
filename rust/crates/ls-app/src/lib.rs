@@ -34,7 +34,18 @@ pub use commands::pool::{Edited, edit as edit_pool};
 pub use commands::strategies::{
     Edited as StrategyEdited, edit as edit_strategy, view_of as strategies_screen,
 };
-pub use state::{AppState, Cli};
+pub use state::{AppState, Cli, check};
+
+/// `--check` : [`check`] sur la base `db`, résultat sur la console.
+///
+/// # Errors
+///
+/// Celles de [`check`].
+pub fn check_and_report(db: Option<std::path::PathBuf>) -> anyhow::Result<()> {
+    let path = tauri::async_runtime::block_on(check(db))?;
+    println!("[OK] base et migrations à jour : {}", path.display());
+    Ok(())
+}
 
 /// Ouvre la base, la fenêtre et la boucle du Live Coach ; rend la main à la fermeture.
 ///
