@@ -4,7 +4,7 @@
 //! Mêmes éléments, mêmes classes et mêmes attributs `data-*` que le gabarit Python. La courbe de win chance
 //! est un `SVG` construit par la commande, posé tel quel.
 
-use leptos::html::Main;
+use leptos::html::{Div, Main};
 use leptos::prelude::*;
 use leptos_router::hooks::use_params_map;
 use ls_domain::view::{
@@ -12,6 +12,7 @@ use ls_domain::view::{
     RankTeam, StackEvent, TopEvent,
 };
 
+use super::review::{RankFeed, reloads_lp};
 use super::{ErrorPage, replay};
 use crate::{api, transition};
 
@@ -33,35 +34,43 @@ const TOP_STEP_MS: usize = 100;
 const GAP_BASE_MS: usize = 1800;
 const GAP_STEP_MS: usize = 60;
 
-/// L'encart LP de la revue (`lp_gain.html`) : posé même vide, la revue le recharge à l'événement
-/// `rank_captured`.
+/// L'encart LP de la revue : son contenu, et le nœud que `rank_captured` rejoue à la relecture.
+#[derive(Clone, Copy)]
+struct Lp {
+    gain: RwSignal<Option<LpGain>>,
+    slot: NodeRef<Div>,
+}
+
+/// Le contenu de l'encart LP (`lp_gain.html`) ; rien sans variation connue.
+fn lp_gain(lp: LpGain) -> Option<impl IntoView> {
+    lp.delta.as_ref()?;
+    let amount = if lp.tone == "flat" {
+        view! { "0" }.into_any()
+    } else {
+        let sign = if lp.tone == "gain" { "+" } else { "−" };
+        view! {
+            {sign}
+            <span data-count=lp.value.to_string() data-delay="700">
+                {lp.value}
+            </span>
+        }
+        .into_any()
+    };
+    let note = lp.note.map(|note| format!(" · {note}")).unwrap_or_default();
+    Some(view! {
+        <div class=format!("lp-gain {}", lp.tone) data-rise="1" data-delay="600">
+            <b>{amount}" LP"</b>
+            <span>{lp.rank}{note}</span>
+        </div>
+    })
+}
+
+/// L'encart LP de la revue : posé même vide, relu seul à l'événement `rank_captured`.
 #[component]
-fn LpSlot(game_id: i64, lp: Option<LpGain>) -> impl IntoView {
-    let gain = lp.and_then(|lp| {
-        lp.delta.as_ref()?;
-        let amount = if lp.tone == "flat" {
-            view! { "0" }.into_any()
-        } else {
-            let sign = if lp.tone == "gain" { "+" } else { "−" };
-            view! {
-                {sign}
-                <span data-count=lp.value.to_string() data-delay="700">
-                    {lp.value}
-                </span>
-            }
-            .into_any()
-        };
-        let note = lp.note.map(|note| format!(" · {note}")).unwrap_or_default();
-        Some(view! {
-            <div class=format!("lp-gain {}", lp.tone) data-rise="1" data-delay="600">
-                <b>{amount}" LP"</b>
-                <span>{lp.rank}{note}</span>
-            </div>
-        })
-    });
+fn LpSlot(game_id: i64, lp: Lp) -> impl IntoView {
     view! {
-        <div id="lp-slot" data-game=game_id.to_string()>
-            {gain}
+        <div id="lp-slot" data-game=game_id.to_string() node_ref=lp.slot>
+            {move || lp.gain.get().and_then(lp_gain)}
         </div>
     }
 }
@@ -94,7 +103,7 @@ fn axes(axes: Vec<GameAxis>) -> Option<impl IntoView> {
 }
 
 /// L'en-tête : le sceau, le titre, le contexte, les axes, les LP et le retour à la liste.
-fn hero(g: &GamePage) -> impl IntoView + use<> {
+fn hero(g: &GamePage, lp: Lp) -> impl IntoView + use<> {
     let tone = if g.win { "win" } else { "loss" };
     let role = g
         .role
@@ -140,7 +149,7 @@ fn hero(g: &GamePage) -> impl IntoView + use<> {
                 </div>
             </div>
             <div class="game-side">
-                {axes(g.axes.clone())} <LpSlot game_id=g.game_id lp=g.lp.clone() />
+                {axes(g.axes.clone())} <LpSlot game_id=g.game_id lp=lp />
                 <a href="/parties" on:click=transition::on_click("/parties".to_owned())>
                     "‹ Toutes les parties"
                 </a>
@@ -456,8 +465,8 @@ fn gaps(findings: Vec<GameFinding>) -> Option<impl IntoView> {
 }
 
 /// La partie : son en-tête puis ses deux colonnes.
-fn body(g: GamePage) -> impl IntoView {
-    let header = hero(&g);
+fn body(g: GamePage, lp: Lp) -> impl IntoView {
+    let header = hero(&g, lp);
     let curve = curve(&g);
     let side = side(&g);
     let costly = g.impact.available.then(|| {
@@ -492,6 +501,35 @@ fn nothing() -> impl IntoView {
     }
 }
 
+/// Relit l'encart LP quand la photo de rang de la partie `shown` arrive après l'ouverture de la revue : la
+/// page ne bouge pas et sa mise en scène ne se rejoue pas, seul l'encart entre de nouveau.
+fn reload_lp_on_rank(lp: Lp, shown: StoredValue<Option<i64>>) {
+    let Some(RankFeed(rank)) = use_context::<RankFeed>() else {
+        return;
+    };
+    Effect::new(move |seen: Option<()>| {
+        let event = rank.get();
+        // Un événement d'avant l'ouverture de l'écran n'est pas le sien.
+        let (Some(()), Some(event)) = (seen, event) else {
+            return;
+        };
+        if !reloads_lp(shown.get_value(), event) {
+            return;
+        }
+        leptos::task::spawn_local(async move {
+            let Ok(read) = api::game_lp(event).await else {
+                return;
+            };
+            // Réponse tardive : l'écran montre-t-il encore cette partie ?
+            if lp.gain.is_disposed() || shown.try_get_value() != Some(Some(event)) {
+                return;
+            }
+            lp.gain.set(read);
+            replay(lp.slot);
+        });
+    });
+}
+
 /// Ce que l'écran a lu : rien encore, ou la partie (`None` : elle n'existe pas).
 type Feed = RwSignal<Option<Option<GamePage>>>;
 
@@ -504,6 +542,13 @@ fn Detail(review: bool) -> impl IntoView {
     let failure = RwSignal::new(None::<String>);
     let page = NodeRef::<Main>::new();
     let asked = StoredValue::new(0_u32);
+    let lp = Lp {
+        gain: RwSignal::new(None),
+        slot: NodeRef::new(),
+    };
+    // La partie affichée : seule sa photo de rang relit l'encart LP.
+    let shown = StoredValue::new(None::<i64>);
+    reload_lp_on_rank(lp, shown);
     let id = move || params.with(|params| params.get("id").unwrap_or_default());
     Effect::new(move |_| {
         transition::track_revisits();
@@ -525,11 +570,16 @@ fn Detail(review: bool) -> impl IntoView {
                     if failure.with_untracked(Option::is_some) {
                         failure.set(None);
                     }
+                    shown.set_value(read.as_ref().map(|game| game.game_id));
+                    lp.gain.set(read.as_ref().and_then(|game| game.lp.clone()));
                     feed.set(Some(read));
                     // Le contenu arrive après la première image : il joue ses animations d'entrée.
                     replay(page);
                 }
-                Err(refusal) => failure.set(Some(refusal.message)),
+                Err(refusal) => {
+                    shown.set_value(None);
+                    failure.set(Some(refusal.message));
+                }
             }
         });
     });
@@ -547,7 +597,7 @@ fn Detail(review: bool) -> impl IntoView {
             <main class="page page-coaching page-game" node_ref=page>
                 {loaded
                     .map(|loaded| match loaded {
-                        Some(game) => body(game).into_any(),
+                        Some(game) => body(game, lp).into_any(),
                         None => nothing().into_any(),
                     })}
             </main>

@@ -9,7 +9,7 @@ use futures::StreamExt as _;
 use ls_domain::view::StageView;
 use ls_draft::snapshot::DraftSnapshot;
 use ls_lcu::Lcu;
-use ls_live::{Event, Shared};
+use ls_live::{Event, PostGameEvent, Shared};
 use serde_json::{Value, json};
 use tokio::sync::broadcast;
 use tokio::sync::broadcast::error::RecvError;
@@ -32,6 +32,10 @@ const INGAME: &str = "ingame";
 const ALERT: &str = "alert";
 /// Ressource du client `LoL` qui vient de changer : son `URI`.
 const LCU: &str = "lcu";
+/// Une partie vient d'être capturée : `{"game_id": …}` (l'écran bascule sur sa revue).
+const GAME_CAPTURED: &str = "game_captured";
+/// La photo de rang d'une partie vient d'être rangée : `{"game_id": …}` (l'encart LP se relit).
+const RANK_CAPTURED: &str = "rank_captured";
 
 /// Publie un sujet et sa charge.
 pub(crate) trait Emit: Fn(&'static str, Value) + Send + Sync + 'static {}
@@ -90,6 +94,12 @@ pub(crate) async fn relay<L: Lcu>(
                 emit(INGAME, json!(ingame_view(&shared, &assets).await));
             }
             Ok(Event::Alert(message)) => emit(ALERT, json!(message)),
+            Ok(Event::PostGame(PostGameEvent::Captured { game_id })) => {
+                emit(GAME_CAPTURED, json!({ "game_id": game_id }));
+            }
+            Ok(Event::PostGame(PostGameEvent::Rank { game_id })) => {
+                emit(RANK_CAPTURED, json!({ "game_id": game_id }));
+            }
             Ok(_) => {}
             Err(RecvError::Lagged(missed)) => {
                 tracing::warn!("[ALERTE] Écrans en retard de {missed} événements, état republié");
@@ -213,6 +223,24 @@ mod tests {
         .await;
         let queue = json!({"kind": "queue", "label": "En file", "open": true});
         assert_eq!(log, [(PHASE, queue), (ALERT, json!("attention"))]);
+    }
+
+    #[tokio::test]
+    async fn la_partie_capturee_et_sa_photo_de_rang_partent_avec_leur_game_id() {
+        let log = relayed(
+            |shared| {
+                shared.publish(Event::PostGame(PostGameEvent::Captured { game_id: 7 }));
+                shared.publish(Event::PostGame(PostGameEvent::Rank { game_id: 7 }));
+                // Les autres événements de l'après-partie ne partent pas vers les écrans.
+                shared.publish(Event::PostGame(PostGameEvent::Report(vec![
+                    "bilan".to_owned(),
+                ])));
+            },
+            false,
+        )
+        .await;
+        let sent = json!({"game_id": 7});
+        assert_eq!(log, [(GAME_CAPTURED, sent.clone()), (RANK_CAPTURED, sent)]);
     }
 
     #[tokio::test]

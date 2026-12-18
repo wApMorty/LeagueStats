@@ -4,6 +4,7 @@
 //! La page d'une partie et la revue du post-game sont dans [`detail`].
 
 mod detail;
+mod review;
 
 use leptos::html::Main;
 use leptos::prelude::*;
@@ -13,6 +14,7 @@ use super::{ErrorPage, replay};
 use crate::{api, transition};
 
 pub(super) use detail::{Game, Postgame};
+pub(crate) use review::{REVIEW_PATH, RankFeed, opens_review};
 
 /// Retard d'entrée d'une ligne par rang, et son plafond, en ms (comme le gabarit).
 const ROW_STEP_MS: usize = 30;

@@ -3,9 +3,9 @@
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
     AxesView, ClientStatus, DataView, FoundState, GamePage, GamesView, GrimoireView, HomeView,
-    IngameView, LoadoutPages, LoadoutPlan, MetaAside, MetaView, PlanCard, PlanSheet, PlanView,
-    PlansView, PoolTreeView, PoolView, QueueState, Refusal, RunePage, RunesPayload, SendOutcome,
-    StageView, StrategiesView,
+    IngameView, LoadoutPages, LoadoutPlan, LpGain, MetaAside, MetaView, PlanCard, PlanSheet,
+    PlanView, PlansView, PoolTreeView, PoolView, QueueState, Refusal, RunePage, RunesPayload,
+    SendOutcome, StageView, StrategiesView,
 };
 use serde_json::json;
 
@@ -347,6 +347,33 @@ pub async fn game_page(game_id: i64) -> Result<Option<GamePage>, Refusal> {
 /// [`Refusal`] si la base est illisible ou si le brut de la partie ne se lit pas.
 pub async fn postgame() -> Result<Option<GamePage>, Refusal> {
     Current::invoke("postgame", &()).await
+}
+
+/// L'encart LP de la partie `game_id` ; `None` : partie inconnue ou sans photo de rang.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn game_lp(game_id: i64) -> Result<Option<LpGain>, Refusal> {
+    Current::invoke("game_lp", &json!({ "gameId": game_id })).await
+}
+
+/// La charge de `game_captured` et de `rank_captured`.
+#[derive(serde::Deserialize)]
+struct GameEvent {
+    game_id: i64,
+}
+
+/// Appelle `on` avec l'identifiant de chaque partie qui vient d'être capturée, **une seule fois pour
+/// toute la page** : à n'appeler que depuis la racine.
+pub fn on_game_captured(on: impl Fn(i64) + 'static) {
+    Current::listen("game_captured", move |event: GameEvent| on(event.game_id));
+}
+
+/// Appelle `on` avec l'identifiant de chaque partie dont la photo de rang vient d'être rangée, **une seule
+/// fois pour toute la page** : à n'appeler que depuis la racine.
+pub fn on_rank_captured(on: impl Fn(i64) + 'static) {
+    Current::listen("rank_captured", move |event: GameEvent| on(event.game_id));
 }
 
 /// Supprime la fiche de matchup `champion` contre `opponent` au poste `role`.

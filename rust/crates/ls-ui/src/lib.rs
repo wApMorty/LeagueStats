@@ -11,6 +11,7 @@ pub mod api;
 mod app;
 mod backend;
 mod ban_logic;
+mod coaching_motion;
 mod motion;
 mod nav;
 mod rune_logic;

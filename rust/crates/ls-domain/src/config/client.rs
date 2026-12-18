@@ -466,3 +466,18 @@ pub const SKIN_REVEAL_STEP_MS: f64 = 45.0;
 
 /// Apparition de l'illustration du skin choisi, en ms.
 pub const SKIN_SPLASH_MS: f64 = 900.0;
+
+/// Poussée d'une barre `data-bar` depuis son pied, en ms (`coaching.js`).
+pub const COACHING_BAR_MS: f64 = 700.0;
+
+/// Entrée d'une ligne `data-row` par la gauche, en ms.
+pub const COACHING_ROW_MS: f64 = 600.0;
+
+/// Chute d'un événement `data-stack` sur la pile, en ms.
+pub const COACHING_STACK_MS: f64 = 520.0;
+
+/// Délai avant l'apposition du sceau de la revue, en ms.
+pub const GAME_SEAL_DELAY_MS: u32 = 150;
+
+/// Délai, après l'apposition du sceau, de la secousse de la page, en ms.
+pub const GAME_SEAL_SHAKE_DELAY_MS: u32 = 440;

@@ -78,6 +78,7 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
             commands::games::games_view,
             commands::games::game_page,
             commands::games::postgame,
+            commands::games::game_lp,
             commands::plans::plans_view,
             commands::plans::plan_save,
             commands::plans::plan_delete,

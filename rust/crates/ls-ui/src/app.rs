@@ -6,7 +6,8 @@ use ls_domain::config::client::MOTION_DEFAULT;
 use ls_domain::view::{DataView, IngameView, StageView};
 
 use crate::screens::{
-    AutoOpened, ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, ScrapeFeed, closed,
+    AutoOpened, ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, REVIEW_PATH, RankFeed,
+    ScrapeFeed, closed, opens_review,
 };
 use crate::shell::{MotionMode, Shell, Status};
 use crate::{api, transition};
@@ -70,6 +71,19 @@ fn Client() -> impl IntoView {
     provide_context(ScrapeFeed(scrape));
     api::on_scrape(move |view| scrape.set(Some(view)));
     provide_context(ChampSelect(RwSignal::new(false)));
+    // Une partie vient d'être capturée : la fenêtre bascule sur sa revue, sauf en pleine draft. La photo de
+    // rang arrive parfois après : la revue ouverte relit son encart LP.
+    api::on_game_captured(|_| {
+        let here = web_sys::window()
+            .and_then(|window| window.location().pathname().ok())
+            .unwrap_or_default();
+        if opens_review(&here) {
+            transition::go(REVIEW_PATH);
+        }
+    });
+    let rank = RwSignal::new(None::<i64>);
+    provide_context(RankFeed(rank));
+    api::on_rank_captured(move |game_id| rank.set(Some(game_id)));
 
     // Un événement arrivé avant la première lecture est plus récent qu'elle.
     let heard = StoredValue::new(false);

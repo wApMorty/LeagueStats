@@ -27,6 +27,7 @@ use web_sys::Element;
 pub(crate) use data::ScrapeFeed;
 pub(crate) use draft::{AutoOpened, DraftFeed};
 pub(crate) use found::{CenterPill, ChampSelect, Found};
+pub(crate) use games::{REVIEW_PATH, RankFeed, opens_review};
 pub(crate) use ingame::IngameFeed;
 pub(crate) use overlay::Overlay;
 pub(crate) use queue::QueueChips;
@@ -43,7 +44,7 @@ use plans::Plans;
 use pool::Pool;
 use strategies::Strategies;
 
-use crate::motion;
+use crate::{coaching_motion, motion};
 
 /// Joue, à l'image suivante, les animations d'entrée et sans fin d'un fragment qui vient d'arriver
 /// (comme `shell.js`) ; sans effet si l'écran a été quitté entre-temps.
@@ -57,6 +58,8 @@ where
             let element: &Element = element.unchecked_ref();
             motion::intro(element);
             motion::ambient(element);
+            coaching_motion::play(element);
+            coaching_motion::stage(element);
         }
     });
 }

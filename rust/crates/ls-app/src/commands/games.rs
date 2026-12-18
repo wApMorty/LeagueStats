@@ -11,7 +11,7 @@ use ls_db::repo::predictions::game_prediction;
 use ls_db::repo::ranks::rank_after_game;
 use ls_db::{Db, DbError};
 use ls_domain::config::client::PARTIES_LIMIT;
-use ls_domain::view::{GamePage, GamesView, Refusal};
+use ls_domain::view::{GamePage, GamesView, LpGain, Refusal};
 use ls_model::game_eval::GameEvaluator;
 use ls_model::matrix::MatchupMatrix;
 use ls_model::winprob::draft::game_draft;
@@ -169,6 +169,23 @@ pub async fn review_of(
     page_of(db, game_id, champions, now_s, true).await
 }
 
+/// L'encart LP de la partie `game_id`, relu seul à l'événement `rank_captured` ; `None` pour une partie
+/// inconnue ou sans photo de rang (`game_lp`).
+///
+/// # Errors
+///
+/// [`Refusal`] si la base ne se lit pas.
+pub async fn lp_of_game(db: &Db, game_id: i64) -> Result<Option<LpGain>, Refusal> {
+    let read = async {
+        let Some(record) = captured_game(db, game_id).await? else {
+            return Ok(None);
+        };
+        let rank = rank_after_game(db, game_id).await?;
+        Ok::<_, DbError>(game::lp_of(&record, rank.as_ref()))
+    };
+    read.await.map_err(|error| failed("LP non lus", &error))
+}
+
 /// La liste des parties capturées du compte joué.
 #[tauri::command]
 pub(crate) async fn games_view(state: State<'_, AppState>) -> Result<GamesView, Refusal> {
@@ -194,6 +211,15 @@ pub(crate) async fn game_page(
         false,
     )
     .await
+}
+
+/// L'encart LP d'une partie capturée ; `None` sans photo de rang.
+#[tauri::command]
+pub(crate) async fn game_lp(
+    state: State<'_, AppState>,
+    game_id: i64,
+) -> Result<Option<LpGain>, Refusal> {
+    lp_of_game(&state.shared.db, game_id).await
 }
 
 /// La revue de la dernière partie capturée du compte joué ; `None` sans partie.
