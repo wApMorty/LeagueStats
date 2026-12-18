@@ -78,6 +78,7 @@ commande ou son état ; aucune n'est servie par HTTP, l'interface appelle les co
 | Social | Amis, disponibilités, conversations | | |
 | Lobby | Ouvrir un lobby, choisir deux postes, quitter ; refus affichés | | |
 | Client fermé | Les cinq écrans Client et le Lobby disent « client fermé » sans erreur | | |
+| États vides et d'erreur | Base sans parties ni photos de rang : Rang, Progression, Calibration, Parties vides sans erreur (aucune scène de démo ne les montre) | | |
 | Banc `/_motion` | Les quatre scènes et « Tout mesurer » en mouvement complet ; p95 sous 16,7 ms | | |
 
 Jamais exercées hors du vrai client (faux client dans les tests seulement) : les écritures du lobby

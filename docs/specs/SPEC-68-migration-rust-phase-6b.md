@@ -88,7 +88,8 @@ Données `demo/` pour chaque écran et état (vide, normal, erreur). Tests : ins
    `cargo clippy -p ls-ui --target wasm32-unknown-unknown -- -D warnings` et `cargo test --workspace`
    passent sous Windows et Linux.
 2. Chaque route GET de `src/client/app.py` a son écran ou son état dans `ls-ui` : la table de
-   correspondance de `docs/migration/RECETTE_6B.md` liste les 66 routes, aucune sans destination.
+   correspondance de `docs/migration/RECETTE_6B.md` liste les 69 routes (66 annoncées : `game_plans.py`
+   en déclare 3 de plus par son propre routeur), aucune sans destination.
 3. `cargo xtask shots --all` produit les paires de tous les écrans aux deux tailles.
 4. Sous Linux, l'exécutable sert tous les écrans hors partie ; les écrans du groupe Client affichent
    « client absent ».
@@ -105,3 +106,16 @@ retour au client Python pour un écran manquant ; tout recours est consigné dan
 
 - ❌ Tri du groupe « Client » et nouvelle navigation (TODO 3.4) : après la bascule.
 - ❌ Paquet, import définitif, suppression du Python : phase 7.
+
+## 8. Écarts d'implémentation
+
+Décidés au plan validé par @pj35, ou constatés à la vérification (2026-12-18) :
+
+- **Graphiques** : `bar_chart`, `reliability_chart` et `diverging` vivent dans `ls-app::views::charts`, à côté
+  de `sparkline` et `line_chart` de la 6a, et non dans `ls-ui::charts`. Pas d'instantané `insta` : les sondes
+  `client_games` et `client_progress` comparent le SVG au Python au caractère près, preuve plus forte.
+- **Données `demo/`** : un état normal par écran (plus Données en cours et le choix de file du lobby). Les états
+  vide, erreur et « client fermé » sont couverts par les tests de `ls-app` et les cas des sondes, pas par une
+  scène ni une capture ; ils sont dans la grille de recette.
+- **Version du modèle** des parties en SHA-256 côté Rust (SHA-1 en Python) : voir les écarts assumés de
+  [RECETTE_6B.md](../migration/RECETTE_6B.md).
