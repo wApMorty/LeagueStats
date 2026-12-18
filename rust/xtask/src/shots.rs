@@ -54,7 +54,7 @@ struct Scene {
 /// Les écrans, dans l'ordre de l'index ; `route` est celle du scénario de `scripts/demo/`, sauf `file` :
 /// la file se montre dans la barre de titre de l'accueil (`ROUTES` de `demo_views.py`). Les scènes des écrans
 /// de la phase 6b sont celles de `SCREENS` de `demo_views.py`, avec leur route.
-const SCENES: [Scene; 16] = [
+const SCENES: [Scene; 19] = [
     Scene {
         screen: "home",
         name: "accueil",
@@ -135,6 +135,22 @@ const SCENES: [Scene; 16] = [
         screen: "strategies",
         name: "strategies",
         route: "/strategies",
+    },
+    Scene {
+        screen: "games",
+        name: "parties",
+        route: "/parties",
+    },
+    // La page de la dernière partie de la démo (`DEMO_GAME` de `scripts/parity/client_games.py`).
+    Scene {
+        screen: "game",
+        name: "partie",
+        route: "/parties/8072516393",
+    },
+    Scene {
+        screen: "game",
+        name: "postgame",
+        route: "/postgame",
     },
 ];
 
@@ -536,7 +552,9 @@ mod tests {
                 "pool",
                 "meta",
                 "plans",
-                "strategies"
+                "strategies",
+                "games",
+                "game"
             ]
         );
         assert_eq!(options.out, Path::new("/depot").join(DEFAULT_OUT));

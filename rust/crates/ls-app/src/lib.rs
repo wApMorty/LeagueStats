@@ -17,6 +17,7 @@ use std::sync::Arc;
 use anyhow::Context as _;
 use tauri::{Emitter as _, Manager as _, RunEvent};
 
+pub use commands::games::{read_list, read_page};
 pub use commands::meta::{
     Ask, Env, Taken, create_of as meta_create_panel, exclude_of as meta_exclude_panel,
     generate_of as meta_generate_panel, pass_of as meta_pass_panel, take_of as meta_take_panel,
@@ -74,6 +75,9 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
             commands::meta::meta_exclude,
             commands::meta::meta_take,
             commands::meta::meta_pass,
+            commands::games::games_view,
+            commands::games::game_page,
+            commands::games::postgame,
             commands::plans::plans_view,
             commands::plans::plan_save,
             commands::plans::plan_delete,

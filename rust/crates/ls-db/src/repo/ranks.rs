@@ -187,3 +187,39 @@ pub async fn insert_rank_snapshot(db: &Db, shot: &NewRankSnapshot<'_>) -> Result
     .await?;
     Ok(result.rows_affected() > 0)
 }
+
+/// La photo de rang prise à la fin d'une partie (`CoachingRepository.rank_after_game`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RankAfterGame {
+    /// File.
+    pub queue: String,
+    /// Palier.
+    pub tier: String,
+    /// Division, si le palier en a une.
+    pub division: Option<String>,
+    /// Points de ligue.
+    pub lp: i64,
+    /// Variation de LP depuis la partie précédente, si connue.
+    pub lp_delta: Option<i64>,
+}
+
+/// La photo de classement prise à la fin de la partie, si elle existe.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn rank_after_game(db: &Db, game_id: i64) -> Result<Option<RankAfterGame>, DbError> {
+    let row = sqlx::query!(
+        "SELECT queue, tier, division, lp, lp_delta FROM rank_snapshots WHERE game_id = ?",
+        game_id
+    )
+    .fetch_optional(db.pool())
+    .await?;
+    Ok(row.map(|r| RankAfterGame {
+        queue: r.queue,
+        tier: r.tier,
+        division: r.division,
+        lp: r.lp,
+        lp_delta: r.lp_delta,
+    }))
+}

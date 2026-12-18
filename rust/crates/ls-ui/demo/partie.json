@@ -1,0 +1,417 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "game_page": {
+      "ago": "il y a 40 min",
+      "axes": [
+        {
+          "held": false,
+          "text": "Axe « Écart d'XP @15 » : non tenu (+4, cible ≥ +120)"
+        }
+      ],
+      "champion": "Kennen",
+      "curve": "<svg class=\"chart\" viewBox=\"0 0 1124 430\" role=\"img\" aria-labelledby=\"partie-t partie-d\"><title id=\"partie-t\">Chance de victoire</title><desc id=\"partie-d\">Probabilité de victoire de ton équipe minute par minute, de 55 % à 0 % en fin de partie</desc><defs><linearGradient id=\"partie-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"70.0\" x2=\"1090.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"0.333333\" style=\"stop-color:var(--violet)\"/><stop offset=\"0.666667\" style=\"stop-color:var(--mint)\"/><stop offset=\"1\" style=\"stop-color:oklch(0.9 0.14 95)\"/></linearGradient><linearGradient id=\"partie-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"50.0\" y2=\"370.0\"><stop offset=\"0\" style=\"stop-color:var(--mint);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--blue);stop-opacity:0\"/></linearGradient></defs><rect x=\"70\" y=\"50.0\" width=\"1020\" height=\"160.0\" style=\"fill:oklch(0.82 0.15 165 / 0.05)\"/><rect x=\"70\" y=\"210.0\" width=\"1020\" height=\"160.0\" style=\"fill:oklch(0.72 0.21 345 / 0.06)\"/><line x1=\"70\" x2=\"1090\" y1=\"370.0\" y2=\"370.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.12)\"/><text class=\"ch-tick\" x=\"58\" y=\"374.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">0 %</text><line x1=\"70\" x2=\"1090\" y1=\"210.0\" y2=\"210.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.45);stroke-dasharray:4 5\"/><text class=\"ch-tick\" x=\"58\" y=\"214.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">50 %</text><line x1=\"70\" x2=\"1090\" y1=\"50.0\" y2=\"50.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.12)\"/><text class=\"ch-tick\" x=\"58\" y=\"54.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">100 %</text><text class=\"ch-tick\" x=\"70.0\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">0 min</text><text class=\"ch-tick\" x=\"263.8\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 min</text><text class=\"ch-tick\" x=\"457.6\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">10 min</text><text class=\"ch-tick\" x=\"651.4\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">15 min</text><text class=\"ch-tick\" x=\"845.2\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">20 min</text><text class=\"ch-tick\" x=\"1039.0\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">25 min</text><path data-fade=\"1\" data-delay=\"2500\" d=\"M70.0,195.5 L108.8,195.7 L147.6,195.9 L186.3,199.3 L225.1,196.3 L263.9,220.2 L302.6,213.1 L341.4,261.9 L380.2,267.7 L419.0,289.4 L457.7,284.8 L496.5,285.7 L535.3,311.1 L574.1,330.7 L612.8,333.2 L651.6,353.5 L690.4,350.8 L729.1,351.4 L767.9,357.5 L806.7,366.1 L845.4,364.3 L884.2,362.9 L923.0,363.3 L961.8,356.9 L1000.6,368.9 L1039.3,368.5 L1078.1,368.8 L1090.0,369.5 L1090.0,370.0 L70.0,370.0 Z\" style=\"fill:url(#partie-a0)\"/><path class=\"ch-line\" data-trace=\"2600\" data-delay=\"400\" d=\"M70.0,195.5 L108.8,195.7 L147.6,195.9 L186.3,199.3 L225.1,196.3 L263.9,220.2 L302.6,213.1 L341.4,261.9 L380.2,267.7 L419.0,289.4 L457.7,284.8 L496.5,285.7 L535.3,311.1 L574.1,330.7 L612.8,333.2 L651.6,353.5 L690.4,350.8 L729.1,351.4 L767.9,357.5 L806.7,366.1 L845.4,364.3 L884.2,362.9 L923.0,363.3 L961.8,356.9 L1000.6,368.9 L1039.3,368.5 L1078.1,368.8 L1090.0,369.5\" style=\"stroke:url(#partie-g0);stroke-width:3\"/><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"1013\"><circle cx=\"349.9\" cy=\"263.2\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"349.9\" y=\"291.2\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Dragon</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"971\"><circle cx=\"333.4\" cy=\"251.8\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"333.4\" y=\"279.8\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Mort</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"1576\"><circle cx=\"571.0\" cy=\"329.1\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"571.0\" y=\"357.1\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Dragon</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"965\"><circle cx=\"330.9\" cy=\"248.7\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"330.9\" y=\"276.7\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Mort</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"775\"><circle cx=\"256.4\" cy=\"215.6\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"256.4\" y=\"243.6\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Mort</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"578\"><circle cx=\"179.1\" cy=\"198.7\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"179.1\" y=\"226.7\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Mort</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"575\"><circle cx=\"178.0\" cy=\"198.6\" r=\"7\" style=\"stroke:oklch(0.82 0.14 160)\"/><text class=\"ch-mark-label\" x=\"178.0\" y=\"176.6\" text-anchor=\"middle\" style=\"fill:oklch(0.82 0.14 160)\">Kill</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"560\"><circle cx=\"172.4\" cy=\"198.1\" r=\"7\" style=\"stroke:oklch(0.82 0.14 160)\"/><text class=\"ch-mark-label\" x=\"172.4\" y=\"176.1\" text-anchor=\"middle\" style=\"fill:oklch(0.82 0.14 160)\">Kill</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"1443\"><circle cx=\"518.7\" cy=\"300.3\" r=\"7\" style=\"stroke:oklch(0.82 0.14 160)\"/><text class=\"ch-mark-label\" x=\"518.7\" y=\"278.3\" text-anchor=\"middle\" style=\"fill:oklch(0.82 0.14 160)\">Kill</text></g><g class=\"ch-mark\" data-pop=\"1\" data-delay=\"705\"><circle cx=\"229.1\" cy=\"198.8\" r=\"7\" style=\"stroke:var(--rose)\"/><text class=\"ch-mark-label\" x=\"229.1\" y=\"226.8\" text-anchor=\"middle\" style=\"fill:var(--rose)\">Mort</text></g></svg>",
+      "curve_note": null,
+      "date": "10 déc.",
+      "deaths": {
+        "rates": "Taux mesurés en Top : une mort ≈ −3,3 pts, une mort sans contrepartie ≈ −6,6 pts (SPEC-35)",
+        "rows": [
+          {
+            "delta_text": "−2,4 pts",
+            "killer": "Sion",
+            "solo": false,
+            "time": "05:24",
+            "traded": null
+          },
+          {
+            "delta_text": "−1,6 pts",
+            "killer": "Darius",
+            "solo": true,
+            "time": "08:04",
+            "traded": null
+          },
+          {
+            "delta_text": "−1,9 pts",
+            "killer": "Darius",
+            "solo": true,
+            "time": "10:24",
+            "traded": "Kill sur Darius 10:24"
+          },
+          {
+            "delta_text": "−1,3 pts",
+            "killer": "Darius",
+            "solo": true,
+            "time": "12:25",
+            "traded": null
+          }
+        ],
+        "untraded": 3
+      },
+      "duration": "26:18",
+      "findings": [
+        {
+          "good": false,
+          "label": "Morts sans contrepartie avant 14 min",
+          "reference": "norme 1",
+          "value": "3"
+        },
+        {
+          "good": false,
+          "label": "Écart d'XP @15",
+          "reference": "norme 0 · obj. +100",
+          "value": "-2679"
+        },
+        {
+          "good": false,
+          "label": "Morts en solo",
+          "reference": "norme 2",
+          "value": "5"
+        }
+      ],
+      "game_id": 8072516393,
+      "impact": {
+        "attributed": "−4,8",
+        "available": true,
+        "costly": [
+          {
+            "color": "var(--rose)",
+            "delta_text": "−2,4",
+            "label": "Mort",
+            "time": "05:24",
+            "who": "tué par Sion, Darius"
+          },
+          {
+            "color": "var(--rose)",
+            "delta_text": "−1,9",
+            "label": "Mort solo",
+            "time": "10:24",
+            "who": "tué par Darius"
+          },
+          {
+            "color": "var(--rose)",
+            "delta_text": "−1,6",
+            "label": "Mort solo",
+            "time": "08:04",
+            "who": "tué par Darius"
+          }
+        ],
+        "profitable": [
+          {
+            "color": "oklch(0.82 0.14 160)",
+            "delta_text": "+2,0",
+            "label": "Kill sur Darius",
+            "time": "10:24",
+            "who": "toi"
+          },
+          {
+            "color": "oklch(0.82 0.14 160)",
+            "delta_text": "+1,7",
+            "label": "Kill sur Darius",
+            "time": "07:25",
+            "who": "toi"
+          },
+          {
+            "color": "oklch(0.82 0.14 160)",
+            "delta_text": "+0,7",
+            "label": "Kill sur Darius",
+            "time": "16:39",
+            "who": "Vi, toi, Orianna"
+          }
+        ],
+        "residual": "+9,2",
+        "stack": [
+          {
+            "color": "oklch(0.82 0.14 160)",
+            "delay": 500,
+            "delta": 0.024825188232658335,
+            "delta_text": "+2,5",
+            "label": "Kill sur Galio",
+            "left": 50.0,
+            "mine": false,
+            "time": "02:38",
+            "width": 20.4
+          },
+          {
+            "color": "oklch(0.82 0.14 160)",
+            "delay": 610,
+            "delta": 0.02483459851246811,
+            "delta_text": "+2,5",
+            "label": "Kill sur MissFortune",
+            "left": 50.0,
+            "mine": false,
+            "time": "02:47",
+            "width": 20.4
+          },
+          {
+            "color": "var(--rose)",
+            "delay": 720,
+            "delta": -0.024845996764743583,
+            "delta_text": "−2,5",
+            "label": "Mort de Yasuo",
+            "left": 29.6,
+            "mine": false,
+            "time": "02:48",
+            "width": 20.4
+          },
+          {
+            "color": "var(--rose)",
+            "delay": 830,
+            "delta": -0.024585740758914176,
+            "delta_text": "−2,5",
+            "label": "Mort de Orianna",
+            "left": 29.8,
+            "mine": false,
+            "time": "04:06",
+            "width": 20.2
+          },
+          {
+            "color": "var(--rose)",
+            "delay": 940,
+            "delta": -0.025564854491199274,
+            "delta_text": "−2,6",
+            "label": "Mort de Yasuo",
+            "left": 29.0,
+            "mine": false,
+            "time": "04:48",
+            "width": 21.0
+          },
+          {
+            "color": "var(--rose)",
+            "delay": 1050,
+            "delta": -0.026677541143078964,
+            "delta_text": "−2,7",
+            "label": "Mort de Vi",
+            "left": 28.1,
+            "mine": false,
+            "time": "06:43",
+            "width": 21.9
+          },
+          {
+            "color": "var(--rose)",
+            "delay": 1160,
+            "delta": -0.02819040270219708,
+            "delta_text": "−2,8",
+            "label": "Mort de Yasuo",
+            "left": 26.8,
+            "mine": false,
+            "time": "06:47",
+            "width": 23.2
+          },
+          {
+            "color": "var(--rose)",
+            "delay": 1270,
+            "delta": -0.060823268064812974,
+            "delta_text": "−6,1",
+            "label": "Dragon perdu",
+            "left": 0.0,
+            "mine": false,
+            "time": "07:13",
+            "width": 50.0
+          },
+          {
+            "color": "oklch(0.82 0.14 160)",
+            "delay": 1380,
+            "delta": 0.024700574868817493,
+            "delta_text": "+2,5",
+            "label": "Kill sur MissFortune",
+            "left": 50.0,
+            "mine": false,
+            "time": "11:34",
+            "width": 20.3
+          },
+          {
+            "color": "var(--rose)",
+            "delay": 1490,
+            "delta": -0.02802810338935846,
+            "delta_text": "−2,8",
+            "label": "Dragon perdu",
+            "left": 27.0,
+            "mine": false,
+            "time": "12:55",
+            "width": 23.0
+          }
+        ]
+      },
+      "impact_note": null,
+      "kicker": "Partie du 10 déc. · il y a 40 min",
+      "lp": {
+        "delta": "−14",
+        "note": null,
+        "rank": "Émeraude II · 44 LP",
+        "tone": "loss",
+        "value": 14
+      },
+      "opponent": "Darius",
+      "predicted": "53,7 % · modèle wp-d819a71d",
+      "queue": "Classée solo/duo",
+      "ranking": {
+        "teams": [
+          {
+            "mine": true,
+            "players": [
+              {
+                "badge": "ACE",
+                "champion": "Kennen",
+                "impact_text": "−4,8",
+                "kda": "5 / 9 / 3",
+                "left": 41.1,
+                "me": true,
+                "portrait": "/assets/champion/Kennen.png",
+                "rank": 1,
+                "role": "Top",
+                "tone": "cost",
+                "width": 8.9
+              },
+              {
+                "badge": null,
+                "champion": "Gragas",
+                "impact_text": "−8,1",
+                "kda": "3 / 9 / 7",
+                "left": 35.0,
+                "me": false,
+                "portrait": "/assets/champion/Gragas.png",
+                "rank": 2,
+                "role": "Mid",
+                "tone": "cost",
+                "width": 15.0
+              },
+              {
+                "badge": null,
+                "champion": "Vi",
+                "impact_text": "−10,4",
+                "kda": "7 / 8 / 5",
+                "left": 30.8,
+                "me": false,
+                "portrait": "/assets/champion/Vi.png",
+                "rank": 3,
+                "role": "Jungle",
+                "tone": "cost",
+                "width": 19.2
+              },
+              {
+                "badge": null,
+                "champion": "Orianna",
+                "impact_text": "−13,7",
+                "kda": "5 / 8 / 13",
+                "left": 24.5,
+                "me": false,
+                "portrait": "/assets/champion/Orianna.png",
+                "rank": 4,
+                "role": "Support",
+                "tone": "cost",
+                "width": 25.5
+              },
+              {
+                "badge": null,
+                "champion": "Yasuo",
+                "impact_text": "−21,9",
+                "kda": "3 / 15 / 5",
+                "left": 9.4,
+                "me": false,
+                "portrait": "/assets/champion/Yasuo.png",
+                "rank": 5,
+                "role": "Bot",
+                "tone": "cost",
+                "width": 40.6
+              }
+            ],
+            "win": false
+          },
+          {
+            "mine": false,
+            "players": [
+              {
+                "badge": "MVP",
+                "champion": "Sion",
+                "impact_text": "+27,0",
+                "kda": "11 / 2 / 14",
+                "left": 50.0,
+                "me": false,
+                "portrait": "/assets/champion/Sion.png",
+                "rank": 1,
+                "role": "Jungle",
+                "tone": "gain",
+                "width": 50.0
+              },
+              {
+                "badge": null,
+                "champion": "Darius",
+                "impact_text": "+15,9",
+                "kda": "7 / 5 / 5",
+                "left": 50.0,
+                "me": false,
+                "portrait": "/assets/champion/Darius.png",
+                "rank": 2,
+                "role": "Top",
+                "tone": "gain",
+                "width": 29.4
+              },
+              {
+                "badge": null,
+                "champion": "Ekko",
+                "impact_text": "+14,5",
+                "kda": "14 / 3 / 4",
+                "left": 50.0,
+                "me": false,
+                "portrait": "/assets/champion/Ekko.png",
+                "rank": 3,
+                "role": "Mid",
+                "tone": "gain",
+                "width": 27.0
+              },
+              {
+                "badge": null,
+                "champion": "MissFortune",
+                "impact_text": "+4,4",
+                "kda": "12 / 6 / 11",
+                "left": 50.0,
+                "me": false,
+                "portrait": "/assets/champion/MissFortune.png",
+                "rank": 4,
+                "role": "Bot",
+                "tone": "gain",
+                "width": 8.1
+              },
+              {
+                "badge": null,
+                "champion": "Galio",
+                "impact_text": "−3,8",
+                "kda": "5 / 7 / 18",
+                "left": 42.9,
+                "me": false,
+                "portrait": "/assets/champion/Galio.png",
+                "rank": 5,
+                "role": "Support",
+                "tone": "cost",
+                "width": 7.1
+              }
+            ],
+            "win": true
+          }
+        ]
+      },
+      "review": false,
+      "role": "Top",
+      "title": "Défaite",
+      "win": false
+    },
+    "get_motion": "reduit",
+    "minimize": null,
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

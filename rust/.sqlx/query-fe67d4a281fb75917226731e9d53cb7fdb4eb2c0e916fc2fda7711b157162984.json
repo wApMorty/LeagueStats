@@ -1,0 +1,98 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id, queue_id, created_ms, duration_s, participant_id, raw_game, raw_timeline FROM games WHERE id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "queue_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "queue_id"
+          }
+        }
+      },
+      {
+        "name": "created_ms",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "created_ms"
+          }
+        }
+      },
+      {
+        "name": "duration_s",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "duration_s"
+          }
+        }
+      },
+      {
+        "name": "participant_id",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "participant_id"
+          }
+        }
+      },
+      {
+        "name": "raw_game",
+        "ordinal": 5,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_game"
+          }
+        }
+      },
+      {
+        "name": "raw_timeline",
+        "ordinal": 6,
+        "type_info": "Blob",
+        "origin": {
+          "Table": {
+            "table": "games",
+            "name": "raw_timeline"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "fe67d4a281fb75917226731e9d53cb7fdb4eb2c0e916fc2fda7711b157162984"
+}

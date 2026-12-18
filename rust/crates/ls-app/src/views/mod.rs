@@ -6,6 +6,8 @@ pub mod champions;
 pub mod charts;
 pub mod data;
 pub mod draft;
+pub mod game;
+pub mod games;
 pub mod grimoire;
 pub mod home;
 pub mod ingame;
@@ -16,6 +18,7 @@ pub mod plan;
 pub mod plans;
 pub mod pool;
 pub mod queue;
+pub mod ranking;
 pub mod strategies;
 pub mod text;
 

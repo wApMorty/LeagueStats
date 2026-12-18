@@ -1,5 +1,6 @@
 //! Graphiques `SVG` (`src/client/charts.py`) : des chaînes au caractère près comme celles du Python,
-//! que l'écran pose telles quelles. `sparkline` (accueil) et `line_chart` (écran « En partie »).
+//! que l'écran pose telles quelles. `sparkline` (accueil), `line_chart` (écrans « En partie » et Parties),
+//! `bar_chart` et `reliability_chart` (écrans Progression et Calibration), `diverging` (barres du classement).
 
 use std::fmt::Write as _;
 
@@ -493,6 +494,188 @@ pub fn line_chart(series: &[Series<'_>], chart: &Chart<'_>) -> String {
     out
 }
 
+/// L'ouverture d'un `SVG` : son titre et sa description (`_open`).
+fn open_svg(size: (f64, f64), uid: &str, title: &str, desc: &str) -> String {
+    format!(
+        "<svg class=\"chart\" viewBox=\"0 0 {} {}\" role=\"img\" aria-labelledby=\"{uid}-t {uid}-d\">\
+         <title id=\"{uid}-t\">{}</title><desc id=\"{uid}-d\">{}</desc>",
+        g(size.0),
+        g(size.1),
+        esc(title),
+        esc(desc),
+    )
+}
+
+/// Réglages d'un histogramme divergent (arguments de `bar_chart`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Bars<'a> {
+    /// Taille : largeur, hauteur.
+    pub size: (f64, f64),
+    /// Préfixe des identifiants du `SVG`.
+    pub uid: &'a str,
+    /// Titre.
+    pub title: &'a str,
+    /// Description.
+    pub desc: &'a str,
+    /// Libellé de chaque barre (son infobulle) ; sa valeur signée à défaut.
+    pub labels: Option<&'a [String]>,
+    /// Espace entre deux barres.
+    pub gap: f64,
+    /// Délai de la première barre, en ms.
+    pub delay_ms: i64,
+}
+
+/// `f"{value:+g}"` : le signe est toujours écrit.
+fn signed_g(value: f64) -> String {
+    if value.is_sign_negative() {
+        // `g` écrit « 0 » pour -0.0, le Python « -0 ».
+        return if value == 0.0 {
+            "-0".to_owned()
+        } else {
+            g(value)
+        };
+    }
+    format!("+{}", g(value))
+}
+
+/// Histogramme divergent autour d'une ligne médiane : hausse en menthe vers le haut, baisse en rose vers
+/// le bas, hauteurs proportionnelles à la plus grande valeur absolue (`bar_chart`).
+#[must_use]
+#[allow(clippy::cast_precision_loss)]
+pub fn bar_chart(values: &[f64], spec: &Bars<'_>) -> String {
+    let (width, height) = spec.size;
+    let middle = height / 2.0;
+    let top_bar = middle - 2.0;
+    let biggest = values.iter().fold(0.0_f64, |top, v| top.max(v.abs()));
+    let biggest = if biggest == 0.0 { 1.0 } else { biggest };
+    let count = values.len().max(1) as f64;
+    let slot = (width - spec.gap * (count - 1.0)) / count;
+    let mut out = open_svg(spec.size, spec.uid, spec.title, spec.desc);
+    let _ = write!(
+        out,
+        "<line class=\"ch-axis\" x1=\"0\" x2=\"{}\" y1=\"{}\" y2=\"{}\"/>",
+        g(width),
+        n(middle),
+        n(middle),
+    );
+    for (i, &value) in values.iter().enumerate() {
+        let bar = (value.abs() / biggest * top_bar).max(1.0);
+        let positive = value >= 0.0;
+        let label = spec
+            .labels
+            .and_then(|labels| labels.get(i))
+            .map_or_else(|| signed_g(value), Clone::clone);
+        let _ = write!(
+            out,
+            "<rect class=\"ch-bar {}\" data-bar=\"y\" data-delay=\"{}\" x=\"{}\" y=\"{}\" \
+             width=\"{}\" height=\"{}\" rx=\"3\"><title>{}</title></rect>",
+            if positive { "ch-pos" } else { "ch-neg" },
+            spec.delay_ms + i64::try_from(i).unwrap_or(0) * 40,
+            n(i as f64 * (slot + spec.gap)),
+            n(if positive { middle - bar } else { middle }),
+            n(slot),
+            n(bar),
+            esc(&label),
+        );
+    }
+    out.push_str("</svg>");
+    out
+}
+
+/// Réglages d'un diagramme de fiabilité (arguments de `reliability_chart`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Reliability<'a> {
+    /// Taille : largeur, hauteur.
+    pub size: (f64, f64),
+    /// Préfixe des identifiants du `SVG`.
+    pub uid: &'a str,
+    /// Titre.
+    pub title: &'a str,
+    /// Description.
+    pub desc: &'a str,
+    /// Marges : gauche, haut, droite, bas.
+    pub margin: (f64, f64, f64, f64),
+}
+
+/// Marges par défaut d'un diagramme de fiabilité (`margin` de `reliability_chart`).
+pub const RELIABILITY_MARGIN: (f64, f64, f64, f64) = (64.0, 24.0, 24.0, 56.0);
+
+/// Diagramme de fiabilité : probabilité prédite (x) contre fréquence observée (y), de 0 à 1.
+/// `points` : `(prédite moyenne, observée, parties)` par classe non vide (`reliability_chart`).
+#[must_use]
+#[allow(clippy::cast_precision_loss)]
+pub fn reliability_chart(points: &[(f64, f64, i64)], spec: &Reliability<'_>) -> String {
+    let (width, height) = spec.size;
+    let (left, top, right, bottom) = spec.margin;
+    let sx = scale((0.0, 1.0), left, width - right);
+    let sy = scale((0.0, 1.0), height - bottom, top);
+    let mut out = open_svg(spec.size, spec.uid, spec.title, spec.desc);
+    for i in (0..11).step_by(2) {
+        let value = f64::from(i) / 10.0;
+        let (x, y) = (n(sx(value)), n(sy(value)));
+        let percent = (value * 100.0).round_ties_even();
+        let _ = write!(
+            out,
+            "<line class=\"ch-grid\" x1=\"{}\" x2=\"{}\" y1=\"{y}\" y2=\"{y}\"/>\
+             <line class=\"ch-grid\" x1=\"{x}\" x2=\"{x}\" y1=\"{}\" y2=\"{}\"/>\
+             <text class=\"ch-tick\" x=\"{}\" y=\"{}\" text-anchor=\"end\">{percent} %</text>\
+             <text class=\"ch-tick\" x=\"{x}\" y=\"{}\" text-anchor=\"middle\">{percent} %</text>",
+            g(left),
+            g(width - right),
+            g(top),
+            g(height - bottom),
+            g(left - 10.0),
+            n(sy(value) + 4.0),
+            g(height - bottom + 24.0),
+        );
+    }
+    let _ = write!(
+        out,
+        "<line class=\"ch-diag\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\"/>",
+        n(sx(0.0)),
+        n(sy(0.0)),
+        n(sx(1.0)),
+        n(sy(1.0)),
+    );
+    let coords: Vec<(f64, f64)> = points.iter().map(|&(p, o, _)| (sx(p), sy(o))).collect();
+    if coords.len() >= 2 {
+        let _ = write!(
+            out,
+            "<path class=\"ch-line\" data-trace=\"1600\" data-delay=\"300\" d=\"{}\" \
+             style=\"stroke:var(--gold);stroke-width:2.4\"/>",
+            path(&coords),
+        );
+    }
+    let biggest = points.iter().map(|&(_, _, n)| n).max().unwrap_or(1);
+    let biggest = if biggest == 0 { 1 } else { biggest };
+    for (&(x, y), &(predicted, observed, count)) in coords.iter().zip(points) {
+        let radius = 4.0 + 7.0 * (count as f64 / biggest as f64).sqrt();
+        let _ = write!(
+            out,
+            "<circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"{}\" \
+             cy=\"{}\" r=\"{}\"><title>prédit {:.0} %, observé {:.0} %, {count} partie{}</title></circle>",
+            n(x),
+            n(y),
+            n(radius),
+            predicted * 100.0,
+            observed * 100.0,
+            if count > 1 { "s" } else { "" },
+        );
+    }
+    out.push_str("</svg>");
+    out
+}
+
+/// `(gauche, largeur)` en % d'une barre divergente centrée : `scale` est la valeur qui remplit une
+/// demi-largeur ; une valeur positive part du centre vers la droite, une négative vers la gauche
+/// (`diverging`).
+#[must_use]
+pub fn diverging(value: f64, scale: f64, half: f64) -> (f64, f64) {
+    let scale = if scale == 0.0 { 1.0 } else { scale };
+    let width = half.min(value.abs() / scale * half);
+    (if value >= 0.0 { half } else { half - width }, width)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -566,5 +749,88 @@ mod tests {
         };
         assert!(!sparkline(&[line], &spec()).contains("<path"));
         assert!(sparkline(&[], &spec()).ends_with("</svg>"));
+    }
+
+    fn bars(size: (f64, f64), labels: Option<&[String]>) -> Bars<'_> {
+        Bars {
+            size,
+            uid: "b",
+            title: "T",
+            desc: "D",
+            labels,
+            gap: 10.0,
+            delay_ms: 700,
+        }
+    }
+
+    fn reliability<'a>() -> Reliability<'a> {
+        Reliability {
+            size: (620.0, 520.0),
+            uid: "r",
+            title: "T",
+            desc: "D",
+            margin: RELIABILITY_MARGIN,
+        }
+    }
+
+    #[test]
+    fn un_histogramme_vide_n_a_que_son_axe() {
+        let spec = Bars {
+            title: "T <x>",
+            ..bars((300.0, 100.0), None)
+        };
+        assert_eq!(
+            bar_chart(&[], &spec),
+            "<svg class=\"chart\" viewBox=\"0 0 300 100\" role=\"img\" aria-labelledby=\"b-t b-d\"><title id=\"b-t\">T &lt;x&gt;</title><desc id=\"b-d\">D</desc><line class=\"ch-axis\" x1=\"0\" x2=\"300\" y1=\"50.0\" y2=\"50.0\"/></svg>"
+        );
+    }
+
+    #[test]
+    fn des_valeurs_nulles_gardent_une_barre_d_un_pixel() {
+        assert_eq!(
+            bar_chart(&[0.0, 0.0], &bars((300.0, 100.0), None)),
+            "<svg class=\"chart\" viewBox=\"0 0 300 100\" role=\"img\" aria-labelledby=\"b-t b-d\"><title id=\"b-t\">T</title><desc id=\"b-d\">D</desc><line class=\"ch-axis\" x1=\"0\" x2=\"300\" y1=\"50.0\" y2=\"50.0\"/><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"700\" x=\"0.0\" y=\"49.0\" width=\"145.0\" height=\"1.0\" rx=\"3\"><title>+0</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"740\" x=\"155.0\" y=\"49.0\" width=\"145.0\" height=\"1.0\" rx=\"3\"><title>+0</title></rect></svg>"
+        );
+    }
+
+    #[test]
+    fn un_histogramme_porte_ses_libelles_ou_ses_valeurs_signees() {
+        let labels = ["a".to_owned(), "b&".to_owned(), "c".to_owned()];
+        assert_eq!(
+            bar_chart(&[2.5, -5.0, 0.5], &bars((301.0, 100.0), Some(&labels))),
+            "<svg class=\"chart\" viewBox=\"0 0 301 100\" role=\"img\" aria-labelledby=\"b-t b-d\"><title id=\"b-t\">T</title><desc id=\"b-d\">D</desc><line class=\"ch-axis\" x1=\"0\" x2=\"301\" y1=\"50.0\" y2=\"50.0\"/><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"700\" x=\"0.0\" y=\"26.0\" width=\"93.7\" height=\"24.0\" rx=\"3\"><title>a</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"740\" x=\"103.7\" y=\"50.0\" width=\"93.7\" height=\"48.0\" rx=\"3\"><title>b&amp;</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"780\" x=\"207.3\" y=\"45.2\" width=\"93.7\" height=\"4.8\" rx=\"3\"><title>c</title></rect></svg>"
+        );
+        assert_eq!(
+            bar_chart(&[2.5, -5.0, -0.0], &bars((301.0, 100.0), None)),
+            "<svg class=\"chart\" viewBox=\"0 0 301 100\" role=\"img\" aria-labelledby=\"b-t b-d\"><title id=\"b-t\">T</title><desc id=\"b-d\">D</desc><line class=\"ch-axis\" x1=\"0\" x2=\"301\" y1=\"50.0\" y2=\"50.0\"/><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"700\" x=\"0.0\" y=\"26.0\" width=\"93.7\" height=\"24.0\" rx=\"3\"><title>+2.5</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"740\" x=\"103.7\" y=\"50.0\" width=\"93.7\" height=\"48.0\" rx=\"3\"><title>-5</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"780\" x=\"207.3\" y=\"49.0\" width=\"93.7\" height=\"1.0\" rx=\"3\"><title>-0</title></rect></svg>"
+        );
+    }
+
+    #[test]
+    fn un_diagramme_sans_point_n_a_que_sa_grille_et_sa_diagonale() {
+        assert_eq!(
+            reliability_chart(&[], &reliability()),
+            "<svg class=\"chart\" viewBox=\"0 0 620 520\" role=\"img\" aria-labelledby=\"r-t r-d\"><title id=\"r-t\">T</title><desc id=\"r-d\">D</desc><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"464.0\" y2=\"464.0\"/><line class=\"ch-grid\" x1=\"64.0\" x2=\"64.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"468.0\" text-anchor=\"end\">0 %</text><text class=\"ch-tick\" x=\"64.0\" y=\"488\" text-anchor=\"middle\">0 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"376.0\" y2=\"376.0\"/><line class=\"ch-grid\" x1=\"170.4\" x2=\"170.4\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"380.0\" text-anchor=\"end\">20 %</text><text class=\"ch-tick\" x=\"170.4\" y=\"488\" text-anchor=\"middle\">20 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"288.0\" y2=\"288.0\"/><line class=\"ch-grid\" x1=\"276.8\" x2=\"276.8\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"292.0\" text-anchor=\"end\">40 %</text><text class=\"ch-tick\" x=\"276.8\" y=\"488\" text-anchor=\"middle\">40 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"200.0\" y2=\"200.0\"/><line class=\"ch-grid\" x1=\"383.2\" x2=\"383.2\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"204.0\" text-anchor=\"end\">60 %</text><text class=\"ch-tick\" x=\"383.2\" y=\"488\" text-anchor=\"middle\">60 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"112.0\" y2=\"112.0\"/><line class=\"ch-grid\" x1=\"489.6\" x2=\"489.6\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"116.0\" text-anchor=\"end\">80 %</text><text class=\"ch-tick\" x=\"489.6\" y=\"488\" text-anchor=\"middle\">80 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"24.0\" y2=\"24.0\"/><line class=\"ch-grid\" x1=\"596.0\" x2=\"596.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"28.0\" text-anchor=\"end\">100 %</text><text class=\"ch-tick\" x=\"596.0\" y=\"488\" text-anchor=\"middle\">100 %</text><line class=\"ch-diag\" x1=\"64.0\" y1=\"464.0\" x2=\"596.0\" y2=\"24.0\"/></svg>"
+        );
+    }
+
+    #[test]
+    fn un_diagramme_trace_sa_courbe_et_le_rayon_suit_les_parties() {
+        let points = [(0.3, 0.25, 1), (0.55, 0.6, 12), (0.8, 0.9, 4)];
+        assert_eq!(
+            reliability_chart(&points, &reliability()),
+            "<svg class=\"chart\" viewBox=\"0 0 620 520\" role=\"img\" aria-labelledby=\"r-t r-d\"><title id=\"r-t\">T</title><desc id=\"r-d\">D</desc><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"464.0\" y2=\"464.0\"/><line class=\"ch-grid\" x1=\"64.0\" x2=\"64.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"468.0\" text-anchor=\"end\">0 %</text><text class=\"ch-tick\" x=\"64.0\" y=\"488\" text-anchor=\"middle\">0 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"376.0\" y2=\"376.0\"/><line class=\"ch-grid\" x1=\"170.4\" x2=\"170.4\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"380.0\" text-anchor=\"end\">20 %</text><text class=\"ch-tick\" x=\"170.4\" y=\"488\" text-anchor=\"middle\">20 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"288.0\" y2=\"288.0\"/><line class=\"ch-grid\" x1=\"276.8\" x2=\"276.8\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"292.0\" text-anchor=\"end\">40 %</text><text class=\"ch-tick\" x=\"276.8\" y=\"488\" text-anchor=\"middle\">40 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"200.0\" y2=\"200.0\"/><line class=\"ch-grid\" x1=\"383.2\" x2=\"383.2\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"204.0\" text-anchor=\"end\">60 %</text><text class=\"ch-tick\" x=\"383.2\" y=\"488\" text-anchor=\"middle\">60 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"112.0\" y2=\"112.0\"/><line class=\"ch-grid\" x1=\"489.6\" x2=\"489.6\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"116.0\" text-anchor=\"end\">80 %</text><text class=\"ch-tick\" x=\"489.6\" y=\"488\" text-anchor=\"middle\">80 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"24.0\" y2=\"24.0\"/><line class=\"ch-grid\" x1=\"596.0\" x2=\"596.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"28.0\" text-anchor=\"end\">100 %</text><text class=\"ch-tick\" x=\"596.0\" y=\"488\" text-anchor=\"middle\">100 %</text><line class=\"ch-diag\" x1=\"64.0\" y1=\"464.0\" x2=\"596.0\" y2=\"24.0\"/><path class=\"ch-line\" data-trace=\"1600\" data-delay=\"300\" d=\"M223.6,354.0 L356.6,200.0 L489.6,68.0\" style=\"stroke:var(--gold);stroke-width:2.4\"/><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"223.6\" cy=\"354.0\" r=\"6.0\"><title>prédit 30 %, observé 25 %, 1 partie</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"356.6\" cy=\"200.0\" r=\"11.0\"><title>prédit 55 %, observé 60 %, 12 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"489.6\" cy=\"68.0\" r=\"8.0\"><title>prédit 80 %, observé 90 %, 4 parties</title></circle></svg>"
+        );
+        // Un seul point : aucun trait, un cercle.
+        let one = reliability_chart(&points[..1], &reliability());
+        assert!(!one.contains("<path") && one.contains("r=\"11.0\""));
+    }
+
+    #[test]
+    fn la_barre_divergente_part_du_centre_et_remplit_la_demi_largeur_au_plus() {
+        assert_eq!(diverging(0.0, 0.0, 50.0), (50.0, 0.0));
+        assert_eq!(diverging(-3.0, 6.0, 50.0), (25.0, 25.0));
+        assert_eq!(diverging(9.0, 6.0, 50.0), (50.0, 50.0));
+        assert_eq!(diverging(2.5, 10.0, 50.0), (50.0, 12.5));
     }
 }

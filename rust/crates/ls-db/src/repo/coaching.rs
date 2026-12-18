@@ -783,3 +783,128 @@ pub async fn result_games(
     }
     Ok(games)
 }
+
+// ---------- page d'une partie ----------
+
+/// Poste de chaque participant de la partie analysée, vide si elle ne l'est pas
+/// (`CoachingRepository.game_roles`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn game_roles(db: &Db, game_id: i64) -> Result<Vec<(i64, String)>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT DISTINCT participant_id, role AS \"role!: String\" FROM game_metrics \
+         WHERE game_id = ? AND role IS NOT NULL",
+        game_id
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| (r.participant_id, r.role))
+        .collect())
+}
+
+/// Impacts d'une partie, dans l'ordre des événements (`CoachingRepository.impact_rows`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn impact_rows(db: &Db, game_id: i64) -> Result<Vec<GameImpactRow>, DbError> {
+    Ok(sqlx::query_as!(
+        GameImpactRow,
+        "SELECT game_id, participant_id, event_ms, event_type, delta_p, model_version \
+         FROM game_impacts WHERE game_id = ? ORDER BY event_ms, participant_id",
+        game_id
+    )
+    .fetch_all(db.pool())
+    .await?)
+}
+
+/// Verdict d'un axe jugé sur une partie (`CoachingRepository.game_verdicts`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct GameVerdict {
+    /// Métrique de l'axe.
+    pub metric: String,
+    /// Valeur du joueur sur la partie.
+    pub value: f64,
+    /// Cible de l'axe.
+    pub target: f64,
+    /// L'axe est tenu.
+    pub held: bool,
+    /// Référence de la cible : `norm`, `objective` ou `fixed`.
+    pub reference: String,
+}
+
+/// Verdict de chaque axe jugé sur la partie, par identifiant d'axe.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn game_verdicts(db: &Db, game_id: i64) -> Result<Vec<GameVerdict>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT g.metric, g.target, v.value, v.held AS \"held: bool\", g.reference \
+         FROM goal_verdicts v JOIN coaching_goals g ON g.id = v.goal_id \
+         WHERE v.game_id = ? ORDER BY g.id",
+        game_id
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| GameVerdict {
+            metric: r.metric,
+            value: r.value,
+            target: r.target,
+            held: r.held,
+            reference: r.reference,
+        })
+        .collect())
+}
+
+/// Constat d'une partie avec la valeur du joueur et ses références (`CoachingRepository.game_findings`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct GameFinding {
+    /// Métrique.
+    pub metric: String,
+    /// Écart réduit du constat.
+    pub z: f64,
+    /// Valeur du joueur.
+    pub value: f64,
+    /// Moyenne de la norme du poste.
+    pub norm_mean: Option<f64>,
+    /// Taille de l'échantillon de la norme.
+    pub norm_n: Option<i64>,
+    /// Valeur de l'objectif `OneTricks`.
+    pub objective_value: Option<f64>,
+}
+
+/// Constats de la partie, négatifs d'abord, par rang.
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn game_findings(db: &Db, game_id: i64) -> Result<Vec<GameFinding>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT f.metric, f.z, m.value, m.norm_mean, m.norm_n, m.objective_value \
+         FROM game_findings f \
+         JOIN game_metrics m ON m.game_id = f.game_id AND m.metric = f.metric AND m.is_player = 1 \
+         WHERE f.game_id = ? \
+         ORDER BY CASE f.polarity WHEN 'negative' THEN 0 ELSE 1 END, f.rank",
+        game_id
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| GameFinding {
+            metric: r.metric,
+            z: r.z,
+            value: r.value,
+            norm_mean: r.norm_mean,
+            norm_n: r.norm_n,
+            objective_value: r.objective_value,
+        })
+        .collect())
+}

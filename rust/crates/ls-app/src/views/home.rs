@@ -217,7 +217,7 @@ pub async fn axes_view(
 }
 
 /// « Émeraude II » ; sans division à partir de Maître (`tier_name`).
-fn tier_name(shot: &RankShot) -> String {
+pub(crate) fn tier_name(shot: &RankShot) -> String {
     let known = TIERS.iter().position(|(code, _, _)| *code == shot.tier);
     let name = known.map_or_else(
         || {

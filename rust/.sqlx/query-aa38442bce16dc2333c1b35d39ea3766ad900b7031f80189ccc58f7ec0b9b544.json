@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT queue, tier, division, lp, lp_delta FROM rank_snapshots WHERE game_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "queue",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "queue"
+          }
+        }
+      },
+      {
+        "name": "tier",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "tier"
+          }
+        }
+      },
+      {
+        "name": "division",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "division"
+          }
+        }
+      },
+      {
+        "name": "lp",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "lp"
+          }
+        }
+      },
+      {
+        "name": "lp_delta",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "lp_delta"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "aa38442bce16dc2333c1b35d39ea3766ad900b7031f80189ccc58f7ec0b9b544"
+}

@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT DISTINCT participant_id, role AS \"role!: String\" FROM game_metrics WHERE game_id = ? AND role IS NOT NULL",
+  "describe": {
+    "columns": [
+      {
+        "name": "participant_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "participant_id"
+          }
+        }
+      },
+      {
+        "name": "role!: String",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "role"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "3c36f696db3836f9e2dc080af8cd397472e6d66a6faeacafcede99364432c1e9"
+}

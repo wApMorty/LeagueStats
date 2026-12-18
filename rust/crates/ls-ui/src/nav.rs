@@ -51,7 +51,7 @@ pub(crate) const NAV: [NavGroup; 3] = [
             item("accueil", "Accueil", "ᚨ", 165, Some("/")),
             item("rang", "Rang", "ᚱ", 245, None),
             item("progression", "Progression", "ᛏ", 290, None),
-            item("parties", "Parties", "ᛗ", 85, None),
+            item("parties", "Parties", "ᛗ", 85, Some("/parties")),
             item("calibration", "Calibration", "ᛉ", 345, None),
             item("meta", "Méta du poste", "ᛒ", 120, Some("/meta")),
             item("donnees", "Données", "ᛚ", 205, Some("/donnees")),
@@ -66,7 +66,7 @@ pub(crate) const NAV: [NavGroup; 3] = [
             item("plans", "Plans de jeu", "ᛈ", 205, Some("/plans")),
             item("strategies", "Stratégies", "ᚾ", 125, Some("/strategies")),
             item("en-partie", "En partie", "ᛊ", 165, Some("/en-partie")),
-            item("postgame", "Post-game", "ᛞ", 345, None),
+            item("postgame", "Post-game", "ᛞ", 345, Some("/postgame")),
         ],
     },
     NavGroup {
@@ -206,6 +206,9 @@ mod tests {
             ("/meta", Some("meta")),
             ("/plans", Some("plans")),
             ("/strategies", Some("strategies")),
+            ("/parties", Some("parties")),
+            ("/parties/8072516393", Some("parties")),
+            ("/postgame", Some("postgame")),
             ("/rang", None),
             ("/inconnue", None),
             ("", None),
@@ -225,13 +228,15 @@ mod tests {
             linked,
             [
                 "/",
+                "/parties",
                 "/meta",
                 "/donnees",
                 "/draft",
                 "/pool",
                 "/plans",
                 "/strategies",
-                "/en-partie"
+                "/en-partie",
+                "/postgame"
             ]
         );
         let total: usize = NAV.iter().map(|group| group.items.len()).sum();

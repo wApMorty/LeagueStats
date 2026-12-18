@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT g.metric, g.target, v.value, v.held AS \"held: bool\", g.reference FROM goal_verdicts v JOIN coaching_goals g ON g.id = v.goal_id WHERE v.game_id = ? ORDER BY g.id",
+  "describe": {
+    "columns": [
+      {
+        "name": "metric",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "metric"
+          }
+        }
+      },
+      {
+        "name": "target",
+        "ordinal": 1,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "target"
+          }
+        }
+      },
+      {
+        "name": "value",
+        "ordinal": 2,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "goal_verdicts",
+            "name": "value"
+          }
+        }
+      },
+      {
+        "name": "held: bool",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "goal_verdicts",
+            "name": "held"
+          }
+        }
+      },
+      {
+        "name": "reference",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "coaching_goals",
+            "name": "reference"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "6fbba1e21be8998b313afe923cfee0c7a085ec629b695d16e65ceaf5774e4071"
+}

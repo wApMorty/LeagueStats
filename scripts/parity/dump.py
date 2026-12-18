@@ -244,6 +244,9 @@ Sondes :
   `strategies_view` et `edit` de `strategies.py`, `page_view`, `_card` et `save_plan` de `game_plans.py` avec la
   logique des routes `/strategies*` et `/plans*` de `app.py`, sur des préférences écrites dans un dossier
   temporaire et une base en mémoire. Entrée discriminée par `op`.
+- `client_games` (SPEC-68 §4, tâche 371 a, `client_games.py`) : les écrans Parties et Post-game du client.
+  `games_view` et `game_page` de `review.py` (avec `classement.py` et les graphiques de `charts.py`), sur une
+  base en mémoire de parties fictives. Entrée discriminée par `op` (`list`, `page`).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -270,6 +273,7 @@ from unittest import mock
 from scripts.parity import (
     client_data,
     client_draft,
+    client_games,
     client_home,
     client_ingame,
     client_loadout,
@@ -5334,6 +5338,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "client_meta": client_meta.cases,
     "client_pool": client_pool.cases,
     "client_plans": client_plans.cases,
+    "client_games": client_games.cases,
 }
 
 

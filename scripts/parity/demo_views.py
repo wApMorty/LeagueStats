@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT))
 from scripts import demo_client as demo  # noqa: E402
 from scripts.parity import (  # noqa: E402
     client_data,
+    client_games,
     client_home,
     client_ingame,
     client_loadout,
@@ -102,6 +103,9 @@ SCREENS = {
     "meta": ("accueil", "/meta", client_meta.demo_commands),
     "plans": ("accueil", "/plans", client_plans.demo_commands),
     "strategies": ("accueil", "/strategies", client_plans.demo_commands),
+    "parties": ("accueil", "/parties", client_games.demo_commands),
+    "partie": ("accueil", f"/parties/{client_games.DEMO_GAME}", client_games.demo_commands),
+    "postgame": ("accueil", "/postgame", client_games.demo_commands),
 }
 # La file de la barre de titre se montre sur l'accueil (le scénario de `scripts/demo/` ouvre `/lobby`,
 # écran de la phase 6b).
@@ -522,6 +526,10 @@ def serve(scene: str) -> None:
             ):
                 stack.enter_context(mock.patch.object(target, name, value))
             screen = SCREENS.get(scene)
+            if scene in client_games.DEMO_SCENES:  # le modèle de la fixture, pas celui de `data/`
+                stack.enter_context(
+                    mock.patch.object(client_app, "load_model", client_games.fixture_model)
+                )
             if scene in client_data.DEMO_RUNS:  # l'écran Données montre un run figé
                 stack.enter_context(
                     mock.patch.object(
@@ -536,7 +544,15 @@ def serve(scene: str) -> None:
                 db_src=(
                     _with_plans(database)
                     if scene.startswith("draft")
-                    else client_plans.demo_database(database) if scene == "plans" else database
+                    else (
+                        client_plans.demo_database(database)
+                        if scene == "plans"
+                        else (
+                            client_games.demo_database(database)
+                            if scene in client_games.DEMO_SCENES
+                            else database
+                        )
+                    )
                 ),
             )
             if handle is None:

@@ -5,6 +5,7 @@ mod data;
 mod draft;
 mod error;
 mod found;
+mod games;
 mod home;
 mod ingame;
 mod meta;
@@ -34,6 +35,7 @@ pub(crate) use status::{ClientChip, PhasePill, closed};
 use data::Data;
 use draft::Draft;
 use error::ErrorPage;
+use games::{Game, Games, Postgame};
 use home::Home;
 use ingame::InGame;
 use meta::{Meta, MetaRedirect};
@@ -85,6 +87,9 @@ pub(crate) fn Screens() -> impl IntoView {
             <Route path=path!("/pool/suggestions") view=MetaRedirect />
             <Route path=path!("/plans") view=Plans />
             <Route path=path!("/strategies") view=Strategies />
+            <Route path=path!("/parties") view=Games />
+            <Route path=path!("/parties/:id") view=Game />
+            <Route path=path!("/postgame") view=Postgame />
             <Route path=path!("/en-partie") view=InGame />
         </Routes>
     }

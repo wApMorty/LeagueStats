@@ -40,7 +40,9 @@ pub const FOLLOW_UP_MS: i64 = 60_000;
 /// Événements listés par catégorie dans le rapport.
 pub const TOP: usize = 3;
 
-fn label(kind: &str) -> Option<&'static str> {
+/// Libellé d'un objectif (`LABELS`), `None` pour une famille inconnue.
+#[must_use]
+pub fn label(kind: &str) -> Option<&'static str> {
     LABELS.iter().find(|(k, _)| *k == kind).map(|&(_, l)| l)
 }
 

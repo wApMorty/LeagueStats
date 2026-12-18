@@ -8,6 +8,7 @@
 pub(crate) mod data;
 pub(crate) mod draft;
 pub(crate) mod found;
+pub(crate) mod games;
 pub(crate) mod home;
 pub(crate) mod ingame;
 pub(crate) mod live;

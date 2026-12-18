@@ -340,3 +340,19 @@ pub async fn labelled_rows(
         .map(|r| (r.probability, r.outcome))
         .collect())
 }
+
+/// La prédiction de draft rattachée à la partie : probabilité et version du modèle
+/// (`CoachingRepository.prediction`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn game_prediction(db: &Db, game_id: i64) -> Result<Option<(f64, String)>, DbError> {
+    let row = sqlx::query!(
+        "SELECT probability, model_version FROM predictions WHERE game_id = ?",
+        game_id
+    )
+    .fetch_optional(db.pool())
+    .await?;
+    Ok(row.map(|r| (r.probability, r.model_version)))
+}

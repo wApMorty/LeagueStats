@@ -1,0 +1,294 @@
+{
+ "input": {
+  "champions": [
+   [
+    1,
+    "Annie",
+    "Annie"
+   ],
+   [
+    2,
+    "Olaf",
+    "Olaf"
+   ],
+   [
+    3,
+    "Galio",
+    "Galio"
+   ],
+   [
+    4,
+    "TwistedFate",
+    "TwistedFate"
+   ],
+   [
+    5,
+    "XinZhao",
+    "XinZhao"
+   ],
+   [
+    6,
+    "Urgot",
+    "Urgot"
+   ],
+   [
+    7,
+    "Leblanc",
+    "Leblanc"
+   ],
+   [
+    8,
+    "Vladimir",
+    "Vladimir"
+   ],
+   [
+    9,
+    "Fiddlesticks",
+    "Fiddlesticks"
+   ],
+   [
+    10,
+    "Kayle",
+    "Kayle"
+   ],
+   [
+    11,
+    "MasterYi",
+    "MasterYi"
+   ],
+   [
+    12,
+    "Alistar",
+    "Alistar"
+   ],
+   [
+    13,
+    "Ryze",
+    "Ryze"
+   ],
+   [
+    14,
+    "Sion",
+    "Sion"
+   ]
+  ],
+  "draft": 0.0,
+  "game_id": 3,
+  "games": [
+   {
+    "account": "p0001",
+    "created": "2026-12-08 20:00:00",
+    "duration_s": null,
+    "findings": [],
+    "game": {
+     "gameDuration": 210,
+     "gameId": 3,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": true,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": true,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": true,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": true,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": true,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": true,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": true,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": true,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": true,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": true,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Win"
+      },
+      {
+       "teamId": 200,
+       "win": "Fail"
+      }
+     ]
+    },
+    "id": 3,
+    "impacts": [],
+    "pid": 3,
+    "prediction": null,
+    "queue": 420,
+    "rank": {
+     "division": "II",
+     "lp": 45,
+     "lp_delta": 0,
+     "tier": "EMERALD"
+    },
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": null,
+    "verdicts": []
+   }
+  ],
+  "label": "revue_remake",
+  "model": true,
+  "now": "2026-12-08 20:03:00",
+  "op": "page",
+  "review": true
+ },
+ "output": {
+  "ago": "à l'instant",
+  "axes": [],
+  "champion": "Galio",
+  "curve": null,
+  "curve_note": "Pas de timeline pour cette partie : la courbe et l'impact ne sont pas calculables.",
+  "date": "8 déc.",
+  "deaths": null,
+  "duration": "03:30",
+  "findings": [],
+  "game_id": 3,
+  "impact": {
+   "attributed": null,
+   "available": false,
+   "costly": [],
+   "profitable": [],
+   "residual": null,
+   "stack": []
+  },
+  "impact_note": null,
+  "kicker": "Revue de partie · à l'instant",
+  "lp": {
+   "delta": "0",
+   "note": "remake",
+   "rank": "Émeraude II · 45 LP",
+   "tone": "flat",
+   "value": 0
+  },
+  "opponent": "Vladimir",
+  "predicted": null,
+  "queue": "Classée solo/duo",
+  "ranking": null,
+  "review": true,
+  "role": "Mid",
+  "title": "Victoire",
+  "win": true
+ },
+ "probe": "client_games",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

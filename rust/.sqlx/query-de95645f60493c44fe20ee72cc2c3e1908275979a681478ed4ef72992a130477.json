@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT probability, model_version FROM predictions WHERE game_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "probability",
+        "ordinal": 0,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "probability"
+          }
+        }
+      },
+      {
+        "name": "model_version",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "model_version"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "de95645f60493c44fe20ee72cc2c3e1908275979a681478ed4ef72992a130477"
+}

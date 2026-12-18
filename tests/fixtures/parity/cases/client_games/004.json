@@ -1,0 +1,2465 @@
+{
+ "input": {
+  "champions": [
+   [
+    1,
+    "Annie",
+    "Annie"
+   ],
+   [
+    2,
+    "Olaf",
+    "Olaf"
+   ],
+   [
+    3,
+    "Galio",
+    "Galio"
+   ],
+   [
+    4,
+    "TwistedFate",
+    "TwistedFate"
+   ],
+   [
+    5,
+    "XinZhao",
+    "XinZhao"
+   ],
+   [
+    6,
+    "Urgot",
+    "Urgot"
+   ],
+   [
+    7,
+    "Leblanc",
+    "Leblanc"
+   ],
+   [
+    8,
+    "Vladimir",
+    "Vladimir"
+   ],
+   [
+    9,
+    "Fiddlesticks",
+    "Fiddlesticks"
+   ],
+   [
+    10,
+    "Kayle",
+    "Kayle"
+   ],
+   [
+    11,
+    "MasterYi",
+    "MasterYi"
+   ],
+   [
+    12,
+    "Alistar",
+    "Alistar"
+   ],
+   [
+    13,
+    "Ryze",
+    "Ryze"
+   ],
+   [
+    14,
+    "Sion",
+    "Sion"
+   ]
+  ],
+  "draft": 0.0,
+  "game_id": 2,
+  "games": [
+   {
+    "account": "p0001",
+    "created": "2026-12-08 20:00:00",
+    "duration_s": 1500,
+    "findings": [
+     {
+      "metric": "deaths_before_14",
+      "norm_mean": 1.4,
+      "norm_n": 30,
+      "objective_value": 1.0,
+      "polarity": "negative",
+      "value": 3.0,
+      "z": -1.8
+     },
+     {
+      "metric": "solo_deaths",
+      "norm_mean": 0.8,
+      "norm_n": 30,
+      "objective_value": null,
+      "polarity": "negative",
+      "value": 2.0,
+      "z": -1.1
+     },
+     {
+      "metric": "cs_per_min",
+      "norm_mean": 7.0,
+      "norm_n": 10,
+      "objective_value": null,
+      "polarity": "positive",
+      "value": 8.14,
+      "z": 1.2
+     },
+     {
+      "metric": "gold_diff_15",
+      "norm_mean": 0.0,
+      "norm_n": 20,
+      "objective_value": 150.0,
+      "polarity": "positive",
+      "value": 412.0,
+      "z": 1.5
+     }
+    ],
+    "game": {
+     "gameDuration": 1500,
+     "gameId": 2,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Fail"
+      },
+      {
+       "teamId": 200,
+       "win": "Win"
+      }
+     ]
+    },
+    "id": 2,
+    "impacts": [
+     [
+      3,
+      95000,
+      "death_solo",
+      -0.022909855549970548,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      95000,
+      "kill",
+      0.022909855549970548,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      110000,
+      "death",
+      -0.023100334704869774,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      110000,
+      "kill",
+      0.011550167352434887,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      110000,
+      "assist",
+      0.011550167352434887,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      240000,
+      "death",
+      -0.02654656300878544,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      240000,
+      "kill",
+      0.01327328150439272,
+      "wp-d819a71d+c3"
+     ],
+     [
+      7,
+      240000,
+      "assist",
+      0.01327328150439272,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      480000,
+      "death",
+      -0.028518466365591577,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      490000,
+      "tower",
+      0.0076628131802618515,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      490000,
+      "tower",
+      0.0076628131802618515,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      490000,
+      "tower",
+      0.0076628131802618515,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      490000,
+      "tower",
+      0.0076628131802618515,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      490000,
+      "tower",
+      0.0076628131802618515,
+      "wp-d819a71d+c3"
+     ],
+     [
+      7,
+      490000,
+      "lost_tower",
+      -0.009578516475327314,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      490000,
+      "lost_tower",
+      -0.009578516475327314,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      490000,
+      "lost_tower",
+      -0.009578516475327314,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      490000,
+      "lost_tower",
+      -0.009578516475327314,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      540000,
+      "herald",
+      0.008285283528764398,
+      "wp-d819a71d+c3"
+     ],
+     [
+      7,
+      540000,
+      "herald",
+      0.008285283528764398,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      540000,
+      "lost_herald",
+      -0.008285283528764398,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      540000,
+      "lost_herald",
+      -0.008285283528764398,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      600000,
+      "death",
+      -0.034181936921680256,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      600000,
+      "kill",
+      0.011393978973893418,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      600000,
+      "assist",
+      0.011393978973893418,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      600000,
+      "assist",
+      0.011393978973893418,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      660000,
+      "grubs",
+      0.0031686805457269845,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      660000,
+      "grubs",
+      0.0031686805457269845,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      660000,
+      "grubs",
+      0.0031686805457269845,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      660000,
+      "grubs",
+      0.0031686805457269845,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      660000,
+      "lost_grubs",
+      -0.004224907394302646,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      660000,
+      "lost_grubs",
+      -0.004224907394302646,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      660000,
+      "lost_grubs",
+      -0.004224907394302646,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      700000,
+      "death",
+      -0.03272233493179749,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      700000,
+      "kill",
+      0.016361167465898746,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      700000,
+      "assist",
+      0.016361167465898746,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      780000,
+      "tower",
+      0.019416876649028664,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      780000,
+      "tower",
+      0.019416876649028664,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      780000,
+      "lost_tower",
+      -0.0077667506596114655,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      780000,
+      "lost_tower",
+      -0.0077667506596114655,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      780000,
+      "lost_tower",
+      -0.0077667506596114655,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      780000,
+      "lost_tower",
+      -0.0077667506596114655,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      780000,
+      "lost_tower",
+      -0.0077667506596114655,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      800000,
+      "death",
+      -0.03327454913647421,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      800000,
+      "kill",
+      0.016637274568237104,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      800000,
+      "assist",
+      0.016637274568237104,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      900000,
+      "dragon",
+      0.01590009265480906,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      900000,
+      "dragon",
+      0.01590009265480906,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      900000,
+      "dragon",
+      0.01590009265480906,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      900000,
+      "dragon",
+      0.01590009265480906,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      900000,
+      "lost_dragon",
+      -0.02120012353974541,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      900000,
+      "lost_dragon",
+      -0.02120012353974541,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      900000,
+      "lost_dragon",
+      -0.02120012353974541,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      960000,
+      "death",
+      -0.040891378346775475,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      960000,
+      "kill",
+      0.020445689173387738,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      960000,
+      "assist",
+      0.020445689173387738,
+      "wp-d819a71d+c3"
+     ],
+     [
+      7,
+      1000000,
+      "death",
+      -0.04379610246390936,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      1000000,
+      "kill",
+      0.014598700821303118,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      1000000,
+      "assist",
+      0.014598700821303118,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      1000000,
+      "assist",
+      0.014598700821303118,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      1080000,
+      "dragon",
+      0.030241919665070005,
+      "wp-d819a71d+c3"
+     ],
+     [
+      7,
+      1080000,
+      "dragon",
+      0.030241919665070005,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      1080000,
+      "lost_dragon",
+      -0.030241919665070005,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      1080000,
+      "lost_dragon",
+      -0.030241919665070005,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      1150000,
+      "inhibitor",
+      0.016288304353368612,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      1150000,
+      "inhibitor",
+      0.016288304353368612,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      1150000,
+      "inhibitor",
+      0.016288304353368612,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      1150000,
+      "inhibitor",
+      0.016288304353368612,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      1150000,
+      "inhibitor",
+      0.016288304353368612,
+      "wp-d819a71d+c3"
+     ],
+     [
+      7,
+      1150000,
+      "lost_inhibitor",
+      -0.020360380441710763,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      1150000,
+      "lost_inhibitor",
+      -0.020360380441710763,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      1150000,
+      "lost_inhibitor",
+      -0.020360380441710763,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      1150000,
+      "lost_inhibitor",
+      -0.020360380441710763,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      1200000,
+      "baron",
+      -5.220455622761966e-06,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      1200000,
+      "baron",
+      -5.220455622761966e-06,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      1200000,
+      "baron",
+      -5.220455622761966e-06,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      1200000,
+      "baron",
+      -5.220455622761966e-06,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      1200000,
+      "lost_baron",
+      6.960607497015954e-06,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      1200000,
+      "lost_baron",
+      6.960607497015954e-06,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      1200000,
+      "lost_baron",
+      6.960607497015954e-06,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      1260000,
+      "death",
+      -0.06277962242737045,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      1260000,
+      "kill",
+      0.015694905606842613,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      1260000,
+      "assist",
+      0.015694905606842613,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      1260000,
+      "assist",
+      0.015694905606842613,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      1260000,
+      "assist",
+      0.015694905606842613,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      1300000,
+      "elder",
+      -0.025640795484609402,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      1300000,
+      "elder",
+      -0.025640795484609402,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      1300000,
+      "elder",
+      -0.025640795484609402,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      1300000,
+      "lost_elder",
+      0.025640795484609402,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      1300000,
+      "lost_elder",
+      0.025640795484609402,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      1300000,
+      "lost_elder",
+      0.025640795484609402,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      1380000,
+      "inhibitor",
+      0.03456736529366514,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      1380000,
+      "inhibitor",
+      0.03456736529366514,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      1380000,
+      "lost_inhibitor",
+      -0.013826946117466056,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      1380000,
+      "lost_inhibitor",
+      -0.013826946117466056,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      1380000,
+      "lost_inhibitor",
+      -0.013826946117466056,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      1380000,
+      "lost_inhibitor",
+      -0.013826946117466056,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      1380000,
+      "lost_inhibitor",
+      -0.013826946117466056,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      1500000,
+      "levels",
+      -0.0029451585492499266,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      1500000,
+      "levels",
+      -0.0029451585492499266,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      1500000,
+      "levels",
+      0.004417737823875001,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      1500000,
+      "levels",
+      -0.0029451585492499266,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      1500000,
+      "levels",
+      -0.0029451585492499266,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      1500000,
+      "levels",
+      0.005890317098499964,
+      "wp-d819a71d+c3"
+     ],
+     [
+      7,
+      1500000,
+      "levels",
+      -0.0014725792746249633,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      1500000,
+      "levels",
+      -0.0014725792746249633,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      1500000,
+      "levels",
+      0.005890317098499964,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      1500000,
+      "levels",
+      -0.0014725792746249633,
+      "wp-d819a71d+c3"
+     ],
+     [
+      1,
+      1500000,
+      "respawn",
+      -0.023104903096365727,
+      "wp-d819a71d+c3"
+     ],
+     [
+      2,
+      1500000,
+      "respawn",
+      -0.020866360359483554,
+      "wp-d819a71d+c3"
+     ],
+     [
+      3,
+      1500000,
+      "respawn",
+      -0.04849390498973168,
+      "wp-d819a71d+c3"
+     ],
+     [
+      4,
+      1500000,
+      "respawn",
+      0.00435577547924184,
+      "wp-d819a71d+c3"
+     ],
+     [
+      5,
+      1500000,
+      "respawn",
+      -0.007113487918779143,
+      "wp-d819a71d+c3"
+     ],
+     [
+      6,
+      1500000,
+      "respawn",
+      0.020241669418854826,
+      "wp-d819a71d+c3"
+     ],
+     [
+      7,
+      1500000,
+      "respawn",
+      0.029467824884071306,
+      "wp-d819a71d+c3"
+     ],
+     [
+      8,
+      1500000,
+      "respawn",
+      0.017086007702107706,
+      "wp-d819a71d+c3"
+     ],
+     [
+      9,
+      1500000,
+      "respawn",
+      0.031193643607040834,
+      "wp-d819a71d+c3"
+     ],
+     [
+      10,
+      1500000,
+      "respawn",
+      -0.0036502003077648632,
+      "wp-d819a71d+c3"
+     ]
+    ],
+    "pid": 3,
+    "prediction": [
+     0.537,
+     "wp-test"
+    ],
+    "queue": 420,
+    "rank": {
+     "division": "II",
+     "lp": 45,
+     "lp_delta": -14,
+     "tier": "EMERALD"
+    },
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": {
+     "frames": [
+      {
+       "events": [],
+       "participantFrames": {
+        "1": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 1700,
+          "y": 2500
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "10": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 8000,
+          "y": 7000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "2": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 2400,
+          "y": 3000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "3": {
+         "jungleMinionsKilled": 0,
+         "level": 2,
+         "minionsKilled": 0,
+         "position": {
+          "x": 3100,
+          "y": 3500
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "4": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 3800,
+          "y": 4000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "5": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 4500,
+          "y": 4500
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "6": {
+         "jungleMinionsKilled": 0,
+         "level": 2,
+         "minionsKilled": 0,
+         "position": {
+          "x": 5200,
+          "y": 5000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "7": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 5900,
+          "y": 5500
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "8": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 6600,
+          "y": 6000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "9": {
+         "jungleMinionsKilled": 0,
+         "level": 2,
+         "minionsKilled": 0,
+         "position": {
+          "x": 7300,
+          "y": 6500
+         },
+         "totalGold": 500,
+         "xp": 0
+        }
+       },
+       "timestamp": 0
+      },
+      {
+       "events": [
+        {
+         "assistingParticipantIds": [],
+         "killerId": 8,
+         "timestamp": 95000,
+         "type": "CHAMPION_KILL",
+         "victimId": 3
+        },
+        {
+         "assistingParticipantIds": [
+          5
+         ],
+         "killerId": 4,
+         "timestamp": 110000,
+         "type": "CHAMPION_KILL",
+         "victimId": 9
+        },
+        {
+         "assistingParticipantIds": [
+          7
+         ],
+         "killerId": 6,
+         "timestamp": 240000,
+         "type": "CHAMPION_KILL",
+         "victimId": 3
+        }
+       ],
+       "participantFrames": {
+        "1": {
+         "jungleMinionsKilled": 0,
+         "level": 4,
+         "minionsKilled": 35,
+         "position": {
+          "x": 1750,
+          "y": 2500
+         },
+         "totalGold": 2960,
+         "xp": 1695
+        },
+        "10": {
+         "jungleMinionsKilled": 0,
+         "level": 4,
+         "minionsKilled": 40,
+         "position": {
+          "x": 8050,
+          "y": 7000
+         },
+         "totalGold": 3000,
+         "xp": 2100
+        },
+        "2": {
+         "jungleMinionsKilled": 25,
+         "level": 4,
+         "minionsKilled": 0,
+         "position": {
+          "x": 2450,
+          "y": 3000
+         },
+         "totalGold": 3020,
+         "xp": 1740
+        },
+        "3": {
+         "jungleMinionsKilled": 0,
+         "level": 5,
+         "minionsKilled": 45,
+         "position": {
+          "x": 3150,
+          "y": 3500
+         },
+         "totalGold": 3080,
+         "xp": 1785
+        },
+        "4": {
+         "jungleMinionsKilled": 0,
+         "level": 4,
+         "minionsKilled": 30,
+         "position": {
+          "x": 3850,
+          "y": 4000
+         },
+         "totalGold": 3140,
+         "xp": 1830
+        },
+        "5": {
+         "jungleMinionsKilled": 0,
+         "level": 4,
+         "minionsKilled": 35,
+         "position": {
+          "x": 4550,
+          "y": 4500
+         },
+         "totalGold": 3200,
+         "xp": 1875
+        },
+        "6": {
+         "jungleMinionsKilled": 0,
+         "level": 5,
+         "minionsKilled": 40,
+         "position": {
+          "x": 5250,
+          "y": 5000
+         },
+         "totalGold": 2760,
+         "xp": 1920
+        },
+        "7": {
+         "jungleMinionsKilled": 25,
+         "level": 4,
+         "minionsKilled": 0,
+         "position": {
+          "x": 5950,
+          "y": 5500
+         },
+         "totalGold": 2820,
+         "xp": 1965
+        },
+        "8": {
+         "jungleMinionsKilled": 0,
+         "level": 4,
+         "minionsKilled": 30,
+         "position": {
+          "x": 6650,
+          "y": 6000
+         },
+         "totalGold": 2880,
+         "xp": 2010
+        },
+        "9": {
+         "jungleMinionsKilled": 0,
+         "level": 5,
+         "minionsKilled": 35,
+         "position": {
+          "x": 7350,
+          "y": 6500
+         },
+         "totalGold": 2940,
+         "xp": 2055
+        }
+       },
+       "timestamp": 300000
+      },
+      {
+       "events": [
+        {
+         "assistingParticipantIds": [],
+         "killerId": 0,
+         "timestamp": 480000,
+         "type": "CHAMPION_KILL",
+         "victimId": 3
+        },
+        {
+         "assistingParticipantIds": [
+          1,
+          3
+         ],
+         "buildingType": "TOWER_BUILDING",
+         "killerId": 2,
+         "position": {
+          "x": 4000,
+          "y": 3000
+         },
+         "teamId": 200,
+         "timestamp": 490000,
+         "type": "BUILDING_KILL"
+        },
+        {
+         "killerId": 7,
+         "monsterSubType": "",
+         "monsterType": "RIFTHERALD",
+         "position": {
+          "x": 5000,
+          "y": 4000
+         },
+         "timestamp": 540000,
+         "type": "ELITE_MONSTER_KILL"
+        },
+        {
+         "assistingParticipantIds": [
+          1,
+          5
+         ],
+         "killerId": 3,
+         "timestamp": 600000,
+         "type": "CHAMPION_KILL",
+         "victimId": 8
+        }
+       ],
+       "participantFrames": {
+        "1": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 70,
+         "position": {
+          "x": 1800,
+          "y": 2500
+         },
+         "totalGold": 5420,
+         "xp": 3390
+        },
+        "10": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 80,
+         "position": {
+          "x": 8100,
+          "y": 7000
+         },
+         "totalGold": 5500,
+         "xp": 4200
+        },
+        "2": {
+         "jungleMinionsKilled": 50,
+         "level": 7,
+         "minionsKilled": 0,
+         "position": {
+          "x": 2500,
+          "y": 3000
+         },
+         "totalGold": 5540,
+         "xp": 3480
+        },
+        "3": {
+         "jungleMinionsKilled": 0,
+         "level": 8,
+         "minionsKilled": 90,
+         "position": {
+          "x": 3200,
+          "y": 3500
+         },
+         "totalGold": 5660,
+         "xp": 3570
+        },
+        "4": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 60,
+         "position": {
+          "x": 3900,
+          "y": 4000
+         },
+         "totalGold": 5780,
+         "xp": 3660
+        },
+        "5": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 70,
+         "position": {
+          "x": 4600,
+          "y": 4500
+         },
+         "totalGold": 5900,
+         "xp": 3750
+        },
+        "6": {
+         "jungleMinionsKilled": 0,
+         "level": 8,
+         "minionsKilled": 80,
+         "position": {
+          "x": 5300,
+          "y": 5000
+         },
+         "totalGold": 5020,
+         "xp": 3840
+        },
+        "7": {
+         "jungleMinionsKilled": 50,
+         "level": 7,
+         "minionsKilled": 0,
+         "position": {
+          "x": 6000,
+          "y": 5500
+         },
+         "totalGold": 5140,
+         "xp": 3930
+        },
+        "8": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 60,
+         "position": {
+          "x": 6700,
+          "y": 6000
+         },
+         "totalGold": 5260,
+         "xp": 4020
+        },
+        "9": {
+         "jungleMinionsKilled": 0,
+         "level": 8,
+         "minionsKilled": 70,
+         "position": {
+          "x": 7400,
+          "y": 6500
+         },
+         "totalGold": 5380,
+         "xp": 4110
+        }
+       },
+       "timestamp": 600000
+      },
+      {
+       "events": [
+        {
+         "killerId": 2,
+         "monsterSubType": "",
+         "monsterType": "HORDE",
+         "position": {
+          "x": 5000,
+          "y": 4000
+         },
+         "timestamp": 660000,
+         "type": "ELITE_MONSTER_KILL"
+        },
+        {
+         "assistingParticipantIds": [
+          10
+         ],
+         "killerId": 9,
+         "timestamp": 700000,
+         "type": "CHAMPION_KILL",
+         "victimId": 4
+        },
+        {
+         "assistingParticipantIds": [],
+         "buildingType": "TOWER_BUILDING",
+         "killerId": 10,
+         "position": {
+          "x": 4000,
+          "y": 3000
+         },
+         "teamId": 100,
+         "timestamp": 780000,
+         "type": "BUILDING_KILL"
+        },
+        {
+         "assistingParticipantIds": [
+          8
+         ],
+         "killerId": 6,
+         "timestamp": 800000,
+         "type": "CHAMPION_KILL",
+         "victimId": 3
+        },
+        {
+         "killerId": 1,
+         "monsterSubType": "FIRE_DRAGON",
+         "monsterType": "DRAGON",
+         "position": {
+          "x": 5000,
+          "y": 4000
+         },
+         "timestamp": 900000,
+         "type": "ELITE_MONSTER_KILL"
+        }
+       ],
+       "participantFrames": {
+        "1": {
+         "jungleMinionsKilled": 0,
+         "level": 10,
+         "minionsKilled": 105,
+         "position": {
+          "x": 1850,
+          "y": 2500
+         },
+         "totalGold": 7880,
+         "xp": 5085
+        },
+        "10": {
+         "jungleMinionsKilled": 0,
+         "level": 10,
+         "minionsKilled": 120,
+         "position": {
+          "x": 8150,
+          "y": 7000
+         },
+         "totalGold": 8000,
+         "xp": 6300
+        },
+        "2": {
+         "jungleMinionsKilled": 75,
+         "level": 10,
+         "minionsKilled": 0,
+         "position": {
+          "x": 2550,
+          "y": 3000
+         },
+         "totalGold": 8060,
+         "xp": 5220
+        },
+        "3": {
+         "jungleMinionsKilled": 0,
+         "level": 11,
+         "minionsKilled": 135,
+         "position": {
+          "x": 3250,
+          "y": 3500
+         },
+         "totalGold": 8240,
+         "xp": 5355
+        },
+        "4": {
+         "jungleMinionsKilled": 0,
+         "level": 10,
+         "minionsKilled": 90,
+         "position": {
+          "x": 3950,
+          "y": 4000
+         },
+         "totalGold": 8420,
+         "xp": 5490
+        },
+        "5": {
+         "jungleMinionsKilled": 0,
+         "level": 10,
+         "minionsKilled": 105,
+         "position": {
+          "x": 4650,
+          "y": 4500
+         },
+         "totalGold": 8600,
+         "xp": 5625
+        },
+        "6": {
+         "jungleMinionsKilled": 0,
+         "level": 11,
+         "minionsKilled": 120,
+         "position": {
+          "x": 5350,
+          "y": 5000
+         },
+         "totalGold": 7280,
+         "xp": 5760
+        },
+        "7": {
+         "jungleMinionsKilled": 75,
+         "level": 10,
+         "minionsKilled": 0,
+         "position": {
+          "x": 6050,
+          "y": 5500
+         },
+         "totalGold": 7460,
+         "xp": 5895
+        },
+        "8": {
+         "jungleMinionsKilled": 0,
+         "level": 10,
+         "minionsKilled": 90,
+         "position": {
+          "x": 6750,
+          "y": 6000
+         },
+         "totalGold": 7640,
+         "xp": 6030
+        },
+        "9": {
+         "jungleMinionsKilled": 0,
+         "level": 11,
+         "minionsKilled": 105,
+         "position": {
+          "x": 7450,
+          "y": 6500
+         },
+         "totalGold": 7820,
+         "xp": 6165
+        }
+       },
+       "timestamp": 900000
+      },
+      {
+       "events": [
+        {
+         "assistingParticipantIds": [
+          4
+         ],
+         "killerId": 3,
+         "timestamp": 960000,
+         "type": "CHAMPION_KILL",
+         "victimId": 6
+        },
+        {
+         "assistingParticipantIds": [
+          1,
+          3
+         ],
+         "killerId": 2,
+         "timestamp": 1000000,
+         "type": "CHAMPION_KILL",
+         "victimId": 7
+        },
+        {
+         "killerId": 7,
+         "monsterSubType": "EARTH_DRAGON",
+         "monsterType": "DRAGON",
+         "position": {
+          "x": 5000,
+          "y": 4000
+         },
+         "timestamp": 1080000,
+         "type": "ELITE_MONSTER_KILL"
+        },
+        {
+         "assistingParticipantIds": [],
+         "buildingType": "INHIBITOR_BUILDING",
+         "killerId": 4,
+         "position": {
+          "x": 4000,
+          "y": 3000
+         },
+         "teamId": 200,
+         "timestamp": 1150000,
+         "type": "BUILDING_KILL"
+        },
+        {
+         "killerId": 1,
+         "monsterSubType": "",
+         "monsterType": "BARON_NASHOR",
+         "position": {
+          "x": 5000,
+          "y": 4000
+         },
+         "timestamp": 1200000,
+         "type": "ELITE_MONSTER_KILL"
+        }
+       ],
+       "participantFrames": {
+        "1": {
+         "jungleMinionsKilled": 0,
+         "level": 14,
+         "minionsKilled": 140,
+         "position": {
+          "x": 1900,
+          "y": 2500
+         },
+         "totalGold": 10340,
+         "xp": 6780
+        },
+        "10": {
+         "jungleMinionsKilled": 0,
+         "level": 14,
+         "minionsKilled": 160,
+         "position": {
+          "x": 8200,
+          "y": 7000
+         },
+         "totalGold": 10500,
+         "xp": 8400
+        },
+        "2": {
+         "jungleMinionsKilled": 100,
+         "level": 14,
+         "minionsKilled": 0,
+         "position": {
+          "x": 2600,
+          "y": 3000
+         },
+         "totalGold": 10580,
+         "xp": 6960
+        },
+        "3": {
+         "jungleMinionsKilled": 0,
+         "level": 15,
+         "minionsKilled": 180,
+         "position": {
+          "x": 3300,
+          "y": 3500
+         },
+         "totalGold": 10820,
+         "xp": 7140
+        },
+        "4": {
+         "jungleMinionsKilled": 0,
+         "level": 14,
+         "minionsKilled": 120,
+         "position": {
+          "x": 4000,
+          "y": 4000
+         },
+         "totalGold": 11060,
+         "xp": 7320
+        },
+        "5": {
+         "jungleMinionsKilled": 0,
+         "level": 14,
+         "minionsKilled": 140,
+         "position": {
+          "x": 4700,
+          "y": 4500
+         },
+         "totalGold": 11300,
+         "xp": 7500
+        },
+        "6": {
+         "jungleMinionsKilled": 0,
+         "level": 15,
+         "minionsKilled": 160,
+         "position": {
+          "x": 5400,
+          "y": 5000
+         },
+         "totalGold": 9540,
+         "xp": 7680
+        },
+        "7": {
+         "jungleMinionsKilled": 100,
+         "level": 14,
+         "minionsKilled": 0,
+         "position": {
+          "x": 6100,
+          "y": 5500
+         },
+         "totalGold": 9780,
+         "xp": 7860
+        },
+        "8": {
+         "jungleMinionsKilled": 0,
+         "level": 14,
+         "minionsKilled": 120,
+         "position": {
+          "x": 6800,
+          "y": 6000
+         },
+         "totalGold": 10020,
+         "xp": 8040
+        },
+        "9": {
+         "jungleMinionsKilled": 0,
+         "level": 15,
+         "minionsKilled": 140,
+         "position": {
+          "x": 7500,
+          "y": 6500
+         },
+         "totalGold": 10260,
+         "xp": 8220
+        }
+       },
+       "timestamp": 1200000
+      },
+      {
+       "events": [
+        {
+         "assistingParticipantIds": [
+          2,
+          3,
+          5
+         ],
+         "killerId": 1,
+         "timestamp": 1260000,
+         "type": "CHAMPION_KILL",
+         "victimId": 9
+        },
+        {
+         "killerId": 5,
+         "monsterSubType": "ELDER_DRAGON",
+         "monsterType": "DRAGON",
+         "position": {
+          "x": 5000,
+          "y": 4000
+         },
+         "timestamp": 1300000,
+         "type": "ELITE_MONSTER_KILL"
+        },
+        {
+         "assistingParticipantIds": [],
+         "buildingType": "INHIBITOR_BUILDING",
+         "killerId": 9,
+         "position": {
+          "x": 4000,
+          "y": 3000
+         },
+         "teamId": 100,
+         "timestamp": 1380000,
+         "type": "BUILDING_KILL"
+        }
+       ],
+       "participantFrames": {
+        "1": {
+         "jungleMinionsKilled": 0,
+         "level": 17,
+         "minionsKilled": 175,
+         "position": {
+          "x": 1950,
+          "y": 2500
+         },
+         "totalGold": 12800,
+         "xp": 8475
+        },
+        "10": {
+         "jungleMinionsKilled": 0,
+         "level": 17,
+         "minionsKilled": 200,
+         "position": {
+          "x": 8250,
+          "y": 7000
+         },
+         "totalGold": 13000,
+         "xp": 10500
+        },
+        "2": {
+         "jungleMinionsKilled": 125,
+         "level": 17,
+         "minionsKilled": 0,
+         "position": {
+          "x": 2650,
+          "y": 3000
+         },
+         "totalGold": 13100,
+         "xp": 8700
+        },
+        "3": {
+         "jungleMinionsKilled": 0,
+         "level": 18,
+         "minionsKilled": 225,
+         "position": {
+          "x": 3350,
+          "y": 3500
+         },
+         "totalGold": 13400,
+         "xp": 8925
+        },
+        "4": {
+         "jungleMinionsKilled": 0,
+         "level": 17,
+         "minionsKilled": 150,
+         "position": {
+          "x": 4050,
+          "y": 4000
+         },
+         "totalGold": 13700,
+         "xp": 9150
+        },
+        "5": {
+         "jungleMinionsKilled": 0,
+         "level": 17,
+         "minionsKilled": 175,
+         "position": {
+          "x": 4750,
+          "y": 4500
+         },
+         "totalGold": 14000,
+         "xp": 9375
+        },
+        "6": {
+         "jungleMinionsKilled": 0,
+         "level": 18,
+         "minionsKilled": 200,
+         "position": {
+          "x": 5450,
+          "y": 5000
+         },
+         "totalGold": 11800,
+         "xp": 9600
+        },
+        "7": {
+         "jungleMinionsKilled": 125,
+         "level": 17,
+         "minionsKilled": 0,
+         "position": {
+          "x": 6150,
+          "y": 5500
+         },
+         "totalGold": 12100,
+         "xp": 9825
+        },
+        "8": {
+         "jungleMinionsKilled": 0,
+         "level": 17,
+         "minionsKilled": 150,
+         "position": {
+          "x": 6850,
+          "y": 6000
+         },
+         "totalGold": 12400,
+         "xp": 10050
+        },
+        "9": {
+         "jungleMinionsKilled": 0,
+         "level": 18,
+         "minionsKilled": 175,
+         "position": {
+          "x": 7550,
+          "y": 6500
+         },
+         "totalGold": 12700,
+         "xp": 10275
+        }
+       },
+       "timestamp": 1500000
+      }
+     ]
+    },
+    "verdicts": [
+     {
+      "held": true,
+      "metric": "cs_10",
+      "reference": "norm",
+      "target": 60.0,
+      "value": 64.0
+     },
+     {
+      "held": false,
+      "metric": "deaths_before_14",
+      "reference": "norm",
+      "target": 2.0,
+      "value": 3.0
+     },
+     {
+      "held": true,
+      "metric": "cs_per_min",
+      "reference": "objective",
+      "target": 7.0,
+      "value": 8.14
+     }
+    ]
+   }
+  ],
+  "label": "defaite_sans_modele",
+  "model": false,
+  "now": "2026-12-08 22:30:00",
+  "op": "page",
+  "review": false
+ },
+ "output": {
+  "ago": "il y a 2 h",
+  "axes": [
+   {
+    "held": true,
+    "text": "Axe « CS @10 » : tenu (64, cible ≥ 60)"
+   },
+   {
+    "held": false,
+    "text": "Axe « Morts avant 14 min » : non tenu (3, cible ≤ 2)"
+   },
+   {
+    "held": true,
+    "text": "Axe « CS/min » : tenu (8.1, cible objectif OneTricks de ton champion)"
+   }
+  ],
+  "champion": "Galio",
+  "curve": null,
+  "curve_note": "Modèle de win chance absent : lance `ls-train --save` pour l'entraîner.",
+  "date": "8 déc.",
+  "deaths": {
+   "rates": "Taux mesurés en Mid : une mort ≈ −5,0 pts, une mort sans contrepartie ≈ −8,0 pts (SPEC-35)",
+   "rows": [
+    {
+     "delta_text": "−2,3 pts",
+     "killer": "Vladimir",
+     "solo": true,
+     "time": "01:35",
+     "traded": "Kill sur Fiddlesticks 01:50"
+    },
+    {
+     "delta_text": "−2,7 pts",
+     "killer": "Urgot",
+     "solo": false,
+     "time": "04:00",
+     "traded": null
+    },
+    {
+     "delta_text": "−2,9 pts",
+     "killer": "Tourelle / sbires",
+     "solo": false,
+     "time": "08:00",
+     "traded": "Tour 08:10"
+    },
+    {
+     "delta_text": "−3,3 pts",
+     "killer": "Urgot",
+     "solo": false,
+     "time": "13:20",
+     "traded": null
+    }
+   ],
+   "untraded": 2
+  },
+  "duration": "25:00",
+  "findings": [
+   {
+    "good": false,
+    "label": "Morts avant 14 min",
+    "reference": "norme 1 · obj. 1",
+    "value": "3"
+   },
+   {
+    "good": false,
+    "label": "Morts en solo",
+    "reference": "norme 1",
+    "value": "2"
+   },
+   {
+    "good": true,
+    "label": "CS/min",
+    "reference": "—",
+    "value": "8.1"
+   },
+   {
+    "good": true,
+    "label": "Écart d'or @15",
+    "reference": "norme 0 · obj. +150",
+    "value": "+412"
+   }
+  ],
+  "game_id": 2,
+  "impact": {
+   "attributed": "−9,7",
+   "available": true,
+   "costly": [
+    {
+     "color": "var(--rose)",
+     "delta_text": "−3,3",
+     "label": "Mort",
+     "time": "13:20",
+     "who": "tué par Urgot, Vladimir"
+    },
+    {
+     "color": "var(--rose)",
+     "delta_text": "−2,9",
+     "label": "Mort",
+     "time": "08:00",
+     "who": ""
+    },
+    {
+     "color": "var(--rose)",
+     "delta_text": "−2,7",
+     "label": "Mort",
+     "time": "04:00",
+     "who": "tué par Urgot, Leblanc"
+    }
+   ],
+   "profitable": [
+    {
+     "color": "oklch(0.82 0.14 160)",
+     "delta_text": "+4,1",
+     "label": "Kill sur Urgot",
+     "time": "16:00",
+     "who": "toi, TwistedFate"
+    },
+    {
+     "color": "oklch(0.86 0.15 110)",
+     "delta_text": "+8,1",
+     "label": "Inhibiteur détruit",
+     "time": "19:10",
+     "who": "TwistedFate"
+    },
+    {
+     "color": "oklch(0.76 0.18 45)",
+     "delta_text": "+6,4",
+     "label": "Dragon pris",
+     "time": "15:00",
+     "who": "Annie"
+    }
+   ],
+   "residual": null,
+   "stack": [
+    {
+     "color": "oklch(0.88 0.14 85)",
+     "delay": 500,
+     "delta": 0.03831406590130926,
+     "delta_text": "+3,8",
+     "label": "Tour détruite",
+     "left": 50.0,
+     "mine": true,
+     "time": "08:10",
+     "width": 23.5
+    },
+    {
+     "color": "var(--rose)",
+     "delay": 610,
+     "delta": -0.03883375329805733,
+     "delta_text": "−3,9",
+     "label": "Tour perdue",
+     "left": 26.2,
+     "mine": false,
+     "time": "13:00",
+     "width": 23.8
+    },
+    {
+     "color": "oklch(0.76 0.18 45)",
+     "delay": 720,
+     "delta": 0.06360037061923624,
+     "delta_text": "+6,4",
+     "label": "Dragon pris",
+     "left": 50.0,
+     "mine": true,
+     "time": "15:00",
+     "width": 39.0
+    },
+    {
+     "color": "oklch(0.82 0.14 160)",
+     "delay": 830,
+     "delta": 0.040891378346775475,
+     "delta_text": "+4,1",
+     "label": "Kill sur Urgot",
+     "left": 50.0,
+     "mine": true,
+     "time": "16:00",
+     "width": 25.1
+    },
+    {
+     "color": "oklch(0.82 0.14 160)",
+     "delay": 940,
+     "delta": 0.04379610246390936,
+     "delta_text": "+4,4",
+     "label": "Kill sur Leblanc",
+     "left": 50.0,
+     "mine": true,
+     "time": "16:40",
+     "width": 26.9
+    },
+    {
+     "color": "var(--rose)",
+     "delay": 1050,
+     "delta": -0.06048383933014001,
+     "delta_text": "−6,0",
+     "label": "Dragon perdu",
+     "left": 12.9,
+     "mine": false,
+     "time": "18:00",
+     "width": 37.1
+    },
+    {
+     "color": "oklch(0.86 0.15 110)",
+     "delay": 1160,
+     "delta": 0.08144152176684306,
+     "delta_text": "+8,1",
+     "label": "Inhibiteur détruit",
+     "left": 50.0,
+     "mine": true,
+     "time": "19:10",
+     "width": 50.0
+    },
+    {
+     "color": "oklch(0.82 0.14 160)",
+     "delay": 1270,
+     "delta": 0.06277962242737045,
+     "delta_text": "+6,3",
+     "label": "Kill sur Fiddlesticks",
+     "left": 50.0,
+     "mine": true,
+     "time": "21:00",
+     "width": 38.5
+    },
+    {
+     "color": "var(--rose)",
+     "delay": 1380,
+     "delta": -0.0769223864538282,
+     "delta_text": "−7,7",
+     "label": "Ancien pris",
+     "left": 2.8,
+     "mine": true,
+     "time": "21:40",
+     "width": 47.2
+    },
+    {
+     "color": "var(--rose)",
+     "delay": 1490,
+     "delta": -0.06913473058733027,
+     "delta_text": "−6,9",
+     "label": "Inhibiteur perdu",
+     "left": 7.6,
+     "mine": false,
+     "time": "23:00",
+     "width": 42.4
+    }
+   ]
+  },
+  "impact_note": null,
+  "kicker": "Partie du 8 déc. · il y a 2 h",
+  "lp": {
+   "delta": "−14",
+   "note": null,
+   "rank": "Émeraude II · 45 LP",
+   "tone": "loss",
+   "value": 14
+  },
+  "opponent": "Vladimir",
+  "predicted": "53,7 % · modèle wp-test",
+  "queue": "Classée solo/duo",
+  "ranking": {
+   "teams": [
+    {
+     "mine": true,
+     "players": [
+      {
+       "badge": "ACE",
+       "champion": "XinZhao",
+       "impact_text": "+2,4",
+       "kda": "0 / 0 / 3",
+       "left": 50.0,
+       "me": false,
+       "portrait": "/assets/champion/XinZhao.png",
+       "rank": 1,
+       "role": "Support",
+       "tone": "gain",
+       "width": 11.3
+      },
+      {
+       "badge": null,
+       "champion": "TwistedFate",
+       "impact_text": "−0,4",
+       "kda": "1 / 1 / 1",
+       "left": 48.4,
+       "me": false,
+       "portrait": "/assets/champion/TwistedFate.png",
+       "rank": 2,
+       "role": "Bot",
+       "tone": "cost",
+       "width": 1.6
+      },
+      {
+       "badge": null,
+       "champion": "Annie",
+       "impact_text": "−0,5",
+       "kda": "1 / 0 / 2",
+       "left": 47.8,
+       "me": false,
+       "portrait": "/assets/champion/Annie.png",
+       "rank": 3,
+       "role": "Top",
+       "tone": "cost",
+       "width": 2.2
+      },
+      {
+       "badge": null,
+       "champion": "Olaf",
+       "impact_text": "−2,7",
+       "kda": "1 / 0 / 1",
+       "left": 37.7,
+       "me": false,
+       "portrait": "/assets/champion/Olaf.png",
+       "rank": 4,
+       "role": "Jungle",
+       "tone": "cost",
+       "width": 12.3
+      },
+      {
+       "badge": null,
+       "champion": "Galio",
+       "impact_text": "−9,7",
+       "kda": "2 / 4 / 2",
+       "left": 4.8,
+       "me": true,
+       "portrait": "/assets/champion/Galio.png",
+       "rank": 5,
+       "role": "Mid",
+       "tone": "cost",
+       "width": 45.2
+      }
+     ],
+     "win": false
+    },
+    {
+     "mine": false,
+     "players": [
+      {
+       "badge": "MVP",
+       "champion": "Urgot",
+       "impact_text": "+10,8",
+       "kda": "2 / 1 / 0",
+       "left": 50.0,
+       "me": false,
+       "portrait": "/assets/champion/Urgot.png",
+       "rank": 1,
+       "role": "Top",
+       "tone": "gain",
+       "width": 50.0
+      },
+      {
+       "badge": null,
+       "champion": "Leblanc",
+       "impact_text": "+0,6",
+       "kda": "0 / 1 / 1",
+       "left": 50.0,
+       "me": false,
+       "portrait": "/assets/champion/Leblanc.png",
+       "rank": 2,
+       "role": "Jungle",
+       "tone": "gain",
+       "width": 2.8
+      },
+      {
+       "badge": null,
+       "champion": "Kayle",
+       "impact_text": "+0,1",
+       "kda": "0 / 0 / 1",
+       "left": 50.0,
+       "me": false,
+       "portrait": "/assets/champion/Kayle.png",
+       "rank": 3,
+       "role": "Support",
+       "tone": "gain",
+       "width": 0.4
+      },
+      {
+       "badge": null,
+       "champion": "Vladimir",
+       "impact_text": "−0,9",
+       "kda": "1 / 1 / 1",
+       "left": 45.9,
+       "me": false,
+       "portrait": "/assets/champion/Vladimir.png",
+       "rank": 4,
+       "role": "Mid",
+       "tone": "cost",
+       "width": 4.1
+      },
+      {
+       "badge": null,
+       "champion": "Fiddlesticks",
+       "impact_text": "−2,8",
+       "kda": "1 / 2 / 0",
+       "left": 37.2,
+       "me": false,
+       "portrait": "/assets/champion/Fiddlesticks.png",
+       "rank": 5,
+       "role": "Bot",
+       "tone": "cost",
+       "width": 12.8
+      }
+     ],
+     "win": true
+    }
+   ]
+  },
+  "review": false,
+  "role": "Mid",
+  "title": "Défaite",
+  "win": false
+ },
+ "probe": "client_games",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

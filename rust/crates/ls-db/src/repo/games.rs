@@ -379,3 +379,103 @@ pub async fn recent_games(db: &Db, limit: i64) -> Result<Vec<RecentGame>, DbErro
     .fetch_all(db.pool())
     .await?)
 }
+
+/// Une partie capturée telle que les écrans Parties et Post-game la lisent : ses métadonnées et ses
+/// bruts décompressés.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CapturedGame {
+    /// Identifiant de partie Riot.
+    pub id: i64,
+    /// File de jeu.
+    pub queue_id: i64,
+    /// Création de la partie, en ms depuis l'époque Unix (UTC).
+    pub created_ms: i64,
+    /// Durée en secondes, si connue.
+    pub duration_s: Option<i64>,
+    /// Participant du joueur dans la partie, si connu.
+    pub participant_id: Option<i64>,
+    /// Détail de la partie (JSON).
+    pub game: String,
+    /// Timeline (JSON) ; `None` si elle n'a pas été capturée, ou si la lecture ne la demandait pas.
+    pub timeline: Option<String>,
+}
+
+/// Les `limit` dernières parties du compte `account_id` (`None` : tous les comptes), la plus récente
+/// d'abord, avec le brut de la partie mais sans sa timeline (`CoachingRepository.recent_games`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture), zstd ou UTF-8 invalide à la décompression.
+pub async fn captured_games(
+    db: &Db,
+    account_id: Option<i64>,
+    limit: i64,
+) -> Result<Vec<CapturedGame>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT id, queue_id, created_ms, duration_s, participant_id, raw_game FROM games \
+         WHERE (? IS NULL OR account_id = ?) ORDER BY created_ms DESC, id DESC LIMIT ?",
+        account_id,
+        account_id,
+        limit
+    )
+    .fetch_all(db.pool())
+    .await?;
+    rows.into_iter()
+        .map(|r| {
+            Ok(CapturedGame {
+                id: r.id,
+                queue_id: r.queue_id,
+                created_ms: r.created_ms,
+                duration_s: r.duration_s,
+                participant_id: r.participant_id,
+                game: decompress(&r.raw_game)?,
+                timeline: None,
+            })
+        })
+        .collect()
+}
+
+/// Une partie capturée avec son brut et sa timeline ; `None` si elle est inconnue
+/// (`CoachingRepository.game_record`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture), zstd ou UTF-8 invalide à la décompression.
+pub async fn captured_game(db: &Db, id: i64) -> Result<Option<CapturedGame>, DbError> {
+    let Some(r) = sqlx::query!(
+        "SELECT id, queue_id, created_ms, duration_s, participant_id, raw_game, raw_timeline \
+         FROM games WHERE id = ?",
+        id
+    )
+    .fetch_optional(db.pool())
+    .await?
+    else {
+        return Ok(None);
+    };
+    Ok(Some(CapturedGame {
+        id: r.id,
+        queue_id: r.queue_id,
+        created_ms: r.created_ms,
+        duration_s: r.duration_s,
+        participant_id: r.participant_id,
+        game: decompress(&r.raw_game)?,
+        timeline: r.raw_timeline.as_deref().map(decompress).transpose()?,
+    }))
+}
+
+/// L'identifiant de la dernière partie du compte `account_id` (`None` : tous les comptes)
+/// (`CoachingRepository.latest_game_id`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn latest_game_id(db: &Db, account_id: Option<i64>) -> Result<Option<i64>, DbError> {
+    Ok(sqlx::query_scalar!(
+        "SELECT id FROM games WHERE (? IS NULL OR account_id = ?) \
+         ORDER BY created_ms DESC, id DESC LIMIT 1",
+        account_id,
+        account_id
+    )
+    .fetch_optional(db.pool())
+    .await?)
+}

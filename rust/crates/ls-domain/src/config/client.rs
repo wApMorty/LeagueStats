@@ -174,6 +174,41 @@ pub const SCOUT_IMPACT_QUARTILES: (f64, f64) = (-3.8, 4.0);
 /// Pas des repères de temps d'une courbe de partie, en minutes.
 pub const GAME_CURVE_X_STEP_MIN: u32 = 5;
 
+/// Parties listées par l'écran Parties (`PARTIES_LIMIT`).
+pub const PARTIES_LIMIT: i64 = 50;
+
+/// Taille de la courbe de win chance de la page d'une partie (`GAME_CURVE_SIZE`).
+pub const GAME_CURVE_SIZE: (f64, f64) = (1124.0, 430.0);
+
+/// Lignes des listes « les plus coûteux » et « les plus rentables » de la page d'une partie (`GAME_TOP`).
+pub const GAME_TOP: usize = 3;
+
+/// Couleur du repère d'un événement qui rapporte : famille d'événement et couleur (`KIND_COLORS` de
+/// `review.py`) ; un événement qui coûte est toujours de `GAME_COST_COLOR`.
+pub const GAME_EVENT_COLORS: [(&str, &str); 8] = [
+    ("baron", "oklch(0.74 0.22 310)"),
+    ("tower", "oklch(0.88 0.14 85)"),
+    ("dragon", "oklch(0.76 0.18 45)"),
+    ("elder", "oklch(0.76 0.18 45)"),
+    ("grubs", "oklch(0.72 0.2 290)"),
+    ("herald", "oklch(0.76 0.15 230)"),
+    ("inhibitor", "oklch(0.86 0.15 110)"),
+    ("kill", "oklch(0.82 0.14 160)"),
+];
+
+/// Libellé court d'une famille d'événement sur la courbe d'une partie (`SHORT` de `review.py`) ; les
+/// autres prennent leur libellé de rapport, première lettre en capitale.
+pub const GAME_EVENT_SHORT: [(&str, &str); 4] = [
+    ("tower", "Tour"),
+    ("inhibitor", "Inhib."),
+    ("grubs", "Larves"),
+    ("elder", "Ancien"),
+];
+
+/// Libellé d'un bâtiment perdu (`LOST` de `review.py`).
+pub const GAME_EVENT_LOST: [(&str, &str); 2] =
+    [("tower", "Tour perdue"), ("inhibitor", "Inhibiteur perdu")];
+
 /// Champions nommés dans la ligne « Postes corrigés », le reste en « et N autres » (SPEC-27).
 pub const REALITY_NAMED_MAX: usize = 2;
 

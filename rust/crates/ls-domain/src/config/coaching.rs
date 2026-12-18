@@ -36,6 +36,16 @@ pub const DIFF_MINUTE: usize = 15;
 /// de son équipe à ± cette durée, en secondes. Validé par @pj35 le 2026-10-20.
 pub const MONEYBALL_TRADE_WINDOW_S: f64 = 20.0;
 
+/// (`CoachingConfig.MONEYBALL_DEATH_PTS`) Taux mesurés par poste (mort, mort sans contrepartie) en points
+/// de win chance : SPEC-35 §8, mesurés le 2026-10-20. Pied du panneau « Tes morts avant 14 min ».
+pub const MONEYBALL_DEATH_PTS: [(Role, (f64, f64)); 5] = [
+    (Role::Top, (-3.30, -6.64)),
+    (Role::Jungle, (-5.83, -8.59)),
+    (Role::Middle, (-5.03, -7.96)),
+    (Role::Bottom, (-4.43, -7.65)),
+    (Role::Support, (-5.35, -8.99)),
+];
+
 /// (`CoachingConfig.GRID_VERSION`) Incrémenté à chaque changement de grille ou de métriques : les
 /// analyses d'une autre version sont recalculées au démarrage (SPEC-19 §8). SPEC-36 : métrique
 /// `untraded_deaths_14` ; SPEC-57 : norme lue sur les lobbys du même compte.

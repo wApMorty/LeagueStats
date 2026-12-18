@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT f.metric, f.z, m.value, m.norm_mean, m.norm_n, m.objective_value FROM game_findings f JOIN game_metrics m ON m.game_id = f.game_id AND m.metric = f.metric AND m.is_player = 1 WHERE f.game_id = ? ORDER BY CASE f.polarity WHEN 'negative' THEN 0 ELSE 1 END, f.rank",
+  "describe": {
+    "columns": [
+      {
+        "name": "metric",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "game_findings",
+            "name": "metric"
+          }
+        }
+      },
+      {
+        "name": "z",
+        "ordinal": 1,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_findings",
+            "name": "z"
+          }
+        }
+      },
+      {
+        "name": "value",
+        "ordinal": 2,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "value"
+          }
+        }
+      },
+      {
+        "name": "norm_mean",
+        "ordinal": 3,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "norm_mean"
+          }
+        }
+      },
+      {
+        "name": "norm_n",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "norm_n"
+          }
+        }
+      },
+      {
+        "name": "objective_value",
+        "ordinal": 5,
+        "type_info": "Float",
+        "origin": {
+          "Table": {
+            "table": "game_metrics",
+            "name": "objective_value"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "1a041de849141d29d835b2befac51602f48da6312e0fa843928e6207d3c0aa27"
+}

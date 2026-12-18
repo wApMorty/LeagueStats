@@ -4,10 +4,10 @@
 //!
 //! La vue se lit une fois à l'ouverture de l'écran (le Python ne la recharge pas non plus) ; fixer ou
 //! clore un axe ne remplace que les places d'axe, comme le fragment du Python. Les liens vers les
-//! écrans de la phase 6b (carte de rang, partie) n'ont pas de `href` jusqu'à eux.
+//! écrans de la phase 6b (carte de rang) n'ont pas de `href` jusqu'à eux ; une partie mène à sa page.
 
 use super::{ErrorPage, replay};
-use crate::api;
+use crate::{api, transition};
 use leptos::html::{Main, Section};
 use leptos::prelude::*;
 use ls_domain::view::{
@@ -74,7 +74,7 @@ fn Rank(rank: RankCard) -> impl IntoView {
     }
 }
 
-/// Une des dernières parties (sans lien jusqu'à l'écran Parties).
+/// Une des dernières parties, avec son lien vers sa page.
 #[component]
 fn Game(game: LastGame, index: usize) -> impl IntoView {
     let title = format!(
@@ -86,7 +86,14 @@ fn Game(game: LastGame, index: usize) -> impl IntoView {
     let result = if game.win { "win" } else { "loss" };
     let champion = game.champion;
     view! {
-        <a class="results-game" title=title data-pop="1" data-delay=(300 + index * 30).to_string()>
+        <a
+            class="results-game"
+            href=game.href.clone()
+            on:click=transition::on_click(game.href)
+            title=title
+            data-pop="1"
+            data-delay=(300 + index * 30).to_string()
+        >
             <span class=format!("portrait {result}")>
                 {game.portrait.map(|src| view! { <img src=api::image_url(&src) alt=champion /> })}
             </span>

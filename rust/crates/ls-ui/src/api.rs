@@ -2,9 +2,10 @@
 
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
-    AxesView, ClientStatus, DataView, FoundState, GrimoireView, HomeView, IngameView, LoadoutPages,
-    LoadoutPlan, MetaAside, MetaView, PlanCard, PlanSheet, PlanView, PlansView, PoolTreeView,
-    PoolView, QueueState, Refusal, RunePage, RunesPayload, SendOutcome, StageView, StrategiesView,
+    AxesView, ClientStatus, DataView, FoundState, GamePage, GamesView, GrimoireView, HomeView,
+    IngameView, LoadoutPages, LoadoutPlan, MetaAside, MetaView, PlanCard, PlanSheet, PlanView,
+    PlansView, PoolTreeView, PoolView, QueueState, Refusal, RunePage, RunesPayload, SendOutcome,
+    StageView, StrategiesView,
 };
 use serde_json::json;
 
@@ -319,6 +320,33 @@ pub async fn plans_view(role: Option<&str>) -> Result<PlansView, Refusal> {
 /// [`Refusal`] si la base est illisible ou ne s'écrit pas.
 pub async fn plan_save(plan: &PlanSheet, add: bool) -> Result<Option<PlanCard>, Refusal> {
     Current::invoke("plan_save", &json!({ "plan": plan, "add": add })).await
+}
+
+/// Les parties capturées du compte joué, de la plus récente à la plus ancienne (écran Parties).
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn games_view() -> Result<GamesView, Refusal> {
+    Current::invoke("games_view", &()).await
+}
+
+/// La page de la partie `game_id` ; `None` : la partie n'est pas dans les parties capturées.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible ou si le brut de la partie ne se lit pas.
+pub async fn game_page(game_id: i64) -> Result<Option<GamePage>, Refusal> {
+    Current::invoke("game_page", &json!({ "gameId": game_id })).await
+}
+
+/// La revue de la dernière partie capturée ; `None` : aucune partie capturée.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible ou si le brut de la partie ne se lit pas.
+pub async fn postgame() -> Result<Option<GamePage>, Refusal> {
+    Current::invoke("postgame", &()).await
 }
 
 /// Supprime la fiche de matchup `champion` contre `opponent` au poste `role`.

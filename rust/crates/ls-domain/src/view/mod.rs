@@ -4,6 +4,7 @@
 
 mod data;
 mod draft;
+mod games;
 mod grimoire;
 mod home;
 mod ingame;
@@ -20,6 +21,10 @@ pub use data::{DataLane, DataLast, DataLastLane, DataOutcome, DataView};
 pub use draft::{
     Balance, BanCard, BanSlot, Empty, Me, Member, PickAdvice, RecCard, Seals, SkinCard, SkinRow,
     Skipped, Stage, StageState, StageView, StrategyChoice, Strips, SwapButton, SwapRequest,
+};
+pub use games::{
+    DeathRow, GameAxis, GameDeaths, GameFinding, GameImpact, GameListRow, GamePage, GameRanking,
+    GamesView, LpGain, RankPlayer, RankTeam, StackEvent, TopEvent,
 };
 pub use grimoire::{Chip, Grimoire, GrimoireView, Tile};
 pub use home::{

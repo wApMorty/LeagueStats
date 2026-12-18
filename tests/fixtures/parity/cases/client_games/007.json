@@ -1,0 +1,564 @@
+{
+ "input": {
+  "champions": [
+   [
+    1,
+    "Annie",
+    "Annie"
+   ],
+   [
+    2,
+    "Olaf",
+    "Olaf"
+   ],
+   [
+    3,
+    "Galio",
+    "Galio"
+   ],
+   [
+    4,
+    "TwistedFate",
+    "TwistedFate"
+   ],
+   [
+    5,
+    "XinZhao",
+    "XinZhao"
+   ],
+   [
+    6,
+    "Urgot",
+    "Urgot"
+   ],
+   [
+    7,
+    "Leblanc",
+    "Leblanc"
+   ],
+   [
+    8,
+    "Vladimir",
+    "Vladimir"
+   ],
+   [
+    9,
+    "Fiddlesticks",
+    "Fiddlesticks"
+   ],
+   [
+    10,
+    "Kayle",
+    "Kayle"
+   ],
+   [
+    11,
+    "MasterYi",
+    "MasterYi"
+   ],
+   [
+    12,
+    "Alistar",
+    "Alistar"
+   ],
+   [
+    13,
+    "Ryze",
+    "Ryze"
+   ],
+   [
+    14,
+    "Sion",
+    "Sion"
+   ]
+  ],
+  "draft": 0.0,
+  "game_id": 5,
+  "games": [
+   {
+    "account": "p0001",
+    "created": "2026-12-08 20:00:00",
+    "duration_s": 1500,
+    "findings": [
+     {
+      "metric": "solo_deaths",
+      "norm_mean": 0.8,
+      "norm_n": 30,
+      "objective_value": null,
+      "polarity": "negative",
+      "value": 2.0,
+      "z": -1.1
+     }
+    ],
+    "game": {
+     "gameDuration": 1500,
+     "gameId": 5,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Win"
+      },
+      {
+       "teamId": 200,
+       "win": "Fail"
+      }
+     ]
+    },
+    "id": 5,
+    "impacts": [],
+    "pid": 3,
+    "prediction": null,
+    "queue": 420,
+    "rank": null,
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": {
+     "frames": [
+      {
+       "events": [],
+       "participantFrames": {
+        "1": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 1700,
+          "y": 2500
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "10": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 8000,
+          "y": 7000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "2": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 2400,
+          "y": 3000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "3": {
+         "jungleMinionsKilled": 0,
+         "level": 2,
+         "minionsKilled": 0,
+         "position": {
+          "x": 3100,
+          "y": 3500
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "4": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 3800,
+          "y": 4000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "5": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 4500,
+          "y": 4500
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "6": {
+         "jungleMinionsKilled": 0,
+         "level": 2,
+         "minionsKilled": 0,
+         "position": {
+          "x": 5200,
+          "y": 5000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "7": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 5900,
+          "y": 5500
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "8": {
+         "jungleMinionsKilled": 0,
+         "level": 1,
+         "minionsKilled": 0,
+         "position": {
+          "x": 6600,
+          "y": 6000
+         },
+         "totalGold": 500,
+         "xp": 0
+        },
+        "9": {
+         "jungleMinionsKilled": 0,
+         "level": 2,
+         "minionsKilled": 0,
+         "position": {
+          "x": 7300,
+          "y": 6500
+         },
+         "totalGold": 500,
+         "xp": 0
+        }
+       },
+       "timestamp": 0
+      },
+      {
+       "events": [
+        {
+         "assistingParticipantIds": [],
+         "killerId": 8,
+         "timestamp": 95000,
+         "type": "CHAMPION_KILL",
+         "victimId": 3
+        },
+        {
+         "assistingParticipantIds": [
+          1
+         ],
+         "killerId": 3,
+         "timestamp": 100000,
+         "type": "CHAMPION_KILL",
+         "victimId": 8
+        }
+       ],
+       "participantFrames": {
+        "1": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 70,
+         "position": {
+          "x": 1800,
+          "y": 2500
+         },
+         "totalGold": 5420,
+         "xp": 3390
+        },
+        "10": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 80,
+         "position": {
+          "x": 8100,
+          "y": 7000
+         },
+         "totalGold": 5500,
+         "xp": 4200
+        },
+        "2": {
+         "jungleMinionsKilled": 50,
+         "level": 7,
+         "minionsKilled": 0,
+         "position": {
+          "x": 2500,
+          "y": 3000
+         },
+         "totalGold": 5540,
+         "xp": 3480
+        },
+        "3": {
+         "jungleMinionsKilled": 0,
+         "level": 8,
+         "minionsKilled": 90,
+         "position": {
+          "x": 3200,
+          "y": 3500
+         },
+         "totalGold": 5660,
+         "xp": 3570
+        },
+        "4": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 60,
+         "position": {
+          "x": 3900,
+          "y": 4000
+         },
+         "totalGold": 5780,
+         "xp": 3660
+        },
+        "5": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 70,
+         "position": {
+          "x": 4600,
+          "y": 4500
+         },
+         "totalGold": 5900,
+         "xp": 3750
+        },
+        "6": {
+         "jungleMinionsKilled": 0,
+         "level": 8,
+         "minionsKilled": 80,
+         "position": {
+          "x": 5300,
+          "y": 5000
+         },
+         "totalGold": 5020,
+         "xp": 3840
+        },
+        "7": {
+         "jungleMinionsKilled": 50,
+         "level": 7,
+         "minionsKilled": 0,
+         "position": {
+          "x": 6000,
+          "y": 5500
+         },
+         "totalGold": 5140,
+         "xp": 3930
+        },
+        "8": {
+         "jungleMinionsKilled": 0,
+         "level": 7,
+         "minionsKilled": 60,
+         "position": {
+          "x": 6700,
+          "y": 6000
+         },
+         "totalGold": 5260,
+         "xp": 4020
+        },
+        "9": {
+         "jungleMinionsKilled": 0,
+         "level": 8,
+         "minionsKilled": 70,
+         "position": {
+          "x": 7400,
+          "y": 6500
+         },
+         "totalGold": 5380,
+         "xp": 4110
+        }
+       },
+       "timestamp": 600000
+      }
+     ]
+    },
+    "verdicts": []
+   }
+  ],
+  "label": "sans_impact",
+  "model": true,
+  "now": "2026-12-08 22:30:00",
+  "op": "page",
+  "review": false
+ },
+ "output": {
+  "ago": "il y a 2 h",
+  "axes": [],
+  "champion": "Galio",
+  "curve": "<svg class=\"chart\" viewBox=\"0 0 1124 430\" role=\"img\" aria-labelledby=\"partie-t partie-d\"><title id=\"partie-t\">Chance de victoire</title><desc id=\"partie-d\">Probabilité de victoire de ton équipe minute par minute, de 46 % à 45 % en fin de partie</desc><defs><linearGradient id=\"partie-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"70.0\" x2=\"1090.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"0.333333\" style=\"stop-color:var(--violet)\"/><stop offset=\"0.666667\" style=\"stop-color:var(--mint)\"/><stop offset=\"1\" style=\"stop-color:oklch(0.9 0.14 95)\"/></linearGradient><linearGradient id=\"partie-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"50.0\" y2=\"370.0\"><stop offset=\"0\" style=\"stop-color:var(--mint);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--blue);stop-opacity:0\"/></linearGradient></defs><rect x=\"70\" y=\"50.0\" width=\"1020\" height=\"160.0\" style=\"fill:oklch(0.82 0.15 165 / 0.05)\"/><rect x=\"70\" y=\"210.0\" width=\"1020\" height=\"160.0\" style=\"fill:oklch(0.72 0.21 345 / 0.06)\"/><line x1=\"70\" x2=\"1090\" y1=\"370.0\" y2=\"370.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.12)\"/><text class=\"ch-tick\" x=\"58\" y=\"374.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">0 %</text><line x1=\"70\" x2=\"1090\" y1=\"210.0\" y2=\"210.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.45);stroke-dasharray:4 5\"/><text class=\"ch-tick\" x=\"58\" y=\"214.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">50 %</text><line x1=\"70\" x2=\"1090\" y1=\"50.0\" y2=\"50.0\" style=\"stroke:oklch(0.74 0.11 55 / 0.12)\"/><text class=\"ch-tick\" x=\"58\" y=\"54.0\" text-anchor=\"end\" style=\"fill:var(--muted-2)\">100 %</text><text class=\"ch-tick\" x=\"70.0\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">0 min</text><text class=\"ch-tick\" x=\"580.0\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 min</text><text class=\"ch-tick\" x=\"1090.0\" y=\"400\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">10 min</text><path data-fade=\"1\" data-delay=\"2500\" d=\"M70.0,224.3 L1090.0,225.4 L1090.0,370.0 L70.0,370.0 Z\" style=\"fill:url(#partie-a0)\"/><path class=\"ch-line\" data-trace=\"2600\" data-delay=\"400\" d=\"M70.0,224.3 L1090.0,225.4\" style=\"stroke:url(#partie-g0);stroke-width:3\"/></svg>",
+  "curve_note": null,
+  "date": "8 déc.",
+  "deaths": {
+   "rates": "Taux mesurés en Mid : une mort ≈ −5,0 pts, une mort sans contrepartie ≈ −8,0 pts (SPEC-35)",
+   "rows": [
+    {
+     "delta_text": "—",
+     "killer": "Vladimir",
+     "solo": true,
+     "time": "01:35",
+     "traded": "Kill sur Vladimir 01:40"
+    }
+   ],
+   "untraded": 0
+  },
+  "duration": "25:00",
+  "findings": [
+   {
+    "good": false,
+    "label": "Morts en solo",
+    "reference": "norme 1",
+    "value": "2"
+   }
+  ],
+  "game_id": 5,
+  "impact": {
+   "attributed": null,
+   "available": false,
+   "costly": [],
+   "profitable": [],
+   "residual": null,
+   "stack": []
+  },
+  "impact_note": "Impact non calculé pour cette partie.",
+  "kicker": "Partie du 8 déc. · il y a 2 h",
+  "lp": null,
+  "opponent": "Vladimir",
+  "predicted": null,
+  "queue": "Classée solo/duo",
+  "ranking": null,
+  "review": false,
+  "role": "Mid",
+  "title": "Victoire",
+  "win": true
+ },
+ "probe": "client_games",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

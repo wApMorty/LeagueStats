@@ -1,0 +1,1209 @@
+{
+ "input": {
+  "champions": [
+   [
+    1,
+    "Annie",
+    "Annie"
+   ],
+   [
+    2,
+    "Olaf",
+    "Olaf"
+   ],
+   [
+    3,
+    "Galio",
+    "Galio"
+   ],
+   [
+    4,
+    "TwistedFate",
+    "TwistedFate"
+   ],
+   [
+    5,
+    "XinZhao",
+    "XinZhao"
+   ],
+   [
+    6,
+    "Urgot",
+    "Urgot"
+   ],
+   [
+    7,
+    "Leblanc",
+    "Leblanc"
+   ],
+   [
+    8,
+    "Vladimir",
+    "Vladimir"
+   ],
+   [
+    9,
+    "Fiddlesticks",
+    "Fiddlesticks"
+   ],
+   [
+    11,
+    "MasterYi",
+    "MasterYi"
+   ],
+   [
+    12,
+    "Alistar",
+    "Alistar"
+   ],
+   [
+    13,
+    "Ryze",
+    "Ryze"
+   ],
+   [
+    14,
+    "Sion",
+    "Sion"
+   ]
+  ],
+  "draft": 0.0,
+  "game_id": 11,
+  "games": [
+   {
+    "account": "p0001",
+    "created": "2026-12-08 20:00:00",
+    "duration_s": 1500,
+    "findings": [],
+    "game": {
+     "gameDuration": 1500,
+     "gameId": 11,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Win"
+      },
+      {
+       "teamId": 200,
+       "win": "Fail"
+      }
+     ]
+    },
+    "id": 11,
+    "impacts": [
+     [
+      3,
+      95000,
+      "death_solo",
+      -0.031,
+      "wp-x+c3"
+     ],
+     [
+      3,
+      600000,
+      "kill",
+      0.0721,
+      "wp-x+c3"
+     ]
+    ],
+    "pid": 3,
+    "prediction": null,
+    "queue": 420,
+    "rank": {
+     "division": "II",
+     "lp": 45,
+     "lp_delta": 18,
+     "tier": "EMERALD"
+    },
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": null,
+    "verdicts": []
+   },
+   {
+    "account": "p0001",
+    "created": "2026-12-07 20:00:00",
+    "duration_s": 1500,
+    "findings": [],
+    "game": {
+     "gameDuration": 1500,
+     "gameId": 12,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Fail"
+      },
+      {
+       "teamId": 200,
+       "win": "Win"
+      }
+     ]
+    },
+    "id": 12,
+    "impacts": [
+     [
+      3,
+      95000,
+      "death_solo",
+      -0.031,
+      "wp-x+c3"
+     ]
+    ],
+    "pid": 3,
+    "prediction": null,
+    "queue": 420,
+    "rank": {
+     "division": "II",
+     "lp": 45,
+     "lp_delta": -14,
+     "tier": "EMERALD"
+    },
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": null,
+    "verdicts": []
+   },
+   {
+    "account": "p0001",
+    "created": "2026-12-06 20:00:00",
+    "duration_s": 1500,
+    "findings": [],
+    "game": {
+     "gameDuration": 1500,
+     "gameId": 13,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Win"
+      },
+      {
+       "teamId": 200,
+       "win": "Fail"
+      }
+     ]
+    },
+    "id": 13,
+    "impacts": [],
+    "pid": 3,
+    "prediction": null,
+    "queue": 420,
+    "rank": {
+     "division": "II",
+     "lp": 45,
+     "lp_delta": 0,
+     "tier": "EMERALD"
+    },
+    "roles": {},
+    "timeline": null,
+    "verdicts": []
+   },
+   {
+    "account": "p0001",
+    "created": "2026-12-05 20:00:00",
+    "duration_s": null,
+    "findings": [],
+    "game": {
+     "gameDuration": 1500,
+     "gameId": 14,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Win"
+      },
+      {
+       "teamId": 200,
+       "win": "Fail"
+      }
+     ]
+    },
+    "id": 14,
+    "impacts": [],
+    "pid": 3,
+    "prediction": null,
+    "queue": 420,
+    "rank": {
+     "division": "II",
+     "lp": 45,
+     "lp_delta": null,
+     "tier": "EMERALD"
+    },
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": null,
+    "verdicts": []
+   },
+   {
+    "account": "p0001",
+    "created": "2026-12-04 20:00:00",
+    "duration_s": 1500,
+    "findings": [],
+    "game": {
+     "gameId": 15
+    },
+    "id": 15,
+    "impacts": [],
+    "pid": 3,
+    "prediction": null,
+    "queue": 420,
+    "rank": null,
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": null,
+    "verdicts": []
+   },
+   {
+    "account": "p0002",
+    "created": "2026-12-03 20:00:00",
+    "duration_s": 1500,
+    "findings": [],
+    "game": {
+     "gameDuration": 1500,
+     "gameId": 16,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Win"
+      },
+      {
+       "teamId": 200,
+       "win": "Fail"
+      }
+     ]
+    },
+    "id": 16,
+    "impacts": [],
+    "pid": 3,
+    "prediction": null,
+    "queue": 999,
+    "rank": null,
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": null,
+    "verdicts": []
+   },
+   {
+    "account": "p0001",
+    "created": "2026-12-02 20:00:00",
+    "duration_s": 1500,
+    "findings": [],
+    "game": {
+     "gameDuration": 1500,
+     "gameId": 17,
+     "participants": [
+      {
+       "championId": 1,
+       "participantId": 1,
+       "stats": {
+        "assists": 2,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 2,
+       "participantId": 2,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 3,
+       "participantId": 3,
+       "stats": {
+        "assists": 2,
+        "deaths": 4,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 4,
+       "participantId": 4,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 5,
+       "participantId": 5,
+       "stats": {
+        "assists": 3,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": false
+       },
+       "teamId": 100
+      },
+      {
+       "championId": 6,
+       "participantId": 6,
+       "stats": {
+        "assists": 0,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 2,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 7,
+       "participantId": 7,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 8,
+       "participantId": 8,
+       "stats": {
+        "assists": 1,
+        "deaths": 1,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 9,
+       "participantId": 9,
+       "stats": {
+        "assists": 0,
+        "deaths": 2,
+        "gameEndedInEarlySurrender": false,
+        "kills": 1,
+        "win": true
+       },
+       "teamId": 200
+      },
+      {
+       "championId": 10,
+       "participantId": 10,
+       "stats": {
+        "assists": 1,
+        "deaths": 0,
+        "gameEndedInEarlySurrender": false,
+        "kills": 0,
+        "win": true
+       },
+       "teamId": 200
+      }
+     ],
+     "queueId": 420,
+     "teams": [
+      {
+       "teamId": 100,
+       "win": "Fail"
+      },
+      {
+       "teamId": 200,
+       "win": "Win"
+      }
+     ]
+    },
+    "id": 17,
+    "impacts": [],
+    "pid": 3,
+    "prediction": null,
+    "queue": 1700,
+    "rank": null,
+    "roles": {
+     "1": "top",
+     "10": "support",
+     "2": "jungle",
+     "3": "middle",
+     "4": "bottom",
+     "5": "support",
+     "6": "top",
+     "7": "jungle",
+     "8": "middle",
+     "9": "bottom"
+    },
+    "timeline": null,
+    "verdicts": []
+   }
+  ],
+  "label": "liste",
+  "model": true,
+  "now": "2026-12-08 22:30:00",
+  "op": "list",
+  "review": false
+ },
+ "output": {
+  "empty": false,
+  "rows": [
+   {
+    "ago": "il y a 2 h",
+    "champion": "Galio",
+    "date": "8 déc.",
+    "duration": "25:00",
+    "game_id": 11,
+    "href": "/parties/11",
+    "impact": "+4,1 pts",
+    "kda": "2 / 4 / 2",
+    "lp": "+18 LP",
+    "opponent": "Vladimir",
+    "portrait": "/assets/champion/Galio.png",
+    "queue": "Classée solo/duo",
+    "role": "Mid",
+    "win": true
+   },
+   {
+    "ago": "il y a 1 j",
+    "champion": "Galio",
+    "date": "7 déc.",
+    "duration": "25:00",
+    "game_id": 12,
+    "href": "/parties/12",
+    "impact": "−3,1 pts",
+    "kda": "2 / 4 / 2",
+    "lp": "−14 LP",
+    "opponent": "Vladimir",
+    "portrait": "/assets/champion/Galio.png",
+    "queue": "Classée solo/duo",
+    "role": "Mid",
+    "win": false
+   },
+   {
+    "ago": "il y a 2 j",
+    "champion": "Galio",
+    "date": "6 déc.",
+    "duration": "25:00",
+    "game_id": 13,
+    "href": "/parties/13",
+    "impact": null,
+    "kda": "2 / 4 / 2",
+    "lp": "0 LP",
+    "opponent": null,
+    "portrait": "/assets/champion/Galio.png",
+    "queue": "Classée solo/duo",
+    "role": null,
+    "win": true
+   },
+   {
+    "ago": "il y a 3 j",
+    "champion": "Galio",
+    "date": "5 déc.",
+    "duration": "25:00",
+    "game_id": 14,
+    "href": "/parties/14",
+    "impact": null,
+    "kda": "2 / 4 / 2",
+    "lp": null,
+    "opponent": "Vladimir",
+    "portrait": "/assets/champion/Galio.png",
+    "queue": "Classée solo/duo",
+    "role": "Mid",
+    "win": true
+   },
+   {
+    "ago": "il y a 6 j",
+    "champion": "Galio",
+    "date": "2 déc.",
+    "duration": "25:00",
+    "game_id": 17,
+    "href": "/parties/17",
+    "impact": null,
+    "kda": "2 / 4 / 2",
+    "lp": null,
+    "opponent": "Vladimir",
+    "portrait": "/assets/champion/Galio.png",
+    "queue": "Arena",
+    "role": "Mid",
+    "win": false
+   }
+  ],
+  "summary": "5 parties capturées · 3 V · 2 D"
+ },
+ "probe": "client_games",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
