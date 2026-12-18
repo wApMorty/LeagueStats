@@ -58,6 +58,13 @@ def _no_loadout_import(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_firefox_binary(monkeypatch):
+    """Les tests du Parser remplacent `webdriver.Firefox` par un mock : le binaire n'est jamais lancé.
+    Firefox n'est plus installé sur le poste de @pj35, donc le contrôle de son chemin est coupé."""
+    monkeypatch.setattr(type(config), "get_firefox_path", classmethod(lambda cls: "firefox.exe"))
+
+
+@pytest.fixture(autouse=True)
 def _isolate_database_path(monkeypatch, tmp_path):
     """Point config.DATABASE_PATH at a non-existent file so PoolManager (and
     anything else reading it) never opens the real data/db.db under pytest."""
