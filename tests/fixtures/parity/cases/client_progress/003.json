@@ -1,0 +1,103 @@
+{
+ "input": {
+  "label": "flexible_seule",
+  "op": "rank",
+  "photos": [
+   {
+    "captured": "2026-11-20 10:00:00",
+    "division": "IV",
+    "game_id": null,
+    "losses": 5,
+    "lp": 12,
+    "lp_delta": null,
+    "queue": "RANKED_FLEX_SR",
+    "tier": "DIAMOND",
+    "wins": 5
+   },
+   {
+    "captured": "2026-12-01 10:00:00",
+    "division": "IV",
+    "game_id": null,
+    "losses": 5,
+    "lp": 30,
+    "lp_delta": null,
+    "queue": "RANKED_FLEX_SR",
+    "tier": "DIAMOND",
+    "wins": 7
+   },
+   {
+    "captured": "2026-12-09 10:00:00",
+    "division": "IV",
+    "game_id": null,
+    "losses": 6,
+    "lp": 22,
+    "lp_delta": null,
+    "queue": "RANKED_FLEX_SR",
+    "tier": "DIAMOND",
+    "wins": 7
+   }
+  ]
+ },
+ "output": {
+  "bars": null,
+  "cards": [
+   {
+    "color": "var(--mint)",
+    "curve": false,
+    "empty": true,
+    "hue": 160,
+    "key": "RANKED_SOLO_5x5",
+    "lp": null,
+    "name": "Classée solo/duo",
+    "note": null,
+    "photos": 0,
+    "spin": 120,
+    "stats": null,
+    "stops": [
+     "var(--blue)",
+     "var(--mint)",
+     "oklch(0.88 0.16 130)"
+    ],
+    "tier": null
+   },
+   {
+    "color": "var(--violet)",
+    "curve": true,
+    "empty": false,
+    "hue": 290,
+    "key": "RANKED_FLEX_SR",
+    "lp": 22,
+    "name": "Classée flexible",
+    "note": "+10 LP depuis le 20 nov. · 3 photos",
+    "photos": 3,
+    "spin": -120,
+    "stats": [
+     [
+      "7 V",
+      "victoires"
+     ],
+     [
+      "6 D",
+      "défaites"
+     ],
+     [
+      "54 %",
+      "taux de victoire"
+     ]
+    ],
+    "stops": [
+     "var(--violet)",
+     "var(--magenta)"
+    ],
+    "tier": "Diamant IV"
+   }
+  ],
+  "chart": "<svg class=\"chart\" viewBox=\"0 0 1124 560\" role=\"img\" aria-labelledby=\"rang-t rang-d\"><title id=\"rang-t\">Courbe de classement</title><desc id=\"rang-d\">Rang sur une échelle continue, 100 LP par division, Classée flexible : 3 photos</desc><defs><linearGradient id=\"rang-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"90.0\" x2=\"1080.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--violet)\"/><stop offset=\"1\" style=\"stop-color:var(--magenta)\"/></linearGradient><linearGradient id=\"rang-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"40.0\" y2=\"500.0\"><stop offset=\"0\" style=\"stop-color:var(--magenta);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--violet);stop-opacity:0\"/></linearGradient></defs><rect x=\"90\" y=\"346.7\" width=\"990\" height=\"153.3\" style=\"fill:oklch(0.76 0.13 155 / 0.07)\"/><rect x=\"90\" y=\"40.0\" width=\"990\" height=\"306.7\" style=\"fill:oklch(0.76 0.13 250 / 0.07)\"/><line x1=\"90\" x2=\"1080\" y1=\"500.0\" y2=\"500.0\" style=\"stroke:oklch(0.78 0.12 155 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"504.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 155)\">Émeraude I</text><line x1=\"90\" x2=\"1080\" y1=\"346.7\" y2=\"346.7\" style=\"stroke:oklch(0.86 0.13 85 / 0.6)\"/><text class=\"ch-tick\" x=\"78\" y=\"350.7\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 250)\">Diamant IV</text><line x1=\"90\" x2=\"1080\" y1=\"193.3\" y2=\"193.3\" style=\"stroke:oklch(0.78 0.12 250 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"197.3\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 250)\">Diamant III</text><line x1=\"90\" x2=\"1080\" y1=\"40.0\" y2=\"40.0\" style=\"stroke:oklch(0.78 0.12 250 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"44.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 250)\">Diamant II</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">20 nov.</text><text class=\"ch-tick\" x=\"337.5\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">25 nov.</text><text class=\"ch-tick\" x=\"585.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">29 nov.</text><text class=\"ch-tick\" x=\"832.5\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">4 déc.</text><text class=\"ch-tick\" x=\"1080.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">9 déc.</text><path data-fade=\"1\" data-delay=\"2200\" d=\"M90.0,328.3 L663.2,300.7 L1080.0,312.9 L1080.0,500.0 L90.0,500.0 Z\" style=\"fill:url(#rang-a0)\"/><path class=\"ch-line\" data-trace=\"2400\" data-delay=\"300\" d=\"M90.0,328.3 L663.2,300.7 L1080.0,312.9\" style=\"stroke:url(#rang-g0);stroke-width:2.8\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"300\" cx=\"90.0\" cy=\"328.3\" r=\"4\" style=\"stroke:var(--magenta)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1689\" cx=\"663.2\" cy=\"300.7\" r=\"4\" style=\"stroke:var(--magenta)\"/><circle class=\"ch-end\" data-pop=\"1\" data-delay=\"2700\" cx=\"1080.0\" cy=\"312.9\" r=\"9\"/><g data-fade=\"1\" data-delay=\"2800\"><rect class=\"ch-label-box\" x=\"937.2\" y=\"262.9\" width=\"162.8\" height=\"30\" rx=\"4\"/><text class=\"ch-label\" x=\"950.2\" y=\"282.9\">Diamant IV · 22 LP</text></g></svg>",
+  "empty": false,
+  "kicker": "3 photos de rang"
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

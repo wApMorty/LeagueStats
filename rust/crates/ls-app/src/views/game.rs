@@ -209,6 +209,10 @@ pub fn lp_view(rank: Option<&RankAfterGame>, remake: bool) -> Option<LpGain> {
         tier: rank.tier.clone(),
         division: rank.division.clone(),
         lp: rank.lp,
+        wins: None,
+        losses: None,
+        lp_delta: None,
+        game_id: None,
     };
     Some(LpGain {
         delta: shown,
@@ -470,6 +474,7 @@ fn rule(value: f64, label: &str, color: &'static str, dash: &'static str) -> Tic
         label: label.to_owned(),
         color,
         dash,
+        label_color: "var(--muted-2)",
     }
 }
 
@@ -534,6 +539,7 @@ fn curve_chart(points: &[(f64, f64)], events: &[Ev]) -> String {
         stops: &GAME_CURVE_STOPS,
         width: 3.0,
         area: true,
+        dots: false,
         trace_ms: 2600,
         delay_ms: 400,
         end_label: String::new(),

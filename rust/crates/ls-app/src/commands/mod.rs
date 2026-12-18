@@ -18,6 +18,7 @@ pub(crate) mod overlay;
 pub(crate) mod plans;
 pub(crate) mod pool;
 pub(crate) mod prefs;
+pub(crate) mod progress;
 pub(crate) mod queue;
 pub(crate) mod skins;
 pub(crate) mod strategies;

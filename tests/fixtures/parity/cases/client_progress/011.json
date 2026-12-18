@@ -1,0 +1,433 @@
+{
+ "input": {
+  "history": [
+   {
+    "game_id": 500,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 500,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 499,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 499,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 498,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 498,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 497,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 497,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 496,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 496,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 495,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 495,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 494,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 494,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 493,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 493,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 492,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 492,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 491,
+    "metric": "deaths_per_10",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 491,
+    "metric": "vision_per_min",
+    "norm_mean": 3.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 4.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   }
+  ],
+  "label": "ecart_nul",
+  "op": "progression",
+  "role": "support",
+  "roles": {
+   "support": 10
+  }
+ },
+ "output": {
+  "chips": [
+   {
+    "hue": 55,
+    "key": "top",
+    "label": "Top",
+    "n": 0,
+    "on": false
+   },
+   {
+    "hue": 150,
+    "key": "jungle",
+    "label": "Jungle",
+    "n": 0,
+    "on": false
+   },
+   {
+    "hue": 290,
+    "key": "middle",
+    "label": "Mid",
+    "n": 0,
+    "on": false
+   },
+   {
+    "hue": 85,
+    "key": "bottom",
+    "label": "Bot",
+    "n": 0,
+    "on": false
+   },
+   {
+    "hue": 230,
+    "key": "support",
+    "label": "Support",
+    "n": 10,
+    "on": true
+   }
+  ],
+  "empty": false,
+  "games": 10,
+  "patterns": [
+   {
+    "text": "Aucun schéma significatif sur les 10 dernières parties.",
+    "tone": "muted"
+   }
+  ],
+  "role": "support",
+  "role_label": "Support",
+  "rows": [
+   {
+    "color": "oklch(0.8 0.15 165)",
+    "delay": 120,
+    "label": "Écart d'or @15",
+    "metric": "gold_diff_15",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-gold_diff_15-t prog-gold_diff_15-d\"><title id=\"prog-gold_diff_15-t\">Tendance de Écart d&#x27;or @15</title><desc id=\"prog-gold_diff_15-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 230)",
+    "delay": 175,
+    "label": "Écart d'XP @15",
+    "metric": "xp_diff_15",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-xp_diff_15-t prog-xp_diff_15-d\"><title id=\"prog-xp_diff_15-t\">Tendance de Écart d&#x27;XP @15</title><desc id=\"prog-xp_diff_15-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 290)",
+    "delay": 230,
+    "label": "Morts avant 14 min",
+    "metric": "deaths_before_14",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-deaths_before_14-t prog-deaths_before_14-d\"><title id=\"prog-deaths_before_14-t\">Tendance de Morts avant 14 min</title><desc id=\"prog-deaths_before_14-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 345)",
+    "delay": 285,
+    "label": "Morts / 10 min",
+    "metric": "deaths_per_10",
+    "norm": "3.0",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-deaths_per_10-t prog-deaths_per_10-d\"><title id=\"prog-deaths_per_10-t\">Tendance de Morts / 10 min</title><desc id=\"prog-deaths_per_10-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"285\" d=\"M0.0,16.0 L21.1,16.0 L42.2,16.0 L63.3,16.0 L84.4,16.0 L105.6,16.0 L126.7,16.0 L147.8,16.0 L168.9,16.0 L190.0,16.0\" data-pen=\"oklch(0.8 0.15 345)\" style=\"stroke:oklch(0.8 0.15 345);stroke-width:2\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "10 parties, écart nul : pas de verdict"
+    },
+    "weight": "●●",
+    "you": "4.0"
+   },
+   {
+    "color": "oklch(0.8 0.15 55)",
+    "delay": 340,
+    "label": "Morts sans contrepartie avant 14 min",
+    "metric": "untraded_deaths_14",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-untraded_deaths_14-t prog-untraded_deaths_14-d\"><title id=\"prog-untraded_deaths_14-t\">Tendance de Morts sans contrepartie avant 14 min</title><desc id=\"prog-untraded_deaths_14-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 85)",
+    "delay": 395,
+    "label": "Participation aux kills",
+    "metric": "kill_participation",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-kill_participation-t prog-kill_participation-d\"><title id=\"prog-kill_participation-t\">Tendance de Participation aux kills</title><desc id=\"prog-kill_participation-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 200)",
+    "delay": 450,
+    "label": "Présence aux objectifs",
+    "metric": "objective_presence",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-objective_presence-t prog-objective_presence-d\"><title id=\"prog-objective_presence-t\">Tendance de Présence aux objectifs</title><desc id=\"prog-objective_presence-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 120)",
+    "delay": 505,
+    "label": "Vision / min",
+    "metric": "vision_per_min",
+    "norm": "3.00",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-vision_per_min-t prog-vision_per_min-d\"><title id=\"prog-vision_per_min-t\">Tendance de Vision / min</title><desc id=\"prog-vision_per_min-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"505\" d=\"M0.0,16.0 L21.1,16.0 L42.2,16.0 L63.3,16.0 L84.4,16.0 L105.6,16.0 L126.7,16.0 L147.8,16.0 L168.9,16.0 L190.0,16.0\" data-pen=\"oklch(0.8 0.15 120)\" style=\"stroke:oklch(0.8 0.15 120);stroke-width:2\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "10 parties, écart nul : pas de verdict"
+    },
+    "weight": "●●",
+    "you": "4.00"
+   },
+   {
+    "color": "oklch(0.8 0.15 260)",
+    "delay": 560,
+    "label": "Wards détruites / 10 min",
+    "metric": "wards_killed_per_10",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-wards_killed_per_10-t prog-wards_killed_per_10-d\"><title id=\"prog-wards_killed_per_10-t\">Tendance de Wards détruites / 10 min</title><desc id=\"prog-wards_killed_per_10-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 20)",
+    "delay": 615,
+    "label": "Pinks achetées / 10 min",
+    "metric": "control_wards_per_10",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-control_wards_per_10-t prog-control_wards_per_10-d\"><title id=\"prog-control_wards_per_10-t\">Tendance de Pinks achetées / 10 min</title><desc id=\"prog-control_wards_per_10-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 180)",
+    "delay": 670,
+    "label": "Dégâts aux structures / min",
+    "metric": "structure_damage_per_min",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-structure_damage_per_min-t prog-structure_damage_per_min-d\"><title id=\"prog-structure_damage_per_min-t\">Tendance de Dégâts aux structures / min</title><desc id=\"prog-structure_damage_per_min-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●",
+    "you": "—"
+   }
+  ],
+  "sample_note": "Tendance sur une moyenne glissante de 10 parties ; verdict à partir de 10 parties."
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

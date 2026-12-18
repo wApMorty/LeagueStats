@@ -1,0 +1,115 @@
+{
+  "commands": {
+    "calibration_view": {
+      "apply_reason": null,
+      "brier": "0,1844",
+      "can_apply": true,
+      "chart": "<svg class=\"chart\" viewBox=\"0 0 620 520\" role=\"img\" aria-labelledby=\"calibration-t calibration-d\"><title id=\"calibration-t\">Diagramme de fiabilité</title><desc id=\"calibration-d\">Probabilité prédite contre fréquence observée, 140 prédictions du modèle spec43-v1, Brier 0,1844</desc><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"464.0\" y2=\"464.0\"/><line class=\"ch-grid\" x1=\"64.0\" x2=\"64.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"468.0\" text-anchor=\"end\">0 %</text><text class=\"ch-tick\" x=\"64.0\" y=\"488\" text-anchor=\"middle\">0 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"376.0\" y2=\"376.0\"/><line class=\"ch-grid\" x1=\"170.4\" x2=\"170.4\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"380.0\" text-anchor=\"end\">20 %</text><text class=\"ch-tick\" x=\"170.4\" y=\"488\" text-anchor=\"middle\">20 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"288.0\" y2=\"288.0\"/><line class=\"ch-grid\" x1=\"276.8\" x2=\"276.8\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"292.0\" text-anchor=\"end\">40 %</text><text class=\"ch-tick\" x=\"276.8\" y=\"488\" text-anchor=\"middle\">40 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"200.0\" y2=\"200.0\"/><line class=\"ch-grid\" x1=\"383.2\" x2=\"383.2\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"204.0\" text-anchor=\"end\">60 %</text><text class=\"ch-tick\" x=\"383.2\" y=\"488\" text-anchor=\"middle\">60 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"112.0\" y2=\"112.0\"/><line class=\"ch-grid\" x1=\"489.6\" x2=\"489.6\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"116.0\" text-anchor=\"end\">80 %</text><text class=\"ch-tick\" x=\"489.6\" y=\"488\" text-anchor=\"middle\">80 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"24.0\" y2=\"24.0\"/><line class=\"ch-grid\" x1=\"596.0\" x2=\"596.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"28.0\" text-anchor=\"end\">100 %</text><text class=\"ch-tick\" x=\"596.0\" y=\"488\" text-anchor=\"middle\">100 %</text><line class=\"ch-diag\" x1=\"64.0\" y1=\"464.0\" x2=\"596.0\" y2=\"24.0\"/><path class=\"ch-line\" data-trace=\"1600\" data-delay=\"300\" d=\"M157.6,430.2 L201.4,362.5 L254.2,354.0 L302.7,340.8 L359.4,231.1 L407.2,170.7 L466.2,53.3 L505.2,97.3\" style=\"stroke:var(--gold);stroke-width:2.4\"/><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"157.6\" cy=\"430.2\" r=\"8.9\"><title>prédit 18 %, observé 8 %, 13 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"201.4\" cy=\"362.5\" r=\"11.0\"><title>prédit 26 %, observé 23 %, 26 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"254.2\" cy=\"354.0\" r=\"10.1\"><title>prédit 36 %, observé 25 %, 20 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"302.7\" cy=\"340.8\" r=\"10.9\"><title>prédit 45 %, observé 28 %, 25 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"359.4\" cy=\"231.1\" r=\"9.7\"><title>prédit 56 %, observé 53 %, 17 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"407.2\" cy=\"170.7\" r=\"9.8\"><title>prédit 65 %, observé 67 %, 18 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"466.2\" cy=\"53.3\" r=\"9.3\"><title>prédit 76 %, observé 93 %, 15 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"505.2\" cy=\"97.3\" r=\"7.4\"><title>prédit 83 %, observé 83 %, 6 parties</title></circle></svg>",
+      "confidence": "90 %",
+      "current": "spec43-v1",
+      "empty": false,
+      "enough": true,
+      "interval": "[1,03 ; 1,97]",
+      "message": null,
+      "minimum": 30,
+      "n": 140,
+      "scale": "1,488",
+      "suggested": {
+        "k_intrinsic": "0,83 → 1,23",
+        "k_matchup": "0,68 → 1,01",
+        "k_synergy": "1,49 → 2,22",
+        "version": "spec43-v1 → spec43-v1+cal1"
+      },
+      "table": [
+        {
+          "n": 0,
+          "observed": "—",
+          "predicted": "—",
+          "range": "0 à 10 %"
+        },
+        {
+          "n": 13,
+          "observed": "7,7 %",
+          "predicted": "17,6 %",
+          "range": "10 à 20 %"
+        },
+        {
+          "n": 26,
+          "observed": "23,1 %",
+          "predicted": "25,8 %",
+          "range": "20 à 30 %"
+        },
+        {
+          "n": 20,
+          "observed": "25,0 %",
+          "predicted": "35,8 %",
+          "range": "30 à 40 %"
+        },
+        {
+          "n": 25,
+          "observed": "28,0 %",
+          "predicted": "44,9 %",
+          "range": "40 à 50 %"
+        },
+        {
+          "n": 17,
+          "observed": "52,9 %",
+          "predicted": "55,5 %",
+          "range": "50 à 60 %"
+        },
+        {
+          "n": 18,
+          "observed": "66,7 %",
+          "predicted": "64,5 %",
+          "range": "60 à 70 %"
+        },
+        {
+          "n": 15,
+          "observed": "93,3 %",
+          "predicted": "75,6 %",
+          "range": "70 à 80 %"
+        },
+        {
+          "n": 6,
+          "observed": "83,3 %",
+          "predicted": "82,9 %",
+          "range": "80 à 90 %"
+        },
+        {
+          "n": 0,
+          "observed": "—",
+          "predicted": "—",
+          "range": "90 à 100 %"
+        }
+      ],
+      "verdict": "le modèle devrait être plus confiant",
+      "version": "spec43-v1",
+      "versions": [
+        {
+          "count": 140,
+          "name": "spec43-v1",
+          "on": true
+        }
+      ]
+    },
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "minimize": null,
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+ "input": {
+  "label": "une_photo",
+  "op": "rank",
+  "photos": [
+   {
+    "captured": "2026-11-15 10:00:00",
+    "division": "II",
+    "game_id": null,
+    "losses": 24,
+    "lp": 40,
+    "lp_delta": null,
+    "queue": "RANKED_SOLO_5x5",
+    "tier": "EMERALD",
+    "wins": 30
+   }
+  ]
+ },
+ "output": {
+  "bars": null,
+  "cards": [
+   {
+    "color": "var(--mint)",
+    "curve": false,
+    "empty": false,
+    "hue": 160,
+    "key": "RANKED_SOLO_5x5",
+    "lp": 40,
+    "name": "Classée solo/duo",
+    "note": "1 photo",
+    "photos": 1,
+    "spin": 120,
+    "stats": [
+     [
+      "30 V",
+      "victoires"
+     ],
+     [
+      "24 D",
+      "défaites"
+     ],
+     [
+      "56 %",
+      "taux de victoire"
+     ]
+    ],
+    "stops": [
+     "var(--blue)",
+     "var(--mint)",
+     "oklch(0.88 0.16 130)"
+    ],
+    "tier": "Émeraude II"
+   },
+   {
+    "color": "var(--violet)",
+    "curve": false,
+    "empty": true,
+    "hue": 290,
+    "key": "RANKED_FLEX_SR",
+    "lp": null,
+    "name": "Classée flexible",
+    "note": null,
+    "photos": 0,
+    "spin": -120,
+    "stats": null,
+    "stops": [
+     "var(--violet)",
+     "var(--magenta)"
+    ],
+    "tier": null
+   }
+  ],
+  "chart": null,
+  "empty": false,
+  "kicker": "1 photo de rang"
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

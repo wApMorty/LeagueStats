@@ -1,0 +1,274 @@
+{
+ "input": {
+  "current": {
+   "K_INTRINSIC": 0.83,
+   "K_MATCHUP": 0.68,
+   "K_SYNERGY": 1.49,
+   "MODEL_VERSION": "spec43-v1"
+  },
+  "label": "sans_issue_ignorees",
+  "op": "calibration",
+  "phase": "closed",
+  "rows": {
+   "spec43-v1": [
+    [
+     0.3087,
+     0
+    ],
+    [
+     0.2384,
+     0
+    ],
+    [
+     0.2096,
+     0
+    ],
+    [
+     0.8494,
+     1
+    ],
+    [
+     0.5993,
+     1
+    ],
+    [
+     0.4672,
+     0
+    ],
+    [
+     0.2846,
+     0
+    ],
+    [
+     0.2127,
+     0
+    ],
+    [
+     0.164,
+     0
+    ],
+    [
+     0.4354,
+     0
+    ],
+    [
+     0.4154,
+     1
+    ],
+    [
+     0.3308,
+     0
+    ],
+    [
+     0.1942,
+     0
+    ],
+    [
+     0.414,
+     0
+    ],
+    [
+     0.3869,
+     0
+    ],
+    [
+     0.4983,
+     0
+    ],
+    [
+     0.781,
+     1
+    ],
+    [
+     0.2495,
+     1
+    ],
+    [
+     0.8122,
+     1
+    ],
+    [
+     0.2857,
+     0
+    ],
+    [
+     0.5553,
+     0
+    ],
+    [
+     0.7667,
+     1
+    ],
+    [
+     0.3997,
+     0
+    ],
+    [
+     0.2445,
+     0
+    ],
+    [
+     0.2183,
+     0
+    ],
+    [
+     0.6415,
+     0
+    ],
+    [
+     0.7404,
+     1
+    ],
+    [
+     0.2884,
+     1
+    ],
+    [
+     0.5201,
+     1
+    ],
+    [
+     0.2,
+     0
+    ],
+    [
+     0.5052,
+     0
+    ],
+    [
+     0.304,
+     1
+    ],
+    [
+     0.1583,
+     0
+    ],
+    [
+     0.3368,
+     0
+    ],
+    [
+     0.4138,
+     0
+    ],
+    [
+     0.5,
+     null
+    ],
+    [
+     0.5,
+     null
+    ],
+    [
+     0.5,
+     null
+    ],
+    [
+     0.5,
+     null
+    ],
+    [
+     0.5,
+     null
+    ]
+   ]
+  },
+  "version": null
+ },
+ "output": {
+  "apply_reason": "35 issues sur 100 nécessaires",
+  "brier": "0,1618",
+  "can_apply": false,
+  "chart": "<svg class=\"chart\" viewBox=\"0 0 620 520\" role=\"img\" aria-labelledby=\"calibration-t calibration-d\"><title id=\"calibration-t\">Diagramme de fiabilité</title><desc id=\"calibration-d\">Probabilité prédite contre fréquence observée, 35 prédictions du modèle spec43-v1, Brier 0,1618</desc><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"464.0\" y2=\"464.0\"/><line class=\"ch-grid\" x1=\"64.0\" x2=\"64.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"468.0\" text-anchor=\"end\">0 %</text><text class=\"ch-tick\" x=\"64.0\" y=\"488\" text-anchor=\"middle\">0 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"376.0\" y2=\"376.0\"/><line class=\"ch-grid\" x1=\"170.4\" x2=\"170.4\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"380.0\" text-anchor=\"end\">20 %</text><text class=\"ch-tick\" x=\"170.4\" y=\"488\" text-anchor=\"middle\">20 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"288.0\" y2=\"288.0\"/><line class=\"ch-grid\" x1=\"276.8\" x2=\"276.8\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"292.0\" text-anchor=\"end\">40 %</text><text class=\"ch-tick\" x=\"276.8\" y=\"488\" text-anchor=\"middle\">40 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"200.0\" y2=\"200.0\"/><line class=\"ch-grid\" x1=\"383.2\" x2=\"383.2\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"204.0\" text-anchor=\"end\">60 %</text><text class=\"ch-tick\" x=\"383.2\" y=\"488\" text-anchor=\"middle\">60 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"112.0\" y2=\"112.0\"/><line class=\"ch-grid\" x1=\"489.6\" x2=\"489.6\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"116.0\" text-anchor=\"end\">80 %</text><text class=\"ch-tick\" x=\"489.6\" y=\"488\" text-anchor=\"middle\">80 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"24.0\" y2=\"24.0\"/><line class=\"ch-grid\" x1=\"596.0\" x2=\"596.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"28.0\" text-anchor=\"end\">100 %</text><text class=\"ch-tick\" x=\"596.0\" y=\"488\" text-anchor=\"middle\">100 %</text><line class=\"ch-diag\" x1=\"64.0\" y1=\"464.0\" x2=\"596.0\" y2=\"24.0\"/><path class=\"ch-line\" data-trace=\"1600\" data-delay=\"300\" d=\"M155.6,464.0 L193.4,376.0 L247.3,390.7 L298.4,390.7 L353.9,244.0 L405.3,464.0 L469.8,24.0 L506.0,24.0\" style=\"stroke:var(--gold);stroke-width:2.4\"/><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"155.6\" cy=\"464.0\" r=\"7.8\"><title>prédit 17 %, observé 0 %, 3 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"193.4\" cy=\"376.0\" r=\"11.0\"><title>prédit 24 %, observé 20 %, 10 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"247.3\" cy=\"390.7\" r=\"9.4\"><title>prédit 34 %, observé 17 %, 6 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"298.4\" cy=\"390.7\" r=\"9.4\"><title>prédit 44 %, observé 17 %, 6 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"353.9\" cy=\"244.0\" r=\"8.4\"><title>prédit 54 %, observé 50 %, 4 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"405.3\" cy=\"464.0\" r=\"6.2\"><title>prédit 64 %, observé 0 %, 1 partie</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"469.8\" cy=\"24.0\" r=\"7.8\"><title>prédit 76 %, observé 100 %, 3 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"506.0\" cy=\"24.0\" r=\"7.1\"><title>prédit 83 %, observé 100 %, 2 parties</title></circle></svg>",
+  "confidence": "90 %",
+  "current": "spec43-v1",
+  "empty": false,
+  "enough": true,
+  "interval": "[1,12 ; 3,08]",
+  "message": null,
+  "minimum": 30,
+  "n": 35,
+  "scale": "1,776",
+  "suggested": {
+   "k_intrinsic": "0,83 → 1,47",
+   "k_matchup": "0,68 → 1,21",
+   "k_synergy": "1,49 → 2,65",
+   "version": "spec43-v1 → spec43-v1+cal1"
+  },
+  "table": [
+   {
+    "n": 0,
+    "observed": "—",
+    "predicted": "—",
+    "range": "0 à 10 %"
+   },
+   {
+    "n": 3,
+    "observed": "0,0 %",
+    "predicted": "17,2 %",
+    "range": "10 à 20 %"
+   },
+   {
+    "n": 10,
+    "observed": "20,0 %",
+    "predicted": "24,3 %",
+    "range": "20 à 30 %"
+   },
+   {
+    "n": 6,
+    "observed": "16,7 %",
+    "predicted": "34,4 %",
+    "range": "30 à 40 %"
+   },
+   {
+    "n": 6,
+    "observed": "16,7 %",
+    "predicted": "44,1 %",
+    "range": "40 à 50 %"
+   },
+   {
+    "n": 4,
+    "observed": "50,0 %",
+    "predicted": "54,5 %",
+    "range": "50 à 60 %"
+   },
+   {
+    "n": 1,
+    "observed": "0,0 %",
+    "predicted": "64,1 %",
+    "range": "60 à 70 %"
+   },
+   {
+    "n": 3,
+    "observed": "100,0 %",
+    "predicted": "76,3 %",
+    "range": "70 à 80 %"
+   },
+   {
+    "n": 2,
+    "observed": "100,0 %",
+    "predicted": "83,1 %",
+    "range": "80 à 90 %"
+   },
+   {
+    "n": 0,
+    "observed": "—",
+    "predicted": "—",
+    "range": "90 à 100 %"
+   }
+  ],
+  "verdict": "le modèle devrait être plus confiant",
+  "version": "spec43-v1",
+  "versions": [
+   {
+    "count": 35,
+    "name": "spec43-v1",
+    "on": true
+   }
+  ]
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

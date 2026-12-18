@@ -45,6 +45,7 @@ from scripts.parity import (  # noqa: E402
     client_meta,
     client_plans,
     client_pool,
+    client_progress,
 )
 from src import pool_manager, user_prefs  # noqa: E402
 from src.client import app as client_app  # noqa: E402
@@ -106,6 +107,9 @@ SCREENS = {
     "parties": ("accueil", "/parties", client_games.demo_commands),
     "partie": ("accueil", f"/parties/{client_games.DEMO_GAME}", client_games.demo_commands),
     "postgame": ("accueil", "/postgame", client_games.demo_commands),
+    "rang": ("accueil", "/rang", client_progress.demo_commands),
+    "progression": ("accueil", "/progression", client_progress.demo_commands),
+    "calibrage": ("accueil", "/calibration", client_progress.demo_commands),
 }
 # La file de la barre de titre se montre sur l'accueil (le scénario de `scripts/demo/` ouvre `/lobby`,
 # écran de la phase 6b).
@@ -550,7 +554,11 @@ def serve(scene: str) -> None:
                         else (
                             client_games.demo_database(database)
                             if scene in client_games.DEMO_SCENES
-                            else database
+                            else (
+                                client_progress.demo_database(database)
+                                if scene in client_progress.DEMO_SCENES
+                                else database
+                            )
                         )
                     )
                 ),

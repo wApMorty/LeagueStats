@@ -1,0 +1,79 @@
+{
+ "input": {
+  "label": "sans_victoires_ni_variation",
+  "op": "rank",
+  "photos": [
+   {
+    "captured": "2026-12-01 10:00:00",
+    "division": "III",
+    "game_id": null,
+    "losses": null,
+    "lp": 10,
+    "lp_delta": null,
+    "queue": "RANKED_SOLO_5x5",
+    "tier": "GOLD",
+    "wins": null
+   },
+   {
+    "captured": "2026-12-05 10:00:00",
+    "division": "III",
+    "game_id": null,
+    "losses": null,
+    "lp": 55,
+    "lp_delta": null,
+    "queue": "RANKED_SOLO_5x5",
+    "tier": "GOLD",
+    "wins": null
+   }
+  ]
+ },
+ "output": {
+  "bars": null,
+  "cards": [
+   {
+    "color": "var(--mint)",
+    "curve": true,
+    "empty": false,
+    "hue": 160,
+    "key": "RANKED_SOLO_5x5",
+    "lp": 55,
+    "name": "Classée solo/duo",
+    "note": "+45 LP depuis le 1 déc. · 2 photos",
+    "photos": 2,
+    "spin": 120,
+    "stats": null,
+    "stops": [
+     "var(--blue)",
+     "var(--mint)",
+     "oklch(0.88 0.16 130)"
+    ],
+    "tier": "Or III"
+   },
+   {
+    "color": "var(--violet)",
+    "curve": false,
+    "empty": true,
+    "hue": 290,
+    "key": "RANKED_FLEX_SR",
+    "lp": null,
+    "name": "Classée flexible",
+    "note": null,
+    "photos": 0,
+    "spin": -120,
+    "stats": null,
+    "stops": [
+     "var(--violet)",
+     "var(--magenta)"
+    ],
+    "tier": null
+   }
+  ],
+  "chart": "<svg class=\"chart\" viewBox=\"0 0 1124 560\" role=\"img\" aria-labelledby=\"rang-t rang-d\"><title id=\"rang-t\">Courbe de classement</title><desc id=\"rang-d\">Rang sur une échelle continue, 100 LP par division, Classée solo/duo : 2 photos</desc><defs><linearGradient id=\"rang-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"90.0\" x2=\"1080.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"0.5\" style=\"stop-color:var(--mint)\"/><stop offset=\"1\" style=\"stop-color:oklch(0.88 0.16 130)\"/></linearGradient><linearGradient id=\"rang-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"40.0\" y2=\"500.0\"><stop offset=\"0\" style=\"stop-color:var(--mint);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--blue);stop-opacity:0\"/></linearGradient></defs><rect x=\"90\" y=\"40.0\" width=\"990\" height=\"460.0\" style=\"fill:oklch(0.76 0.13 85 / 0.07)\"/><line x1=\"90\" x2=\"1080\" y1=\"500.0\" y2=\"500.0\" style=\"stroke:oklch(0.86 0.13 85 / 0.6)\"/><text class=\"ch-tick\" x=\"78\" y=\"504.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 85)\">Or IV</text><line x1=\"90\" x2=\"1080\" y1=\"346.7\" y2=\"346.7\" style=\"stroke:oklch(0.78 0.12 85 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"350.7\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 85)\">Or III</text><line x1=\"90\" x2=\"1080\" y1=\"193.3\" y2=\"193.3\" style=\"stroke:oklch(0.78 0.12 85 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"197.3\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 85)\">Or II</text><line x1=\"90\" x2=\"1080\" y1=\"40.0\" y2=\"40.0\" style=\"stroke:oklch(0.78 0.12 85 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"44.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 85)\">Or I</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">1 déc.</text><text class=\"ch-tick\" x=\"337.5\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">2 déc.</text><text class=\"ch-tick\" x=\"585.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">3 déc.</text><text class=\"ch-tick\" x=\"832.5\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">4 déc.</text><text class=\"ch-tick\" x=\"1080.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 déc.</text><path data-fade=\"1\" data-delay=\"2200\" d=\"M90.0,331.3 L1080.0,262.3 L1080.0,500.0 L90.0,500.0 Z\" style=\"fill:url(#rang-a0)\"/><path class=\"ch-line\" data-trace=\"2400\" data-delay=\"300\" d=\"M90.0,331.3 L1080.0,262.3\" style=\"stroke:url(#rang-g0);stroke-width:2.8\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"300\" cx=\"90.0\" cy=\"331.3\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-end\" data-pop=\"1\" data-delay=\"2700\" cx=\"1080.0\" cy=\"262.3\" r=\"9\"/><g data-fade=\"1\" data-delay=\"2800\"><rect class=\"ch-label-box\" x=\"967.6\" y=\"212.3\" width=\"132.4\" height=\"30\" rx=\"4\"/><text class=\"ch-label\" x=\"980.6\" y=\"232.3\">Or III · 55 LP</text></g></svg>",
+  "empty": false,
+  "kicker": "2 photos de rang"
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

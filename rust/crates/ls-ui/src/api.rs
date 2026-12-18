@@ -2,10 +2,10 @@
 
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
-    AxesView, ClientStatus, DataView, FoundState, GamePage, GamesView, GrimoireView, HomeView,
-    IngameView, LoadoutPages, LoadoutPlan, LpGain, MetaAside, MetaView, PlanCard, PlanSheet,
-    PlanView, PlansView, PoolTreeView, PoolView, QueueState, Refusal, RunePage, RunesPayload,
-    SendOutcome, StageView, StrategiesView,
+    AxesView, CalibrationView, ClientStatus, DataView, FoundState, GamePage, GamesView,
+    GrimoireView, HomeView, IngameView, LoadoutPages, LoadoutPlan, LpGain, MetaAside, MetaView,
+    PlanCard, PlanSheet, PlanView, PlansView, PoolTreeView, PoolView, ProgressionView, QueueState,
+    RankView, Refusal, RunePage, RunesPayload, SendOutcome, StageView, StrategiesView,
 };
 use serde_json::json;
 
@@ -320,6 +320,43 @@ pub async fn plans_view(role: Option<&str>) -> Result<PlansView, Refusal> {
 /// [`Refusal`] si la base est illisible ou ne s'écrit pas.
 pub async fn plan_save(plan: &PlanSheet, add: bool) -> Result<Option<PlanCard>, Refusal> {
     Current::invoke("plan_save", &json!({ "plan": plan, "add": add })).await
+}
+
+/// L'écran Rang : les photos de rang du compte joué, par file.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn rank_view() -> Result<RankView, Refusal> {
+    Current::invoke("rank_view", &()).await
+}
+
+/// L'écran Progression du poste `role` (le poste le plus joué à défaut).
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn progression_view(role: Option<&str>) -> Result<ProgressionView, Refusal> {
+    Current::invoke("progression_view", &json!({ "role": role })).await
+}
+
+/// L'écran Calibration de la version `version` du modèle (la version courante à défaut).
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn calibration_view(version: Option<&str>) -> Result<CalibrationView, Refusal> {
+    Current::invoke("calibration_view", &json!({ "version": version })).await
+}
+
+/// Applique le réglage proposé par la calibration, puis rend l'écran relu : refusé (phase, issues, intervalle),
+/// la vue rendue dit pourquoi ; appliqué, elle garde la version affichée et porte le message.
+///
+/// # Errors
+///
+/// [`Refusal`] si la base est illisible.
+pub async fn calibration_apply() -> Result<CalibrationView, Refusal> {
+    Current::invoke("calibration_apply", &()).await
 }
 
 /// Les parties capturées du compte joué, de la plus récente à la plus ancienne (écran Parties).

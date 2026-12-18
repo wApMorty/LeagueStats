@@ -2,6 +2,7 @@
 //! front le dessine. Les types sont ceux de [`ls_domain::view`], aux noms de champs des dictionnaires du
 //! client Python (`src/client/*.py`), qui est l'oracle des sondes de parité.
 
+pub mod calibration;
 pub mod champions;
 pub mod charts;
 pub mod data;
@@ -17,7 +18,9 @@ pub mod meta_aside;
 pub mod plan;
 pub mod plans;
 pub mod pool;
+pub mod progression;
 pub mod queue;
+pub mod rank;
 pub mod ranking;
 pub mod strategies;
 pub mod text;

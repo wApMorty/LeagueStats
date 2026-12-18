@@ -659,6 +659,10 @@ fn shots_of(value: &Value) -> Vec<RankShot> {
             tier: s[2].as_str().unwrap().to_owned(),
             division: s[3].as_str().map(str::to_owned),
             lp: s[4].as_i64().unwrap(),
+            wins: None,
+            losses: None,
+            lp_delta: None,
+            game_id: None,
         })
         .collect()
 }

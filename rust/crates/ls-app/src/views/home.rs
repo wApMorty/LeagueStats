@@ -241,22 +241,22 @@ pub(crate) fn tier_name(shot: &RankShot) -> String {
     }
 }
 
-fn scale_of(shot: &RankShot) -> i64 {
+/// Le rang d'une photo sur l'échelle continue de LP (`scale_of`).
+pub(crate) fn scale_of(shot: &RankShot) -> i64 {
     lp_scale(&shot.tier, shot.division.as_deref(), shot.lp)
 }
 
 /// Secondes depuis l'époque Unix de la capture (`parse_utc`) ; 0 si le texte est illisible.
-fn captured_s(shot: &RankShot) -> i64 {
+pub(crate) fn captured_s(shot: &RankShot) -> i64 {
     parse_timestamp_ms(&shot.captured).map_or(0, |ms| ms.div_euclid(1000))
 }
 
-/// La carte de rang de la colonne : la file solo/duo, à défaut la flexible ; `None` sans photo
-/// (`_rank_card`).
-fn rank_card(history: &[RankShot]) -> Option<RankCard> {
-    let (queue, name) = RANK_QUEUE_NAMES
-        .iter()
-        .find(|(queue, _)| history.iter().any(|shot| shot.queue == *queue))?;
-    let photos: Vec<&RankShot> = history.iter().filter(|shot| shot.queue == *queue).collect();
+/// Les photos d'une file des `RANK_DELTA_DAYS` derniers jours, avec leur rang dans la file, et la note
+/// de la carte : variation de LP puis nombre de photos (`_queue_card`). `photos` : celles de la file,
+/// de la plus ancienne à la plus récente ; `None` sans photo.
+pub(crate) fn queue_window<'a>(
+    photos: &[&'a RankShot],
+) -> Option<(Vec<(usize, &'a RankShot)>, String)> {
     let last = *photos.last()?;
     let since = captured_s(last);
     let in_window =
@@ -281,6 +281,18 @@ fn rank_card(history: &[RankShot]) -> Option<RankCard> {
         note.push(format!("{} LP {when}", signed(delta as f64, 0)));
     }
     note.push(plural(photos.len(), "photo"));
+    Some((window, note.join(" · ")))
+}
+
+/// La carte de rang de la colonne : la file solo/duo, à défaut la flexible ; `None` sans photo
+/// (`_rank_card`).
+fn rank_card(history: &[RankShot]) -> Option<RankCard> {
+    let (queue, name) = RANK_QUEUE_NAMES
+        .iter()
+        .find(|(queue, _)| history.iter().any(|shot| shot.queue == *queue))?;
+    let photos: Vec<&RankShot> = history.iter().filter(|shot| shot.queue == *queue).collect();
+    let last = *photos.last()?;
+    let (window, note) = queue_window(&photos)?;
     #[allow(clippy::cast_precision_loss, reason = "des LP : quelques milliers")]
     let recent: Vec<f64> = window
         .iter()
@@ -316,7 +328,7 @@ fn rank_card(history: &[RankShot]) -> Option<RankCard> {
             .map_or(0, |(_, hue)| *hue),
         tier: tier_name(last),
         lp: last.lp,
-        note: note.join(" · "),
+        note,
         spark,
     })
 }
@@ -476,6 +488,10 @@ mod tests {
             tier: tier.to_owned(),
             division: division.map(str::to_owned),
             lp,
+            wins: None,
+            losses: None,
+            lp_delta: None,
+            game_id: None,
         }
     }
 

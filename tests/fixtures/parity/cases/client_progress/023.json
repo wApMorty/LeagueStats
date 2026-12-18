@@ -1,0 +1,456 @@
+{
+ "input": {
+  "current": {
+   "K_INTRINSIC": 0.83,
+   "K_MATCHUP": 0.68,
+   "K_SYNERGY": 1.49,
+   "MODEL_VERSION": "spec43-v1"
+  },
+  "label": "courante_sans_issue",
+  "op": "calibration",
+  "phase": "closed",
+  "rows": {
+   "wp-ancien": [
+    [
+     0.3152,
+     1
+    ],
+    [
+     0.4272,
+     1
+    ],
+    [
+     0.1966,
+     0
+    ],
+    [
+     0.7926,
+     0
+    ],
+    [
+     0.6856,
+     1
+    ],
+    [
+     0.5257,
+     1
+    ],
+    [
+     0.2709,
+     1
+    ],
+    [
+     0.3001,
+     0
+    ],
+    [
+     0.7302,
+     0
+    ],
+    [
+     0.7103,
+     1
+    ],
+    [
+     0.3669,
+     0
+    ],
+    [
+     0.6623,
+     0
+    ],
+    [
+     0.766,
+     1
+    ],
+    [
+     0.5741,
+     0
+    ],
+    [
+     0.5042,
+     1
+    ],
+    [
+     0.4815,
+     1
+    ],
+    [
+     0.8042,
+     0
+    ],
+    [
+     0.5333,
+     1
+    ],
+    [
+     0.7862,
+     1
+    ],
+    [
+     0.7676,
+     0
+    ],
+    [
+     0.5059,
+     1
+    ],
+    [
+     0.5692,
+     1
+    ],
+    [
+     0.2629,
+     1
+    ],
+    [
+     0.7188,
+     1
+    ],
+    [
+     0.1824,
+     0
+    ],
+    [
+     0.3463,
+     0
+    ],
+    [
+     0.4799,
+     1
+    ],
+    [
+     0.8481,
+     1
+    ],
+    [
+     0.439,
+     1
+    ],
+    [
+     0.5929,
+     1
+    ],
+    [
+     0.3991,
+     0
+    ],
+    [
+     0.3745,
+     0
+    ],
+    [
+     0.783,
+     1
+    ],
+    [
+     0.1931,
+     1
+    ],
+    [
+     0.6856,
+     0
+    ],
+    [
+     0.3162,
+     1
+    ],
+    [
+     0.2743,
+     0
+    ],
+    [
+     0.18,
+     0
+    ],
+    [
+     0.7771,
+     0
+    ],
+    [
+     0.6644,
+     0
+    ],
+    [
+     0.1627,
+     0
+    ],
+    [
+     0.8262,
+     0
+    ],
+    [
+     0.4373,
+     0
+    ],
+    [
+     0.5844,
+     0
+    ],
+    [
+     0.3554,
+     1
+    ]
+   ],
+   "wp-autre": [
+    [
+     0.586,
+     0
+    ],
+    [
+     0.7066,
+     0
+    ],
+    [
+     0.6679,
+     0
+    ],
+    [
+     0.1703,
+     0
+    ],
+    [
+     0.8103,
+     1
+    ],
+    [
+     0.7806,
+     1
+    ],
+    [
+     0.4783,
+     1
+    ],
+    [
+     0.5306,
+     0
+    ],
+    [
+     0.1592,
+     0
+    ],
+    [
+     0.3456,
+     0
+    ],
+    [
+     0.686,
+     1
+    ],
+    [
+     0.708,
+     1
+    ],
+    [
+     0.5822,
+     1
+    ],
+    [
+     0.1512,
+     0
+    ],
+    [
+     0.2966,
+     1
+    ],
+    [
+     0.8377,
+     1
+    ],
+    [
+     0.3525,
+     0
+    ],
+    [
+     0.5275,
+     0
+    ],
+    [
+     0.2933,
+     0
+    ],
+    [
+     0.6334,
+     0
+    ],
+    [
+     0.7756,
+     1
+    ],
+    [
+     0.4028,
+     1
+    ],
+    [
+     0.252,
+     1
+    ],
+    [
+     0.361,
+     0
+    ],
+    [
+     0.1524,
+     0
+    ],
+    [
+     0.3865,
+     1
+    ],
+    [
+     0.723,
+     1
+    ],
+    [
+     0.3711,
+     0
+    ],
+    [
+     0.6433,
+     1
+    ],
+    [
+     0.8326,
+     1
+    ],
+    [
+     0.6749,
+     0
+    ],
+    [
+     0.1626,
+     0
+    ],
+    [
+     0.4063,
+     0
+    ],
+    [
+     0.1564,
+     1
+    ],
+    [
+     0.2766,
+     0
+    ],
+    [
+     0.2876,
+     0
+    ],
+    [
+     0.8008,
+     0
+    ],
+    [
+     0.3911,
+     1
+    ],
+    [
+     0.5173,
+     0
+    ],
+    [
+     0.2256,
+     0
+    ]
+   ]
+  },
+  "version": null
+ },
+ "output": {
+  "apply_reason": "Seule la version courante spec43-v1 se règle",
+  "brier": "0,2827",
+  "can_apply": false,
+  "chart": "<svg class=\"chart\" viewBox=\"0 0 620 520\" role=\"img\" aria-labelledby=\"calibration-t calibration-d\"><title id=\"calibration-t\">Diagramme de fiabilité</title><desc id=\"calibration-d\">Probabilité prédite contre fréquence observée, 45 prédictions du modèle wp-ancien, Brier 0,2827</desc><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"464.0\" y2=\"464.0\"/><line class=\"ch-grid\" x1=\"64.0\" x2=\"64.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"468.0\" text-anchor=\"end\">0 %</text><text class=\"ch-tick\" x=\"64.0\" y=\"488\" text-anchor=\"middle\">0 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"376.0\" y2=\"376.0\"/><line class=\"ch-grid\" x1=\"170.4\" x2=\"170.4\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"380.0\" text-anchor=\"end\">20 %</text><text class=\"ch-tick\" x=\"170.4\" y=\"488\" text-anchor=\"middle\">20 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"288.0\" y2=\"288.0\"/><line class=\"ch-grid\" x1=\"276.8\" x2=\"276.8\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"292.0\" text-anchor=\"end\">40 %</text><text class=\"ch-tick\" x=\"276.8\" y=\"488\" text-anchor=\"middle\">40 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"200.0\" y2=\"200.0\"/><line class=\"ch-grid\" x1=\"383.2\" x2=\"383.2\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"204.0\" text-anchor=\"end\">60 %</text><text class=\"ch-tick\" x=\"383.2\" y=\"488\" text-anchor=\"middle\">60 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"112.0\" y2=\"112.0\"/><line class=\"ch-grid\" x1=\"489.6\" x2=\"489.6\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"116.0\" text-anchor=\"end\">80 %</text><text class=\"ch-tick\" x=\"489.6\" y=\"488\" text-anchor=\"middle\">80 %</text><line class=\"ch-grid\" x1=\"64\" x2=\"596\" y1=\"24.0\" y2=\"24.0\"/><line class=\"ch-grid\" x1=\"596.0\" x2=\"596.0\" y1=\"24\" y2=\"464\"/><text class=\"ch-tick\" x=\"54\" y=\"28.0\" text-anchor=\"end\">100 %</text><text class=\"ch-tick\" x=\"596.0\" y=\"488\" text-anchor=\"middle\">100 %</text><line class=\"ch-diag\" x1=\"64.0\" y1=\"464.0\" x2=\"596.0\" y2=\"24.0\"/><path class=\"ch-line\" data-trace=\"1600\" data-delay=\"300\" d=\"M161.3,376.0 L207.3,170.7 L248.5,299.0 L305.0,112.0 L355.9,134.0 L422.8,354.0 L467.8,219.6 L503.5,317.3\" style=\"stroke:var(--gold);stroke-width:2.4\"/><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"161.3\" cy=\"376.0\" r=\"9.2\"><title>prédit 18 %, observé 20 %, 5 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"207.3\" cy=\"170.7\" r=\"8.0\"><title>prédit 27 %, observé 67 %, 3 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"248.5\" cy=\"299.0\" r=\"10.6\"><title>prédit 35 %, observé 38 %, 8 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"305.0\" cy=\"112.0\" r=\"9.2\"><title>prédit 45 %, observé 80 %, 5 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"355.9\" cy=\"134.0\" r=\"10.6\"><title>prédit 55 %, observé 75 %, 8 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"422.8\" cy=\"354.0\" r=\"8.7\"><title>prédit 67 %, observé 25 %, 4 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"467.8\" cy=\"219.6\" r=\"11.0\"><title>prédit 76 %, observé 56 %, 9 parties</title></circle><circle class=\"ch-dot ch-dot-solid\" data-fade=\"1\" data-delay=\"900\" cx=\"503.5\" cy=\"317.3\" r=\"8.0\"><title>prédit 83 %, observé 33 %, 3 parties</title></circle></svg>",
+  "confidence": "90 %",
+  "current": "spec43-v1",
+  "empty": false,
+  "enough": true,
+  "interval": "[−0,44 ; 0,74]",
+  "message": null,
+  "minimum": 30,
+  "n": 45,
+  "scale": "0,123",
+  "suggested": null,
+  "table": [
+   {
+    "n": 0,
+    "observed": "—",
+    "predicted": "—",
+    "range": "0 à 10 %"
+   },
+   {
+    "n": 5,
+    "observed": "20,0 %",
+    "predicted": "18,3 %",
+    "range": "10 à 20 %"
+   },
+   {
+    "n": 3,
+    "observed": "66,7 %",
+    "predicted": "26,9 %",
+    "range": "20 à 30 %"
+   },
+   {
+    "n": 8,
+    "observed": "37,5 %",
+    "predicted": "34,7 %",
+    "range": "30 à 40 %"
+   },
+   {
+    "n": 5,
+    "observed": "80,0 %",
+    "predicted": "45,3 %",
+    "range": "40 à 50 %"
+   },
+   {
+    "n": 8,
+    "observed": "75,0 %",
+    "predicted": "54,9 %",
+    "range": "50 à 60 %"
+   },
+   {
+    "n": 4,
+    "observed": "25,0 %",
+    "predicted": "67,4 %",
+    "range": "60 à 70 %"
+   },
+   {
+    "n": 9,
+    "observed": "55,6 %",
+    "predicted": "75,9 %",
+    "range": "70 à 80 %"
+   },
+   {
+    "n": 3,
+    "observed": "33,3 %",
+    "predicted": "82,6 %",
+    "range": "80 à 90 %"
+   },
+   {
+    "n": 0,
+    "observed": "—",
+    "predicted": "—",
+    "range": "90 à 100 %"
+   }
+  ],
+  "verdict": "le modèle devrait être plus prudent",
+  "version": "wp-ancien",
+  "versions": [
+   {
+    "count": 45,
+    "name": "wp-ancien",
+    "on": true
+   },
+   {
+    "count": 40,
+    "name": "wp-autre",
+    "on": false
+   }
+  ]
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "input": {
+  "history": [],
+  "label": "sans_partie",
+  "op": "progression",
+  "role": "bottom",
+  "roles": {}
+ },
+ "output": {
+  "chips": [
+   {
+    "hue": 55,
+    "key": "top",
+    "label": "Top",
+    "n": 0,
+    "on": false
+   },
+   {
+    "hue": 150,
+    "key": "jungle",
+    "label": "Jungle",
+    "n": 0,
+    "on": false
+   },
+   {
+    "hue": 290,
+    "key": "middle",
+    "label": "Mid",
+    "n": 0,
+    "on": false
+   },
+   {
+    "hue": 85,
+    "key": "bottom",
+    "label": "Bot",
+    "n": 0,
+    "on": true
+   },
+   {
+    "hue": 230,
+    "key": "support",
+    "label": "Support",
+    "n": 0,
+    "on": false
+   }
+  ],
+  "empty": true,
+  "games": 0,
+  "patterns": [
+   {
+    "text": "Pas assez de parties en Bot pour dégager un schéma.",
+    "tone": "muted"
+   }
+  ],
+  "role": "bottom",
+  "role_label": "Bot",
+  "rows": [],
+  "sample_note": "Sous 5 parties, la grille s'affiche sans verdict."
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

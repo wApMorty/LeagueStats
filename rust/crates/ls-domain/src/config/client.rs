@@ -481,3 +481,60 @@ pub const GAME_SEAL_DELAY_MS: u32 = 150;
 
 /// Délai, après l'apposition du sceau, de la secousse de la page, en ms.
 pub const GAME_SEAL_SHAKE_DELAY_MS: u32 = 440;
+
+/// Écran Rang : parties de l'histogramme des LP (`RANK_BARS`).
+pub const RANK_BARS: usize = 20;
+
+/// Écran Rang : taille de la courbe de rang (`RANK_CHART_SIZE`).
+pub const RANK_CHART_SIZE: (f64, f64) = (1124.0, 560.0);
+
+/// Écran Rang : taille de l'histogramme des LP par partie (`RANK_BARS_SIZE`).
+pub const RANK_BARS_SIZE: (f64, f64) = (1076.0, 120.0);
+
+/// Écran Rang : graduations de l'axe des dates (`RANK_X_TICKS`).
+pub const RANK_X_TICKS: usize = 5;
+
+/// Écran Rang : habillage de chaque file, `(file, dégradé de la courbe, couleur, rotation de l'orbite)`
+/// (`QUEUE_STYLE` de `data.py`) ; la teinte de la carte est dans [`RANK_QUEUE_HUES`].
+pub const RANK_QUEUE_STYLE: [(&str, &[&str], &str, i32); 2] = [
+    (
+        "RANKED_SOLO_5x5",
+        &["var(--blue)", "var(--mint)", "oklch(0.88 0.16 130)"],
+        "var(--mint)",
+        120,
+    ),
+    (
+        "RANKED_FLEX_SR",
+        &["var(--violet)", "var(--magenta)"],
+        "var(--violet)",
+        -120,
+    ),
+];
+
+/// Écran Progression : parties de la moyenne glissante d'une tendance (`PROGRESSION_SPARK_WINDOW`).
+pub const PROGRESSION_SPARK_WINDOW: usize = 10;
+
+/// Écran Progression : dernières valeurs de la moyenne glissante tracées (`PROGRESSION_SPARK_POINTS`).
+pub const PROGRESSION_SPARK_POINTS: usize = 16;
+
+/// Écran Progression : taille de la tendance d'une métrique (`PROGRESSION_SPARK_SIZE`).
+pub const PROGRESSION_SPARK_SIZE: (f64, f64) = (190.0, 40.0);
+
+/// Écran Progression : échelle verticale de la tendance, en écarts-types (`PROGRESSION_Z_RANGE`).
+pub const PROGRESSION_Z_RANGE: f64 = 2.0;
+
+/// Écran Progression : teinte de la puce de chaque poste (`ROLE_HUES` de `data.py`).
+pub const PROGRESSION_ROLE_HUES: [(&str, u32); 5] = [
+    ("top", 55),
+    ("jungle", 150),
+    ("middle", 290),
+    ("bottom", 85),
+    ("support", 230),
+];
+
+/// Écran Progression : teinte de chaque ligne de la grille, reprise en boucle (`ROW_HUES` de `data.py`).
+pub const PROGRESSION_ROW_HUES: [u32; 12] =
+    [165, 230, 290, 345, 55, 85, 200, 120, 260, 20, 180, 310];
+
+/// Écran Calibration : taille du diagramme de fiabilité (`CALIBRATION_CHART_SIZE`).
+pub const CALIBRATION_CHART_SIZE: (f64, f64) = (620.0, 520.0);

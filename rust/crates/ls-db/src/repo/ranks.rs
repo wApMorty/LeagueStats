@@ -95,6 +95,14 @@ pub struct RankShot {
     pub division: Option<String>,
     /// Points de ligue.
     pub lp: i64,
+    /// Victoires de la saison.
+    pub wins: Option<i64>,
+    /// Défaites de la saison.
+    pub losses: Option<i64>,
+    /// Variation de points depuis le relevé précédent.
+    pub lp_delta: Option<i64>,
+    /// Partie qui a produit le relevé, si connue.
+    pub game_id: Option<i64>,
 }
 
 /// Relevés du compte `account_id`, du plus ancien au plus récent ; vide sans compte
@@ -109,7 +117,7 @@ pub async fn rank_snapshots(db: &Db, account_id: Option<i64>) -> Result<Vec<Rank
     };
     let rows = sqlx::query!(
         "SELECT strftime('%Y-%m-%d %H:%M:%S', captured_ms / 1000, 'unixepoch') AS \"captured!: String\", \
-                queue, tier, division, lp \
+                queue, tier, division, lp, wins, losses, lp_delta, game_id \
          FROM rank_snapshots WHERE account_id = ? ORDER BY id",
         account_id
     )
@@ -123,6 +131,10 @@ pub async fn rank_snapshots(db: &Db, account_id: Option<i64>) -> Result<Vec<Rank
             tier: r.tier,
             division: r.division,
             lp: r.lp,
+            wins: r.wins,
+            losses: r.losses,
+            lp_delta: r.lp_delta,
+            game_id: r.game_id,
         })
         .collect())
 }

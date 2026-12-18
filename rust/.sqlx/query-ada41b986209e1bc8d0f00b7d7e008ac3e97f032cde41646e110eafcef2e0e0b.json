@@ -1,0 +1,117 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT strftime('%Y-%m-%d %H:%M:%S', captured_ms / 1000, 'unixepoch') AS \"captured!: String\", queue, tier, division, lp, wins, losses, lp_delta, game_id FROM rank_snapshots WHERE account_id = ? ORDER BY id",
+  "describe": {
+    "columns": [
+      {
+        "name": "captured!: String",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "name": "queue",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "queue"
+          }
+        }
+      },
+      {
+        "name": "tier",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "tier"
+          }
+        }
+      },
+      {
+        "name": "division",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "division"
+          }
+        }
+      },
+      {
+        "name": "lp",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "lp"
+          }
+        }
+      },
+      {
+        "name": "wins",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "wins"
+          }
+        }
+      },
+      {
+        "name": "losses",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "losses"
+          }
+        }
+      },
+      {
+        "name": "lp_delta",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "lp_delta"
+          }
+        }
+      },
+      {
+        "name": "game_id",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "rank_snapshots",
+            "name": "game_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "ada41b986209e1bc8d0f00b7d7e008ac3e97f032cde41646e110eafcef2e0e0b"
+}

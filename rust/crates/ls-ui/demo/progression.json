@@ -1,0 +1,214 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "minimize": null,
+    "progression_view": {
+      "chips": [
+        {
+          "hue": 55,
+          "key": "top",
+          "label": "Top",
+          "n": 37,
+          "on": true
+        },
+        {
+          "hue": 150,
+          "key": "jungle",
+          "label": "Jungle",
+          "n": 0,
+          "on": false
+        },
+        {
+          "hue": 290,
+          "key": "middle",
+          "label": "Mid",
+          "n": 0,
+          "on": false
+        },
+        {
+          "hue": 85,
+          "key": "bottom",
+          "label": "Bot",
+          "n": 0,
+          "on": false
+        },
+        {
+          "hue": 230,
+          "key": "support",
+          "label": "Support",
+          "n": 0,
+          "on": false
+        }
+      ],
+      "empty": false,
+      "games": 37,
+      "patterns": [
+        {
+          "text": "Force : Dégâts / min, au-dessus de la norme dans 5 parties sur 10.",
+          "tone": "good"
+        },
+        {
+          "text": "Force : Dégâts aux structures / min, au-dessus de la norme dans 5 parties sur 10.",
+          "tone": "good"
+        }
+      ],
+      "role": "top",
+      "role_label": "Top",
+      "rows": [
+        {
+          "color": "oklch(0.8 0.15 165)",
+          "delay": 120,
+          "label": "CS @10",
+          "metric": "cs_10",
+          "norm": "72",
+          "objective": "—",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-cs_10-t prog-cs_10-d\"><title id=\"prog-cs_10-t\">Tendance de CS @10</title><desc id=\"prog-cs_10-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"120\" d=\"M0.0,23.0 L12.7,22.6 L25.3,21.6 L38.0,22.1 L50.7,21.0 L63.3,19.2 L76.0,18.9 L88.7,18.5 L101.3,18.9 L114.0,18.4 L126.7,16.6 L139.3,17.2 L152.0,18.1 L164.7,17.1 L177.3,18.9 L190.0,19.2\" data-pen=\"oklch(0.8 0.15 165)\" style=\"stroke:oklch(0.8 0.15 165);stroke-width:2\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●",
+          "you": "74"
+        },
+        {
+          "color": "oklch(0.8 0.15 230)",
+          "delay": 175,
+          "label": "Écart d'or @15",
+          "metric": "gold_diff_15",
+          "norm": "0",
+          "objective": "+150",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-gold_diff_15-t prog-gold_diff_15-d\"><title id=\"prog-gold_diff_15-t\">Tendance de Écart d&#x27;or @15</title><desc id=\"prog-gold_diff_15-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"175\" d=\"M0.0,15.2 L12.7,16.1 L25.3,14.8 L38.0,16.1 L50.7,15.4 L63.3,13.7 L76.0,13.2 L88.7,14.2 L101.3,15.5 L114.0,15.0 L126.7,14.6 L139.3,14.6 L152.0,16.6 L164.7,15.0 L177.3,16.6 L190.0,18.8\" data-pen=\"oklch(0.8 0.15 230)\" style=\"stroke:oklch(0.8 0.15 230);stroke-width:2\"/><path class=\"spark-line\" data-fade=\"1\" data-delay=\"775\" d=\"M0.0,10.5 L12.7,7.0 L25.3,6.4 L38.0,5.0 L50.7,9.3 L63.3,8.2 L76.0,4.0 L88.7,4.0 L101.3,4.4 L114.0,8.2 L126.7,6.6 L139.3,5.2 L152.0,5.1 L164.7,6.6 L177.3,5.9 L190.0,12.0\" style=\"stroke:var(--copper);stroke-width:2;stroke-dasharray:4 4\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●●",
+          "you": "+285"
+        },
+        {
+          "color": "oklch(0.8 0.15 290)",
+          "delay": 230,
+          "label": "Écart d'XP @15",
+          "metric": "xp_diff_15",
+          "norm": "0",
+          "objective": "+100",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-xp_diff_15-t prog-xp_diff_15-d\"><title id=\"prog-xp_diff_15-t\">Tendance de Écart d&#x27;XP @15</title><desc id=\"prog-xp_diff_15-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"230\" d=\"M0.0,14.6 L12.7,15.7 L25.3,14.2 L38.0,16.1 L50.7,15.6 L63.3,14.2 L76.0,15.0 L88.7,16.0 L101.3,17.4 L114.0,16.7 L126.7,15.6 L139.3,15.3 L152.0,17.3 L164.7,15.6 L177.3,17.2 L190.0,19.4\" data-pen=\"oklch(0.8 0.15 290)\" style=\"stroke:oklch(0.8 0.15 290);stroke-width:2\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●●",
+          "you": "+143"
+        },
+        {
+          "color": "oklch(0.8 0.15 345)",
+          "delay": 285,
+          "label": "Morts avant 14 min",
+          "metric": "deaths_before_14",
+          "norm": "2",
+          "objective": "—",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-deaths_before_14-t prog-deaths_before_14-d\"><title id=\"prog-deaths_before_14-t\">Tendance de Morts avant 14 min</title><desc id=\"prog-deaths_before_14-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"285\" d=\"M0.0,21.4 L12.7,20.7 L25.3,19.5 L38.0,21.5 L50.7,21.4 L63.3,19.9 L76.0,19.7 L88.7,20.4 L101.3,21.2 L114.0,20.1 L126.7,18.9 L139.3,19.6 L152.0,21.8 L164.7,19.3 L177.3,21.5 L190.0,22.9\" data-pen=\"oklch(0.8 0.15 345)\" style=\"stroke:oklch(0.8 0.15 345);stroke-width:2\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●●",
+          "you": "3"
+        },
+        {
+          "color": "oklch(0.8 0.15 55)",
+          "delay": 340,
+          "label": "Morts en solo",
+          "metric": "solo_deaths",
+          "norm": "2",
+          "objective": "—",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-solo_deaths-t prog-solo_deaths-d\"><title id=\"prog-solo_deaths-t\">Tendance de Morts en solo</title><desc id=\"prog-solo_deaths-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"340\" d=\"M0.0,18.3 L12.7,18.0 L25.3,17.2 L38.0,19.0 L50.7,18.1 L63.3,18.0 L76.0,17.5 L88.7,17.8 L101.3,18.5 L114.0,18.0 L126.7,17.4 L139.3,18.0 L152.0,19.8 L164.7,17.3 L177.3,19.6 L190.0,21.1\" data-pen=\"oklch(0.8 0.15 55)\" style=\"stroke:oklch(0.8 0.15 55);stroke-width:2\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●●",
+          "you": "3"
+        },
+        {
+          "color": "oklch(0.8 0.15 85)",
+          "delay": 395,
+          "label": "Morts / 10 min",
+          "metric": "deaths_per_10",
+          "norm": "2.1",
+          "objective": "2.6",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-deaths_per_10-t prog-deaths_per_10-d\"><title id=\"prog-deaths_per_10-t\">Tendance de Morts / 10 min</title><desc id=\"prog-deaths_per_10-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"395\" d=\"M0.0,20.0 L12.7,19.7 L25.3,18.7 L38.0,19.8 L50.7,19.8 L63.3,18.7 L76.0,18.3 L88.7,18.5 L101.3,19.3 L114.0,19.1 L126.7,17.7 L139.3,17.7 L152.0,19.4 L164.7,18.6 L177.3,20.3 L190.0,21.9\" data-pen=\"oklch(0.8 0.15 85)\" style=\"stroke:oklch(0.8 0.15 85);stroke-width:2\"/><path class=\"spark-line\" data-fade=\"1\" data-delay=\"995\" d=\"M0.0,8.4 L12.7,10.4 L25.3,12.0 L38.0,11.4 L50.7,12.7 L63.3,12.9 L76.0,11.5 L88.7,11.0 L101.3,11.3 L114.0,12.6 L126.7,12.4 L139.3,10.6 L152.0,10.8 L164.7,12.7 L177.3,13.7 L190.0,15.2\" style=\"stroke:var(--copper);stroke-width:2;stroke-dasharray:4 4\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●●",
+          "you": "2.4"
+        },
+        {
+          "color": "oklch(0.8 0.15 200)",
+          "delay": 450,
+          "label": "Morts sans contrepartie avant 14 min",
+          "metric": "untraded_deaths_14",
+          "norm": "1",
+          "objective": "—",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-untraded_deaths_14-t prog-untraded_deaths_14-d\"><title id=\"prog-untraded_deaths_14-t\">Tendance de Morts sans contrepartie avant 14 min</title><desc id=\"prog-untraded_deaths_14-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"450\" d=\"M0.0,17.1 L12.7,17.8 L25.3,17.3 L38.0,21.0 L50.7,21.0 L63.3,20.8 L76.0,21.3 L88.7,21.2 L101.3,22.5 L114.0,22.4 L126.7,22.2 L139.3,22.0 L152.0,25.4 L164.7,22.4 L177.3,24.4 L190.0,25.8\" data-pen=\"oklch(0.8 0.15 200)\" style=\"stroke:oklch(0.8 0.15 200);stroke-width:2\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●●",
+          "you": "2"
+        },
+        {
+          "color": "oklch(0.8 0.15 120)",
+          "delay": 505,
+          "label": "Dégâts / min",
+          "metric": "damage_per_min",
+          "norm": "738",
+          "objective": "—",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-damage_per_min-t prog-damage_per_min-d\"><title id=\"prog-damage_per_min-t\">Tendance de Dégâts / min</title><desc id=\"prog-damage_per_min-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"505\" d=\"M0.0,16.1 L12.7,13.6 L25.3,12.6 L38.0,13.4 L50.7,12.5 L63.3,13.7 L76.0,12.3 L88.7,11.7 L101.3,11.5 L114.0,11.1 L126.7,7.6 L139.3,9.6 L152.0,11.9 L164.7,10.0 L177.3,10.8 L190.0,10.9\" data-pen=\"oklch(0.8 0.15 120)\" style=\"stroke:oklch(0.8 0.15 120);stroke-width:2\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●",
+          "you": "1019"
+        },
+        {
+          "color": "oklch(0.8 0.15 260)",
+          "delay": 560,
+          "label": "Dégâts aux structures / min",
+          "metric": "structure_damage_per_min",
+          "norm": "325",
+          "objective": "—",
+          "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-structure_damage_per_min-t prog-structure_damage_per_min-d\"><title id=\"prog-structure_damage_per_min-t\">Tendance de Dégâts aux structures / min</title><desc id=\"prog-structure_damage_per_min-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"560\" d=\"M0.0,17.4 L12.7,18.5 L25.3,16.9 L38.0,17.3 L50.7,15.6 L63.3,15.0 L76.0,12.7 L88.7,13.8 L101.3,13.1 L114.0,13.6 L126.7,11.4 L139.3,10.2 L152.0,12.1 L164.7,11.0 L177.3,13.0 L190.0,15.7\" data-pen=\"oklch(0.8 0.15 260)\" style=\"stroke:oklch(0.8 0.15 260);stroke-width:2\"/></svg>",
+          "verdict": {
+            "kind": "flat",
+            "text": "stable"
+          },
+          "weight": "●●",
+          "you": "450"
+        }
+      ],
+      "sample_note": "Tendance sur une moyenne glissante de 10 parties ; verdict à partir de 10 parties."
+    },
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

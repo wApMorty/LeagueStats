@@ -248,6 +248,10 @@ Sondes :
 - `client_games` (SPEC-68 §4, tâche 371 a, `client_games.py`) : les écrans Parties et Post-game du client.
   `games_view` et `game_page` de `review.py` (avec `classement.py` et les graphiques de `charts.py`), sur une
   base en mémoire de parties fictives. Entrée discriminée par `op` (`list`, `page`).
+- `client_progress` (SPEC-68 §4, tâche 372 b, `client_progress.py`) : les écrans Rang, Progression et
+  Calibration du client. `rank_view`, `progression_view` et `calibration_view` de `data.py` (avec `trends`,
+  `patterns`, `diagnose` et les graphiques de `charts.py`) sur des photos, des lignes d'historique et des
+  prédictions fictives. Entrée discriminée par `op` (`rank`, `progression`, `calibration`).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -281,6 +285,7 @@ from scripts.parity import (
     client_meta,
     client_plans,
     client_pool,
+    client_progress,
     live_replay,
 )
 from src.analysis import (
@@ -5359,6 +5364,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "client_pool": client_pool.cases,
     "client_plans": client_plans.cases,
     "client_games": client_games.cases,
+    "client_progress": client_progress.cases,
 }
 
 

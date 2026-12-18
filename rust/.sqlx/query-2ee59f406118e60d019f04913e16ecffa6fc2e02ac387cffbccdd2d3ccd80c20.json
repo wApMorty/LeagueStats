@@ -1,0 +1,33 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT model_version, COUNT(*) AS \"n!: i64\" FROM predictions WHERE outcome IS NOT NULL AND (? IS NULL OR account_id = ?) GROUP BY model_version ORDER BY COUNT(*) DESC, model_version",
+  "describe": {
+    "columns": [
+      {
+        "name": "model_version",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "predictions",
+            "name": "model_version"
+          }
+        }
+      },
+      {
+        "name": "n!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "2ee59f406118e60d019f04913e16ecffa6fc2e02ac387cffbccdd2d3ccd80c20"
+}

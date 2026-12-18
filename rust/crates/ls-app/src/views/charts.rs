@@ -194,6 +194,8 @@ pub struct Tick<'a> {
     pub color: &'a str,
     /// Pointillé du filet ; vide : plein.
     pub dash: &'a str,
+    /// Couleur du libellé.
+    pub label_color: &'a str,
 }
 
 impl Tick<'_> {
@@ -205,6 +207,7 @@ impl Tick<'_> {
             label: label.into(),
             color: "var(--rule)",
             dash: "",
+            label_color: "var(--muted-2)",
         }
     }
 }
@@ -231,6 +234,8 @@ pub struct Series<'a> {
     pub width: f64,
     /// Aire sous la courbe.
     pub area: bool,
+    /// Un point sur chaque valeur (le dernier garde son étiquette, s'il en a une).
+    pub dots: bool,
     /// Durée du tracé, en ms.
     pub trace_ms: i64,
     /// Délai du tracé, en ms.
@@ -408,9 +413,10 @@ pub fn line_chart(series: &[Series<'_>], chart: &Chart<'_>) -> String {
             let _ = write!(
                 out,
                 "<text class=\"ch-tick\" x=\"{}\" y=\"{}\" text-anchor=\"end\" \
-                 style=\"fill:var(--muted-2)\">{}</text>",
+                 style=\"fill:{}\">{}</text>",
                 g(left - 12.0),
                 n(y + 4.0),
+                esc(tick.label_color),
                 esc(&tick.label),
             );
         }
@@ -419,9 +425,10 @@ pub fn line_chart(series: &[Series<'_>], chart: &Chart<'_>) -> String {
         let _ = write!(
             out,
             "<text class=\"ch-tick\" x=\"{}\" y=\"{}\" text-anchor=\"middle\" \
-             style=\"fill:var(--muted-2)\">{}</text>",
+             style=\"fill:{}\">{}</text>",
             n(sx(tick.value)),
             g(plot_bottom + 30.0),
+            esc(tick.label_color),
             esc(&tick.label),
         );
     }
@@ -459,6 +466,15 @@ pub fn line_chart(series: &[Series<'_>], chart: &Chart<'_>) -> String {
             let when = (s.delay_ms as f64 + (x - first.0) / span * s.trace_ms as f64) as i64;
             if j == points.len() - 1 && !s.end_label.is_empty() {
                 end_point(&mut out, (x, y), &s.end_label, when, width);
+            } else if s.dots {
+                let _ = write!(
+                    out,
+                    "<circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"{when}\" cx=\"{}\" \
+                     cy=\"{}\" r=\"4\" style=\"stroke:{}\"/>",
+                    n(x),
+                    n(y),
+                    esc(s.stops[s.stops.len() / 2]),
+                );
             }
         }
     }

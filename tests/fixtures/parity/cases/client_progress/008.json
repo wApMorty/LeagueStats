@@ -1,0 +1,1123 @@
+{
+ "input": {
+  "history": [
+   {
+    "game_id": 1000,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 61.295,
+    "z_norm": 1.549,
+    "z_objective": 0.259
+   },
+   {
+    "game_id": 1000,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 253.956,
+    "z_norm": 0.726,
+    "z_objective": null
+   },
+   {
+    "game_id": 1000,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 3.0,
+    "z_norm": -1.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 1000,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 1000,
+    "metric": "damage_per_min",
+    "norm_mean": 600.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 640,
+    "z_norm": 0.4,
+    "z_objective": null
+   },
+   {
+    "game_id": 999,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 62.685,
+    "z_norm": 1.781,
+    "z_objective": 0.537
+   },
+   {
+    "game_id": 999,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 353.491,
+    "z_norm": 1.01,
+    "z_objective": null
+   },
+   {
+    "game_id": 999,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 3.0,
+    "z_norm": -1.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 999,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 999,
+    "metric": "damage_per_min",
+    "norm_mean": 600.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 650,
+    "z_norm": 0.4,
+    "z_objective": null
+   },
+   {
+    "game_id": 998,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 60.263,
+    "z_norm": 1.377,
+    "z_objective": 0.053
+   },
+   {
+    "game_id": 998,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 333.575,
+    "z_norm": 0.953,
+    "z_objective": null
+   },
+   {
+    "game_id": 998,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 3.0,
+    "z_norm": -1.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 998,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 998,
+    "metric": "damage_per_min",
+    "norm_mean": 600.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 660,
+    "z_norm": 0.4,
+    "z_objective": null
+   },
+   {
+    "game_id": 997,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 58.544,
+    "z_norm": 1.091,
+    "z_objective": -0.291
+   },
+   {
+    "game_id": 997,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 127.244,
+    "z_norm": 0.364,
+    "z_objective": null
+   },
+   {
+    "game_id": 997,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 3.0,
+    "z_norm": -1.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 997,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": -0.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 996,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 57.879,
+    "z_norm": 0.98,
+    "z_objective": -0.424
+   },
+   {
+    "game_id": 996,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 265.517,
+    "z_norm": 0.759,
+    "z_objective": null
+   },
+   {
+    "game_id": 996,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 3.0,
+    "z_norm": -1.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 996,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 2.0,
+    "z_norm": -1.375,
+    "z_objective": null
+   },
+   {
+    "game_id": 995,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 57.495,
+    "z_norm": 0.916,
+    "z_objective": -0.501
+   },
+   {
+    "game_id": 995,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 170.175,
+    "z_norm": 0.486,
+    "z_objective": null
+   },
+   {
+    "game_id": 995,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 3.0,
+    "z_norm": -1.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 995,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 994,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 58.923,
+    "z_norm": 1.154,
+    "z_objective": -0.215
+   },
+   {
+    "game_id": 994,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": -92.962,
+    "z_norm": -0.266,
+    "z_objective": null
+   },
+   {
+    "game_id": 994,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 3.0,
+    "z_norm": -1.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 994,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 2.0,
+    "z_norm": -1.375,
+    "z_objective": null
+   },
+   {
+    "game_id": 993,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 57.387,
+    "z_norm": 0.898,
+    "z_objective": -0.523
+   },
+   {
+    "game_id": 993,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": -53.41,
+    "z_norm": -0.153,
+    "z_objective": null
+   },
+   {
+    "game_id": 993,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 993,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 992,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 55.386,
+    "z_norm": 0.564,
+    "z_objective": -0.923
+   },
+   {
+    "game_id": 992,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 156.292,
+    "z_norm": 0.447,
+    "z_objective": null
+   },
+   {
+    "game_id": 992,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 992,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 991,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 56.763,
+    "z_norm": 0.794,
+    "z_objective": -0.647
+   },
+   {
+    "game_id": 991,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": -192.67,
+    "z_norm": -0.55,
+    "z_objective": null
+   },
+   {
+    "game_id": 991,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 991,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 2.0,
+    "z_norm": -1.375,
+    "z_objective": null
+   },
+   {
+    "game_id": 990,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 55.234,
+    "z_norm": 0.539,
+    "z_objective": -0.953
+   },
+   {
+    "game_id": 990,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 76.457,
+    "z_norm": 0.218,
+    "z_objective": null
+   },
+   {
+    "game_id": 990,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 990,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 2.0,
+    "z_norm": -1.375,
+    "z_objective": null
+   },
+   {
+    "game_id": 989,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 55.685,
+    "z_norm": 0.614,
+    "z_objective": -0.863
+   },
+   {
+    "game_id": 989,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": -173.306,
+    "z_norm": -0.495,
+    "z_objective": null
+   },
+   {
+    "game_id": 989,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 989,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 988,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 54.29,
+    "z_norm": 0.382,
+    "z_objective": -1.142
+   },
+   {
+    "game_id": 988,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": -103.214,
+    "z_norm": -0.295,
+    "z_objective": null
+   },
+   {
+    "game_id": 988,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 988,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 987,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 54.676,
+    "z_norm": 0.446,
+    "z_objective": -1.065
+   },
+   {
+    "game_id": 987,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": -31.926,
+    "z_norm": -0.091,
+    "z_objective": null
+   },
+   {
+    "game_id": 987,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 987,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": -0.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 986,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 54.322,
+    "z_norm": 0.387,
+    "z_objective": -1.136
+   },
+   {
+    "game_id": 986,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": -234.031,
+    "z_norm": -0.669,
+    "z_objective": null
+   },
+   {
+    "game_id": 986,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 986,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 2.0,
+    "z_norm": -1.375,
+    "z_objective": null
+   },
+   {
+    "game_id": 985,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 30,
+    "objective_value": 60.0,
+    "value": 54.694,
+    "z_norm": 0.449,
+    "z_objective": -1.061
+   },
+   {
+    "game_id": 985,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 114.482,
+    "z_norm": 0.327,
+    "z_objective": null
+   },
+   {
+    "game_id": 985,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 985,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 30,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": -0.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 984,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 9,
+    "objective_value": 60.0,
+    "value": 51.599,
+    "z_norm": -0.067,
+    "z_objective": -1.68
+   },
+   {
+    "game_id": 984,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 127.956,
+    "z_norm": 0.366,
+    "z_objective": null
+   },
+   {
+    "game_id": 984,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 984,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 983,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 9,
+    "objective_value": 60.0,
+    "value": 50.127,
+    "z_norm": -0.312,
+    "z_objective": -1.975
+   },
+   {
+    "game_id": 983,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": -446.923,
+    "z_norm": -1.277,
+    "z_objective": null
+   },
+   {
+    "game_id": 983,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 983,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": -0.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 982,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 9,
+    "objective_value": 60.0,
+    "value": 51.301,
+    "z_norm": -0.117,
+    "z_objective": -1.74
+   },
+   {
+    "game_id": 982,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 343.305,
+    "z_norm": 0.981,
+    "z_objective": null
+   },
+   {
+    "game_id": 982,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 982,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": -0.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 981,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 9,
+    "objective_value": 60.0,
+    "value": 51.036,
+    "z_norm": -0.161,
+    "z_objective": -1.793
+   },
+   {
+    "game_id": 981,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": -342.713,
+    "z_norm": -0.979,
+    "z_objective": null
+   },
+   {
+    "game_id": 981,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 981,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 980,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 9,
+    "objective_value": 60.0,
+    "value": 48.472,
+    "z_norm": -0.588,
+    "z_objective": -2.306
+   },
+   {
+    "game_id": 980,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": -439.397,
+    "z_norm": -1.255,
+    "z_objective": null
+   },
+   {
+    "game_id": 980,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 980,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 0.0,
+    "z_norm": 1.125,
+    "z_objective": null
+   },
+   {
+    "game_id": 979,
+    "metric": "cs_10",
+    "norm_mean": 52.0,
+    "norm_n": 9,
+    "objective_value": 60.0,
+    "value": 51.133,
+    "z_norm": -0.144,
+    "z_objective": -1.773
+   },
+   {
+    "game_id": 979,
+    "metric": "gold_diff_15",
+    "norm_mean": 0.0,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 248.354,
+    "z_norm": 0.71,
+    "z_objective": null
+   },
+   {
+    "game_id": 979,
+    "metric": "deaths_before_14",
+    "norm_mean": 1.5,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": 0.5,
+    "z_objective": null
+   },
+   {
+    "game_id": 979,
+    "metric": "solo_deaths",
+    "norm_mean": 0.9,
+    "norm_n": 9,
+    "objective_value": null,
+    "value": 1.0,
+    "z_norm": -0.125,
+    "z_objective": null
+   }
+  ],
+  "label": "normale_top",
+  "op": "progression",
+  "role": null,
+  "roles": {
+   "jungle": 4,
+   "middle": 1,
+   "top": 22
+  }
+ },
+ "output": {
+  "chips": [
+   {
+    "hue": 55,
+    "key": "top",
+    "label": "Top",
+    "n": 22,
+    "on": true
+   },
+   {
+    "hue": 150,
+    "key": "jungle",
+    "label": "Jungle",
+    "n": 4,
+    "on": false
+   },
+   {
+    "hue": 290,
+    "key": "middle",
+    "label": "Mid",
+    "n": 1,
+    "on": false
+   },
+   {
+    "hue": 85,
+    "key": "bottom",
+    "label": "Bot",
+    "n": 0,
+    "on": false
+   },
+   {
+    "hue": 230,
+    "key": "support",
+    "label": "Support",
+    "n": 0,
+    "on": false
+   }
+  ],
+  "empty": false,
+  "games": 22,
+  "patterns": [
+   {
+    "text": "Faiblesse : Morts avant 14 min, sous la norme dans 7 parties sur 10.",
+    "tone": "bad"
+   },
+   {
+    "text": "Force : Morts en solo, au-dessus de la norme dans 6 parties sur 10.",
+    "tone": "good"
+   },
+   {
+    "text": "Force : CS @10, au-dessus de la norme dans 5 parties sur 10.",
+    "tone": "good"
+   }
+  ],
+  "role": "top",
+  "role_label": "Top",
+  "rows": [
+   {
+    "color": "oklch(0.8 0.15 165)",
+    "delay": 120,
+    "label": "CS @10",
+    "metric": "cs_10",
+    "norm": "52",
+    "objective": "60",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-cs_10-t prog-cs_10-d\"><title id=\"prog-cs_10-t\">Tendance de CS @10</title><desc id=\"prog-cs_10-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"120\" d=\"M0.0,16.4 L12.7,16.7 L25.3,16.6 L38.0,16.7 L50.7,16.4 L63.3,16.2 L76.0,15.9 L88.7,15.8 L101.3,15.5 L114.0,15.0 L126.7,14.6 L139.3,14.2 L152.0,13.7 L164.7,12.9 L177.3,11.9 L190.0,11.1\" data-pen=\"oklch(0.8 0.15 165)\" style=\"stroke:oklch(0.8 0.15 165);stroke-width:2\"/><path class=\"spark-line\" data-fade=\"1\" data-delay=\"720\" d=\"M0.0,34.1 L12.7,33.5 L25.3,32.9 L38.0,32.5 L50.7,31.8 L63.3,30.7 L76.0,29.8 L88.7,29.2 L101.3,28.0 L114.0,26.8 L126.7,26.4 L139.3,25.8 L152.0,25.2 L164.7,24.2 L177.3,23.1 L190.0,22.1\" style=\"stroke:var(--copper);stroke-width:2;stroke-dasharray:4 4\"/></svg>",
+    "verdict": {
+     "kind": "up",
+     "text": "en progrès"
+    },
+    "weight": "●",
+    "you": "59"
+   },
+   {
+    "color": "oklch(0.8 0.15 230)",
+    "delay": 175,
+    "label": "Écart d'or @15",
+    "metric": "gold_diff_15",
+    "norm": "0",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-gold_diff_15-t prog-gold_diff_15-d\"><title id=\"prog-gold_diff_15-t\">Tendance de Écart d&#x27;or @15</title><desc id=\"prog-gold_diff_15-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"175\" d=\"M0.0,17.4 L12.7,21.4 L25.3,21.2 L38.0,21.5 L50.7,22.0 L63.3,21.3 L76.0,21.8 L88.7,21.1 L101.3,21.1 L114.0,21.2 L126.7,21.1 L139.3,20.0 L152.0,19.6 L164.7,18.6 L177.3,17.4 L190.0,17.0\" data-pen=\"oklch(0.8 0.15 230)\" style=\"stroke:oklch(0.8 0.15 230);stroke-width:2\"/></svg>",
+    "verdict": {
+     "kind": "up",
+     "text": "en progrès"
+    },
+    "weight": "●●",
+    "you": "+132"
+   },
+   {
+    "color": "oklch(0.8 0.15 290)",
+    "delay": 230,
+    "label": "Écart d'XP @15",
+    "metric": "xp_diff_15",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-xp_diff_15-t prog-xp_diff_15-d\"><title id=\"prog-xp_diff_15-t\">Tendance de Écart d&#x27;XP @15</title><desc id=\"prog-xp_diff_15-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 345)",
+    "delay": 285,
+    "label": "Morts avant 14 min",
+    "metric": "deaths_before_14",
+    "norm": "2",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-deaths_before_14-t prog-deaths_before_14-d\"><title id=\"prog-deaths_before_14-t\">Tendance de Morts avant 14 min</title><desc id=\"prog-deaths_before_14-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"285\" d=\"M0.0,16.0 L12.7,16.0 L25.3,16.0 L38.0,16.0 L50.7,16.0 L63.3,16.0 L76.0,16.0 L88.7,16.0 L101.3,16.0 L114.0,17.6 L126.7,19.2 L139.3,20.8 L152.0,22.4 L164.7,24.0 L177.3,25.6 L190.0,27.2\" data-pen=\"oklch(0.8 0.15 345)\" style=\"stroke:oklch(0.8 0.15 345);stroke-width:2\"/></svg>",
+    "verdict": {
+     "kind": "down",
+     "text": "en recul"
+    },
+    "weight": "●●",
+    "you": "2"
+   },
+   {
+    "color": "oklch(0.8 0.15 55)",
+    "delay": 340,
+    "label": "Morts en solo",
+    "metric": "solo_deaths",
+    "norm": "1",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-solo_deaths-t prog-solo_deaths-d\"><title id=\"prog-solo_deaths-t\">Tendance de Morts en solo</title><desc id=\"prog-solo_deaths-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"340\" d=\"M0.0,21.0 L12.7,26.0 L25.3,24.3 L38.0,21.0 L50.7,19.0 L63.3,21.0 L76.0,22.4 L88.7,21.0 L101.3,19.9 L114.0,21.0 L126.7,20.0 L139.3,20.0 L152.0,20.0 L164.7,20.0 L177.3,20.0 L190.0,18.0\" data-pen=\"oklch(0.8 0.15 55)\" style=\"stroke:oklch(0.8 0.15 55);stroke-width:2\"/></svg>",
+    "verdict": {
+     "kind": "flat",
+     "text": "stable"
+    },
+    "weight": "●●",
+    "you": "1"
+   },
+   {
+    "color": "oklch(0.8 0.15 85)",
+    "delay": 395,
+    "label": "Morts / 10 min",
+    "metric": "deaths_per_10",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-deaths_per_10-t prog-deaths_per_10-d\"><title id=\"prog-deaths_per_10-t\">Tendance de Morts / 10 min</title><desc id=\"prog-deaths_per_10-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 200)",
+    "delay": 450,
+    "label": "Morts sans contrepartie avant 14 min",
+    "metric": "untraded_deaths_14",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-untraded_deaths_14-t prog-untraded_deaths_14-d\"><title id=\"prog-untraded_deaths_14-t\">Tendance de Morts sans contrepartie avant 14 min</title><desc id=\"prog-untraded_deaths_14-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●●",
+    "you": "—"
+   },
+   {
+    "color": "oklch(0.8 0.15 120)",
+    "delay": 505,
+    "label": "Dégâts / min",
+    "metric": "damage_per_min",
+    "norm": "600",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-damage_per_min-t prog-damage_per_min-d\"><title id=\"prog-damage_per_min-t\">Tendance de Dégâts / min</title><desc id=\"prog-damage_per_min-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/><path class=\"spark-line\" data-trace=\"1200\" data-delay=\"505\" d=\"M0.0,16.8 L95.0,16.8 L190.0,16.8\" data-pen=\"oklch(0.8 0.15 120)\" style=\"stroke:oklch(0.8 0.15 120);stroke-width:2\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "3/5 parties, pas de verdict"
+    },
+    "weight": "●",
+    "you": "650"
+   },
+   {
+    "color": "oklch(0.8 0.15 260)",
+    "delay": 560,
+    "label": "Dégâts aux structures / min",
+    "metric": "structure_damage_per_min",
+    "norm": "—",
+    "objective": "—",
+    "spark": "<svg class=\"spark\" viewBox=\"0 0 190 40\" role=\"img\" aria-labelledby=\"prog-structure_damage_per_min-t prog-structure_damage_per_min-d\"><title id=\"prog-structure_damage_per_min-t\">Tendance de Dégâts aux structures / min</title><desc id=\"prog-structure_damage_per_min-d\">Moyenne glissante de l&#x27;écart à la norme (trait plein) et à l&#x27;objectif (pointillé)</desc><line class=\"spark-base\" x1=\"0\" x2=\"190\" y1=\"20.0\" y2=\"20.0\"/></svg>",
+    "verdict": {
+     "kind": "none",
+     "text": "0/5 parties, pas de verdict"
+    },
+    "weight": "●●",
+    "you": "—"
+   }
+  ],
+  "sample_note": "Tendance sur une moyenne glissante de 10 parties ; verdict à partir de 10 parties."
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

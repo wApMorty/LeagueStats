@@ -13,6 +13,7 @@ mod meta;
 mod plan;
 mod plans;
 mod pool;
+mod progress;
 mod queue;
 mod status;
 mod strategies;
@@ -49,6 +50,10 @@ pub use plans::{PlanAddable, PlanCard, PlanChampion, PlanLane, PlanSheet, PlansV
 pub use pool::{
     PoolChampion, PoolDetail, PoolItem, PoolRole, PoolTreeView, PoolView, Portrait, TreeBlind,
     TreePayload, TreeRow,
+};
+pub use progress::{
+    CalibrationRow, CalibrationSuggested, CalibrationView, PatternLine, ProgressRow,
+    ProgressionView, QueueCard, RankBars, RankView, RoleChip, RowVerdict, VersionChip,
 };
 pub use queue::{FoundState, QueueState, ReadyCheck};
 pub use status::{ClientStatus, Refusal};

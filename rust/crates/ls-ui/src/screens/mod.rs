@@ -1,6 +1,7 @@
 //! Les écrans, par route, et les éléments de la coque qui vivent hors du routeur (file, partie trouvée).
 //! Ceux de la phase 6b n'ont pas tous leur route : leur entrée de navigation est alors grisée.
 
+mod calibration;
 mod data;
 mod draft;
 mod error;
@@ -12,7 +13,9 @@ mod meta;
 mod overlay;
 mod plans;
 mod pool;
+mod progression;
 mod queue;
+mod rank;
 mod status;
 mod strategies;
 
@@ -33,6 +36,7 @@ pub(crate) use overlay::Overlay;
 pub(crate) use queue::QueueChips;
 pub(crate) use status::{ClientChip, PhasePill, closed};
 
+use calibration::Calibration;
 use data::Data;
 use draft::Draft;
 use error::ErrorPage;
@@ -42,6 +46,8 @@ use ingame::InGame;
 use meta::{Meta, MetaRedirect};
 use plans::Plans;
 use pool::Pool;
+use progression::Progression;
+use rank::Rank;
 use strategies::Strategies;
 
 use crate::{coaching_motion, motion};
@@ -82,6 +88,9 @@ pub(crate) fn Screens() -> impl IntoView {
             }
         }>
             <Route path=path!("/") view=Home />
+            <Route path=path!("/rang") view=Rank />
+            <Route path=path!("/progression") view=Progression />
+            <Route path=path!("/calibration") view=Calibration />
             <Route path=path!("/draft") view=Draft />
             <Route path=path!("/donnees") view=Data />
             <Route path=path!("/pool") view=Pool />

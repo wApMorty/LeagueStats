@@ -1,0 +1,96 @@
+{
+ "input": {
+  "label": "meme_instant",
+  "op": "rank",
+  "photos": [
+   {
+    "captured": "2026-12-05 10:00:00",
+    "division": "II",
+    "game_id": 1,
+    "losses": 1,
+    "lp": 40,
+    "lp_delta": 10,
+    "queue": "RANKED_SOLO_5x5",
+    "tier": "EMERALD",
+    "wins": 3
+   },
+   {
+    "captured": "2026-12-05 10:00:00",
+    "division": "II",
+    "game_id": 2,
+    "losses": 1,
+    "lp": 40,
+    "lp_delta": 10,
+    "queue": "RANKED_SOLO_5x5",
+    "tier": "EMERALD",
+    "wins": 3
+   }
+  ]
+ },
+ "output": {
+  "bars": {
+   "mean": "Moyenne +10,0 LP",
+   "svg": "<svg class=\"chart\" viewBox=\"0 0 1076 120\" role=\"img\" aria-labelledby=\"rang-lp-t rang-lp-d\"><title id=\"rang-lp-t\">LP par partie</title><desc id=\"rang-lp-d\">Variation de LP de chaque partie classée solo/duo, de la plus ancienne à la plus récente</desc><line class=\"ch-axis\" x1=\"0\" x2=\"1076\" y1=\"60.0\" y2=\"60.0\"/><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"700\" x=\"0.0\" y=\"2.0\" width=\"533.0\" height=\"58.0\" rx=\"3\"><title>+10 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"740\" x=\"543.0\" y=\"2.0\" width=\"533.0\" height=\"58.0\" rx=\"3\"><title>+10 LP</title></rect></svg>",
+   "title": "LP par partie · 2 dernières en solo/duo"
+  },
+  "cards": [
+   {
+    "color": "var(--mint)",
+    "curve": true,
+    "empty": false,
+    "hue": 160,
+    "key": "RANKED_SOLO_5x5",
+    "lp": 40,
+    "name": "Classée solo/duo",
+    "note": "+0 LP depuis le 5 déc. · 2 photos",
+    "photos": 2,
+    "spin": 120,
+    "stats": [
+     [
+      "3 V",
+      "victoires"
+     ],
+     [
+      "1 D",
+      "défaites"
+     ],
+     [
+      "75 %",
+      "taux de victoire"
+     ]
+    ],
+    "stops": [
+     "var(--blue)",
+     "var(--mint)",
+     "oklch(0.88 0.16 130)"
+    ],
+    "tier": "Émeraude II"
+   },
+   {
+    "color": "var(--violet)",
+    "curve": false,
+    "empty": true,
+    "hue": 290,
+    "key": "RANKED_FLEX_SR",
+    "lp": null,
+    "name": "Classée flexible",
+    "note": null,
+    "photos": 0,
+    "spin": -120,
+    "stats": null,
+    "stops": [
+     "var(--violet)",
+     "var(--magenta)"
+    ],
+    "tier": null
+   }
+  ],
+  "chart": "<svg class=\"chart\" viewBox=\"0 0 1124 560\" role=\"img\" aria-labelledby=\"rang-t rang-d\"><title id=\"rang-t\">Courbe de classement</title><desc id=\"rang-d\">Rang sur une échelle continue, 100 LP par division, Classée solo/duo : 2 photos</desc><defs><linearGradient id=\"rang-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"90.0\" x2=\"1080.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"0.5\" style=\"stop-color:var(--mint)\"/><stop offset=\"1\" style=\"stop-color:oklch(0.88 0.16 130)\"/></linearGradient><linearGradient id=\"rang-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"40.0\" y2=\"500.0\"><stop offset=\"0\" style=\"stop-color:var(--mint);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--blue);stop-opacity:0\"/></linearGradient></defs><rect x=\"90\" y=\"40.0\" width=\"990\" height=\"460.0\" style=\"fill:oklch(0.76 0.13 155 / 0.07)\"/><line x1=\"90\" x2=\"1080\" y1=\"500.0\" y2=\"500.0\" style=\"stroke:oklch(0.78 0.12 155 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"504.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 155)\">Émeraude III</text><line x1=\"90\" x2=\"1080\" y1=\"346.7\" y2=\"346.7\" style=\"stroke:oklch(0.78 0.12 155 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"350.7\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 155)\">Émeraude II</text><line x1=\"90\" x2=\"1080\" y1=\"193.3\" y2=\"193.3\" style=\"stroke:oklch(0.78 0.12 155 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"197.3\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 155)\">Émeraude I</text><line x1=\"90\" x2=\"1080\" y1=\"40.0\" y2=\"40.0\" style=\"stroke:oklch(0.86 0.13 85 / 0.6)\"/><text class=\"ch-tick\" x=\"78\" y=\"44.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 250)\">Diamant IV</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 déc.</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 déc.</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 déc.</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 déc.</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 déc.</text><path data-fade=\"1\" data-delay=\"2200\" d=\"M90.0,285.3 L90.0,285.3 L90.0,500.0 L90.0,500.0 Z\" style=\"fill:url(#rang-a0)\"/><path class=\"ch-line\" data-trace=\"2400\" data-delay=\"300\" d=\"M90.0,285.3 L90.0,285.3\" style=\"stroke:url(#rang-g0);stroke-width:2.8\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"300\" cx=\"90.0\" cy=\"285.3\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-end\" data-pop=\"1\" data-delay=\"300\" cx=\"90.0\" cy=\"285.3\" r=\"9\"/><g data-fade=\"1\" data-delay=\"400\"><rect class=\"ch-label-box\" x=\"4.0\" y=\"235.3\" width=\"170.4\" height=\"30\" rx=\"4\"/><text class=\"ch-label\" x=\"17.0\" y=\"255.3\">Émeraude II · 40 LP</text></g></svg>",
+  "empty": false,
+  "kicker": "2 photos de rang"
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

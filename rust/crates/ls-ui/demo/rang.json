@@ -1,0 +1,98 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "minimize": null,
+    "rank_view": {
+      "bars": {
+        "mean": "Moyenne +3,8 LP",
+        "svg": "<svg class=\"chart\" viewBox=\"0 0 1076 120\" role=\"img\" aria-labelledby=\"rang-lp-t rang-lp-d\"><title id=\"rang-lp-t\">LP par partie</title><desc id=\"rang-lp-d\">Variation de LP de chaque partie classée solo/duo, de la plus ancienne à la plus récente</desc><line class=\"ch-axis\" x1=\"0\" x2=\"1076\" y1=\"60.0\" y2=\"60.0\"/><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"700\" x=\"0.0\" y=\"2.0\" width=\"50.3\" height=\"58.0\" rx=\"3\"><title>+21 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"740\" x=\"60.3\" y=\"10.3\" width=\"50.3\" height=\"49.7\" rx=\"3\"><title>+18 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"780\" x=\"120.7\" y=\"13.0\" width=\"50.3\" height=\"47.0\" rx=\"3\"><title>+17 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"820\" x=\"181.0\" y=\"60.0\" width=\"50.3\" height=\"41.4\" rx=\"3\"><title>−15 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"860\" x=\"241.3\" y=\"60.0\" width=\"50.3\" height=\"44.2\" rx=\"3\"><title>−16 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"900\" x=\"301.7\" y=\"4.8\" width=\"50.3\" height=\"55.2\" rx=\"3\"><title>+20 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"940\" x=\"362.0\" y=\"15.8\" width=\"50.3\" height=\"44.2\" rx=\"3\"><title>+16 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"980\" x=\"422.3\" y=\"4.8\" width=\"50.3\" height=\"55.2\" rx=\"3\"><title>+20 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"1020\" x=\"482.7\" y=\"13.0\" width=\"50.3\" height=\"47.0\" rx=\"3\"><title>+17 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"1060\" x=\"543.0\" y=\"60.0\" width=\"50.3\" height=\"35.9\" rx=\"3\"><title>−13 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"1100\" x=\"603.3\" y=\"60.0\" width=\"50.3\" height=\"47.0\" rx=\"3\"><title>−17 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"1140\" x=\"663.7\" y=\"2.0\" width=\"50.3\" height=\"58.0\" rx=\"3\"><title>+21 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"1180\" x=\"724.0\" y=\"60.0\" width=\"50.3\" height=\"41.4\" rx=\"3\"><title>−15 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"1220\" x=\"784.3\" y=\"60.0\" width=\"50.3\" height=\"33.1\" rx=\"3\"><title>−12 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"1260\" x=\"844.7\" y=\"60.0\" width=\"50.3\" height=\"44.2\" rx=\"3\"><title>−16 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"1300\" x=\"905.0\" y=\"15.8\" width=\"50.3\" height=\"44.2\" rx=\"3\"><title>+16 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"1340\" x=\"965.3\" y=\"60.0\" width=\"50.3\" height=\"38.7\" rx=\"3\"><title>−14 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"1380\" x=\"1025.7\" y=\"2.0\" width=\"50.3\" height=\"58.0\" rx=\"3\"><title>+21 LP</title></rect></svg>",
+        "title": "LP par partie · 18 dernières en solo/duo"
+      },
+      "cards": [
+        {
+          "color": "var(--mint)",
+          "curve": true,
+          "empty": false,
+          "hue": 160,
+          "key": "RANKED_SOLO_5x5",
+          "lp": 70,
+          "name": "Classée solo/duo",
+          "note": "+25 LP depuis le 8 nov. · 22 photos",
+          "photos": 22,
+          "spin": 120,
+          "stats": [
+            [
+              "50 V",
+              "victoires"
+            ],
+            [
+              "41 D",
+              "défaites"
+            ],
+            [
+              "55 %",
+              "taux de victoire"
+            ]
+          ],
+          "stops": [
+            "var(--blue)",
+            "var(--mint)",
+            "oklch(0.88 0.16 130)"
+          ],
+          "tier": "Émeraude II"
+        },
+        {
+          "color": "var(--violet)",
+          "curve": true,
+          "empty": false,
+          "hue": 290,
+          "key": "RANKED_FLEX_SR",
+          "lp": 22,
+          "name": "Classée flexible",
+          "note": "+10 LP depuis le 9 nov. · 3 photos",
+          "photos": 3,
+          "spin": -120,
+          "stats": [
+            [
+              "8 V",
+              "victoires"
+            ],
+            [
+              "6 D",
+              "défaites"
+            ],
+            [
+              "57 %",
+              "taux de victoire"
+            ]
+          ],
+          "stops": [
+            "var(--violet)",
+            "var(--magenta)"
+          ],
+          "tier": "Diamant IV"
+        }
+      ],
+      "chart": "<svg class=\"chart\" viewBox=\"0 0 1124 560\" role=\"img\" aria-labelledby=\"rang-t rang-d\"><title id=\"rang-t\">Courbe de classement</title><desc id=\"rang-d\">Rang sur une échelle continue, 100 LP par division, Classée solo/duo : 22 photos, Classée flexible : 3 photos</desc><defs><linearGradient id=\"rang-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"90.0\" x2=\"1080.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"0.5\" style=\"stop-color:var(--mint)\"/><stop offset=\"1\" style=\"stop-color:oklch(0.88 0.16 130)\"/></linearGradient><linearGradient id=\"rang-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"40.0\" y2=\"500.0\"><stop offset=\"0\" style=\"stop-color:var(--mint);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--blue);stop-opacity:0\"/></linearGradient><linearGradient id=\"rang-g1\" gradientUnits=\"userSpaceOnUse\" x1=\"90.0\" x2=\"1080.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--violet)\"/><stop offset=\"1\" style=\"stop-color:var(--magenta)\"/></linearGradient></defs><rect x=\"90\" y=\"224.0\" width=\"990\" height=\"276.0\" style=\"fill:oklch(0.76 0.13 155 / 0.07)\"/><rect x=\"90\" y=\"40.0\" width=\"990\" height=\"184.0\" style=\"fill:oklch(0.76 0.13 250 / 0.07)\"/><line x1=\"90\" x2=\"1080\" y1=\"500.0\" y2=\"500.0\" style=\"stroke:oklch(0.78 0.12 155 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"504.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 155)\">Émeraude III</text><line x1=\"90\" x2=\"1080\" y1=\"408.0\" y2=\"408.0\" style=\"stroke:oklch(0.78 0.12 155 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"412.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 155)\">Émeraude II</text><line x1=\"90\" x2=\"1080\" y1=\"316.0\" y2=\"316.0\" style=\"stroke:oklch(0.78 0.12 155 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"320.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 155)\">Émeraude I</text><line x1=\"90\" x2=\"1080\" y1=\"224.0\" y2=\"224.0\" style=\"stroke:oklch(0.86 0.13 85 / 0.6)\"/><text class=\"ch-tick\" x=\"78\" y=\"228.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 250)\">Diamant IV</text><line x1=\"90\" x2=\"1080\" y1=\"132.0\" y2=\"132.0\" style=\"stroke:oklch(0.78 0.12 250 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"136.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 250)\">Diamant III</text><line x1=\"90\" x2=\"1080\" y1=\"40.0\" y2=\"40.0\" style=\"stroke:oklch(0.78 0.12 250 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"44.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 250)\">Diamant II</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">8 nov.</text><text class=\"ch-tick\" x=\"337.5\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">15 nov.</text><text class=\"ch-tick\" x=\"585.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">22 nov.</text><text class=\"ch-tick\" x=\"832.5\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">28 nov.</text><text class=\"ch-tick\" x=\"1080.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">5 déc.</text><path data-fade=\"1\" data-delay=\"2200\" d=\"M90.0,366.6 L148.2,350.0 L206.5,334.4 L206.5,334.4 L264.7,348.2 L322.9,362.9 L381.2,344.5 L439.4,329.8 L497.6,316.9 L555.9,316.9 L614.1,328.9 L672.4,344.5 L730.6,325.2 L788.8,339.0 L788.8,339.0 L847.1,350.0 L905.3,364.8 L963.5,350.0 L1021.8,362.9 L1080.0,343.6 L1080.0,343.6 L1080.0,500.0 L90.0,500.0 Z\" style=\"fill:url(#rang-a0)\"/><path class=\"ch-line\" data-trace=\"2400\" data-delay=\"300\" d=\"M90.0,366.6 L148.2,350.0 L206.5,334.4 L206.5,334.4 L264.7,348.2 L322.9,362.9 L381.2,344.5 L439.4,329.8 L497.6,316.9 L555.9,316.9 L614.1,328.9 L672.4,344.5 L730.6,325.2 L788.8,339.0 L788.8,339.0 L847.1,350.0 L905.3,364.8 L963.5,350.0 L1021.8,362.9 L1080.0,343.6 L1080.0,343.6\" style=\"stroke:url(#rang-g0);stroke-width:2.8\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"300\" cx=\"90.0\" cy=\"366.6\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"441\" cx=\"148.2\" cy=\"350.0\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"582\" cx=\"206.5\" cy=\"334.4\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"582\" cx=\"206.5\" cy=\"334.4\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"723\" cx=\"264.7\" cy=\"348.2\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"864\" cx=\"322.9\" cy=\"362.9\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1005\" cx=\"381.2\" cy=\"344.5\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1147\" cx=\"439.4\" cy=\"329.8\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1288\" cx=\"497.6\" cy=\"316.9\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1429\" cx=\"555.9\" cy=\"316.9\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1570\" cx=\"614.1\" cy=\"328.9\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1711\" cx=\"672.4\" cy=\"344.5\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1852\" cx=\"730.6\" cy=\"325.2\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1994\" cx=\"788.8\" cy=\"339.0\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1994\" cx=\"788.8\" cy=\"339.0\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"2135\" cx=\"847.1\" cy=\"350.0\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"2276\" cx=\"905.3\" cy=\"364.8\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"2417\" cx=\"963.5\" cy=\"350.0\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"2558\" cx=\"1021.8\" cy=\"362.9\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"2700\" cx=\"1080.0\" cy=\"343.6\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-end\" data-pop=\"1\" data-delay=\"2700\" cx=\"1080.0\" cy=\"343.6\" r=\"9\"/><g data-fade=\"1\" data-delay=\"2800\"><rect class=\"ch-label-box\" x=\"929.6\" y=\"293.6\" width=\"170.4\" height=\"30\" rx=\"4\"/><text class=\"ch-label\" x=\"942.6\" y=\"313.6\">Émeraude II · 70 LP</text></g><path class=\"ch-line\" data-trace=\"2600\" data-delay=\"500\" d=\"M126.4,213.0 L454.0,195.5 L781.5,203.8\" style=\"stroke:url(#rang-g1);stroke-width:2.2\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"500\" cx=\"126.4\" cy=\"213.0\" r=\"4\" style=\"stroke:var(--magenta)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1800\" cx=\"454.0\" cy=\"195.5\" r=\"4\" style=\"stroke:var(--magenta)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"3100\" cx=\"781.5\" cy=\"203.8\" r=\"4\" style=\"stroke:var(--magenta)\"/></svg>",
+      "empty": false,
+      "kicker": "25 photos de rang"
+    },
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

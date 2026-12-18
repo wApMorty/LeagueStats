@@ -400,6 +400,7 @@ fn curve_view(game: &InGame) -> CurveView {
             stops: &GAME_CURVE_STOPS,
             width: 3.0,
             area: true,
+            dots: false,
             trace_ms: 1200,
             delay_ms: 200,
             end_label: format!("{:.0} %", last.1),

@@ -1,0 +1,56 @@
+{
+ "input": {
+  "label": "vide",
+  "op": "rank",
+  "photos": []
+ },
+ "output": {
+  "bars": null,
+  "cards": [
+   {
+    "color": "var(--mint)",
+    "curve": false,
+    "empty": true,
+    "hue": 160,
+    "key": "RANKED_SOLO_5x5",
+    "lp": null,
+    "name": "Classée solo/duo",
+    "note": null,
+    "photos": 0,
+    "spin": 120,
+    "stats": null,
+    "stops": [
+     "var(--blue)",
+     "var(--mint)",
+     "oklch(0.88 0.16 130)"
+    ],
+    "tier": null
+   },
+   {
+    "color": "var(--violet)",
+    "curve": false,
+    "empty": true,
+    "hue": 290,
+    "key": "RANKED_FLEX_SR",
+    "lp": null,
+    "name": "Classée flexible",
+    "note": null,
+    "photos": 0,
+    "spin": -120,
+    "stats": null,
+    "stops": [
+     "var(--violet)",
+     "var(--magenta)"
+    ],
+    "tier": null
+   }
+  ],
+  "chart": null,
+  "empty": true,
+  "kicker": "0 photo de rang"
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "input": {
+  "label": "maitre_et_au_dela",
+  "op": "rank",
+  "photos": [
+   {
+    "captured": "2026-12-01 10:00:00",
+    "division": null,
+    "game_id": 1,
+    "losses": 50,
+    "lp": 20,
+    "lp_delta": 14,
+    "queue": "RANKED_SOLO_5x5",
+    "tier": "MASTER",
+    "wins": 60
+   },
+   {
+    "captured": "2026-12-04 10:00:00",
+    "division": null,
+    "game_id": 2,
+    "losses": 50,
+    "lp": 120,
+    "lp_delta": 22,
+    "queue": "RANKED_SOLO_5x5",
+    "tier": "MASTER",
+    "wins": 64
+   },
+   {
+    "captured": "2026-12-08 10:00:00",
+    "division": null,
+    "game_id": 3,
+    "losses": 0,
+    "lp": 20,
+    "lp_delta": -9,
+    "queue": "RANKED_SOLO_5x5",
+    "tier": "GRANDMASTER",
+    "wins": 0
+   }
+  ]
+ },
+ "output": {
+  "bars": {
+   "mean": "Moyenne +9,0 LP",
+   "svg": "<svg class=\"chart\" viewBox=\"0 0 1076 120\" role=\"img\" aria-labelledby=\"rang-lp-t rang-lp-d\"><title id=\"rang-lp-t\">LP par partie</title><desc id=\"rang-lp-d\">Variation de LP de chaque partie classée solo/duo, de la plus ancienne à la plus récente</desc><line class=\"ch-axis\" x1=\"0\" x2=\"1076\" y1=\"60.0\" y2=\"60.0\"/><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"700\" x=\"0.0\" y=\"23.1\" width=\"352.0\" height=\"36.9\" rx=\"3\"><title>+14 LP</title></rect><rect class=\"ch-bar ch-pos\" data-bar=\"y\" data-delay=\"740\" x=\"362.0\" y=\"2.0\" width=\"352.0\" height=\"58.0\" rx=\"3\"><title>+22 LP</title></rect><rect class=\"ch-bar ch-neg\" data-bar=\"y\" data-delay=\"780\" x=\"724.0\" y=\"60.0\" width=\"352.0\" height=\"23.7\" rx=\"3\"><title>−9 LP</title></rect></svg>",
+   "title": "LP par partie · 3 dernières en solo/duo"
+  },
+  "cards": [
+   {
+    "color": "var(--mint)",
+    "curve": true,
+    "empty": false,
+    "hue": 160,
+    "key": "RANKED_SOLO_5x5",
+    "lp": 20,
+    "name": "Classée solo/duo",
+    "note": "+400 LP depuis le 1 déc. · 3 photos",
+    "photos": 3,
+    "spin": 120,
+    "stats": [
+     [
+      "0 V",
+      "victoires"
+     ],
+     [
+      "0 D",
+      "défaites"
+     ],
+     [
+      "—",
+      "taux de victoire"
+     ]
+    ],
+    "stops": [
+     "var(--blue)",
+     "var(--mint)",
+     "oklch(0.88 0.16 130)"
+    ],
+    "tier": "Grand Maître"
+   },
+   {
+    "color": "var(--violet)",
+    "curve": false,
+    "empty": true,
+    "hue": 290,
+    "key": "RANKED_FLEX_SR",
+    "lp": null,
+    "name": "Classée flexible",
+    "note": null,
+    "photos": 0,
+    "spin": -120,
+    "stats": null,
+    "stops": [
+     "var(--violet)",
+     "var(--magenta)"
+    ],
+    "tier": null
+   }
+  ],
+  "chart": "<svg class=\"chart\" viewBox=\"0 0 1124 560\" role=\"img\" aria-labelledby=\"rang-t rang-d\"><title id=\"rang-t\">Courbe de classement</title><desc id=\"rang-d\">Rang sur une échelle continue, 100 LP par division, Classée solo/duo : 3 photos</desc><defs><linearGradient id=\"rang-g0\" gradientUnits=\"userSpaceOnUse\" x1=\"90.0\" x2=\"1080.0\" y1=\"0\" y2=\"0\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"0.5\" style=\"stop-color:var(--mint)\"/><stop offset=\"1\" style=\"stop-color:oklch(0.88 0.16 130)\"/></linearGradient><linearGradient id=\"rang-a0\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"0\" y1=\"40.0\" y2=\"500.0\"><stop offset=\"0\" style=\"stop-color:var(--mint);stop-opacity:.28\"/><stop offset=\"1\" style=\"stop-color:var(--blue);stop-opacity:0\"/></linearGradient></defs><rect x=\"90\" y=\"434.3\" width=\"990\" height=\"65.7\" style=\"fill:oklch(0.76 0.13 250 / 0.07)\"/><rect x=\"90\" y=\"171.4\" width=\"990\" height=\"262.9\" style=\"fill:oklch(0.76 0.13 310 / 0.07)\"/><rect x=\"90\" y=\"40.0\" width=\"990\" height=\"131.4\" style=\"fill:oklch(0.76 0.13 20 / 0.07)\"/><line x1=\"90\" x2=\"1080\" y1=\"500.0\" y2=\"500.0\" style=\"stroke:oklch(0.78 0.12 250 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"504.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 250)\">Diamant I</text><line x1=\"90\" x2=\"1080\" y1=\"434.3\" y2=\"434.3\" style=\"stroke:oklch(0.86 0.13 85 / 0.6)\"/><text class=\"ch-tick\" x=\"78\" y=\"438.3\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 310)\">Maître</text><line x1=\"90\" x2=\"1080\" y1=\"368.6\" y2=\"368.6\" style=\"stroke:oklch(0.78 0.12 310 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"372.6\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 310)\">Maître 100 LP</text><line x1=\"90\" x2=\"1080\" y1=\"302.9\" y2=\"302.9\" style=\"stroke:oklch(0.78 0.12 310 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"306.9\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 310)\">Maître 200 LP</text><line x1=\"90\" x2=\"1080\" y1=\"237.1\" y2=\"237.1\" style=\"stroke:oklch(0.78 0.12 310 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"241.1\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 310)\">Maître 300 LP</text><line x1=\"90\" x2=\"1080\" y1=\"171.4\" y2=\"171.4\" style=\"stroke:oklch(0.86 0.13 85 / 0.6)\"/><text class=\"ch-tick\" x=\"78\" y=\"175.4\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 20)\">Grand Maître</text><line x1=\"90\" x2=\"1080\" y1=\"105.7\" y2=\"105.7\" style=\"stroke:oklch(0.78 0.12 20 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"109.7\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 20)\">Grand Maître 100 LP</text><line x1=\"90\" x2=\"1080\" y1=\"40.0\" y2=\"40.0\" style=\"stroke:oklch(0.78 0.12 20 / 0.16)\"/><text class=\"ch-tick\" x=\"78\" y=\"44.0\" text-anchor=\"end\" style=\"fill:oklch(0.8 0.12 20)\">Grand Maître 200 LP</text><text class=\"ch-tick\" x=\"90.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">1 déc.</text><text class=\"ch-tick\" x=\"337.5\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">3 déc.</text><text class=\"ch-tick\" x=\"585.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">4 déc.</text><text class=\"ch-tick\" x=\"832.5\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">6 déc.</text><text class=\"ch-tick\" x=\"1080.0\" y=\"530\" text-anchor=\"middle\" style=\"fill:var(--muted-2)\">8 déc.</text><path data-fade=\"1\" data-delay=\"2200\" d=\"M90.0,421.1 L514.3,355.4 L1080.0,158.3 L1080.0,500.0 L90.0,500.0 Z\" style=\"fill:url(#rang-a0)\"/><path class=\"ch-line\" data-trace=\"2400\" data-delay=\"300\" d=\"M90.0,421.1 L514.3,355.4 L1080.0,158.3\" style=\"stroke:url(#rang-g0);stroke-width:2.8\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"300\" cx=\"90.0\" cy=\"421.1\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-dot\" data-fade=\"1\" data-delay=\"1328\" cx=\"514.3\" cy=\"355.4\" r=\"4\" style=\"stroke:var(--mint)\"/><circle class=\"ch-end\" data-pop=\"1\" data-delay=\"2700\" cx=\"1080.0\" cy=\"158.3\" r=\"9\"/><g data-fade=\"1\" data-delay=\"2800\"><rect class=\"ch-label-box\" x=\"922.0\" y=\"108.3\" width=\"178.0\" height=\"30\" rx=\"4\"/><text class=\"ch-label\" x=\"935.0\" y=\"128.3\">Grand Maître · 20 LP</text></g></svg>",
+  "empty": false,
+  "kicker": "3 photos de rang"
+ },
+ "probe": "client_progress",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

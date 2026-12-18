@@ -341,6 +341,28 @@ pub async fn labelled_rows(
         .collect())
 }
 
+/// Les versions du modèle qui ont des prédictions labellisées, du compte `account_id` (`None` : tous), avec
+/// leur nombre, de la plus fournie à la moins fournie (`CoachingRepository.labelled_versions`).
+///
+/// # Errors
+///
+/// Erreur `sqlx` (connexion, lecture).
+pub async fn labelled_versions(
+    db: &Db,
+    account_id: Option<i64>,
+) -> Result<Vec<(String, i64)>, DbError> {
+    let rows = sqlx::query!(
+        "SELECT model_version, COUNT(*) AS \"n!: i64\" FROM predictions \
+         WHERE outcome IS NOT NULL AND (? IS NULL OR account_id = ?) \
+         GROUP BY model_version ORDER BY COUNT(*) DESC, model_version",
+        account_id,
+        account_id
+    )
+    .fetch_all(db.pool())
+    .await?;
+    Ok(rows.into_iter().map(|r| (r.model_version, r.n)).collect())
+}
+
 /// La prédiction de draft rattachée à la partie : probabilité et version du modèle
 /// (`CoachingRepository.prediction`).
 ///

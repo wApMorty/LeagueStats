@@ -3,8 +3,8 @@
 //! pour que `style.css` et `motion.js` s'appliquent sans retouche.
 //!
 //! La vue se lit une fois à l'ouverture de l'écran (le Python ne la recharge pas non plus) ; fixer ou
-//! clore un axe ne remplace que les places d'axe, comme le fragment du Python. Les liens vers les
-//! écrans de la phase 6b (carte de rang) n'ont pas de `href` jusqu'à eux ; une partie mène à sa page.
+//! clore un axe ne remplace que les places d'axe, comme le fragment du Python. La carte de rang mène à
+//! l'écran Rang, une partie à sa page.
 
 use super::{ErrorPage, replay};
 use crate::{api, transition};
@@ -42,7 +42,7 @@ fn hue(value: u32) -> String {
     format!("--hue: {value}")
 }
 
-/// Carte de rang de la colonne (sans lien jusqu'à l'écran Rang).
+/// Carte de rang de la colonne, avec son lien vers l'écran Rang.
 #[component]
 fn Rank(rank: RankCard) -> impl IntoView {
     let tail = if rank.note.is_empty() {
@@ -51,7 +51,15 @@ fn Rank(rank: RankCard) -> impl IntoView {
         format!(" LP · {}", rank.note)
     };
     view! {
-        <a class="rank-card queue-card" style=hue(rank.hue) data-rise="1" data-tilt="1" data-delay="200">
+        <a
+            class="rank-card queue-card"
+            href="/rang"
+            on:click=transition::on_click("/rang".to_owned())
+            style=hue(rank.hue)
+            data-rise="1"
+            data-tilt="1"
+            data-delay="200"
+        >
             <div class="queue-name">{rank.name}</div>
             <div class="queue-rank">
                 <svg viewBox="-30 -30 60 60" aria-hidden="true">
