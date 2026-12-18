@@ -122,6 +122,12 @@ pour les flottants. Un écart est soit un bug Rust, soit un bug Python document�
   ([shots/index.html](../migration/shots/index.html)). Restent la recette
   ([RECETTE_6A.md](../migration/RECETTE_6A.md)) et 20 drafts réelles.
 
+- Phase 6b, code livré le 2026-12-18 (SPEC-68) : tous les écrans hors partie (Données avec actualisation et
+  arrêt, pool, méta, stratégies, plans, parties, rang, progression, calibration appliquée en base, groupe
+  Client, lobby, banc d'animations) ; les 69 routes du client Python ont leur écran ou leur commande, vues
+  égales au Python sur les sondes, captures de tous les écrans. Restent la recette
+  ([RECETTE_6B.md](../migration/RECETTE_6B.md)), une actualisation et un arrêt réels, une semaine en Rust seul.
+
 - Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
 - Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.
 - Le gain de fluidité est chiffré à chaque phase contre les mesures de la phase 0.

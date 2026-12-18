@@ -227,8 +227,8 @@ struct Options {
     python: bool,
 }
 
-/// Lit `--screens a,b`, `--out dossier` et `--python` ; tous les écrans et `docs/migration/shots`
-/// par défaut.
+/// Lit `--screens a,b`, `--out dossier`, `--python` et `--all` (tous les écrans, les deux clients) ;
+/// tous les écrans et `docs/migration/shots` par défaut.
 fn parse(args: &[String], root: &Path) -> Result<Options> {
     let mut options = Options {
         screens: Vec::new(),
@@ -244,6 +244,10 @@ fn parse(args: &[String], root: &Path) -> Result<Options> {
             }
             "--out" => options.out = it.next().context("--out sans valeur")?.into(),
             "--python" => options.python = true,
+            "--all" => {
+                options.screens.clear();
+                options.python = true;
+            }
             other => bail!("argument inconnu : {other}"),
         }
     }
@@ -642,6 +646,8 @@ mod tests {
         assert!(parse(&args(&["--screens", "inconnu"]), Path::new("/")).is_err());
         assert!(parse(&args(&["--vite"]), Path::new("/")).is_err());
         assert!(parse(&args(&["--out"]), Path::new("/")).is_err());
+        let all = parse(&args(&["--all"]), Path::new("/")).unwrap();
+        assert!(all.python && all.screens.len() == screens().len());
     }
 
     #[test]

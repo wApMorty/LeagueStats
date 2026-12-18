@@ -93,7 +93,7 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟠 implémentée, recette à faire |
 | 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟠 code livré, parties réelles à faire |
 | 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟠 code livré, recette et 20 drafts réelles à faire |
-| 6b | Écrans hors partie | SPEC-68 | 🟡 rédigée |
+| 6b | Écrans hors partie | SPEC-68 | 🟠 code livré, recette et une semaine en Rust seul à faire |
 | 7 | Bascule : import des données, exécutable, suppression du Python | SPEC-69 | 🟡 rédigée |
 
 ### SPEC-61 — Phase 0 : socle, banc de parité, spike scraping, mesures de référence
@@ -225,7 +225,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 371 | Progresser : parties, détail, LP, après-partie, graphiques SVG | 5 | SPEC-67 | ✅ |
 | 372 | Progresser : progression, rang, calibration et son application | 3 | 371 | ✅ |
 | 373 | Client : profil, historique, collection, lobby, social ; banc d'animations | 5 | SPEC-67 | ✅ |
-| 374 | Captures `demo/` et paires de tous les écrans 6b, recette de @pj35, statuts, ADR-005, `TODO.md`, index | 3 | 368 à 373 | ⬜ |
+| 374 | Captures `demo/` et paires de tous les écrans 6b, recette de @pj35, statuts, ADR-005, `TODO.md`, index | 3 | 368 à 373 | 🟠 captures (`cargo xtask shots --all`), grille `RECETTE_6B.md` des 69 routes et écarts assumés, ADR-005 prêts ; restent la recette de @pj35, une actualisation et un arrêt réels, une semaine en Rust seul |
 
 ### SPEC-69 — Phase 7 : bascule, exécutable, suppression du Python
 

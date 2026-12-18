@@ -1,6 +1,6 @@
 # SPEC-68 — Migration Rust, phase 6b : écrans hors partie du Client LeagueStats
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
+**Statut** : 🟠 Code livré le 2026-12-18 (368 à 374) ; restent la recette de @pj35 ([RECETTE_6B.md](../migration/RECETTE_6B.md)), une actualisation et un arrêt réels, une semaine en Rust seul. Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; seconde moitié
 de la phase 6 de l'[ADR-005](../adr/ADR-005-migration-rust.md), après [SPEC-67](SPEC-67-migration-rust-phase-6a.md).
