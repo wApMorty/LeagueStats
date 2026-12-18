@@ -1,10 +1,11 @@
-//! Écrans du groupe Client : Profil, Historique, Collection et Social (`profil.html`, `historique.html`,
-//! `historique_partie.html`, `collection.html`, `social.html`). Ils lisent le client `LoL` : fermé ou muet,
+//! Écrans du groupe Client : Profil, Historique, Collection, Lobby et Social (`profil.html`, `historique.html`,
+//! `historique_partie.html`, `collection.html`, `lobby.html`, `social.html`). Ils lisent le client `LoL` : fermé ou muet,
 //! ils disent pourquoi (`partials/lcu_state.html`) au lieu de leur contenu. Mêmes éléments et mêmes classes
 //! que les gabarits Python.
 
 mod collection;
 mod history;
+mod lobby;
 mod profile;
 mod social;
 
@@ -16,6 +17,7 @@ use ls_domain::view::{LcuState, Refusal, Screen};
 
 pub(super) use collection::Collection;
 pub(super) use history::{History, HistoryGame};
+pub(super) use lobby::Lobby;
 pub(super) use profile::Profile;
 pub(super) use social::Social;
 

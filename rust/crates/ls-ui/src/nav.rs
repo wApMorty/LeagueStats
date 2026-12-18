@@ -76,7 +76,7 @@ pub(crate) const NAV: [NavGroup; 3] = [
             item("profil", "Profil", "ᛒ", 245, Some("/profil")),
             item("historique", "Historique", "ᛁ", 55, Some("/historique")),
             item("collection", "Collection", "ᚲ", 85, Some("/collection")),
-            item("lobby", "Lobby", "ᚹ", 290, None),
+            item("lobby", "Lobby", "ᚹ", 290, Some("/lobby")),
             item("social", "Social", "ᛜ", 165, Some("/social")),
         ],
     },
@@ -216,6 +216,8 @@ mod tests {
             ("/historique", Some("historique")),
             ("/historique/8004684141", Some("historique")),
             ("/collection", Some("collection")),
+            ("/lobby", Some("lobby")),
+            ("/_motion", None),
             ("/social", Some("social")),
             ("/inconnue", None),
             ("", None),
@@ -250,6 +252,7 @@ mod tests {
                 "/profil",
                 "/historique",
                 "/collection",
+                "/lobby",
                 "/social"
             ]
         );

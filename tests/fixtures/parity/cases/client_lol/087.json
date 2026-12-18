@@ -1,0 +1,33 @@
+{
+ "input": {
+  "accepts": true,
+  "label": "files_pas_de_choix",
+  "op": "lobby",
+  "replies": {
+   "/lol-game-queues/v1/queues": [
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 3100,
+     "isCustom": true,
+     "isVisible": true,
+     "name": "Perso",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    }
+   ],
+   "/lol-gameflow/v1/gameflow-phase": "None"
+  }
+ },
+ "output": {
+  "can_create": true,
+  "choices": [],
+  "in_lobby": false,
+  "phase": "None"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

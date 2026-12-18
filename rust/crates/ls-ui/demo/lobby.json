@@ -1,0 +1,122 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "queue",
+      "label": "En file",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "lobby": {
+      "can_create": false,
+      "can_leave": false,
+      "can_start": false,
+      "choices": [
+        {
+          "label": "Joueur contre joueur",
+          "queues": [
+            {
+              "id": 450,
+              "name": "ARAM",
+              "positions": false
+            },
+            {
+              "id": 440,
+              "name": "Classée flexible",
+              "positions": true
+            },
+            {
+              "id": 420,
+              "name": "Classée solo/duo",
+              "positions": true
+            },
+            {
+              "id": 400,
+              "name": "Normale (draft)",
+              "positions": true
+            },
+            {
+              "id": 480,
+              "name": "Partie rapide",
+              "positions": false
+            }
+          ]
+        },
+        {
+          "label": "Contre l'IA",
+          "queues": [
+            {
+              "id": 880,
+              "name": "Beginner",
+              "positions": false
+            }
+          ]
+        }
+      ],
+      "free_slots": 3,
+      "in_lobby": true,
+      "leader": true,
+      "members": [
+        {
+          "bot": false,
+          "first": "Top",
+          "icon": "/assets/profileicon/29.png",
+          "leader": true,
+          "level": 120,
+          "mine": true,
+          "name": "Démo",
+          "ready": true,
+          "second": "Jungle"
+        },
+        {
+          "bot": false,
+          "first": "Support",
+          "icon": "/assets/profileicon/29.png",
+          "leader": false,
+          "level": 120,
+          "mine": false,
+          "name": "Joueur2",
+          "ready": false,
+          "second": "Bot"
+        }
+      ],
+      "phase": "Matchmaking",
+      "positions": {
+        "editable": false,
+        "first": "TOP",
+        "second": "JUNGLE",
+        "shown": true
+      },
+      "queue": "Classée solo/duo",
+      "restrictions": [],
+      "search": {
+        "elapsed_text": "0:47",
+        "errors": [],
+        "estimated_text": "3:10"
+      },
+      "searching": true
+    },
+    "minimize": null,
+    "queue": {
+      "auto_accept": false,
+      "can_start": false,
+      "elapsed": 47.5,
+      "estimated": 190.0,
+      "in_lobby": true,
+      "phase": "Matchmaking",
+      "queue": "Classée solo/duo",
+      "searching": true
+    },
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "queue",
+      "label": "En file",
+      "open": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "input": {
+  "accepts": true,
+  "label": "ouvrir_files_illisibles",
+  "op": "lobby_create",
+  "queue_id": 420,
+  "replies": {
+   "/lol-game-queues/v1/queues": [
+    3
+   ],
+   "/lol-gameflow/v1/gameflow-phase": "None"
+  }
+ },
+ "output": {
+  "result": {
+   "detail": "Réponse inattendue du client LoL"
+  },
+  "writes": []
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

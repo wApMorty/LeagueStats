@@ -1,5 +1,5 @@
-//! Écrans du groupe Client : Profil, Historique, Collection et Social, lus dans le client `LoL`
-//! (`profil.py`, `historique.py`, `collection.py` et `social.py` de `src/client/`).
+//! Écrans du groupe Client : Profil, Historique, Collection, Lobby et Social, lus dans le client `LoL`
+//! (`profil.py`, `historique.py`, `collection.py`, `lobby.py` et `social.py` de `src/client/`).
 //!
 //! Fonctions pures : les réponses du client entrent, la vue de [`ls_domain::view`] sort. Le Python lit
 //! ces réponses par indexation, et un `KeyError` ou un `TypeError` fait dire à l'écran « indisponible » :
@@ -8,6 +8,7 @@
 
 pub mod collection;
 pub mod history;
+pub mod lobby;
 pub mod profile;
 pub mod social;
 

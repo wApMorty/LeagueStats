@@ -224,7 +224,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 370 | Préparer (2/2) : méta du poste, stratégies, plans, blindabilité | 3 | 369 | ✅ |
 | 371 | Progresser : parties, détail, LP, après-partie, graphiques SVG | 5 | SPEC-67 | ✅ |
 | 372 | Progresser : progression, rang, calibration et son application | 3 | 371 | ✅ |
-| 373 | Client : profil, historique, collection, lobby, social ; banc d'animations | 5 | SPEC-67 | ⬜ |
+| 373 | Client : profil, historique, collection, lobby, social ; banc d'animations | 5 | SPEC-67 | ✅ |
 | 374 | Captures `demo/` et paires de tous les écrans 6b, recette de @pj35, statuts, ADR-005, `TODO.md`, index | 3 | 368 à 373 | ⬜ |
 
 ### SPEC-69 — Phase 7 : bascule, exécutable, suppression du Python

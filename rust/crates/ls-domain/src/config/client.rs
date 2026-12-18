@@ -556,3 +556,35 @@ pub const HISTORY_COUNT: u32 = 20;
 
 /// Écran Social : longueur du dernier message affiché d'une conversation (`SOCIAL_MESSAGE_CHARS`).
 pub const SOCIAL_MESSAGE_CHARS: usize = 80;
+
+/// Écran Lobby : groupes de files proposés à l'ouverture d'un lobby (`LOBBY_QUEUE_GROUPS`).
+pub const LOBBY_QUEUE_GROUPS: [&str; 2] = ["kSummonersRift", "kARAM"];
+
+/// Écran Lobby : phases du client où l'on peut ouvrir un lobby (`LOBBY_CREATE_PHASES`).
+pub const LOBBY_CREATE_PHASES: [&str; 2] = ["None", "Lobby"];
+
+/// Écran Lobby : postes qu'on peut demander (`LOBBY_POSITIONS`).
+pub const LOBBY_POSITIONS: [&str; 6] = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY", "FILL"];
+
+/// Écran Lobby : libellé de chaque poste (`POSITION_LABELS` de `lobby.py`).
+pub const LOBBY_POSITION_LABELS: [(&str, &str); 6] = [
+    ("TOP", "Top"),
+    ("JUNGLE", "Jungle"),
+    ("MIDDLE", "Mid"),
+    ("BOTTOM", "Bot"),
+    ("UTILITY", "Support"),
+    ("FILL", "Remplissage"),
+];
+
+/// Écran Lobby : catégorie de file du client et son titre (`CATEGORIES` de `lobby.py`).
+pub const LOBBY_CATEGORIES: [(&str, &str); 2] =
+    [("PvP", "Joueur contre joueur"), ("VersusAi", "Contre l'IA")];
+
+/// Écran Lobby : relecture de secours, en ms (`POLL_MS` de `lobby.js`).
+pub const LOBBY_POLL_MS: u32 = 10_000;
+
+/// Banc `/_motion` : budget par image (60 Hz), en ms (`MOTION_BUDGET_MS`).
+pub const MOTION_BUDGET_MS: f64 = 16.7;
+
+/// Banc `/_motion` : durée d'une scène, en secondes (`MOTION_BENCH_SCENE_S`).
+pub const MOTION_BENCH_SCENE_S: u32 = 3;

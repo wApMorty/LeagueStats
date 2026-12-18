@@ -67,7 +67,7 @@ fn object_of(value: Option<&Value>) -> Option<Map<String, Value>> {
 }
 
 /// Temps écoulé et estimation de la recherche en cours (`_search_info`), en secondes.
-fn search_info(reads: &QueueReads<'_>) -> Option<(f64, f64)> {
+pub(crate) fn search_info(reads: &QueueReads<'_>) -> Option<(f64, f64)> {
     let state = object_of(reads.search_state)?;
     let queue = object_of(reads.matchmaking)?;
     if let Some(errors) = state.get("errors").filter(|errors| truthy(errors)) {
@@ -83,7 +83,7 @@ fn search_info(reads: &QueueReads<'_>) -> Option<(f64, f64)> {
 }
 
 /// Nom de la file du lobby (`_queue_name`) : le nom du dépôt, sinon celui du client, sinon « File N ».
-fn queue_name(lobby: &Map<String, Value>, queues: Option<&Value>) -> Option<String> {
+pub(crate) fn queue_name(lobby: &Map<String, Value>, queues: Option<&Value>) -> Option<String> {
     let id = lobby.get("gameConfig")?.as_object()?.get("queueId")?;
     let mut named = "";
     if let Some(queues) = queues.filter(|queues| truthy(queues)) {

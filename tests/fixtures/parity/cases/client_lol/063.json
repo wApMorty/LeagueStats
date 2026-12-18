@@ -1,0 +1,231 @@
+{
+ "input": {
+  "accepts": true,
+  "label": "membres_varies",
+  "op": "lobby",
+  "replies": {
+   "/lol-game-queues/v1/queues": [
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 420,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Ranked Solo/Duo",
+     "queueAvailability": "Available",
+     "shortName": "Ranked Solo/Duo",
+     "showPositionSelector": true
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kARAM",
+     "id": 450,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "ARAM",
+     "queueAvailability": "Available",
+     "shortName": "ARAM",
+     "showPositionSelector": false
+    },
+    {
+     "category": "VersusAi",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 880,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Beginner",
+     "queueAvailability": "Available",
+     "shortName": "Beginner",
+     "showPositionSelector": false
+    }
+   ],
+   "/lol-gameflow/v1/gameflow-phase": "Lobby",
+   "/lol-lobby/v2/lobby": {
+    "canStartActivity": true,
+    "gameConfig": {
+     "maxLobbySize": 5,
+     "queueId": 420,
+     "showPositionSelector": true
+    },
+    "localMember": {
+     "allowedStartActivity": true,
+     "firstPositionPreference": "TOP",
+     "isBot": false,
+     "isLeader": true,
+     "puuid": "puuid-test-Démo",
+     "ready": false,
+     "secondPositionPreference": "JUNGLE",
+     "summonerIconId": 29,
+     "summonerLevel": 30,
+     "summonerName": "Démo"
+    },
+    "members": [
+     {
+      "allowedStartActivity": true,
+      "firstPositionPreference": "TOP",
+      "isBot": false,
+      "isLeader": true,
+      "puuid": "puuid-test-Démo",
+      "ready": false,
+      "secondPositionPreference": "JUNGLE",
+      "summonerIconId": 29,
+      "summonerLevel": 30,
+      "summonerName": "Démo"
+     },
+     {
+      "firstPositionPreference": "TOP",
+      "isBot": false,
+      "isLeader": false,
+      "puuid": "puuid-test-None",
+      "ready": true,
+      "secondPositionPreference": "JUNGLE",
+      "summonerIconId": 0,
+      "summonerLevel": null,
+      "summonerName": null
+     },
+     {
+      "firstPositionPreference": "FILL",
+      "isBot": true,
+      "isLeader": false,
+      "puuid": "puuid-test-Bot",
+      "ready": false,
+      "secondPositionPreference": null,
+      "summonerIconId": 29,
+      "summonerLevel": 0,
+      "summonerName": "Bot"
+     },
+     {
+      "firstPositionPreference": "INCONNU",
+      "isBot": false,
+      "isLeader": true,
+      "puuid": "puuid-test-Zoé",
+      "ready": true,
+      "secondPositionPreference": "UTILITY",
+      "summonerIconId": 29,
+      "summonerLevel": 30,
+      "summonerName": "Zoé"
+     },
+     {
+      "firstPositionPreference": "TOP",
+      "isBot": false,
+      "isLeader": false,
+      "puuid": "puuid-test-Élise",
+      "ready": false,
+      "secondPositionPreference": "",
+      "summonerIconId": 4500,
+      "summonerLevel": 30,
+      "summonerName": "Élise"
+     }
+    ],
+    "restrictions": []
+   }
+  }
+ },
+ "output": {
+  "can_create": true,
+  "can_leave": true,
+  "can_start": true,
+  "choices": [
+   {
+    "label": "Joueur contre joueur",
+    "queues": [
+     {
+      "id": 450,
+      "name": "ARAM",
+      "positions": false
+     },
+     {
+      "id": 420,
+      "name": "Classée solo/duo",
+      "positions": true
+     }
+    ]
+   },
+   {
+    "label": "Contre l'IA",
+    "queues": [
+     {
+      "id": 880,
+      "name": "Beginner",
+      "positions": false
+     }
+    ]
+   }
+  ],
+  "free_slots": 0,
+  "in_lobby": true,
+  "leader": true,
+  "members": [
+   {
+    "bot": false,
+    "first": "Top",
+    "icon": "/assets/profileicon/29.png",
+    "leader": true,
+    "level": 30,
+    "mine": true,
+    "name": "Démo",
+    "ready": false,
+    "second": "Jungle"
+   },
+   {
+    "bot": false,
+    "first": "Top",
+    "icon": null,
+    "leader": false,
+    "level": null,
+    "mine": false,
+    "name": "Inconnu",
+    "ready": true,
+    "second": "Jungle"
+   },
+   {
+    "bot": true,
+    "first": "Remplissage",
+    "icon": "/assets/profileicon/29.png",
+    "leader": false,
+    "level": 0,
+    "mine": false,
+    "name": "Bot",
+    "ready": false,
+    "second": "—"
+   },
+   {
+    "bot": false,
+    "first": "—",
+    "icon": "/assets/profileicon/29.png",
+    "leader": true,
+    "level": 30,
+    "mine": false,
+    "name": "Zoé",
+    "ready": true,
+    "second": "Support"
+   },
+   {
+    "bot": false,
+    "first": "Top",
+    "icon": "/assets/profileicon/4500.png",
+    "leader": false,
+    "level": 30,
+    "mine": false,
+    "name": "Élise",
+    "ready": false,
+    "second": "—"
+   }
+  ],
+  "phase": "Lobby",
+  "positions": {
+   "editable": true,
+   "first": "TOP",
+   "second": "JUNGLE",
+   "shown": true
+  },
+  "queue": "Classée solo/duo",
+  "restrictions": [],
+  "search": null,
+  "searching": false
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

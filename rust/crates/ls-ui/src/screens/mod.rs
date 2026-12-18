@@ -11,6 +11,7 @@ mod games;
 mod home;
 mod ingame;
 mod meta;
+mod motion_bench;
 mod overlay;
 mod plans;
 mod pool;
@@ -38,7 +39,7 @@ pub(crate) use queue::QueueChips;
 pub(crate) use status::{ClientChip, PhasePill, closed};
 
 use calibration::Calibration;
-use client::{Collection, History, HistoryGame, Profile, Social};
+use client::{Collection, History, HistoryGame, Lobby, Profile, Social};
 use data::Data;
 use draft::Draft;
 use error::ErrorPage;
@@ -46,6 +47,7 @@ use games::{Game, Games, Postgame};
 use home::Home;
 use ingame::InGame;
 use meta::{Meta, MetaRedirect};
+use motion_bench::MotionBench;
 use plans::Plans;
 use pool::Pool;
 use progression::Progression;
@@ -110,6 +112,8 @@ pub(crate) fn Screens() -> impl IntoView {
             <Route path=path!("/historique/:id") view=HistoryGame />
             <Route path=path!("/collection") view=Collection />
             <Route path=path!("/social") view=Social />
+            <Route path=path!("/lobby") view=Lobby />
+            <Route path=path!("/_motion") view=MotionBench />
         </Routes>
     }
 }

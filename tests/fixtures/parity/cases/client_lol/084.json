@@ -1,0 +1,21 @@
+{
+ "input": {
+  "accepts": true,
+  "label": "files_vides",
+  "op": "lobby",
+  "replies": {
+   "/lol-game-queues/v1/queues": [],
+   "/lol-gameflow/v1/gameflow-phase": "None"
+  }
+ },
+ "output": {
+  "can_create": true,
+  "choices": [],
+  "in_lobby": false,
+  "phase": "None"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

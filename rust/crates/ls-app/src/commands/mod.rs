@@ -14,6 +14,7 @@ pub(crate) mod home;
 pub(crate) mod ingame;
 pub(crate) mod live;
 pub(crate) mod loadout;
+pub(crate) mod lobby;
 pub(crate) mod meta;
 pub(crate) mod overlay;
 pub(crate) mod plans;

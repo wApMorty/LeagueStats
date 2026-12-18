@@ -54,7 +54,7 @@ struct Scene {
 /// Les écrans, dans l'ordre de l'index ; `route` est celle du scénario de `scripts/demo/`, sauf `file` :
 /// la file se montre dans la barre de titre de l'accueil (`ROUTES` de `demo_views.py`). Les scènes des écrans
 /// de la phase 6b sont celles de `SCREENS` de `demo_views.py`, avec leur route.
-const SCENES: [Scene; 27] = [
+const SCENES: [Scene; 30] = [
     Scene {
         screen: "home",
         name: "accueil",
@@ -193,6 +193,22 @@ const SCENES: [Scene; 27] = [
         screen: "social",
         name: "social",
         route: "/social",
+    },
+    // Le lobby en file (scène `file` du faux client), puis hors lobby ; le banc n'a pas de données.
+    Scene {
+        screen: "lobby",
+        name: "lobby",
+        route: "/lobby",
+    },
+    Scene {
+        screen: "lobby",
+        name: "lobby-choix",
+        route: "/lobby",
+    },
+    Scene {
+        screen: "motion_bench",
+        name: "banc-motion",
+        route: "/_motion",
     },
 ];
 
@@ -604,7 +620,9 @@ mod tests {
                 "history",
                 "history_game",
                 "collection",
-                "social"
+                "social",
+                "lobby",
+                "motion_bench"
             ]
         );
         assert_eq!(options.out, Path::new("/depot").join(DEFAULT_OUT));
@@ -621,7 +639,7 @@ mod tests {
         assert_eq!(options.screens, ["home", "draft"]);
         assert_eq!(options.out, Path::new("x"));
         assert!(options.python);
-        assert!(parse(&args(&["--screens", "lobby"]), Path::new("/")).is_err());
+        assert!(parse(&args(&["--screens", "inconnu"]), Path::new("/")).is_err());
         assert!(parse(&args(&["--vite"]), Path::new("/")).is_err());
         assert!(parse(&args(&["--out"]), Path::new("/")).is_err());
     }

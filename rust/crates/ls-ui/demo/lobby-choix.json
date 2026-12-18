@@ -1,0 +1,70 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "lobby": {
+      "can_create": true,
+      "choices": [
+        {
+          "label": "Joueur contre joueur",
+          "queues": [
+            {
+              "id": 450,
+              "name": "ARAM",
+              "positions": false
+            },
+            {
+              "id": 440,
+              "name": "Classée flexible",
+              "positions": true
+            },
+            {
+              "id": 420,
+              "name": "Classée solo/duo",
+              "positions": true
+            },
+            {
+              "id": 400,
+              "name": "Normale (draft)",
+              "positions": true
+            },
+            {
+              "id": 480,
+              "name": "Partie rapide",
+              "positions": false
+            }
+          ]
+        },
+        {
+          "label": "Contre l'IA",
+          "queues": [
+            {
+              "id": 880,
+              "name": "Beginner",
+              "positions": false
+            }
+          ]
+        }
+      ],
+      "in_lobby": false,
+      "phase": "None"
+    },
+    "minimize": null,
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

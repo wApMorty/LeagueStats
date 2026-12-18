@@ -37,7 +37,7 @@ fn gesture(call: impl Future<Output = Result<(), Refusal>> + 'static) {
 
 /// Braises et animations sans fin : coupées en mode Réduit, et sans focus (en pleine partie, le client
 /// ne dépense rien pour une fenêtre qu'on ne regarde pas).
-fn sync_embers() {
+pub(crate) fn sync_embers() {
     let idle = web_sys::window()
         .and_then(|window| window.document())
         .is_some_and(|document| !document.has_focus().unwrap_or(true));

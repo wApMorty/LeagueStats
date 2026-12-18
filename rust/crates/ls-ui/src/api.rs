@@ -4,7 +4,7 @@ use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
     AxesView, CalibrationView, ClientStatus, CollectionView, DataView, FoundState, GamePage,
     GamesView, GrimoireView, HistoryGame, HistoryView, HomeView, IngameView, LoadoutPages,
-    LoadoutPlan, LpGain, MetaAside, MetaView, PlanCard, PlanSheet, PlanView, PlansView,
+    LoadoutPlan, LobbyView, LpGain, MetaAside, MetaView, PlanCard, PlanSheet, PlanView, PlansView,
     PoolTreeView, PoolView, ProfileView, ProgressionView, QueueState, RankView, Refusal, RunePage,
     RunesPayload, Screen, SendOutcome, SocialView, StageView, StrategiesView,
 };
@@ -406,6 +406,47 @@ pub async fn collection(
 /// [`Refusal`] si l'application ne répond pas.
 pub async fn social() -> Result<Screen<SocialView>, Refusal> {
     Current::invoke("social", &()).await
+}
+
+/// Le lobby du client `LoL` : sa file, ses membres et mes postes, ou les files qu'on peut ouvrir.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn lobby() -> Result<Screen<LobbyView>, Refusal> {
+    Current::invoke("lobby", &()).await
+}
+
+/// Ouvre un lobby pour la file `queue_id`.
+///
+/// # Errors
+///
+/// [`Refusal`] hors phase, ou pour une file qui n'est pas proposée ; rien n'est écrit.
+pub async fn lobby_create(queue_id: i64) -> Result<(), Refusal> {
+    Current::invoke("lobby_create", &json!({ "queueId": queue_id })).await
+}
+
+/// Quitte le lobby.
+///
+/// # Errors
+///
+/// [`Refusal`] hors lobby, ou pendant la recherche ; rien n'est écrit.
+pub async fn lobby_leave() -> Result<(), Refusal> {
+    Current::invoke("lobby_leave", &()).await
+}
+
+/// Écrit mes deux postes préférés (codes `TOP`, `JUNGLE`…).
+///
+/// # Errors
+///
+/// [`Refusal`] pour un poste inconnu ou deux postes identiques, hors lobby ou pour une file sans choix de
+/// poste ; rien n'est écrit.
+pub async fn lobby_positions(first: &str, second: &str) -> Result<(), Refusal> {
+    Current::invoke(
+        "lobby_positions",
+        &json!({ "first": first, "second": second }),
+    )
+    .await
 }
 
 /// Les parties capturées du compte joué, de la plus récente à la plus ancienne (écran Parties).

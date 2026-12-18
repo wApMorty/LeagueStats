@@ -1,0 +1,56 @@
+{
+ "input": {
+  "accepts": true,
+  "label": "ouvrir_ChampSelect",
+  "op": "lobby_create",
+  "queue_id": 420,
+  "replies": {
+   "/lol-game-queues/v1/queues": [
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 420,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Ranked Solo/Duo",
+     "queueAvailability": "Available",
+     "shortName": "Ranked Solo/Duo",
+     "showPositionSelector": true
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kARAM",
+     "id": 450,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "ARAM",
+     "queueAvailability": "Available",
+     "shortName": "ARAM",
+     "showPositionSelector": false
+    },
+    {
+     "category": "VersusAi",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 880,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Beginner",
+     "queueAvailability": "Available",
+     "shortName": "Beginner",
+     "showPositionSelector": false
+    }
+   ],
+   "/lol-gameflow/v1/gameflow-phase": "ChampSelect"
+  }
+ },
+ "output": {
+  "result": {
+   "detail": "Impossible d'ouvrir un lobby pendant la file, la draft ou une partie"
+  },
+  "writes": []
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

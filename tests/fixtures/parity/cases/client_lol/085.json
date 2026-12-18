@@ -1,0 +1,255 @@
+{
+ "input": {
+  "accepts": true,
+  "label": "files_variees",
+  "op": "lobby",
+  "replies": {
+   "/lol-game-queues/v1/queues": [
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 4000,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "zèbre",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kARAM",
+     "id": 4001,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Éclair",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": true
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 4002,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Alpha",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 4003,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "alpha",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 420,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Ranked",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": true
+    },
+    {
+     "category": "VersusAi",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 880,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Beginner",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "VersusAi",
+     "gameSelectModeGroup": "kARAM",
+     "id": 881,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Intro",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kTeamfightTactics",
+     "id": 1100,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "TFT",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 3100,
+     "isCustom": true,
+     "isVisible": true,
+     "name": "Perso",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 721,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Clash",
+     "queueAvailability": "PlatformDisabled",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 722,
+     "isCustom": false,
+     "isVisible": false,
+     "name": "Cachée",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "Custom",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 723,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Autre",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 724,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "",
+     "queueAvailability": "Available",
+     "shortName": "Court",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 725,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 726,
+     "isCustom": false,
+     "isVisible": true,
+     "name": null,
+     "queueAvailability": "Available",
+     "shortName": "Court 2",
+     "showPositionSelector": false
+    },
+    {
+     "queueAvailability": "Unavailable"
+    },
+    {
+     "isVisible": false,
+     "queueAvailability": "Available"
+    },
+    {
+     "isCustom": true,
+     "isVisible": true,
+     "queueAvailability": "Available"
+    }
+   ],
+   "/lol-gameflow/v1/gameflow-phase": "None"
+  }
+ },
+ "output": {
+  "can_create": true,
+  "choices": [
+   {
+    "label": "Joueur contre joueur",
+    "queues": [
+     {
+      "id": 4002,
+      "name": "Alpha",
+      "positions": false
+     },
+     {
+      "id": 4003,
+      "name": "alpha",
+      "positions": false
+     },
+     {
+      "id": 420,
+      "name": "Classée solo/duo",
+      "positions": true
+     },
+     {
+      "id": 724,
+      "name": "Court",
+      "positions": false
+     },
+     {
+      "id": 726,
+      "name": "Court 2",
+      "positions": false
+     },
+     {
+      "id": 4000,
+      "name": "zèbre",
+      "positions": false
+     },
+     {
+      "id": 4001,
+      "name": "Éclair",
+      "positions": true
+     }
+    ]
+   },
+   {
+    "label": "Contre l'IA",
+    "queues": [
+     {
+      "id": 880,
+      "name": "Beginner",
+      "positions": false
+     },
+     {
+      "id": 881,
+      "name": "Intro",
+      "positions": false
+     }
+    ]
+   }
+  ],
+  "in_lobby": false,
+  "phase": "None"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

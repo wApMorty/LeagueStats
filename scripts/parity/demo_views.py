@@ -120,6 +120,10 @@ SCREENS = {
     ),
     "collection": ("accueil", "/collection", client_lol.demo_commands),
     "social": ("accueil", "/social", client_lol.demo_commands),
+    # Le lobby en file (scène `file` du faux client), puis hors lobby ; le banc `/_motion` n'a pas de données.
+    "lobby": ("file", "/lobby", client_lol.demo_commands),
+    "lobby-choix": ("accueil", "/lobby", client_lol.demo_commands),
+    "banc-motion": ("accueil", "/_motion", lambda _scene, _database, _now: {}),
 }
 # La file de la barre de titre se montre sur l'accueil (le scénario de `scripts/demo/` ouvre `/lobby`,
 # écran de la phase 6b).

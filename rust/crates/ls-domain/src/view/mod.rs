@@ -22,8 +22,9 @@ mod strategies;
 pub use client::{
     ChallengeCategory, Challenges, CollectionChip, CollectionView, Conversation, Friend,
     HistoryBan, HistoryGame, HistoryPlayer, HistoryRow, HistoryTeam, HistoryView, ItemSetCard,
-    LcuState, OwnedChampion, ProfileQueue, ProfileView, RunePageCard, Screen, SetBlock,
-    SetChampion, SocialMe, SocialView, TopChallenge, Xp,
+    LcuState, LobbyIdle, LobbyMember, LobbyOpen, LobbyPositions, LobbySearch, LobbyView,
+    OwnedChampion, ProfileQueue, ProfileView, QueueChoice, QueueGroup, RunePageCard, Screen,
+    SetBlock, SetChampion, SocialMe, SocialView, TopChallenge, Xp,
 };
 pub use data::{DataLane, DataLast, DataLastLane, DataOutcome, DataView};
 pub use draft::{

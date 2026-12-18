@@ -21,6 +21,7 @@ pub use commands::client::{
     collection_screen, game_screen, history_screen, profile_screen, social_screen,
 };
 pub use commands::games::{read_list, read_page};
+pub use commands::lobby::{create_lobby, leave_lobby, lobby_screen, set_lobby_positions};
 pub use commands::meta::{
     Ask, Env, Taken, create_of as meta_create_panel, exclude_of as meta_exclude_panel,
     generate_of as meta_generate_panel, pass_of as meta_pass_panel, take_of as meta_take_panel,
@@ -70,6 +71,10 @@ pub fn run(cli: Cli) -> anyhow::Result<()> {
             commands::client::history_game,
             commands::client::collection,
             commands::client::social,
+            commands::lobby::lobby,
+            commands::lobby::lobby_create,
+            commands::lobby::lobby_leave,
+            commands::lobby::lobby_positions,
             commands::data::data_status,
             commands::data::data_refresh,
             commands::data::data_stop,

@@ -486,3 +486,136 @@ pub struct Conversation {
     /// Dernier message, coupé à `SOCIAL_MESSAGE_CHARS` caractères.
     pub last: String,
 }
+
+/// Une file que le lobby peut ouvrir (`queue_choices` de `lobby.py`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct QueueChoice {
+    /// Identifiant de la file dans le client.
+    pub id: i64,
+    /// Nom affiché.
+    pub name: String,
+    /// La file demande deux postes.
+    pub positions: bool,
+}
+
+/// Les files d'une catégorie, triées par nom.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct QueueGroup {
+    /// Titre de la catégorie.
+    pub label: String,
+    /// Ses files.
+    pub queues: Vec<QueueChoice>,
+}
+
+/// Un membre du lobby.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+#[allow(clippy::struct_excessive_bools, reason = "les clés de `_member`")]
+pub struct LobbyMember {
+    /// Nom d'invocateur ; « Inconnu » sans nom.
+    pub name: String,
+    /// Icône de profil, `/assets/profileicon/29.png`.
+    pub icon: Option<String>,
+    /// Niveau ; `None` sans niveau, 0 est lu comme absent par l'écran.
+    pub level: Option<i64>,
+    /// Chef du groupe.
+    pub leader: bool,
+    /// Prêt.
+    pub ready: bool,
+    /// Bot.
+    pub bot: bool,
+    /// C'est moi.
+    pub mine: bool,
+    /// Premier poste, libellé.
+    pub first: String,
+    /// Second poste, libellé.
+    pub second: String,
+}
+
+/// Mes postes : les deux listes déroulantes de l'écran. Les options sont `LOBBY_POSITION_LABELS`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LobbyPositions {
+    /// La file demande des postes.
+    pub shown: bool,
+    /// Code du premier choix ; vide sans choix.
+    pub first: String,
+    /// Code du second choix.
+    pub second: String,
+    /// Les choix se modifient (en lobby, hors recherche).
+    pub editable: bool,
+}
+
+/// La recherche de partie en cours. `state`, `elapsed` et `estimated`, que l'écran ne lit pas, ne sont pas
+/// portés.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LobbySearch {
+    /// Messages d'erreur du client.
+    pub errors: Vec<String>,
+    /// Temps écoulé, `m:ss`.
+    pub elapsed_text: String,
+    /// Estimation du client, `m:ss` ; `None` sans estimation.
+    pub estimated_text: Option<String>,
+}
+
+/// Hors lobby : les files qu'on peut ouvrir.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LobbyIdle {
+    /// Phase du client ; `None` si le client n'en donne pas.
+    pub phase: Option<String>,
+    /// Les files proposées, par catégorie.
+    pub choices: Vec<QueueGroup>,
+    /// Toujours faux ici.
+    pub in_lobby: bool,
+    /// Un lobby peut s'ouvrir dans cette phase.
+    pub can_create: bool,
+}
+
+/// Dans un lobby : sa file, ses membres, mes postes et la recherche.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+#[allow(clippy::struct_excessive_bools, reason = "les clés de `lobby_view`")]
+pub struct LobbyOpen {
+    /// Phase du client.
+    pub phase: Option<String>,
+    /// Les files proposées, par catégorie.
+    pub choices: Vec<QueueGroup>,
+    /// Toujours vrai ici.
+    pub in_lobby: bool,
+    /// Un lobby peut s'ouvrir dans cette phase.
+    pub can_create: bool,
+    /// Nom de la file du lobby.
+    pub queue: String,
+    /// Les membres.
+    pub members: Vec<LobbyMember>,
+    /// Places libres.
+    pub free_slots: i64,
+    /// Mes postes.
+    pub positions: LobbyPositions,
+    /// Je suis le chef du groupe.
+    pub leader: bool,
+    /// Codes de restriction du lobby.
+    pub restrictions: Vec<String>,
+    /// Une recherche est en cours.
+    pub searching: bool,
+    /// Je peux quitter le lobby.
+    pub can_leave: bool,
+    /// Je peux lancer la recherche.
+    pub can_start: bool,
+    /// La recherche en cours ; `None` hors recherche.
+    pub search: Option<LobbySearch>,
+}
+
+/// L'écran Lobby : hors lobby ou dans un lobby.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum LobbyView {
+    /// Dans un lobby.
+    Open(Box<LobbyOpen>),
+    /// Hors lobby.
+    Idle(LobbyIdle),
+}

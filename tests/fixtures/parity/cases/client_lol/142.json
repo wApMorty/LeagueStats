@@ -1,0 +1,58 @@
+{
+ "input": {
+  "accepts": true,
+  "first": "TOP",
+  "label": "postes_lobby_vide",
+  "op": "lobby_positions",
+  "replies": {
+   "/lol-game-queues/v1/queues": [
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 420,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Ranked Solo/Duo",
+     "queueAvailability": "Available",
+     "shortName": "Ranked Solo/Duo",
+     "showPositionSelector": true
+    },
+    {
+     "category": "PvP",
+     "gameSelectModeGroup": "kARAM",
+     "id": 450,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "ARAM",
+     "queueAvailability": "Available",
+     "shortName": "ARAM",
+     "showPositionSelector": false
+    },
+    {
+     "category": "VersusAi",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 880,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Beginner",
+     "queueAvailability": "Available",
+     "shortName": "Beginner",
+     "showPositionSelector": false
+    }
+   ],
+   "/lol-gameflow/v1/gameflow-phase": "Lobby",
+   "/lol-lobby/v2/lobby": {}
+  },
+  "second": "JUNGLE"
+ },
+ "output": {
+  "result": {
+   "detail": "Cette file n'a pas de choix de poste"
+  },
+  "writes": []
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

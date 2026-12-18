@@ -1,0 +1,44 @@
+{
+ "input": {
+  "accepts": true,
+  "label": "files_une_categorie",
+  "op": "lobby",
+  "replies": {
+   "/lol-game-queues/v1/queues": [
+    {
+     "category": "VersusAi",
+     "gameSelectModeGroup": "kSummonersRift",
+     "id": 880,
+     "isCustom": false,
+     "isVisible": true,
+     "name": "Beginner",
+     "queueAvailability": "Available",
+     "shortName": "",
+     "showPositionSelector": false
+    }
+   ],
+   "/lol-gameflow/v1/gameflow-phase": "None"
+  }
+ },
+ "output": {
+  "can_create": true,
+  "choices": [
+   {
+    "label": "Contre l'IA",
+    "queues": [
+     {
+      "id": 880,
+      "name": "Beginner",
+      "positions": false
+     }
+    ]
+   }
+  ],
+  "in_lobby": false,
+  "phase": "None"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

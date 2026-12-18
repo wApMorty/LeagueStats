@@ -1,0 +1,21 @@
+{
+ "input": {
+  "accepts": true,
+  "label": "ouvrir_sans_files",
+  "op": "lobby_create",
+  "queue_id": 420,
+  "replies": {
+   "/lol-gameflow/v1/gameflow-phase": "None"
+  }
+ },
+ "output": {
+  "result": {
+   "detail": "Cette file n'est pas disponible"
+  },
+  "writes": []
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
