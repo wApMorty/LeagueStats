@@ -11,9 +11,7 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use ls_domain::config::analysis::{
-    K_INTRINSIC, STRATEGY_DEFAULT, STRATEGY_NAME_MAX, STRATEGY_WEIGHT_MAX,
-};
+use ls_domain::config::analysis::{STRATEGY_DEFAULT, STRATEGY_NAME_MAX, STRATEGY_WEIGHT_MAX};
 use serde_json::{Map, Value, json};
 
 use crate::casefold;
@@ -328,7 +326,7 @@ impl<'a> WeightedEvaluator<'a> {
         if !opposing_team.iter().any(|&e| same_lane(champion, e)) {
             points = points.max(0.0);
         }
-        -self.strategy.force * winrate_points_to_logit(points * K_INTRINSIC)
+        -self.strategy.force * winrate_points_to_logit(points * self.base.calibration().k_intrinsic)
     }
 
     /// Log-odds pondérés qu'ajoute `champion`, du point de vue de son camp (`contribution`).

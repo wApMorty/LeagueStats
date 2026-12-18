@@ -14,6 +14,7 @@ use ls_db::repo::games::list_accounts;
 use ls_domain::config::draft::{MIN_CHAMPION_GAMES, SEARCH_TOP_N};
 use ls_domain::{ChampionId, Role};
 use ls_model::MatchupMatrix;
+use ls_model::calibration::Calibration;
 use ls_model::exposure::{DraftState as DState, Popularity, d_scores, lane_popularity};
 use ls_model::game_eval::{GameEvaluator, Placed};
 use ls_model::mastery::{MasteryTerm, to_win_points, with_term};
@@ -70,8 +71,9 @@ impl Context {
         }
     }
 
-    /// Lit la base : matrice, K de shrink (`read_shrink_k`), pool du poste (`lane`, sinon le pool par
-    /// défaut), stratégie active et maîtrise du compte local `account` (`None` : tous les comptes).
+    /// Lit la base : matrice, K de shrink (`read_shrink_k`), calibration en vigueur, pool du poste
+    /// (`lane`, sinon le pool par défaut), stratégie active et maîtrise du compte local `account`
+    /// (`None` : tous les comptes).
     ///
     /// La maîtrise vide est le repli d'une lecture en échec ou d'un compte inconnu, comme
     /// `MasteryTerm.load` ; un pool introuvable donne un pool vide.
@@ -93,10 +95,17 @@ impl Context {
         let strategy = load_prefs(db).await?.strategy;
         let mastery = read_mastery(db, account).await;
         let (k_matchup, k_synergy) = (k.matchup_or_fallback(), k.synergy_or_fallback());
-        Ok(Self {
-            named_pool,
-            ..Self::new(matrix, k_matchup, k_synergy, pool, strategy, mastery)
-        })
+        let calibration = Calibration::load(db).await;
+        let mut ctx = Self::new(matrix, k_matchup, k_synergy, pool, strategy, mastery);
+        ctx.evaluator = ctx.evaluator.with_calibration(calibration);
+        Ok(Self { named_pool, ..ctx })
+    }
+
+    /// Les K du logit et la version du modèle de cette draft : une prédiction est journalisée sous la
+    /// version qui l'a produite.
+    #[must_use]
+    pub fn calibration(&self) -> &Calibration {
+        self.evaluator.calibration()
     }
 
     /// La matrice du référentiel.

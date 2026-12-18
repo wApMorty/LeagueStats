@@ -10,7 +10,7 @@ use ls_db::repo::plans::list_game_plans;
 use ls_db::repo::pools::list_pools;
 use ls_db::repo::predictions::{NewPrediction, insert_prediction};
 use ls_db::repo::settings::list_strategies;
-use ls_domain::config::draft::{MODEL_VERSION, SNAPSHOT_BAN_COUNT};
+use ls_domain::config::draft::SNAPSHOT_BAN_COUNT;
 use ls_domain::{ChampionId, Role};
 use ls_draft::bans::{self, BanRequest};
 use ls_draft::final_analysis::{
@@ -358,7 +358,7 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
             account_id,
             created_ms: self.shared.clock.now_ms(),
             strategy: Some(&setup.ctx.strategy().name),
-            model_version: MODEL_VERSION,
+            model_version: &setup.ctx.calibration().version,
             probability,
             recommended_champion_id: best.map(|(id, _)| i64::from(id.0)),
             picked_champion_id: picked.map(|id| i64::from(id.0)),

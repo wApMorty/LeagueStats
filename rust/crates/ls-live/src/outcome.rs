@@ -9,13 +9,14 @@ use ls_db::repo::predictions::{
     labelled_game_ids, labelled_rows, pending_predictions, set_outcome,
 };
 use ls_domain::ChampionId;
-use ls_domain::config::draft::{MODEL_VERSION, OUTCOME_HISTORY_DEPTH};
+use ls_domain::config::draft::OUTCOME_HISTORY_DEPTH;
 use ls_draft::calibration_notice::{diagnose, should_trigger};
 use ls_draft::outcome::{
     PendingPrediction, RecentMatch, closest_first, composition_confirms, temporal_candidates,
 };
 use ls_lcu::Lcu;
 use ls_lcu::history::{TeamPicks, end_of_game_match, match_participants, recent_matches};
+use ls_model::calibration::Calibration;
 
 use crate::account::played_account;
 use crate::event::Event;
@@ -92,7 +93,11 @@ async fn try_resolve<L: Lcu>(shared: &Shared, lcu: &L, limit: i64) -> Result<usi
     closest_first(&mut candidates);
 
     let account = played_account(shared, lcu).await;
-    let before = labelled_rows(db, MODEL_VERSION, account).await?.len();
+    // Les issues comptent sous le réglage en vigueur : un réglage appliqué repart de zéro.
+    let calibration = Calibration::load(db).await;
+    let before = labelled_rows(db, &calibration.version, account)
+        .await?
+        .len();
     let (mut predictions_done, mut games_done) = (BTreeSet::new(), BTreeSet::new());
     for candidate in candidates {
         let (prediction, game) = (&pending[candidate.prediction], &matches[candidate.game]);
@@ -123,7 +128,7 @@ async fn try_resolve<L: Lcu>(shared: &Shared, lcu: &L, limit: i64) -> Result<usi
         }));
     }
     if !predictions_done.is_empty() {
-        notify_calibration(shared, before, account).await?;
+        notify_calibration(shared, &calibration, before, account).await?;
     }
     Ok(predictions_done.len())
 }
@@ -131,10 +136,12 @@ async fn try_resolve<L: Lcu>(shared: &Shared, lcu: &L, limit: i64) -> Result<usi
 /// Publie le diagnostic de calibration quand ce lot d'issues franchit un seuil (SPEC-12).
 async fn notify_calibration(
     shared: &Shared,
+    current: &Calibration,
     before: usize,
     account: Option<i64>,
 ) -> Result<(), DbError> {
-    let rows = labelled_rows(&shared.db, MODEL_VERSION, account).await?;
+    let version = &current.version;
+    let rows = labelled_rows(&shared.db, version, account).await?;
     let count = |n: usize| i64::try_from(n).unwrap_or(i64::MAX);
     if !should_trigger(count(before), count(rows.len())) {
         return Ok(());
@@ -143,9 +150,9 @@ async fn notify_calibration(
         .into_iter()
         .map(|(p, win)| (p, i64::from(win)))
         .collect();
-    let found = diagnose(&rows, MODEL_VERSION);
+    let found = diagnose(&rows, current);
     let mut lines = vec![format!(
-        "[CALIBRATE] {} issues sous {MODEL_VERSION} : facteur d'échelle {:.2} (intervalle {:.2} à {:.2})",
+        "[CALIBRATE] {} issues sous {version} : facteur d'échelle {:.2} (intervalle {:.2} à {:.2})",
         found.n, found.scale, found.low, found.high
     )];
     lines.extend(found.refusal.map(|reason| format!("[CALIBRATE] {reason}")));

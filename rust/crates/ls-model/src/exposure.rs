@@ -14,7 +14,7 @@
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashSet};
 
-use ls_domain::config::analysis::{K_INTRINSIC, POOL_BLIND_DRAWS, POOL_SWIPE_MIN_POPULARITY};
+use ls_domain::config::analysis::{POOL_BLIND_DRAWS, POOL_SWIPE_MIN_POPULARITY};
 use ls_domain::{ChampionId, Role};
 
 use crate::game_eval::{GameEvaluator, Placed};
@@ -117,7 +117,9 @@ pub fn d_scores(
         }
         let me: Placed = (champion, Some(lane));
         let known = evaluator.contribution(me, state.allies, state.enemies)
-            - winrate_points_to_logit(evaluator.draw_points(me) * K_INTRINSIC);
+            - winrate_points_to_logit(
+                evaluator.draw_points(me) * evaluator.calibration().k_intrinsic,
+            );
         let mut exposure = 0.0;
         for (&enemy_lane, enemy_pool) in popularity {
             if posed.contains(&enemy_lane) {

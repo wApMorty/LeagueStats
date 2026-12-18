@@ -19,6 +19,7 @@ use serde_json::{Value, json};
 use crate::ModelError;
 use crate::bans::rank_threats;
 use crate::blindability::compute_blindability;
+use crate::calibration::Calibration;
 use crate::champion_scores::compute_all;
 use crate::game_eval::GameEvaluator;
 use crate::lane_indices;
@@ -121,7 +122,8 @@ pub async fn after_scrape(db: &Db, crawl: Option<&CrawlDb>) -> RefreshReport {
 
 /// `champion_scores`, remplacés d'un bloc dans une transaction.
 async fn scores_step(db: &Db, matrix: &MatchupMatrix) -> StepReport {
-    let rows: Vec<ChampionScoreRow> = compute_all(matrix)
+    let calibration = Calibration::load(db).await;
+    let rows: Vec<ChampionScoreRow> = compute_all(matrix, &calibration)
         .into_iter()
         .map(|row| ChampionScoreRow {
             champion_id: i64::from(row.champion.0),
@@ -224,7 +226,8 @@ async fn pool_bans_step(db: &Db, matrix: &MatchupMatrix) -> StepReport {
 
 async fn write_pool_bans(db: &Db, matrix: &MatchupMatrix) -> Result<usize, ModelError> {
     let k = read_shrink_k(db).await?;
-    let game = GameEvaluator::new(matrix, k.matchup_or_fallback(), k.synergy_or_fallback());
+    let game = GameEvaluator::new(matrix, k.matchup_or_fallback(), k.synergy_or_fallback())
+        .with_calibration(Calibration::load(db).await);
     let mut members: BTreeMap<i64, Vec<ChampionId>> = BTreeMap::new();
     for row in list_pool_champions(db).await? {
         if let Ok(id) = u32::try_from(row.champion_id) {

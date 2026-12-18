@@ -8,12 +8,13 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ls_domain::config::MIN_PICKRATE;
 use ls_domain::config::analysis::{
-    K_MATCHUP, K_SYNERGY, MIN_MATCHUP_GAMES, MIN_SYNERGY_GAMES, MIN_SYNERGY_PICKRATE,
-    OTHER_LANE_WEIGHT, SAME_LANE_WEIGHT, SYNERGIES_ENABLED, USE_WEIGHTED_AVERAGE,
+    MIN_MATCHUP_GAMES, MIN_SYNERGY_GAMES, MIN_SYNERGY_PICKRATE, OTHER_LANE_WEIGHT,
+    SAME_LANE_WEIGHT, SYNERGIES_ENABLED, USE_WEIGHTED_AVERAGE,
 };
 use ls_domain::{ChampionId, Role};
 
 use crate::aggregate::PairStats;
+use crate::calibration::Calibration;
 use crate::lane_restante;
 use crate::matrix::MatchupMatrix;
 use crate::stats::{confidence, py_sum, sigmoid, winrate_points_to_logit};
@@ -52,11 +53,11 @@ pub fn filter_valid_matchups(matchups: &[PairStats]) -> Vec<PairStats> {
         .collect()
 }
 
-/// Convertit un delta2 en contribution log-odds (`delta2_to_win_advantage`) : `delta2 · K_MATCHUP`
+/// Convertit un delta2 en contribution log-odds (`delta2_to_win_advantage`) : `delta2 · k_matchup`
 /// points de winrate, convertis par `winrate_points_to_logit`.
 #[must_use]
-pub fn delta2_to_win_advantage(delta2: f64) -> f64 {
-    winrate_points_to_logit(delta2 * K_MATCHUP)
+pub fn delta2_to_win_advantage(delta2: f64, k_matchup: f64) -> f64 {
+    winrate_points_to_logit(delta2 * k_matchup)
 }
 
 /// Contexte d'un appel à [`ChampionScorer::score_against_team`] (arguments nommés du Python).
@@ -83,6 +84,7 @@ pub struct ChampionScorer<'a> {
     matrix: &'a MatchupMatrix,
     lane_restante_enabled: bool,
     lane_shares: BTreeMap<ChampionId, BTreeMap<Role, f64>>,
+    calibration: Calibration,
 }
 
 impl<'a> ChampionScorer<'a> {
@@ -98,7 +100,15 @@ impl<'a> ChampionScorer<'a> {
             matrix,
             lane_restante_enabled,
             lane_shares,
+            calibration: Calibration::default(),
         }
+    }
+
+    /// Remplace les K du code par ceux de `calibration`.
+    #[must_use]
+    pub fn with_calibration(mut self, calibration: Calibration) -> Self {
+        self.calibration = calibration;
+        self
     }
 
     /// Garde-fou `lane_restante` de ce scorer.
@@ -154,7 +164,8 @@ impl<'a> ChampionScorer<'a> {
         if ctx.team.is_empty() {
             let available = without_banned(matchups, ctx.banned);
             let avg = self.avg_delta2(&available);
-            return (sigmoid(delta2_to_win_advantage(avg)) - 0.5) * 100.0;
+            return (sigmoid(delta2_to_win_advantage(avg, self.calibration.k_matchup)) - 0.5)
+                * 100.0;
         }
 
         // Étape 1 : notre avantage. Chaque ennemi connu consomme sa ligne, pondéré par la lane.
@@ -189,7 +200,8 @@ impl<'a> ChampionScorer<'a> {
         if matchup_count == 0.0 {
             return 0.0;
         }
-        let our_advantage = delta2_to_win_advantage(total_delta2 / matchup_count);
+        let our_advantage =
+            delta2_to_win_advantage(total_delta2 / matchup_count, self.calibration.k_matchup);
 
         // Étape 2 : l'avantage ennemi contre nous, lu dans leurs propres matchups.
         let mut perspective: Vec<(f64, f64)> = Vec::new();
@@ -203,7 +215,7 @@ impl<'a> ChampionScorer<'a> {
         } else {
             let total_weight = py_sum(perspective.iter().map(|&(_, w)| w));
             let avg = py_sum(perspective.iter().map(|&(d, w)| d * w)) / total_weight;
-            delta2_to_win_advantage(avg)
+            delta2_to_win_advantage(avg, self.calibration.k_matchup)
         };
 
         // Étape 3 : notre avantage moins le leur, saturé une seule fois à la fin.
@@ -254,7 +266,7 @@ impl<'a> ChampionScorer<'a> {
     }
 
     /// Score du pick avec son bonus de synergie (`calculate_final_score_with_synergies`) :
-    /// `matchup + bonus · K_SYNERGY`, poste non filtré comme dans le Python.
+    /// `matchup + bonus · k_synergy`, poste non filtré comme dans le Python.
     #[must_use]
     pub fn calculate_final_score_with_synergies(
         &self,
@@ -265,7 +277,8 @@ impl<'a> ChampionScorer<'a> {
         if !SYNERGIES_ENABLED {
             return matchup_score;
         }
-        matchup_score + self.calculate_synergy_bonus(champion, allies, None) * K_SYNERGY
+        matchup_score
+            + self.calculate_synergy_bonus(champion, allies, None) * self.calibration.k_synergy
     }
 }
 

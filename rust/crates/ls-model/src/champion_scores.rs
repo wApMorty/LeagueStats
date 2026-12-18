@@ -7,6 +7,7 @@ use ls_domain::config::analysis::{
 };
 use ls_domain::{ChampionId, Role};
 
+use crate::calibration::Calibration;
 use crate::matrix::MatchupMatrix;
 use crate::scoring::{ChampionScorer, filter_valid_matchups};
 use crate::stats::{self, confidence, py_sum};
@@ -47,8 +48,9 @@ pub fn score_champion(
     matrix: &MatchupMatrix,
     champion: ChampionId,
     lane: Option<Role>,
+    calibration: &Calibration,
 ) -> Option<ChampionScoreRow> {
-    let scorer = ChampionScorer::new(matrix, false);
+    let scorer = ChampionScorer::new(matrix, false).with_calibration(calibration.clone());
     let matchups = matrix.matchups_of(champion, lane);
     if matchups.is_empty() {
         return None;
@@ -116,14 +118,14 @@ pub fn score_champion(
 }
 
 /// Toutes les lignes : par identifiant croissant, l'agrégat toutes lanes puis chaque poste de
-/// `Role::ALL` (`calculate_all`, sans l'écriture).
+/// `Role::ALL` (`calculate_all`, sans l'écriture), sous les K de `calibration`.
 #[must_use]
-pub fn compute_all(matrix: &MatchupMatrix) -> Vec<ChampionScoreRow> {
+pub fn compute_all(matrix: &MatchupMatrix, calibration: &Calibration) -> Vec<ChampionScoreRow> {
     let mut rows = Vec::new();
     for (champion, _) in matrix.champions() {
-        rows.extend(score_champion(matrix, champion, None));
+        rows.extend(score_champion(matrix, champion, None, calibration));
         for role in Role::ALL {
-            rows.extend(score_champion(matrix, champion, Some(role)));
+            rows.extend(score_champion(matrix, champion, Some(role), calibration));
         }
     }
     rows

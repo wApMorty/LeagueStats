@@ -603,7 +603,11 @@ pub(crate) fn empty_aside(lane: Role) -> MetaAside {
 pub fn compute(base: &Base, others: &[MatchupMatrix], k: (f64, f64), key: &GenKey) -> Generation {
     let games: Vec<GameEvaluator> = others
         .iter()
-        .map(|matrix| GameEvaluator::new(matrix, k.0, k.1))
+        // Mêmes K de logit que l'évaluateur du scrape actuel.
+        .map(|matrix| {
+            GameEvaluator::new(matrix, k.0, k.1)
+                .with_calibration(base.evaluator.calibration().clone())
+        })
         .collect();
     let matrices =
         std::iter::once((&base.matrix, &base.evaluator)).chain(others.iter().zip(&games));

@@ -12,7 +12,9 @@ use ls_db::legacy::{LegacySource, Scope, import};
 use ls_db::repo::derived::{DerivedKey, put_derived};
 use ls_domain::{ChampionId, Role};
 use ls_model::MatchupMatrix;
-use ls_model::calibration::{auc, brier_score, calibration_buckets, scale_interval, suggest_scale};
+use ls_model::calibration::{
+    Calibration, auc, brier_score, calibration_buckets, scale_interval, suggest_scale,
+};
 use ls_model::champion_scores::compute_all;
 use ls_model::scoring::{
     ChampionScorer, ScoreContext, calculate_team_winrate, estimate_win_probability,
@@ -186,7 +188,7 @@ async fn shrink_match_python() {
 async fn champion_scores_match_python() {
     let db = imported().await;
     let matrix = MatchupMatrix::load(&db).await.unwrap();
-    let rows = compute_all(&matrix);
+    let rows = compute_all(&matrix, &Calibration::default());
     let mut outputs = Vec::new();
     for case in cases("champion_scores") {
         let champion = id(&matrix, &case.input["champion"]);

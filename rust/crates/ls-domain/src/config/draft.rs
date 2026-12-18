@@ -46,8 +46,8 @@ pub const OUTCOME_MATCH_WINDOW_HOURS: f64 = 6.0;
 /// une partie, des deux côtés.
 pub const OUTCOME_MIN_ALLY_OVERLAP: usize = 4;
 
-/// (`analysis_config.MODEL_VERSION`) Version du modèle journalisée avec chaque prédiction.
-pub const MODEL_VERSION: &str = "spec43-v1";
+/// (`analysis_config.MODEL_VERSION`) Version du modèle journalisée avec chaque prédiction, sans calibration appliquée (`Calibration`).
+pub const DEFAULT_MODEL_VERSION: &str = "spec43-v1";
 
 /// (`analysis_config.AUTO_CALIBRATION_CHECK_INTERVAL`) Prédictions labellisées entre deux
 /// diagnostics automatiques de calibration, au-delà de `MIN_ROWS_FOR_CALIBRATION`.

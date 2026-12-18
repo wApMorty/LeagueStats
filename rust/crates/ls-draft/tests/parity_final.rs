@@ -25,6 +25,7 @@ use ls_draft::outcome::{
 use ls_draft::parse::parse_session;
 use ls_draft::reality::{RosterEntry, compare, real_lanes, resolve_champions};
 use ls_model::MatchupMatrix;
+use ls_model::calibration::Calibration;
 use ls_model::game_eval::{GameEvaluator, Placed};
 use ls_model::lane_indices::LaneIndices;
 use ls_model::mastery::{MasteryTerm, masteries};
@@ -311,7 +312,11 @@ fn calibration(input: &Value) -> Value {
                 .iter()
                 .map(|r| (float(&r[0]), r[1].as_i64().unwrap()))
                 .collect();
-            let diagnostic = diagnose(&rows, text(&input["model_version"]));
+            let current = Calibration {
+                version: text(&input["model_version"]).to_owned(),
+                ..Calibration::default()
+            };
+            let diagnostic = diagnose(&rows, &current);
             json!({
                 "n": diagnostic.n,
                 "scale": diagnostic.scale,
@@ -327,7 +332,7 @@ fn calibration(input: &Value) -> Value {
                     "model_version": p.model_version,
                 })),
                 "refusal": diagnostic.refusal,
-                "formatted": diagnostic.proposal.as_ref().map(format_proposal),
+                "formatted": diagnostic.proposal.as_ref().map(|p| format_proposal(&current, p)),
             })
         }
         other => panic!("part inconnue : {other}"),

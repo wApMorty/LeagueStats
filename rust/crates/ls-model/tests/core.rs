@@ -4,7 +4,7 @@
 #![allow(clippy::unwrap_used, clippy::float_cmp)]
 
 use ls_db::Db;
-use ls_domain::config::analysis::{SHRINK_K_MAX, SHRINK_K_MIN};
+use ls_domain::config::analysis::{DEFAULT_K_MATCHUP, SHRINK_K_MAX, SHRINK_K_MIN};
 use ls_domain::{ChampionId, Role};
 use ls_model::MatchupMatrix;
 use ls_model::aggregate::PairStats;
@@ -88,7 +88,8 @@ fn equipe_vide_donne_le_blind_pur() {
         ..ScoreContext::default()
     };
     let avg = scorer.avg_delta2(&matchups);
-    let expected = (ls_model::stats::sigmoid(delta2_to_win_advantage(avg)) - 0.5) * 100.0;
+    let expected =
+        (ls_model::stats::sigmoid(delta2_to_win_advantage(avg, DEFAULT_K_MATCHUP)) - 0.5) * 100.0;
     let got = scorer.score_against_team(&matchups, &ctx);
     assert!((got - expected).abs() < 1e-12, "{got} != {expected}");
 }

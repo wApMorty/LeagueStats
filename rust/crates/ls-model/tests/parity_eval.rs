@@ -12,6 +12,7 @@ use ls_db::Db;
 use ls_db::legacy::{LegacySource, Scope, import};
 use ls_domain::{ChampionId, Role};
 use ls_model::MatchupMatrix;
+use ls_model::calibration::Calibration;
 use ls_model::exposure::{DraftState, Popularity, d_scores, exposure_tree, lane_popularity};
 use ls_model::game_eval::{GameEvaluator, Placed};
 use ls_model::mastery::{
@@ -118,19 +119,30 @@ fn assert_all(probe: &str, outputs: &[(Case, Value)]) {
     );
 }
 
-/// Évaluateurs déjà construits, par couple de K (les cas partagent ceux de `db_meta` : construire
-/// un évaluateur précharge douze tables de paires).
+/// Évaluateurs déjà construits, par couple de K et calibration (les cas partagent ceux de `db_meta` :
+/// construire un évaluateur précharge douze tables de paires).
 #[derive(Default)]
-struct Evaluators(HashMap<(u64, u64), GameEvaluator>);
+struct Evaluators(HashMap<(u64, u64, String), GameEvaluator>);
 
 impl Evaluators {
-    /// Évaluateur d'un cas : les K de `db_meta` viennent de l'entrée.
+    /// Évaluateur d'un cas : les K de `db_meta` viennent de l'entrée, et la calibration appliquée de son
+    /// champ `calibration` (les K du code sans lui).
     fn get(&mut self, matrix: &MatchupMatrix, input: &Value) -> &GameEvaluator {
         let k_matchup = input["k_matchup"].as_f64().unwrap();
         let k_synergy = input["k_synergy"].as_f64().unwrap();
+        let calibration = input
+            .get("calibration")
+            .map(|c| Calibration::from_json(&c.to_string()).unwrap())
+            .unwrap_or_default();
         self.0
-            .entry((k_matchup.to_bits(), k_synergy.to_bits()))
-            .or_insert_with(|| GameEvaluator::new(matrix, k_matchup, k_synergy))
+            .entry((
+                k_matchup.to_bits(),
+                k_synergy.to_bits(),
+                calibration.version.clone(),
+            ))
+            .or_insert_with(|| {
+                GameEvaluator::new(matrix, k_matchup, k_synergy).with_calibration(calibration)
+            })
     }
 }
 

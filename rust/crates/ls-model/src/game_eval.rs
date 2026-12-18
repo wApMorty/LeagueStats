@@ -18,13 +18,12 @@
 use std::collections::HashMap;
 
 use ls_db::Db;
-use ls_domain::config::analysis::{
-    K_INTRINSIC, K_MATCHUP, K_SYNERGY, OTHER_LANE_WEIGHT, SAME_LANE_WEIGHT,
-};
+use ls_domain::config::analysis::{OTHER_LANE_WEIGHT, SAME_LANE_WEIGHT};
 use ls_domain::{ChampionId, Role};
 
 use crate::ModelError;
 use crate::blindability::draw_shifts;
+use crate::calibration::Calibration;
 use crate::matrix::{MatchupMatrix, PairTable};
 use crate::shrink::{lane_strength, read_shrink_k};
 use crate::stats::{confidence, py_sum, sigmoid, winrate_points_to_logit};
@@ -40,9 +39,10 @@ fn scopes() -> impl Iterator<Item = Option<Role>> {
 /// Évalue une composition 5v5 (même partielle) en probabilité de victoire.
 ///
 /// Les postes sont facultatifs partout : sans poste, la paire est cherchée dans la table toutes
-/// lanes et pondérée par `OTHER_LANE_WEIGHT`.
+/// lanes et pondérée par `OTHER_LANE_WEIGHT`. Les K du logit sont ceux de sa [`Calibration`].
 #[derive(Debug, Clone)]
 pub struct GameEvaluator {
+    calibration: Calibration,
     k_matchup: f64,
     k_synergy: f64,
     matchups: HashMap<Option<Role>, PairTable>,
@@ -53,7 +53,7 @@ pub struct GameEvaluator {
 
 impl GameEvaluator {
     /// Construit l'évaluateur sur `matrix`, avec les demi-poids de shrink des matchups et des
-    /// synergies (SPEC-13) ; précharge toutes les tables.
+    /// synergies (SPEC-13), et les K du code ; précharge toutes les tables.
     #[must_use]
     pub fn new(matrix: &MatchupMatrix, k_matchup: f64, k_synergy: f64) -> Self {
         let mut matchups = HashMap::new();
@@ -65,6 +65,7 @@ impl GameEvaluator {
             strength.insert(scope, lane_strength(matrix, scope).into_iter().collect());
         }
         GameEvaluator {
+            calibration: Calibration::default(),
             k_matchup,
             k_synergy,
             matchups,
@@ -74,19 +75,29 @@ impl GameEvaluator {
         }
     }
 
+    /// Remplace les K du logit et la version du modèle par ceux de `calibration`.
+    #[must_use]
+    pub fn with_calibration(mut self, calibration: Calibration) -> Self {
+        self.calibration = calibration;
+        self
+    }
+
+    /// Les K du logit et la version du modèle en vigueur.
+    #[must_use]
+    pub fn calibration(&self) -> &Calibration {
+        &self.calibration
+    }
+
     /// Comme [`GameEvaluator::new`], avec les K stockés dans `derived_values` (`read_shrink_k`,
-    /// repli `CONFIDENCE_K`).
+    /// repli `CONFIDENCE_K`) et la calibration en vigueur ([`Calibration::load`]).
     ///
     /// # Errors
     ///
     /// Erreur de lecture de la base ou valeur stockée illisible.
     pub async fn load(db: &Db, matrix: &MatchupMatrix) -> Result<Self, ModelError> {
         let k = read_shrink_k(db).await?;
-        Ok(Self::new(
-            matrix,
-            k.matchup_or_fallback(),
-            k.synergy_or_fallback(),
-        ))
+        let evaluator = Self::new(matrix, k.matchup_or_fallback(), k.synergy_or_fallback());
+        Ok(evaluator.with_calibration(Calibration::load(db).await))
     }
 
     fn matchup_table(&self, role: Option<Role>) -> Option<&PairTable> {
@@ -110,7 +121,7 @@ impl GameEvaluator {
     #[must_use]
     pub fn matchup_logit(&self, champion: Placed, enemy: Placed) -> f64 {
         let weight = Self::lane_weight(champion.1, enemy.1);
-        let points = self.duel_points(champion, enemy) * K_MATCHUP;
+        let points = self.duel_points(champion, enemy) * self.calibration.k_matchup;
         winrate_points_to_logit(points) * weight
     }
 
@@ -148,7 +159,7 @@ impl GameEvaluator {
     /// le signe est appliqué par l'appelant.
     #[must_use]
     pub fn synergy_logit(&self, champion: Placed, ally: Placed) -> f64 {
-        winrate_points_to_logit(self.synergy_points(champion, ally) * K_SYNERGY)
+        winrate_points_to_logit(self.synergy_points(champion, ally) * self.calibration.k_synergy)
     }
 
     /// Synergie de la paire en points de winrate rétrécis, sans `K_SYNERGY` (`synergy_points`).
@@ -184,7 +195,7 @@ impl GameEvaluator {
     /// Log-odds apporté à son camp par la force de `champion` (`intrinsic_logit`).
     #[must_use]
     pub fn intrinsic_logit(&self, champion: Placed) -> f64 {
-        winrate_points_to_logit(self.strength_points(champion) * K_INTRINSIC)
+        winrate_points_to_logit(self.strength_points(champion) * self.calibration.k_intrinsic)
     }
 
     /// Points de winrate que `champion` tire de ses adversaires habituels (ADR-004). `0.0` sans

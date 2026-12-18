@@ -45,10 +45,10 @@ pub const SHRINK_MAX_SIGNAL_VARIANCE: f64 = 100.0;
 
 /// (`analysis_config.K_MATCHUP`) Poids du delta2 des matchups dans le logit de draft (en points de
 /// victoire par point de winrate).
-pub const K_MATCHUP: f64 = 0.68;
+pub const DEFAULT_K_MATCHUP: f64 = 0.68;
 
 /// (`analysis_config.K_SYNERGY`) Poids du delta2 des synergies dans le logit de draft.
-pub const K_SYNERGY: f64 = 1.49;
+pub const DEFAULT_K_SYNERGY: f64 = 1.49;
 
 /// (`analysis_config.DECENT_MATCHUP_THRESHOLD`) Seuil de delta2 d'un matchup « correct ».
 pub const DECENT_MATCHUP_THRESHOLD: f64 = 0.0;
@@ -88,7 +88,7 @@ pub const USE_WEIGHTED_AVERAGE: bool = true;
 
 /// (`analysis_config.K_INTRINSIC`) Poids de la force intrinsèque d'un champion (SPEC-43) dans le
 /// logit de draft.
-pub const K_INTRINSIC: f64 = 0.83;
+pub const DEFAULT_K_INTRINSIC: f64 = 0.83;
 
 /// (`analysis_config.BLINDABILITY_MAIN_SHARE`) Part des parties d'un champion sur un poste pour
 /// l'y ranger (poste principal).

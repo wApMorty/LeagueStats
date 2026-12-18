@@ -53,7 +53,8 @@ Sondes :
   `win_probability`, `contributions` de chaque champion dans l'ordre, `duels` (`duel_points`,
   `matchup_logit`, `has_matchup_data` de chaque paire allié/ennemi), `synergies` (`synergy_points`,
   `synergy_logit` des paires de chaque camp), `champions` (`strength_points`, `intrinsic_logit`,
-  `draw_points`).
+  `draw_points`). Les `GAME_EVAL_CALIBRATED` premiers drafts sont rejoués sous les K de
+  `GAME_EVAL_CALIBRATION` (SPEC-68 tâche 372 a, entrée `calibration` : un artefact appliqué).
 - `mastery` : entrées synthétiques à graine fixe (3 joueurs, 12 champions, 300 parties) ; un cas par
   fonction pure (`part` : `shrink_k`, `masteries`, `term`, `win_points`, `ci95`, `decide`,
   `leave_one_out`, `matchup`, `logistic` avec bootstrap à 200 tirages).
@@ -366,6 +367,14 @@ CRAWL_PARITY_DB = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "crawl_parity
 CASES_DIR = PROJECT_ROOT / "tests" / "fixtures" / "parity" / "cases"
 TOLERANCE = {"float_abs": 1e-9}
 SUM_TOLERANCE = {"float_abs": 1e-6}
+# Calibration appliquée des derniers cas de `game_eval` : K du code réglés, version `+cal1`.
+GAME_EVAL_CALIBRATION = {
+    "K_MATCHUP": 0.9,
+    "K_SYNERGY": 1.2,
+    "MODEL_VERSION": "spec43-v1+cal1",
+    "K_INTRINSIC": 1.05,
+}
+GAME_EVAL_CALIBRATED = 5
 
 # Cas limites (espaces, apostrophes, alias, chaîne vide) absents de la base.
 EXTRA_CHAMPION_NAMES = ["Jarvan IV", "Kai'Sa", "Dr. Mundo", "MonkeyKing", "Wukong", ""]
@@ -990,52 +999,63 @@ def _evaluator(db: Database) -> tuple[game_eval.GameEvaluator, dict[str, float]]
 
 
 def _game_eval_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
-    """Sonde `game_eval` : termes, contributions et probabilité de chaque draft."""
+    """Sonde `game_eval` : termes, contributions et probabilité de chaque draft, puis des premiers
+    drafts sous une calibration appliquée (évaluateur neuf : ses caches portent les K)."""
     db = _memory_database(conn)
     evaluator, ks = _evaluator(db)
-    for draft in _eval_drafts(conn, db.get_all_champion_names()):
-        allies = [tuple(p) for p in draft["allies"]]
-        enemies = [tuple(p) for p in draft["enemies"]]
-        logit = evaluator.team_logit(allies, enemies)
-        output = {
-            "team_logit": logit,
-            "win_probability": evaluator.win_probability(allies, enemies),
-            "contributions": {
-                "allies": [
-                    evaluator.contribution(c, allies[:i], enemies) for i, c in enumerate(allies)
-                ],
-                "enemies": [
-                    evaluator.contribution(c, enemies[:i], ()) for i, c in enumerate(enemies)
-                ],
-            },
-            "duels": [
-                [
-                    evaluator.duel_points(a, e),
-                    evaluator.matchup_logit(a, e),
-                    evaluator.has_matchup_data(a, e),
-                ]
-                for a in allies
-                for e in enemies
+    drafts = _eval_drafts(conn, db.get_all_champion_names())
+    for draft in drafts:
+        yield {**ks, **draft}, _game_eval_output(evaluator, draft)
+    ks_calibrated = {k: v for k, v in GAME_EVAL_CALIBRATION.items() if k.startswith("K_")}
+    with mock.patch.multiple(analysis_config, **ks_calibrated):
+        calibrated, _ = _evaluator(db)
+        for draft in drafts[:GAME_EVAL_CALIBRATED]:
+            output = _game_eval_output(calibrated, draft)
+            yield {**ks, **draft, "calibration": GAME_EVAL_CALIBRATION}, output
+
+
+def _game_eval_output(evaluator: game_eval.GameEvaluator, draft: dict[str, Any]) -> dict[str, Any]:
+    """Termes, contributions et probabilité d'un draft de la sonde `game_eval`."""
+    allies = [tuple(p) for p in draft["allies"]]
+    enemies = [tuple(p) for p in draft["enemies"]]
+    logit = evaluator.team_logit(allies, enemies)
+    output = {
+        "team_logit": logit,
+        "win_probability": evaluator.win_probability(allies, enemies),
+        "contributions": {
+            "allies": [
+                evaluator.contribution(c, allies[:i], enemies) for i, c in enumerate(allies)
             ],
-            "synergies": [
-                [
-                    evaluator.synergy_points(team[i], team[j]),
-                    evaluator.synergy_logit(team[i], team[j]),
-                ]
-                for team in (allies, enemies)
-                for i in range(len(team))
-                for j in range(i + 1, len(team))
-            ],
-            "champions": [
-                [
-                    evaluator.strength_points(c),
-                    evaluator.intrinsic_logit(c),
-                    evaluator.draw_points(c),
-                ]
-                for c in (*allies, *enemies)
-            ],
-        }
-        yield {**ks, **draft}, output
+            "enemies": [evaluator.contribution(c, enemies[:i], ()) for i, c in enumerate(enemies)],
+        },
+        "duels": [
+            [
+                evaluator.duel_points(a, e),
+                evaluator.matchup_logit(a, e),
+                evaluator.has_matchup_data(a, e),
+            ]
+            for a in allies
+            for e in enemies
+        ],
+        "synergies": [
+            [
+                evaluator.synergy_points(team[i], team[j]),
+                evaluator.synergy_logit(team[i], team[j]),
+            ]
+            for team in (allies, enemies)
+            for i in range(len(team))
+            for j in range(i + 1, len(team))
+        ],
+        "champions": [
+            [
+                evaluator.strength_points(c),
+                evaluator.intrinsic_logit(c),
+                evaluator.draw_points(c),
+            ]
+            for c in (*allies, *enemies)
+        ],
+    }
+    return output
 
 
 def _mastery_data() -> list[dict[str, Any]]:
