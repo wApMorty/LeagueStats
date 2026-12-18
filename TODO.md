@@ -235,7 +235,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 |---|---|---:|---|---|
 | 375 | `import-legacy --final` (garde anti double import, crawl), `--check` de l'exécutable | 3 | SPEC-68 | ✅ (`settings.imported_from`, migration 0007 ; crawl vérifié vide avant toute écriture) |
 | 376 | `cargo xtask dist`, version 10.0.0, binaires Windows et Linux | 3 | 375 | ✅ (binaire Linux et `--check` des deux en CI, `rust.yml`) |
-| 377 | Import définitif, scrape et entraînement Rust par @pj35 ; début de `BASCULE.md` | 1 | 376 | ⬜ |
+| 377 | Import définitif, scrape et entraînement Rust par @pj35 ; début de `BASCULE.md` | 1 | 376 | ✅ 2026-12-18 : import écrits = lus (1 alerte, pool `custom`), scrape 843 pages en 93 s, modèle `wp-321ece3f` |
 | 378 | Période d'usage (2 semaines ou 20 parties), incidents corrigés au fil de l'eau | 2 | 377 | ⬜ |
 | 379 | Tag `python-final`, suppression du Python, cas de parité déplacés, CI Python retirée | 5 | 378 | ⬜ |
 | 380 | Docs et règles réécrites, ADR-005 terminé, `TODO.md`, CHANGELOG ; release 10.0.0 par `/release` | 3 | 379 | ⬜ |
