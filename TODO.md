@@ -234,7 +234,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
 | 375 | `import-legacy --final` (garde anti double import, crawl), `--check` de l'exécutable | 3 | SPEC-68 | ✅ (`settings.imported_from`, migration 0007 ; crawl vérifié vide avant toute écriture) |
-| 376 | `cargo xtask dist`, version 10.0.0, binaires Windows et Linux | 3 | 375 | ⬜ |
+| 376 | `cargo xtask dist`, version 10.0.0, binaires Windows et Linux | 3 | 375 | ✅ (binaire Linux et `--check` des deux en CI, `rust.yml`) |
 | 377 | Import définitif, scrape et entraînement Rust par @pj35 ; début de `BASCULE.md` | 1 | 376 | ⬜ |
 | 378 | Période d'usage (2 semaines ou 20 parties), incidents corrigés au fil de l'eau | 2 | 377 | ⬜ |
 | 379 | Tag `python-final`, suppression du Python, cas de parité déplacés, CI Python retirée | 5 | 378 | ⬜ |

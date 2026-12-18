@@ -1,8 +1,10 @@
 //! Tâches de développement du workspace. `cargo xtask layers` vérifie le graphe des couches
-//! (SPEC-61 §4.1) à partir de `cargo metadata` ; `cargo xtask shots` capture les écrans (SPEC-67).
+//! (SPEC-61 §4.1) à partir de `cargo metadata` ; `cargo xtask shots` capture les écrans (SPEC-67) ;
+//! `cargo xtask dist` construit l'exécutable portable dans `LeagueStatsCoach_Release/` (SPEC-69 §4.2).
 
 mod shots;
 
+use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
 use anyhow::{Context, Result, anyhow, bail};
@@ -177,14 +179,62 @@ fn layers() -> Result<()> {
     }
 }
 
+/// Binaire construit par `cargo tauri build` sous `workspace`, et sa copie dans
+/// `LeagueStatsCoach_Release/` à côté du workspace : `LeagueStatsCoach.exe` sous Windows,
+/// `leaguestats-coach` ailleurs.
+fn dist_paths(workspace: &Path, windows: bool) -> (PathBuf, PathBuf) {
+    let (built, copy) = if windows {
+        ("leaguestats.exe", "LeagueStatsCoach.exe")
+    } else {
+        ("leaguestats", "leaguestats-coach")
+    };
+    (
+        workspace.join("target").join("release").join(built),
+        workspace
+            .join("..")
+            .join("LeagueStatsCoach_Release")
+            .join(copy),
+    )
+}
+
+/// `cargo tauri build --no-bundle` (release, écrans compris), puis copie du binaire dans
+/// `LeagueStatsCoach_Release/`. La version est celle du workspace.
+// ponytail: `target/` en dur ; lire `cargo metadata` si CARGO_TARGET_DIR sert un jour.
+fn dist() -> Result<()> {
+    let workspace = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .context("dossier du workspace")?;
+    let status = Command::new("cargo")
+        .args(["tauri", "build", "--no-bundle"])
+        .current_dir(workspace.join("crates").join("ls-app"))
+        .status()
+        .context("lancement de `cargo tauri build` (tauri-cli et trunk installés ?)")?;
+    if !status.success() {
+        bail!("`cargo tauri build` a échoué ({status})");
+    }
+    let (built, copy) = dist_paths(workspace, cfg!(windows));
+    if let Some(dir) = copy.parent() {
+        std::fs::create_dir_all(dir).with_context(|| format!("création de {}", dir.display()))?;
+    }
+    std::fs::copy(&built, &copy)
+        .with_context(|| format!("copie de {} vers {}", built.display(), copy.display()))?;
+    println!(
+        "[OK] LeagueStats {} : {}",
+        env!("CARGO_PKG_VERSION"),
+        copy.display()
+    );
+    Ok(())
+}
+
 /// Route la sous-commande demandée.
 fn run() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("layers") => layers(),
         Some("shots") => shots::run(&args[1..]),
+        Some("dist") => dist(),
         _ => Err(anyhow!(
-            "usage : cargo xtask layers | cargo xtask shots [--all | --screens a,b [--python]] [--out dossier]"
+            "usage : cargo xtask layers | cargo xtask dist | cargo xtask shots [--all | --screens a,b [--python]] [--out dossier]"
         )),
     }
 }
@@ -242,6 +292,24 @@ mod tests {
         let errors = check_layers(&[edge("ls-app", "ls-parity", false)]).unwrap_err();
         assert_eq!(errors.len(), 1);
         assert!(errors[0].contains("ls-parity"));
+    }
+
+    #[test]
+    fn dist_copie_le_binaire_sous_le_nom_de_chaque_systeme() {
+        let ws = Path::new("ws");
+        let release = ws.join("..").join("LeagueStatsCoach_Release");
+        let built = ws.join("target").join("release");
+        assert_eq!(
+            dist_paths(ws, true),
+            (
+                built.join("leaguestats.exe"),
+                release.join("LeagueStatsCoach.exe")
+            )
+        );
+        assert_eq!(
+            dist_paths(ws, false),
+            (built.join("leaguestats"), release.join("leaguestats-coach"))
+        );
     }
 
     #[test]

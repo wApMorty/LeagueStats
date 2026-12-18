@@ -137,9 +137,16 @@ jobs:
         with:
           tool: trunk@0.22.2,tauri-cli@2.13.0
 
-      - name: Build the application
-        working-directory: rust/crates/ls-app
-        run: cargo tauri build --no-bundle
+      # Exécutable portable dans LeagueStatsCoach_Release/ (SPEC-69 §4.2).
+      - name: Build the application (xtask dist)
+        run: cargo xtask dist
+
+      # Bash : PowerShell n'attend pas un exe du sous-système Windows (fenêtre) et perd son code.
+      - name: Check the distributed binary (--check)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then exe=LeagueStatsCoach.exe; else exe=leaguestats-coach; fi
+          "../LeagueStatsCoach_Release/$exe" --check --db "$RUNNER_TEMP/check/db.db"
 
       # Sans client LoL, l'application reste ouverte et l'annonce (SPEC-67, critère 3).
       - name: Start the application without a League client
