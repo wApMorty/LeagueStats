@@ -1,0 +1,324 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "champions_inconnus",
+  "now_s": 1791288000,
+  "op": "social",
+  "replies": {
+   "/lol-chat/v1/conversations": [
+    {
+     "gameName": "Alpha",
+     "gameTag": "EUW",
+     "id": "ami-1@eu1.pvp.net",
+     "isMuted": false,
+     "lastMessage": "On se fait une flex ce soir ?",
+     "name": "Alpha",
+     "pid": "ami-1@eu1.pvp.net",
+     "type": "chat",
+     "unreadMessageCount": 2
+    },
+    {
+     "gameName": "Bravo",
+     "gameTag": "EUW",
+     "id": "ami-2@eu1.pvp.net",
+     "isMuted": true,
+     "lastMessage": "",
+     "name": "Bravo",
+     "pid": "ami-2@eu1.pvp.net",
+     "type": "chat",
+     "unreadMessageCount": 0
+    }
+   ],
+   "/lol-chat/v1/friends": [
+    {
+     "availability": "chat",
+     "displayGroupName": "**Default",
+     "gameName": "Alpha",
+     "gameTag": "EUW",
+     "groupName": "**Default",
+     "icon": 29,
+     "id": "ami-1@eu1.pvp.net",
+     "lol": {
+      "championId": "",
+      "gameQueueType": "",
+      "gameStatus": "outOfGame",
+      "level": "212",
+      "mapId": "",
+      "profileIcon": "29",
+      "rankedLeagueDivision": "II",
+      "rankedLeagueQueue": "RANKED_SOLO_5x5",
+      "rankedLeagueTier": "GOLD"
+     },
+     "name": "Alpha",
+     "note": "",
+     "pid": "ami-1@eu1.pvp.net",
+     "platformId": "EUW1",
+     "product": "league_of_legends",
+     "puuid": "puuid-test-0101",
+     "statusMessage": "Dispo pour une flex",
+     "summary": "",
+     "summonerId": 3001
+    },
+    {
+     "availability": "dnd",
+     "displayGroupName": "Jungle Squad",
+     "gameName": "Bravo",
+     "gameTag": "EUW",
+     "groupName": "Jungle Squad",
+     "icon": 29,
+     "id": "ami-2@eu1.pvp.net",
+     "lol": {
+      "championId": "64",
+      "gameQueueType": "RANKED_SOLO_5x5",
+      "gameStatus": "inGame",
+      "level": "212",
+      "mapId": "11",
+      "profileIcon": "29",
+      "rankedLeagueDivision": "IV",
+      "rankedLeagueQueue": "RANKED_SOLO_5x5",
+      "rankedLeagueTier": "EMERALD"
+     },
+     "name": "Bravo",
+     "note": "",
+     "pid": "ami-2@eu1.pvp.net",
+     "platformId": "EUW1",
+     "product": "league_of_legends",
+     "puuid": "puuid-test-0102",
+     "statusMessage": "",
+     "summary": "",
+     "summonerId": 3002
+    },
+    {
+     "availability": "away",
+     "displayGroupName": "Jungle Squad",
+     "gameName": "Charlie",
+     "gameTag": "EUW",
+     "groupName": "Jungle Squad",
+     "icon": 29,
+     "id": "ami-3@eu1.pvp.net",
+     "lol": {
+      "championId": "",
+      "gameQueueType": "",
+      "gameStatus": "outOfGame",
+      "level": "212",
+      "mapId": "",
+      "profileIcon": "29",
+      "rankedLeagueDivision": "II",
+      "rankedLeagueQueue": "RANKED_SOLO_5x5",
+      "rankedLeagueTier": "GOLD"
+     },
+     "name": "Charlie",
+     "note": "",
+     "pid": "ami-3@eu1.pvp.net",
+     "platformId": "EUW1",
+     "product": "league_of_legends",
+     "puuid": "puuid-test-0103",
+     "statusMessage": "",
+     "summary": "",
+     "summonerId": 3003
+    },
+    {
+     "availability": "mobile",
+     "displayGroupName": "**Default",
+     "gameName": "Delta",
+     "gameTag": "EUW",
+     "groupName": "**Default",
+     "icon": 29,
+     "id": "ami-4@eu1.pvp.net",
+     "lol": {
+      "championId": "",
+      "gameQueueType": "",
+      "gameStatus": "outOfGame",
+      "level": "212",
+      "mapId": "",
+      "profileIcon": "29",
+      "rankedLeagueDivision": "II",
+      "rankedLeagueQueue": "RANKED_SOLO_5x5",
+      "rankedLeagueTier": "GOLD"
+     },
+     "name": "Delta",
+     "note": "",
+     "pid": "ami-4@eu1.pvp.net",
+     "platformId": "EUW1",
+     "product": "league_of_legends",
+     "puuid": "puuid-test-0104",
+     "statusMessage": "",
+     "summary": "",
+     "summonerId": 3004
+    },
+    {
+     "availability": "offline",
+     "displayGroupName": "**Default",
+     "gameName": "Echo",
+     "gameTag": "EUW",
+     "groupName": "**Default",
+     "icon": 29,
+     "id": "ami-5@eu1.pvp.net",
+     "lol": {
+      "championId": "",
+      "gameQueueType": "",
+      "gameStatus": "",
+      "level": "212",
+      "mapId": "",
+      "profileIcon": "29",
+      "rankedLeagueDivision": "I",
+      "rankedLeagueQueue": "RANKED_SOLO_5x5",
+      "rankedLeagueTier": "SILVER"
+     },
+     "name": "Echo",
+     "note": "",
+     "pid": "ami-5@eu1.pvp.net",
+     "platformId": "EUW1",
+     "product": "league_of_legends",
+     "puuid": "puuid-test-0105",
+     "statusMessage": "",
+     "summary": "",
+     "summonerId": 3005
+    },
+    {
+     "availability": "offline",
+     "displayGroupName": "STATION",
+     "gameName": "Foxtrot",
+     "gameTag": "EUW",
+     "groupName": "STATION",
+     "icon": 29,
+     "id": "ami-6@eu1.pvp.net",
+     "lol": {
+      "championId": "",
+      "gameQueueType": "",
+      "gameStatus": "",
+      "level": "212",
+      "mapId": "",
+      "profileIcon": "29",
+      "rankedLeagueDivision": "II",
+      "rankedLeagueQueue": "RANKED_SOLO_5x5",
+      "rankedLeagueTier": "GOLD"
+     },
+     "name": "Foxtrot",
+     "note": "",
+     "pid": "ami-6@eu1.pvp.net",
+     "platformId": "EUW1",
+     "product": "league_of_legends",
+     "puuid": "puuid-test-0106",
+     "statusMessage": "",
+     "summary": "",
+     "summonerId": 3006
+    }
+   ],
+   "/lol-chat/v1/me": {
+    "availability": "chat",
+    "gameName": "Démo",
+    "gameTag": "EUW",
+    "icon": 7048,
+    "id": "moi@eu1.pvp.net",
+    "lol": {
+     "gameStatus": "outOfGame",
+     "level": "670",
+     "rankedLeagueDivision": "II",
+     "rankedLeagueQueue": "RANKED_SOLO_5x5",
+     "rankedLeagueTier": "DIAMOND"
+    },
+    "name": "Démo",
+    "platformId": "EUW1",
+    "puuid": "puuid-test-0001",
+    "statusMessage": "Dernier PO avant le split",
+    "summonerId": 2001
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "conversations": [
+   {
+    "last": "On se fait une flex ce soir ?",
+    "muted": false,
+    "name": "Alpha",
+    "unread": 2
+   },
+   {
+    "last": "",
+    "muted": true,
+    "name": "Bravo",
+    "unread": 0
+   }
+  ],
+  "in_game": [
+   {
+    "activity": "En partie · Classée solo/duo · Champion 64",
+    "icon": "/assets/profileicon/29.png",
+    "kind": "dnd",
+    "name": "Bravo",
+    "rank": "Émeraude IV",
+    "status": "Ne pas déranger",
+    "tag": "EUW"
+   }
+  ],
+  "me": {
+   "icon": "/assets/profileicon/7048.png",
+   "kind": "ok",
+   "message": "Dernier PO avant le split",
+   "name": "Démo",
+   "rank": "Diamant II",
+   "status": "En ligne",
+   "tag": "EUW"
+  },
+  "offline": [
+   {
+    "activity": "",
+    "icon": "/assets/profileicon/29.png",
+    "kind": "off",
+    "name": "Echo",
+    "rank": "Argent I",
+    "status": "Hors ligne",
+    "tag": "EUW"
+   },
+   {
+    "activity": "",
+    "icon": "/assets/profileicon/29.png",
+    "kind": "off",
+    "name": "Foxtrot",
+    "rank": "Or II",
+    "status": "Hors ligne",
+    "tag": "EUW"
+   }
+  ],
+  "online": [
+   {
+    "activity": "Dispo pour une flex",
+    "icon": "/assets/profileicon/29.png",
+    "kind": "ok",
+    "name": "Alpha",
+    "rank": "Or II",
+    "status": "En ligne",
+    "tag": "EUW"
+   },
+   {
+    "activity": "",
+    "icon": "/assets/profileicon/29.png",
+    "kind": "away",
+    "name": "Charlie",
+    "rank": "Or II",
+    "status": "Absent",
+    "tag": "EUW"
+   },
+   {
+    "activity": "",
+    "icon": "/assets/profileicon/29.png",
+    "kind": "mobile",
+    "name": "Delta",
+    "rank": "Or II",
+    "status": "Sur mobile",
+    "tag": "EUW"
+   }
+  ],
+  "summary": "6 amis · 4 connectés · 1 en partie",
+  "unread": 2
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,149 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "collection": {
+      "champions": [
+        {
+          "free": false,
+          "name": "Aatrox",
+          "portrait": "/assets/champion/Aatrox.png",
+          "roles": [
+            "Combattant"
+          ]
+        },
+        {
+          "free": false,
+          "name": "Ahri",
+          "portrait": "/assets/champion/Ahri.png",
+          "roles": [
+            "Mage",
+            "Assassin"
+          ]
+        },
+        {
+          "free": false,
+          "name": "Ambessa",
+          "portrait": "/assets/champion/Ambessa.png",
+          "roles": [
+            "Combattant",
+            "Assassin"
+          ]
+        },
+        {
+          "free": false,
+          "name": "Annie",
+          "portrait": "/assets/champion/Annie.png",
+          "roles": [
+            "Mage",
+            "Support"
+          ]
+        },
+        {
+          "free": false,
+          "name": "Jinx",
+          "portrait": "/assets/champion/Jinx.png",
+          "roles": [
+            "Tireur"
+          ]
+        },
+        {
+          "free": false,
+          "name": "Lee Sin",
+          "portrait": "/assets/champion/LeeSin.png",
+          "roles": [
+            "Combattant",
+            "Assassin"
+          ]
+        },
+        {
+          "free": false,
+          "name": "Malphite",
+          "portrait": "/assets/champion/Malphite.png",
+          "roles": [
+            "Tank",
+            "Mage"
+          ]
+        },
+        {
+          "free": false,
+          "name": "Sion",
+          "portrait": "/assets/champion/Sion.png",
+          "roles": [
+            "Tank",
+            "Combattant"
+          ]
+        }
+      ],
+      "role": null,
+      "roles": [
+        {
+          "active": false,
+          "key": "assassin",
+          "label": "Assassin"
+        },
+        {
+          "active": false,
+          "key": "fighter",
+          "label": "Combattant"
+        },
+        {
+          "active": false,
+          "key": "mage",
+          "label": "Mage"
+        },
+        {
+          "active": false,
+          "key": "marksman",
+          "label": "Tireur"
+        },
+        {
+          "active": false,
+          "key": "support",
+          "label": "Support"
+        },
+        {
+          "active": false,
+          "key": "tank",
+          "label": "Tank"
+        }
+      ],
+      "summary": "8 champions sur 8 possédés",
+      "tabs": [
+        {
+          "active": true,
+          "key": "champions",
+          "label": "Champions"
+        },
+        {
+          "active": false,
+          "key": "runes",
+          "label": "Pages de runes"
+        },
+        {
+          "active": false,
+          "key": "objets",
+          "label": "Sets d'objets"
+        }
+      ],
+      "view": "champions"
+    },
+    "get_motion": "reduit",
+    "minimize": null,
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

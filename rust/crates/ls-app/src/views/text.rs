@@ -1,5 +1,5 @@
 //! Textes des écrans : nombres à la française, âges, pluriels (`fr`, `signed` de `draft_view.py`, `ago`,
-//! `plural` de `data.py`, `clock` de `review.py`).
+//! `plural`, `thousands` de `data.py`, `clock` de `review.py`).
 
 use ls_domain::config::client::FR_MONTHS;
 
@@ -39,6 +39,23 @@ pub fn plural(count: usize, word: &str) -> String {
 #[must_use]
 pub fn clock(seconds: i64) -> String {
     format!("{:02}:{:02}", seconds / 60, seconds % 60)
+}
+
+/// Entier à la française : espace fine insécable entre les milliers (« 19 265 », `thousands`).
+#[must_use]
+pub fn thousands(value: i64) -> String {
+    let digits = value.unsigned_abs().to_string();
+    let mut grouped = String::new();
+    for (index, digit) in digits.chars().enumerate() {
+        if index > 0 && (digits.len() - index).is_multiple_of(3) {
+            grouped.push('\u{202f}');
+        }
+        grouped.push(digit);
+    }
+    if value < 0 {
+        grouped.insert(0, '-');
+    }
+    grouped
 }
 
 /// « 20 nov. » : jour et mois abrégé d'un instant en secondes depuis l'époque Unix (`date_fr`).

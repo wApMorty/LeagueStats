@@ -1,0 +1,24 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "runes_forme_inattendue",
+  "now_s": 1791288000,
+  "op": "collection",
+  "replies": {
+   "/lol-perks/v1/pages": {
+    "a": 1
+   }
+  },
+  "role": null,
+  "view": "runes"
+ },
+ "output": {
+  "state": "unavailable"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "sans_invocateur",
+  "now_s": 1791288000,
+  "op": "profile",
+  "replies": {
+   "/lol-challenges/v1/summary-player-data/local-player": {
+    "apexLeaderboardPosition": 0,
+    "categoryProgress": [
+     {
+      "category": "COLLECTION",
+      "current": 3535,
+      "level": "MASTER",
+      "max": 4200,
+      "positionPercentile": 0.2
+     },
+     {
+      "category": "TEAMWORK",
+      "current": 4235,
+      "level": "DIAMOND",
+      "max": 7735,
+      "positionPercentile": 1.2
+     },
+     {
+      "category": "EXPERTISE",
+      "current": 4870,
+      "level": "DIAMOND",
+      "max": 6715,
+      "positionPercentile": 4.7
+     },
+     {
+      "category": "VETERANCY",
+      "current": 3775,
+      "level": "DIAMOND",
+      "max": 6300,
+      "positionPercentile": 4.9
+     },
+     {
+      "category": "IMAGINATION",
+      "current": 2850,
+      "level": "DIAMOND",
+      "max": 4730,
+      "positionPercentile": 3.9
+     }
+    ],
+    "isApex": false,
+    "overallChallengeLevel": "DIAMOND",
+    "pointsUntilNextRank": 29680,
+    "positionPercentile": 3.4000000000000004,
+    "selectedChallengesString": "203302,302301,202101",
+    "title": {
+     "name": "Masterful"
+    },
+    "topChallenges": [
+     {
+      "category": "EXPERTISE",
+      "currentLevel": "MASTER",
+      "currentValue": 3674.0,
+      "description": "Get kills while more enemy champions than friendly ones are nearby",
+      "descriptionShort": "Get kills while outnumbered",
+      "id": 203302,
+      "name": "Never Tell Me the Odds",
+      "nextLevel": "GRANDMASTER",
+      "nextThreshold": 3740.0,
+      "percentile": 3.3000000000000003,
+      "pointsAwarded": 100
+     },
+     {
+      "category": "TEAMWORK",
+      "currentLevel": "MASTER",
+      "currentValue": 3869.0,
+      "description": "Take down champions after waiting in a brush with at least one ally for at least 3 seconds",
+      "descriptionShort": "Get takedowns with an ally after hiding in brush for 3+s",
+      "id": 302301,
+      "name": "Brush Fanatic",
+      "nextLevel": "GRANDMASTER",
+      "nextThreshold": 4015.0,
+      "percentile": 4.1000000000000005,
+      "pointsAwarded": 100
+     },
+     {
+      "category": "EXPERTISE",
+      "currentLevel": "MASTER",
+      "currentValue": 106.0,
+      "description": "Win games where you were at least 100CS ahead of your role opponent at any point in the game",
+      "descriptionShort": "Win games with 100+ more CS than role opponent",
+      "id": 202101,
+      "name": "Flame Horizon",
+      "nextLevel": "GRANDMASTER",
+      "nextThreshold": 115.0,
+      "percentile": 1.4000000000000001,
+      "pointsAwarded": 100
+     }
+    ],
+    "totalChallengeScore": 19265
+   },
+   "/lol-ranked/v1/current-ranked-stats": {
+    "queues": [
+     {
+      "division": "II",
+      "highestDivision": "NA",
+      "highestTier": "MASTER",
+      "isProvisional": false,
+      "leaguePoints": 49,
+      "losses": 370,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "NA",
+      "previousSeasonEndTier": "MASTER",
+      "provisionalGamesRemaining": 0,
+      "queueType": "RANKED_SOLO_5x5",
+      "tier": "DIAMOND",
+      "wins": 369
+     },
+     {
+      "division": "I",
+      "highestDivision": "III",
+      "highestTier": "DIAMOND",
+      "isProvisional": false,
+      "leaguePoints": 75,
+      "losses": 12,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "IV",
+      "previousSeasonEndTier": "DIAMOND",
+      "provisionalGamesRemaining": 0,
+      "queueType": "RANKED_FLEX_SR",
+      "tier": "EMERALD",
+      "wins": 9
+     },
+     {
+      "division": "NA",
+      "highestDivision": "NA",
+      "highestTier": "",
+      "isProvisional": true,
+      "leaguePoints": 0,
+      "losses": 0,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "IV",
+      "previousSeasonEndTier": "PLATINUM",
+      "provisionalGamesRemaining": 5,
+      "queueType": "RANKED_TFT",
+      "tier": "",
+      "wins": 0
+     }
+    ]
+   },
+   "/lol-regalia/v2/current-summoner/regalia": {
+    "bannerType": "lastSeasonHighestRank",
+    "crestType": "prestige",
+    "highestRankedEntry": {
+     "division": "II",
+     "queueType": "RANKED_SOLO_5x5",
+     "splitRewardLevel": 0,
+     "tier": "DIAMOND"
+    },
+    "lastSeasonHighestRank": "MASTER",
+    "preferredBannerType": "lastSeasonHighestRank",
+    "preferredCrestType": "prestige",
+    "profileIconId": 7048,
+    "selectedPrestigeCrest": 19,
+    "summonerLevel": 670
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "state": "unavailable"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

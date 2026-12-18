@@ -37,6 +37,14 @@ pub(crate) const SCENES: &[(&str, &str)] = &[
     ("rang", include_str!("../../demo/rang.json")),
     ("progression", include_str!("../../demo/progression.json")),
     ("calibrage", include_str!("../../demo/calibrage.json")),
+    ("profil", include_str!("../../demo/profil.json")),
+    ("historique", include_str!("../../demo/historique.json")),
+    (
+        "historique-partie",
+        include_str!("../../demo/historique-partie.json"),
+    ),
+    ("collection", include_str!("../../demo/collection.json")),
+    ("social", include_str!("../../demo/social.json")),
 ];
 
 /// La charge `name` de la section `section` (`commands` ou `events`) de la scène.

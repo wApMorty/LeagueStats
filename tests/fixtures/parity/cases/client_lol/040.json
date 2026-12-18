@@ -1,0 +1,74 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "champions_vides",
+  "now_s": 1791288000,
+  "op": "collection",
+  "replies": {
+   "/lol-champions/v1/owned-champions-minimal": []
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "champions": [],
+  "role": null,
+  "roles": [
+   {
+    "active": false,
+    "key": "assassin",
+    "label": "Assassin"
+   },
+   {
+    "active": false,
+    "key": "fighter",
+    "label": "Combattant"
+   },
+   {
+    "active": false,
+    "key": "mage",
+    "label": "Mage"
+   },
+   {
+    "active": false,
+    "key": "marksman",
+    "label": "Tireur"
+   },
+   {
+    "active": false,
+    "key": "support",
+    "label": "Support"
+   },
+   {
+    "active": false,
+    "key": "tank",
+    "label": "Tank"
+   }
+  ],
+  "summary": "0 champion sur 0 possédés",
+  "tabs": [
+   {
+    "active": true,
+    "key": "champions",
+    "label": "Champions"
+   },
+   {
+    "active": false,
+    "key": "runes",
+    "label": "Pages de runes"
+   },
+   {
+    "active": false,
+    "key": "objets",
+    "label": "Sets d'objets"
+   }
+  ],
+  "view": "champions"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

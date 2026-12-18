@@ -73,11 +73,11 @@ pub(crate) const NAV: [NavGroup; 3] = [
         label: "Client",
         hue: 245,
         items: &[
-            item("profil", "Profil", "ᛒ", 245, None),
-            item("historique", "Historique", "ᛁ", 55, None),
-            item("collection", "Collection", "ᚲ", 85, None),
+            item("profil", "Profil", "ᛒ", 245, Some("/profil")),
+            item("historique", "Historique", "ᛁ", 55, Some("/historique")),
+            item("collection", "Collection", "ᚲ", 85, Some("/collection")),
             item("lobby", "Lobby", "ᚹ", 290, None),
-            item("social", "Social", "ᛜ", 165, None),
+            item("social", "Social", "ᛜ", 165, Some("/social")),
         ],
     },
 ];
@@ -212,6 +212,11 @@ mod tests {
             ("/rang", Some("rang")),
             ("/progression", Some("progression")),
             ("/calibration", Some("calibration")),
+            ("/profil", Some("profil")),
+            ("/historique", Some("historique")),
+            ("/historique/8004684141", Some("historique")),
+            ("/collection", Some("collection")),
+            ("/social", Some("social")),
             ("/inconnue", None),
             ("", None),
         ] {
@@ -241,7 +246,11 @@ mod tests {
                 "/plans",
                 "/strategies",
                 "/en-partie",
-                "/postgame"
+                "/postgame",
+                "/profil",
+                "/historique",
+                "/collection",
+                "/social"
             ]
         );
         let total: usize = NAV.iter().map(|group| group.items.len()).sum();

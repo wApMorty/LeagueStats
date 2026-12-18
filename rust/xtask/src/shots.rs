@@ -54,7 +54,7 @@ struct Scene {
 /// Les écrans, dans l'ordre de l'index ; `route` est celle du scénario de `scripts/demo/`, sauf `file` :
 /// la file se montre dans la barre de titre de l'accueil (`ROUTES` de `demo_views.py`). Les scènes des écrans
 /// de la phase 6b sont celles de `SCREENS` de `demo_views.py`, avec leur route.
-const SCENES: [Scene; 22] = [
+const SCENES: [Scene; 27] = [
     Scene {
         screen: "home",
         name: "accueil",
@@ -167,6 +167,32 @@ const SCENES: [Scene; 22] = [
         screen: "calibration",
         name: "calibrage",
         route: "/calibration",
+    },
+    // La page d'une partie de l'historique : `DEMO_GAME` de `scripts/parity/client_lol.py`.
+    Scene {
+        screen: "profile",
+        name: "profil",
+        route: "/profil",
+    },
+    Scene {
+        screen: "history",
+        name: "historique",
+        route: "/historique",
+    },
+    Scene {
+        screen: "history_game",
+        name: "historique-partie",
+        route: "/historique/8004676222",
+    },
+    Scene {
+        screen: "collection",
+        name: "collection",
+        route: "/collection",
+    },
+    Scene {
+        screen: "social",
+        name: "social",
+        route: "/social",
     },
 ];
 
@@ -573,7 +599,12 @@ mod tests {
                 "game",
                 "rank",
                 "progression",
-                "calibration"
+                "calibration",
+                "profile",
+                "history",
+                "history_game",
+                "collection",
+                "social"
             ]
         );
         assert_eq!(options.out, Path::new("/depot").join(DEFAULT_OUT));

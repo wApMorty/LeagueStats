@@ -15,7 +15,7 @@ use ls_domain::config::client::{ROLE_LABELS, SCRAPE_TIERS};
 use ls_domain::view::{DataLane, DataLast, DataLastLane, DataOutcome, DataView};
 use serde_json::Value;
 
-use super::text::{ago, date_fr, plural};
+use super::text::{ago, date_fr, plural, thousands};
 use crate::update::{RunState, Snapshot, Step};
 
 /// Ce que le dernier passage affiche, tel que lu en base.
@@ -75,22 +75,6 @@ fn lane_label(label: &str) -> &str {
 )]
 fn minutes(seconds: f64) -> i64 {
     ((seconds / 60.0).round_ties_even() as i64).max(1)
-}
-
-/// Entier à la française : espace fine insécable entre les milliers (« 19 265 », `thousands`).
-fn thousands(value: i64) -> String {
-    let digits = value.unsigned_abs().to_string();
-    let mut grouped = String::new();
-    for (index, digit) in digits.chars().enumerate() {
-        if index > 0 && (digits.len() - index).is_multiple_of(3) {
-            grouped.push('\u{202f}');
-        }
-        grouped.push(digit);
-    }
-    if value < 0 {
-        grouped.insert(0, '-');
-    }
-    grouped
 }
 
 /// Issue du dernier run de la session (`_outcome`) ; `None` tant qu'aucun run ne s'est terminé.

@@ -1,0 +1,110 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "minimize": null,
+    "set_motion": null,
+    "social": {
+      "conversations": [
+        {
+          "last": "On se fait une flex ce soir ?",
+          "muted": false,
+          "name": "Alpha",
+          "unread": 2
+        },
+        {
+          "last": "",
+          "muted": true,
+          "name": "Bravo",
+          "unread": 0
+        }
+      ],
+      "in_game": [
+        {
+          "activity": "En partie · Classée solo/duo · Lee Sin",
+          "icon": "/assets/profileicon/29.png",
+          "kind": "dnd",
+          "name": "Bravo",
+          "rank": "Émeraude IV",
+          "status": "Ne pas déranger",
+          "tag": "EUW"
+        }
+      ],
+      "me": {
+        "icon": "/assets/profileicon/7048.png",
+        "kind": "ok",
+        "message": "Dernier PO avant le split",
+        "name": "Démo",
+        "rank": "Diamant II",
+        "status": "En ligne",
+        "tag": "EUW"
+      },
+      "offline": [
+        {
+          "activity": "",
+          "icon": "/assets/profileicon/29.png",
+          "kind": "off",
+          "name": "Echo",
+          "rank": "Argent I",
+          "status": "Hors ligne",
+          "tag": "EUW"
+        },
+        {
+          "activity": "",
+          "icon": "/assets/profileicon/29.png",
+          "kind": "off",
+          "name": "Foxtrot",
+          "rank": "Or II",
+          "status": "Hors ligne",
+          "tag": "EUW"
+        }
+      ],
+      "online": [
+        {
+          "activity": "Dispo pour une flex",
+          "icon": "/assets/profileicon/29.png",
+          "kind": "ok",
+          "name": "Alpha",
+          "rank": "Or II",
+          "status": "En ligne",
+          "tag": "EUW"
+        },
+        {
+          "activity": "",
+          "icon": "/assets/profileicon/29.png",
+          "kind": "away",
+          "name": "Charlie",
+          "rank": "Or II",
+          "status": "Absent",
+          "tag": "EUW"
+        },
+        {
+          "activity": "",
+          "icon": "/assets/profileicon/29.png",
+          "kind": "mobile",
+          "name": "Delta",
+          "rank": "Or II",
+          "status": "Sur mobile",
+          "tag": "EUW"
+        }
+      ],
+      "summary": "6 amis · 4 connectés · 1 en partie",
+      "unread": 2
+    },
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

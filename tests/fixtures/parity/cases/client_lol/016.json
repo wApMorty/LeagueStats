@@ -1,0 +1,76 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "sans_file_suivie",
+  "now_s": 1791288000,
+  "op": "profile",
+  "replies": {
+   "/lol-ranked/v1/current-ranked-stats": {
+    "queues": [
+     {
+      "division": "NA",
+      "highestDivision": "NA",
+      "highestTier": "",
+      "isProvisional": true,
+      "leaguePoints": 0,
+      "losses": 0,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "IV",
+      "previousSeasonEndTier": "PLATINUM",
+      "provisionalGamesRemaining": 5,
+      "queueType": "RANKED_TFT",
+      "tier": "",
+      "wins": 0
+     }
+    ]
+   },
+   "/lol-summoner/v1/current-summoner": {
+    "accountId": 1001,
+    "displayName": "Démo",
+    "gameName": "Démo",
+    "internalName": "",
+    "nameChangeFlag": false,
+    "percentCompleteForNextLevel": 64,
+    "privacy": "PUBLIC",
+    "profileIconId": 7048,
+    "puuid": "puuid-test-0001",
+    "rerollPoints": {
+     "currentPoints": 0,
+     "maxRolls": 2,
+     "numberOfRolls": 0,
+     "pointsCostToRoll": 250,
+     "pointsToReroll": 250
+    },
+    "summonerId": 2001,
+    "summonerLevel": 670,
+    "tagLine": "EUW",
+    "unnamed": false,
+    "xpSinceLastLevel": 2226,
+    "xpUntilNextLevel": 3456
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "challenges": null,
+  "icon": "/assets/profileicon/7048.png",
+  "level": 670,
+  "name": "Démo",
+  "privacy": "Profil public",
+  "queues": [],
+  "regalia": null,
+  "tag": "EUW",
+  "xp": {
+   "percent": 64,
+   "since": "2 226",
+   "until": "3 456"
+  }
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

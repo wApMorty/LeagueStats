@@ -252,6 +252,10 @@ Sondes :
   Calibration du client. `rank_view`, `progression_view` et `calibration_view` de `data.py` (avec `trends`,
   `patterns`, `diagnose` et les graphiques de `charts.py`) sur des photos, des lignes d'historique et des
   prédictions fictives. Entrée discriminée par `op` (`rank`, `progression`, `calibration`).
+- `client_lol` (SPEC-68 §4, tâche 373 a, `client_lol.py`) : les écrans Profil, Historique, Collection et Social
+  du client. `read_profile`, `read_history`, `read_game`, `read_collection` et `read_social` de `src/client/`
+  sur les réponses figées de `scripts/demo/lcu/`, variées par cas. Entrée discriminée par `op` (`profile`,
+  `history`, `game`, `collection`, `social`).
 
 USAGE:
     python -m scripts.parity.dump              # toutes les sondes
@@ -282,6 +286,7 @@ from scripts.parity import (
     client_home,
     client_ingame,
     client_loadout,
+    client_lol,
     client_meta,
     client_plans,
     client_pool,
@@ -5365,6 +5370,7 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "client_plans": client_plans.cases,
     "client_games": client_games.cases,
     "client_progress": client_progress.cases,
+    "client_lol": client_lol.cases,
 }
 
 

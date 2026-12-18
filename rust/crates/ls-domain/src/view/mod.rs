@@ -2,6 +2,7 @@
 //! textes déjà formatés. Les champs portent les noms des dictionnaires du client Python, pour que son
 //! JSON serve de sortie attendue aux sondes de parité et de données au mode `demo`.
 
+mod client;
 mod data;
 mod draft;
 mod games;
@@ -18,6 +19,12 @@ mod queue;
 mod status;
 mod strategies;
 
+pub use client::{
+    ChallengeCategory, Challenges, CollectionChip, CollectionView, Conversation, Friend,
+    HistoryBan, HistoryGame, HistoryPlayer, HistoryRow, HistoryTeam, HistoryView, ItemSetCard,
+    LcuState, OwnedChampion, ProfileQueue, ProfileView, RunePageCard, Screen, SetBlock,
+    SetChampion, SocialMe, SocialView, TopChallenge, Xp,
+};
 pub use data::{DataLane, DataLast, DataLastLane, DataOutcome, DataView};
 pub use draft::{
     Balance, BanCard, BanSlot, Empty, Me, Member, PickAdvice, RecCard, Seals, SkinCard, SkinRow,

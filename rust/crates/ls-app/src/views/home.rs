@@ -218,10 +218,15 @@ pub async fn axes_view(
 
 /// « Émeraude II » ; sans division à partir de Maître (`tier_name`).
 pub(crate) fn tier_name(shot: &RankShot) -> String {
-    let known = TIERS.iter().position(|(code, _, _)| *code == shot.tier);
+    tier_label(&shot.tier, shot.division.as_deref())
+}
+
+/// Le palier et sa division, d'après leurs codes (`tier_name` du Python sur `{tier, division}`).
+pub(crate) fn tier_label(tier: &str, division: Option<&str>) -> String {
+    let known = TIERS.iter().position(|(code, _, _)| *code == tier);
     let name = known.map_or_else(
         || {
-            let mut chars = shot.tier.chars();
+            let mut chars = tier.chars();
             chars.next().map_or_else(String::new, |first| {
                 first
                     .to_uppercase()
@@ -235,7 +240,7 @@ pub(crate) fn tier_name(shot: &RankShot) -> String {
     let top = known
         .zip(master)
         .is_some_and(|(index, master)| index >= master);
-    match shot.division.as_deref() {
+    match division {
         Some(division) if !division.is_empty() && !top => format!("{name} {division}"),
         _ => name,
     }

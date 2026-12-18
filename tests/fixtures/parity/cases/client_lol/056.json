@@ -1,0 +1,67 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "ami_illisible",
+  "now_s": 1791288000,
+  "op": "social",
+  "replies": {
+   "/lol-chat/v1/conversations": [
+    {
+     "gameName": "Alpha",
+     "gameTag": "EUW",
+     "id": "ami-1@eu1.pvp.net",
+     "isMuted": false,
+     "lastMessage": "On se fait une flex ce soir ?",
+     "name": "Alpha",
+     "pid": "ami-1@eu1.pvp.net",
+     "type": "chat",
+     "unreadMessageCount": 2
+    },
+    {
+     "gameName": "Bravo",
+     "gameTag": "EUW",
+     "id": "ami-2@eu1.pvp.net",
+     "isMuted": true,
+     "lastMessage": "",
+     "name": "Bravo",
+     "pid": "ami-2@eu1.pvp.net",
+     "type": "chat",
+     "unreadMessageCount": 0
+    }
+   ],
+   "/lol-chat/v1/friends": [
+    "texte"
+   ],
+   "/lol-chat/v1/me": {
+    "availability": "chat",
+    "gameName": "Démo",
+    "gameTag": "EUW",
+    "icon": 7048,
+    "id": "moi@eu1.pvp.net",
+    "lol": {
+     "gameStatus": "outOfGame",
+     "level": "670",
+     "rankedLeagueDivision": "II",
+     "rankedLeagueQueue": "RANKED_SOLO_5x5",
+     "rankedLeagueTier": "DIAMOND"
+    },
+    "name": "Démo",
+    "platformId": "EUW1",
+    "puuid": "puuid-test-0001",
+    "statusMessage": "Dernier PO avant le split",
+    "summonerId": 2001
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "state": "unavailable"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

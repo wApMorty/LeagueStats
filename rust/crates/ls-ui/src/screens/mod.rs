@@ -2,6 +2,7 @@
 //! Ceux de la phase 6b n'ont pas tous leur route : leur entrée de navigation est alors grisée.
 
 mod calibration;
+mod client;
 mod data;
 mod draft;
 mod error;
@@ -37,6 +38,7 @@ pub(crate) use queue::QueueChips;
 pub(crate) use status::{ClientChip, PhasePill, closed};
 
 use calibration::Calibration;
+use client::{Collection, History, HistoryGame, Profile, Social};
 use data::Data;
 use draft::Draft;
 use error::ErrorPage;
@@ -103,6 +105,11 @@ pub(crate) fn Screens() -> impl IntoView {
             <Route path=path!("/parties/:id") view=Game />
             <Route path=path!("/postgame") view=Postgame />
             <Route path=path!("/en-partie") view=InGame />
+            <Route path=path!("/profil") view=Profile />
+            <Route path=path!("/historique") view=History />
+            <Route path=path!("/historique/:id") view=HistoryGame />
+            <Route path=path!("/collection") view=Collection />
+            <Route path=path!("/social") view=Social />
         </Routes>
     }
 }

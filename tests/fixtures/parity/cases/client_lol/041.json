@@ -1,0 +1,20 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "champions_absents",
+  "now_s": 1791288000,
+  "op": "collection",
+  "replies": {},
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "state": "unavailable"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

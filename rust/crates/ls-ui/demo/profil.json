@@ -1,0 +1,167 @@
+{
+  "commands": {
+    "client_status": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    },
+    "close": null,
+    "get_motion": "reduit",
+    "minimize": null,
+    "profile": {
+      "challenges": {
+        "categories": [
+          {
+            "current": "3 535",
+            "level": "Maître",
+            "max": "4 200",
+            "name": "Collection",
+            "percent": 84
+          },
+          {
+            "current": "4 235",
+            "level": "Diamant",
+            "max": "7 735",
+            "name": "Esprit d'équipe",
+            "percent": 55
+          },
+          {
+            "current": "4 870",
+            "level": "Diamant",
+            "max": "6 715",
+            "name": "Expertise",
+            "percent": 73
+          },
+          {
+            "current": "3 775",
+            "level": "Diamant",
+            "max": "6 300",
+            "name": "Ancienneté",
+            "percent": 60
+          },
+          {
+            "current": "2 850",
+            "level": "Diamant",
+            "max": "4 730",
+            "name": "Imagination",
+            "percent": 60
+          }
+        ],
+        "level": "Diamant",
+        "missing": "29 680",
+        "percentile": "3,4",
+        "score": "19 265",
+        "title": "Masterful",
+        "top": [
+          {
+            "level": "Maître",
+            "name": "Never Tell Me the Odds",
+            "next": "3 740",
+            "percentile": "3,3",
+            "text": "Get kills while outnumbered",
+            "value": "3 674"
+          },
+          {
+            "level": "Maître",
+            "name": "Brush Fanatic",
+            "next": "4 015",
+            "percentile": "4,1",
+            "text": "Get takedowns with an ally after hiding in brush for 3+s",
+            "value": "3 869"
+          },
+          {
+            "level": "Maître",
+            "name": "Flame Horizon",
+            "next": "115",
+            "percentile": "1,4",
+            "text": "Win games with 100+ more CS than role opponent",
+            "value": "106"
+          }
+        ]
+      },
+      "icon": "/assets/profileicon/7048.png",
+      "level": 670,
+      "name": "Démo",
+      "privacy": "Profil public",
+      "queues": [
+        {
+          "empty": false,
+          "hue": 160,
+          "lp": 49,
+          "name": "Classée solo/duo",
+          "note": "Plus haut atteint : Maître",
+          "spin": 120,
+          "stats": [
+            [
+              "369",
+              "victoires"
+            ],
+            [
+              "370",
+              "défaites"
+            ],
+            [
+              "50 %",
+              "taux de victoire"
+            ]
+          ],
+          "tier": "Diamant II"
+        },
+        {
+          "empty": false,
+          "hue": 290,
+          "lp": 75,
+          "name": "Classée flexible",
+          "note": "Plus haut atteint : Diamant III",
+          "spin": -120,
+          "stats": [
+            [
+              "9",
+              "victoires"
+            ],
+            [
+              "12",
+              "défaites"
+            ],
+            [
+              "43 %",
+              "taux de victoire"
+            ]
+          ],
+          "tier": "Émeraude I"
+        }
+      ],
+      "regalia": [
+        [
+          "Rang le plus élevé",
+          "Diamant II"
+        ],
+        [
+          "Saison précédente",
+          "Maître"
+        ],
+        [
+          "Emblème de prestige",
+          "n° 19"
+        ]
+      ],
+      "tag": "EUW",
+      "xp": {
+        "percent": 64,
+        "since": "2 226",
+        "until": "3 456"
+      }
+    },
+    "set_motion": null,
+    "start_dragging": null,
+    "start_resize_dragging": null,
+    "toggle_maximize": null
+  },
+  "events": {
+    "phase": {
+      "kind": "idle",
+      "label": "Hors partie",
+      "open": true
+    }
+  }
+}

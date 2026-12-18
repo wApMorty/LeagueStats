@@ -1,0 +1,153 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "sans_regalia",
+  "now_s": 1791288000,
+  "op": "profile",
+  "replies": {
+   "/lol-ranked/v1/current-ranked-stats": {
+    "queues": [
+     {
+      "division": "II",
+      "highestDivision": "NA",
+      "highestTier": "MASTER",
+      "isProvisional": false,
+      "leaguePoints": 49,
+      "losses": 370,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "NA",
+      "previousSeasonEndTier": "MASTER",
+      "provisionalGamesRemaining": 0,
+      "queueType": "RANKED_SOLO_5x5",
+      "tier": "DIAMOND",
+      "wins": 369
+     },
+     {
+      "division": "I",
+      "highestDivision": "III",
+      "highestTier": "DIAMOND",
+      "isProvisional": false,
+      "leaguePoints": 75,
+      "losses": 12,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "IV",
+      "previousSeasonEndTier": "DIAMOND",
+      "provisionalGamesRemaining": 0,
+      "queueType": "RANKED_FLEX_SR",
+      "tier": "EMERALD",
+      "wins": 9
+     },
+     {
+      "division": "NA",
+      "highestDivision": "NA",
+      "highestTier": "",
+      "isProvisional": true,
+      "leaguePoints": 0,
+      "losses": 0,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "IV",
+      "previousSeasonEndTier": "PLATINUM",
+      "provisionalGamesRemaining": 5,
+      "queueType": "RANKED_TFT",
+      "tier": "",
+      "wins": 0
+     }
+    ]
+   },
+   "/lol-summoner/v1/current-summoner": {
+    "accountId": 1001,
+    "displayName": "Démo",
+    "gameName": "Démo",
+    "internalName": "",
+    "nameChangeFlag": false,
+    "percentCompleteForNextLevel": 64,
+    "privacy": "PUBLIC",
+    "profileIconId": 7048,
+    "puuid": "puuid-test-0001",
+    "rerollPoints": {
+     "currentPoints": 0,
+     "maxRolls": 2,
+     "numberOfRolls": 0,
+     "pointsCostToRoll": 250,
+     "pointsToReroll": 250
+    },
+    "summonerId": 2001,
+    "summonerLevel": 670,
+    "tagLine": "EUW",
+    "unnamed": false,
+    "xpSinceLastLevel": 2226,
+    "xpUntilNextLevel": 3456
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "challenges": null,
+  "icon": "/assets/profileicon/7048.png",
+  "level": 670,
+  "name": "Démo",
+  "privacy": "Profil public",
+  "queues": [
+   {
+    "empty": false,
+    "hue": 160,
+    "lp": 49,
+    "name": "Classée solo/duo",
+    "note": "Plus haut atteint : Maître",
+    "spin": 120,
+    "stats": [
+     [
+      "369",
+      "victoires"
+     ],
+     [
+      "370",
+      "défaites"
+     ],
+     [
+      "50 %",
+      "taux de victoire"
+     ]
+    ],
+    "tier": "Diamant II"
+   },
+   {
+    "empty": false,
+    "hue": 290,
+    "lp": 75,
+    "name": "Classée flexible",
+    "note": "Plus haut atteint : Diamant III",
+    "spin": -120,
+    "stats": [
+     [
+      "9",
+      "victoires"
+     ],
+     [
+      "12",
+      "défaites"
+     ],
+     [
+      "43 %",
+      "taux de victoire"
+     ]
+    ],
+    "tier": "Émeraude I"
+   }
+  ],
+  "regalia": null,
+  "tag": "EUW",
+  "xp": {
+   "percent": 64,
+   "since": "2 226",
+   "until": "3 456"
+  }
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

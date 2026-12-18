@@ -1,0 +1,41 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "runes_vides",
+  "now_s": 1791288000,
+  "op": "collection",
+  "replies": {
+   "/lol-perks/v1/pages": []
+  },
+  "role": null,
+  "view": "runes"
+ },
+ "output": {
+  "pages": [],
+  "summary": "0 page de runes",
+  "tabs": [
+   {
+    "active": false,
+    "key": "champions",
+    "label": "Champions"
+   },
+   {
+    "active": true,
+    "key": "runes",
+    "label": "Pages de runes"
+   },
+   {
+    "active": false,
+    "key": "objets",
+    "label": "Sets d'objets"
+   }
+  ],
+  "view": "runes"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

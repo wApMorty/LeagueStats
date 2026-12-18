@@ -1,0 +1,309 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [
+   [
+    64,
+    "LeeSin",
+    "LeeSin"
+   ],
+   [
+    83,
+    "Yorick",
+    "Yorick"
+   ]
+  ],
+  "game_id": 0,
+  "label": "amis_varies",
+  "now_s": 1791288000,
+  "op": "social",
+  "replies": {
+   "/lol-chat/v1/conversations": [
+    {
+     "gameName": "Alpha",
+     "isMuted": true,
+     "lastMessage": "  Un très long message pour la conversation, Un très long message pour la conversation, Un très long message pour la conversation, Un très long message pour la conversation, fin.  ",
+     "unreadMessageCount": "3"
+    },
+    {
+     "name": "Anonyme",
+     "unreadMessageCount": null
+    },
+    {
+     "gameName": "Bravo",
+     "lastMessage": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "unreadMessageCount": 1
+    },
+    {
+     "gameName": "Charlie",
+     "lastMessage": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    }
+   ],
+   "/lol-chat/v1/friends": [
+    {
+     "availability": "mobile",
+     "gameName": "zèbre",
+     "gameTag": "EUW",
+     "icon": 29,
+     "lol": {
+      "gameStatus": "hosting_RANKED",
+      "rankedLeagueDivision": "NA",
+      "rankedLeagueTier": "MASTER"
+     }
+    },
+    {
+     "availability": "xx",
+     "gameName": "Écho",
+     "gameTag": "EUW",
+     "lol": {},
+     "statusMessage": "Absent du clavier"
+    },
+    {
+     "availability": "chat",
+     "gameName": "Delta",
+     "gameTag": "EUW",
+     "lol": {
+      "championId": "64",
+      "gameStatus": "inGame",
+      "queueId": "450"
+     }
+    },
+    {
+     "availability": "chat",
+     "gameName": "Charlie",
+     "gameTag": "EUW",
+     "lol": {
+      "championId": "0",
+      "gameStatus": "inGame",
+      "queueId": 420
+     }
+    },
+    {
+     "availability": "chat",
+     "gameName": "bravo",
+     "gameTag": "EUW",
+     "lol": {
+      "championId": 83,
+      "gameStatus": "inGame",
+      "queueId": "99999"
+     }
+    },
+    {
+     "availability": "away",
+     "gameName": "Alpha",
+     "gameTag": "EUW",
+     "lol": {
+      "gameQueueType": "RANKED_FLEX_SR",
+      "gameStatus": "inGame"
+     }
+    },
+    {
+     "availability": "offline",
+     "gameName": "Foxtrot",
+     "gameTag": "EUW",
+     "lol": {
+      "gameStatus": "inGame",
+      "rankedLeagueDivision": "",
+      "rankedLeagueTier": "GOLD"
+     }
+    },
+    {
+     "availability": "chat",
+     "gameName": "Golf",
+     "gameTag": "EUW",
+     "lol": {
+      "gameStatus": "championSelect"
+     }
+    },
+    {
+     "availability": "chat",
+     "gameName": "Hotel",
+     "gameTag": "EUW",
+     "lol": {
+      "gameStatus": "spectating"
+     }
+    },
+    {
+     "availability": "dnd",
+     "gameName": null,
+     "gameTag": "EUW",
+     "icon": 0,
+     "lol": null,
+     "name": "Sans nom de jeu"
+    },
+    {
+     "availability": null
+    }
+   ],
+   "/lol-chat/v1/me": {
+    "availability": "chat",
+    "gameName": "Démo",
+    "gameTag": "EUW",
+    "icon": 7048,
+    "id": "moi@eu1.pvp.net",
+    "lol": {
+     "gameStatus": "outOfGame",
+     "level": "670",
+     "rankedLeagueDivision": "II",
+     "rankedLeagueQueue": "RANKED_SOLO_5x5",
+     "rankedLeagueTier": "DIAMOND"
+    },
+    "name": "Démo",
+    "platformId": "EUW1",
+    "puuid": "puuid-test-0001",
+    "statusMessage": "Dernier PO avant le split",
+    "summonerId": 2001
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "conversations": [
+   {
+    "last": "Un très long message pour la conversation, Un très long message pour la convers…",
+    "muted": true,
+    "name": "Alpha",
+    "unread": 3
+   },
+   {
+    "last": "",
+    "muted": false,
+    "name": "Anonyme",
+    "unread": 0
+   },
+   {
+    "last": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "muted": false,
+    "name": "Bravo",
+    "unread": 1
+   },
+   {
+    "last": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…",
+    "muted": false,
+    "name": "Charlie",
+    "unread": 0
+   }
+  ],
+  "in_game": [
+   {
+    "activity": "En partie · Classée flexible",
+    "icon": null,
+    "kind": "away",
+    "name": "Alpha",
+    "rank": null,
+    "status": "Absent",
+    "tag": "EUW"
+   },
+   {
+    "activity": "En partie · En partie · Yorick",
+    "icon": null,
+    "kind": "ok",
+    "name": "bravo",
+    "rank": null,
+    "status": "En ligne",
+    "tag": "EUW"
+   },
+   {
+    "activity": "En partie · Classée solo/duo",
+    "icon": null,
+    "kind": "ok",
+    "name": "Charlie",
+    "rank": null,
+    "status": "En ligne",
+    "tag": "EUW"
+   },
+   {
+    "activity": "En partie · ARAM · LeeSin",
+    "icon": null,
+    "kind": "ok",
+    "name": "Delta",
+    "rank": null,
+    "status": "En ligne",
+    "tag": "EUW"
+   }
+  ],
+  "me": {
+   "icon": "/assets/profileicon/7048.png",
+   "kind": "ok",
+   "message": "Dernier PO avant le split",
+   "name": "Démo",
+   "rank": "Diamant II",
+   "status": "En ligne",
+   "tag": "EUW"
+  },
+  "offline": [
+   {
+    "activity": "En partie · En partie",
+    "icon": null,
+    "kind": "off",
+    "name": "Foxtrot",
+    "rank": "Or",
+    "status": "Hors ligne",
+    "tag": "EUW"
+   },
+   {
+    "activity": "",
+    "icon": null,
+    "kind": "off",
+    "name": "Inconnu",
+    "rank": null,
+    "status": "Hors ligne",
+    "tag": ""
+   },
+   {
+    "activity": "Absent du clavier",
+    "icon": null,
+    "kind": "off",
+    "name": "Écho",
+    "rank": null,
+    "status": "Hors ligne",
+    "tag": "EUW"
+   }
+  ],
+  "online": [
+   {
+    "activity": "Dans un lobby",
+    "icon": null,
+    "kind": "ok",
+    "name": "Golf",
+    "rank": null,
+    "status": "En ligne",
+    "tag": "EUW"
+   },
+   {
+    "activity": "Regarde une partie",
+    "icon": null,
+    "kind": "ok",
+    "name": "Hotel",
+    "rank": null,
+    "status": "En ligne",
+    "tag": "EUW"
+   },
+   {
+    "activity": "",
+    "icon": null,
+    "kind": "dnd",
+    "name": "Sans nom de jeu",
+    "rank": null,
+    "status": "Ne pas déranger",
+    "tag": "EUW"
+   },
+   {
+    "activity": "Dans un lobby",
+    "icon": "/assets/profileicon/29.png",
+    "kind": "mobile",
+    "name": "zèbre",
+    "rank": "Maître",
+    "status": "Sur mobile",
+    "tag": "EUW"
+   }
+  ],
+  "summary": "11 amis · 8 connectés · 4 en partie",
+  "unread": 4
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

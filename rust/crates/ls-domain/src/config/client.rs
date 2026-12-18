@@ -538,3 +538,21 @@ pub const PROGRESSION_ROW_HUES: [u32; 12] =
 
 /// Écran Calibration : taille du diagramme de fiabilité (`CALIBRATION_CHART_SIZE`).
 pub const CALIBRATION_CHART_SIZE: (f64, f64) = (620.0, 520.0);
+
+/// Écran Profil : files dont le rang est montré (`PROFILE_QUEUES`).
+pub const PROFILE_QUEUES: [&str; 2] = ["RANKED_SOLO_5x5", "RANKED_FLEX_SR"];
+
+/// Écran Profil : nom de chaque catégorie de défis (`CHALLENGE_CATEGORIES`).
+pub const CHALLENGE_CATEGORIES: [(&str, &str); 5] = [
+    ("COLLECTION", "Collection"),
+    ("TEAMWORK", "Esprit d'équipe"),
+    ("EXPERTISE", "Expertise"),
+    ("VETERANCY", "Ancienneté"),
+    ("IMAGINATION", "Imagination"),
+];
+
+/// Écran Historique : parties demandées au client, qui en sert 20 au plus (`HISTORY_COUNT`).
+pub const HISTORY_COUNT: u32 = 20;
+
+/// Écran Social : longueur du dernier message affiché d'une conversation (`SOCIAL_MESSAGE_CHARS`).
+pub const SOCIAL_MESSAGE_CHARS: usize = 80;

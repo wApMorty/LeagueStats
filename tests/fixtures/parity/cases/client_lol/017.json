@@ -1,0 +1,459 @@
+{
+ "input": {
+  "captured": [
+   8004676222,
+   8004660384
+  ],
+  "champions": [
+   [
+    2,
+    "Olaf",
+    "Olaf"
+   ],
+   [
+    14,
+    "Sion",
+    "Sion"
+   ],
+   [
+    83,
+    "Yorick",
+    "Yorick"
+   ],
+   [
+    98,
+    "Shen",
+    "Shen"
+   ],
+   [
+    799,
+    "Ambessa",
+    "Ambessa"
+   ]
+  ],
+  "game_id": 0,
+  "label": "demo",
+  "now_s": 1791288000,
+  "op": "history",
+  "replies": {
+   "/lol-match-history/v1/products/lol/current-summoner/matches?begIndex=0&endIndex=19": {
+    "accountId": 1001,
+    "games": {
+     "gameBeginDate": "2026-10-05",
+     "gameCount": 20,
+     "gameEndDate": "2026-10-05",
+     "gameIndexBegin": 0,
+     "gameIndexEnd": 20,
+     "games": [
+      {
+       "gameCreation": 1791218180358,
+       "gameDuration": 1921,
+       "gameId": 8004684141,
+       "gameMode": "CLASSIC",
+       "gameType": "MATCHED_GAME",
+       "mapId": 11,
+       "participants": [
+        {
+         "championId": 83,
+         "participantId": 6,
+         "stats": {
+          "assists": 2,
+          "champLevel": 17,
+          "deaths": 4,
+          "goldEarned": 11987,
+          "item0": 3211,
+          "item1": 2502,
+          "item2": 3068,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3340,
+          "kills": 1,
+          "neutralMinionsKilled": 0,
+          "totalDamageDealtToChampions": 14115,
+          "totalMinionsKilled": 282,
+          "visionScore": 23,
+          "win": true
+         },
+         "teamId": 200
+        }
+       ],
+       "queueId": 440
+      },
+      {
+       "gameCreation": 1791212780358,
+       "gameDuration": 1693,
+       "gameId": 8004676222,
+       "gameMode": "CLASSIC",
+       "gameType": "MATCHED_GAME",
+       "mapId": 11,
+       "participants": [
+        {
+         "championId": 799,
+         "participantId": 6,
+         "stats": {
+          "assists": 3,
+          "champLevel": 16,
+          "deaths": 3,
+          "goldEarned": 14001,
+          "item0": 3211,
+          "item1": 2502,
+          "item2": 3068,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3340,
+          "kills": 10,
+          "neutralMinionsKilled": 0,
+          "totalDamageDealtToChampions": 12048,
+          "totalMinionsKilled": 205,
+          "visionScore": 14,
+          "win": true
+         },
+         "teamId": 200
+        }
+       ],
+       "queueId": 420
+      },
+      {
+       "gameCreation": 1791207380358,
+       "gameDuration": 2150,
+       "gameId": 8004668303,
+       "gameMode": "CLASSIC",
+       "gameType": "MATCHED_GAME",
+       "mapId": 11,
+       "participants": [
+        {
+         "championId": 98,
+         "participantId": 6,
+         "stats": {
+          "assists": 6,
+          "champLevel": 18,
+          "deaths": 6,
+          "goldEarned": 14774,
+          "item0": 3211,
+          "item1": 2502,
+          "item2": 3068,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3340,
+          "kills": 1,
+          "neutralMinionsKilled": 0,
+          "totalDamageDealtToChampions": 13957,
+          "totalMinionsKilled": 264,
+          "visionScore": 22,
+          "win": true
+         },
+         "teamId": 200
+        }
+       ],
+       "queueId": 420
+      },
+      {
+       "gameCreation": 1791201980358,
+       "gameDuration": 1550,
+       "gameId": 8004660384,
+       "gameMode": "CLASSIC",
+       "gameType": "MATCHED_GAME",
+       "mapId": 11,
+       "participants": [
+        {
+         "championId": 14,
+         "participantId": 6,
+         "stats": {
+          "assists": 6,
+          "champLevel": 16,
+          "deaths": 5,
+          "goldEarned": 10743,
+          "item0": 3211,
+          "item1": 2502,
+          "item2": 3068,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3340,
+          "kills": 11,
+          "neutralMinionsKilled": 0,
+          "totalDamageDealtToChampions": 18750,
+          "totalMinionsKilled": 218,
+          "visionScore": 24,
+          "win": false
+         },
+         "teamId": 200
+        }
+       ],
+       "queueId": 420
+      },
+      {
+       "gameCreation": 1791196580358,
+       "gameDuration": 1928,
+       "gameId": 8004652465,
+       "gameMode": "CLASSIC",
+       "gameType": "MATCHED_GAME",
+       "mapId": 11,
+       "participants": [
+        {
+         "championId": 2,
+         "participantId": 6,
+         "stats": {
+          "assists": 10,
+          "champLevel": 15,
+          "deaths": 7,
+          "goldEarned": 11035,
+          "item0": 3211,
+          "item1": 2502,
+          "item2": 3068,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3340,
+          "kills": 3,
+          "neutralMinionsKilled": 0,
+          "totalDamageDealtToChampions": 34415,
+          "totalMinionsKilled": 224,
+          "visionScore": 13,
+          "win": true
+         },
+         "teamId": 200
+        }
+       ],
+       "queueId": 440
+      },
+      {
+       "gameCreation": 1791191180358,
+       "gameDuration": 1974,
+       "gameId": 8004644546,
+       "gameMode": "CLASSIC",
+       "gameType": "MATCHED_GAME",
+       "mapId": 11,
+       "participants": [
+        {
+         "championId": 83,
+         "participantId": 6,
+         "stats": {
+          "assists": 6,
+          "champLevel": 14,
+          "deaths": 8,
+          "goldEarned": 13761,
+          "item0": 3211,
+          "item1": 2502,
+          "item2": 3068,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3340,
+          "kills": 2,
+          "neutralMinionsKilled": 0,
+          "totalDamageDealtToChampions": 21269,
+          "totalMinionsKilled": 223,
+          "visionScore": 16,
+          "win": false
+         },
+         "teamId": 200
+        }
+       ],
+       "queueId": 420
+      },
+      {
+       "gameCreation": 1791185780358,
+       "gameDuration": 2190,
+       "gameId": 8004636627,
+       "gameMode": "CLASSIC",
+       "gameType": "MATCHED_GAME",
+       "mapId": 11,
+       "participants": [
+        {
+         "championId": 799,
+         "participantId": 6,
+         "stats": {
+          "assists": 3,
+          "champLevel": 17,
+          "deaths": 8,
+          "goldEarned": 12441,
+          "item0": 3211,
+          "item1": 2502,
+          "item2": 3068,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3340,
+          "kills": 6,
+          "neutralMinionsKilled": 0,
+          "totalDamageDealtToChampions": 27135,
+          "totalMinionsKilled": 236,
+          "visionScore": 21,
+          "win": true
+         },
+         "teamId": 200
+        }
+       ],
+       "queueId": 420
+      },
+      {
+       "gameCreation": 1791180380358,
+       "gameDuration": 1514,
+       "gameId": 8004628708,
+       "gameMode": "CLASSIC",
+       "gameType": "MATCHED_GAME",
+       "mapId": 11,
+       "participants": [
+        {
+         "championId": 83,
+         "participantId": 6,
+         "stats": {
+          "assists": 4,
+          "champLevel": 16,
+          "deaths": 4,
+          "goldEarned": 9561,
+          "item0": 3211,
+          "item1": 2502,
+          "item2": 3068,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3340,
+          "kills": 3,
+          "neutralMinionsKilled": 0,
+          "totalDamageDealtToChampions": 21811,
+          "totalMinionsKilled": 207,
+          "visionScore": 26,
+          "win": true
+         },
+         "teamId": 200
+        }
+       ],
+       "queueId": 420
+      }
+     ]
+    },
+    "platformId": "EUW1"
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "captured": 2,
+  "empty": false,
+  "rows": [
+   {
+    "ago": "il y a 19 h",
+    "captured": false,
+    "champion": "Yorick",
+    "cs": "282 (8,8/min)",
+    "date": "5 oct.",
+    "duration": "32:01",
+    "game_id": 8004684141,
+    "href": "/historique/8004684141",
+    "kda": "1 / 4 / 2",
+    "portrait": "/assets/champion/Yorick.png",
+    "queue": "Classée flexible",
+    "win": true
+   },
+   {
+    "ago": "il y a 20 h",
+    "captured": true,
+    "champion": "Ambessa",
+    "cs": "205 (7,3/min)",
+    "date": "5 oct.",
+    "duration": "28:13",
+    "game_id": 8004676222,
+    "href": "/historique/8004676222",
+    "kda": "10 / 3 / 3",
+    "portrait": "/assets/champion/Ambessa.png",
+    "queue": "Classée solo/duo",
+    "win": true
+   },
+   {
+    "ago": "il y a 22 h",
+    "captured": false,
+    "champion": "Shen",
+    "cs": "264 (7,4/min)",
+    "date": "5 oct.",
+    "duration": "35:50",
+    "game_id": 8004668303,
+    "href": "/historique/8004668303",
+    "kda": "1 / 6 / 6",
+    "portrait": "/assets/champion/Shen.png",
+    "queue": "Classée solo/duo",
+    "win": true
+   },
+   {
+    "ago": "il y a 23 h",
+    "captured": true,
+    "champion": "Sion",
+    "cs": "218 (8,4/min)",
+    "date": "5 oct.",
+    "duration": "25:50",
+    "game_id": 8004660384,
+    "href": "/historique/8004660384",
+    "kda": "11 / 5 / 6",
+    "portrait": "/assets/champion/Sion.png",
+    "queue": "Classée solo/duo",
+    "win": false
+   },
+   {
+    "ago": "il y a 1 j",
+    "captured": false,
+    "champion": "Olaf",
+    "cs": "224 (7,0/min)",
+    "date": "5 oct.",
+    "duration": "32:08",
+    "game_id": 8004652465,
+    "href": "/historique/8004652465",
+    "kda": "3 / 7 / 10",
+    "portrait": "/assets/champion/Olaf.png",
+    "queue": "Classée flexible",
+    "win": true
+   },
+   {
+    "ago": "il y a 1 j",
+    "captured": false,
+    "champion": "Yorick",
+    "cs": "223 (6,8/min)",
+    "date": "5 oct.",
+    "duration": "32:54",
+    "game_id": 8004644546,
+    "href": "/historique/8004644546",
+    "kda": "2 / 8 / 6",
+    "portrait": "/assets/champion/Yorick.png",
+    "queue": "Classée solo/duo",
+    "win": false
+   },
+   {
+    "ago": "il y a 1 j",
+    "captured": false,
+    "champion": "Ambessa",
+    "cs": "236 (6,5/min)",
+    "date": "5 oct.",
+    "duration": "36:30",
+    "game_id": 8004636627,
+    "href": "/historique/8004636627",
+    "kda": "6 / 8 / 3",
+    "portrait": "/assets/champion/Ambessa.png",
+    "queue": "Classée solo/duo",
+    "win": true
+   },
+   {
+    "ago": "il y a 1 j",
+    "captured": false,
+    "champion": "Yorick",
+    "cs": "207 (8,2/min)",
+    "date": "5 oct.",
+    "duration": "25:14",
+    "game_id": 8004628708,
+    "href": "/historique/8004628708",
+    "kda": "3 / 4 / 4",
+    "portrait": "/assets/champion/Yorick.png",
+    "queue": "Classée solo/duo",
+    "win": true
+   }
+  ],
+  "summary": "8 parties · 6 V · 2 D"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

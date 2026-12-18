@@ -1,0 +1,293 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [
+   [
+    7,
+    "Leblanc",
+    "Leblanc"
+   ],
+   [
+    23,
+    "Tryndamere",
+    "Tryndamere"
+   ],
+   [
+    39,
+    "Irelia",
+    "Irelia"
+   ],
+   [
+    53,
+    "Blitzcrank",
+    "Blitzcrank"
+   ],
+   [
+    150,
+    "Gnar",
+    "Gnar"
+   ],
+   [
+    233,
+    "Briar",
+    "Briar"
+   ],
+   [
+    238,
+    "Zed",
+    "Zed"
+   ],
+   [
+    360,
+    "Samira",
+    "Samira"
+   ],
+   [
+    429,
+    "Kalista",
+    "Kalista"
+   ],
+   [
+    517,
+    "Sylas",
+    "Sylas"
+   ],
+   [
+    555,
+    "Pyke",
+    "Pyke"
+   ],
+   [
+    804,
+    "Yunara",
+    "Yunara"
+   ],
+   [
+    910,
+    "Hwei",
+    "Hwei"
+   ]
+  ],
+  "game_id": 8004684141,
+  "label": "joueur_incomplet",
+  "now_s": 1791288000,
+  "op": "game",
+  "replies": {
+   "/lol-match-history/v1/games/8004684141": {
+    "gameCreation": 1791218180358,
+    "gameDuration": 1647,
+    "gameId": 8004684141,
+    "gameMode": "CLASSIC",
+    "gameType": "MATCHED_GAME",
+    "gameVersion": "16.19.823.722",
+    "mapId": 11,
+    "participantIdentities": [
+     {
+      "participantId": 1,
+      "player": {
+       "gameName": "Joueur1",
+       "profileIcon": 29,
+       "puuid": "puuid-test-0201",
+       "summonerName": "Joueur1",
+       "tagLine": "EUW"
+      }
+     },
+     {
+      "participantId": 2,
+      "player": {
+       "gameName": "Joueur2",
+       "profileIcon": 29,
+       "puuid": "puuid-test-0202",
+       "summonerName": "Joueur2",
+       "tagLine": "EUW"
+      }
+     },
+     {
+      "participantId": 3,
+      "player": {
+       "gameName": "Joueur3",
+       "profileIcon": 29,
+       "puuid": "puuid-test-0203",
+       "summonerName": "Joueur3",
+       "tagLine": "EUW"
+      }
+     }
+    ],
+    "participants": [
+     {
+      "championId": 150,
+      "participantId": 1,
+      "stats": {
+       "assists": 1,
+       "champLevel": 16,
+       "deaths": 5,
+       "goldEarned": 11603,
+       "item0": 3091,
+       "item1": 3071,
+       "item2": 3078,
+       "item3": 3111,
+       "item4": 1029,
+       "item5": 0,
+       "item6": 3340,
+       "kills": 7,
+       "neutralMinionsKilled": 2,
+       "totalDamageDealtToChampions": 28866,
+       "totalMinionsKilled": 186,
+       "visionScore": 15,
+       "win": false
+      },
+      "teamId": 100
+     },
+     {
+      "championId": 517,
+      "participantId": 2,
+      "stats": {
+       "assists": 3,
+       "champLevel": 13,
+       "deaths": 10,
+       "goldEarned": 11590,
+       "item0": 3152,
+       "item1": 3041,
+       "item2": 2421,
+       "item3": 3111,
+       "item4": 4633,
+       "item5": 0,
+       "item6": 3340,
+       "kills": 8,
+       "neutralMinionsKilled": 103,
+       "totalDamageDealtToChampions": 12183,
+       "totalMinionsKilled": 21,
+       "visionScore": 21,
+       "win": false
+      },
+      "teamId": 100
+     },
+     {
+      "championId": 910,
+      "participantId": 3,
+      "stats": {
+       "assists": 1,
+       "champLevel": 15,
+       "deaths": 5,
+       "goldEarned": 10033,
+       "item0": 2055,
+       "item1": 2503,
+       "item2": 3171,
+       "item4": 3145,
+       "item5": 1058,
+       "item6": 3363,
+       "kills": 2,
+       "neutralMinionsKilled": 0,
+       "totalDamageDealtToChampions": 28539,
+       "totalMinionsKilled": 236,
+       "visionScore": 20,
+       "win": false
+      },
+      "teamId": 100
+     }
+    ],
+    "platformId": "EUW1",
+    "queueId": 420,
+    "teams": [
+     {
+      "bans": [
+       {
+        "championId": 233,
+        "pickTurn": 1
+       },
+       {
+        "championId": 555,
+        "pickTurn": 2
+       },
+       {
+        "championId": 7,
+        "pickTurn": 3
+       },
+       {
+        "championId": 53,
+        "pickTurn": 4
+       },
+       {
+        "championId": 39,
+        "pickTurn": 5
+       }
+      ],
+      "baronKills": 0,
+      "dragonKills": 2,
+      "hordeKills": 2,
+      "inhibitorKills": 0,
+      "riftHeraldKills": 1,
+      "teamId": 100,
+      "towerKills": 1,
+      "win": "Fail"
+     },
+     {
+      "bans": [
+       {
+        "championId": 429,
+        "pickTurn": 6
+       },
+       {
+        "championId": 360,
+        "pickTurn": 7
+       },
+       {
+        "championId": 23,
+        "pickTurn": 8
+       },
+       {
+        "championId": 238,
+        "pickTurn": 9
+       },
+       {
+        "championId": 804,
+        "pickTurn": 10
+       }
+      ],
+      "baronKills": 0,
+      "dragonKills": 2,
+      "hordeKills": 1,
+      "inhibitorKills": 2,
+      "riftHeraldKills": 0,
+      "teamId": 200,
+      "towerKills": 10,
+      "win": "Win"
+     }
+    ]
+   },
+   "/lol-summoner/v1/current-summoner": {
+    "accountId": 1001,
+    "displayName": "Démo",
+    "gameName": "Démo",
+    "internalName": "",
+    "nameChangeFlag": false,
+    "percentCompleteForNextLevel": 64,
+    "privacy": "PUBLIC",
+    "profileIconId": 7048,
+    "puuid": "puuid-test-0001",
+    "rerollPoints": {
+     "currentPoints": 0,
+     "maxRolls": 2,
+     "numberOfRolls": 0,
+     "pointsCostToRoll": 250,
+     "pointsToReroll": 250
+    },
+    "summonerId": 2001,
+    "summonerLevel": 670,
+    "tagLine": "EUW",
+    "unnamed": false,
+    "xpSinceLastLevel": 2226,
+    "xpUntilNextLevel": 3456
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "state": "unavailable"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

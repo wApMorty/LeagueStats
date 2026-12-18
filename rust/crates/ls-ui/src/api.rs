@@ -2,10 +2,11 @@
 
 use ls_domain::ddragon::parse_asset_path;
 use ls_domain::view::{
-    AxesView, CalibrationView, ClientStatus, DataView, FoundState, GamePage, GamesView,
-    GrimoireView, HomeView, IngameView, LoadoutPages, LoadoutPlan, LpGain, MetaAside, MetaView,
-    PlanCard, PlanSheet, PlanView, PlansView, PoolTreeView, PoolView, ProgressionView, QueueState,
-    RankView, Refusal, RunePage, RunesPayload, SendOutcome, StageView, StrategiesView,
+    AxesView, CalibrationView, ClientStatus, CollectionView, DataView, FoundState, GamePage,
+    GamesView, GrimoireView, HistoryGame, HistoryView, HomeView, IngameView, LoadoutPages,
+    LoadoutPlan, LpGain, MetaAside, MetaView, PlanCard, PlanSheet, PlanView, PlansView,
+    PoolTreeView, PoolView, ProfileView, ProgressionView, QueueState, RankView, Refusal, RunePage,
+    RunesPayload, Screen, SendOutcome, SocialView, StageView, StrategiesView,
 };
 use serde_json::json;
 
@@ -357,6 +358,54 @@ pub async fn calibration_view(version: Option<&str>) -> Result<CalibrationView, 
 /// [`Refusal`] si la base est illisible.
 pub async fn calibration_apply() -> Result<CalibrationView, Refusal> {
     Current::invoke("calibration_apply", &()).await
+}
+
+/// Le profil de l'invocateur lu dans le client `LoL`, ou l'état du client.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn profile() -> Result<Screen<ProfileView>, Refusal> {
+    Current::invoke("profile", &()).await
+}
+
+/// Les dernières parties du compte, lues dans le client `LoL`.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn history() -> Result<Screen<HistoryView>, Refusal> {
+    Current::invoke("history", &()).await
+}
+
+/// Le détail de la partie `game_id`, lu dans le client `LoL`.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn history_game(game_id: i64) -> Result<Screen<HistoryGame>, Refusal> {
+    Current::invoke("history_game", &json!({ "gameId": game_id })).await
+}
+
+/// L'onglet `view` de la collection (les champions à défaut) et, pour les champions, la classe `role`.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn collection(
+    view: Option<&str>,
+    role: Option<&str>,
+) -> Result<Screen<CollectionView>, Refusal> {
+    Current::invoke("collection", &json!({ "view": view, "role": role })).await
+}
+
+/// Amis, statuts et conversations du client `LoL`.
+///
+/// # Errors
+///
+/// [`Refusal`] si l'application ne répond pas.
+pub async fn social() -> Result<Screen<SocialView>, Refusal> {
+    Current::invoke("social", &()).await
 }
 
 /// Les parties capturées du compte joué, de la plus récente à la plus ancienne (écran Parties).

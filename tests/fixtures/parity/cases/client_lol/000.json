@@ -1,0 +1,341 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "demo",
+  "now_s": 1791288000,
+  "op": "profile",
+  "replies": {
+   "/lol-challenges/v1/summary-player-data/local-player": {
+    "apexLeaderboardPosition": 0,
+    "categoryProgress": [
+     {
+      "category": "COLLECTION",
+      "current": 3535,
+      "level": "MASTER",
+      "max": 4200,
+      "positionPercentile": 0.2
+     },
+     {
+      "category": "TEAMWORK",
+      "current": 4235,
+      "level": "DIAMOND",
+      "max": 7735,
+      "positionPercentile": 1.2
+     },
+     {
+      "category": "EXPERTISE",
+      "current": 4870,
+      "level": "DIAMOND",
+      "max": 6715,
+      "positionPercentile": 4.7
+     },
+     {
+      "category": "VETERANCY",
+      "current": 3775,
+      "level": "DIAMOND",
+      "max": 6300,
+      "positionPercentile": 4.9
+     },
+     {
+      "category": "IMAGINATION",
+      "current": 2850,
+      "level": "DIAMOND",
+      "max": 4730,
+      "positionPercentile": 3.9
+     }
+    ],
+    "isApex": false,
+    "overallChallengeLevel": "DIAMOND",
+    "pointsUntilNextRank": 29680,
+    "positionPercentile": 3.4000000000000004,
+    "selectedChallengesString": "203302,302301,202101",
+    "title": {
+     "name": "Masterful"
+    },
+    "topChallenges": [
+     {
+      "category": "EXPERTISE",
+      "currentLevel": "MASTER",
+      "currentValue": 3674.0,
+      "description": "Get kills while more enemy champions than friendly ones are nearby",
+      "descriptionShort": "Get kills while outnumbered",
+      "id": 203302,
+      "name": "Never Tell Me the Odds",
+      "nextLevel": "GRANDMASTER",
+      "nextThreshold": 3740.0,
+      "percentile": 3.3000000000000003,
+      "pointsAwarded": 100
+     },
+     {
+      "category": "TEAMWORK",
+      "currentLevel": "MASTER",
+      "currentValue": 3869.0,
+      "description": "Take down champions after waiting in a brush with at least one ally for at least 3 seconds",
+      "descriptionShort": "Get takedowns with an ally after hiding in brush for 3+s",
+      "id": 302301,
+      "name": "Brush Fanatic",
+      "nextLevel": "GRANDMASTER",
+      "nextThreshold": 4015.0,
+      "percentile": 4.1000000000000005,
+      "pointsAwarded": 100
+     },
+     {
+      "category": "EXPERTISE",
+      "currentLevel": "MASTER",
+      "currentValue": 106.0,
+      "description": "Win games where you were at least 100CS ahead of your role opponent at any point in the game",
+      "descriptionShort": "Win games with 100+ more CS than role opponent",
+      "id": 202101,
+      "name": "Flame Horizon",
+      "nextLevel": "GRANDMASTER",
+      "nextThreshold": 115.0,
+      "percentile": 1.4000000000000001,
+      "pointsAwarded": 100
+     }
+    ],
+    "totalChallengeScore": 19265
+   },
+   "/lol-ranked/v1/current-ranked-stats": {
+    "queues": [
+     {
+      "division": "II",
+      "highestDivision": "NA",
+      "highestTier": "MASTER",
+      "isProvisional": false,
+      "leaguePoints": 49,
+      "losses": 370,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "NA",
+      "previousSeasonEndTier": "MASTER",
+      "provisionalGamesRemaining": 0,
+      "queueType": "RANKED_SOLO_5x5",
+      "tier": "DIAMOND",
+      "wins": 369
+     },
+     {
+      "division": "I",
+      "highestDivision": "III",
+      "highestTier": "DIAMOND",
+      "isProvisional": false,
+      "leaguePoints": 75,
+      "losses": 12,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "IV",
+      "previousSeasonEndTier": "DIAMOND",
+      "provisionalGamesRemaining": 0,
+      "queueType": "RANKED_FLEX_SR",
+      "tier": "EMERALD",
+      "wins": 9
+     },
+     {
+      "division": "NA",
+      "highestDivision": "NA",
+      "highestTier": "",
+      "isProvisional": true,
+      "leaguePoints": 0,
+      "losses": 0,
+      "miniSeriesProgress": "",
+      "previousSeasonEndDivision": "IV",
+      "previousSeasonEndTier": "PLATINUM",
+      "provisionalGamesRemaining": 5,
+      "queueType": "RANKED_TFT",
+      "tier": "",
+      "wins": 0
+     }
+    ]
+   },
+   "/lol-regalia/v2/current-summoner/regalia": {
+    "bannerType": "lastSeasonHighestRank",
+    "crestType": "prestige",
+    "highestRankedEntry": {
+     "division": "II",
+     "queueType": "RANKED_SOLO_5x5",
+     "splitRewardLevel": 0,
+     "tier": "DIAMOND"
+    },
+    "lastSeasonHighestRank": "MASTER",
+    "preferredBannerType": "lastSeasonHighestRank",
+    "preferredCrestType": "prestige",
+    "profileIconId": 7048,
+    "selectedPrestigeCrest": 19,
+    "summonerLevel": 670
+   },
+   "/lol-summoner/v1/current-summoner": {
+    "accountId": 1001,
+    "displayName": "Démo",
+    "gameName": "Démo",
+    "internalName": "",
+    "nameChangeFlag": false,
+    "percentCompleteForNextLevel": 64,
+    "privacy": "PUBLIC",
+    "profileIconId": 7048,
+    "puuid": "puuid-test-0001",
+    "rerollPoints": {
+     "currentPoints": 0,
+     "maxRolls": 2,
+     "numberOfRolls": 0,
+     "pointsCostToRoll": 250,
+     "pointsToReroll": 250
+    },
+    "summonerId": 2001,
+    "summonerLevel": 670,
+    "tagLine": "EUW",
+    "unnamed": false,
+    "xpSinceLastLevel": 2226,
+    "xpUntilNextLevel": 3456
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "challenges": {
+   "categories": [
+    {
+     "current": "3 535",
+     "level": "Maître",
+     "max": "4 200",
+     "name": "Collection",
+     "percent": 84
+    },
+    {
+     "current": "4 235",
+     "level": "Diamant",
+     "max": "7 735",
+     "name": "Esprit d'équipe",
+     "percent": 55
+    },
+    {
+     "current": "4 870",
+     "level": "Diamant",
+     "max": "6 715",
+     "name": "Expertise",
+     "percent": 73
+    },
+    {
+     "current": "3 775",
+     "level": "Diamant",
+     "max": "6 300",
+     "name": "Ancienneté",
+     "percent": 60
+    },
+    {
+     "current": "2 850",
+     "level": "Diamant",
+     "max": "4 730",
+     "name": "Imagination",
+     "percent": 60
+    }
+   ],
+   "level": "Diamant",
+   "missing": "29 680",
+   "percentile": "3,4",
+   "score": "19 265",
+   "title": "Masterful",
+   "top": [
+    {
+     "level": "Maître",
+     "name": "Never Tell Me the Odds",
+     "next": "3 740",
+     "percentile": "3,3",
+     "text": "Get kills while outnumbered",
+     "value": "3 674"
+    },
+    {
+     "level": "Maître",
+     "name": "Brush Fanatic",
+     "next": "4 015",
+     "percentile": "4,1",
+     "text": "Get takedowns with an ally after hiding in brush for 3+s",
+     "value": "3 869"
+    },
+    {
+     "level": "Maître",
+     "name": "Flame Horizon",
+     "next": "115",
+     "percentile": "1,4",
+     "text": "Win games with 100+ more CS than role opponent",
+     "value": "106"
+    }
+   ]
+  },
+  "icon": "/assets/profileicon/7048.png",
+  "level": 670,
+  "name": "Démo",
+  "privacy": "Profil public",
+  "queues": [
+   {
+    "empty": false,
+    "hue": 160,
+    "lp": 49,
+    "name": "Classée solo/duo",
+    "note": "Plus haut atteint : Maître",
+    "spin": 120,
+    "stats": [
+     [
+      "369",
+      "victoires"
+     ],
+     [
+      "370",
+      "défaites"
+     ],
+     [
+      "50 %",
+      "taux de victoire"
+     ]
+    ],
+    "tier": "Diamant II"
+   },
+   {
+    "empty": false,
+    "hue": 290,
+    "lp": 75,
+    "name": "Classée flexible",
+    "note": "Plus haut atteint : Diamant III",
+    "spin": -120,
+    "stats": [
+     [
+      "9",
+      "victoires"
+     ],
+     [
+      "12",
+      "défaites"
+     ],
+     [
+      "43 %",
+      "taux de victoire"
+     ]
+    ],
+    "tier": "Émeraude I"
+   }
+  ],
+  "regalia": [
+   [
+    "Rang le plus élevé",
+    "Diamant II"
+   ],
+   [
+    "Saison précédente",
+    "Maître"
+   ],
+   [
+    "Emblème de prestige",
+    "n° 19"
+   ]
+  ],
+  "tag": "EUW",
+  "xp": {
+   "percent": 64,
+   "since": "2 226",
+   "until": "3 456"
+  }
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "vide",
+  "now_s": 1791288000,
+  "op": "history",
+  "replies": {
+   "/lol-match-history/v1/products/lol/current-summoner/matches?begIndex=0&endIndex=19": {
+    "accountId": 1001,
+    "games": {
+     "gameBeginDate": "2026-10-05",
+     "gameCount": 20,
+     "gameEndDate": "2026-10-05",
+     "gameIndexBegin": 0,
+     "gameIndexEnd": 20,
+     "games": []
+    },
+    "platformId": "EUW1"
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "captured": 0,
+  "empty": true,
+  "rows": [],
+  "summary": "0 partie · 0 V · 0 D"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

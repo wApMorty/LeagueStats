@@ -1,0 +1,67 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "objets_sans_set",
+  "now_s": 1791288000,
+  "op": "collection",
+  "replies": {
+   "/lol-item-sets/v1/item-sets/2001/sets": {
+    "itemSets": []
+   },
+   "/lol-summoner/v1/current-summoner": {
+    "accountId": 1001,
+    "displayName": "Démo",
+    "gameName": "Démo",
+    "internalName": "",
+    "nameChangeFlag": false,
+    "percentCompleteForNextLevel": 64,
+    "privacy": "PUBLIC",
+    "profileIconId": 7048,
+    "puuid": "puuid-test-0001",
+    "rerollPoints": {
+     "currentPoints": 0,
+     "maxRolls": 2,
+     "numberOfRolls": 0,
+     "pointsCostToRoll": 250,
+     "pointsToReroll": 250
+    },
+    "summonerId": 2001,
+    "summonerLevel": 670,
+    "tagLine": "EUW",
+    "unnamed": false,
+    "xpSinceLastLevel": 2226,
+    "xpUntilNextLevel": 3456
+   }
+  },
+  "role": null,
+  "view": "objets"
+ },
+ "output": {
+  "sets": [],
+  "summary": "0 set d'objets",
+  "tabs": [
+   {
+    "active": false,
+    "key": "champions",
+    "label": "Champions"
+   },
+   {
+    "active": false,
+    "key": "runes",
+    "label": "Pages de runes"
+   },
+   {
+    "active": true,
+    "key": "objets",
+    "label": "Sets d'objets"
+   }
+  ],
+  "view": "objets"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

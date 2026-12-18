@@ -1,0 +1,239 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "defis_limites",
+  "now_s": 1791288000,
+  "op": "profile",
+  "replies": {
+   "/lol-challenges/v1/summary-player-data/local-player": {
+    "apexLeaderboardPosition": 0,
+    "categoryProgress": [
+     {
+      "category": "COLLECTION",
+      "current": 3535,
+      "level": "MASTER",
+      "max": 4200,
+      "positionPercentile": 0.2
+     },
+     {
+      "category": "TEAMWORK",
+      "current": 4235,
+      "level": "DIAMOND",
+      "max": 7735,
+      "positionPercentile": 1.2
+     },
+     {
+      "category": "EXPERTISE",
+      "current": 4870,
+      "level": "DIAMOND",
+      "max": 6715,
+      "positionPercentile": 4.7
+     },
+     {
+      "category": "VETERANCY",
+      "current": 3775,
+      "level": "DIAMOND",
+      "max": 6300,
+      "positionPercentile": 4.9
+     },
+     {
+      "category": "IMAGINATION",
+      "current": 2850,
+      "level": "DIAMOND",
+      "max": 4730,
+      "positionPercentile": 3.9
+     },
+     {
+      "category": "SPECIAL_ONE",
+      "current": 5,
+      "level": "WOOD",
+      "max": 8
+     },
+     {
+      "category": "TEAMWORK",
+      "current": 0,
+      "level": "IRON",
+      "max": 0
+     }
+    ],
+    "isApex": false,
+    "overallChallengeLevel": "DIAMOND",
+    "pointsUntilNextRank": 29680,
+    "positionPercentile": 0.05,
+    "selectedChallengesString": "203302,302301,202101",
+    "topChallenges": [
+     {
+      "category": "EXPERTISE",
+      "currentLevel": "MASTER",
+      "currentValue": 3674.0,
+      "description": "Get kills while more enemy champions than friendly ones are nearby",
+      "descriptionShort": "Get kills while outnumbered",
+      "id": 203302,
+      "name": "Never Tell Me the Odds",
+      "nextLevel": "",
+      "nextThreshold": 3740.0,
+      "percentile": 3.3000000000000003,
+      "pointsAwarded": 100
+     },
+     {
+      "category": "TEAMWORK",
+      "currentLevel": "MASTER",
+      "currentValue": 3869.0,
+      "description": "Take down champions after waiting in a brush with at least one ally for at least 3 seconds",
+      "descriptionShort": "Get takedowns with an ally after hiding in brush for 3+s",
+      "id": 302301,
+      "name": "Brush Fanatic",
+      "nextLevel": "GRANDMASTER",
+      "nextThreshold": 4015.0,
+      "percentile": 4.1000000000000005,
+      "pointsAwarded": 100
+     },
+     {
+      "category": "EXPERTISE",
+      "currentLevel": "MASTER",
+      "currentValue": 106.0,
+      "description": "Win games where you were at least 100CS ahead of your role opponent at any point in the game",
+      "descriptionShort": "Win games with 100+ more CS than role opponent",
+      "id": 202101,
+      "name": "Flame Horizon",
+      "nextLevel": "GRANDMASTER",
+      "nextThreshold": 115.0,
+      "percentile": 1.4000000000000001,
+      "pointsAwarded": 100
+     }
+    ],
+    "totalChallengeScore": 19265
+   },
+   "/lol-summoner/v1/current-summoner": {
+    "accountId": 1001,
+    "displayName": "Démo",
+    "gameName": "Démo",
+    "internalName": "",
+    "nameChangeFlag": false,
+    "percentCompleteForNextLevel": 64,
+    "privacy": "PUBLIC",
+    "profileIconId": 7048,
+    "puuid": "puuid-test-0001",
+    "rerollPoints": {
+     "currentPoints": 0,
+     "maxRolls": 2,
+     "numberOfRolls": 0,
+     "pointsCostToRoll": 250,
+     "pointsToReroll": 250
+    },
+    "summonerId": 2001,
+    "summonerLevel": 670,
+    "tagLine": "EUW",
+    "unnamed": false,
+    "xpSinceLastLevel": 2226,
+    "xpUntilNextLevel": 3456
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "challenges": {
+   "categories": [
+    {
+     "current": "3 535",
+     "level": "Maître",
+     "max": "4 200",
+     "name": "Collection",
+     "percent": 84
+    },
+    {
+     "current": "4 235",
+     "level": "Diamant",
+     "max": "7 735",
+     "name": "Esprit d'équipe",
+     "percent": 55
+    },
+    {
+     "current": "4 870",
+     "level": "Diamant",
+     "max": "6 715",
+     "name": "Expertise",
+     "percent": 73
+    },
+    {
+     "current": "3 775",
+     "level": "Diamant",
+     "max": "6 300",
+     "name": "Ancienneté",
+     "percent": 60
+    },
+    {
+     "current": "2 850",
+     "level": "Diamant",
+     "max": "4 730",
+     "name": "Imagination",
+     "percent": 60
+    },
+    {
+     "current": "5",
+     "level": "Wood",
+     "max": "8",
+     "name": "Special_One",
+     "percent": 62
+    },
+    {
+     "current": "0",
+     "level": "Fer",
+     "max": "0",
+     "name": "Esprit d'équipe",
+     "percent": 0
+    }
+   ],
+   "level": "Diamant",
+   "missing": "29 680",
+   "percentile": "0,1",
+   "score": "19 265",
+   "title": "",
+   "top": [
+    {
+     "level": "Maître",
+     "name": "Never Tell Me the Odds",
+     "next": null,
+     "percentile": "3,3",
+     "text": "Get kills while outnumbered",
+     "value": "3 674"
+    },
+    {
+     "level": "Maître",
+     "name": "Brush Fanatic",
+     "next": "4 015",
+     "percentile": "4,1",
+     "text": "Get takedowns with an ally after hiding in brush for 3+s",
+     "value": "3 869"
+    },
+    {
+     "level": "Maître",
+     "name": "Flame Horizon",
+     "next": "115",
+     "percentile": "1,4",
+     "text": "Win games with 100+ more CS than role opponent",
+     "value": "106"
+    }
+   ]
+  },
+  "icon": "/assets/profileicon/7048.png",
+  "level": 670,
+  "name": "Démo",
+  "privacy": "Profil public",
+  "queues": null,
+  "regalia": null,
+  "tag": "EUW",
+  "xp": {
+   "percent": 64,
+   "since": "2 226",
+   "until": "3 456"
+  }
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}

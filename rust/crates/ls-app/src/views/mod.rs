@@ -5,6 +5,7 @@
 pub mod calibration;
 pub mod champions;
 pub mod charts;
+pub mod client;
 pub mod data;
 pub mod draft;
 pub mod game;

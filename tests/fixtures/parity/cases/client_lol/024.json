@@ -1,0 +1,24 @@
+{
+ "input": {
+  "captured": [],
+  "champions": [],
+  "game_id": 0,
+  "label": "sans_liste",
+  "now_s": 1791288000,
+  "op": "history",
+  "replies": {
+   "/lol-match-history/v1/products/lol/current-summoner/matches?begIndex=0&endIndex=19": {
+    "games": null
+   }
+  },
+  "role": null,
+  "view": "champions"
+ },
+ "output": {
+  "state": "unavailable"
+ },
+ "probe": "client_lol",
+ "tolerance": {
+  "float_abs": 1e-09
+ }
+}
