@@ -279,6 +279,9 @@ du 16 octobre, cinq `execute(f"...")` sur identifiants en liste blanche.
 | Recalcul de l'impact sur la base réelle (rattrapage joué sur copie seulement) | SPEC-22 tâche 60 | ⬜ @pj35 |
 | Réentraînement de la win chance branché au Live Coach (processus détaché, `.exe` figé à trancher) | SPEC-20 phase 2 | ⬜ à revalider |
 | Draft lente : 11 drafts sur 212 vues après plus de 6 s (max 21,8 s), étape `draft` > 6 s à 38 reprises (max 28,7 s le 2026-11-07) | SPEC-28, `docs/RECETTE_2026_11.md` §2 | ⏸️ reporté par @pj35 le 2026-11-10 |
+| Alertes de draft : une seule à la fois, la suivante efface la précédente | Relecture du repli LoLalytics, 2026-12-19 | ⬜ mineur |
+| Échec LoLalytics relu par l'aperçu, « 3 pages » et la boucle : site muet, les délais de 5 s s'additionnent | Relecture du repli LoLalytics, 2026-12-19 | ⬜ mineur |
+| Aperçu de build avant l'écriture : poste attribué par le client, alors que la boucle prend le poste inféré | Relecture du repli LoLalytics, 2026-12-19 | ⬜ mineur |
 
 ## Gelé ou reporté
 
