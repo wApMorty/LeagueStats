@@ -90,7 +90,33 @@ pub fn to_points(logit: f64) -> f64 {
 /// P(X ≥ k) pour X ~ Binomiale(n, p) (`draft/loadout.binomial_tail`).
 #[must_use]
 pub fn binomial_tail(n: u32, p: f64, k: u32) -> f64 {
+    if n > EXACT_BINOMIAL_GAMES {
+        return log_binomial_tail(n, p, k);
+    }
     py_sum((k..=n).map(|i| comb(n, i) * p.powf(f64::from(i)) * (1.0 - p).powf(f64::from(n - i))))
+}
+
+/// Au-delà, [`binomial_tail`] passe par les logarithmes : le coefficient binomial déborde le flottant
+/// vers 1 030 parties, et la somme terme à terme coûte n².
+const EXACT_BINOMIAL_GAMES: u32 = 200;
+
+/// [`binomial_tail`] pour un grand `n` : chaque terme se déduit du précédent, en logarithme.
+fn log_binomial_tail(n: u32, p: f64, k: u32) -> f64 {
+    if k == 0 || p >= 1.0 {
+        return if k <= n { 1.0 } else { 0.0 };
+    }
+    if k > n || p <= 0.0 {
+        return 0.0;
+    }
+    let step = |i: u32| (f64::from(n - i) / f64::from(i + 1)).ln();
+    let (odds, miss) = (p.ln() - (-p).ln_1p(), (-p).ln_1p());
+    let mut term = (0..k).map(step).sum::<f64>() + f64::from(k) * odds + f64::from(n) * miss;
+    let mut tail = term.exp();
+    for i in k..n {
+        term += step(i) + odds;
+        tail += term.exp();
+    }
+    tail.min(1.0)
 }
 
 /// Coefficient binomial en flottant : exact (entiers `u128`) tant qu'il tient, sinon produit
@@ -311,6 +337,24 @@ mod tests {
         // de l'ordre de n·ε, très sous la tolérance de parité).
         assert_eq!(comb(60, 30), 118_264_581_564_861_424.0);
         assert!((comb(200, 100) / 9.054_851_465_610_328e58 - 1.0).abs() < 1e-13);
+    }
+
+    #[test]
+    fn queue_binomiale_sur_des_milliers_de_parties() {
+        // Références calculées en fractions exactes.
+        for (n, p, k, exact) in [
+            (2534, 0.48, 1150, 0.996_082_240_584_987_4),
+            (2534, 0.48, 1270, 0.017_262_110_373_916_8),
+            (7384, 0.01, 95, 0.009_785_463_563_475_393),
+            (7384, 0.5, 0, 1.0),
+        ] {
+            let tail = binomial_tail(n, p, k);
+            assert!((tail - exact).abs() < 1e-9, "{n} {p} {k} : {tail}");
+        }
+        // Parts extrêmes : une option absente, ou seule de sa catégorie.
+        assert_eq!(binomial_tail(7384, 0.0, 1), 0.0);
+        assert_eq!(binomial_tail(7384, 1.0, 7384), 1.0);
+        assert_eq!(binomial_tail(7384, 0.5, 7385), 0.0);
     }
 
     #[test]
