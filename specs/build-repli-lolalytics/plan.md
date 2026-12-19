@@ -57,7 +57,7 @@ T7 et T8 touchent la boucle de draft : réservées au modèle principal (CLAUDE.
 - [x] T3
 - [x] T4
 - [x] T5
-- [ ] T6
+- [x] T6
 - [ ] T7
 - [ ] T8
 - [ ] T9

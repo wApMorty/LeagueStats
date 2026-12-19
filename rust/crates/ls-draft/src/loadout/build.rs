@@ -19,7 +19,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 /// Composant « Boots » (id Riot) : acheté tôt, il ne compte pas dans le rang des bottes (SPEC-56).
-const BOOTS_COMPONENT: i64 = 1001;
+pub(super) const BOOTS_COMPONENT: i64 = 1001;
 /// Les touches de compétence, dans l'ordre de `SKILL_KEYS` (« QWER »).
 pub(super) const SKILL_KEYS: [&str; 4] = ["Q", "W", "E", "R"];
 /// Catégories comparées au duel, chacune comme une unité : (nom, clé `OneTricks`).
@@ -212,7 +212,7 @@ pub(super) fn to_f64(n: i64) -> f64 {
 }
 
 /// `f"{x:.0%}"`.
-fn percent(x: f64) -> String {
+pub(super) fn percent(x: f64) -> String {
     format!("{:.0}%", x * 100.0)
 }
 
@@ -250,7 +250,7 @@ fn dict_of<K: PartialEq, V>(pairs: impl IntoIterator<Item = (K, V)>) -> Vec<(K, 
 }
 
 /// `dict.fromkeys(items)` : sans doublon, dans l'ordre.
-fn dedupe(items: impl IntoIterator<Item = i64>) -> Vec<i64> {
+pub(super) fn dedupe(items: impl IntoIterator<Item = i64>) -> Vec<i64> {
     let mut kept: Vec<i64> = Vec::new();
     for item in items {
         if !kept.contains(&item) {

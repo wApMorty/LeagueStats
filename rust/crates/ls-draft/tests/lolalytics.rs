@@ -135,7 +135,13 @@ fn sans_duel_ou_aux_memes_parts_la_build_generale_reste() {
     let expected = pick_build(&general(), &trees()).unwrap();
     let alone = build_for(&general(), None, &trees()).unwrap();
     assert_eq!(alone, (expected.clone(), Vec::new()));
-    assert_eq!(against(|_| ()), (expected, Vec::new()));
+    // Aux mêmes parts, seuls les ratios des sets s'ajoutent, tous à 1.
+    let (mut same, substitutions) = against(|_| ());
+    for set in &mut same.item_sets {
+        assert_eq!(set.ratio.take(), Some(1.0));
+        set.duel_games = None;
+    }
+    assert_eq!((same, substitutions), (expected, Vec::new()));
 }
 
 #[test]
@@ -255,4 +261,67 @@ fn l_ordre_des_competences_prend_la_montee_du_duel() {
     assert_eq!((order, share), (vec![2, 0, 1], 0.5));
     assert_eq!(levels.concat(), "EWQEEEEREQEQQWW");
     assert_eq!(categories(&subs), ["Compétences"]);
+}
+
+// ---------- sets d'objets ----------
+
+fn firsts(build: &Build) -> Vec<i64> {
+    build.item_sets.iter().map(|set| set.first_item).collect()
+}
+
+#[test]
+fn sans_duel_les_sets_suivent_la_popularite_generale() {
+    let build = pick_build(&general(), &trees()).unwrap();
+    assert_eq!(firsts(&build), [1, 2, 3]);
+    let first = &build.item_sets[0];
+    assert_eq!(
+        (first.share, first.ratio, first.duel_games),
+        (0.5, None, None)
+    );
+    // Bottes à leur rang d'achat ; les suites du plus au moins joué, sans l'objet déjà listé.
+    let expected = [
+        ("Départ (100%)".to_owned(), vec![1054, 2003]),
+        ("Core (40%, bottes 60%)".to_owned(), vec![1, 3047, 2]),
+        ("Situationnels".to_owned(), vec![4, 5]),
+    ];
+    assert_eq!(first.blocks, expected);
+    assert_eq!(build.item_blocks, expected);
+    // Bottes avant le premier objet : le core est celui de l'objet 2.
+    assert_eq!(build.item_sets[1].blocks[1].1, [3047, 2, 1]);
+    // Aucun core publié pour l'objet 3 : lui, puis les bottes les plus jouées.
+    let alone = ("Core (bottes 60%)".to_owned(), vec![3, 3047]);
+    assert_eq!(build.item_sets[2].blocks[1], alone);
+    // Ni le composant ni l'absence de bottes.
+    assert_eq!(build.boots, [3047, 3111]);
+}
+
+#[test]
+fn au_duel_les_sets_se_classent_au_ratio() {
+    // Ratios 0,9, 1,0 et 1,25.
+    let (build, _) = against(|duel| duel.items[0] = vec![(1, 450), (2, 300), (3, 250)]);
+    assert_eq!(firsts(&build), [3, 2, 1]);
+    let first = &build.item_sets[0];
+    assert_eq!(
+        (first.share, first.ratio, first.duel_games),
+        (0.2, Some(1.25), Some(250))
+    );
+    assert_eq!(build.item_blocks, first.blocks);
+}
+
+#[test]
+fn un_premier_objet_sous_le_tiers_du_plus_joue_n_est_pas_classe() {
+    // L'objet 9 a le meilleur ratio, 60 fois sa part générale, pour 60 parties sur 1 000.
+    let (build, _) = against(|duel| {
+        duel.items[0] = vec![(1, 600), (2, 210), (3, 130), (9, 60)];
+    });
+    // Classés au ratio : 1 (1,2) et 2 (0,7) ; complété par la popularité générale.
+    assert_eq!(firsts(&build), [1, 2, 3]);
+    assert_eq!(build.item_sets[2].ratio, None);
+}
+
+#[test]
+fn trois_sets_au_plus() {
+    let mut stats = general();
+    stats.items[0].push((4, 100));
+    assert_eq!(firsts(&pick_build(&stats, &trees()).unwrap()), [1, 2, 3]);
 }

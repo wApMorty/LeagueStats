@@ -97,6 +97,11 @@ fn les_trois_duels_de_l_etude() {
         stats(YORICK_VS_AATROX, 83, Some(266)),
     );
     assert_eq!((yorick.perks[0], yorick.spells), (8010, [4, 14]));
+    // Trinité d'abord, seul premier objet joué au moins un tiers aussi souvent que le plus joué.
+    let firsts =
+        |build: &Build| -> Vec<i64> { build.item_sets.iter().map(|set| set.first_item).collect() };
+    assert_eq!(firsts(&yorick), [3078, 3071, 6699]);
+    assert_eq!(yorick.item_blocks[1].1, [3078, 3047, 3161]);
     // Grasp monte de 52 à 71 % : rien à remplacer.
     let ambessa = build(
         stats(AMBESSA, 799, None),
@@ -105,4 +110,5 @@ fn les_trois_duels_de_l_etude() {
     assert_eq!(ambessa.perks[0], 8437);
     let olaf = build(stats(OLAF, 2, None), stats(OLAF_VS_MALPHITE, 2, Some(54)));
     assert_eq!(olaf.perks[0], 8010);
+    assert_eq!(firsts(&olaf), [3074, 6631, 3073]);
 }

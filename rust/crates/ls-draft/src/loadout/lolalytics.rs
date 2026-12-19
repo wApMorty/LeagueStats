@@ -4,17 +4,25 @@
 
 use std::collections::BTreeMap;
 
-use ls_domain::config::draft::{LOADOUT_MATCHUP_ALPHA, LOADOUT_MIN_RATIO_TO_CURRENT};
+use ls_domain::config::draft::{
+    LOADOUT_ITEM_SETS, LOADOUT_MATCHUP_ALPHA, LOADOUT_MIN_RATIO_TO_CURRENT,
+    LOADOUT_SITUATIONAL_ITEMS,
+};
 use ls_domain::lolalytics::{BuildStats, Counts};
 use serde_json::Value;
 
-use super::build::{Build, RUNE_SLOTS, SECONDARY, SKILL_KEYS, Skills, Substitution, tail, to_f64};
+use super::build::{
+    BOOTS_COMPONENT, Block, Build, ItemSet, RUNE_SLOTS, SECONDARY, SKILL_KEYS, Skills,
+    Substitution, dedupe, percent, tail, to_f64,
+};
 
 /// Rune -> (arbre, rangée) ; la rangée 0 est celle des keystones.
 pub type Trees = BTreeMap<i64, (i64, usize)>;
 
 /// Fragments de la rangée offensive ; les autres fragments hors rangée flexible sont défensifs.
 const OFFENSE_SHARDS: [i64; 3] = [5005, 5007, 5008];
+/// « Aucune bottes » dans la table des bottes.
+const NO_BOOTS: i64 = 9999;
 /// Points d'une compétence de base au maximum.
 const MAX_RANK: usize = 5;
 
@@ -59,7 +67,7 @@ pub fn pick_build(stats: &BuildStats, trees: &Trees) -> Option<Build> {
     let offense = top(&stats.shards, |id| OFFENSE_SHARDS.contains(id))?;
     let defense = top(&stats.shards, |id| !OFFENSE_SHARDS.contains(id))?;
     let flex = top(&stats.flex_shards, |_| true)?;
-    Some(Build {
+    let mut build = Build {
         primary_style: runes.styles.0,
         sub_style: runes.styles.1,
         perks: perks(&runes),
@@ -69,9 +77,11 @@ pub fn pick_build(stats: &BuildStats, trees: &Trees) -> Option<Build> {
         games: stats.games,
         path_games: 0,
         skills: top(&stats.skills, |_| true).and_then(|order| skills(order, &[stats])),
-        boots: Vec::new(),
+        boots: boots(stats),
         item_sets: Vec::new(),
-    })
+    };
+    set_items(&mut build, rank_sets(stats, None)?);
+    Some(build)
 }
 
 /// La build générale, adaptée au duel si sa page est là. `None` si la page générale ne suffit pas.
@@ -106,7 +116,115 @@ pub fn build_for(
         substitutions.push(shift.substitution("Compétences", &old.0, &new.0));
         build.skills = Some(new);
     }
+    set_items(&mut build, rank_sets(general, Some(duel))?);
     Some((build, substitutions))
+}
+
+/// Les sets classés, le premier étant celui de la build.
+fn set_items(build: &mut Build, sets: Vec<ItemSet>) {
+    build.item_blocks = sets.first().map_or(Vec::new(), |set| set.blocks.clone());
+    build.item_sets = sets;
+}
+
+/// Un set par premier objet, du plus au moins joué. Au duel, ceux qui y sont joués au moins
+/// 1/[`LOADOUT_MIN_RATIO_TO_CURRENT`] fois autant que le premier passent devant, par ratio part au duel
+/// ÷ part générale. Le contenu vient toujours de la page générale : le duel ne publie pas de core.
+fn rank_sets(general: &BuildStats, duel: Option<&BuildStats>) -> Option<Vec<ItemSet>> {
+    let share = |stats: &BuildStats, games: i64| to_f64(games) / to_f64(stats.games);
+    let mut popular: Vec<(i64, i64)> = general.items[0].clone();
+    popular.sort_by_key(|(_, games)| -games);
+    let mut picks: Vec<(i64, f64, f64, i64)> = Vec::new();
+    if let Some(duel) = duel {
+        let most = duel.items[0].iter().map(|(_, games)| *games).max();
+        for (item, general_games) in &popular {
+            let found = duel.items[0].iter().find(|(known, _)| known == item);
+            if let Some((_, games)) = found
+                && Some(games * LOADOUT_MIN_RATIO_TO_CURRENT) >= most
+            {
+                let general_share = share(general, *general_games);
+                let ratio = share(duel, *games) / general_share;
+                picks.push((*item, general_share, ratio, *games));
+            }
+        }
+        picks.sort_by(|a, b| b.2.total_cmp(&a.2));
+    }
+    let rest = popular
+        .iter()
+        .filter(|(item, _)| picks.iter().all(|pick| pick.0 != *item))
+        .map(|(item, games)| (*item, share(general, *games), None, None));
+    let ranked = picks
+        .iter()
+        .map(|(item, share, ratio, games)| (*item, *share, Some(*ratio), Some(*games)));
+    ranked
+        .chain(rest)
+        .take(LOADOUT_ITEM_SETS)
+        .map(|(first_item, share, ratio, duel_games)| {
+            Some(ItemSet {
+                first_item,
+                blocks: blocks(general, first_item)?,
+                share,
+                ratio,
+                duel_games,
+            })
+        })
+        .collect()
+}
+
+/// Blocs du set de `first` : le départ le plus joué, le core le plus joué qui commence par cet objet
+/// (bottes à leur rang d'achat), puis les objets les plus joués ensuite, tous sets confondus.
+fn blocks(stats: &BuildStats, first: i64) -> Option<Vec<Block>> {
+    let is_boots = |item: &i64| stats.boots.iter().any(|(boots, _)| boots == item);
+    let opens = |core: &Vec<i64>| core.iter().find(|item| !is_boots(item)) == Some(&first);
+    let start = top(&stats.starts, |_| true)?;
+    let published = top(&stats.cores, opens);
+    let mut core = published.cloned().unwrap_or(vec![first]);
+    let boots = match core.iter().copied().find(is_boots) {
+        Some(boots) => boots,
+        None => *boots(stats).first()?,
+    };
+    core.push(boots);
+    let core = dedupe(core);
+    let boots_share = percent(share(&stats.boots, &boots, stats.games));
+    let core_title = match published {
+        Some(core) => {
+            let first_games = total(&among(&stats.items[0], |item| *item == first));
+            let core_share = percent(share(&stats.cores, core, first_games));
+            format!("Core ({core_share}, bottes {boots_share})")
+        }
+        None => format!("Core (bottes {boots_share})"),
+    };
+    let start_share = percent(share(&stats.starts, start, total(&stats.starts)));
+    let mut later: BTreeMap<i64, i64> = BTreeMap::new();
+    for (item, games) in stats.items[1..].iter().flatten() {
+        *later.entry(*item).or_insert(0) += games;
+    }
+    later.retain(|item, _| !core.contains(item) && !start.contains(item));
+    let mut later: Vec<(i64, i64)> = later.into_iter().collect();
+    later.sort_by_key(|(_, games)| -games);
+    later.truncate(LOADOUT_SITUATIONAL_ITEMS);
+    Some(vec![
+        (format!("Départ ({start_share})"), start.clone()),
+        (core_title, core),
+        (
+            "Situationnels".to_owned(),
+            later.into_iter().map(|(item, _)| item).collect(),
+        ),
+    ])
+}
+
+/// Part de `wanted` sur `of` parties.
+fn share<K: PartialEq>(options: &[(K, i64)], wanted: &K, of: i64) -> f64 {
+    let found = options.iter().find(|(option, _)| option == wanted);
+    to_f64(found.map_or(0, |(_, games)| *games)) / to_f64(of)
+}
+
+/// Bottes terminées, de la plus à la moins jouée.
+fn boots(stats: &BuildStats) -> Vec<i64> {
+    let mut worn = among(&stats.boots, |item| {
+        ![BOOTS_COMPONENT, NO_BOOTS].contains(item)
+    });
+    worn.sort_by_key(|(_, games)| -games);
+    worn.into_iter().map(|(item, _)| item).collect()
 }
 
 /// Une option que le duel met à la place de l'actuelle.
