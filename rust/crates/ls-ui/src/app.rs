@@ -6,8 +6,8 @@ use ls_domain::config::client::MOTION_DEFAULT;
 use ls_domain::view::{DataView, IngameView, StageView};
 
 use crate::screens::{
-    AutoOpened, ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, REVIEW_PATH, RankFeed,
-    ScrapeFeed, closed, opens_review,
+    AlertFeed, AutoOpened, ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, REVIEW_PATH,
+    RankFeed, ScrapeFeed, closed, opens_review,
 };
 use crate::shell::{MotionMode, Shell, Status};
 use crate::{api, transition};
@@ -20,6 +20,11 @@ const INGAME_PATH: &str = "/en-partie";
 /// d'arrachage d'une page ouverte en pleine partie.
 fn switch_to_game(last: Option<&str>, kind: &str, path: &str) -> bool {
     last == Some("draft") && kind == "game" && path != INGAME_PATH
+}
+
+/// Une draft commence ou finit entre la dernière scène reçue et `next`.
+fn turns(last: Option<&StageView>, next: &StageView) -> bool {
+    last.is_some_and(|last| last.stage().is_some()) != next.stage().is_some()
 }
 
 /// Page de la fenêtre de l'overlay.
@@ -57,7 +62,16 @@ fn Client() -> impl IntoView {
     let draft = RwSignal::new(None::<StageView>);
     provide_context(DraftFeed(draft));
     provide_context(AutoOpened(StoredValue::new(false)));
-    api::on_draft(move |stage| draft.set(Some(stage)));
+    // La dernière alerte du Live Coach, montrée sur l'écran de draft. D'une draft à l'autre, elle s'efface.
+    let alert = RwSignal::new(None::<String>);
+    provide_context(AlertFeed(alert));
+    api::on_alert(move |message| alert.set(Some(message)));
+    api::on_draft(move |stage| {
+        if draft.with_untracked(|last| turns(last.as_ref(), &stage)) {
+            alert.set(None);
+        }
+        draft.set(Some(stage));
+    });
     // La dernière vue de l'écran « En partie », et la dernière ressource du client `LoL` qui a changé.
     let ingame = RwSignal::new(None::<IngameView>);
     provide_context(IngameFeed(ingame));
@@ -134,6 +148,24 @@ mod tests {
         for path in ["", "/", "/en-partie", "/overlay2", "/x/overlay"] {
             assert!(!is_overlay(path), "{path}");
         }
+    }
+
+    #[test]
+    #[allow(clippy::unwrap_used)]
+    fn une_alerte_tient_la_draft_et_s_efface_a_la_suivante() {
+        let scene: serde_json::Value =
+            serde_json::from_str(include_str!("../demo/draft-lock.json")).unwrap();
+        let running: StageView =
+            serde_json::from_value(scene["commands"]["draft_view"].clone()).unwrap();
+        let empty: StageView = serde_json::from_value(serde_json::json!({"empty": true})).unwrap();
+        assert!(running.stage().is_some() && empty.stage().is_none());
+        assert!(!turns(Some(&running), &running));
+        assert!(turns(Some(&running), &empty));
+        assert!(turns(Some(&empty), &running) && turns(None, &running));
+        assert!(!turns(None, &empty));
+        // Le texte que la racine reçoit dans la scène de démonstration.
+        let alert = scene["events"]["alert"].as_str().unwrap();
+        assert!(alert.contains("OneTricks") && alert.contains("LoLalytics"));
     }
 
     #[test]

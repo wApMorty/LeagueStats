@@ -30,7 +30,7 @@ use wasm_bindgen::JsCast;
 use web_sys::Element;
 
 pub(crate) use data::ScrapeFeed;
-pub(crate) use draft::{AutoOpened, DraftFeed};
+pub(crate) use draft::{AlertFeed, AutoOpened, DraftFeed};
 pub(crate) use found::{CenterPill, ChampSelect, Found};
 pub(crate) use games::{REVIEW_PATH, RankFeed, opens_review};
 pub(crate) use ingame::IngameFeed;

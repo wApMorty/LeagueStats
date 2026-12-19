@@ -46,6 +46,10 @@ const UPDATING: &str = "Données en cours de mise à jour : recommandations sur 
 #[derive(Clone, Copy)]
 pub(crate) struct DraftFeed(pub(crate) RwSignal<Option<StageView>>);
 
+/// La dernière alerte du Live Coach, fermée à la main ou à la draft suivante : la racine l'écoute.
+#[derive(Clone, Copy)]
+pub(crate) struct AlertFeed(pub(crate) RwSignal<Option<String>>);
+
 /// L'application vient d'ouvrir l'écran de draft elle-même (partie trouvée) : l'écran le lit à son
 /// ouverture et l'efface.
 #[derive(Clone, Copy)]
@@ -273,6 +277,28 @@ fn clock(local: Local, root: NodeRef<Div>) {
     on_cleanup(move || resized.remove());
 }
 
+/// La dernière alerte du Live Coach, refermable.
+#[component]
+fn AlertBanner() -> impl IntoView {
+    let alert = expect_context::<AlertFeed>().0;
+    move || {
+        alert.get().map(|message| {
+            view! {
+                <p class="draft-updating draft-alert" role="alert">
+                    {message}
+                    <button
+                        type="button"
+                        aria-label="Fermer l'alerte"
+                        on:click=move |_| alert.set(None)
+                    >
+                        "✕"
+                    </button>
+                </p>
+            }
+        })
+    }
+}
+
 /// L'écran de draft.
 #[component]
 pub(crate) fn Draft() -> impl IntoView {
@@ -366,6 +392,7 @@ pub(crate) fn Draft() -> impl IntoView {
                                     {UPDATING}
                                 </p>
                             </Show>
+                            <AlertBanner />
                             <view::Content local=local />
                         </div>
                         <div id="d-overlays">

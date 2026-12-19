@@ -994,6 +994,10 @@ h2 { margin: 0; font: 600 24px/1 var(--font-title); }
 .donnees-last p { margin: 2px 0; font-size: 14px; }
 .draft-updating { margin: 0; padding: 6px 14px; border: 1px solid var(--rose); border-radius: 999px;
   color: var(--rose); font-size: 13px; background: var(--bg); }
+.draft-alert { position: absolute; left: 740px; top: 92px; transform: translateX(-50%); z-index: 5;
+  width: max-content; max-width: 560px; border-radius: 16px; }
+.draft-alert button { margin-left: 10px; padding: 0 4px; border: 0; background: none; color: inherit;
+  font: inherit; cursor: pointer; }
 
 /* Accueil du coaching (tâche 71) */
 .page-accueil { position: relative; }

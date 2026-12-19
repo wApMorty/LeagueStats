@@ -597,6 +597,12 @@ pub fn on_draft(on: impl Fn(StageView) + 'static) {
     Current::listen("draft", on);
 }
 
+/// Appelle `on` avec le texte de chaque alerte du Live Coach, **une seule fois pour toute la page** : à
+/// n'appeler que depuis la racine.
+pub fn on_alert(on: impl Fn(String) + 'static) {
+    Current::listen("alert", on);
+}
+
 /// Le grimoire des champions de la draft en cours.
 ///
 /// # Errors
