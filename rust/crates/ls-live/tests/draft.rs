@@ -442,7 +442,7 @@ async fn build_ecrite_au_lock_sans_toucher_a_ce_qui_est_au_joueur() {
     let mut traded = locked.clone().picked([5]);
     traded.picks.insert(0, OLAF);
     let events = bench.tick(&traded).await;
-    let expected = "Build non importée : page OneTricks indisponible pour Olaf top";
+    let expected = "Build non importée pour Olaf top : OneTricks et LoLalytics indisponibles";
     assert_eq!(alerts(&events), [expected]);
     bench.pages.take_asked();
     assert!(alerts(&bench.tick(&traded).await).is_empty());
@@ -563,6 +563,8 @@ async fn analyse_qui_panique_refaite_au_tour_suivant() {
     bench.pages.remove("Malphite", Some("Nasus"));
     let nearly = Session::new("BAN_PICK").picked((0..10).filter(|&cell| cell != 9));
     bench.tick(&nearly).await;
+    // Le refus est gardé pour la draft : oublié, l'analyse redemande la page.
+    bench.shared.builds.forget_refusals();
     bench.pages.trapped.store(true, Ordering::SeqCst);
     let done = Session::new("FINALIZATION").picked(0..10);
     let tick = AssertUnwindSafe(bench.tick(&done)).catch_unwind().await;

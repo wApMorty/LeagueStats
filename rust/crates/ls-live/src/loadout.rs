@@ -1,23 +1,26 @@
-//! Build `OneTricks` écrite dans le client au lock-in, affinée quand le vis-à-vis est connu
+//! Build ([`crate::Builds`]) écrite dans le client au lock-in, affinée quand le vis-à-vis est connu
 //! (`draft/loadout_import.py`, `loadout_lcu.py`, SPEC-15 et SPEC-60).
 //!
 //! Runes, sets d'objets et sorts s'écrivent chacun de leur côté : l'échec de l'un n'empêche pas les
 //! autres. Seuls la page et les sets préfixés [`LOADOUT_PREFIX`] sont supprimés ou remplacés ; ceux du
 //! joueur ne sont jamais touchés.
 
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
+use ls_db::repo::settings::read_tier;
+use ls_domain::config::DEFAULT_SCRAPE_TIER;
 use ls_domain::config::draft::LOADOUT_PREFIX;
 use ls_domain::{ChampionId, Role};
-use ls_draft::loadout::build::{
-    Block, Build, Substitution, adapt_to_matchup, option_name, pick_build,
-};
+use ls_draft::loadout::build::{Block, Build, Substitution, option_name};
+use ls_draft::loadout::lolalytics::{Trees, rune_trees};
 use ls_draft::loadout::target::{Applied, Target, should_write};
 use ls_draft::state::DraftState;
 use ls_lcu::{Lcu, Method};
 use ls_scrape::source::Source;
 use serde_json::{Map, Value, json};
 
+use crate::builds::{Ask, Pages};
 use crate::draft::Setup;
 use crate::monitor::Monitor;
 
@@ -38,6 +41,8 @@ pub(crate) struct Loadout {
     applied: Option<Applied>,
     /// Son libellé (« Olaf top »).
     label: String,
+    /// Sa source, `onetricks` ou `lolalytics`.
+    source: &'static str,
     /// Substitutions du duel, compétences, bottes et noms d'objets, pour l'écran.
     details: Map<String, Value>,
 }
@@ -46,8 +51,11 @@ pub(crate) struct Loadout {
 struct Computed {
     target: Applied,
     label: String,
+    /// `onetricks` ou `lolalytics`.
+    source: &'static str,
     substitutions: Vec<Substitution>,
-    /// Page générale, avec les noms d'objets propres au duel.
+    /// Page générale `OneTricks`, avec les noms d'objets propres au duel ; en repli, les noms du client
+    /// au même format.
     page: Value,
 }
 
@@ -124,6 +132,7 @@ impl Loadout {
         let mut state = json!({
             "champion_id": applied.champion.0,
             "label": self.label,
+            "source": self.source,
             "primary_style": build.primary_style,
             "sub_style": build.sub_style,
             "perks": build.perks,
@@ -149,6 +158,7 @@ impl Loadout {
     fn set(&mut self, computed: Computed) {
         self.details = computed.details();
         self.label = computed.label;
+        self.source = computed.source;
         self.applied = Some(computed.target);
     }
 }
@@ -182,7 +192,8 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         }
         if failures.len() < 3 {
             let games = computed.target.build.games;
-            tracing::info!("[OK] Build importée : {} ({games} parties)", computed.label);
+            let Computed { label, source, .. } = &computed;
+            tracing::info!("[OK] Build importée : {label} ({games} parties, {source})");
         }
         self.draft.loadout.set(computed);
     }
@@ -203,7 +214,8 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         }
     }
 
-    /// Build de `target` : la générale, adaptée au duel si sa page est là. `None` sans page générale.
+    /// Build de `target`, adaptée au duel si sa page est là : `OneTricks`, sinon `LoLalytics`. `None`, et
+    /// une alerte, si aucun des deux ne la donne.
     async fn compute(&mut self, setup: &Setup, target: Target) -> Option<Computed> {
         let Target {
             champion,
@@ -212,38 +224,54 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         } = target;
         let name = setup.name(champion);
         let label = lane.map_or(name.clone(), |lane| format!("{name} {}", lane.as_str()));
-        let general = self.page(setup, champion, lane, None).await;
-        let found = general.and_then(|page| Some((pick_build(&page)?, page)));
-        let Some((mut build, general)) = found else {
+        let rival = opponent.map(|id| (id, setup.name(id)));
+        let styles = self.lcu.get("/lol-perks/v1/styles").await.value();
+        let trees = rune_trees(
+            styles
+                .as_ref()
+                .and_then(Value::as_array)
+                .map_or(&[], Vec::as_slice),
+        );
+        let tier = read_tier(&self.shared.db).await;
+        let ask = Ask {
+            champion: (champion, &name),
+            lane,
+            opponent: rival.as_ref().map(|(id, name)| (*id, name.as_str())),
+            tier: tier.as_deref().unwrap_or(DEFAULT_SCRAPE_TIER),
+            trees: &trees,
+        };
+        let Some(loaded) = self.shared.builds.load(&*self.source, &ask).await else {
             self.shared.alert(format!(
-                "Build non importée : page OneTricks indisponible pour {label}"
+                "Build non importée pour {label} : OneTricks et LoLalytics indisponibles"
             ));
             return None;
         };
-        let mut substitutions = Vec::new();
-        let mut page = (*general).clone();
-        if let Some(opponent) = opponent {
-            let duel = self.page(setup, champion, lane, Some(opponent)).await;
-            let adapted = duel.and_then(|duel| Some((adapt_to_matchup(&general, &duel)?, duel)));
-            if let Some((adapted, duel)) = adapted {
-                (build, substitutions) = adapted;
-                // Un premier objet propre au duel a son nom dans la page du duel seulement.
-                let mut names = duel["itemData"].as_object().cloned().unwrap_or_default();
-                names.extend(general["itemData"].as_object().cloned().unwrap_or_default());
-                page["itemData"] = Value::Object(names);
-            } else {
-                let opponent = setup.name(opponent);
-                tracing::info!("[INFO] Duel vs {opponent} : page OneTricks indisponible");
-            }
+        if let Some((_, rival)) = rival.filter(|_| !loaded.pages.has_duel()) {
+            tracing::info!("[INFO] Duel vs {rival} : page indisponible, build générale");
         }
+        let source = loaded.pages.source();
+        let page = match loaded.pages {
+            Pages::OneTricks { general, duel } => {
+                let mut page = (*general).clone();
+                if let Some(duel) = duel {
+                    // Un premier objet propre au duel a son nom dans la page du duel seulement.
+                    let mut names = duel["itemData"].as_object().cloned().unwrap_or_default();
+                    names.extend(general["itemData"].as_object().cloned().unwrap_or_default());
+                    page["itemData"] = Value::Object(names);
+                }
+                page
+            }
+            Pages::LoLalytics { .. } => names_page(&*self.lcu, &trees).await,
+        };
         Some(Computed {
             target: Applied {
                 champion,
                 lane,
-                build,
+                build: loaded.build,
             },
             label,
-            substitutions,
+            source,
+            substitutions: loaded.substitutions,
             page,
         })
     }
@@ -302,6 +330,38 @@ async fn apply_build<L: Lcu>(lcu: &L, computed: &Computed) -> Vec<(&'static str,
 fn owned_by_coach(element: &Value, field: &str) -> bool {
     let name = element.get(field).and_then(Value::as_str);
     name.is_some_and(|name| name.starts_with(LOADOUT_PREFIX))
+}
+
+/// Les noms d'objets, de runes et de sorts du client, au format des pages `OneTricks` réduites. Une
+/// table absente laisse les identifiants.
+async fn names_page<L: Lcu>(lcu: &L, trees: &Trees) -> Value {
+    let table = async |name: &str| -> BTreeMap<i64, String> {
+        let path = format!("/lol-game-data/assets/v1/{name}.json");
+        let rows = lcu.get(&path).await.value();
+        let rows = rows
+            .as_ref()
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten();
+        rows.filter_map(|row| Some((row["id"].as_i64()?, row["name"].as_str()?.to_owned())))
+            .collect()
+    };
+    let (items, runes, spells) =
+        tokio::join!(table("items"), table("perks"), table("summoner-spells"));
+    let mut styles: BTreeMap<i64, [Vec<Value>; 4]> = BTreeMap::new();
+    for (rune, (style, row)) in trees {
+        if let Some(slot) = styles.entry(*style).or_default().get_mut(*row) {
+            slot.push(json!({"id": rune, "name": runes.get(rune)}));
+        }
+    }
+    let styles: Map<String, Value> = styles
+        .into_iter()
+        .map(|(style, slots)| {
+            let slots = slots.map(|runes| json!({"runes": runes}));
+            (style.to_string(), json!({"slots": slots}))
+        })
+        .collect();
+    json!({"itemData": items, "summonerSpells": spells, "runes": {"subStyle": styles}})
 }
 
 /// Remplace la page du coach ; ne touche jamais aux pages du joueur.

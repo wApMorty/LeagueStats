@@ -94,11 +94,16 @@ impl Lcu for FakeLcu {
     }
 }
 
-/// Source de pages `OneTricks` : corps par (champion, adversaire) ; tout le reste est une erreur.
+/// Source de pages `OneTricks` et `LoLalytics` : corps par (champion, adversaire) ; tout le reste est une
+/// erreur.
 #[derive(Default)]
 pub struct FakePages {
     pages: Mutex<BTreeMap<(String, Option<String>), String>>,
     asked: Mutex<Vec<(String, Option<String>)>>,
+    stats: Mutex<BTreeMap<(String, Option<String>), String>>,
+    stats_asked: Mutex<Vec<(String, Option<String>)>>,
+    /// Les sources ne répondent jamais.
+    pub hanging: AtomicBool,
     /// Panique à la prochaine page demandée.
     pub trapped: AtomicBool,
 }
@@ -112,6 +117,17 @@ impl FakePages {
     pub fn remove(&self, champion: &str, matchup: Option<&str>) {
         let key = (champion.to_owned(), matchup.map(str::to_owned));
         self.pages.lock().unwrap().remove(&key);
+    }
+
+    /// Pose une page de build `LoLalytics`, les champions par leur segment d'URL.
+    pub fn set_stats(&self, champion: &str, opponent: Option<&str>, body: &str) {
+        let key = (champion.to_owned(), opponent.map(str::to_owned));
+        self.stats.lock().unwrap().insert(key, body.to_owned());
+    }
+
+    /// Pages `LoLalytics` demandées depuis le dernier appel.
+    pub fn take_stats_asked(&self) -> Vec<(String, Option<String>)> {
+        std::mem::take(&mut self.stats_asked.lock().unwrap())
     }
 
     /// Pages demandées depuis le dernier appel.
@@ -146,13 +162,48 @@ impl Source for FakePages {
         assert!(!self.trapped.swap(false, Ordering::SeqCst), "page piégée");
         let key = (champion.to_owned(), matchup.map(str::to_owned));
         self.asked.lock().unwrap().push(key.clone());
-        self.pages
+        if self.hanging.load(Ordering::SeqCst) {
+            std::future::pending::<()>().await;
+        }
+        let page = self.pages.lock().unwrap().get(&key).cloned();
+        // Le contrôle anti-bot d'OneTricks (2026-12-18).
+        page.ok_or_else(|| ScrapeError::Status {
+            url: format!("https://www.onetricks.gg/champions/builds/{champion}"),
+            status: 429,
+        })
+    }
+
+    async fn stats_page(
+        &self,
+        slug: &str,
+        _: Role,
+        opponent: Option<&str>,
+        _: &str,
+    ) -> Result<String, ScrapeError> {
+        let key = (slug.to_owned(), opponent.map(str::to_owned));
+        self.stats_asked.lock().unwrap().push(key.clone());
+        if self.hanging.load(Ordering::SeqCst) {
+            std::future::pending::<()>().await;
+        }
+        self.stats
             .lock()
             .unwrap()
             .get(&key)
             .cloned()
             .ok_or_else(absent)
     }
+}
+
+/// Une page `LoLalytics` relevée (fixtures de `ls-scrape`).
+pub fn lolalytics_page(name: &str) -> String {
+    let scrape = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../ls-scrape/tests/fixtures");
+    std::fs::read_to_string(scrape.join(format!("lolalytics_{name}.html"))).unwrap()
+}
+
+/// Les arbres de runes tels que le client les sert (`/lol-perks/v1/styles`).
+pub fn rune_styles() -> Value {
+    let text = std::fs::read_to_string(fixtures().join("lcu_forms/styles.json")).unwrap();
+    serde_json::from_str(&text).unwrap()
 }
 
 /// Dossier des données de test du dépôt.

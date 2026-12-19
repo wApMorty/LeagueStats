@@ -28,7 +28,7 @@ mod supervise;
 mod ticks;
 
 pub use account::{connected_account, played_account};
-pub use builds::Builds;
+pub use builds::{Ask, Builds, Loaded, Pages};
 pub use clock::Clock;
 pub use command::Command;
 pub use crawl::Crawler;
