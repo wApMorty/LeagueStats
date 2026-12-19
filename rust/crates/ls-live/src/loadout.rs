@@ -179,7 +179,7 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
             return;
         };
         self.draft.loadout.last = Some(target);
-        let Some(computed) = self.compute(setup, target).await else {
+        let Some(computed) = Box::pin(self.compute(setup, target)).await else {
             return;
         };
         if !should_write(&computed.target, self.draft.loadout.applied.as_ref()) {
@@ -205,7 +205,7 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         if self.draft.loadout.manual {
             return false;
         }
-        match self.compute(setup, target).await {
+        match Box::pin(self.compute(setup, target)).await {
             Some(computed) => {
                 self.draft.loadout.set(computed);
                 true
@@ -216,6 +216,7 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
 
     /// Build de `target`, adaptée au duel si sa page est là : `OneTricks`, sinon `LoLalytics`. `None`, et
     /// une alerte, si aucun des deux ne la donne.
+    /// À appeler sur le tas (`Box::pin`) : la lecture des deux sites alourdirait sinon toute la boucle.
     async fn compute(&mut self, setup: &Setup, target: Target) -> Option<Computed> {
         let Target {
             champion,

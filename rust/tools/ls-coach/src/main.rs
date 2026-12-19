@@ -243,7 +243,7 @@ async fn coach(cli: Cli) -> anyhow::Result<()> {
 #[tokio::main]
 async fn main() -> ExitCode {
     print_log();
-    match coach(Cli::parse()).await {
+    match Box::pin(coach(Cli::parse())).await {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             println!("[ERREUR] {error:#}");
@@ -298,7 +298,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("db.db");
         let cli = Cli::try_parse_from(["ls-coach", "--db", path.to_str().unwrap()]).unwrap();
-        let error = coach(cli).await.unwrap_err().to_string();
+        let error = Box::pin(coach(cli)).await.unwrap_err().to_string();
         assert!(error.starts_with("base absente"), "{error}");
         assert!(!path.exists());
     }
