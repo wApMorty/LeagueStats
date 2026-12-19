@@ -6,11 +6,16 @@
 use ls_domain::{ChampionId, Role};
 use ls_scrape::ScrapeError;
 use ls_scrape::ddragon::parse_ddragon;
-use ls_scrape::qwik::{Stat, parse_build_page};
+use ls_scrape::qwik::{Stat, parse_build_page, parse_build_stats};
 use serde_json::{Value, json};
 
 const MALPHITE_HTML: &str = include_str!("fixtures/malphite_top.html");
 const DDRAGON_CHAMPIONS: &str = include_str!("fixtures/ddragon_champion.json");
+const YORICK_HTML: &str = include_str!("fixtures/lolalytics_yorick.html");
+const YORICK_VS_AATROX_HTML: &str = include_str!("fixtures/lolalytics_yorick_vs_aatrox.html");
+
+const YORICK: ChampionId = ChampionId(83);
+const AATROX: ChampionId = ChampionId(266);
 
 /// Référence Qwik (index base 36) vers l'entrée `index` de `objs`.
 fn b36(mut index: usize) -> String {
@@ -168,4 +173,109 @@ fn ddragon_fixture_donne_wukong_a_62() {
     assert_eq!(rows.len(), 3);
     let wukong = rows.iter().find(|row| row.slug == "MonkeyKing").unwrap();
     assert_eq!(wukong.id, 62);
+}
+
+// ---------- pick rates de la build (repli du Live Coach) ----------
+
+/// Parties d'une option ; panique si elle n'est pas publiée.
+fn count<K: PartialEq>(options: &[(K, i64)], wanted: &K) -> i64 {
+    options.iter().find(|(known, _)| known == wanted).unwrap().1
+}
+
+#[test]
+fn pick_rates_de_la_page_generale() {
+    let stats = parse_build_stats(YORICK_HTML, YORICK, Role::Top, None).unwrap();
+    assert_eq!((stats.champion, stats.lane), (YORICK, Role::Top));
+    assert_eq!((stats.versus, stats.games), (None, 77_893));
+    // Grasp, puis une même rune en arbre principal et en arbre secondaire.
+    assert_eq!(count(&stats.primary, &8437), 37_252);
+    assert_eq!(count(&stats.primary, &8009), 8_203);
+    assert_eq!(count(&stats.secondary, &8009), 25_600);
+    // Un même fragment selon sa rangée : offensive ou flexible.
+    assert_eq!(count(&stats.shards, &5008), 9_807);
+    assert_eq!(count(&stats.flex_shards, &5008), 69_007);
+    assert_eq!(count(&stats.shards, &5001), 58_917);
+    // Les fragments ne se mêlent pas aux runes, une option jamais prise n'est pas gardée.
+    assert!(
+        stats
+            .primary
+            .iter()
+            .all(|(id, games)| *id >= 8000 && *games > 0)
+    );
+    assert_eq!(count(&stats.spells, &[4, 12]), 40_067);
+    assert_eq!(count(&stats.skills, &"QEW".to_owned()), 64_582);
+    assert_eq!(count(&stats.levels, &"132114131343322".to_owned()), 37_265);
+    assert_eq!(count(&stats.starts, &vec![1054, 2003]), 38_931);
+    assert_eq!(count(&stats.boots, &3047), 42_069);
+    assert_eq!(count(&stats.items[0], &3078), 42_642);
+    assert_eq!(count(&stats.items[2], &6694), 6_148);
+    assert_eq!(count(&stats.cores, &vec![3078, 3047, 3161]), 3_930);
+}
+
+#[test]
+fn pick_rates_de_la_page_du_duel() {
+    let stats = parse_build_stats(YORICK_VS_AATROX_HTML, YORICK, Role::Top, Some(AATROX)).unwrap();
+    assert_eq!((stats.versus, stats.games), (Some(AATROX), 2_534));
+    assert_eq!(count(&stats.primary, &8010), 852);
+    assert_eq!(count(&stats.spells, &[4, 14]), 1_028);
+    // Les combinaisons de core ne sont pas publiées au duel.
+    assert!(stats.cores.is_empty());
+}
+
+#[test]
+fn une_page_qui_n_est_pas_celle_demandee_est_refusee() {
+    let refused = |html, champion, lane, versus| {
+        let error = parse_build_stats(html, champion, lane, versus).unwrap_err();
+        assert!(matches!(error, ScrapeError::Decode(_)), "{error}");
+    };
+    refused(YORICK_HTML, AATROX, Role::Top, None);
+    refused(YORICK_HTML, YORICK, Role::Jungle, None);
+    // La page générale à la place du duel, et l'inverse ; puis un autre adversaire.
+    refused(YORICK_HTML, YORICK, Role::Top, Some(AATROX));
+    refused(YORICK_VS_AATROX_HTML, YORICK, Role::Top, None);
+    refused(
+        YORICK_VS_AATROX_HTML,
+        YORICK,
+        Role::Top,
+        Some(ChampionId(54)),
+    );
+    refused("<html></html>", YORICK, Role::Top, None);
+}
+
+#[test]
+fn les_six_pages_de_reference_se_lisent() {
+    let pages = [
+        (YORICK_HTML, 83, None, 77_893),
+        (YORICK_VS_AATROX_HTML, 83, Some(266), 2_534),
+        (
+            include_str!("fixtures/lolalytics_ambessa.html"),
+            799,
+            None,
+            105_667,
+        ),
+        (
+            include_str!("fixtures/lolalytics_ambessa_vs_renekton.html"),
+            799,
+            Some(58),
+            7_384,
+        ),
+        (
+            include_str!("fixtures/lolalytics_olaf.html"),
+            2,
+            None,
+            85_756,
+        ),
+        (
+            include_str!("fixtures/lolalytics_olaf_vs_malphite.html"),
+            2,
+            Some(54),
+            1_922,
+        ),
+    ];
+    for (html, champion, versus, games) in pages {
+        let versus = versus.map(ChampionId);
+        let stats = parse_build_stats(html, ChampionId(champion), Role::Top, versus).unwrap();
+        assert_eq!(stats.games, games, "{champion} {versus:?}");
+        assert!(!stats.secondary.is_empty() && !stats.starts.is_empty());
+    }
 }
