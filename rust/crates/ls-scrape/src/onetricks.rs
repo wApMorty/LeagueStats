@@ -8,6 +8,7 @@ use ls_domain::config::ONETRICKS_BUILD_URL;
 use ls_domain::onetricks::{OneTricksPage, onetricks_role};
 use serde_json::Value;
 
+use crate::error::ScrapeError;
 use crate::source::Source;
 
 /// Balise ouvrante du JSON Next.js (`_NEXT_DATA` du Python).
@@ -57,7 +58,8 @@ pub async fn fetch_page(
     lane: Option<Role>,
     opponent: Option<&str>,
 ) -> Option<OneTricksPage> {
-    decode_next_data(&fetch_html(source, champion, lane, opponent).await?)
+    let html = read_html(source, champion, lane, opponent).await.ok()?;
+    decode_next_data(&html)
 }
 
 /// Comme [`fetch_page`], en JSON brut de `pageProps` : le build du Live Coach lit des champs que
@@ -68,15 +70,32 @@ pub async fn fetch_page_value(
     lane: Option<Role>,
     opponent: Option<&str>,
 ) -> Option<Value> {
-    page_props(&fetch_html(source, champion, lane, opponent).await?)
+    read_page_value(source, champion, lane, opponent).await.ok()
 }
 
-async fn fetch_html(
+/// Comme [`fetch_page_value`], en gardant la cause de l'échec.
+///
+/// # Errors
+///
+/// `Http` ou `Status` si la page n'est pas servie (429 : contrôle anti-bot), `Decode` si elle n'a pas
+/// la structure attendue.
+pub async fn read_page_value(
     source: &impl Source,
     champion: &str,
     lane: Option<Role>,
     opponent: Option<&str>,
-) -> Option<String> {
+) -> Result<Value, ScrapeError> {
+    let html = read_html(source, champion, lane, opponent).await?;
+    page_props(&html)
+        .ok_or_else(|| ScrapeError::Decode(format!("page OneTricks de {champion} illisible")))
+}
+
+async fn read_html(
+    source: &impl Source,
+    champion: &str,
+    lane: Option<Role>,
+    opponent: Option<&str>,
+) -> Result<String, ScrapeError> {
     let opponent = opponent.map(normalize_for_onetricks);
     source
         .onetricks_page(
@@ -85,5 +104,4 @@ async fn fetch_html(
             opponent.as_deref(),
         )
         .await
-        .ok()
 }

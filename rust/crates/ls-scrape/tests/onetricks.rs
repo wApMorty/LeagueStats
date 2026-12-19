@@ -7,7 +7,7 @@ use std::sync::Mutex;
 
 use ls_domain::Role;
 use ls_scrape::ScrapeError;
-use ls_scrape::onetricks::{decode_next_data, fetch_page, onetricks_url};
+use ls_scrape::onetricks::{decode_next_data, fetch_page, onetricks_url, read_page_value};
 use ls_scrape::source::Source;
 
 const PAGE: &str = include_str!("fixtures/onetricks_page.html");
@@ -140,4 +140,47 @@ async fn fetch_page_rend_none_sur_erreur_ou_page_inattendue() {
             .await
             .is_none()
     );
+}
+
+/// Source qui refuse : le contrôle anti-bot d'`OneTricks` répond 429.
+struct Refusing;
+
+impl Source for Refusing {
+    async fn ddragon(&self) -> Result<String, ScrapeError> {
+        Err(ScrapeError::Stopped)
+    }
+
+    async fn build_page(&self, _: &str, _: Option<Role>, _: &str) -> Result<String, ScrapeError> {
+        Err(ScrapeError::Stopped)
+    }
+
+    async fn team(&self, _: &str, _: Role, _: &str) -> Result<String, ScrapeError> {
+        Err(ScrapeError::Stopped)
+    }
+
+    async fn onetricks_page(
+        &self,
+        _: &str,
+        _: Option<&str>,
+        _: Option<&str>,
+    ) -> Result<String, ScrapeError> {
+        Err(ScrapeError::Status {
+            url: "https://www.onetricks.gg/champions/builds/Olaf".to_owned(),
+            status: 429,
+        })
+    }
+}
+
+#[tokio::test]
+async fn read_page_value_garde_la_cause_de_l_echec() {
+    let top = Some(Role::Top);
+    let refused = read_page_value(&Refusing, "Olaf", top, None).await;
+    assert!(matches!(
+        refused.unwrap_err(),
+        ScrapeError::Status { status: 429, .. }
+    ));
+    let unreadable = read_page_value(&fake(Some("<html></html>")), "Olaf", top, None).await;
+    assert!(matches!(unreadable.unwrap_err(), ScrapeError::Decode(_)));
+    let page = read_page_value(&fake(Some(PAGE)), "Olaf", top, None).await;
+    assert!(page.unwrap().is_object());
 }
