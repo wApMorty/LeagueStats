@@ -10,8 +10,11 @@ use common::{
     CHAMP_SELECT, FakeLcu, FakePages, START_MS, alerts, drain, lolalytics_page, reference_db,
     rune_styles,
 };
+use ls_domain::{ChampionId, Role};
+use ls_draft::loadout::lolalytics::{pick_build, rune_trees};
 use ls_lcu::Method;
 use ls_live::{Clock, Event, Monitor, Shared};
+use ls_scrape::qwik::parse_build_stats;
 use serde_json::{Value, json};
 
 const YORICK: i64 = 83;
@@ -103,4 +106,29 @@ async fn onetricks_refuse_la_build_vient_de_lolalytics() {
         _ => None,
     });
     assert_eq!(shown.unwrap()["source"], "lolalytics");
+}
+
+/// Relecture du 2026-12-19 : une page sans bottes terminées ni départ faisait perdre toute la build,
+/// runes et sorts compris.
+#[test]
+fn sans_bottes_ni_depart_le_reste_de_la_build_est_garde() {
+    let trees = rune_trees(rune_styles().as_array().unwrap());
+    let html = lolalytics_page("yorick");
+    let full = parse_build_stats(&html, ChampionId(83), Role::Top, None).unwrap();
+    let mut bare = full.clone();
+    bare.boots = vec![(1001, 900), (9999, 100)];
+    bare.starts.clear();
+    bare.cores.clear();
+
+    let full = pick_build(&full, &trees).unwrap();
+    let build = pick_build(&bare, &trees).unwrap();
+    assert_eq!((&build.perks, build.spells), (&full.perks, full.spells));
+    assert_eq!(build.item_sets.len(), full.item_sets.len());
+    let titles: Vec<&str> = build
+        .item_blocks
+        .iter()
+        .map(|(title, _)| title.as_str())
+        .collect();
+    assert_eq!(titles, ["Core", "Situationnels"]);
+    assert_eq!(build.item_blocks[0].1, [build.item_sets[0].first_item]);
 }

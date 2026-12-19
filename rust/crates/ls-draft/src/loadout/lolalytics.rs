@@ -80,7 +80,7 @@ pub fn pick_build(stats: &BuildStats, trees: &Trees) -> Option<Build> {
         boots: boots(stats),
         item_sets: Vec::new(),
     };
-    set_items(&mut build, rank_sets(stats, None)?);
+    set_items(&mut build, rank_sets(stats, None));
     Some(build)
 }
 
@@ -116,7 +116,7 @@ pub fn build_for(
         substitutions.push(shift.substitution("Compétences", &old.0, &new.0));
         build.skills = Some(new);
     }
-    set_items(&mut build, rank_sets(general, Some(duel))?);
+    set_items(&mut build, rank_sets(general, Some(duel)));
     Some((build, substitutions))
 }
 
@@ -129,7 +129,7 @@ fn set_items(build: &mut Build, sets: Vec<ItemSet>) {
 /// Un set par premier objet, du plus au moins joué. Au duel, ceux qui y sont joués au moins
 /// 1/[`LOADOUT_MIN_RATIO_TO_CURRENT`] fois autant que le premier passent devant, par ratio part au duel
 /// ÷ part générale. Le contenu vient toujours de la page générale : le duel ne publie pas de core.
-fn rank_sets(general: &BuildStats, duel: Option<&BuildStats>) -> Option<Vec<ItemSet>> {
+fn rank_sets(general: &BuildStats, duel: Option<&BuildStats>) -> Vec<ItemSet> {
     let share = |stats: &BuildStats, games: i64| to_f64(games) / to_f64(stats.games);
     let mut popular: Vec<(i64, i64)> = general.items[0].clone();
     popular.sort_by_key(|(_, games)| -games);
@@ -158,58 +158,59 @@ fn rank_sets(general: &BuildStats, duel: Option<&BuildStats>) -> Option<Vec<Item
     ranked
         .chain(rest)
         .take(LOADOUT_ITEM_SETS)
-        .map(|(first_item, share, ratio, duel_games)| {
-            Some(ItemSet {
-                first_item,
-                blocks: blocks(general, first_item)?,
-                share,
-                ratio,
-                duel_games,
-            })
+        .map(|(first_item, share, ratio, duel_games)| ItemSet {
+            first_item,
+            blocks: blocks(general, first_item),
+            share,
+            ratio,
+            duel_games,
         })
         .collect()
 }
 
 /// Blocs du set de `first` : le départ le plus joué, le core le plus joué qui commence par cet objet
-/// (bottes à leur rang d'achat), puis les objets les plus joués ensuite, tous sets confondus.
-fn blocks(stats: &BuildStats, first: i64) -> Option<Vec<Block>> {
+/// (bottes à leur rang d'achat), puis les objets les plus joués ensuite, tous sets confondus. Un départ ou
+/// des bottes que la page ne publie pas manquent au set, rien de plus.
+fn blocks(stats: &BuildStats, first: i64) -> Vec<Block> {
     let is_boots = |item: &i64| stats.boots.iter().any(|(boots, _)| boots == item);
     let opens = |core: &Vec<i64>| core.iter().find(|item| !is_boots(item)) == Some(&first);
-    let start = top(&stats.starts, |_| true)?;
+    let start = top(&stats.starts, |_| true);
     let published = top(&stats.cores, opens);
     let mut core = published.cloned().unwrap_or(vec![first]);
-    let boots = match core.iter().copied().find(is_boots) {
-        Some(boots) => boots,
-        None => *boots(stats).first()?,
-    };
-    core.push(boots);
+    let worn = core.iter().copied().find(is_boots);
+    let worn = worn.or_else(|| boots(stats).first().copied());
+    core.extend(worn);
     let core = dedupe(core);
-    let boots_share = percent(share(&stats.boots, &boots, stats.games));
-    let core_title = match published {
-        Some(core) => {
-            let first_games = total(&among(&stats.items[0], |item| *item == first));
-            let core_share = percent(share(&stats.cores, core, first_games));
-            format!("Core ({core_share}, bottes {boots_share})")
-        }
-        None => format!("Core (bottes {boots_share})"),
+    let core_share = published.map(|core| {
+        let first_games = total(&among(&stats.items[0], |item| *item == first));
+        percent(share(&stats.cores, core, first_games))
+    });
+    let boots_share = worn.map(|boots| {
+        let share = percent(share(&stats.boots, &boots, stats.games));
+        format!("bottes {share}")
+    });
+    let shares: Vec<String> = core_share.into_iter().chain(boots_share).collect();
+    let core_title = if shares.is_empty() {
+        "Core".to_owned()
+    } else {
+        format!("Core ({})", shares.join(", "))
     };
-    let start_share = percent(share(&stats.starts, start, total(&stats.starts)));
+    let start = start.map(|start| {
+        let share = percent(share(&stats.starts, start, total(&stats.starts)));
+        (format!("Départ ({share})"), start.clone())
+    });
     let mut later: BTreeMap<i64, i64> = BTreeMap::new();
     for (item, games) in stats.items[1..].iter().flatten() {
         *later.entry(*item).or_insert(0) += games;
     }
-    later.retain(|item, _| !core.contains(item) && !start.contains(item));
+    let started = |item: &i64| start.iter().any(|(_, items)| items.contains(item));
+    later.retain(|item, _| !core.contains(item) && !started(item));
     let mut later: Vec<(i64, i64)> = later.into_iter().collect();
     later.sort_by_key(|(_, games)| -games);
     later.truncate(LOADOUT_SITUATIONAL_ITEMS);
-    Some(vec![
-        (format!("Départ ({start_share})"), start.clone()),
-        (core_title, core),
-        (
-            "Situationnels".to_owned(),
-            later.into_iter().map(|(item, _)| item).collect(),
-        ),
-    ])
+    let later = later.into_iter().map(|(item, _)| item).collect();
+    let rest = [(core_title, core), ("Situationnels".to_owned(), later)];
+    start.into_iter().chain(rest).collect()
 }
 
 /// Part de `wanted` sur `of` parties.
