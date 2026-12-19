@@ -26,7 +26,7 @@ const TREE_COLORS: [(i64, &str); 5] = [
     (8300, "oklch(0.80 0.12 210)"),
 ];
 /// Aucun site n'a donné la build.
-const NO_SOURCE: &str = "OneTricks et LoLalytics indisponibles pour ce champion";
+const NO_SOURCE: &str = "Rien d'utilisable sur OneTricks ni LoLalytics pour ce champion";
 /// Couleur d'un arbre que la table ne connaît pas.
 const DEFAULT_COLOR: &str = "oklch(0.8 0.1 165)";
 

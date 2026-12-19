@@ -442,7 +442,8 @@ async fn build_ecrite_au_lock_sans_toucher_a_ce_qui_est_au_joueur() {
     let mut traded = locked.clone().picked([5]);
     traded.picks.insert(0, OLAF);
     let events = bench.tick(&traded).await;
-    let expected = "Build non importée pour Olaf top : OneTricks et LoLalytics indisponibles";
+    let expected =
+        "Build non importée pour Olaf top : rien d'utilisable sur OneTricks ni LoLalytics";
     assert_eq!(alerts(&events), [expected]);
     bench.pages.take_asked();
     assert!(alerts(&bench.tick(&traded).await).is_empty());

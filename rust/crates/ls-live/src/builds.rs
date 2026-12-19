@@ -27,6 +27,9 @@ type PageKey = (String, Option<Role>, Option<String>);
 /// (champion, poste, vis-à-vis, palier).
 type StatsKey = (ChampionId, Role, Option<ChampionId>, String);
 
+/// Page lue, mais où il manque de quoi composer une build (ou arbres de runes absents).
+const UNUSABLE: &str = "build incalculable";
+
 /// Pages de build lues, gardées pour la session.
 #[derive(Debug, Default)]
 pub struct Builds {
@@ -121,8 +124,12 @@ impl Builds {
     async fn load_onetricks<S: Source>(&self, source: &S, ask: &Ask<'_>) -> Option<Loaded> {
         let champion = ask.champion.1;
         let general = self.page(source, champion, ask.lane, None).await?;
+        let Some(build) = pick_build(&general) else {
+            report("OneTricks", champion, None, UNUSABLE);
+            return None;
+        };
         let mut loaded = Loaded {
-            build: pick_build(&general)?,
+            build,
             substitutions: Vec::new(),
             pages: Pages::OneTricks {
                 general: Arc::clone(&general),
@@ -131,20 +138,27 @@ impl Builds {
         };
         if let Some((_, opponent)) = ask.opponent
             && let Some(duel) = self.page(source, champion, ask.lane, Some(opponent)).await
-            && let Some((build, substitutions)) = adapt_to_matchup(&general, &duel)
         {
-            let duel = Some(duel);
-            loaded = Loaded {
-                build,
-                substitutions,
-                pages: Pages::OneTricks { general, duel },
-            };
+            if let Some((build, substitutions)) = adapt_to_matchup(&general, &duel) {
+                let duel = Some(duel);
+                loaded = Loaded {
+                    build,
+                    substitutions,
+                    pages: Pages::OneTricks { general, duel },
+                };
+            } else {
+                report("OneTricks", champion, Some(opponent), UNUSABLE);
+            }
         }
         Some(loaded)
     }
 
     async fn load_lolalytics<S: Source>(&self, source: &S, ask: &Ask<'_>) -> Option<Loaded> {
-        let lane = ask.lane?;
+        let champion = ask.champion.1;
+        let Some(lane) = ask.lane else {
+            report("LoLalytics", champion, None, "poste inconnu");
+            return None;
+        };
         let duel = async {
             match ask.opponent {
                 Some(_) => self.stats(source, ask, lane, ask.opponent).await,
@@ -153,7 +167,10 @@ impl Builds {
         };
         let (general, duel) = tokio::join!(self.stats(source, ask, lane, None), duel);
         let general = general?;
-        let (build, substitutions) = build_for(&general, duel.as_deref(), ask.trees)?;
+        let Some((build, substitutions)) = build_for(&general, duel.as_deref(), ask.trees) else {
+            report("LoLalytics", champion, None, UNUSABLE);
+            return None;
+        };
         Some(Loaded {
             build,
             substitutions,
@@ -237,7 +254,12 @@ async fn within<T>(
         Ok(Err(error)) => error.to_string(),
         Err(_) => format!("pas de réponse en {LOADOUT_TIMEOUT_S} s"),
     };
+    report(site, champion, opponent, &cause);
+    None
+}
+
+/// Écrit au journal pourquoi `site` ne donne pas la build de `champion`.
+fn report(site: &str, champion: &str, opponent: Option<&str>, cause: &str) {
     let versus = opponent.map_or(String::new(), |name| format!(" contre {name}"));
     tracing::warn!("[ALERTE] {site}, page de {champion}{versus} : {cause}");
-    None
 }

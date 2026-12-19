@@ -243,7 +243,7 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         };
         let Some(loaded) = self.shared.builds.load(&*self.source, &ask).await else {
             self.shared.alert(format!(
-                "Build non importée pour {label} : OneTricks et LoLalytics indisponibles"
+                "Build non importée pour {label} : rien d'utilisable sur OneTricks ni LoLalytics"
             ));
             return None;
         };
