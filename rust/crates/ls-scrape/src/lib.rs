@@ -4,6 +4,7 @@
 
 pub mod ddragon;
 pub mod error;
+pub mod lolalytics;
 pub mod onetricks;
 pub mod qwik;
 pub mod rules;

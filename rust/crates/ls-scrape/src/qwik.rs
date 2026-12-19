@@ -128,7 +128,7 @@ pub fn parse_build_page(html: &str) -> Result<BuildPage, ScrapeError> {
 /// # Errors
 ///
 /// `Decode` si le bloc `qwik/json` ou un champ attendu est absent ou inattendu, ou si la page n'est
-/// pas celle de `champion` à `lane` contre `versus`.
+/// pas celle de `champion` à `lane` contre `versus` au même poste.
 pub fn parse_build_stats(
     html: &str,
     champion: ChampionId,
@@ -153,6 +153,15 @@ pub fn parse_build_stats(
             "page de {shown:?} {shown_lane} contre {shown_versus:?}, \
              attendue : {champion:?} {lane} contre {versus:?}"
         )));
+    }
+
+    if versus.is_some() {
+        let versus_lane = role_of(field(objs, header, "vsLane")?, "header.vsLane")?;
+        if versus_lane != lane {
+            return Err(ScrapeError::Decode(format!(
+                "duel contre {versus:?} au poste {versus_lane}, attendu : {lane}"
+            )));
+        }
     }
 
     let mut stats = BuildStats {

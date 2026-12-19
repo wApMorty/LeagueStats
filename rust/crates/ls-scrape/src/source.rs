@@ -12,6 +12,7 @@ use ls_domain::config::{
 
 use crate::ddragon;
 use crate::error::ScrapeError;
+use crate::lolalytics::stats_page_url;
 use crate::onetricks::onetricks_url;
 
 /// Source distante du scrape. `HttpSource` en production, une fausse source dans les tests.
@@ -46,6 +47,20 @@ pub trait Source: Sync {
     ) -> impl Future<Output = Result<String, ScrapeError>> + Send {
         let _ = (role, matchup);
         let message = format!("page OneTricks de {champion} non servie par cette source");
+        async move { Err(ScrapeError::Decode(message)) }
+    }
+
+    /// Corps brut de la page de build `LoLalytics` lue en draft, face à `opponent` si donné (slugs déjà
+    /// normalisés). Par défaut une erreur, comme [`Source::onetricks_page`].
+    fn stats_page(
+        &self,
+        slug: &str,
+        lane: Role,
+        opponent: Option<&str>,
+        tier: &str,
+    ) -> impl Future<Output = Result<String, ScrapeError>> + Send {
+        let _ = (lane, opponent, tier);
+        let message = format!("page LoLalytics de {slug} non servie par cette source");
         async move { Err(ScrapeError::Decode(message)) }
     }
 }
@@ -196,6 +211,18 @@ impl Source for HttpSource {
         matchup: Option<&str>,
     ) -> Result<String, ScrapeError> {
         self.get_once(&onetricks_url(champion, role, matchup)).await
+    }
+
+    /// Un seul essai, sans délai de débit : deux pages par draft, et la draft n'attend pas.
+    async fn stats_page(
+        &self,
+        slug: &str,
+        lane: Role,
+        opponent: Option<&str>,
+        tier: &str,
+    ) -> Result<String, ScrapeError> {
+        self.get_once(&stats_page_url(slug, lane, opponent, tier))
+            .await
     }
 }
 
