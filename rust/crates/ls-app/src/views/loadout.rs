@@ -14,6 +14,7 @@ use ls_domain::view::{
 };
 use ls_draft::loadout::build::{Build, adapt_to_matchup, pick_build, rune_pages};
 use ls_draft::snapshot::DraftSnapshot;
+use ls_live::{Loaded, Pages};
 use serde_json::Value;
 
 /// Couleur de chaque arbre, par identifiant de style Riot.
@@ -24,6 +25,8 @@ const TREE_COLORS: [(i64, &str); 5] = [
     (8400, "oklch(0.78 0.15 150)"),
     (8300, "oklch(0.80 0.12 210)"),
 ];
+/// Aucun site n'a donné la build.
+const NO_SOURCE: &str = "OneTricks et LoLalytics indisponibles pour ce champion";
 /// Couleur d'un arbre que la table ne connaît pas.
 const DEFAULT_COLOR: &str = "oklch(0.8 0.1 165)";
 
@@ -352,7 +355,8 @@ pub fn plan(
     if champion_row(snapshot, champion_id).is_none() {
         return LoadoutPlan::Unavailable(unavailable("Champion inconnu"));
     }
-    let (build, source, opponent) = if let Some(applied) = applied(snapshot, champion_id) {
+    let applied = applied(snapshot, champion_id);
+    let (build, source, opponent) = if let Some(applied) = applied {
         (applied_build(applied), "client", None)
     } else {
         let (build, opponent) = onetricks_build(general, duel, snapshot.versus.as_deref());
@@ -363,6 +367,48 @@ pub fn plan(
             "Page OneTricks indisponible pour ce champion",
         ));
     };
+    let origin = applied.and_then(|applied| applied.get("source")?.as_str());
+    ready(styles, champion_id, &build, (source, origin), opponent)
+}
+
+/// Comme [`plan`], depuis la build du chargeur commun ; `None` : aucune source ne l'a donnée (inutile si
+/// [`applied`] répond).
+#[must_use]
+pub fn plan_loaded(
+    snapshot: &DraftSnapshot,
+    champion_id: u32,
+    styles: &[Value],
+    loaded: Option<&Loaded>,
+) -> LoadoutPlan {
+    if applied(snapshot, champion_id).is_some() || champion_row(snapshot, champion_id).is_none() {
+        return plan(snapshot, champion_id, styles, None, None);
+    }
+    let Some(loaded) = loaded else {
+        return LoadoutPlan::Unavailable(unavailable(NO_SOURCE));
+    };
+    if let Pages::OneTricks { general, duel } = &loaded.pages {
+        return plan(
+            snapshot,
+            champion_id,
+            styles,
+            Some(general),
+            duel.as_deref(),
+        );
+    }
+    let opponent = snapshot.versus.clone().filter(|_| loaded.pages.has_duel());
+    let source = (loaded.pages.source(), None);
+    ready(styles, champion_id, &loaded.build, source, opponent)
+}
+
+/// La page de `build`, rangée par les arbres ; `source` : d'où elle vient, puis son site si elle est déjà
+/// dans le client.
+fn ready(
+    styles: &[Value],
+    champion_id: u32,
+    build: &Build,
+    (source, origin): (&str, Option<&str>),
+    opponent: Option<String>,
+) -> LoadoutPlan {
     let Some(page) = normalize_page(
         styles,
         build.primary_style,
@@ -375,13 +421,37 @@ pub fn plan(
     LoadoutPlan::Ready(Box::new(PlanReady {
         available: true,
         source: source.to_owned(),
+        origin: origin.map(str::to_owned),
         champion_id,
         games: build.games,
         opponent,
         page,
         spells: build.spells.to_vec(),
-        items: items(&build),
+        items: items(build),
     }))
+}
+
+/// Comme [`pages`], depuis les pages du chargeur commun ; `LoLalytics` ne publie que des runes une à une.
+#[must_use]
+pub fn pages_loaded(
+    snapshot: &DraftSnapshot,
+    champion_id: u32,
+    styles: &[Value],
+    loaded: Option<&Loaded>,
+) -> LoadoutPages {
+    let (general, duel) = match loaded.map(|loaded| &loaded.pages) {
+        Some(Pages::OneTricks { general, duel }) => (Some(&**general), duel.as_deref()),
+        Some(Pages::LoLalytics { .. }) => {
+            return LoadoutPages::Unavailable(unavailable(
+                "Build tirée de LoLalytics, qui ne publie pas de pages de runes complètes",
+            ));
+        }
+        None if champion_row(snapshot, champion_id).is_some() => {
+            return LoadoutPages::Unavailable(unavailable(NO_SOURCE));
+        }
+        None => (None, None),
+    };
+    pages(snapshot, champion_id, styles, general, duel)
 }
 
 /// `round(share * games)` du Python : l'arrondi va au pair.

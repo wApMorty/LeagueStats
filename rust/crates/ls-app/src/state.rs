@@ -18,7 +18,6 @@ use ls_scrape::source::HttpSource;
 use tokio::sync::watch;
 
 use crate::assets::Assets;
-use crate::commands::loadout::PageCache;
 use crate::commands::skins::SkinBook;
 use crate::update::UpdateJob;
 use crate::views::meta_aside::GenCache;
@@ -69,14 +68,12 @@ pub struct AppState {
     pub shared: Arc<Shared>,
     /// Le client `LoL`.
     pub lcu: Arc<LcuClient>,
-    /// Pages `OneTricks`.
+    /// Pages `OneTricks` et `LoLalytics`.
     pub source: Arc<HttpSource>,
     /// Journal des tours de la boucle.
     pub journal: Journal,
     /// Cache des images de Data Dragon, servies par le protocole `ddragon`.
     pub(crate) assets: Arc<Assets>,
-    /// Pages `OneTricks` lues pendant la session, pour la colonne loadout.
-    pub(crate) pages: PageCache,
     /// Skins du champion verrouillé, gardés quelques secondes.
     pub(crate) skins: Arc<SkinBook>,
     /// La mise à jour des données de l'écran Données.
@@ -171,7 +168,6 @@ impl AppState {
                 path.with_file_name(ASSETS_DIRNAME),
                 DDRAGON_BASE_URL,
             )?),
-            pages: PageCache::default(),
             skins: Arc::new(SkinBook::default()),
             update: Arc::new(UpdateJob::default()),
             generated: Arc::new(GenCache::default()),

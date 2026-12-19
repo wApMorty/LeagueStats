@@ -6,89 +6,33 @@
 //! Une page n'est écrite dans le client qu'après avoir été validée contre les arbres de runes : une page
 //! incomplète ou invalide est refusée sans aucune écriture.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 use std::sync::Arc;
-use std::time::Duration;
 
 use ls_db::repo::plans::list_game_plans;
 use ls_db::repo::reference::list_champions;
-use ls_domain::Role;
-use ls_domain::config::draft::LOADOUT_TIMEOUT_S;
+use ls_db::repo::settings::read_tier;
+use ls_domain::ChampionId;
+use ls_domain::config::DEFAULT_SCRAPE_TIER;
 use ls_domain::view::{
     LoadoutPages, LoadoutPlan, PlanView, Refusal, RunePage, RunesPayload, SendOutcome, Unavailable,
 };
 use ls_draft::duel;
-use ls_draft::loadout::build::{Build, trim};
+use ls_draft::loadout::build::Build;
+use ls_draft::loadout::lolalytics::rune_trees;
 use ls_draft::snapshot::DraftSnapshot;
 use ls_lcu::Lcu;
-use ls_live::{Command, write_page};
+use ls_live::{Ask, Command, Loaded, Shared, write_page};
 use ls_model::lane_indices::{expected, load_indices};
-use ls_scrape::onetricks::fetch_page_value;
 use ls_scrape::source::Source;
 use serde_json::Value;
 use tauri::State;
-use tokio::sync::Mutex;
 
 use crate::state::AppState;
 use crate::views::loadout::{self, SPELLS, normalize_page, validate_page};
 use crate::views::plan::{plan_view, resolve};
 
 const NO_DRAFT: &str = "Pas de champ select en cours";
-
-/// Une page `OneTricks` réduite par (champion, poste, vis-à-vis). Seuls les succès sont gardés : un
-/// échec passager est retenté à la demande suivante.
-type PageKey = (String, Option<Role>, Option<String>);
-
-/// Les pages `OneTricks` lues pendant la session, propres à l'application. Au plus une lecture à la
-/// fois : `/draft/loadout` et `/draft/plan` demandent la même page en même temps, une seule requête.
-// ponytail: verrou global (deux pages par draft), un verrou par clé si des pages se chargent en masse.
-#[derive(Debug, Default)]
-pub(crate) struct PageCache(Mutex<BTreeMap<PageKey, Arc<Value>>>);
-
-impl PageCache {
-    /// La page de `champion` à `lane`, face à `opponent` si donné ; `None` au bout de
-    /// [`LOADOUT_TIMEOUT_S`], ou si elle est absente ou illisible.
-    pub(crate) async fn get<S: Source>(
-        &self,
-        source: &S,
-        champion: &str,
-        lane: Option<Role>,
-        opponent: Option<&str>,
-    ) -> Option<Arc<Value>> {
-        let key = (champion.to_owned(), lane, opponent.map(str::to_owned));
-        let mut pages = self.0.lock().await;
-        if let Some(page) = pages.get(&key) {
-            return Some(Arc::clone(page));
-        }
-        let read = fetch_page_value(source, champion, lane, opponent);
-        let raw = tokio::time::timeout(Duration::from_secs_f64(LOADOUT_TIMEOUT_S), read)
-            .await
-            .ok()??;
-        let page = Arc::new(trim(&raw)?);
-        pages.insert(key, Arc::clone(&page));
-        Some(page)
-    }
-}
-
-/// Les deux pages d'un champion : à mon poste, puis face à mon vis-à-vis s'il est connu.
-async fn pair(
-    state: &AppState,
-    snapshot: &DraftSnapshot,
-    champion: &str,
-) -> (Option<Arc<Value>>, Option<Arc<Value>>) {
-    let lane = snapshot.local_role;
-    let general = state.pages.get(&*state.source, champion, lane, None).await;
-    let duel = match (&general, snapshot.versus.as_deref()) {
-        (Some(_), Some(versus)) if !versus.is_empty() => {
-            state
-                .pages
-                .get(&*state.source, champion, lane, Some(versus))
-                .await
-        }
-        _ => None,
-    };
-    (general, duel)
-}
 
 /// Les arbres de runes de Data Dragon ; vides si le fichier n'est pas lisible.
 async fn styles(state: &AppState) -> Arc<Vec<Value>> {
@@ -104,14 +48,40 @@ fn name_of(snapshot: &DraftSnapshot, champion_id: u32) -> Option<&str> {
         .map(|row| row.champion.as_str())
 }
 
+/// La build de ce champion à mon poste, face à mon vis-à-vis s'il est connu : celle que la boucle écrit
+/// au verrouillage, par le même chargeur.
+async fn load<S: Source>(
+    shared: &Shared,
+    source: &S,
+    styles: &[Value],
+    snapshot: &DraftSnapshot,
+    champion_id: u32,
+) -> Option<Loaded> {
+    let name = name_of(snapshot, champion_id)?;
+    let versus = snapshot.versus.as_deref();
+    let rival = snapshot
+        .champions
+        .iter()
+        .find(|row| Some(row.champion.as_str()) == versus);
+    let tier = read_tier(&shared.db).await;
+    let ask = Ask {
+        champion: (ChampionId(champion_id), name),
+        lane: snapshot.local_role,
+        opponent: rival.map(|row| (ChampionId(row.champion_id), row.champion.as_str())),
+        tier: tier.as_deref().unwrap_or(DEFAULT_SCRAPE_TIER),
+        trees: &rune_trees(styles),
+    };
+    shared.builds.load(source, &ask).await
+}
+
 /// Les arbres, les fragments et les sorts de la page de runes et de son éditeur.
 #[tauri::command]
 pub(crate) async fn draft_runes(state: State<'_, AppState>) -> Result<RunesPayload, Refusal> {
     Ok(loadout::runes_payload(&styles(&state).await))
 }
 
-/// La page de runes, les sorts et les objets prévus pour ce champion (`OneTricks`, ou déjà dans le
-/// client).
+/// La page de runes, les sorts et les objets prévus pour ce champion (`OneTricks`, `LoLalytics` en repli,
+/// ou déjà dans le client).
 #[tauri::command]
 pub(crate) async fn draft_loadout(
     state: State<'_, AppState>,
@@ -120,18 +90,26 @@ pub(crate) async fn draft_loadout(
     let Some(snapshot) = state.shared.latest().draft else {
         return Ok(LoadoutPlan::Unavailable(Unavailable::new(NO_DRAFT)));
     };
-    let (general, duel) = match name_of(&snapshot, champion_id) {
-        Some(name) if loadout::applied(&snapshot, champion_id).is_none() => {
-            pair(&state, &snapshot, name).await
+    let styles = styles(&state).await;
+    let loaded = match loadout::applied(&snapshot, champion_id) {
+        Some(_) => None,
+        None => {
+            load(
+                &state.shared,
+                &*state.source,
+                &styles,
+                &snapshot,
+                champion_id,
+            )
+            .await
         }
-        _ => (None, None),
     };
-    Ok(loadout::plan(
+    let loaded = loaded.as_ref();
+    Ok(loadout::plan_loaded(
         &snapshot,
         champion_id,
-        &styles(&state).await,
-        general.as_deref(),
-        duel.as_deref(),
+        &styles,
+        loaded,
     ))
 }
 
@@ -144,16 +122,21 @@ pub(crate) async fn draft_loadout_pages(
     let Some(snapshot) = state.shared.latest().draft else {
         return Ok(LoadoutPages::Unavailable(Unavailable::new(NO_DRAFT)));
     };
-    let (general, duel) = match name_of(&snapshot, champion_id) {
-        Some(name) => pair(&state, &snapshot, name).await,
-        None => (None, None),
-    };
-    Ok(loadout::pages(
+    let styles = styles(&state).await;
+    let loaded = load(
+        &state.shared,
+        &*state.source,
+        &styles,
         &snapshot,
         champion_id,
-        &styles(&state).await,
-        general.as_deref(),
-        duel.as_deref(),
+    )
+    .await;
+    let loaded = loaded.as_ref();
+    Ok(loadout::pages_loaded(
+        &snapshot,
+        champion_id,
+        &styles,
+        loaded,
     ))
 }
 
@@ -179,8 +162,9 @@ async fn plan_for(state: &AppState, champion_id: u32) -> Option<PlanView> {
     let duel = match versus {
         Some(versus) => {
             let page = state
-                .pages
-                .get(&*state.source, name, Some(lane), Some(versus))
+                .shared
+                .builds
+                .page(&*state.source, name, Some(lane), Some(versus))
                 .await;
             duel::read(page.as_deref())
         }
@@ -352,7 +336,10 @@ pub(crate) async fn draft_loadout_send(
 mod tests {
     use std::sync::atomic::{AtomicUsize, Ordering};
 
+    use ls_db::Db;
+    use ls_domain::Role;
     use ls_lcu::Method;
+    use ls_live::{Builds, Clock};
     use ls_scrape::error::ScrapeError;
     use serde_json::json;
 
@@ -501,7 +488,8 @@ mod tests {
         );
     }
 
-    /// Une source qui compte ses lectures et sert la même page.
+    /// Une source qui compte ses lectures d'`OneTricks`, le sert ou le refuse ; `LoLalytics` sert Yorick
+    /// et son duel contre Aatrox.
     struct Counting(AtomicUsize, bool);
 
     impl Source for Counting {
@@ -534,31 +522,132 @@ mod tests {
                 r#"<script id="__NEXT_DATA__" type="application/json">{{"props":{{"pageProps":{props}}}}}</script>"#
             ))
         }
+        async fn stats_page(
+            &self,
+            slug: &str,
+            _: Role,
+            opponent: Option<&str>,
+            _: &str,
+        ) -> Result<String, ScrapeError> {
+            assert_eq!(slug, "yorick");
+            let page = match opponent {
+                None => include_str!("../../../ls-scrape/tests/fixtures/lolalytics_yorick.html"),
+                Some(_) => include_str!(
+                    "../../../ls-scrape/tests/fixtures/lolalytics_yorick_vs_aatrox.html"
+                ),
+            };
+            Ok(page.to_owned())
+        }
     }
 
     #[tokio::test]
-    async fn une_page_onetricks_se_lit_une_fois_par_cle_et_un_echec_n_est_pas_garde() {
-        let cache = PageCache::default();
+    async fn une_page_onetricks_se_lit_une_fois_par_cle_et_un_refus_vaut_pour_la_draft() {
+        let builds = Builds::default();
         let source = Counting(AtomicUsize::new(0), true);
         let lane = Some(Role::Top);
-        let first = cache.get(&source, "Teemo", lane, None).await.unwrap();
+        let first = builds.page(&source, "Teemo", lane, None).await.unwrap();
         assert_eq!(first["patchStats"]["all"], 12);
-        cache.get(&source, "Teemo", lane, None).await.unwrap();
+        builds.page(&source, "Teemo", lane, None).await.unwrap();
         assert_eq!(source.0.load(Ordering::SeqCst), 1);
-        cache
-            .get(&source, "Teemo", lane, Some("Darius"))
+        builds
+            .page(&source, "Teemo", lane, Some("Darius"))
             .await
             .unwrap();
-        cache
-            .get(&source, "Teemo", Some(Role::Jungle), None)
+        builds
+            .page(&source, "Teemo", Some(Role::Jungle), None)
             .await
             .unwrap();
         assert_eq!(source.0.load(Ordering::SeqCst), 3);
-        // Un échec n'est pas retenu : la demande suivante relit.
+        // Un refus est gardé pour la draft : la suivante relit.
         let down = Counting(AtomicUsize::new(0), false);
-        assert!(cache.get(&down, "Ahri", lane, None).await.is_none());
-        assert!(cache.get(&down, "Ahri", lane, None).await.is_none());
+        assert!(builds.page(&down, "Ahri", lane, None).await.is_none());
+        assert!(builds.page(&down, "Ahri", lane, None).await.is_none());
+        assert_eq!(down.0.load(Ordering::SeqCst), 1);
+        builds.forget_refusals();
+        assert!(builds.page(&down, "Ahri", lane, None).await.is_none());
         assert_eq!(down.0.load(Ordering::SeqCst), 2);
+    }
+
+    /// Yorick top face à Aatrox, rien d'écrit dans le client.
+    fn yorick() -> DraftSnapshot {
+        let row = |id: u32, name: &str| {
+            json!({"champion_id": id, "champion": name, "roles": ["top"],
+                "win_probability": null, "ban_gain": null})
+        };
+        serde_json::from_value(json!({
+            "phase": "FINALIZATION", "kind": null, "my_turn": false, "acting_cell": null,
+            "local_cell": 3, "local_role": "top", "versus": "Aatrox", "time_left_ms": null,
+            "time_total_ms": null, "my_ban": null, "my_ban_hover": null, "allies": [], "enemies": [],
+            "ally_bans": [], "enemy_bans": [], "recommendations": [], "skipped": [],
+            "base_probability": null, "projected_probability": null, "ban_advice": [],
+            "swaps": [], "swap_advice": [], "champions": [row(83, "Yorick"), row(266, "Aatrox")],
+            "pool_name": null, "pool": [], "advice": null, "loadout": null, "strategy": null,
+            "strategies": [], "pick_advice": null, "exposure": false,
+        }))
+        .unwrap()
+    }
+
+    #[tokio::test]
+    async fn en_repli_l_apercu_montre_la_build_qui_sera_ecrite_et_sa_source() {
+        let shared = Shared::new(Db::open_in_memory().await.unwrap(), None, Clock::manual(0));
+        let source = Counting(AtomicUsize::new(0), false);
+        let styles = styles();
+        let mut snapshot = yorick();
+        let loaded = load(&shared, &source, &styles, &snapshot, 83).await;
+        let LoadoutPlan::Ready(preview) =
+            loadout::plan_loaded(&snapshot, 83, &styles, loaded.as_ref())
+        else {
+            panic!("aperçu indisponible");
+        };
+        assert_eq!(preview.source, "lolalytics");
+        assert_eq!(preview.opponent.as_deref(), Some("Aatrox"));
+        // Les trois pages au choix n'existent pas chez LoLalytics : la raison est dite.
+        let LoadoutPages::Unavailable(none) =
+            loadout::pages_loaded(&snapshot, 83, &styles, loaded.as_ref())
+        else {
+            panic!("pages rendues sans OneTricks");
+        };
+        assert!(none.reason.contains("LoLalytics"), "{}", none.reason);
+
+        // Une fois la même build écrite, l'écran montre la même page et garde son origine.
+        let build = loaded.unwrap().build;
+        let blocks = build.item_blocks.iter();
+        let blocks: Vec<Value> = blocks
+            .map(|(title, items)| json!({"title": title, "items": items}))
+            .collect();
+        snapshot.loadout = Some(json!({
+            "champion_id": 83, "label": "Yorick top", "source": "lolalytics",
+            "primary_style": build.primary_style, "sub_style": build.sub_style,
+            "perks": build.perks, "shards": build.shards, "spells": build.spells,
+            "item_blocks": blocks, "games": build.games,
+        }));
+        let LoadoutPlan::Ready(written) = loadout::plan_loaded(&snapshot, 83, &styles, None) else {
+            panic!("page écrite illisible");
+        };
+        assert_eq!(written.source, "client");
+        assert_eq!(written.origin.as_deref(), Some("lolalytics"));
+        assert_eq!(
+            (
+                &written.page,
+                &written.spells,
+                &written.items,
+                written.games
+            ),
+            (
+                &preview.page,
+                &preview.spells,
+                &preview.items,
+                preview.games
+            )
+        );
+
+        // Aucune source : la raison les nomme toutes les deux ; un champion inconnu est dit inconnu.
+        let reason = |id| match loadout::plan_loaded(&yorick(), id, &styles, None) {
+            LoadoutPlan::Unavailable(none) => none.reason,
+            LoadoutPlan::Ready(_) => panic!("page sans source"),
+        };
+        assert!(reason(83).contains("OneTricks") && reason(83).contains("LoLalytics"));
+        assert_eq!(reason(999), "Champion inconnu");
     }
 
     #[test]

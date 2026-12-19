@@ -477,7 +477,7 @@ fn shards_column(local: Local, tree: &RunesPayload, page: &RunePage) -> impl Int
             <div class="ed-label">"Fragments"</div>
             {rows}
             <div class="ed-note">
-                "La page appliquée remplace l'import OneTricks pour cette draft ; elle part dans le client au clic sur « Envoyer au client »."
+                "La page appliquée remplace l'import pour cette draft ; elle part dans le client au clic sur « Envoyer au client »."
             </div>
         </div>
     }

@@ -373,7 +373,7 @@ pub(super) fn apply_page(local: Local, page: RunePage) {
     });
 }
 
-/// « Rétablir `OneTricks` » : la copie de travail revient à la page prévue, et l'import du lock-in reprend.
+/// « Rétablir » : la copie de travail revient à la page prévue, et l'import du lock-in reprend.
 fn restore(local: Local) {
     local.loadout.lo.update(|lo| {
         if let Some(Lo {
@@ -472,11 +472,7 @@ fn head(local: Local, role: &str) -> impl IntoView + use<> {
                     Some(view! { <span class="lo-pill">"Modifiée à la main"</span> }.into_any())
                 }
                 Some((false, Status::Ready(ready))) => {
-                    let text = if ready.base.source == "client" {
-                        "Page du client".to_owned()
-                    } else {
-                        format!("OneTricks · {} parties", ready.base.games)
-                    };
+                    let text = source_text(&ready.base);
                     Some(view! { <span class="lo-meta">{text}</span> }.into_any())
                 }
                 _ => None,
@@ -491,6 +487,32 @@ fn head(local: Local, role: &str) -> impl IntoView + use<> {
             </div>
         </div>
     }
+}
+
+/// Le nom du site d'où vient la page, s'il est connu.
+fn site(base: &PlanReady) -> Option<&'static str> {
+    match base.origin.as_deref().unwrap_or(&base.source) {
+        "onetricks" => Some("OneTricks"),
+        "lolalytics" => Some("LoLalytics"),
+        _ => None,
+    }
+}
+
+/// Le site et ses parties (« 2 534 parties »), ou « Page du client » et son site une fois écrite.
+fn source_text(base: &PlanReady) -> String {
+    let site = site(base);
+    if base.source == "client" {
+        return site.map_or("Page du client".to_owned(), |site| {
+            format!("Page du client · {site}")
+        });
+    }
+    let games = base.games;
+    let games = if games < 1000 {
+        games.to_string()
+    } else {
+        format!("{}\u{202f}{:03}", games / 1000, games % 1000)
+    };
+    format!("{} · {games} parties", site.unwrap_or(&base.source))
 }
 
 /// Les deux emplacements de sorts, la liste ouverte, et « Échanger D ⇄ F ».
@@ -616,7 +638,7 @@ fn footer(local: Local, lo: &Lo, ready: &Ready) -> impl IntoView + use<> {
     let note = if lo.pushed {
         "Page et sorts écrits dans le client LoL.".to_owned()
     } else if lo.modified {
-        "Tes modifications partiront dans le client à l'envoi ; l'import OneTricks au verrouillage ne les écrasera pas.".to_owned()
+        "Tes modifications partiront dans le client à l'envoi ; l'import au verrouillage ne les écrasera pas.".to_owned()
     } else if ready.base.source == "client" {
         "Page écrite dans le client au verrouillage (SPEC-15).".to_owned()
     } else {
@@ -625,12 +647,12 @@ fn footer(local: Local, lo: &Lo, ready: &Ready) -> impl IntoView + use<> {
         } else {
             format!(" de {name}")
         };
-        format!("Import OneTricks automatique au verrouillage{of} (SPEC-15).")
+        format!("Import automatique au verrouillage{of} (SPEC-15).")
     };
     let restore_button = lo.modified.then(|| {
         view! {
             <button type="button" class="lo-restore" on:click=move |_| restore(local)>
-                "Rétablir OneTricks"
+                {format!("Rétablir {}", site(&ready.base).unwrap_or("la page prévue"))}
             </button>
         }
     });
@@ -745,5 +767,44 @@ pub(super) fn column(local: Local, role: &str) -> impl IntoView + use<> {
             {body(local)}
             <plan::Section local=local />
         </aside>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn la_source_de_la_page_est_dite_avant_et_apres_l_ecriture() {
+        let page = RunePage {
+            primary: 8000,
+            sub: 8400,
+            keystone: 8437,
+            rows: vec![],
+            subs: vec![],
+            shards: vec![],
+        };
+        let base = |source: &str, origin: Option<&str>, games| PlanReady {
+            available: true,
+            source: source.to_owned(),
+            origin: origin.map(str::to_owned),
+            champion_id: 83,
+            games,
+            opponent: None,
+            page: page.clone(),
+            spells: vec![],
+            items: vec![],
+        };
+        let text = |source, origin, games| source_text(&base(source, origin, games));
+        assert_eq!(
+            text("lolalytics", None, 2534),
+            "LoLalytics · 2\u{202f}534 parties"
+        );
+        assert_eq!(text("onetricks", None, 500), "OneTricks · 500 parties");
+        assert_eq!(text("client", None, 500), "Page du client");
+        assert_eq!(
+            text("client", Some("lolalytics"), 2534),
+            "Page du client · LoLalytics"
+        );
     }
 }

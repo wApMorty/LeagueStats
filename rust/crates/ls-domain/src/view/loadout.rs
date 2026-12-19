@@ -94,14 +94,18 @@ pub struct ItemBlock {
     pub ids: Vec<i64>,
 }
 
-/// La page prévue pour un champion : celle de `OneTricks`, ou celle déjà écrite dans le client.
+/// La page prévue pour un champion : celle d'`OneTricks` ou de `LoLalytics`, ou celle déjà écrite dans le
+/// client.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PlanReady {
     /// Toujours vrai.
     pub available: bool,
-    /// `client` ou `onetricks`.
+    /// `client`, `onetricks` ou `lolalytics`.
     pub source: String,
+    /// Le site d'une page déjà dans le client (`onetricks` ou `lolalytics`), s'il est connu.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origin: Option<String>,
     /// Le champion.
     pub champion_id: u32,
     /// Parties derrière la page.
