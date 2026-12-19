@@ -4,6 +4,15 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+### 🐛 Fix
+
+- **Build écrite au verrouillage même si OneTricks refuse** (application Rust, [ADR-006](docs/adr/ADR-006-build-onetricks-puis-lolalytics.md)) : runes, sorts et sets d'objets viennent alors de LoLalytics, adaptés au duel en comparant les pick rates du duel aux pick rates généraux. La cause de chaque refus va au journal.
+- **Alertes du Live Coach visibles** (application Rust) : elles s'affichent dans un bandeau refermable sur l'écran de draft ; elles n'allaient qu'au journal.
+
+### ✨ Feature
+
+- **Source de la build affichée** (application Rust) : « OneTricks » ou « LoLalytics » sur la page de runes, avant et après l'écriture dans le client. L'aperçu et l'import partagent les mêmes pages, lues une seule fois.
+
 ## [9.4.0] - 2026-12-13
 
 Migration Rust, phase 6a (SPEC-67, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : les écrans de partie (accueil, draft, file d'attente, en partie) et l'overlay existent dans une application Rust (Tauri et Leptos), à partir des mêmes données que le client Python. Elle n'a pas encore été essayée avec le vrai client LoL : la recette (`docs/migration/RECETTE_6A.md`) reste à faire, et le client Python reste celui à utiliser. L'application Python est inchangée.

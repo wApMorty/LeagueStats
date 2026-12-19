@@ -31,7 +31,8 @@ Gravité : **bloquant** (empêche de jouer avec le coach ou fausse un conseil), 
 
 | # | Date | Gravité | Description | Correctif | État |
 |---|---|---|---|---|---|
+| 1 | 2026-12-18 | bloquant (proposée, à confirmer par @pj35) | Yorick top, partie de 22:13 : ni runes, ni sorts, ni sets d'objets écrits. OneTricks refuse l'application Rust (429, contrôle anti-bot), sans que la cause soit journalisée ni l'alerte affichée | LoLalytics en repli, cause au journal, bandeau sur l'écran de draft ([ADR-006](../adr/ADR-006-build-onetricks-puis-lolalytics.md)) ; régression dans `ls-live/tests/regression.rs` | Corrigé dans le code le 2026-12-19 ; ouvert jusqu'à une draft réelle réussie |
 
-Aucun incident à ce jour. Les accrocs de l'import (bases de la recette en place, journal Python
+Les accrocs de l'import (bases de la recette en place, journal Python
 interrompu, mauvais dossier de JSON) sont dans [IMPORT_FINAL.md](IMPORT_FINAL.md) : ils ont précédé
 la période d'usage.

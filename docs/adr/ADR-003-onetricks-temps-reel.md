@@ -1,7 +1,8 @@
 # ADR-003 — OneTricks en temps réel comme source de l'import des builds
 
 **Date** : 2026-09-24
-**Statut** : Accepté (@pj35). Suspend [ADR-001](ADR-001-source-builds-coachless.md) pour la phase 1
+**Statut** : Remplacé le 2026-12-19 par [ADR-006](ADR-006-build-onetricks-puis-lolalytics.md) (OneTricks puis
+LoLalytics) pour l'application Rust ; reste vrai pour le client Python. Suspend [ADR-001](ADR-001-source-builds-coachless.md) pour la phase 1
 de SPEC-15.
 **Spec liée** : [SPEC-15](../specs/SPEC-15-import-runes-items.md)
 
