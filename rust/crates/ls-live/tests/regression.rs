@@ -132,3 +132,39 @@ fn sans_bottes_ni_depart_le_reste_de_la_build_est_garde() {
     assert_eq!(titles, ["Core", "Situationnels"]);
     assert_eq!(build.item_blocks[0].1, [build.item_sets[0].first_item]);
 }
+
+/// Relecture du 2026-12-19 : l'écran gardait « Build non importée » après un essai réussi.
+#[tokio::test]
+async fn une_build_ecrite_apres_un_echec_remplace_l_alerte() {
+    let shared = Shared::new(reference_db().await, None, Clock::manual(START_MS));
+    let mut events = shared.events();
+    let lcu = Arc::new(FakeLcu::default());
+    lcu.phase("ChampSelect");
+    lcu.set("/lol-perks/v1/pages", json!([]));
+    lcu.set("/lol-perks/v1/inventory", json!({"ownedPageCount": 2}));
+    lcu.set("/lol-perks/v1/styles", rune_styles());
+    let summoner = json!({"summonerId": 77});
+    lcu.set("/lol-summoner/v1/current-summoner", summoner);
+    let sets = "/lol-item-sets/v1/item-sets/77/sets";
+    lcu.set(sets, json!({"itemSets": []}));
+    let source = Arc::new(FakePages::default());
+    let mut monitor = Monitor::new(shared, Arc::clone(&lcu), Arc::clone(&source), None);
+
+    // Aucun site ne répond au verrouillage.
+    lcu.set(CHAMP_SELECT, session(0));
+    monitor.tick().await;
+    let first = drain(&mut events);
+    assert!(alerts(&first)[0].starts_with("Build non importée pour Yorick top"));
+
+    // Le vis-à-vis arrive, LoLalytics répond.
+    source.set_stats("yorick", None, &lolalytics_page("yorick"));
+    let duel = lolalytics_page("yorick_vs_aatrox");
+    source.set_stats("yorick", Some("aatrox"), &duel);
+    lcu.set(CHAMP_SELECT, session(AATROX));
+    monitor.tick().await;
+    let second = drain(&mut events);
+    assert_eq!(
+        alerts(&second),
+        ["Build finalement importée pour Yorick top"]
+    );
+}

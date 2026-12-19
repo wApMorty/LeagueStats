@@ -37,6 +37,8 @@ pub(crate) struct Loadout {
     manual: bool,
     /// Dernière cible tentée : une seule tentative par cible.
     last: Option<Target>,
+    /// La dernière tentative a échoué : l'écran montre encore l'alerte.
+    failed: bool,
     /// Build écrite.
     applied: Option<Applied>,
     /// Son libellé (« Olaf top »).
@@ -180,12 +182,23 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         };
         self.draft.loadout.last = Some(target);
         let Some(computed) = Box::pin(self.compute(setup, target)).await else {
+            self.draft.loadout.failed = true;
             return;
         };
-        if !should_write(&computed.target, self.draft.loadout.applied.as_ref()) {
+        let write = should_write(&computed.target, self.draft.loadout.applied.as_ref());
+        let failures = if write {
+            apply_build(&*self.lcu, &computed).await
+        } else {
+            Vec::new()
+        };
+        if std::mem::take(&mut self.draft.loadout.failed) && failures.is_empty() {
+            let label = &computed.label;
+            self.shared
+                .alert(format!("Build finalement importée pour {label}"));
+        }
+        if !write {
             return;
         }
-        let failures = apply_build(&*self.lcu, &computed).await;
         for (part, reason) in &failures {
             self.shared
                 .alert(format!("Build {}, {part} : {reason}", computed.label));
