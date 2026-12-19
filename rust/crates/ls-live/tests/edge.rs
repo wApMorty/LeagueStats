@@ -17,7 +17,7 @@ use ls_db::repo::predictions::{list_prediction_picks, list_predictions};
 use ls_lcu::{Lcu, Method, ReplayLcu, Reply};
 use ls_live::{Event, LiveGame, PostGameEvent, Step};
 use serde_json::{Value, json};
-use tokio::sync::{broadcast, watch};
+use tokio::sync::{Notify, broadcast, watch};
 
 const GAME: &str = "synthetique_partie.jsonl";
 /// Première draft esquivée, seconde de 139 s à 300 s : je joue Malphite, reçu d'un échange à 242 s.
@@ -36,6 +36,8 @@ struct Faulty {
     fault: Mutex<Option<(&'static str, Reply)>>,
     /// Panique à chaque lecture de l'historique.
     trapped: AtomicBool,
+    /// Signalé à chaque lecture piégée, juste avant le `panic`.
+    sprung: Notify,
 }
 
 impl Faulty {
@@ -44,16 +46,17 @@ impl Faulty {
             replay,
             fault: Mutex::new(None),
             trapped: AtomicBool::new(false),
+            sprung: Notify::new(),
         })
     }
 }
 
 impl Lcu for Faulty {
     async fn request(&self, method: Method, path: &str, body: Option<&Value>) -> Reply {
-        assert!(
-            path != HISTORY || !self.trapped.load(Ordering::SeqCst),
-            "historique piégé"
-        );
+        if path == HISTORY && self.trapped.load(Ordering::SeqCst) {
+            self.sprung.notify_one();
+            panic!("historique piégé");
+        }
         let fault = self.fault.lock().unwrap().clone();
         match fault {
             Some((prefix, reply)) if path.starts_with(prefix) => reply,
@@ -293,6 +296,7 @@ async fn panic_de_la_capture_la_draft_continue_et_la_tache_repart() {
         alerts(&panicked),
         ["Live Coach, après-partie relancé : historique piégé"]
     );
+    recorded.lcu.sprung.notified().await;
 
     // Capture toujours piégée : premier survol, puis les dix picks et la prédiction.
     recorded.seek(21_000);
@@ -307,10 +311,13 @@ async fn panic_de_la_capture_la_draft_continue_et_la_tache_repart() {
     .await;
     let shared = &recorded.shared;
 
-    // Fin de partie : elle panique encore, puis, le piège levé, la tâche relancée range la partie.
+    // Fin de partie : elle panique encore, puis, le piège levé, la tâche relancée range la partie. Le
+    // panic s'attend lui-même, pas son alerte : sans pas réussi depuis le premier (draft jouée en moins
+    // de `TASK_RESTART_S`), `serve` ne l'annonce pas une seconde fois.
     recorded.seek(1_670_000);
-    let relaunched = |e: &Event| matches!(e, Event::Alert(m) if m.contains("après-partie relancé"));
-    wait_for(&mut events, "second panic", relaunched).await;
+    tokio::time::timeout(Duration::from_mins(1), recorded.lcu.sprung.notified())
+        .await
+        .expect("second panic jamais venu");
     recorded.lcu.trapped.store(false, Ordering::SeqCst);
     recorded.seek(recorded.replay.end_ms());
     let captured = |e: &Event| matches!(e, Event::PostGame(PostGameEvent::Captured { .. }));
