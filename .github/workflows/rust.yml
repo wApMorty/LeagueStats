@@ -122,7 +122,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev xvfb
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev xvfb dbus-daemon
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
@@ -148,12 +148,13 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then exe=LeagueStatsCoach.exe; else exe=leaguestats-coach; fi
           "../LeagueStatsCoach_Release/$exe" --check --db "$RUNNER_TEMP/check/db.db"
 
-      # Sans client LoL, l'application reste ouverte et l'annonce (SPEC-67, critère 3).
+      # Sans client LoL, l'application reste ouverte et l'annonce (SPEC-67, critère 3). Bus D-Bus à part,
+      # dans l'écran virtuel : sur celui du runner, le portail n'a pas d'écran et GTK l'attend 25 s.
       - name: Start the application without a League client
         if: runner.os == 'Linux'
         run: |
           set +e
-          timeout 20 xvfb-run -a target/release/leaguestats --db "$RUNNER_TEMP/app/db.db"
+          timeout 20 xvfb-run -a dbus-run-session -- target/release/leaguestats --db "$RUNNER_TEMP/app/db.db"
           status=$?
           cat "$RUNNER_TEMP/app/logs/leaguestats.log"
           test "$status" -eq 124 || exit 1
