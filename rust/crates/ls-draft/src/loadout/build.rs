@@ -21,7 +21,7 @@ use serde_json::{Map, Value};
 /// Composant « Boots » (id Riot) : acheté tôt, il ne compte pas dans le rang des bottes (SPEC-56).
 const BOOTS_COMPONENT: i64 = 1001;
 /// Les touches de compétence, dans l'ordre de `SKILL_KEYS` (« QWER »).
-const SKILL_KEYS: [&str; 4] = ["Q", "W", "E", "R"];
+pub(super) const SKILL_KEYS: [&str; 4] = ["Q", "W", "E", "R"];
 /// Catégories comparées au duel, chacune comme une unité : (nom, clé `OneTricks`).
 const CATEGORIES: [(&str, &str); 2] = [("Keystone", "popKeystone"), ("Sorts", "sSpells")];
 /// Emplacements de la page de runes comparés au duel, keystone inchangée : chaque rangée primaire.
@@ -207,7 +207,7 @@ fn py_round(x: f64) -> Option<i64> {
 
 /// Un entier en flottant (`int * float` du Python).
 #[allow(clippy::cast_precision_loss)]
-fn to_f64(n: i64) -> f64 {
+pub(super) fn to_f64(n: i64) -> f64 {
     n as f64
 }
 

@@ -34,7 +34,9 @@ le pick rate au duel au pick rate général du champion :
    - la nouvelle **monte significativement** au duel (même test : la règle actuelle) ;
    - la nouvelle est jouée au duel **au moins un tiers** aussi souvent que l'actuelle ;
    entre plusieurs options, la plus jouée au duel ;
-3. les sets d'objets, un par premier objet, sont classés par ratio pick rate au duel ÷ pick rate général.
+3. les sets d'objets, un par premier objet, sont classés par ratio pick rate au duel ÷ pick rate général, parmi les
+   premiers objets joués au duel au moins un tiers aussi souvent que le plus joué (@pj35, 2026-12-19 : le minimum de
+   3 parties des duels OneTricks mettait en tête un objet à moins de 5 % dans 49 duels sur 54 ; avec le tiers, aucun).
 
 Le test porte sur toutes les parties du duel : ni plafond d'échantillon, ni plancher fixe de pick rate. Le winrate
 n'entre pas dans le choix (biais de sélection, ADR-001).
@@ -81,7 +83,8 @@ Tests hermétiques : fausses sources et fixtures enregistrées, aucun accès ré
       condition manquante (l'actuelle ne recule pas, la nouvelle ne monte pas, la nouvelle est sous le tiers), et un
       où la nouvelle est retenue alors que l'actuelle reste la plus jouée au duel.
 - [ ] CA5 — Repli, sets d'objets : au plus `LOADOUT_ITEM_SETS` sets, un par premier objet, dans l'ordre du ratio duel ÷
-      général, avec le minimum de parties `LOADOUT_BUILD_MIN_DUEL_GAMES`.
+      général. N'est classé qu'un premier objet joué au duel au moins un tiers aussi souvent que le plus joué ; le
+      reste est complété par popularité générale.
 - [ ] CA6 — Sur des fixtures enregistrées le 2026-12-19 :
       Yorick contre Aatrox prend Conqueror (8010) et Flash + Ignite ;
       Ambessa contre Renekton garde Grasp (8437), qui monte de 52 % à 71 % ;
