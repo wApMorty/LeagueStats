@@ -91,6 +91,13 @@ pub const DUEL_Z: f64 = 1.96;
 /// de tranches, les tranches en trop s'additionnent à la dernière.
 pub const DUEL_DURATION_LABELS: [&str; 6] = ["< 15", "15-20", "20-25", "25-30", "30-35", "35+"];
 
+/// Palier des pages de build `LoLalytics`, indépendant de celui des données de draft. Étude du
+/// 2026-12-19 : un peu plus proche d'`OneTricks` que Diamant+ (`docs/adr/ADR-006`).
+pub const LOADOUT_TIER: &str = "master_plus";
+
+/// Période de ces pages, en jours : 30 au lieu de 14, pour garder assez de parties par duel.
+pub const LOADOUT_WINDOW: &str = "30";
+
 /// (`draft_config.LOADOUT_MATCHUP_ALPHA`) Risque du test binomial qui décide si le duel change un
 /// composant de la build générale (SPEC-15 §3.2.1).
 pub const LOADOUT_MATCHUP_ALPHA: f64 = 0.05;

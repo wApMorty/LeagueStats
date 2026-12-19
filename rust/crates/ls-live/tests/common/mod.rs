@@ -102,6 +102,8 @@ pub struct FakePages {
     asked: Mutex<Vec<(String, Option<String>)>>,
     stats: Mutex<BTreeMap<(String, Option<String>), String>>,
     stats_asked: Mutex<Vec<(String, Option<String>)>>,
+    /// Palier de la dernière page `LoLalytics` demandée.
+    pub tier: Mutex<String>,
     /// Les sources ne répondent jamais.
     pub hanging: AtomicBool,
     /// Panique à la prochaine page demandée.
@@ -178,8 +180,9 @@ impl Source for FakePages {
         slug: &str,
         _: Role,
         opponent: Option<&str>,
-        _: &str,
+        tier: &str,
     ) -> Result<String, ScrapeError> {
+        tier.clone_into(&mut self.tier.lock().unwrap());
         let key = (slug.to_owned(), opponent.map(str::to_owned));
         self.stats_asked.lock().unwrap().push(key.clone());
         if self.hanging.load(Ordering::SeqCst) {

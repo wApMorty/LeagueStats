@@ -11,9 +11,8 @@ use std::sync::Arc;
 
 use ls_db::repo::plans::list_game_plans;
 use ls_db::repo::reference::list_champions;
-use ls_db::repo::settings::read_tier;
 use ls_domain::ChampionId;
-use ls_domain::config::DEFAULT_SCRAPE_TIER;
+use ls_domain::config::draft::LOADOUT_TIER;
 use ls_domain::view::{
     LoadoutPages, LoadoutPlan, PlanView, Refusal, RunePage, RunesPayload, SendOutcome, Unavailable,
 };
@@ -63,12 +62,11 @@ async fn load<S: Source>(
         .champions
         .iter()
         .find(|row| Some(row.champion.as_str()) == versus);
-    let tier = read_tier(&shared.db).await;
     let ask = Ask {
         champion: (ChampionId(champion_id), name),
         lane: snapshot.local_role,
         opponent: rival.map(|row| (ChampionId(row.champion_id), row.champion.as_str())),
-        tier: tier.as_deref().unwrap_or(DEFAULT_SCRAPE_TIER),
+        tier: LOADOUT_TIER,
         trees: &rune_trees(styles),
     };
     shared.builds.load(source, &ask).await

@@ -43,8 +43,13 @@ remplaçant une option en hausse. C'est un choix de cohérence : aucun gain de w
   jusqu'à la draft suivante : pas de nouvel essai.
 - **Visibilité** : la source est affichée sur la page de runes, la cause de chaque échec va au journal, et si
   les deux sources échouent, un bandeau le dit sur l'écran de draft.
-- **Public différent** : LoLalytics mesure tous les joueurs du palier choisi, pas des one-tricks. Les deux
-  builds peuvent différer.
+- **Public différent** : LoLalytics mesure tous les joueurs d'un palier, pas des one-tricks. Les deux builds
+  peuvent différer.
+- **Palier et période** (@pj35, 2026-12-19) : Maître+ sur 30 jours pour les builds, quel que soit le palier des
+  données de draft. Étude sur Yorick, Ambessa et Olaf face à 18 adversaires : contre Diamant+ sur 14 jours, 4
+  keystones sur 57 changent, et l'écart moyen à sept pages OneTricks enregistrées passe de 0,107 à 0,101
+  (keystones) et de 0,192 à 0,170 (premier objet, quatre pages). Le gain est faible. Prix : moins de parties par
+  duel (médiane de Yorick : 453 au lieu de 772).
 - **Runes recomposées** : LoLalytics publie les runes une à une. La page est valide pour le client, mais peu de
   joueurs la prennent peut-être telle quelle ; les « 3 pages » au choix n'existent pas en repli.
 - **Sans OneTricks**, les objectifs du coach de gameplay et le duel du plan de jeu restent absents.

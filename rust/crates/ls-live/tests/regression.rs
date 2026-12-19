@@ -10,6 +10,7 @@ use common::{
     CHAMP_SELECT, FakeLcu, FakePages, START_MS, alerts, drain, lolalytics_page, reference_db,
     rune_styles,
 };
+use ls_db::repo::settings::{SettingsRow, insert_settings};
 use ls_domain::{ChampionId, Role};
 use ls_draft::loadout::lolalytics::{pick_build, rune_trees};
 use ls_lcu::Method;
@@ -167,4 +168,35 @@ async fn une_build_ecrite_apres_un_echec_remplace_l_alerte() {
         alerts(&second),
         ["Build finalement importée pour Yorick top"]
     );
+}
+
+/// 2026-12-19 : les builds du repli se lisent en Maître+, quel que soit le palier des données de draft.
+#[tokio::test]
+async fn le_palier_des_donnees_ne_change_pas_celui_des_builds() {
+    let db = reference_db().await;
+    let mut tx = db.begin().await.unwrap();
+    let settings = SettingsRow {
+        id: 1,
+        auto_hover: None,
+        auto_accept_queue: None,
+        auto_ban_hover: None,
+        active_pool_id: None,
+        motion: None,
+        active_strategy: None,
+        meta_role: None,
+        scrape_tier: Some("diamond_plus".to_owned()),
+    };
+    insert_settings(&mut tx, &settings).await.unwrap();
+    tx.commit().await.unwrap();
+    let shared = Shared::new(db, None, Clock::manual(START_MS));
+    let lcu = Arc::new(FakeLcu::default());
+    lcu.phase("ChampSelect");
+    lcu.set("/lol-perks/v1/styles", rune_styles());
+    lcu.set(CHAMP_SELECT, session(AATROX));
+    let source = Arc::new(FakePages::default());
+    let mut monitor = Monitor::new(shared, lcu, Arc::clone(&source), None);
+
+    monitor.tick().await;
+
+    assert_eq!(*source.tier.lock().unwrap(), "master_plus");
 }

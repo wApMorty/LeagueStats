@@ -8,9 +8,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use ls_db::repo::settings::read_tier;
-use ls_domain::config::DEFAULT_SCRAPE_TIER;
-use ls_domain::config::draft::LOADOUT_PREFIX;
+use ls_domain::config::draft::{LOADOUT_PREFIX, LOADOUT_TIER};
 use ls_domain::{ChampionId, Role};
 use ls_draft::loadout::build::{Block, Build, Substitution, option_name};
 use ls_draft::loadout::lolalytics::{Trees, rune_trees};
@@ -246,12 +244,11 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
                 .and_then(Value::as_array)
                 .map_or(&[], Vec::as_slice),
         );
-        let tier = read_tier(&self.shared.db).await;
         let ask = Ask {
             champion: (champion, &name),
             lane,
             opponent: rival.as_ref().map(|(id, name)| (*id, name.as_str())),
-            tier: tier.as_deref().unwrap_or(DEFAULT_SCRAPE_TIER),
+            tier: LOADOUT_TIER,
             trees: &trees,
         };
         let Some(loaded) = self.shared.builds.load(&*self.source, &ask).await else {

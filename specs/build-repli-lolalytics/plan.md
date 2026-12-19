@@ -28,7 +28,8 @@ cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings
   table rune → (arbre, rangée).
 - **Runes recomposées** : sur 57 pages relevées, la page la plus jouée selon LoLalytics est identique à la meilleure rune
   de chaque rangée, sauf une fois pour l'arbre secondaire. Recomposer par rangée ne dégrade donc pas la build générale.
-- **Palier** : celui choisi dans l'écran Données (`read_tier`), comme pour le scrape.
+- **Palier** : Maître+ sur 30 jours (@pj35, 2026-12-19, après la recette) ; d'abord celui de l'écran Données, comme pour
+  le scrape.
 
 ## Tâches
 

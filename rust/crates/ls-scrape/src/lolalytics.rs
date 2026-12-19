@@ -2,25 +2,26 @@
 //! [`Source`], générale ou contre un adversaire.
 
 use ls_domain::champion_name::normalize_for_url;
+use ls_domain::config::LOLALYTICS_BASE_URL;
+use ls_domain::config::draft::LOADOUT_WINDOW;
 use ls_domain::lolalytics::BuildStats;
 use ls_domain::{ChampionId, Role};
 
 use crate::error::ScrapeError;
 use crate::qwik::parse_build_stats;
-use crate::source::{Source, build_page_url};
+use crate::source::Source;
 
 /// URL de la page de build de `slug` à `lane`, face à `opponent` au même poste si donné. Sans `vslane`,
 /// la page montrerait l'adversaire à son poste habituel.
 #[must_use]
 pub fn stats_page_url(slug: &str, lane: Role, opponent: Option<&str>, tier: &str) -> String {
-    match opponent {
-        None => build_page_url(slug, Some(lane), tier),
-        Some(opponent) => {
-            let champion = format!("{slug}/vs/{opponent}");
-            let general = build_page_url(&champion, Some(lane), tier);
-            format!("{general}&vslane={lane}")
-        }
-    }
+    let (path, rival) = match opponent {
+        None => (slug.to_owned(), String::new()),
+        Some(opponent) => (format!("{slug}/vs/{opponent}"), format!("&vslane={lane}")),
+    };
+    format!(
+        "{LOLALYTICS_BASE_URL}/lol/{path}/build/?lane={lane}&tier={tier}&patch={LOADOUT_WINDOW}{rival}"
+    )
 }
 
 /// Pick rates de `champion` (identifiant et nom brut) à `lane`, face à `opponent` si donné.

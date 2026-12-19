@@ -69,12 +69,12 @@ impl Source for Fake {
 fn url_generale_et_du_duel() {
     assert_eq!(
         stats_page_url("yorick", Role::Top, None, "emerald_plus"),
-        "https://lolalytics.com/lol/yorick/build/?lane=top&tier=emerald_plus&patch=14"
+        "https://lolalytics.com/lol/yorick/build/?lane=top&tier=emerald_plus&patch=30"
     );
     // Sans `vslane`, la page montre l'adversaire à son poste habituel (Vayne bot).
     assert_eq!(
         stats_page_url("yorick", Role::Top, Some("vayne"), "emerald_plus"),
-        "https://lolalytics.com/lol/yorick/vs/vayne/build/?lane=top&tier=emerald_plus&patch=14&vslane=top"
+        "https://lolalytics.com/lol/yorick/vs/vayne/build/?lane=top&tier=emerald_plus&patch=30&vslane=top"
     );
 }
 
