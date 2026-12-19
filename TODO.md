@@ -86,8 +86,8 @@ fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
 
 | Phase | Contenu | Spec | État |
 |---|---|---|---|
-| 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | 🟠 CI à confirmer au push |
-| 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | 🟠 CI (`sqlx prepare --check`) à confirmer au push |
+| 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | ✅ |
+| 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | ✅ |
 | 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟠 implémentée, scrape croisé à faire |
 | 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | ✅ |
 | 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟠 implémentée, recette à faire |
@@ -104,7 +104,7 @@ code Rust portable Windows et Linux.
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
 | 305 | Workspace `rust/` : 9 crates, toolchain, lints, `deny.toml`, `xtask layers` | 3 | — | ✅ |
-| 306 | CI `rust.yml` (lint ubuntu, test en matrice windows + ubuntu) | 2 | 305 | ✅ (vert à confirmer au push) |
+| 306 | CI `rust.yml` (lint ubuntu, test en matrice windows + ubuntu) | 2 | 305 | ✅ vert sous Windows et Linux le 2026-12-19 |
 | 307 | Règles : `.claude/rules/rust.md`, section Rust de `CLAUDE.md`, hook `rustfmt` | 2 | 305 | ✅ |
 | 308 | Extrait de parité anonymisé et son test ; lancé par @pj35 | 3 | — | ✅ 6,4 Mo, patch 14 entière, aucun `puuid` |
 | 309 | Banc : `dump.py`, `ls-parity`, sonde témoin `champion_names` | 5 | 305, 308 | ✅ 178 cas |
@@ -203,7 +203,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
-| 359 | Socle : Tauri v2, Leptos CSR, `trunk`, cible WASM en CI, licences, `ls-domain::view`, `Backend` et `DemoBackend` | 5 | SPEC-66 | ✅ exécutable de 22,6 Mo construit sous Windows, front compilé en WASM dans ses deux sources, 4 tests ; démarrage sans client vérifié par la CI Linux au prochain push |
+| 359 | Socle : Tauri v2, Leptos CSR, `trunk`, cible WASM en CI, licences, `ls-domain::view`, `Backend` et `DemoBackend` | 5 | SPEC-66 | ✅ exécutable de 22,6 Mo construit sous Windows, front compilé en WASM dans ses deux sources, 4 tests ; démarrage sans client vérifié par la CI Linux le 2026-12-19 |
 | 360 | Fenêtre et navigation : `shell.rs`, routeur, `style.css`, polices, cache DDragon, état client, erreur | 5 | 359 | ✅ 29 tests ; navigation et transition vérifiées dans Chrome headless (page invisible après un clic sur l'écran courant : corrigé) ; gestes de la fenêtre à voir en recette |
 | 361 | Pont `ls-live` → front (événements), commandes de base, accueil | 3 | 360 | ✅ rejeu des décisions du Python toujours vert, ordres appliqués au tour suivant ; accueil identique au Python sur 9 cas, vu dans Chrome headless aux deux tailles |
 | 362 | Draft (1/2) : vue, actions, grimoire, logique de ban (sonde `client_draft`, 31 cas) | 5 | 361 | ✅ |
