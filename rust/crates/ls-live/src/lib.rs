@@ -7,6 +7,7 @@
 //! [`Command`]. Best-effort : aucune erreur n'arrête la boucle.
 
 mod account;
+mod builds;
 mod clock;
 mod command;
 mod crawl;
@@ -27,6 +28,7 @@ mod supervise;
 mod ticks;
 
 pub use account::{connected_account, played_account};
+pub use builds::Builds;
 pub use clock::Clock;
 pub use command::Command;
 pub use crawl::Crawler;

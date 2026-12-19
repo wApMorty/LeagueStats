@@ -7,10 +7,9 @@
 
 use ls_db::repo::reference::count_matchups_synergies;
 use ls_db::repo::scrape_runs::list_scrape_runs;
-use ls_db::repo::settings::list_settings;
+use ls_db::repo::settings::read_tier;
 use ls_db::{Db, DbError};
 use ls_domain::Role;
-use ls_domain::config::DEFAULT_SCRAPE_TIER;
 use ls_domain::config::client::{ROLE_LABELS, SCRAPE_TIERS};
 use ls_domain::view::{DataLane, DataLast, DataLastLane, DataOutcome, DataView};
 use serde_json::Value;
@@ -213,18 +212,6 @@ pub async fn read_last(db: &Db) -> Result<Last, DbError> {
             .and_then(|run| serde_json::from_str(&run.lanes).ok())
             .unwrap_or(Value::Null),
     })
-}
-
-/// L'ELO du prochain scrape : le réglage s'il est proposé, sinon celui par défaut (`load_scrape_tier`).
-///
-/// # Errors
-///
-/// Erreur de la base.
-pub async fn read_tier(db: &Db) -> Result<String, DbError> {
-    let stored = list_settings(db).await?.and_then(|row| row.scrape_tier);
-    Ok(stored
-        .filter(|tier| SCRAPE_TIERS.iter().any(|(known, _)| known == tier))
-        .unwrap_or_else(|| DEFAULT_SCRAPE_TIER.to_owned()))
 }
 
 /// L'écran Données maintenant : `snapshot` du run, `phase_kind` du client `LoL`, `now_ms` de l'horloge.

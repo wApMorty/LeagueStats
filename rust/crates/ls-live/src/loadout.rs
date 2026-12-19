@@ -5,19 +5,16 @@
 //! autres. Seuls la page et les sets préfixés [`LOADOUT_PREFIX`] sont supprimés ou remplacés ; ceux du
 //! joueur ne sont jamais touchés.
 
-use std::collections::BTreeMap;
 use std::sync::Arc;
-use std::time::Duration;
 
-use ls_domain::config::draft::{LOADOUT_PREFIX, LOADOUT_TIMEOUT_S};
+use ls_domain::config::draft::LOADOUT_PREFIX;
 use ls_domain::{ChampionId, Role};
 use ls_draft::loadout::build::{
-    Block, Build, Substitution, adapt_to_matchup, option_name, pick_build, trim,
+    Block, Build, Substitution, adapt_to_matchup, option_name, pick_build,
 };
 use ls_draft::loadout::target::{Applied, Target, should_write};
 use ls_draft::state::DraftState;
 use ls_lcu::{Lcu, Method};
-use ls_scrape::onetricks::fetch_page_value;
 use ls_scrape::source::Source;
 use serde_json::{Map, Value, json};
 
@@ -29,10 +26,6 @@ const FLASH: i64 = 4;
 
 /// Les touches des compétences, dans l'ordre des indices d'`OneTricks`.
 const SKILL_KEYS: [&str; 4] = ["Q", "W", "E", "R"];
-
-/// Pages `OneTricks` réduites, par (champion, poste, vis-à-vis). Seuls les succès sont gardés : un échec
-/// passager est retenté au prochain changement de cible.
-pub(crate) type Pages = BTreeMap<(ChampionId, Option<Role>, Option<ChampionId>), Arc<Value>>;
 
 /// Ce que la boucle a écrit dans le client pendant cette draft.
 #[derive(Debug, Default)]
@@ -255,25 +248,18 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         })
     }
 
-    /// Page `OneTricks` réduite, lue une seule fois par session ; `None` au bout de
-    /// [`LOADOUT_TIMEOUT_S`], ou si elle est absente ou illisible.
+    /// Page `OneTricks` réduite, lue une seule fois par session.
     pub(crate) async fn page(
-        &mut self,
+        &self,
         setup: &Setup,
         champion: ChampionId,
         lane: Option<Role>,
         opponent: Option<ChampionId>,
     ) -> Option<Arc<Value>> {
-        let key = (champion, lane, opponent);
-        if let Some(page) = self.pages.get(&key) {
-            return Some(Arc::clone(page));
-        }
         let (champion, opponent) = (setup.name(champion), opponent.map(|id| setup.name(id)));
-        let read = fetch_page_value(&*self.source, &champion, lane, opponent.as_deref());
-        let page = tokio::time::timeout(Duration::from_secs_f64(LOADOUT_TIMEOUT_S), read).await;
-        let page = Arc::new(trim(&page.ok()??)?);
-        self.pages.insert(key, Arc::clone(&page));
-        Some(page)
+        let builds = &self.shared.builds;
+        let read = builds.page(&*self.source, &champion, lane, opponent.as_deref());
+        read.await
     }
 }
 

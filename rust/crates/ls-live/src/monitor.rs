@@ -12,7 +12,6 @@ use tokio::task::JoinSet;
 use crate::crawl::Crawler;
 use crate::draft::Draft;
 use crate::ingame::LiveGame;
-use crate::loadout::Pages;
 use crate::phase::PhaseTracker;
 use crate::post_game::PostGame;
 use crate::scout::Scout;
@@ -34,8 +33,6 @@ pub struct Monitor<L, S> {
     /// Dernière acceptation de la file trouvée, ms.
     pub(crate) accepted_ms: Option<i64>,
     pub(crate) draft: Draft,
-    /// Pages `OneTricks` déjà lues, gardées pour la session.
-    pub(crate) pages: Pages,
 }
 
 impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
@@ -50,7 +47,6 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
             exit_ticks: 0,
             accepted_ms: None,
             draft: Draft::default(),
-            pages: Pages::default(),
             shared,
             lcu,
             source,

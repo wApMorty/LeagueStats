@@ -4,6 +4,8 @@
 //! `insert_settings` écrit la ligne unique ; `list_settings` la relit. `insert_strategies` et
 //! `list_strategies` suivent le modèle des autres dépôts, triés par nom.
 
+use ls_domain::config::DEFAULT_SCRAPE_TIER;
+use ls_domain::config::client::SCRAPE_TIERS;
 use sqlx::SqliteConnection;
 
 use crate::{Db, DbError};
@@ -91,6 +93,18 @@ pub async fn list_settings(db: &Db) -> Result<Option<SettingsRow>, DbError> {
     )
     .fetch_optional(db.pool())
     .await?)
+}
+
+/// L'ELO du prochain scrape : le réglage s'il est proposé, sinon celui par défaut (`load_scrape_tier`).
+///
+/// # Errors
+///
+/// Erreur de la base.
+pub async fn read_tier(db: &Db) -> Result<String, DbError> {
+    let stored = list_settings(db).await?.and_then(|row| row.scrape_tier);
+    Ok(stored
+        .filter(|tier| SCRAPE_TIERS.iter().any(|(known, _)| known == tier))
+        .unwrap_or_else(|| DEFAULT_SCRAPE_TIER.to_owned()))
 }
 
 /// Origine de l'import définitif (« date commit »), si la base en vient (SPEC-69 §4.1).

@@ -10,6 +10,7 @@ use ls_draft::final_analysis::FinalAnalysis;
 use ls_draft::snapshot::DraftSnapshot;
 use tokio::sync::{Notify, broadcast, watch};
 
+use crate::builds::Builds;
 use crate::clock::Clock;
 use crate::command::Command;
 use crate::event::Event;
@@ -40,6 +41,8 @@ pub struct Shared {
     pub crawl: Option<CrawlDb>,
     /// Horloge de toutes les tâches.
     pub clock: Clock,
+    /// Pages de build, communes à la boucle et à l'écran.
+    pub builds: Builds,
     events: broadcast::Sender<Event>,
     latest: Mutex<Latest>,
     /// Ordres de l'interface, vidés par [`crate::Monitor`] à chaque tour de draft.
@@ -69,6 +72,7 @@ impl Shared {
             db,
             crawl,
             clock,
+            builds: Builds::default(),
             events: broadcast::Sender::new(LIVE_EVENTS_CAPACITY),
             latest: Mutex::default(),
             commands: Mutex::default(),

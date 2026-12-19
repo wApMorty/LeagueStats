@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use ls_db::Db;
-use ls_db::repo::settings::set_scrape_tier;
+use ls_db::repo::settings::{read_tier, set_scrape_tier};
 use ls_domain::config::client::{DATA_EMIT_MS, SCRAPE_TIERS};
 use ls_domain::view::{DataView, Refusal};
 use ls_scrape::rules::Thresholds;
@@ -16,7 +16,7 @@ use tauri::{AppHandle, Emitter as _, Manager as _, State};
 
 use crate::state::AppState;
 use crate::update::{Run, UpdateJob};
-use crate::views::data::{current_view, read_tier};
+use crate::views::data::current_view;
 
 /// Événement de la progression : la vue de l'écran Données.
 const SCRAPE: &str = "scrape";
