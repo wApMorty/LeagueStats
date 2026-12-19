@@ -4,10 +4,11 @@
 
 use std::collections::BTreeMap;
 
-use ls_domain::lolalytics::BuildStats;
+use ls_domain::config::draft::{LOADOUT_MATCHUP_ALPHA, LOADOUT_MIN_RATIO_TO_CURRENT};
+use ls_domain::lolalytics::{BuildStats, Counts};
 use serde_json::Value;
 
-use super::build::{Build, SKILL_KEYS, Skills, to_f64};
+use super::build::{Build, RUNE_SLOTS, SECONDARY, SKILL_KEYS, Skills, Substitution, tail, to_f64};
 
 /// Rune -> (arbre, rangée) ; la rangée 0 est celle des keystones.
 pub type Trees = BTreeMap<i64, (i64, usize)>;
@@ -54,10 +55,7 @@ pub fn rune_trees(styles: &[Value]) -> Trees {
 /// fragment ou les sorts manquent.
 #[must_use]
 pub fn pick_build(stats: &BuildStats, trees: &Trees) -> Option<Build> {
-    let keystone = top(&stats.primary, |rune| {
-        trees.get(rune).is_some_and(|(_, row)| *row == 0)
-    })?;
-    let runes = compose(stats, trees, *keystone)?;
+    let runes = pick_runes(stats, trees)?;
     let offense = top(&stats.shards, |id| OFFENSE_SHARDS.contains(id))?;
     let defense = top(&stats.shards, |id| !OFFENSE_SHARDS.contains(id))?;
     let flex = top(&stats.flex_shards, |_| true)?;
@@ -76,6 +74,170 @@ pub fn pick_build(stats: &BuildStats, trees: &Trees) -> Option<Build> {
     })
 }
 
+/// La build générale, adaptée au duel si sa page est là. `None` si la page générale ne suffit pas.
+///
+/// Un composant change quand l'option actuelle recule au duel, qu'une autre y monte et y est assez
+/// jouée à côté d'elle ([`rising`]). Les fragments restent ceux de la page générale.
+#[must_use]
+pub fn build_for(
+    general: &BuildStats,
+    duel: Option<&BuildStats>,
+    trees: &Trees,
+) -> Option<(Build, Vec<Substitution>)> {
+    let mut build = pick_build(general, trees)?;
+    let Some(duel) = duel else {
+        return Some((build, Vec::new()));
+    };
+    let (runes, mut substitutions) = adapt_runes(pick_runes(general, trees)?, general, duel, trees);
+    (build.primary_style, build.sub_style) = runes.styles;
+    build.perks = perks(&runes);
+    if let Some(shift) = rising(&build.spells, &general.spells, &duel.spells) {
+        substitutions.push(shift.substitution("Sorts", &build.spells, &shift.new));
+        build.spells = shift.new;
+    }
+    let order = top(&general.skills, |_| true);
+    if let Some((order, shift)) =
+        order.and_then(|order| Some((order, rising(order, &general.skills, &duel.skills)?)))
+        && let (Some(old), Some(new)) = (
+            skills(order, &[general]),
+            skills(&shift.new, &[duel, general]),
+        )
+    {
+        substitutions.push(shift.substitution("Compétences", &old.0, &new.0));
+        build.skills = Some(new);
+    }
+    Some((build, substitutions))
+}
+
+/// Une option que le duel met à la place de l'actuelle.
+struct Shift<K> {
+    new: K,
+    duel_share: f64,
+    general_share: f64,
+    general_listed: bool,
+    duel_games: i64,
+}
+
+impl<K> Shift<K> {
+    fn substitution(&self, category: &str, old: &[i64], new: &[i64]) -> Substitution {
+        Substitution {
+            category: category.to_owned(),
+            old: old.to_vec(),
+            new: new.to_vec(),
+            duel_share: self.duel_share,
+            general_share: self.general_share,
+            general_listed: self.general_listed,
+            duel_games: self.duel_games,
+        }
+    }
+}
+
+/// L'option qui remplace `current` au duel : `current` recule significativement, la nouvelle monte
+/// significativement et atteint 1/[`LOADOUT_MIN_RATIO_TO_CURRENT`] de ses parties ; entre plusieurs, la
+/// plus jouée. Les parts se comptent sur les options passées, en concurrence entre elles.
+fn rising<K: PartialEq + Clone>(
+    current: &K,
+    general: &[(K, i64)],
+    duel: &[(K, i64)],
+) -> Option<Shift<K>> {
+    let (all, games) = (total(general), total(duel));
+    if all == 0 || games == 0 {
+        return None;
+    }
+    let count = |options: &[(K, i64)], wanted: &K| {
+        let found = options.iter().find(|(option, _)| option == wanted);
+        found.map(|(_, games)| *games)
+    };
+    let share = |games: i64, of: i64| to_f64(games) / to_f64(of);
+    let before = share(count(general, current)?, all);
+    let now = count(duel, current).unwrap_or(0);
+    // P(X ≤ now), par symétrie.
+    if tail(games, 1.0 - before, games - now) >= LOADOUT_MATCHUP_ALPHA {
+        return None;
+    }
+    // Une option absente de la page générale y a été prise moins d'une fois.
+    let expected = |option: &K| share(count(general, option).unwrap_or(1), all);
+    let (new, picked) = duel
+        .iter()
+        .filter(|(option, picked)| {
+            option != current
+                && picked * LOADOUT_MIN_RATIO_TO_CURRENT >= now
+                && tail(games, expected(option), *picked) < LOADOUT_MATCHUP_ALPHA
+        })
+        .rev()
+        .max_by_key(|(_, picked)| *picked)?;
+    Some(Shift {
+        new: new.clone(),
+        duel_share: share(*picked, games),
+        general_share: expected(new),
+        general_listed: count(general, new).is_some(),
+        duel_games: games,
+    })
+}
+
+/// Les runes de la page générale, changées là où le duel le demande. Une nouvelle keystone recompose
+/// toute la page avec les comptes du duel.
+fn adapt_runes(
+    mut runes: Runes,
+    general: &BuildStats,
+    duel: &BuildStats,
+    trees: &Trees,
+) -> (Runes, Vec<Substitution>) {
+    let keystones = |stats: &BuildStats| {
+        among(&stats.primary, |rune| {
+            trees.get(rune).is_some_and(|(_, row)| *row == 0)
+        })
+    };
+    if let Some(shift) = rising(&runes.keystone, &keystones(general), &keystones(duel))
+        && let Some(page) = compose(duel, trees, shift.new)
+    {
+        let change = shift.substitution("Keystone", &[runes.keystone], &[shift.new]);
+        return (page, vec![change]);
+    }
+    let mut substitutions = Vec::new();
+    for (index, category) in RUNE_SLOTS.iter().enumerate() {
+        let place = (runes.styles.0, index + 1);
+        let row =
+            |stats: &BuildStats| among(&stats.primary, |rune| trees.get(rune) == Some(&place));
+        if let Some(shift) = rising(&runes.rows[index], &row(general), &row(duel)) {
+            substitutions.push(shift.substitution(category, &[runes.rows[index]], &[shift.new]));
+            runes.rows[index] = shift.new;
+        }
+    }
+    let styles = |stats: &BuildStats| secondary_trees(stats, trees, runes.styles.0);
+    if let Some(shift) = rising(&runes.styles.1, &styles(general), &styles(duel))
+        && let Some(subs) = secondary_runes(duel, trees, shift.new)
+    {
+        substitutions.push(shift.substitution(SECONDARY, &runes.subs, &subs));
+        runes.styles.1 = shift.new;
+        runes.subs = subs;
+        return (runes, substitutions);
+    }
+    for index in 0..2 {
+        // Les runes de l'arbre, hors de la rangée que l'autre rune occupe.
+        let taken = trees.get(&runes.subs[1 - index]);
+        let rest = |stats: &BuildStats| {
+            among(&stats.secondary, |rune| {
+                let place = trees.get(rune);
+                place != taken && place.is_some_and(|(style, _)| *style == runes.styles.1)
+            })
+        };
+        if let Some(shift) = rising(&runes.subs[index], &rest(general), &rest(duel)) {
+            substitutions.push(shift.substitution(SECONDARY, &[runes.subs[index]], &[shift.new]));
+            runes.subs[index] = shift.new;
+        }
+    }
+    (runes, substitutions)
+}
+
+/// La page de runes la plus jouée, rune par rune.
+fn pick_runes(stats: &BuildStats, trees: &Trees) -> Option<Runes> {
+    let keystone = top(&stats.primary, |rune| {
+        trees.get(rune).is_some_and(|(_, row)| *row == 0)
+    })?;
+    compose(stats, trees, *keystone)
+}
+
 /// La page autour de `keystone` : la rune la plus jouée de chaque rangée de son arbre, puis les deux
 /// plus jouées de l'arbre secondaire le plus pris, dans deux rangées.
 fn compose(stats: &BuildStats, trees: &Trees, keystone: i64) -> Option<Runes> {
@@ -87,17 +249,22 @@ fn compose(stats: &BuildStats, trees: &Trees, keystone: i64) -> Option<Runes> {
     };
     let rows = [*row(1)?, *row(2)?, *row(3)?];
     let secondary = *top(&secondary_trees(stats, trees, primary), |_| true)?;
-    let place = |rune: &i64| trees.get(rune).filter(|(style, _)| *style == secondary);
+    Some(Runes {
+        keystone,
+        rows,
+        subs: secondary_runes(stats, trees, secondary)?,
+        styles: (primary, secondary),
+    })
+}
+
+/// Les deux runes les plus jouées de l'arbre secondaire `style`, dans deux rangées.
+fn secondary_runes(stats: &BuildStats, trees: &Trees, style: i64) -> Option<[i64; 2]> {
+    let place = |rune: &i64| trees.get(rune).filter(|(tree, _)| *tree == style);
     let first = *top(&stats.secondary, |rune| place(rune).is_some())?;
     let second = *top(&stats.secondary, |rune| {
         place(rune).is_some() && place(rune) != place(&first)
     })?;
-    Some(Runes {
-        keystone,
-        rows,
-        subs: [first, second],
-        styles: (primary, secondary),
-    })
+    Some([first, second])
 }
 
 /// Arbre secondaire -> parties, hors arbre `primary`. Chaque joueur y prend deux runes.
@@ -171,6 +338,12 @@ fn max_order(levels: &str) -> Vec<i64> {
 /// Parties de toutes les options.
 fn total<K>(options: &[(K, i64)]) -> i64 {
     options.iter().map(|(_, games)| games).sum()
+}
+
+/// Les options que `keep` garde, avec leurs parties.
+fn among<K: Clone>(options: &[(K, i64)], keep: impl Fn(&K) -> bool) -> Counts<K> {
+    let kept = options.iter().filter(|(option, _)| keep(option));
+    kept.cloned().collect()
 }
 
 /// L'option la plus jouée parmi celles que `keep` garde ; la première de la page à égalité.

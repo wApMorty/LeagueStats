@@ -4,7 +4,8 @@
 
 use ls_domain::lolalytics::BuildStats;
 use ls_domain::{ChampionId, Role};
-use ls_draft::loadout::lolalytics::{Trees, pick_build, rune_trees};
+use ls_draft::loadout::build::{Build, Substitution};
+use ls_draft::loadout::lolalytics::{Trees, build_for, pick_build, rune_trees};
 use serde_json::{Value, json};
 
 /// Deux arbres : runes `<arbre><rangée><rang>`, trois par rangée ; 100 à 132 et 200 à 232.
@@ -112,4 +113,146 @@ fn une_page_sans_rune_dans_une_rangee_ne_donne_pas_de_build() {
     stats.primary.retain(|(id, _)| !(120..130).contains(id));
     assert!(pick_build(&stats, &trees()).is_none());
     assert!(pick_build(&general(), &Trees::new()).is_none());
+}
+
+// ---------- duel ----------
+
+/// Un duel de 1 000 parties aux mêmes parts que la page générale, puis `change`.
+fn against(change: impl Fn(&mut BuildStats)) -> (Build, Vec<Substitution>) {
+    let mut duel = general();
+    duel.versus = Some(ChampionId(2));
+    change(&mut duel);
+    build_for(&general(), Some(&duel), &trees()).unwrap()
+}
+
+fn categories(substitutions: &[Substitution]) -> Vec<&str> {
+    let names = substitutions.iter().map(|sub| sub.category.as_str());
+    names.collect()
+}
+
+#[test]
+fn sans_duel_ou_aux_memes_parts_la_build_generale_reste() {
+    let expected = pick_build(&general(), &trees()).unwrap();
+    let alone = build_for(&general(), None, &trees()).unwrap();
+    assert_eq!(alone, (expected.clone(), Vec::new()));
+    assert_eq!(against(|_| ()), (expected, Vec::new()));
+}
+
+#[test]
+fn la_nouvelle_option_passe_sans_etre_la_plus_jouee() {
+    // Flash + Téléport recule de 80 à 60 %, Flash + Embrasement monte de 20 à 40 %.
+    let (build, subs) = against(|duel| duel.spells = vec![([4, 12], 600), ([4, 14], 400)]);
+    assert_eq!(build.spells, [4, 14]);
+    let sub = &subs[0];
+    assert_eq!(
+        (sub.old.as_slice(), sub.new.as_slice()),
+        (&[4, 12][..], &[4, 14][..])
+    );
+    assert_eq!((sub.duel_share, sub.general_share), (0.4, 0.2));
+    assert_eq!((sub.general_listed, sub.duel_games), (true, 1000));
+    assert_eq!(categories(&subs), ["Sorts"]);
+}
+
+#[test]
+fn l_option_actuelle_qui_ne_recule_pas_reste() {
+    // [4, 6] monte de 0 à 20 %, mais aux dépens de [4, 14] : Flash + Téléport est stable.
+    let (build, subs) = against(|duel| duel.spells = vec![([4, 12], 800), ([4, 6], 200)]);
+    assert_eq!(build.spells, [4, 12]);
+    assert!(subs.is_empty());
+}
+
+#[test]
+fn une_option_qui_ne_monte_pas_ne_remplace_rien() {
+    // Le recul de Flash + Téléport profite à dix paires : Flash + Embrasement reste à 20 %.
+    let (build, subs) = against(|duel| {
+        duel.spells = vec![([4, 12], 500), ([4, 14], 200)];
+        duel.spells.extend((20..30).map(|spell| ([4, spell], 30)));
+    });
+    assert_eq!(build.spells, [4, 12]);
+    assert!(subs.is_empty());
+}
+
+#[test]
+fn une_option_sous_le_tiers_de_l_actuelle_ne_la_remplace_pas() {
+    let spells = |games| against(move |duel| duel.spells = vec![([4, 12], 600), ([4, 6], games)]);
+    assert_eq!(spells(199).0.spells, [4, 12]);
+    assert_eq!(spells(200).0.spells, [4, 6]);
+}
+
+#[test]
+fn entre_deux_options_qui_montent_la_plus_jouee_gagne() {
+    let (build, _) = against(|duel| {
+        duel.spells = vec![([4, 12], 400), ([4, 6], 250), ([4, 14], 350)];
+    });
+    assert_eq!(build.spells, [4, 14]);
+}
+
+#[test]
+fn une_keystone_d_un_autre_arbre_recompose_la_page_avec_le_duel() {
+    let (build, subs) = against(|duel| {
+        duel.primary = vec![
+            (100, 400),
+            (200, 600),
+            (110, 400),
+            (120, 400),
+            (130, 400),
+            (210, 300),
+            (212, 310),
+            (221, 600),
+            (232, 600),
+        ];
+        duel.secondary = vec![(110, 350), (131, 340), (310, 100), (320, 90)];
+    });
+    assert_eq!((build.primary_style, build.sub_style), (200, 100));
+    assert_eq!(build.perks, [200, 212, 221, 232, 110, 131]);
+    assert_eq!(categories(&subs), ["Keystone"]);
+}
+
+#[test]
+fn une_rune_change_dans_sa_rangee() {
+    let (build, subs) = against(|duel| {
+        for (rune, games) in &mut duel.primary {
+            match rune {
+                120 => *games = 250,
+                121 => *games = 450,
+                _ => {}
+            }
+        }
+    });
+    assert_eq!(build.perks, [100, 110, 121, 130, 210, 220]);
+    assert_eq!(categories(&subs), ["Rune 2"]);
+    // La part est celle de la rangée : 450 sur 700.
+    assert!((subs[0].duel_share - 450.0 / 700.0).abs() < 1e-12);
+}
+
+#[test]
+fn les_runes_secondaires_changent_par_arbre_ou_par_rune() {
+    // Même arbre : 220 recule au profit de 230, l'autre rangée restante.
+    let (build, subs) = against(|duel| {
+        duel.secondary = vec![(210, 700), (211, 250), (220, 100), (230, 450), (310, 100)];
+    });
+    assert_eq!(build.perks[4..], [210, 230]);
+    assert_eq!(
+        (subs[0].old.as_slice(), subs[0].new.as_slice()),
+        (&[220][..], &[230][..])
+    );
+    // Autre arbre : ses deux runes les plus jouées.
+    let (build, subs) = against(|duel| {
+        duel.secondary = vec![(210, 400), (220, 400), (310, 500), (321, 450), (320, 50)];
+    });
+    assert_eq!((build.primary_style, build.sub_style), (100, 300));
+    assert_eq!(build.perks[4..], [310, 321]);
+    assert_eq!(categories(&subs), ["Secondaire"]);
+}
+
+#[test]
+fn l_ordre_des_competences_prend_la_montee_du_duel() {
+    let (build, subs) = against(|duel| {
+        duel.skills = vec![("QEW".into(), 500), ("EQW".into(), 500)];
+        duel.levels = vec![("321333343131122".into(), 90)];
+    });
+    let (order, share, levels) = build.skills.unwrap();
+    assert_eq!((order, share), (vec![2, 0, 1], 0.5));
+    assert_eq!(levels.concat(), "EWQEEEEREQEQQWW");
+    assert_eq!(categories(&subs), ["Compétences"]);
 }

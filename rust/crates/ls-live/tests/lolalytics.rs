@@ -6,7 +6,7 @@
 use ls_domain::lolalytics::BuildStats;
 use ls_domain::{ChampionId, Role};
 use ls_draft::loadout::build::Build;
-use ls_draft::loadout::lolalytics::{Trees, pick_build, rune_trees};
+use ls_draft::loadout::lolalytics::{Trees, build_for, pick_build, rune_trees};
 use ls_scrape::qwik::parse_build_stats;
 use serde_json::Value;
 
@@ -81,4 +81,28 @@ fn toutes_les_pages_donnent_une_page_de_runes_valide() {
         assert_valid(&build, &trees);
         assert_eq!(build.perks[0], keystone, "{champion} {versus:?}");
     }
+}
+
+#[test]
+fn les_trois_duels_de_l_etude() {
+    let trees = trees();
+    let build = |general: BuildStats, duel: BuildStats| {
+        let (build, _) = build_for(&general, Some(&duel), &trees).unwrap();
+        assert_valid(&build, &trees);
+        build
+    };
+    // Grasp tombe de 48 à 40 %, Conqueror monte à 34 % ; Flash + Embrasement monte aussi.
+    let yorick = build(
+        stats(YORICK, 83, None),
+        stats(YORICK_VS_AATROX, 83, Some(266)),
+    );
+    assert_eq!((yorick.perks[0], yorick.spells), (8010, [4, 14]));
+    // Grasp monte de 52 à 71 % : rien à remplacer.
+    let ambessa = build(
+        stats(AMBESSA, 799, None),
+        stats(AMBESSA_VS_RENEKTON, 799, Some(58)),
+    );
+    assert_eq!(ambessa.perks[0], 8437);
+    let olaf = build(stats(OLAF, 2, None), stats(OLAF_VS_MALPHITE, 2, Some(54)));
+    assert_eq!(olaf.perks[0], 8010);
 }

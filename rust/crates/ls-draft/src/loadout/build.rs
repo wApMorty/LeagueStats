@@ -25,9 +25,9 @@ pub(super) const SKILL_KEYS: [&str; 4] = ["Q", "W", "E", "R"];
 /// Catégories comparées au duel, chacune comme une unité : (nom, clé `OneTricks`).
 const CATEGORIES: [(&str, &str); 2] = [("Keystone", "popKeystone"), ("Sorts", "sSpells")];
 /// Emplacements de la page de runes comparés au duel, keystone inchangée : chaque rangée primaire.
-const RUNE_SLOTS: [&str; 3] = ["Rune 1", "Rune 2", "Rune 3"];
+pub(super) const RUNE_SLOTS: [&str; 3] = ["Rune 1", "Rune 2", "Rune 3"];
 /// L'arbre secondaire, avec ses 2 runes.
-const SECONDARY: &str = "Secondaire";
+pub(super) const SECONDARY: &str = "Secondaire";
 
 /// Une suite du core : (objet, part des parties du core, parties).
 pub type PathItem = (i64, f64, i64);
@@ -897,7 +897,7 @@ pub fn rune_pages(
 // ---------- affinage au duel ----------
 
 /// `P(X >= k)` du Python avec `n`, `k` entiers : un effectif négatif compte pour nul.
-fn tail(n: i64, p: f64, k: i64) -> f64 {
+pub(super) fn tail(n: i64, p: f64, k: i64) -> f64 {
     binomial_tail(
         u32::try_from(n).unwrap_or(0),
         p,

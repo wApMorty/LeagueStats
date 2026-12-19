@@ -95,6 +95,12 @@ pub const DUEL_DURATION_LABELS: [&str; 6] = ["< 15", "15-20", "20-25", "25-30", 
 /// composant de la build générale (SPEC-15 §3.2.1).
 pub const LOADOUT_MATCHUP_ALPHA: f64 = 0.05;
 
+/// Repli `LoLalytics` : une option n'en remplace une autre que si elle est jouée au duel au moins une
+/// fois sur ce nombre de fois où l'autre l'est. Sur des milliers de parties, la hausse significative
+/// seule retient des options à moins de 5 %. Étude du 2026-12-19, 54 duels : un tiers et un quart
+/// donnent les mêmes changements à un près (`specs/build-repli-lolalytics/spec.md`).
+pub const LOADOUT_MIN_RATIO_TO_CURRENT: i64 = 3;
+
 /// (`draft_config.LOADOUT_SITUATIONAL_ITEMS`) Plafond du bloc « Situationnels » : suites du core,
 /// hors départ, core, bottes et composants déjà listés (SPEC-31).
 pub const LOADOUT_SITUATIONAL_ITEMS: usize = 8;
