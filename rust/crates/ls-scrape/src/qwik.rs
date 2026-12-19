@@ -72,12 +72,7 @@ pub(crate) struct Columns {
 /// `Decode` si le bloc `qwik/json` est absent ou invalide, si l'objet de page manque, ou si un
 /// champ attendu (poste, colonne, référence) est absent ou inattendu.
 pub fn parse_build_page(html: &str) -> Result<BuildPage, ScrapeError> {
-    let state: Value = serde_json::from_str(qwik_block(html)?)
-        .map_err(|e| ScrapeError::Decode(format!("bloc qwik/json : {e}")))?;
-    let objs = state
-        .get("objs")
-        .and_then(Value::as_array)
-        .ok_or_else(|| ScrapeError::Decode("bloc qwik/json sans objs".to_string()))?;
+    let objs = &qwik_objs(html)?;
 
     let page = objs
         .iter()
@@ -121,6 +116,16 @@ pub fn parse_build_page(html: &str) -> Result<BuildPage, ScrapeError> {
         lane_shares,
         enemies,
     })
+}
+
+/// Tableau `objs` de l'état Qwik de la page.
+fn qwik_objs(html: &str) -> Result<Vec<Value>, ScrapeError> {
+    let mut state: Value = serde_json::from_str(qwik_block(html)?)
+        .map_err(|e| ScrapeError::Decode(format!("bloc qwik/json : {e}")))?;
+    match state.get_mut("objs").map(Value::take) {
+        Some(Value::Array(objs)) => Ok(objs),
+        _ => Err(ScrapeError::Decode("bloc qwik/json sans objs".to_string())),
+    }
 }
 
 /// Extrait le contenu du bloc `qwik/json`, entre sa balise d'ouverture et le `</script>` suivant.
