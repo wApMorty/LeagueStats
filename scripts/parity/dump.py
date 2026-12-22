@@ -203,7 +203,8 @@ Sondes :
   sont `{fixture, edits}` (la page enregistrée, modifiée, réduite par `_trim` quand elle est brute) ou
   `null` ; sortie `{build, pair, ranked, ranked_one, ranked_five, runes, runes_five, names, trim}`
   (`pick_build`, `_compute` = `adapt_to_matchup` ou la build générale, `rank_builds`, `rune_pages`,
-  `option_name`, `_trim` des cas sans modification).
+  `option_name`, `_trim` des cas sans modification). Toutes les sondes tournent avec l'affinage des runes
+  au duel corrigé côté Rust seulement (`loadout_fix.py`).
 - `loadout_target` : `LoadoutImporter.on_tick` sur dix séquences de ticks (survol, lock, adversaire qui
   apparaît, deux ennemis sur la lane, trade, correction de poste, lock absent, page absente, champion
   inconnu, duel sans page), `get_page` et `apply_build` remplacés. Entrée `{pages, steps}` (`pages` :
@@ -292,6 +293,7 @@ from scripts.parity import (
     client_pool,
     client_progress,
     live_replay,
+    loadout_fix,
 )
 from src.analysis import (
     blindability,
@@ -5388,18 +5390,20 @@ def dump_probe(name: str, conn: sqlite3.Connection) -> int:
             old.unlink()
     target.mkdir(parents=True, exist_ok=True)
     counts: dict[str, int] = {}
-    for item in PROBES[name](conn):
-        case_input, case_output, *rest = item  # rest : tolérance, puis préfixe du nom du fichier
-        prefix = rest[1] if len(rest) > 1 else ""
-        case = {
-            "probe": name,
-            "input": case_input,
-            "output": case_output,
-            "tolerance": rest[0] if rest else TOLERANCE,
-        }
-        index = counts.get(prefix, 0)
-        (target / f"{prefix}{index:03d}.json").write_bytes(_encode(case))
-        counts[prefix] = index + 1
+    with loadout_fix.corrected():
+        for item in PROBES[name](conn):
+            # rest : tolérance, puis préfixe du nom du fichier
+            case_input, case_output, *rest = item
+            prefix = rest[1] if len(rest) > 1 else ""
+            case = {
+                "probe": name,
+                "input": case_input,
+                "output": case_output,
+                "tolerance": rest[0] if rest else TOLERANCE,
+            }
+            index = counts.get(prefix, 0)
+            (target / f"{prefix}{index:03d}.json").write_bytes(_encode(case))
+            counts[prefix] = index + 1
     return sum(counts.values())
 
 

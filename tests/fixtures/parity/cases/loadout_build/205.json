@@ -224,9 +224,13 @@
    "sub_style": 8200
   },
   "names": [
+   [
+    "Cut Down",
+    "Last Stand"
+   ],
    "Ignite+Flash",
    "Press the Attack",
-   "Cut Down",
+   "Celerity",
    "Absorb Life+Legend: Alacrity",
    "Doran's Ring+Health Potion+Health Potion+Stealth Ward+Boots of Swiftness+Plated Steelcaps+Sorcerer's Shoes+Gluttonous Greaves+Ionian Boots of Lucidity",
    "E > W > Q",
@@ -393,9 +397,9 @@
     "path_games": 17,
     "perks": [
      8005,
-     8017,
      8234,
      8275,
+     8299,
      9101,
      9104
     ],
@@ -434,7 +438,21 @@
     ],
     "sub_style": 8200
    },
-   []
+   [
+    {
+     "category": "Rune 3",
+     "duel_games": 23,
+     "duel_share": 0.5634919062386153,
+     "general_listed": true,
+     "general_share": 0.33683237898851354,
+     "new": [
+      8299
+     ],
+     "old": [
+      8017
+     ]
+    }
+   ]
   ],
   "ranked": [
    {
@@ -786,6 +804,20 @@
   ],
   "runes": [
    {
+    "duel_share": null,
+    "perks": [
+     8005,
+     8234,
+     8275,
+     8299,
+     9101,
+     9104
+    ],
+    "primary_style": 8000,
+    "share": null,
+    "sub_style": 8200
+   },
+   {
     "duel_share": 0.2506210549029573,
     "perks": [
      8005,
@@ -812,23 +844,23 @@
     "primary_style": 8000,
     "share": 0.1078327423070382,
     "sub_style": 8400
-   },
+   }
+  ],
+  "runes_five": [
    {
     "duel_share": null,
     "perks": [
      8005,
-     8017,
-     8451,
-     8473,
+     8234,
+     8275,
+     8299,
      9101,
      9104
     ],
     "primary_style": 8000,
-    "share": 0.10087002784616358,
-    "sub_style": 8400
-   }
-  ],
-  "runes_five": [
+    "share": null,
+    "sub_style": 8200
+   },
    {
     "duel_share": 0.2506210549029573,
     "perks": [
@@ -884,20 +916,6 @@
     "primary_style": 8000,
     "share": 0.0686124127881431,
     "sub_style": 8400
-   },
-   {
-    "duel_share": null,
-    "perks": [
-     8017,
-     8106,
-     8128,
-     8140,
-     8143,
-     9104
-    ],
-    "primary_style": 8100,
-    "share": 0.034553977401628556,
-    "sub_style": 8000
    }
   ],
   "trim": null

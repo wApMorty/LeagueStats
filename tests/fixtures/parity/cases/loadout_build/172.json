@@ -233,20 +233,12 @@
     "Arcane Comet",
     "Grasp of the Undying"
    ],
-   [
-    "Teleport+Flash",
-    "Ignite+Flash"
-   ],
-   [
-    "Q > E > W",
-    "W > E > Q"
-   ],
-   "Ignite+Flash",
+   "Teleport+Flash",
    "Transcendence",
    "Manaflow Band",
    "Grasp of the Undying+Overgrowth",
    "Doran's Ring+Health Potion+Health Potion+Stealth Ward+Mercury's Treads+Plated Steelcaps",
-   "W > E > Q",
+   "Q > E > W",
    null
   ],
   "pair": [
@@ -420,21 +412,21 @@
     ],
     "skills": [
      [
-      1,
+      0,
       2,
-      0
+      1
      ],
-     0.27257991253860897,
+     0.6095841634083702,
      [
+      "Q",
       "W",
       "E",
       "Q",
-      "W",
-      "W",
+      "Q",
       "R",
-      "W",
+      "Q",
       "E",
-      "W",
+      "Q",
       "E",
       "R",
       "E",
@@ -442,7 +434,7 @@
      ]
     ],
     "spells": [
-     14,
+     12,
      4
     ],
     "sub_style": 8200
@@ -459,38 +451,6 @@
      ],
      "old": [
       8229
-     ]
-    },
-    {
-     "category": "Sorts",
-     "duel_games": 100,
-     "duel_share": 0.37361625330957887,
-     "general_listed": true,
-     "general_share": 0.273369464534036,
-     "new": [
-      14,
-      4
-     ],
-     "old": [
-      12,
-      4
-     ]
-    },
-    {
-     "category": "Compétences",
-     "duel_games": 100,
-     "duel_share": 0.27257991253860897,
-     "general_listed": false,
-     "general_share": 0.15092047268218955,
-     "new": [
-      1,
-      2,
-      0
-     ],
-     "old": [
-      0,
-      2,
-      1
      ]
     }
    ]

@@ -223,15 +223,15 @@
   },
   "names": [
    [
-    "Q > E > W",
-    "W > E > Q"
+    "Second Wind+Overgrowth",
+    "Biscuit Delivery+Cosmic Insight"
    ],
    "Teleport+Flash",
    "Transcendence",
    "Manaflow Band",
-   "Second Wind+Overgrowth",
+   "Biscuit Delivery+Cosmic Insight",
    "Doran's Ring+Health Potion+Health Potion+Stealth Ward+Mercury's Treads+Plated Steelcaps",
-   "W > E > Q",
+   "Q > E > W",
    null
   ],
   "pair": [
@@ -394,8 +394,8 @@
      8226,
      8229,
      8237,
-     8444,
-     8451
+     8345,
+     8347
     ],
     "primary_style": 8200,
     "shards": [
@@ -405,21 +405,21 @@
     ],
     "skills": [
      [
-      1,
+      0,
       2,
-      0
+      1
      ],
-     0.27257991253860897,
+     0.6095841634083702,
      [
+      "Q",
       "W",
       "E",
       "Q",
-      "W",
-      "W",
+      "Q",
       "R",
-      "W",
+      "Q",
       "E",
-      "W",
+      "Q",
       "E",
       "R",
       "E",
@@ -430,24 +430,22 @@
      12,
      4
     ],
-    "sub_style": 8400
+    "sub_style": 8300
    },
    [
     {
-     "category": "Compétences",
-     "duel_games": 40,
-     "duel_share": 0.27257991253860897,
-     "general_listed": false,
-     "general_share": 0.15092047268218955,
+     "category": "Secondaire",
+     "duel_games": 12,
+     "duel_share": 0.4784517484066856,
+     "general_listed": true,
+     "general_share": 0.12305031972896535,
      "new": [
-      1,
-      2,
-      0
+      8345,
+      8347
      ],
      "old": [
-      0,
-      2,
-      1
+      8444,
+      8451
      ]
     }
    ]
@@ -800,6 +798,20 @@
   ],
   "runes": [
    {
+    "duel_share": 0.1414249871991144,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8345,
+     8347
+    ],
+    "primary_style": 8200,
+    "share": 0.06859550384575139,
+    "sub_style": 8300
+   },
+   {
     "duel_share": 0.06729666440697707,
     "perks": [
      8210,
@@ -826,65 +838,9 @@
     "primary_style": 8200,
     "share": 0.1101853782667286,
     "sub_style": 8400
-   },
-   {
-    "duel_share": 0.5438696661669349,
-    "perks": [
-     8210,
-     8226,
-     8401,
-     8429,
-     8437,
-     8451
-    ],
-    "primary_style": 8400,
-    "share": 0.10475808715733484,
-    "sub_style": 8200
    }
   ],
   "runes_five": [
-   {
-    "duel_share": 0.06729666440697707,
-    "perks": [
-     8210,
-     8226,
-     8229,
-     8237,
-     8444,
-     8451
-    ],
-    "primary_style": 8200,
-    "share": 0.3304260450331729,
-    "sub_style": 8400
-   },
-   {
-    "duel_share": 0.054651671001494886,
-    "perks": [
-     8210,
-     8226,
-     8229,
-     8237,
-     8451,
-     8473
-    ],
-    "primary_style": 8200,
-    "share": 0.1101853782667286,
-    "sub_style": 8400
-   },
-   {
-    "duel_share": 0.5438696661669349,
-    "perks": [
-     8210,
-     8226,
-     8401,
-     8429,
-     8437,
-     8451
-    ],
-    "primary_style": 8400,
-    "share": 0.10475808715733484,
-    "sub_style": 8200
-   },
    {
     "duel_share": 0.1414249871991144,
     "perks": [
@@ -898,6 +854,48 @@
     "primary_style": 8200,
     "share": 0.06859550384575139,
     "sub_style": 8300
+   },
+   {
+    "duel_share": 0.06729666440697707,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8444,
+     8451
+    ],
+    "primary_style": 8200,
+    "share": 0.3304260450331729,
+    "sub_style": 8400
+   },
+   {
+    "duel_share": 0.054651671001494886,
+    "perks": [
+     8210,
+     8226,
+     8229,
+     8237,
+     8451,
+     8473
+    ],
+    "primary_style": 8200,
+    "share": 0.1101853782667286,
+    "sub_style": 8400
+   },
+   {
+    "duel_share": 0.5438696661669349,
+    "perks": [
+     8210,
+     8226,
+     8401,
+     8429,
+     8437,
+     8451
+    ],
+    "primary_style": 8400,
+    "share": 0.10475808715733484,
+    "sub_style": 8200
    },
    {
     "duel_share": null,

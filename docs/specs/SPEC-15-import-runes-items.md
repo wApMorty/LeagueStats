@@ -275,6 +275,12 @@ Les items ne changent donc pas : seuls les sorts, et une rune (§3.2.2). α se r
 
 #### 3.2.2 Runes mineures (@pj35, 2026-09-25)
 
+> **Révisé le 2026-12-22 (@pj35), côté Rust seulement** : `n` compte les parties des **pages publiées**
+> (`patchStats × somme de popRunes[keystone]`), pas toutes celles de la keystone. La couverture de 70 %
+> ne tient pas : sur Yorick top, 33 % en général et 28 à 83 % en duel. Et l'option retenue, ici comme en
+> §3.2.1 (keystone, sorts, compétences), doit être **la plus jouée du duel**. Les exemples ci-dessous
+> (Fatigue + Flash, Coup de Grâce) ne passent donc plus.
+
 Si la keystone ne change pas, la page de runes est comparée **emplacement par emplacement**,
 avec la règle de §3.2.1. Il y a quatre catégories : les rangées 1, 2 et 3 de l'arbre principal,
 puis l'**arbre secondaire et ses 2 runes**, pris comme une seule unité. Chaque combinaison reste

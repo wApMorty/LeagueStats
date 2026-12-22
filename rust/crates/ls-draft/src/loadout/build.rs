@@ -905,8 +905,12 @@ pub(super) fn tail(n: i64, p: f64, k: i64) -> f64 {
     )
 }
 
-/// L'option du duel la plus jouée parmi celles que le duel sur-représente. `general` et `duel` : part
-/// de chaque option publiée ; `ceiling` : majorant de la part générale d'une option non publiée.
+/// L'option la plus jouée du duel, si elle n'est pas déjà choisie et que le duel la sur-représente :
+/// une option minoritaire au duel ne remplace jamais, même significative. `general` et `duel` : part de
+/// chaque option publiée ; `ceiling` : majorant de la part générale d'une option non publiée.
+///
+/// Écart voulu avec le Python, qui retenait la plus jouée des options sur-représentées (Arcane Comet à
+/// 20 % du duel, derrière deux keystones plus jouées).
 fn best_option(
     category: &str,
     chosen: &[i64],
@@ -915,32 +919,25 @@ fn best_option(
     ceiling: f64,
     duel_games: i64,
 ) -> Option<Substitution> {
-    let mut best: Option<Substitution> = None;
-    for (option, share) in duel {
-        if option.as_slice() == chosen {
-            continue;
-        }
-        let listed = dict_get(general, option);
-        let p0 = listed.copied().unwrap_or(ceiling);
-        let Some(k) = py_round(share * to_f64(duel_games)) else {
-            continue;
-        };
-        if tail(duel_games, p0, k) >= LOADOUT_MATCHUP_ALPHA {
-            continue;
-        }
-        if best.as_ref().is_none_or(|known| *share > known.duel_share) {
-            best = Some(Substitution {
-                category: category.to_owned(),
-                old: chosen.to_vec(),
-                new: option.clone(),
-                duel_share: *share,
-                general_share: p0,
-                general_listed: listed.is_some(),
-                duel_games,
-            });
-        }
+    let (option, share) = duel
+        .iter()
+        .reduce(|top, entry| if entry.1 > top.1 { entry } else { top })?;
+    let current = duel.iter().find(|(known, _)| known.as_slice() == chosen);
+    if current.is_some_and(|(_, current)| current >= share) {
+        return None;
     }
-    best
+    let listed = dict_get(general, option);
+    let p0 = listed.copied().unwrap_or(ceiling);
+    let k = py_round(share * to_f64(duel_games))?;
+    (tail(duel_games, p0, k) < LOADOUT_MATCHUP_ALPHA).then(|| Substitution {
+        category: category.to_owned(),
+        old: chosen.to_vec(),
+        new: option.clone(),
+        duel_share: *share,
+        general_share: p0,
+        general_listed: listed.is_some(),
+        duel_games,
+    })
 }
 
 /// Les parts `{option: part}` d'une catégorie publiée comme options (keystone, sorts).
@@ -1039,8 +1036,9 @@ fn rune_choices(
 
 /// Part de chaque option d'emplacement, déduite des pages publiées.
 ///
-/// ponytail : `OneTricks` ne publie que ~4 pages par keystone (~70 % des parties) ; les parts sont
-/// renormalisées par leur somme, en supposant que le non-publié se répartit comme le publié.
+/// ponytail : `OneTricks` ne publie que ~4 pages par keystone (un tiers des parties de Yorick en
+/// Conqueror) ; les parts sont renormalisées par leur somme, en supposant que le non-publié se répartit
+/// comme le publié. Le test ne compte donc que les parties publiées ([`rune_substitutions`]).
 fn rune_shares(pages: &[Value], table: &RuneTable) -> Option<BTreeMap<String, Shares>> {
     let mut entries = Vec::new();
     for page in pages {
@@ -1073,6 +1071,11 @@ fn rune_shares(pages: &[Value], table: &RuneTable) -> Option<BTreeMap<String, Sh
     Some(shares)
 }
 
+/// Part de chaque page de runes publiée.
+fn page_shares(pages: &[Value]) -> Option<Vec<f64>> {
+    pages.iter().map(|page| triple(page)?.1.as_f64()).collect()
+}
+
 /// Emplacements de la page générale que le duel change, à keystone égale.
 fn rune_substitutions(
     build: &Build,
@@ -1092,20 +1095,13 @@ fn rune_substitutions(
     let Some(duel_pages) = duel_pages.filter(|_| !table.is_empty()) else {
         return Some(Vec::new());
     };
-    // Le test porte sur les parties du duel jouées avec cette keystone.
-    let mut keystone_share = 0.0;
-    for entry in key(duel_stats, "popKeystone")?.as_array()? {
-        let (raw, share) = pair(entry)?;
-        if raw.as_str() == Some(keystone.as_str()) {
-            keystone_share = share.as_f64()?;
-        }
-    }
-    let keystone_games = py_round(to_f64(duel_games) * keystone_share)?;
+    // Le test porte sur les parties des pages publiées, les seules dont on connaisse les runes. Le
+    // Python comptait toutes celles de la keystone : 3 parties vues sur 6 en devenaient 11 sur 23.
+    let duel_pages = duel_pages.as_array()?;
+    let duel_shares = page_shares(duel_pages)?;
+    let published_games = py_round(to_f64(duel_games) * py_sum(duel_shares.iter().copied()))?;
     // Rune non publiée : pas plus jouée que la moins jouée des pages publiées.
-    let general_shares = general_pages
-        .iter()
-        .map(|page| triple(page)?.1.as_f64())
-        .collect::<Option<Vec<_>>>()?;
+    let general_shares = page_shares(general_pages)?;
     let total = py_sum(general_shares.iter().copied());
     if total == 0.0 {
         return None;
@@ -1119,7 +1115,7 @@ fn rune_substitutions(
     let ceiling = if floor > low { floor } else { low };
     let chosen = rune_choices(&build.perks, build.primary_style, &table)?;
     let general_options = rune_shares(general_pages, &table)?;
-    let duel_options = rune_shares(duel_pages.as_array()?, &table)?;
+    let duel_options = rune_shares(duel_pages, &table)?;
     let mut substitutions = Vec::new();
     for category in RUNE_SLOTS.iter().chain([&SECONDARY]) {
         let sub = best_option(
@@ -1128,7 +1124,7 @@ fn rune_substitutions(
             general_options.get(*category)?,
             duel_options.get(*category)?,
             ceiling,
-            keystone_games,
+            published_games,
         );
         substitutions.extend(sub);
     }
