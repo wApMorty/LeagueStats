@@ -183,7 +183,7 @@ pub fn parse_build_stats(
             options(objs, page, "item2", Value::as_i64)?,
             options(objs, page, "item3", Value::as_i64)?,
             options(objs, page, "item4", Value::as_i64)?,
-            options(objs, page, "item5", Value::as_i64)?,
+            options_if_present(objs, page, "item5", Value::as_i64)?,
         ],
         cores: options(objs, page, "builtBootSet3", ids)?,
     };
@@ -221,6 +221,20 @@ fn read_runes(objs: &[Value], page: &Value, stats: &mut BuildStats) -> Result<()
         }
     }
     Ok(())
+}
+
+/// Comme [`options`], pour une clé que `LoLalytics` omet quand elle ne porte aucune donnée : absente, la
+/// table n'a aucune ligne (le 5e objet d'un duel peu joué n'est pas sérialisé).
+fn options_if_present<K>(
+    objs: &[Value],
+    page: &Value,
+    key: &str,
+    read: impl Fn(&Value) -> Option<K>,
+) -> Result<Counts<K>, ScrapeError> {
+    if page.get(key).is_none() {
+        return Ok(Vec::new());
+    }
+    options(objs, page, key, read)
 }
 
 /// Table `key` de la page, une ligne `[option, winrate, part, parties, …]` par option ; `read` lit

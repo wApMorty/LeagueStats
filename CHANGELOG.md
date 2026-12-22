@@ -6,6 +6,7 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ### 🐛 Fix
 
+- **Import OneTricks rétabli** (application Rust) : les pages répondaient 429 (contrôle anti-bot) depuis la migration. La requête reprend le User-Agent, le délai de 5 s et le TLS natif de la draft Python, avec lesquels Python passait. LoLalytics ne sert plus de repli que si OneTricks échoue réellement.
 - **Build écrite au verrouillage même si OneTricks refuse** (application Rust, [ADR-006](docs/adr/ADR-006-build-onetricks-puis-lolalytics.md)) : runes, sorts et sets d'objets viennent alors de LoLalytics, adaptés au duel en comparant les pick rates du duel aux pick rates généraux (Maître+, 30 jours, quel que soit le palier des données de draft). La cause de chaque refus va au journal.
 - **Alertes du Live Coach visibles** (application Rust) : elles s'affichent dans un bandeau refermable sur l'écran de draft ; elles n'allaient qu'au journal.
 

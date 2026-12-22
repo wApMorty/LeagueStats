@@ -5,6 +5,7 @@
 use ls_domain::Role;
 use ls_domain::champion_name::normalize_for_onetricks;
 use ls_domain::config::ONETRICKS_BUILD_URL;
+use ls_domain::config::draft::LOADOUT_USER_AGENT;
 use ls_domain::onetricks::{OneTricksPage, onetricks_role};
 use serde_json::Value;
 
@@ -13,6 +14,14 @@ use crate::source::Source;
 
 /// Balise ouvrante du JSON Next.js (`_NEXT_DATA` du Python).
 const NEXT_DATA_OPEN: &str = "<script id=\"__NEXT_DATA__\"";
+
+/// Requête d'une page `OneTricks` : le User-Agent de la draft Python (`LOADOUT_USER_AGENT`). Sans lui,
+/// la page répond 429. Le client doit être celui de [`crate::source::HttpSource`] (TLS natif).
+pub fn onetricks_request(client: &reqwest::Client, url: &str) -> reqwest::RequestBuilder {
+    client
+        .get(url)
+        .header(reqwest::header::USER_AGENT, LOADOUT_USER_AGENT)
+}
 
 /// URL de la page d'un champion : `?role=` (nommage d'`OneTricks`) et `?matchup=` (adversaire) selon
 /// les paramètres donnés. Les noms sont déjà normalisés (lettres seules).

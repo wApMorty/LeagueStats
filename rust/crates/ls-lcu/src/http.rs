@@ -78,6 +78,7 @@ impl fmt::Debug for LcuClient {
 /// Le client HTTP : racine Riot seule, sans proxy.
 fn build_http() -> Result<reqwest::Client, LcuError> {
     reqwest::Client::builder()
+        .use_rustls_tls()
         .tls_certs_only([riot_root()?])
         .no_proxy()
         .build()

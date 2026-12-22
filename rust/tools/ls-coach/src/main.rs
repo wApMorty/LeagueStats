@@ -235,7 +235,7 @@ async fn coach(cli: Cli) -> anyhow::Result<()> {
         }
     });
     println!("[INFO] Live Coach lancé, base : {}", path.display());
-    monitor.run(scout_lcu, stopped).await;
+    Box::pin(monitor.run(scout_lcu, stopped)).await;
     printing.abort();
     Ok(())
 }

@@ -139,6 +139,10 @@ pub const LOADOUT_PREFIX: &str = "LS ";
 /// tentative.
 pub const LOADOUT_TIMEOUT_S: f64 = 5.0;
 
+/// (`draft_config.LOADOUT_USER_AGENT`) User-Agent des pages `OneTricks`. Avec le User-Agent par défaut
+/// d'un client HTTP, `OneTricks` répond 429 (contrôle anti-bot).
+pub const LOADOUT_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36";
+
 /// (`draft_config.REALITY_STABLE_S`) Temps de jeu pendant lequel les postes relevés en partie restent
 /// identiques avant d'être pris en compte (SPEC-27 §4.1).
 pub const REALITY_STABLE_S: f64 = 10.0;

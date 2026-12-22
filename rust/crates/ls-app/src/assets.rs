@@ -85,6 +85,7 @@ impl Assets {
     /// Client `HTTP` non construit (TLS indisponible, par exemple).
     pub(crate) fn new(dir: PathBuf, base: &str) -> anyhow::Result<Self> {
         let client = reqwest::Client::builder()
+            .use_rustls_tls()
             .timeout(Duration::from_secs_f64(ASSETS_TIMEOUT_S))
             .build()
             .context("client HTTP des images")?;

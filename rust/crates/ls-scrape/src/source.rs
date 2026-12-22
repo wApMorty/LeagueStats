@@ -4,6 +4,7 @@ use std::future::Future;
 use std::time::Duration;
 
 use ls_domain::Role;
+use ls_domain::config::draft::LOADOUT_TIMEOUT_S;
 use ls_domain::config::{
     DDRAGON_BASE_URL, LOLALYTICS_API_URL, LOLALYTICS_BASE_URL, LOLALYTICS_WINDOW, SCRAPE_ATTEMPTS,
     SCRAPE_BACKOFF_MAX_S, SCRAPE_BACKOFF_MIN_S, SCRAPE_REQUEST_DELAY_MS, SCRAPE_TIMEOUT_S,
@@ -13,7 +14,7 @@ use ls_domain::config::{
 use crate::ddragon;
 use crate::error::ScrapeError;
 use crate::lolalytics::stats_page_url;
-use crate::onetricks::onetricks_url;
+use crate::onetricks::{onetricks_request, onetricks_url};
 
 /// Source distante du scrape. `HttpSource` en production, une fausse source dans les tests.
 pub trait Source: Sync {
@@ -123,19 +124,25 @@ where
 }
 
 /// Source HTTP (`reqwest`) : UA de navigateur, délai `SCRAPE_TIMEOUT_S`, essais de `with_retries`.
+///
+/// Deux clients : `client` (rustls, comme avant) pour ddragon et Lolalytics, et `onetricks` (TLS natif,
+/// délai et UA de la draft Python) pour `OneTricks`, qui refuse rustls avec un 429 alors que Python
+/// passait.
 #[derive(Debug, Clone)]
 pub struct HttpSource {
     client: reqwest::Client,
+    onetricks: reqwest::Client,
 }
 
 impl HttpSource {
-    /// Crée le client HTTP du scrape.
+    /// Crée les clients HTTP du scrape.
     ///
     /// # Errors
     ///
-    /// `Http` si le client `reqwest` ne peut pas être construit (TLS indisponible, par exemple).
+    /// `Http` si un client `reqwest` ne peut pas être construit (TLS indisponible, par exemple).
     pub fn new() -> Result<Self, ScrapeError> {
         let client = reqwest::Client::builder()
+            .use_rustls_tls()
             .user_agent(SCRAPE_USER_AGENT)
             .timeout(Duration::from_secs(SCRAPE_TIMEOUT_S))
             .gzip(true)
@@ -144,37 +151,46 @@ impl HttpSource {
                 url: "(construction du client)".to_string(),
                 source,
             })?;
-        Ok(Self { client })
+        let onetricks = reqwest::Client::builder()
+            .use_native_tls()
+            .timeout(Duration::from_secs_f64(LOADOUT_TIMEOUT_S))
+            .gzip(true)
+            .build()
+            .map_err(|source| ScrapeError::Http {
+                url: "(construction du client OneTricks)".to_string(),
+                source,
+            })?;
+        Ok(Self { client, onetricks })
     }
 
     /// Un seul GET ; un statut non 2xx donne `Status`.
     async fn get_once(&self, url: &str) -> Result<String, ScrapeError> {
-        let response = self
-            .client
-            .get(url)
-            .send()
-            .await
-            .map_err(|source| ScrapeError::Http {
-                url: url.to_string(),
-                source,
-            })?;
-        let status = response.status();
-        if !status.is_success() {
-            return Err(ScrapeError::Status {
-                url: url.to_string(),
-                status: status.as_u16(),
-            });
-        }
-        response.text().await.map_err(|source| ScrapeError::Http {
-            url: url.to_string(),
-            source,
-        })
+        read(self.client.get(url), url).await
     }
 
     /// GET avec le débit et les essais de `with_retries`.
     async fn get(&self, url: &str) -> Result<String, ScrapeError> {
         with_retries(SCRAPE_ATTEMPTS, || self.get_once(url)).await
     }
+}
+
+/// Envoie `request` et rend le corps ; un statut non 2xx donne `Status`.
+async fn read(request: reqwest::RequestBuilder, url: &str) -> Result<String, ScrapeError> {
+    let response = request.send().await.map_err(|source| ScrapeError::Http {
+        url: url.to_string(),
+        source,
+    })?;
+    let status = response.status();
+    if !status.is_success() {
+        return Err(ScrapeError::Status {
+            url: url.to_string(),
+            status: status.as_u16(),
+        });
+    }
+    response.text().await.map_err(|source| ScrapeError::Http {
+        url: url.to_string(),
+        source,
+    })
 }
 
 impl Source for HttpSource {
@@ -210,7 +226,8 @@ impl Source for HttpSource {
         role: Option<&str>,
         matchup: Option<&str>,
     ) -> Result<String, ScrapeError> {
-        self.get_once(&onetricks_url(champion, role, matchup)).await
+        let url = onetricks_url(champion, role, matchup);
+        read(onetricks_request(&self.onetricks, &url), &url).await
     }
 
     /// Un seul essai, sans délai de débit : deux pages par draft, et la draft n'attend pas.
