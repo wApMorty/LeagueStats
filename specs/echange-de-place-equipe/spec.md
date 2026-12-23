@@ -56,20 +56,20 @@ Les gains sont en points de dispersion des matchups, l'unité des matrices. Ce n
 
 Les critères CA1 à CA6 se vérifient par des tests Rust, avec les matrices du 18 décembre en données de test.
 
-- [ ] CA1 — Pour chaque paire de picks du même tour (2-3, 4-5, 6-7, 8-9), l'allié du même tour n'est jamais
+- [x] CA1 — Pour chaque paire de picks du même tour (2-3, 4-5, 6-7, 8-9), l'allié du même tour n'est jamais
   conseillé, même si c'est le seul échange disponible.
-- [ ] CA2 — Top n° 1 côté bleu, ADC n° 4, support n° 5, jungle n° 8, mid n° 9, tous disponibles : l'ADC est conseillé.
+- [x] CA2 — Top n° 1 côté bleu, ADC n° 4, support n° 5, jungle n° 8, mid n° 9, tous disponibles : l'ADC est conseillé.
   Il l'est aussi dans les 23 autres répartitions.
-- [ ] CA3 — Même situation, ADC indisponible : la jungle est conseillée (+0,16), pas le mid (+0,02).
-- [ ] CA4 — La ligne d'aide affiche « Top côté bleu, n° 1 : demande l'échange à l'ADC (n° 4) ». Le bouton de cet
+- [x] CA3 — Même situation, ADC indisponible : la jungle est conseillée (+0,16), pas le mid (+0,02).
+- [x] CA4 — La ligne d'aide affiche « Top côté bleu, n° 1 : demande l'échange à l'ADC (n° 4) ». Le bouton de cet
   allié, et lui seul, porte « conseillé ». La place visée et les mots « blind » et « counter » n'y figurent plus.
-- [ ] CA5 — Top n° 8 côté bleu, ADC n° 1, support n° 4, jungle n° 5, mid n° 9 : la ligne affiche « Top côté bleu,
+- [x] CA5 — Top n° 8 côté bleu, ADC n° 1, support n° 4, jungle n° 5, mid n° 9 : la ligne affiche « Top côté bleu,
   n° 8 : garde ta place », et aucun bouton n'est marqué.
-- [ ] CA6 — Une demande d'ordre reçue est annotée selon la même règle : « profite à l'équipe » au-dessus de +0,10,
+- [x] CA6 — Une demande d'ordre reçue est annotée selon la même règle : « profite à l'équipe » au-dessus de +0,10,
   « dessert l'équipe » sous −0,10, « vous choisissez au même tour » pour un même tour, rien entre les deux.
-- [ ] CA7 — Pas de conseil, et le reste de l'écran inchangé : sans matrices, sans mon poste, sans échange d'ordre
+- [x] CA7 — Pas de conseil, et le reste de l'écran inchangé : sans matrices, sans mon poste, sans échange d'ordre
   listé, ou une fois mon pick verrouillé. Un allié au poste inconnu ne fait pas échouer le calcul.
-- [ ] CA8 — `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings` et
+- [x] CA8 — `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings` et
   `cargo xtask layers` passent depuis `rust/`.
 
 ## Contraintes

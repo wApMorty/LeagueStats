@@ -55,7 +55,7 @@ T1 et T2 sont indépendantes, mais une seule compilation à la fois est raisonna
 - [x] T3
 - [x] T4
 - [x] T5
-- [ ] T6
+- [ ] T6 : vérification complète verte et exécutable livré le 2026-12-23 ; reste la recette en draft réelle (@pj35)
 
 ## Risques et points d'attention
 
