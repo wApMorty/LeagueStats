@@ -14,6 +14,7 @@ All notable changes to LeagueStats Coach will be documented in this file.
 ### ✨ Feature
 
 - **Source de la build affichée** (application Rust) : « OneTricks » ou « LoLalytics » sur la page de runes, avant et après l'écriture dans le client. L'aperçu et l'import partagent les mêmes pages, lues une seule fois.
+- **Échange de place jugé sur toute l'équipe** (application Rust) : la draft dit à quel allié demander l'échange d'ordre de pick, d'après le calcul de Méta du poste appliqué aux deux places échangées, ou de garder la tienne. En top premier pick côté bleu, c'est l'ADC, pas le mid. Un allié qui choisit au même tour que toi (8 et 9, par exemple) n'est plus jamais conseillé, et une demande reçue dit si elle profite à l'équipe ou la dessert.
 
 ## [9.4.0] - 2026-12-13
 

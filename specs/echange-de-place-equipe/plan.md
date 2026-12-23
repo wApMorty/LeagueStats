@@ -31,7 +31,7 @@ cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings
 | T2 | **Structure** : sortir le conseil de place de la parité (séquence absente dans la sonde `snapshot`, `client_draft` régénérée). Aucun code Rust de production modifié. | `scripts/parity/dump.py`, `tests/fixtures/parity/cases/{snapshot,client_draft}/`, `ls-draft/tests/parity_advice.rs` | Le diff des cas ne porte que sur le conseil de place, le bouton et la demande annotés ; parité verte | CA8 | — | non |
 | T3 | Nouvelle règle en fonction pure, à côté de l'ancienne : même tour écarté, meilleur gain au-dessus du seuil, effet d'une demande reçue. Constante `PICK_SWAP_MIN_GAIN` = 0,10. | `ls-draft/src/pick_advice.rs`, `ls-domain/src/config/draft.rs`, `ls-draft/tests/pick_advice.rs` | CA1 pour les quatre paires, des deux côtés ; CA2 ; CA3 ; CA5 ; les quatre effets de CA6 ; `None` sans matrices, sans mon poste, avec un allié sans poste | CA1, CA2, CA3, CA5, CA6, CA7 | T1 | non |
 | T4 | **Le changement visible** : matrices dans `Setup`, nouveau contenu de `SnapshotPickAdvice`, ligne d'aide, bouton et bandeau. Suppression de l'ancienne règle et de la sonde `pick_advice`. | `ls-draft/src/{pick_advice,snapshot}.rs`, `ls-draft/tests/parity_advice.rs`, `ls-live/src/draft.rs`, `ls-live/tests/draft.rs`, `ls-app/src/views/draft.rs`, `ls-ui/demo/draft-{bans,pick}.json`, `scripts/parity/dump.py`, `tests/fixtures/parity/cases/pick_advice/` | Vue : textes exacts de CA4, CA5 et CA6, un seul bouton « conseillé ». Boucle : l'instantané publié porte le conseil, puis plus rien après mon pick ou sans échange d'ordre listé | CA4, CA5, CA6, CA7 | T2, T3 | non |
-| T5 | Documentation : `CHANGELOG.md`, note dans SPEC-53, `docs/PROJECT_STRUCTURE.md` si un fichier y manque. | `CHANGELOG.md`, `docs/` | — (relecture) | contraintes | T4 | non |
+| T5 | Documentation : `CHANGELOG.md`, note dans SPEC-53, `docs/PROJECT_STRUCTURE.md` si un fichier y manque (rien : il ne décrit que le Python). | `CHANGELOG.md`, `docs/` | — (relecture) | contraintes | T4 | non |
 | T6 | Vérification complète, puis `cargo xtask dist` et recette en draft réelle par @pj35. | `LeagueStatsCoach_Release/` (hors git) | Commande de vérification ; suite pytest, car `scripts/` change | CA8 | T5 | non |
 
 Les chemins `ls-*` sont sous `rust/crates/`. T4 touche la boucle de draft : réservée au modèle principal (CLAUDE.md).
@@ -54,16 +54,15 @@ T1 et T2 sont indépendantes, mais une seule compilation à la fois est raisonna
 - [x] T2
 - [x] T3
 - [x] T4
-- [ ] T5
+- [x] T5
 - [ ] T6
 
 ## Risques et points d'attention
 
 - **Textes ajoutés au plan** : les lignes « échange demandé » et « accepte l'échange » ne sont pas dans la spec. Elles
   évitent une ligne qui contredit l'écran pendant un échange en cours. À valider avec ce plan.
-- **Durée du chargement** : `compute_blindability` prend environ 1 s en Python, base comprise ; pas encore mesuré en
-  Rust. T4 le mesure en `--release` sur une copie de la base, et le résultat est réutilisé quand les réglages sont
-  relus en pleine draft s'il dépasse 50 ms.
+- **Durée du chargement** : mesurée le 2026-12-23 en `--release` sur une copie de la base, 16 ms pour les matrices et 0,1 ms
+  pour les gains. Sous les 50 ms prévues : recalculées si les réglages sont relus en pleine draft.
 - **Couverture de parité réduite** : l'annotation des demandes et le bouton conseillé ne sont plus comparés au Python.
   Les tests de T4 doivent donc couvrir chaque texte du tableau.
 - **Séquence stockée devenue inutile** : la clé `pick_order` de la base continue d'être écrite à chaque mise à jour, mais
