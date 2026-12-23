@@ -78,6 +78,10 @@ pub const GRIMOIRE_ROLE_SHARE: f64 = 5.0;
 /// un échange de rôle.
 pub const SWAP_MIN_GAIN_PTS: f64 = 1.0;
 
+/// Gain d'équipe minimal, en points de dispersion des matrices de postes, pour conseiller un échange de
+/// place. Au-dessus, le gain garde son signe sur les scrapes des 7 et 25 novembre et du 18 décembre 2026.
+pub const PICK_SWAP_MIN_GAIN: f64 = 0.10;
+
 /// (`game_plan_config.DUEL_GAP_MINUTES`) Minutes des écarts du duel `OneTricks` affichés.
 pub const DUEL_GAP_MINUTES: [usize; 3] = [5, 10, 15];
 
