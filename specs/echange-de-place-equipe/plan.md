@@ -51,7 +51,7 @@ T1 et T2 sont indépendantes, mais une seule compilation à la fois est raisonna
 ## Suivi
 
 - [x] T1
-- [ ] T2
+- [x] T2
 - [ ] T3
 - [ ] T4
 - [ ] T5

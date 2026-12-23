@@ -192,9 +192,10 @@ Sondes :
   `[chemin, valeur]` ou `page` littérale sans fixture), sortie `asdict(DuelSummary)` ou `null`.
 - `snapshot` : 30 préfixes de drafts de `parity.db`, `DraftRecommender.provide` sur un moniteur minimal
   dont le bus capte la charge utile (`asdict(DraftSnapshot)`). Entrée `{k_matchup, k_synergy, pool,
-  pool_name, strategy, strategies, mastery_games, session, ban_rows, loadout, pick_order_meta}` :
+  pool_name, strategy, strategies, mastery_games, session, ban_rows, loadout}` :
   `ban_rows` (`[champion, gain, réponse, valeur, matchups]`) et `loadout` sont ce que le moniteur
-  fournit ; le conseil de phase et la victoire de chaque champion libre sont calculés des deux côtés.
+  fournit ; le conseil de phase et la victoire de chaque champion libre sont calculés des deux côtés. Pas de séquence de pick, donc pas de
+  conseil de place : sa règle diffère du Python (`specs/echange-de-place-equipe/`).
 
 - `loadout_build` (SPEC-65 §4.5, tâche 347) : la sélection de `loadout.py` sur les onze pages
   `tests/fixtures/onetricks_*`, seules (avec `_trim`), par douze paires général + duel (dont des
@@ -4682,7 +4683,7 @@ def _snapshot_case(
     """Un instantané : `DraftRecommender.provide` sur un moniteur minimal, la charge utile du bus.
 
     `draft` : `ally`, `lanes`, `enemy`, `strategy`, `pool`, `mastery_games` ; `options` : ceux de
-    `_synthetic_session` ; `extras` : `pool_name`, `strategies`, `meta`, `ban_rows`, `loadout`,
+    `_synthetic_session` ; `extras` : `pool_name`, `strategies`, `ban_rows`, `loadout`,
     `swaps` (échanges de la session, remplacés).
     """
     strategy = strategy_module.find_strategy(draft["strategy"], ())
@@ -4717,7 +4718,7 @@ def _snapshot_case(
     )
     monitor.assistant = SimpleNamespace(
         get_matchups_for_draft=env.cache.get_matchups_for_draft,
-        db=SimpleNamespace(get_meta=lambda _key: extras["meta"]),
+        db=SimpleNamespace(get_meta=lambda _key: None),
     )
     monitor.last_snapshot = None
     recommender = DraftRecommender(monitor)
@@ -4733,7 +4734,6 @@ def _snapshot_case(
         "session": session,
         "ban_rows": extras["ban_rows"],
         "loadout": extras["loadout"],
-        "pick_order_meta": extras["meta"],
     }
     return case_input, published[-1]
 
@@ -4746,7 +4746,6 @@ def _snapshot_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
     named = _named_pools(env.db)
     drafts = list(_prediction_drafts(env, conn))
     strategies = [s.name for s in strategy_module.SYSTEM_STRATEGIES]
-    meta = _pick_meta(conn)
     rng = random.Random(21)
     step = len(drafts) // SNAPSHOT_CASES
     prefixes = (0, 5, 6, 2, 7, 8, 3, 9, 10, 4, 1, 0)
@@ -4802,7 +4801,6 @@ def _snapshot_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
         extras = {
             "pool_name": None if index % 4 == 3 else f"Pool {local_lane}",
             "strategies": strategies,
-            "meta": meta,
             "ban_rows": ban_rows,
             "loadout": loadout,
             "swaps": swaps,

@@ -2691,9 +2691,7 @@
    "empty": false,
    "intro": false,
    "phase": "pick_wait",
-   "pick_advice": {
-    "text": "Bot côté bleu : blind, vise le n° 1 (tu es n° 9)"
-   },
+   "pick_advice": null,
    "pool_name": "Pool bottom",
    "rec_empty": "Aucune recommandation pour le moment : un pick adverse ou le grimoire en donnera.",
    "rec_sub": "Pool Pool bottom",
@@ -2772,11 +2770,11 @@
       "swap": [
        {
         "action": "request",
-        "advised": true,
+        "advised": false,
         "kind": "pick_order",
-        "label": "⇄ ordre · conseillé",
+        "label": "⇄ ordre",
         "state": "available",
-        "title": "Te donne le n° 1, ta place conseillée"
+        "title": "Demander l'échange de ordre"
        }
       ],
       "team": "ally",
@@ -3376,7 +3374,7 @@
      "cell_id": 1,
      "gain": null,
      "kind": "pick_order",
-     "text": "Ziggs te propose d'échanger son ordre de pick (n° 4 contre ton n° 9) · te rapproche de ta place conseillée"
+     "text": "Ziggs te propose d'échanger son ordre de pick (n° 4 contre ton n° 9)"
     },
     {
      "cell_id": 0,

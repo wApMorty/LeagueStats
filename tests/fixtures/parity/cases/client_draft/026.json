@@ -2691,9 +2691,7 @@
    "empty": false,
    "intro": false,
    "phase": "pick_wait",
-   "pick_advice": {
-    "text": "Support côté bleu : counter, vise le n° 4 (tu es n° 9)"
-   },
+   "pick_advice": null,
    "pool_name": "Pool support",
    "rec_empty": "Aucune recommandation pour le moment : un pick adverse ou le grimoire en donnera.",
    "rec_sub": "Pool Pool support",
@@ -2835,11 +2833,11 @@
       "swap": [
        {
         "action": "request",
-        "advised": true,
+        "advised": false,
         "kind": "pick_order",
-        "label": "⇄ ordre · conseillé",
+        "label": "⇄ ordre",
         "state": "available",
-        "title": "Te rapproche de ta place conseillée (n° 4)"
+        "title": "Demander l'échange de ordre"
        }
       ],
       "team": "ally",
@@ -3385,7 +3383,7 @@
      "cell_id": 1,
      "gain": null,
      "kind": "pick_order",
-     "text": "RekSai te propose d'échanger son ordre de pick (n° 4 contre ton n° 9) · te rapproche de ta place conseillée"
+     "text": "RekSai te propose d'échanger son ordre de pick (n° 4 contre ton n° 9)"
     },
     {
      "cell_id": 0,

@@ -2730,9 +2730,7 @@
    "empty": false,
    "intro": true,
    "phase": "ban",
-   "pick_advice": {
-    "text": "Bot côté bleu : blind, vise le n° 1 (tu es n° 4)"
-   },
+   "pick_advice": null,
    "pool_name": "Pool bottom",
    "rec_empty": "Aucune recommandation pour le moment : un pick adverse ou le grimoire en donnera.",
    "rec_sub": "Pool Pool bottom",
@@ -2774,11 +2772,11 @@
       "swap": [
        {
         "action": "request",
-        "advised": true,
+        "advised": false,
         "kind": "pick_order",
-        "label": "⇄ ordre · conseillé",
+        "label": "⇄ ordre",
         "state": "available",
-        "title": "Te donne le n° 1, ta place conseillée"
+        "title": "Demander l'échange de ordre"
        }
       ],
       "team": "ally",
@@ -3064,7 +3062,7 @@
      "cell_id": 2,
      "gain": null,
      "kind": "pick_order",
-     "text": "Top te propose d'échanger son ordre de pick (n° 5 contre ton n° 4) · t'éloigne de ta place conseillée"
+     "text": "Top te propose d'échanger son ordre de pick (n° 5 contre ton n° 4)"
     },
     {
      "cell_id": 0,

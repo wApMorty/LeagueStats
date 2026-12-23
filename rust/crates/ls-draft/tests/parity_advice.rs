@@ -17,7 +17,7 @@ use ls_draft::bans::BanAdvice;
 use ls_draft::duel;
 use ls_draft::final_analysis::Models;
 use ls_draft::parse::parse_session;
-use ls_draft::pick_advice::{self, pick_advice, request_effect};
+use ls_draft::pick_advice::{pick_advice, request_effect};
 use ls_draft::recommend::{Context, recommend};
 use ls_draft::snapshot::{SnapshotInput, build_snapshot};
 use ls_draft::state::Swap;
@@ -279,7 +279,6 @@ async fn snapshot_sonde() {
         let state =
             parse_session(&input["session"], &mut BTreeMap::new(), ctx.distributions()).state;
         let recommendation = recommend(&ctx, &state);
-        let line = from_meta(input["pick_order_meta"].as_str());
         let rows: Vec<BanAdvice> = input["ban_rows"]
             .as_array()
             .unwrap()
@@ -298,7 +297,8 @@ async fn snapshot_sonde() {
             &recommendation,
             SnapshotInput {
                 swap_advice: swap_advice::for_state(&ctx.models(), &state),
-                pick_advice: pick_advice::for_state(&state, &line),
+                // Règle propre au Rust (`specs/echange-de-place-equipe/`) : hors de la sonde.
+                pick_advice: None,
                 ban_gains: rows.iter().map(|row| (row.champion, row.gain)).collect(),
                 ban_advice: rows.into_iter().take(SNAPSHOT_BAN_COUNT).collect(),
                 pool_name: input["pool_name"].as_str().map(str::to_owned),
