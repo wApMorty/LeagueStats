@@ -3312,7 +3312,7 @@
       "intro": true,
       "phase": "pick_turn",
       "pick_advice": {
-        "text": "Top côté bleu : blind, vise le n° 9 (tu es n° 8)"
+        "text": "Top côté bleu, n° 8 : garde ta place"
       },
       "pool_name": "All Top Champions",
       "rec_empty": "Aucune recommandation pour le moment : un pick adverse ou le grimoire en donnera.",
@@ -3489,11 +3489,11 @@
             "swap": [
               {
                 "action": "request",
-                "advised": true,
+                "advised": false,
                 "kind": "pick_order",
-                "label": "⇄ ordre · conseillé",
+                "label": "⇄ ordre",
                 "state": "available",
-                "title": "Te donne le n° 9, ta place conseillée"
+                "title": "Demander l'échange de ordre"
               },
               {
                 "action": "request",

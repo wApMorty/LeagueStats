@@ -5,7 +5,6 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use ls_db::repo::derived::{DerivedKey, get_derived};
 use ls_db::repo::plans::list_game_plans;
 use ls_db::repo::pools::list_pools;
 use ls_db::repo::predictions::{NewPrediction, insert_prediction};
@@ -25,8 +24,8 @@ use ls_draft::state::DraftState;
 use ls_draft::{DraftError, duel, phases, pick_advice, swap_advice};
 use ls_lcu::Lcu;
 use ls_model::bans::Threat;
+use ls_model::blindability::{Blindability, compute_blindability};
 use ls_model::lane_indices::load_indices;
-use ls_model::pick_order::{Pick, from_meta};
 use ls_scrape::source::Source;
 use serde_json::Value;
 
@@ -76,8 +75,8 @@ pub(crate) struct Setup {
     pub(crate) lane: Option<Role>,
     /// Bans précalculés du pool ; `None` pour un pool système.
     cached_bans: Option<Vec<Threat>>,
-    /// Séquence principale de pick (SPEC-53).
-    order: Vec<Pick>,
+    /// Matrices des postes de la page Méta du poste, pour le conseil d'échange de place.
+    roles: Blindability,
     /// Stratégies du sélecteur.
     strategies: Vec<String>,
 }
@@ -97,13 +96,12 @@ impl Setup {
             Some(row) => Some(bans::load_cached(db, row.id).await?),
             None => None,
         };
-        let order = get_derived(db, DerivedKey::PickOrder).await?;
         let customs = list_strategies(db).await?;
         Ok(Self {
             prefs: load_prefs(db).await?,
             lane: position.or(declared),
             cached_bans,
-            order: from_meta(order.map(|d| d.value.to_string()).as_deref()),
+            roles: compute_blindability(ctx.matrix()),
             strategies: ls_model::strategy::all_strategies(&[])
                 .into_iter()
                 .map(|strategy| strategy.name)
@@ -254,7 +252,11 @@ impl<L: Lcu + 'static, S: Source + Send + 'static> Monitor<L, S> {
         };
         let input = SnapshotInput {
             swap_advice: swap_advice::for_state(&models, state),
-            pick_advice: pick_advice::for_state(state, &setup.order),
+            pick_advice: pick_advice::for_state(
+                state,
+                &setup.roles.matchups,
+                &setup.roles.synergies,
+            ),
             ban_advice,
             ban_gains,
             pool_name: setup.ctx.named_pool().map(|pool| pool.name.clone()),

@@ -53,7 +53,7 @@ T1 et T2 sont indépendantes, mais une seule compilation à la fois est raisonna
 - [x] T1
 - [x] T2
 - [x] T3
-- [ ] T4
+- [x] T4
 - [ ] T5
 - [ ] T6
 

@@ -40,13 +40,8 @@ def stage_json(view: dict[str, Any]) -> dict[str, Any]:
 
 
 def _snapshot(file: Path) -> dict[str, Any]:
-    """L'instantané du cas, tel que le Live Coach le publie : les clés de `request_effects` sont des
-    numéros de cellule (le JSON les a écrites en texte)."""
-    snapshot = json.loads(file.read_text(encoding="utf-8"))["output"]
-    advice = snapshot.get("pick_advice")
-    if advice and advice.get("request_effects"):
-        advice["request_effects"] = {int(k): v for k, v in advice["request_effects"].items()}
-    return snapshot
+    """L'instantané du cas, tel que le Live Coach le publie."""
+    return json.loads(file.read_text(encoding="utf-8"))["output"]
 
 
 def _assets(snapshot: dict[str, Any], missing: list[int]) -> SimpleNamespace:

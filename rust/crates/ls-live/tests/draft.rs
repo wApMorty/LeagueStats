@@ -23,6 +23,7 @@ use ls_db::repo::pools::{
 use ls_db::repo::predictions::{list_prediction_picks, list_predictions};
 use ls_db::repo::reference::list_champions;
 use ls_db::repo::settings::{SettingsRow, insert_settings, set_active_strategy};
+use ls_domain::config::draft::PICK_SWAP_MIN_GAIN;
 use ls_domain::config::lcu::CHAMP_SELECT_EXIT_TICKS;
 use ls_domain::{ChampionId, Role};
 use ls_draft::final_analysis::FinalAnalysis;
@@ -35,6 +36,9 @@ use ls_live::{
     Clock, Command, Event, InGame, LiveState, Monitor, PostGameEvent, Shared, resolve_pending,
     write_page,
 };
+use ls_model::MatchupMatrix;
+use ls_model::blindability::compute_blindability;
+use ls_model::pick_order::{Side, swap_gains};
 use serde_json::{Value, json};
 use tokio::sync::broadcast;
 
@@ -574,6 +578,49 @@ async fn analyse_qui_panique_refaite_au_tour_suivant() {
 
     assert_eq!(finals(&bench.tick(&done).await).len(), 1);
     assert_eq!(list_predictions(&bench.shared.db).await.unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn l_echange_de_place_conseille_suit_la_session_puis_disparait() {
+    let mut bench = Bench::new().await;
+    let matrix = MatchupMatrix::load(&bench.shared.db).await.unwrap();
+    let roles = compute_blindability(&matrix);
+    // Top n° 1 ; jungle 4, mid 5, ADC 8, support 9 (ordre des actions de `Session::json`).
+    let lanes = [
+        Role::Top,
+        Role::Jungle,
+        Role::Middle,
+        Role::Bottom,
+        Role::Support,
+    ];
+    let gains = swap_gains(&roles.matchups, &roles.synergies, Side::Blue, lanes, 0);
+    let top = (1..5)
+        .max_by(|&a, &b| gains[a].total_cmp(&gains[b]))
+        .unwrap();
+    assert!(gains[top] > PICK_SWAP_MIN_GAIN, "{gains:?}");
+
+    let swaps =
+        json!([1, 2, 3, 4].map(|cell| json!({"id": cell, "cellId": cell, "state": "AVAILABLE"})));
+    let mut advice = async |session: Session, swaps: &Value| {
+        let mut json = session.json();
+        json["pickOrderSwaps"] = swaps.clone();
+        bench.lcu.set(CHAMP_SELECT, json);
+        bench.monitor.tick().await;
+        let events = drain(&mut bench.events);
+        let last = events.into_iter().rev().find_map(|event| match event {
+            Event::Draft(Some(snapshot)) => Some(snapshot.pick_advice.clone()),
+            _ => None,
+        });
+        last.expect("un instantané publié")
+    };
+    let shown = advice(Session::new("BAN_PICK"), &swaps).await.unwrap();
+    assert_eq!((&*shown.side, shown.current), ("blue", 1));
+    let best = shown.best.unwrap();
+    assert_eq!(best.cell_id, i64::try_from(top).unwrap());
+    // Plus d'échange d'ordre listé, puis mon pick verrouillé : plus de conseil.
+    assert_eq!(advice(Session::new("BAN_PICK"), &json!([])).await, None);
+    let locked = Session::new("BAN_PICK").picked([0]);
+    assert_eq!(advice(locked, &swaps).await, None);
 }
 
 /// La partie en cours à `time` ; `swapped` échange les postes de deux cellules.

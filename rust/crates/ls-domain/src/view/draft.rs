@@ -65,7 +65,7 @@ pub struct Stage {
     pub seals: Seals,
     /// Demandes d'échange reçues.
     pub swap_requests: Vec<SwapRequest>,
-    /// Rappel de place de pick.
+    /// Conseil d'échange de place.
     pub pick_advice: Option<PickAdvice>,
     /// Les bans de l'en-tête.
     pub strips: Strips,
@@ -193,7 +193,7 @@ pub struct SwapRequest {
     pub gain: Option<String>,
 }
 
-/// Le rappel de place de pick.
+/// Le conseil d'échange de place.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PickAdvice {

@@ -22,6 +22,7 @@ use serde_json::Value;
 
 use crate::bans::BanAdvice;
 use crate::phases;
+use crate::pick_advice::PlaceAdvice;
 use crate::recommend::{Context, Recommendation};
 use crate::roles::RoleSource;
 use crate::state::{Cell, DraftState, wire};
@@ -91,27 +92,6 @@ pub struct SnapshotSwapAdvice {
     pub gain_pts: f64,
     /// Les deux rôles après l'échange, en phrase.
     pub reason: String,
-}
-
-/// La place de pick conseillée pour mon poste et mon côté (`SnapshotPickAdvice`).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct SnapshotPickAdvice {
-    /// Mon poste.
-    pub lane: Cow<'static, str>,
-    /// `"blue"` ou `"red"`.
-    pub side: Cow<'static, str>,
-    /// `"blind"` ou `"counter"`.
-    pub mode: Cow<'static, str>,
-    /// Rang visé, de 1 à 10.
-    pub target: u32,
-    /// Mon rang.
-    pub current: u32,
-    /// Allié avec qui demander l'échange d'ordre.
-    pub cell_id: Option<i64>,
-    /// L'échange conseillé donne exactement la place visée.
-    pub target_cell: bool,
-    /// Cellule -> `"closer"` ou `"farther"`.
-    pub request_effects: BTreeMap<i64, Cow<'static, str>>,
 }
 
 /// Un ban posé ou survolé (`SnapshotBan`).
@@ -273,7 +253,7 @@ pub struct DraftSnapshot {
     /// Noms des stratégies du sélecteur.
     pub strategies: Vec<String>,
     /// Place de pick conseillée.
-    pub pick_advice: Option<SnapshotPickAdvice>,
+    pub pick_advice: Option<PlaceAdvice>,
     /// Le classement vient de la règle D (SPEC-55).
     pub exposure: bool,
 }
@@ -283,8 +263,8 @@ pub struct DraftSnapshot {
 pub struct SnapshotInput {
     /// Échanges de rôle conseillés ([`crate::swap_advice::for_state`]).
     pub swap_advice: Vec<SnapshotSwapAdvice>,
-    /// Place de pick conseillée ([`crate::pick_advice::for_state`]).
-    pub pick_advice: Option<SnapshotPickAdvice>,
+    /// Échange de place conseillé ([`crate::pick_advice::for_state`]).
+    pub pick_advice: Option<PlaceAdvice>,
     /// Bans conseillés (`BanAdvisor.advice`) ; lus seulement pendant la phase de bans.
     pub ban_advice: Vec<BanAdvice>,
     /// Gain de chaque menace lue, qui annote le grimoire ; lus seulement pendant la phase de bans.

@@ -1,5 +1,5 @@
-//! Parité des conseils et de l'instantané (SPEC-65 §4.4, tâche 346) : sondes `pick_advice`,
-//! `swap_advice`, `duel_summary` et `snapshot`, écrites par `scripts/parity/dump.py`. La matrice est
+//! Parité des conseils et de l'instantané (SPEC-65 §4.4, tâche 346) : sondes `swap_advice`,
+//! `duel_summary` et `snapshot`, écrites par `scripts/parity/dump.py`. La matrice est
 //! relue de la copie en mémoire du référentiel de `parity.db`.
 
 #![allow(clippy::unwrap_used)]
@@ -17,7 +17,6 @@ use ls_draft::bans::BanAdvice;
 use ls_draft::duel;
 use ls_draft::final_analysis::Models;
 use ls_draft::parse::parse_session;
-use ls_draft::pick_advice::{pick_advice, request_effect};
 use ls_draft::recommend::{Context, recommend};
 use ls_draft::snapshot::{SnapshotInput, build_snapshot};
 use ls_draft::state::Swap;
@@ -25,7 +24,6 @@ use ls_draft::swap_advice::{self, has_open_swap, role_swaps};
 use ls_model::MatchupMatrix;
 use ls_model::game_eval::{GameEvaluator, Placed};
 use ls_model::mastery::{MasteryTerm, masteries};
-use ls_model::pick_order::from_meta;
 use ls_model::strategy::find_strategy;
 use ls_parity::{Case, cases, check_output};
 use serde_json::{Value, json};
@@ -112,52 +110,6 @@ fn check(probe: &str, run: impl Fn(&Case) -> Value) {
         ecarts.len(),
         ecarts[..ecarts.len().min(20)].join("\n")
     );
-}
-
-#[test]
-fn pick_advice_sonde() {
-    check("pick_advice", |case| {
-        let input = &case.input;
-        let ranks: BTreeMap<i64, u32> = input["ranks"]
-            .as_object()
-            .unwrap()
-            .iter()
-            .map(|(cell, rank)| {
-                (
-                    cell.parse().unwrap(),
-                    u32::try_from(rank.as_u64().unwrap()).unwrap(),
-                )
-            })
-            .collect();
-        let advice = pick_advice(
-            &from_meta(input["meta"].as_str()),
-            lane(&input["lane"]),
-            input["my_cell"].as_i64(),
-            &ranks,
-            &swaps_of(&input["swaps"]),
-        );
-        let effects: serde_json::Map<String, Value> = advice
-            .iter()
-            .flat_map(|advice| {
-                let ranks = &ranks;
-                (0..10)
-                    .chain([99])
-                    .map(move |cell| (cell.to_string(), json!(request_effect(advice, ranks, cell))))
-            })
-            .collect();
-        json!({
-            "advice": advice.map(|a| json!({
-                "lane": a.lane.as_str(),
-                "side": a.side.as_str(),
-                "mode": a.mode,
-                "target": a.target,
-                "current": a.current,
-                "cell_id": a.cell_id,
-                "target_cell": a.target_cell,
-            })),
-            "effects": effects,
-        })
-    });
 }
 
 /// Équipes de la sonde `swap_advice` : `[cellule, champion, poste]` côté allié.

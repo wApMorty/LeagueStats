@@ -179,10 +179,6 @@ Sondes :
   `_composition_confirms` de chaque paire retenue). `calibration` : `should_trigger`, `next_version` et
   `diagnose` (jeux réels, tronqués, synthétiques ; avec la ligne de `format_proposal`).
 
-- `pick_advice` (SPEC-65 §4.4, tâche 346) : `pick_advice` et `request_effect` sur 160 tirages à graine
-  fixe (ligne de `parity.db`, lignes tirées, `db_meta` absent ou illisible ; rangs mélangés, postes,
-  cellules, échanges). Entrée `{meta, lane, my_cell, ranks, swaps}`, sortie `{advice, effects}` (l'effet de
-  chaque cellule de 0 à 9 et de la cellule 99).
 - `swap_advice` : `has_open_swap` et `role_swaps` sur 120 drafts de `parity.db` (alliés absents ou sans
   poste, deux postes échangés que l'échange corrige, 0 à 5 ennemis). Entrée `{k_matchup, k_synergy,
   allies, enemies, me, swaps}` (`allies` : `[cellule, champion, poste]`), sortie `{open_position,
@@ -349,7 +345,6 @@ from src.draft import calibration_notice, final_analysis, outcome_tracker, reali
 from src.draft import duel_summary
 from src.draft import loadout as draft_loadout
 from src.draft import loadout_import as draft_loadout_import
-from src.draft import pick_advice as draft_pick_advice
 from src.draft import swap_advice as draft_swap_advice
 from src.draft import phases as draft_phases
 from src.draft.automation import HoverAutomation
@@ -4425,11 +4420,8 @@ def _final_created_seconds(text: str | None) -> int | None:
     return None if parsed is None else int(parsed.timestamp())
 
 
-ADVICE_PICK_CASES = 160
 ADVICE_SWAP_CASES = 120
 ADVICE_SWAP_STATES = ("AVAILABLE", "SENT", "RECEIVED", "INVALID")
-PICK_RANK = {cell: rank for rank, cell in enumerate(PICK_ORDER_CELLS, start=1)}  # cellule -> slot
-PICK_SIDES = ("blue", "red", "red", "blue", "blue", "red", "red", "blue", "blue", "red")
 DUEL_FIXTURES = (
     "onetricks_tabs_malphite_top_vs_nasus",
     "onetricks_tabs_teemo_top_vs_darius",
@@ -4437,17 +4429,6 @@ DUEL_FIXTURES = (
 )
 SNAPSHOT_CASES = 30
 SNAPSHOT_BAN_ROWS = 10
-
-
-def _random_pick_meta(rng: random.Random) -> str:
-    """Une ligne de picks tirée au sort (un poste distinct par camp), en `db_meta`."""
-    lanes = {side: rng.sample(LANES, len(LANES)) for side in ("blue", "red")}
-    taken = {"blue": 0, "red": 0}
-    line = []
-    for slot, side in enumerate(PICK_SIDES, start=1):
-        line.append(pick_order.Pick(slot, side, lanes[side][taken[side]]))
-        taken[side] += 1
-    return pick_order.to_meta(line)
 
 
 def _random_swaps(rng: random.Random, cells: list[int], kinds: tuple[str, ...], count: int):
@@ -4466,52 +4447,6 @@ def _random_swaps(rng: random.Random, cells: list[int], kinds: tuple[str, ...], 
 
 def _swaps_json(swaps: list[Swap]) -> list[dict[str, Any]]:
     return [{"kind": s.kind, "id": s.id, "cell_id": s.cell_id, "state": s.state} for s in swaps]
-
-
-def _pick_meta(conn: sqlite3.Connection) -> str:
-    """La ligne principale de picks de `parity.db`, telle que `db_meta` la garde."""
-    real = blindability.compute_blindability(conn)
-    line = pick_order.pick_order(_role_matrix(real["matchups"]), _role_matrix(real["synergies"]))
-    return pick_order.to_meta(line)
-
-
-def _pick_advice_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
-    """Sonde `pick_advice` : `pick_advice` et `request_effect` sur des rangs, des postes et des échanges
-    d'ordre tirés (graine fixe), la ligne de `parity.db`, des lignes tirées ou illisibles."""
-    rng = random.Random(53)
-    real_meta = _pick_meta(conn)
-    metas = [real_meta, real_meta, _random_pick_meta(rng), _random_pick_meta(rng), real_meta]
-    metas += [None, "pas du json"]
-    for index in range(ADVICE_PICK_CASES):
-        meta = metas[index % len(metas)]
-        cells = list(range(5)) if rng.random() < 0.5 else list(range(5, 10))
-        slots = sorted(PICK_RANK[cell] for cell in cells)
-        rng.shuffle(slots)  # les rangs après des échanges d'ordre
-        ranks = dict(zip(cells, slots))
-        if rng.random() < 0.1:
-            ranks.pop(rng.choice(cells))
-        my_cell = rng.choice(cells) if rng.random() < 0.92 else rng.choice([None, 99, 0, 7])
-        lane = rng.choice(LANES) if rng.random() < 0.92 else None
-        swaps = _random_swaps(rng, cells, ("pick_order",) * 5 + ("position",), rng.randint(1, 6))
-        advice = draft_pick_advice.pick_advice(
-            pick_order.from_meta(meta), lane, my_cell, ranks, swaps
-        )
-        effects = {}
-        if advice is not None:
-            effects = {
-                str(cell): draft_pick_advice.request_effect(advice, ranks, cell)
-                for cell in (*range(10), 99)
-            }
-        yield (
-            {
-                "meta": meta,
-                "lane": lane,
-                "my_cell": my_cell,
-                "ranks": {str(cell): rank for cell, rank in ranks.items()},
-                "swaps": _swaps_json(swaps),
-            },
-            {"advice": None if advice is None else asdict(advice), "effects": effects},
-        )
 
 
 def _swap_advice_probe(conn: sqlite3.Connection) -> Iterable[tuple[Any, ...]]:
@@ -5353,7 +5288,6 @@ PROBES: dict[str, Callable[[sqlite3.Connection], Iterable[tuple[Any, ...]]]] = {
     "draft_bans": _draft_bans_probe,
     "blind_pick": _blind_pick_probe,
     "final_analysis": _final_analysis_probe,
-    "pick_advice": _pick_advice_probe,
     "swap_advice": _swap_advice_probe,
     "duel_summary": _duel_probe,
     "snapshot": _snapshot_probe,

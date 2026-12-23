@@ -1,7 +1,8 @@
 //! La draft : l'état du bus devient ce que l'écran dessine (`stage_view` de `src/client/draft_view.py`).
 //!
 //! Fonctions pures : le [`DraftSnapshot`] et les champions entrent, la vue de [`ls_domain::view`] sort,
-//! aux mêmes valeurs que le dictionnaire du Python (sonde de parité `client_draft`).
+//! aux mêmes valeurs que le dictionnaire du Python (sonde de parité `client_draft`), sauf le conseil
+//! d'échange de place, propre au Rust.
 
 use std::collections::{BTreeMap, HashMap};
 use std::hash::{DefaultHasher, Hash as _, Hasher as _};
@@ -9,12 +10,14 @@ use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 use ls_domain::Role;
 use ls_domain::config::client::{
     DRAFT_ALLY_BRANCHES, DRAFT_BAN_HUES, DRAFT_CENTER, DRAFT_PART_LABELS, DRAFT_PHASE_ADVICE,
-    DRAFT_PHASE_TITLES, DRAFT_PORTRAIT, DRAFT_REC_COUNT, DRAFT_REC_HUES, DRAFT_STAR, ROLE_LABELS,
+    DRAFT_PHASE_TITLES, DRAFT_PORTRAIT, DRAFT_REC_COUNT, DRAFT_REC_HUES, DRAFT_STAR,
+    POOL_ROLE_LABELS, ROLE_LABELS,
 };
 use ls_domain::view::{
     Balance, BanCard, BanSlot, Empty, Me, Member, PickAdvice, RecCard, Seals, SkinCard, SkinRow,
     Skipped, Stage, StageState, StageView, StrategyChoice, Strips, SwapButton, SwapRequest,
 };
+use ls_draft::pick_advice::BestSwap;
 use ls_draft::roles::RoleSource;
 use ls_draft::snapshot::{
     DraftSnapshot, SnapshotBan, SnapshotPlayer, SnapshotRecommendation, SnapshotSwap,
@@ -137,24 +140,35 @@ fn status(player: &SnapshotPlayer, kind: Option<&str>) -> String {
     .to_owned()
 }
 
-/// Le rappel de place de pick (SPEC-53 §4.4) : « Top côté bleu : blind, vise le n° 8 (tu es n° 9) ».
+/// Le conseil d'échange de place : « Top côté bleu, n° 1 : demande l'échange à l'ADC (n° 4) », ou garder
+/// sa place.
 fn pick_advice_view(snapshot: &DraftSnapshot) -> Option<PickAdvice> {
     let advice = snapshot.pick_advice.as_ref()?;
-    let lane = lookup(&ROLE_LABELS, &advice.lane).unwrap_or(&advice.lane);
+    let lane = lookup(&POOL_ROLE_LABELS, &advice.lane).unwrap_or(&advice.lane);
     let side = lookup(&SIDE_LABELS, &advice.side).unwrap_or(&advice.side);
-    let where_ = format!("{lane} côté {side}");
-    let text = if advice.target == advice.current {
-        format!(
-            "{where_} : tu es à ta place conseillée (n° {})",
-            advice.target
-        )
+    let what = advice
+        .best
+        .as_ref()
+        .map_or_else(|| "garde ta place".to_owned(), best_swap_text);
+    Some(PickAdvice {
+        text: format!("{lane} côté {side}, n° {} : {what}", advice.current),
+    })
+}
+
+/// L'échange conseillé, à demander ou déjà en cours : « demande l'échange à l'ADC (n° 4) ».
+fn best_swap_text(best: &BestSwap) -> String {
+    let label = lookup(&POOL_ROLE_LABELS, &best.lane).unwrap_or(&best.lane);
+    let (to, from) = if best.lane == "bottom" {
+        (format!("à l'{label}"), format!("de l'{label}"))
     } else {
-        format!(
-            "{where_} : {}, vise le n° {} (tu es n° {})",
-            advice.mode, advice.target, advice.current
-        )
+        (format!("au {label}"), format!("du {label}"))
     };
-    Some(PickAdvice { text })
+    let rank = best.rank;
+    match best.state.as_str() {
+        "SENT" => format!("échange demandé {to} (n° {rank})"),
+        "RECEIVED" => format!("accepte l'échange {from} (n° {rank})"),
+        _ => format!("demande l'échange {to} (n° {rank})"),
+    }
 }
 
 /// Le gain chiffré du coach de chaque cellule, pour l'échange de rôle.
@@ -170,7 +184,10 @@ fn position_gains(snapshot: &DraftSnapshot) -> HashMap<i64, f64> {
 /// Par cellule alliée, les boutons d'échange à poser sur sa légende (SPEC-24 tâche 104).
 fn swap_buttons(snapshot: &DraftSnapshot) -> HashMap<Option<i64>, Vec<SwapButton>> {
     let gains = position_gains(snapshot);
-    let advice = snapshot.pick_advice.as_ref();
+    let best = snapshot
+        .pick_advice
+        .as_ref()
+        .and_then(|advice| advice.best.as_ref());
     let mut buttons: HashMap<Option<i64>, Vec<SwapButton>> = HashMap::new();
     for swap in &snapshot.swaps {
         let Some(name) = lookup(&SWAP_NAMES, &swap.kind) else {
@@ -183,14 +200,13 @@ fn swap_buttons(snapshot: &DraftSnapshot) -> HashMap<Option<i64>, Vec<SwapButton
             .and_then(|cell| gains.get(&cell).copied());
         let (label, title, action, advised) = match swap.state.as_str() {
             "AVAILABLE" => {
-                let advised_here = advice
-                    .filter(|advice| swap.kind == "pick_order" && swap.cell_id == advice.cell_id);
-                if let Some(advice) = advised_here {
-                    let title = if advice.target_cell {
-                        format!("Te donne le n° {}, ta place conseillée", advice.target)
-                    } else {
-                        format!("Te rapproche de ta place conseillée (n° {})", advice.target)
-                    };
+                let advised_here = best
+                    .filter(|best| swap.kind == "pick_order" && swap.cell_id == Some(best.cell_id));
+                if let Some(best) = advised_here {
+                    let title = format!(
+                        "Te donne le n° {}, le meilleur échange pour l'équipe",
+                        best.rank
+                    );
                     ("⇄ ordre · conseillé".to_owned(), title, "request", true)
                 } else {
                     let label = format!("⇄ {name}")
@@ -271,8 +287,9 @@ fn swap_requests(snapshot: &DraftSnapshot) -> Vec<SwapRequest> {
                 .filter(|_| swap.kind == "pick_order")
                 .and_then(|cell| effects?.get(&cell));
             match effect.map(|effect| &**effect) {
-                Some("closer") => detail += " · te rapproche de ta place conseillée",
-                Some("farther") => detail += " · t'éloigne de ta place conseillée",
+                Some("gain") => detail += " · profite à l'équipe",
+                Some("loss") => detail += " · dessert l'équipe",
+                Some("same_turn") => detail += " · vous choisissez au même tour",
                 _ => {}
             }
             SwapRequest {
