@@ -11,7 +11,9 @@ use ls_model::MatchupMatrix;
 use ls_model::blindability::RoleMatrix;
 use ls_model::game_eval::GameEvaluator;
 use ls_model::matrix::RawPair;
-use ls_model::pick_order::{PICK_SEQUENCE, Side, from_meta, pick_order, to_meta};
+use ls_model::pick_order::{
+    PICK_SEQUENCE, Side, from_meta, pick_order, swap_gains, to_meta, turn_of,
+};
 use ls_model::pool::generator::generate_pool;
 use ls_model::pool::swipe::{PoolScorer, expected_min, swap_cards};
 use ls_model::pool::value::PoolEvaluator;
@@ -106,6 +108,79 @@ fn to_meta_et_from_meta_font_l_aller_retour() {
     let meta = to_meta(&line);
     assert!(meta.starts_with(r#"[["blue", ""#), "{meta}");
     assert_eq!(from_meta(Some(&meta)), line);
+}
+
+/// Matrices des postes du scrape du 18 décembre 2026 : adversaires, alliés.
+fn december_matrices() -> (RoleMatrix, RoleMatrix) {
+    let raw = include_str!("fixtures/role_matrices_2026-12-18.json");
+    let value: serde_json::Value = serde_json::from_str(raw).unwrap();
+    let read = |key: &str| serde_json::from_value(value[key].clone()).unwrap();
+    (read("matchups"), read("synergies"))
+}
+
+#[test]
+fn deux_picks_d_affilee_du_meme_camp_sont_le_meme_tour() {
+    for (a, b) in [(2, 3), (4, 5), (6, 7), (8, 9)] {
+        assert_eq!(turn_of(a), turn_of(b), "{a}-{b}");
+    }
+    let turns: std::collections::BTreeSet<_> =
+        (1..=10).map(|rank| turn_of(rank).unwrap()).collect();
+    assert_eq!(turns.len(), 6);
+    assert_eq!((turn_of(0), turn_of(11)), (None, None));
+}
+
+#[test]
+fn le_gain_d_un_echange_compte_ma_place_et_celle_de_l_allie() {
+    use Role::{Bottom, Jungle, Middle, Support, Top};
+    let (matchups, synergies) = december_matrices();
+    let gains = |side, lanes, mine| swap_gains(&matchups, &synergies, side, lanes, mine);
+    let close = |found: [f64; 5], wanted: [f64; 5]| {
+        assert!(
+            found.iter().zip(wanted).all(|(a, b)| (a - b).abs() < 0.01),
+            "{found:?} au lieu de {wanted:?}"
+        );
+    };
+    // Top n° 1 côté bleu ; ADC 4, support 5, jungle 8, mid 9.
+    close(
+        gains(Side::Blue, [Top, Bottom, Support, Jungle, Middle], 0),
+        [0.0, 0.26, -0.02, 0.16, 0.02],
+    );
+    // Top n° 8 côté bleu : personne n'améliore l'équipe.
+    close(
+        gains(Side::Blue, [Bottom, Support, Jungle, Top, Middle], 3),
+        [-0.63, -0.22, -0.17, 0.0, 0.01],
+    );
+    // Top n° 2 côté rouge : support 3, jungle 6, mid 7, ADC 10.
+    close(
+        gains(Side::Red, [Top, Support, Jungle, Middle, Bottom], 0),
+        [0.0, 0.01, 0.18, 0.06, 0.78],
+    );
+}
+
+#[test]
+fn top_premier_pick_gagne_le_plus_a_echanger_avec_l_adc_partout() {
+    use Role::{Bottom, Jungle, Middle, Support, Top};
+    let (matchups, synergies) = december_matrices();
+    let others = [Bottom, Jungle, Middle, Support];
+    let mut seen = 0;
+    for a in others {
+        for b in others {
+            for c in others {
+                for d in others {
+                    let lanes = [Top, a, b, c, d];
+                    let distinct: std::collections::BTreeSet<Role> = lanes.into();
+                    if distinct.len() < 5 {
+                        continue;
+                    }
+                    seen += 1;
+                    let gains = swap_gains(&matchups, &synergies, Side::Blue, lanes, 0);
+                    let best = (1..5).max_by(|&i, &j| gains[i].total_cmp(&gains[j]));
+                    assert_eq!(lanes[best.unwrap()], Bottom, "{lanes:?} {gains:?}");
+                }
+            }
+        }
+    }
+    assert_eq!(seen, 24);
 }
 
 #[test]

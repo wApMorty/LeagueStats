@@ -8,6 +8,8 @@
 //!
 //! Programmation dynamique sur les postes déjà pickés de chaque côté (32 × 32 états). Égalité de
 //! valeur : le premier poste de [`Role::ALL`] gagne.
+//!
+//! Le même gain chiffre un échange de place pour toute l'équipe ([`swap_gains`]).
 
 use std::collections::HashMap;
 
@@ -175,6 +177,71 @@ pub fn pick_order(matchups: &RoleMatrix, synergies: &RoleMatrix) -> Vec<Pick> {
         });
     }
     picks
+}
+
+/// Tour de draft d'un rang (1 à 10) : deux picks d'affilée du même camp sont choisis en même temps et
+/// partagent leur tour. `None` hors de la draft.
+#[must_use]
+pub fn turn_of(rank: usize) -> Option<usize> {
+    let sides = PICK_SEQUENCE
+        .as_bytes()
+        .get(..rank)
+        .filter(|s| !s.is_empty())?;
+    Some(sides.windows(2).filter(|pair| pair[0] != pair[1]).count())
+}
+
+/// Valeur de la suite d'une draft pour le camp `side`, qui pick ses postes dans l'ordre `lanes` : gains de
+/// ses picks moins ceux de l'adversaire, en moyenne sur tous les ordres de postes adverses.
+fn mean_value(
+    matchups: &RoleMatrix,
+    synergies: &RoleMatrix,
+    side: Side,
+    lanes: &[usize; 5],
+    (turn, mine, theirs): State,
+) -> f64 {
+    if turn == PICK_SEQUENCE.len() {
+        return 0.0;
+    }
+    let next = |state| mean_value(matchups, synergies, side, lanes, state);
+    if is_blue(turn) == (side == Side::Blue) {
+        let lane = lanes[mine.count_ones() as usize];
+        return gain(matchups, synergies, lane, mine, theirs)
+            + next((turn + 1, mine | (1 << lane), theirs));
+    }
+    let free = (0..Role::ALL.len()).filter(|lane| theirs & (1 << lane) == 0);
+    let (total, count) = free.fold((0.0, 0.0), |(total, count), lane| {
+        let value = next((turn + 1, mine, theirs | (1 << lane)))
+            - gain(matchups, synergies, lane, theirs, mine);
+        (total + value, count + 1.0)
+    });
+    total / count
+}
+
+/// Ce que rapporte à l'équipe `side` l'échange de place entre son pick `mine` et chacun de ses picks, en
+/// points de dispersion des matrices : la valeur de l'ordre après l'échange moins celle d'avant.
+///
+/// `lanes` : les postes de l'équipe, distincts, dans l'ordre de ses cinq picks ; `mine` en est un indice.
+/// Les postes adverses ne sont pas connus pendant la draft : tous leurs ordres comptent autant.
+#[must_use]
+pub fn swap_gains(
+    matchups: &RoleMatrix,
+    synergies: &RoleMatrix,
+    side: Side,
+    lanes: [Role; 5],
+    mine: usize,
+) -> [f64; 5] {
+    // Rang dans `Role::ALL`, celui des masques.
+    let order = lanes.map(|lane| Role::ALL.iter().position(|&r| r == lane).unwrap_or(0));
+    let value = |order: &[usize; 5]| mean_value(matchups, synergies, side, order, (0, 0, 0));
+    let before = value(&order);
+    std::array::from_fn(|other| {
+        if other == mine {
+            return 0.0;
+        }
+        let mut swapped = order;
+        swapped.swap(mine, other);
+        value(&swapped) - before
+    })
 }
 
 /// Sérialise une ligne de picks pour `derived_values` : `[["blue", "jungle"], …]`, séparateurs de
