@@ -84,7 +84,7 @@ fn actions(screen: Screen, s: &StrategyOpen, limits: &StrategyLimits) -> impl In
         view! {
             <button
                 type="button"
-                class="btn-ghost"
+                class="btn-ghost btn-danger"
                 on:click=move |_| {
                     let ask = format!("Supprimer la stratégie « {name} » ?");
                     let sure = web_sys::window()
@@ -126,7 +126,7 @@ fn actions(screen: Screen, s: &StrategyOpen, limits: &StrategyLimits) -> impl In
             </form>
         }
     });
-    view! { <div class="pool-actions">{choose} {delete} {copy}</div> }
+    view! { <div class="pool-actions">{choose} {copy} {delete}</div> }
 }
 
 /// Le formulaire des poids d'une stratégie perso : un curseur par terme, le mode, « Enregistrer ».

@@ -269,10 +269,25 @@ fn groups(list: Vec<QueueGroup>, ctx: Ctx) -> impl IntoView {
         .collect_view()
 }
 
+/// Le nom français d'une phase du client `LoL` ; une phase inconnue garde son nom.
+fn phase_label(phase: &str) -> &str {
+    match phase {
+        "None" => "hors partie",
+        "Lobby" => "dans un lobby",
+        "Matchmaking" => "en file",
+        "ReadyCheck" => "partie trouvée",
+        "ChampSelect" => "champion select",
+        "GameStart" | "InProgress" => "en partie",
+        "Reconnect" => "reconnexion",
+        "WaitingForStats" | "PreEndOfGame" | "EndOfGame" => "fin de partie",
+        other => other,
+    }
+}
+
 /// Hors lobby : les files à ouvrir, ou pourquoi il n'y en a pas.
 fn idle(v: LobbyIdle, ctx: Ctx) -> AnyView {
     if !v.can_create {
-        let phase = v.phase.unwrap_or_else(|| "None".to_owned());
+        let phase = phase_label(v.phase.as_deref().unwrap_or("None"));
         let text = format!(
             "Le client LoL est en phase « {phase} » : aucun lobby à ouvrir pour le moment."
         );
@@ -462,11 +477,12 @@ fn body(read: Screen<LobbyView>, ctx: Ctx) -> AnyView {
 
 /// La phase du client que montre le surtitre.
 fn phase_of(read: Option<&Screen<LobbyView>>) -> Option<String> {
-    match read {
-        Some(Screen::Ready(LobbyView::Open(v))) => v.phase.clone(),
-        Some(Screen::Ready(LobbyView::Idle(v))) => v.phase.clone(),
+    let phase = match read {
+        Some(Screen::Ready(LobbyView::Open(v))) => v.phase.as_deref(),
+        Some(Screen::Ready(LobbyView::Idle(v))) => v.phase.as_deref(),
         _ => None,
-    }
+    };
+    phase.map(|phase| phase_label(phase).to_owned())
 }
 
 /// L'écran Lobby.
@@ -557,6 +573,8 @@ mod tests {
             Some("0:47".to_owned())
         );
         assert_eq!(phase_of(None), None);
+        assert_eq!(phase_label("Matchmaking"), "en file");
+        assert_eq!(phase_label("Inédite"), "Inédite");
     }
 
     #[test]

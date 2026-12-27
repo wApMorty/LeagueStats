@@ -379,7 +379,7 @@ fn stack_row(event: StackEvent) -> impl IntoView {
     let me = event.mine.then(|| view! { <em>"toi"</em> });
     let origin = if event.delta >= 0.0 { "left" } else { "right" };
     let bar = format!(
-        "left: {}%; width: {}%; background: {color}; box-shadow: 0 0 10px {color}; transform-origin: {origin} center",
+        "left: {}%; width: {}%; background: {color}; transform-origin: {origin} center",
         event.left,
         event.width,
         color = event.color,

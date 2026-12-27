@@ -164,6 +164,11 @@ fn Card(
     // Le refus d'une écriture que la base n'a pas pu faire, sans toucher à la saisie.
     let fault = RwSignal::new(None::<String>);
     let champion_sheet = base.opponent == 0;
+    // Une fiche de matchup déjà remplie reste repliée ; celle qu'on vient d'ajouter s'ouvre.
+    let open = champion_sheet
+        || values
+            .iter()
+            .all(|value| value.with_untracked(String::is_empty));
     let id = format!("plan-{}-{}", base.champion, base.opponent);
 
     let save_base = base.clone();
@@ -220,10 +225,9 @@ fn Card(
     let delete = (!champion_sheet).then(|| {
         let (champion, role, opponent) = (base.champion, base.role.clone(), base.opponent);
         view! {
-            <div class="pool-actions">
                 <button
                     type="button"
-                    class="btn-ghost"
+                    class="btn-ghost btn-danger"
                     on:click=move |_| {
                         let sure = web_sys::window()
                             .and_then(|window| window.confirm_with_message("Supprimer ce matchup ?").ok())
@@ -247,7 +251,6 @@ fn Card(
                 >
                     "Supprimer le matchup"
                 </button>
-            </div>
         }
     });
     view! {
@@ -256,6 +259,8 @@ fn Card(
                 <h3>{title}</h3>
             </div>
             {notice} {move || state.with(facts)}
+            <details class="fold" open=open>
+            <summary>"Modifier la fiche"</summary>
             <form class="plan-form" on:submit=save>
                 {identity} <div class="plan-grid">
                     {select("Prio niveau 1", &PLAN_PRIOS, values[2])}
@@ -269,9 +274,10 @@ fn Card(
                     <button type="submit" class="btn-primary">
                         "Enregistrer"
                     </button>
+                    {delete}
                 </div>
             </form>
-            {delete}
+            </details>
         </section>
     }
 }

@@ -108,7 +108,7 @@ fn NameForm(
     }
 }
 
-/// La grille des champions : cliquables dans un pool à soi, seulement les membres dans un pool système.
+/// Des puces de champions : cliquables dans un pool à soi, seulement les membres dans un pool système.
 fn grid(
     feed: Feed,
     name: &str,
@@ -151,6 +151,38 @@ fn grid(
             }
         })
         .collect_view()
+}
+
+/// Les champions du pool, puis ceux à ajouter ; un pool système ne se modifie pas.
+fn champions(
+    feed: Feed,
+    name: &str,
+    editable: bool,
+    champions: Vec<PoolChampion>,
+) -> impl IntoView + use<> {
+    let (members, others): (Vec<_>, Vec<_>) =
+        champions.into_iter().partition(|champion| champion.on);
+    let members = grid(feed, name, editable, members);
+    let rest = if editable {
+        let others = grid(feed, name, true, others);
+        view! {
+            <h3 class="gen-sous-titre">"Ajouter un champion"</h3>
+            <div class="pool-grid pool-add" role="list" aria-label="Champions à ajouter">
+                {others}
+            </div>
+        }
+        .into_any()
+    } else {
+        view! { <p class="fine">"Pool système : duplique-le pour choisir tes champions."</p> }
+            .into_any()
+    };
+    view! {
+        <h3 class="gen-sous-titre">"Dans le pool"</h3>
+        <div class="pool-grid" role="list" aria-label="Champions du pool">
+            {members}
+        </div>
+        {rest}
+    }
 }
 
 /// Le lien « Méta du poste » d'un pool à soi : au premier poste où le pool est désigné, sinon où il est
@@ -201,7 +233,7 @@ fn detail(feed: Feed, roles: &[PoolRole], pool: PoolDetail) -> impl IntoView + u
         view! {
             <button
                 type="button"
-                class="btn-ghost"
+                class="btn-ghost btn-danger"
                 on:click=move |_| {
                     let ask = format!("Supprimer le pool « {name} » ?");
                     let sure = web_sys::window()
@@ -234,10 +266,7 @@ fn detail(feed: Feed, roles: &[PoolRole], pool: PoolDetail) -> impl IntoView + u
             }
         })
         .collect_view();
-    let system_hint = (!pool.editable).then(
-        || view! { <p class="fine">"Pool système : duplique-le pour choisir tes champions."</p> },
-    );
-    let grid = grid(feed, &name, pool.editable, pool.champions);
+    let champions = champions(feed, &name, pool.editable, pool.champions);
     let description = (!pool.description.is_empty())
         .then(|| view! { <p class="muted">{pool.description.clone()}</p> });
     view! {
@@ -248,25 +277,22 @@ fn detail(feed: Feed, roles: &[PoolRole], pool: PoolDetail) -> impl IntoView + u
             </div>
             {description}
             <div class="pool-actions">
-                {default_button} {meta} {delete}
+                {default_button} {meta}
                 <NameForm
                     feed=feed
                     action="dupliquer"
                     name=name.clone()
                     placeholder="Nom de la copie"
                     submit="Dupliquer"
-                />
+                /> {delete}
             </div>
-            <p class="fine" id="pool-roles-label">
-                "Utiliser pour le poste :"
-            </p>
+            <h3 class="gen-sous-titre" id="pool-roles-label">
+                "Utiliser pour le poste"
+            </h3>
             <div class="pool-grid" role="group" aria-labelledby="pool-roles-label">
                 {lanes}
             </div>
-            {system_hint}
-            <div class="pool-grid" role="list">
-                {grid}
-            </div>
+            {champions}
         </section>
         <Tree name=name />
     }

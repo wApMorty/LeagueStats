@@ -16,6 +16,10 @@ All notable changes to LeagueStats Coach will be documented in this file.
 - **Source de la build affichée** (application Rust) : « OneTricks » ou « LoLalytics » sur la page de runes, avant et après l'écriture dans le client. L'aperçu et l'import partagent les mêmes pages, lues une seule fois.
 - **Échange de place jugé sur toute l'équipe** (application Rust) : la draft dit à quel allié demander l'échange d'ordre de pick, d'après le calcul de Méta du poste appliqué aux deux places échangées, ou de garder la tienne. En top premier pick côté bleu, c'est l'ADC, pas le mid. Un allié qui choisit au même tour que toi (8 et 9, par exemple) n'est plus jamais conseillé, et une demande reçue dit si elle profite à l'équipe ou la dessert.
 
+### 🎨 Style
+
+- **Interface épurée** (application Rust) : la couleur vive est réservée aux données et à la sélection (une teinte par groupe de navigation, cartes et titres sans lueur ni dégradé), les chiffres sont alignés, les textes font 12 px au moins (hors mise à l'échelle de la draft), les curseurs, cases et barres suivent le thème et la navigation tient sans défiler à 1280 × 800. Méta du poste passe de 7 139 à 1 421 px de haut, Plans de jeu de 15 778 à 4 228 et Pool de 2 466 à 1 429 (arbres bornés ou repliés, fiches de matchup repliées, champions du pool séparés de ceux à ajouter) ; en draft, le conseil de pick, les boutons d'échange et les cartes ne se chevauchent plus. L'écran s'écarte volontairement du client Python.
+
 ## [9.4.0] - 2026-12-13
 
 Migration Rust, phase 6a (SPEC-67, [ADR-005](docs/adr/ADR-005-migration-rust.md)) : les écrans de partie (accueil, draft, file d'attente, en partie) et l'overlay existent dans une application Rust (Tauri et Leptos), à partir des mêmes données que le client Python. Elle n'a pas encore été essayée avec le vrai client LoL : la recette (`docs/migration/RECETTE_6A.md`) reste à faire, et le client Python reste celui à utiliser. L'application Python est inchangée.

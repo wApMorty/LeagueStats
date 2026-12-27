@@ -238,12 +238,22 @@ fn exclusions(panel: Panel, aside: &MetaAside) -> impl IntoView + use<> {
     }
 }
 
-/// L'arbre de décision d'une réponse, sans le fragment d'attente de l'écran Pool.
+/// L'arbre de décision d'une réponse, replié : il est plus haut que tout le reste du panneau.
 fn tree_of(payload: Option<TreePayload>) -> AnyView {
-    tree::content(ls_domain::view::PoolTreeView {
+    if payload.as_ref().is_none_or(|tree| tree.blind.is_empty()) {
+        return ().into_any();
+    }
+    let content = tree::content(ls_domain::view::PoolTreeView {
         t: payload,
         message: None,
-    })
+    });
+    view! {
+        <details class="fold">
+            <summary>"Arbre de décision"</summary>
+            {content}
+        </details>
+    }
+    .into_any()
 }
 
 /// Le pool généré, son score, son arbre et le bouton « Créer le pool ».

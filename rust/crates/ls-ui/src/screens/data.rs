@@ -117,6 +117,7 @@ fn Panel(feed: RwSignal<Option<DataView>>, notice: RwSignal<Option<String>>) -> 
             <div class="panel-head">
                 <button
                     type="button"
+                    class="btn-primary"
                     disabled=move || !field(feed, |view| view.can_start).unwrap_or(false)
                     title=move || field(feed, |view| view.reason.clone()).flatten()
                     on:click=move |_| command(feed, notice, async { api::data_refresh().await })

@@ -245,7 +245,7 @@ fn body(view: MetaView, panel: Panel) -> impl IntoView {
     view! {
         <header class="page-head" data-rise="1">
             <div class="page-titles">
-                <div class="kicker">"Coaching · méta du poste"</div>
+                <div class="kicker">"Coaching · matrices et pool"</div>
                 <h1 data-spell="1">"Méta du poste"</h1>
             </div>
             <nav class="chips" aria-label="Poste">

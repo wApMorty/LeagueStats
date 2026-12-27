@@ -56,27 +56,31 @@ pub(in crate::screens) fn content(tree: ls_domain::view::PoolTreeView) -> AnyVie
                     .into_any()
             } else {
                 view! {
-                    <table class="gen-table">
-                        <caption class="fine">"Vis-à-vis · popularité · choix · repli"</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">"Vis-à-vis"</th>
-                                <th scope="col">"Popularité"</th>
-                                <th scope="col">"Choix"</th>
-                                <th scope="col">"Repli"</th>
-                            </tr>
-                        </thead>
-                        <tbody>{payload.rows.into_iter().map(counter_row).collect_view()}</tbody>
-                    </table>
+                    <div class="tree-scroll" role="region" aria-label="Choix par vis-à-vis" tabindex="0">
+                        <table class="gen-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">"Vis-à-vis"</th>
+                                    <th scope="col">"Popularité"</th>
+                                    <th scope="col">"Choix"</th>
+                                    <th scope="col">"Repli"</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {payload.rows.into_iter().map(counter_row).collect_view()}
+                            </tbody>
+                        </table>
+                    </div>
                 }
                 .into_any()
             };
             view! {
-                <div class="pool-tree">
-                    <h3 class="gen-sous-titre">"Arbre de décision"</h3>
-                    <p class="fine">"Connu + exposition aux picks à venir, en points."</p>
-                    <p class="fine">"Matrices du scrape actuel, sans maîtrise."</p>
-                    <p class="fine">"Vis-à-vis inconnu, dans l'ordre du blind :"</p>
+                <div class="pool-tree panel">
+                    <h2>"Arbre de décision"</h2>
+                    <p class="fine">
+                        "Connu + exposition aux picks à venir, en points. Matrices du scrape actuel, sans maîtrise."
+                    </p>
+                    <h3 class="gen-sous-titre">"Vis-à-vis inconnu, dans l'ordre du blind"</h3>
                     <ul class="gen-champs" aria-label="Ordre de pick vis-à-vis inconnu">
                         {payload.blind.into_iter().map(blind_row).collect_view()}
                     </ul>
@@ -102,7 +106,7 @@ pub(super) fn Tree(name: String) -> impl IntoView {
             Err(refusal) => leptos::logging::error!("{}", refusal.message),
         }
     });
-    // L'arbre remplace le panneau d'attente entier (`outerHTML` hérité de `#pool-body`) : pas de cadre autour.
+    // L'arbre remplace le panneau d'attente entier : `content` apporte son propre cadre.
     move || match tree.get() {
         Some(loaded) => content(loaded),
         None => view! {

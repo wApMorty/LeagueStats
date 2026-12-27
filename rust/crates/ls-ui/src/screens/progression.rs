@@ -43,14 +43,10 @@ fn Row(row: ProgressRow) -> impl IntoView {
     } else {
         "métrique secondaire"
     };
-    let diamond = format!(
-        "background: {color}; box-shadow: 0 0 10px {color}",
-        color = row.color
-    );
     view! {
         <div class="grid-row" role="row" data-row="1" data-delay=row.delay.to_string()>
             <span class="metric" role="cell">
-                <i class="diamond" style=diamond></i>
+                <i class="diamond"></i>
                 {row.label}
             </span>
             <span class="weight" role="cell" title=title>

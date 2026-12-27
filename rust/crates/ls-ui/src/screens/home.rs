@@ -350,7 +350,7 @@ fn Axes(axes: RwSignal<Option<AxesView>>, section: NodeRef<Section>) -> impl Int
             view! {
                 <section id="axes" class="axes" node_ref=section>
                     <div class="section-head" data-rise="1" data-delay="120">
-                        <h2 class="grad-title grad-violet">"Axes de travail"</h2>
+                        <h2 class="section-title">"Axes de travail"</h2>
                         <span class="muted">{current.note}</span>
                     </div>
                     {current
@@ -398,7 +398,7 @@ fn Body(
             <aside class="home-side">{home.rank.map(|rank| view! { <Rank rank=rank /> })}</aside>
 
             <div class="section-head results-head">
-                <h2 class="grad-title grad-mint">"Résultats"</h2>
+                <h2 class="section-title">"Résultats"</h2>
                 <span class="muted" id="results-session">{home.session}</span>
             </div>
 

@@ -14,13 +14,13 @@ pub(crate) struct NavItem {
     pub(crate) label: &'static str,
     /// Décorative : toujours accompagnée du libellé.
     pub(crate) rune: &'static str,
-    pub(crate) hue: u32,
     pub(crate) href: Option<&'static str>,
 }
 
 /// Groupe d'entrées sous un titre.
 pub(crate) struct NavGroup {
     pub(crate) label: &'static str,
+    /// Teinte du titre et des runes du groupe.
     pub(crate) hue: u32,
     pub(crate) items: &'static [NavItem],
 }
@@ -29,55 +29,53 @@ const fn item(
     key: &'static str,
     label: &'static str,
     rune: &'static str,
-    hue: u32,
     href: Option<&'static str>,
 ) -> NavItem {
     NavItem {
         key,
         label,
         rune,
-        hue,
         href,
     }
 }
 
-/// La navigation : mêmes groupes, entrées, runes et teintes que le client Python. Seuls les écrans déjà
+/// La navigation : mêmes groupes, entrées et runes que le client Python. Seuls les écrans déjà
 /// portés ont leur lien.
 pub(crate) const NAV: [NavGroup; 3] = [
     NavGroup {
         label: "Coaching",
         hue: 165,
         items: &[
-            item("accueil", "Accueil", "ᚨ", 165, Some("/")),
-            item("rang", "Rang", "ᚱ", 245, Some("/rang")),
-            item("progression", "Progression", "ᛏ", 290, Some("/progression")),
-            item("parties", "Parties", "ᛗ", 85, Some("/parties")),
-            item("calibration", "Calibration", "ᛉ", 345, Some("/calibration")),
-            item("meta", "Méta du poste", "ᛒ", 120, Some("/meta")),
-            item("donnees", "Données", "ᛚ", 205, Some("/donnees")),
+            item("accueil", "Accueil", "ᚨ", Some("/")),
+            item("rang", "Rang", "ᚱ", Some("/rang")),
+            item("progression", "Progression", "ᛏ", Some("/progression")),
+            item("parties", "Parties", "ᛗ", Some("/parties")),
+            item("calibration", "Calibration", "ᛉ", Some("/calibration")),
+            item("meta", "Méta du poste", "ᛒ", Some("/meta")),
+            item("donnees", "Données", "ᛚ", Some("/donnees")),
         ],
     },
     NavGroup {
         label: "Partie",
         hue: 55,
         items: &[
-            item("draft", "Draft", "ᛟ", 55, Some("/draft")),
-            item("pool", "Pool", "ᚠ", 85, Some("/pool")),
-            item("plans", "Plans de jeu", "ᛈ", 205, Some("/plans")),
-            item("strategies", "Stratégies", "ᚾ", 125, Some("/strategies")),
-            item("en-partie", "En partie", "ᛊ", 165, Some("/en-partie")),
-            item("postgame", "Post-game", "ᛞ", 345, Some("/postgame")),
+            item("draft", "Draft", "ᛟ", Some("/draft")),
+            item("pool", "Pool", "ᚠ", Some("/pool")),
+            item("plans", "Plans de jeu", "ᛈ", Some("/plans")),
+            item("strategies", "Stratégies", "ᚾ", Some("/strategies")),
+            item("en-partie", "En partie", "ᛊ", Some("/en-partie")),
+            item("postgame", "Post-game", "ᛞ", Some("/postgame")),
         ],
     },
     NavGroup {
         label: "Client",
         hue: 245,
         items: &[
-            item("profil", "Profil", "ᛒ", 245, Some("/profil")),
-            item("historique", "Historique", "ᛁ", 55, Some("/historique")),
-            item("collection", "Collection", "ᚲ", 85, Some("/collection")),
-            item("lobby", "Lobby", "ᚹ", 290, Some("/lobby")),
-            item("social", "Social", "ᛜ", 165, Some("/social")),
+            item("profil", "Profil", "ᛒ", Some("/profil")),
+            item("historique", "Historique", "ᛁ", Some("/historique")),
+            item("collection", "Collection", "ᚲ", Some("/collection")),
+            item("lobby", "Lobby", "ᚹ", Some("/lobby")),
+            item("social", "Social", "ᛜ", Some("/social")),
         ],
     },
 ];
@@ -100,7 +98,6 @@ pub(crate) fn visible(path: &str) -> bool {
 
 /// Une entrée : lien avec la transition, ou libellé grisé.
 fn entry(item: &'static NavItem, active: Memo<Option<&'static str>>) -> impl IntoView {
-    let style = format!("--h: {}", item.hue);
     let body = view! {
         <span class="rune" aria-hidden="true">{item.rune}</span>
         <span>{item.label}</span>
@@ -110,7 +107,6 @@ fn entry(item: &'static NavItem, active: Memo<Option<&'static str>>) -> impl Int
             <a
                 class="nav-item"
                 href=href
-                style=style
                 aria-current=move || (active.get() == Some(item.key)).then_some("page")
                 on:click=transition::on_click(href.to_owned())
             >
@@ -119,7 +115,7 @@ fn entry(item: &'static NavItem, active: Memo<Option<&'static str>>) -> impl Int
         }
         .into_any(),
         None => view! {
-            <span class="nav-item" aria-disabled="true" title="Pas encore disponible" style=style>
+            <span class="nav-item" aria-disabled="true" title="Pas encore disponible">
                 {body}
             </span>
         }
@@ -175,15 +171,9 @@ pub fn Nav() -> impl IntoView {
         <nav class="nav" aria-label="Sections">
             {groups}
             <div class="nav-foot">
-                <div class="row">
-                    <span>"Thème"</span>
-                    <b>"Alchimie"</b>
-                </div>
-                <div>
-                    <span>"Motion"</span>
-                    <div class="seg" role="group" aria-label="Motion">
-                        {modes}
-                    </div>
+                <span>"Motion"</span>
+                <div class="seg" role="group" aria-label="Motion">
+                    {modes}
                 </div>
             </div>
         </nav>
