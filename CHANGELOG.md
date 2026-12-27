@@ -4,6 +4,12 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+## [10.0.0] - 2026-12-27
+
+L'application Rust (Tauri et Leptos) remplace la version Python, supprimée du dépôt : la migration est terminée. L'interface est épurée, l'échange de place est jugé sur toute l'équipe, et la build est écrite au verrouillage même si OneTricks refuse.
+
+Version majeure : le Python et ses menus console sont retirés, et la base change de format et d'emplacement. **Action requise pour qui vient du Python** : importer ses données avec `import-legacy` (étapes dans [IMPORT_FINAL.md](docs/migration/IMPORT_FINAL.md)), puis `ls-update` et `ls-train --save`. Sur le PC de @pj35, c'est fait depuis le 2026-12-18 : rien à faire.
+
 ### 🚀 Deploy
 
 - **L'application Rust remplace la version Python** (SPEC-69, [ADR-005](docs/adr/ADR-005-migration-rust.md)), après 32 parties classées sans régression à signaler. L'exécutable est `LeagueStatsCoach_Release/LeagueStatsCoach.exe`, les données sont dans `%APPDATA%\LeagueStatsCoach\data`. Le code Python, ses tests, Alembic et sa CI sont supprimés ; ils se relisent au tag `python-final`.

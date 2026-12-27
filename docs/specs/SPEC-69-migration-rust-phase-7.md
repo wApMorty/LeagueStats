@@ -1,6 +1,6 @@
 # SPEC-69 — Migration Rust, phase 7 : bascule, exécutable, suppression du Python
 
-**Statut** : 🟠 Tâches 375 à 380 faites le 2026-12-27, release 10.0.0 à lancer par @pj35 (`/release`). Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
+**Statut** : ✅ Terminée le 2026-12-27 (tâches 375 à 380), release 10.0.0. Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 7 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « import définitif des données personnelles, exécutable,

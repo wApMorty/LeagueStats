@@ -82,7 +82,7 @@ au duel ÷ part générale ; variantes du set et affinage des objets au duel ret
 ## Migration Rust ([ADR-005](docs/adr/ADR-005-migration-rust.md))
 
 Close le 2026-12-27 : bascule actée par @pj35 ([BASCULE.md](docs/migration/BASCULE.md)), Python supprimé (tag
-`python-final`). Reste la release 10.0.0 par `/release`. Le gel des fonctionnalités est levé.
+`python-final`), version 10.0.0 publiée. Le gel des fonctionnalités est levé.
 
 | Phase | Contenu | Spec | État |
 |---|---|---|---|
@@ -94,7 +94,7 @@ Close le 2026-12-27 : bascule actée par @pj35 ([BASCULE.md](docs/migration/BASC
 | 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | ✅ |
 | 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | ✅ |
 | 6b | Écrans hors partie | SPEC-68 | ✅ |
-| 7 | Bascule : import des données, exécutable, suppression du Python | SPEC-69 | 🟠 faite, release 10.0.0 à lancer |
+| 7 | Bascule : import des données, exécutable, suppression du Python | SPEC-69 | ✅ |
 
 ### SPEC-61 — Phase 0 : socle, banc de parité, spike scraping, mesures de référence
 
@@ -238,7 +238,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 377 | Import définitif, scrape et entraînement Rust par @pj35 ; début de `BASCULE.md` | 1 | 376 | ✅ 2026-12-18 : import écrits = lus (1 alerte, pool `custom`), scrape 843 pages en 93 s, modèle `wp-321ece3f` |
 | 378 | Période d'usage (2 semaines ou 20 parties), incidents corrigés au fil de l'eau | 2 | 377 | ✅ 32 parties, incident n° 1 clos par @pj35 le 2026-12-27 |
 | 379 | Tag `python-final`, suppression du Python, cas de parité déplacés, CI Python retirée | 5 | 378 | ✅ `parity.db` gardée pour les tests |
-| 380 | Docs et règles réécrites, ADR-005 terminé, `TODO.md`, CHANGELOG ; release 10.0.0 par `/release` | 3 | 379 | 🟠 docs faites, release 10.0.0 par `/release` à lancer |
+| 380 | Docs et règles réécrites, ADR-005 terminé, `TODO.md`, CHANGELOG ; release 10.0.0 par `/release` | 3 | 379 | ✅ |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 

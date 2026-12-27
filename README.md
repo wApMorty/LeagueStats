@@ -16,7 +16,7 @@ Pendant le champion select, le coach lit la draft dans le client LoL et classe l
 (un pool par poste, choisi selon le poste qui t'est assigné) selon la victoire prédite face à la composition adverse : force de chaque champion sur sa lane,
 duels et synergies, avec des poids calibrés sur des dizaines de milliers de parties classées. Il peut anticiper
 la réponse de ton vis-à-vis tant qu'il n'est pas posé, et tient compte de ton niveau sur chaque champion, tiré de tes propres parties : un champion
-sur lequel tu performes mal ne passe en tête que si la draft le justifie vraiment. Une stratégie règle le poids de chacun de ces critères : tu passes de l'une à l'autre d'un clic pendant la draft, et tu définis les tiennes sur l'écran Stratégies. Par défaut, la stratégie Arbre classe ton pool selon ce que chaque champion apporte face à la draft posée (duels, synergies), plus son exposition au counter des lanes ennemies pas encore choisies : même pické tard sans voir ton vis-à-vis, tu restes protégé ; l'écran Pool affiche l'arbre qui en découle. Tant que l'ordre de pick peut s'échanger, il te dit aussi quelle place viser pour ton poste. En phase de bans, il chiffre les menaces qui pèsent sur ta pool. Un clic suffit pour survoler ou
+sur lequel tu performes mal ne passe en tête que si la draft le justifie vraiment. Une stratégie règle le poids de chacun de ces critères : tu passes de l'une à l'autre d'un clic pendant la draft, et tu définis les tiennes sur l'écran Stratégies. Par défaut, la stratégie Arbre classe ton pool selon ce que chaque champion apporte face à la draft posée (duels, synergies), plus son exposition au counter des lanes ennemies pas encore choisies : même pické tard sans voir ton vis-à-vis, tu restes protégé ; l'écran Pool affiche l'arbre qui en découle. Tant que l'ordre de pick peut s'échanger, il te dit aussi à quel allié demander l'échange, ou de garder ta place, selon ce qu'y gagne toute l'équipe. En phase de bans, il chiffre les menaces qui pèsent sur ta pool. Un clic suffit pour survoler ou
 verrouiller. Au verrouillage, il écrit dans le client les runes et sorts les plus joués par les
 one-tricks de ton champion, affinés contre ton adversaire direct, et trois builds dans le shop, classées
 par leur avantage contre lui. Tu peux aussi comparer les trois
@@ -150,4 +150,4 @@ LeagueStats Coach n'est ni approuvé ni sponsorisé par Riot Games et ne reflèt
 Games ni de quiconque ayant participé à la production ou à la gestion de League of Legends. League of
 Legends et Riot Games sont des marques ou des marques déposées de Riot Games, Inc.
 
-**Version** : 9.4.0
+**Version** : 10.0.0
