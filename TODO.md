@@ -1,6 +1,6 @@
 # TODO — LeagueStats Coach
 
-**Mis à jour** : 2026-12-27 (bascule vers Rust), 2026-11-10 d'après la roadmap de [`docs/AUDIT_2026_11.md`](docs/AUDIT_2026_11.md) §9.
+**Mis à jour** : 2026-12-27 (bascule vers Rust, puis thème Cercle : chantier 3.7, mené avant 1.1), 2026-11-10 d'après la roadmap de [`docs/AUDIT_2026_11.md`](docs/AUDIT_2026_11.md) §9.
 **Cap** (retenu par @pj35 le 2026-11-10) : consolider puis pivoter vers un « coach de résultats ».
 Le moteur de draft est gelé, hors les deux expériences de l'horizon 2.
 
@@ -259,10 +259,25 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 3.4 | Trancher le groupe « Client » de la navigation (Profil, Historique, Collection, Lobby, Social) et regrouper : Jouer · Progresser · Préparer · Système (audit §5.4) | 3 | ⬜ |
 | 3.5 | Scrape : expliquer 109 → 163 min, livrer les 4 workers mesurés (×3,9) ; renommer `CURRENT_PATCH = "14"` (fenêtre de 14 jours, pas un patch) | 3 | ✅ 94 à 101 s en Rust |
 | 3.6 | Docs : index des specs en une ligne par spec, `ROADMAP_2026.md` archivé, durée de scrape corrigée dans `CLAUDE.md`, seuil de couverture relevé à 80 %, `CHANGELOG.md` scindé par version majeure, `data/winprob_model.backup-*.json` ignoré par git | 3 | ⬜ |
+| 3.7 | **Thème « Cercle d'invocation »** ([SPEC-70](docs/specs/SPEC-70-theme-cercle-d-invocation.md)) : second thème, par défaut à la clôture, draft en grand cercle. Fait maintenant, avant 1.1 (@pj35, 2026-12-27) | 26 | ⬜ |
 
 Mineurs relevés par l'audit, à glisser dans un chantier voisin : police à 13 px minimum pour tout
 texte porteur d'un chiffre (64 déclarations ≤ 12 px), focus clavier visible, captures du README
 du 16 octobre, cinq `execute(f"...")` sur identifiants en liste blanche.
+
+### SPEC-70 — Thème « Cercle d'invocation » (chantier 3.7)
+
+Rédigée le 2026-12-27 ; arbitrages validés par @pj35 le 2026-12-27.
+
+| # | Tâche | Pts | Dépend de | État |
+|---|---|---:|---|---|
+| 381 | Jetons : couleurs de `style.css` et de `runes.rs` nommées, camp et valeur séparés, test `theme.rs` ; captures « avant » d'abord | 5 | — | ⬜ |
+| 382 | Sélecteur : `theme.js`, `ThemeMode`, choix au pied de la navigation, `localStorage`, tests | 2 | — | ⬜ |
+| 383 | Couleurs des graphiques (`themed`) et palette de `motion.js` lue dans `--fx-*`, tests | 3 | 381, 382 | ⬜ |
+| 384 | Palette Cercle : bloc de jetons, règles propres au thème, tests de complétude et de contraste | 3 | 381, 382 | ⬜ |
+| 385 | `cargo xtask shots` : `--theme`, clic, contrôle des chevauchements ; variantes de scènes, tests | 5 | 382 | ⬜ |
+| 386 | Draft en grand cercle : `slot_logic.rs`, `data-slot`, `--p`, CSS, tests | 5 | 384, 385 | ⬜ |
+| 387 | Animations vérifiées, Cercle par défaut, CHANGELOG, statuts ; recette à @pj35 | 3 | 383, 386 | ⬜ |
 
 ---
 

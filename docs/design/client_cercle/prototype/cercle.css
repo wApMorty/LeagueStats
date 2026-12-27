@@ -1,0 +1,116 @@
+/* ===== Prototype 1a, partie propre au thème ===== */
+:root { --bg: oklch(0.155 0.025 275); --bg-chrome: oklch(0.125 0.022 275); --bg-nav: oklch(0.125 0.022 275);
+  --surface: oklch(0.195 0.03 277); --surface-2: oklch(0.182 0.028 277); --surface-pop: oklch(0.235 0.034 278);
+  --ink: oklch(0.94 0.015 85); --ink-2: oklch(0.83 0.018 285); --muted: oklch(0.74 0.02 280); --muted-2: oklch(0.68 0.025 280);
+  --copper: oklch(0.82 0.11 85); --gold: oklch(0.82 0.11 85); --mint: oklch(0.78 0.13 155); --rose: oklch(0.72 0.14 22);
+  --magenta: oklch(0.72 0.14 22); --blue: oklch(0.76 0.11 210); --violet: oklch(0.82 0.05 285);
+  --ally: oklch(0.76 0.11 210); --foe: oklch(0.72 0.14 22); --rule: oklch(0.82 0.11 85 / 0.18); }
+.titlebar { background: var(--bg-chrome); }
+.titlebar::after { background: oklch(0.82 0.11 85 / 0.22); }
+.nav { background: var(--bg-nav); border-right-color: oklch(0.82 0.11 85 / 0.14); }
+.nav-group { --h: 85 !important; }
+.nav-title { color: var(--muted-2); }
+.nav-item[aria-current="page"] { background: oklch(0.82 0.11 85 / 0.1); box-shadow: inset 0 0 0 1px oklch(0.82 0.11 85 / 0.28); }
+.page { background: radial-gradient(circle at 55% 45%, oklch(0.215 0.04 280) 0%, var(--bg) 62%); background-attachment: local; }
+.draft-stage .d-ally-ink, .d-stage-ally { color: var(--ally); }
+.draft-stage { background: radial-gradient(circle at 500px 522px, oklch(0.225 0.045 280) 0%, var(--bg) 640px); }
+.d-loadout { background: oklch(0.14 0.024 276); border-left-color: oklch(0.82 0.11 85 / 0.16); }
+.g-overlay { background: oklch(0.13 0.022 275 / 0.98); }
+.d-card { --hc: var(--gold) !important; }
+.d-ghost { border-color: oklch(0.82 0.11 85 / 0.45); background: transparent; color: oklch(0.88 0.08 85); }
+
+/* Grand cercle : les deux sceaux partagent un centre (500, 522), vis-à-vis à la même hauteur */
+.d-seal { left: 240px !important; top: 262px; }
+.d-seal-foe .d-seal-fx { display: none; }
+.d-rings { left: -115px; top: -115px; width: 750px; height: 750px; }
+.d-pentacle { left: -50px; top: -50px; width: 620px; height: 620px; }
+.d-pent-glow { fill: none; }
+.d-pent-circle { stroke: oklch(0.82 0.11 85 / 0.3); }
+.d-pent-star { stroke: oklch(0.82 0.11 85 / 0.32); }
+.d-ring-text { fill: oklch(0.82 0.11 85 / 0.42); }
+/* centre local 260, rayon 300, portrait 92 */
+.d-member-ally .d-portrait { border-color: var(--ally); }
+.d-seal-ally .d-member { --l: var(--x) !important; --t: var(--y) !important; }
+.d-seal-foe .d-member { --l: var(--x) !important; --t: var(--y) !important; }
+.d-seal-ally .d-member:nth-child(2) { --x: -40px; --y: 55px; }
+.d-seal-ally .d-member:nth-child(3) { --x: -86px; --y: 214px; }
+.d-seal-ally .d-member:nth-child(4) { --x: -40px; --y: 373px; }
+.d-seal-ally .d-member:nth-child(5) { --x: 82px; --y: 484px; }
+.d-seal-foe .d-member:nth-child(2) { --x: 346px; --y: -56px; }
+.d-seal-foe .d-member:nth-child(3) { --x: 468px; --y: 55px; }
+.d-seal-foe .d-member:nth-child(4) { --x: 514px; --y: 214px; }
+.d-seal-foe .d-member:nth-child(5) { --x: 468px; --y: 373px; }
+.d-seal-foe .d-member:nth-child(6) { --x: 346px; --y: 484px; }
+.d-me { left: 76px; top: -62px; }
+.d-me-caption { left: auto; right: calc(100% + 18px); text-align: right; }
+.d-name, .d-caption .d-sub { background: oklch(0.175 0.03 277 / 0.92); }
+.d-name-me { background: none; }
+
+/* Sceau central : la win chance en arc */
+.d-balance { left: 370px; top: 392px; width: 260px; height: 260px; justify-content: center; z-index: 1; }
+.d-balance::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--ally) calc(var(--p, .5) * 100%), oklch(0.72 0.14 22 / 0.5) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 11px), #000 calc(100% - 10px)); }
+.d-balance::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: oklch(0.14 0.024 276 / 0.94); z-index: -1;
+  border: 1px solid oklch(0.82 0.11 85 / 0.22); }
+.d-gauge { display: none; }
+.d-bal-pct { order: 1; margin-top: 4px; font-size: 60px; color: var(--ink); text-shadow: 0 0 30px oklch(0.76 0.11 210 / 0.5); }
+.d-bal-label { order: 0; margin: 0; }
+.d-bal-note { order: 2; max-width: 190px; }
+.d-bal-foe { order: 3; margin-top: 6px; }
+
+/* Panneau de décision : recommandations, bans ou skins, au même endroit */
+.d-row { left: 1000px; width: 460px; top: 112px; bottom: 22px; }
+.d-row-head, .d-row-actions { display: contents; }
+.d-row-titles { order: 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.d-strategies { order: 1; margin-top: 12px; }
+.d-strategies button { flex: 1; }
+.d-cards { order: 2; grid-template-columns: 1fr; gap: 8px; }
+.d-skins { order: 2; flex-wrap: wrap; overflow: hidden auto; flex: 1; align-content: flex-start; }
+.d-advice { order: 3; margin: auto 0 12px; }
+.d-row-actions > .d-ghost { order: 4; justify-content: center; margin-bottom: 10px; }
+.d-act, .d-done { order: 5; }
+.d-act { height: 56px; border-radius: 8px; font-size: 17px; }
+.d-card { height: 116px; padding: 12px 16px; }
+.d-card-line, .d-card-corner { display: none !important; }
+.d-card-text { margin-top: 6px; padding-right: 84px; }
+.d-card-state { position: absolute; right: 16px; bottom: 8px; font-size: 12px; }
+.d-pick-advice { left: 640px; top: 118px; }
+.d-swap-banner { left: 230px; top: 108px; }
+.d-toast, .draft-alert { left: 500px; }
+.d-splash { width: 1000px; }
+
+/* Partie trouvée : deux camps face à face plutôt que menthe et magenta */
+.f-star, .f-circle, .f-star-glow { stroke: var(--gold); }
+.f-pillar { background: linear-gradient(90deg, transparent, oklch(0.76 0.11 210 / 0.16) 25%, oklch(0.94 0.05 85 / 0.24) 50%, oklch(0.72 0.14 22 / 0.16) 75%, transparent); }
+.f-count { stroke: var(--gold); }
+.f-accept { background: var(--gold); box-shadow: 0 0 40px oklch(0.82 0.11 85 / 0.4); }
+/* --- 2e passe : portraits posés sur la bande runique, légendes à l'extérieur --- */
+.d-rings { left: -62px; top: -62px; width: 644px; height: 644px; }
+.d-pentacle { left: 5px; top: 5px; width: 510px; height: 510px; }
+.d-seal-ally .d-member:nth-child(2) { --x: -32px; --y: 60px; }
+.d-seal-ally .d-member:nth-child(3) { --x: -76px; --y: 214px; }
+.d-seal-ally .d-member:nth-child(4) { --x: -32px; --y: 368px; }
+.d-seal-ally .d-member:nth-child(5) { --x: 87px; --y: 475px; }
+.d-seal-foe .d-member:nth-child(2) { --x: 341px; --y: -47px; }
+.d-seal-foe .d-member:nth-child(3) { --x: 460px; --y: 60px; }
+.d-seal-foe .d-member:nth-child(4) { --x: 504px; --y: 214px; }
+.d-seal-foe .d-member:nth-child(5) { --x: 460px; --y: 368px; }
+.d-seal-foe .d-member:nth-child(6) { --x: 341px; --y: 475px; }
+.d-me { left: 81px; top: -53px; }
+.d-caption { top: 50%; left: auto; margin: 0; width: 146px; transform: translateY(-50%); }
+.d-member-ally .d-caption { right: calc(100% + 12px); text-align: right; }
+.d-member-enemy .d-caption { left: calc(100% + 12px); text-align: left; }
+.d-name, .d-caption .d-sub { background: none; padding: 0; }
+.d-caption .d-sub { margin: 0; letter-spacing: 0.08em; }
+.d-member-ally .d-sub { margin-left: auto; }
+.d-member-ally .d-swaps { justify-content: flex-end; flex-wrap: wrap; }
+.d-member-enemy .d-order { left: auto; right: -6px; }
+.d-pick-advice { left: 360px; top: 158px; }
+.d-card { height: 122px; }
+.goal-grid .goal-card { --hue: 85 !important; }
+.goal-grid .goal-card + .goal-card { --hue: 210 !important; }
+/* --- 3e passe : l'or dit la sélection partout --- */
+.role-chip { --hue: 85 !important; }
+.g-chip { --h: 85 !important; }
+.d-row-title { font-size: 27px; white-space: nowrap; }
