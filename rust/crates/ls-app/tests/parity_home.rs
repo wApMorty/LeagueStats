@@ -26,7 +26,7 @@ use ls_parity::{cases, check_output};
 use serde_json::Value;
 
 fn parity_db() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/parity/parity.db")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/parity/parity.db")
 }
 
 /// Objectifs synthétiques de l'entrée : par poste et métrique `[moyenne, écart-type, n, source]`,

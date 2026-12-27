@@ -16,7 +16,7 @@ use serde_json::json;
 
 /// Dossier des fixtures de parité du dépôt.
 fn fixtures() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/parity")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/parity")
 }
 
 /// Base en mémoire avec le référentiel de `parity.db`.

@@ -27,8 +27,7 @@ use serde_json::Value;
 async fn matrix() -> MatchupMatrix {
     let dst = Db::open_in_memory().await.unwrap();
     let src = LegacySource {
-        db: PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../tests/fixtures/parity/parity.db"),
+        db: PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/parity/parity.db"),
         json_dir: None,
         model: None,
     };

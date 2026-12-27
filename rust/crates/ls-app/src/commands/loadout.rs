@@ -347,7 +347,7 @@ mod tests {
     /// Les arbres du client relevé (`tests/fixtures/lcu_forms/styles.json`), au format de Data Dragon.
     fn styles() -> Vec<Value> {
         let raw: Vec<Value> = serde_json::from_str(include_str!(
-            "../../../../../tests/fixtures/lcu_forms/styles.json"
+            "../../../../tests/fixtures/lcu_forms/styles.json"
         ))
         .unwrap();
         raw.iter()

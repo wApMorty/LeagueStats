@@ -234,7 +234,7 @@ fn run() -> Result<()> {
         Some("shots") => shots::run(&args[1..]),
         Some("dist") => dist(),
         _ => Err(anyhow!(
-            "usage : cargo xtask layers | cargo xtask dist | cargo xtask shots [--all | --screens a,b [--python]] [--out dossier]"
+            "usage : cargo xtask layers | cargo xtask dist | cargo xtask shots [--screens a,b] [--out dossier]"
         )),
     }
 }

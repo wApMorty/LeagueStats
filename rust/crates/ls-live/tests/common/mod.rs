@@ -211,7 +211,7 @@ pub fn rune_styles() -> Value {
 
 /// Dossier des données de test du dépôt.
 pub fn fixtures() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures")
 }
 
 /// Base en mémoire remplie du référentiel de `tests/fixtures/parity/parity.db`.

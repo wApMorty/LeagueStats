@@ -170,7 +170,7 @@ mod tests {
 
     fn crawl_parity() -> PathBuf {
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../tests/fixtures/parity/crawl_parity.db")
+            .join("../../tests/fixtures/parity/crawl_parity.db")
     }
 
     #[tokio::test]

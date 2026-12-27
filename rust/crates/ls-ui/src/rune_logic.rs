@@ -174,7 +174,7 @@ mod tests {
     /// Les arbres du LCU relevé, au format que le navigateur reçoit (`tests/test_client_draft.py`).
     fn styles() -> Vec<RuneStyle> {
         let raw: Vec<Value> = serde_json::from_str(include_str!(
-            "../../../../tests/fixtures/lcu_forms/styles.json"
+            "../../../tests/fixtures/lcu_forms/styles.json"
         ))
         .unwrap();
         raw.iter()

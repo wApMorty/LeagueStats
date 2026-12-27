@@ -41,7 +41,7 @@ const SUMMONER: &str = "/lol-summoner/v1/current-summoner";
 
 fn fixture(name: &str) -> Value {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../tests/fixtures/spike_gameplay")
+        .join("../../tests/fixtures/spike_gameplay")
         .join(name);
     serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
 }

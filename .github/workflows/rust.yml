@@ -4,12 +4,10 @@ on:
   push:
     paths:
       - 'rust/**'
-      - 'tests/fixtures/parity/**'
       - '.github/workflows/rust.yml'
   pull_request:
     paths:
       - 'rust/**'
-      - 'tests/fixtures/parity/**'
       - '.github/workflows/rust.yml'
 
 # Cancel in-progress runs for same PR/branch (saves CI time)

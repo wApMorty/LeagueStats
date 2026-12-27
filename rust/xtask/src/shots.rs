@@ -1,14 +1,13 @@
-//! `cargo xtask shots` (SPEC-67 §4.3) : les écrans de `ls-ui` en mode `demo` et ceux du client Python,
-//! capturés aux deux tailles par un navigateur headless, côte à côte dans `index.html`.
+//! `cargo xtask shots` (SPEC-67 §4.3) : les écrans de `ls-ui` en mode `demo`, capturés aux deux tailles
+//! par un navigateur headless et rangés dans `index.html`.
 //!
-//! Le front se sert par `trunk serve --features demo` ; le client Python par `demo_views.py --serve`
-//! (faux LCU, base de test). Jamais de fenêtre visible, jamais le vrai client. Seuls les processus
-//! lancés ici sont arrêtés, même en cas d'erreur (`kill_on_drop`, puis arrêt explicite).
+//! Le front se sert par `trunk serve --features demo`. Jamais de fenêtre visible, jamais le vrai client.
+//! Seuls les processus lancés ici sont arrêtés, même en cas d'erreur (`kill_on_drop`, puis arrêt
+//! explicite).
 
 use std::fmt::Write as _;
 use std::net::TcpListener;
 use std::path::{Path, PathBuf};
-use std::process::Stdio;
 use std::time::Duration;
 
 use anyhow::{Context, Result, anyhow, bail};
@@ -20,17 +19,13 @@ use chromiumoxide::cdp::browser_protocol::emulation::{
 use chromiumoxide::cdp::browser_protocol::page::CaptureScreenshotFormat;
 use chromiumoxide::page::{Page, ScreenshotParams};
 use futures::StreamExt;
-use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::net::TcpStream;
 use tokio::process::{Child, Command};
-use tokio::sync::oneshot;
 
 /// Tailles de capture, en pixels : la fenêtre réelle sous Komorebi, puis la taille d'ouverture.
 const SIZES: [(u32, u32); 2] = [(1906, 972), (1280, 800)];
 /// Compilation WASM de `trunk serve` : au plus ce délai avant que son port ne réponde.
 const BUILD_TIMEOUT: Duration = Duration::from_mins(20);
-/// Démarrage d'une scène du client Python : au plus ce délai avant son URL.
-const PYTHON_TIMEOUT: Duration = Duration::from_mins(3);
 /// Arrêt d'un processus que la commande a lancé : délai avant de le tuer.
 const STOP_GRACE: Duration = Duration::from_secs(15);
 /// Pas entre deux lectures de l'état de la page.
@@ -41,8 +36,6 @@ const SETTLE_STABLE_POLLS: u32 = 3;
 const SETTLE_TIMEOUT: Duration = Duration::from_secs(45);
 /// Écrans, images et index : dossier par défaut, depuis la racine du dépôt.
 const DEFAULT_OUT: &str = "docs/migration/shots";
-/// Interpréteur du client Python, sauf variable d'environnement `PYTHON`.
-const DEFAULT_PYTHON: &str = "python";
 
 /// Une scène de `demo/` : l'écran qu'elle montre et la route où la page la dessine.
 struct Scene {
@@ -51,9 +44,7 @@ struct Scene {
     route: &'static str,
 }
 
-/// Les écrans, dans l'ordre de l'index ; `route` est celle du scénario de `scripts/demo/`, sauf `file` :
-/// la file se montre dans la barre de titre de l'accueil (`ROUTES` de `demo_views.py`). Les scènes des écrans
-/// de la phase 6b sont celles de `SCREENS` de `demo_views.py`, avec leur route.
+/// Les écrans, dans l'ordre de l'index. `file` se montre dans la barre de titre de l'accueil.
 const SCENES: [Scene; 30] = [
     Scene {
         screen: "home",
@@ -141,7 +132,7 @@ const SCENES: [Scene; 30] = [
         name: "parties",
         route: "/parties",
     },
-    // La page de la dernière partie de la démo (`DEMO_GAME` de `scripts/parity/client_games.py`).
+    // La page de la dernière partie de la démo.
     Scene {
         screen: "game",
         name: "partie",
@@ -168,7 +159,7 @@ const SCENES: [Scene; 30] = [
         name: "calibrage",
         route: "/calibration",
     },
-    // La page d'une partie de l'historique : `DEMO_GAME` de `scripts/parity/client_lol.py`.
+    // La page d'une partie de l'historique.
     Scene {
         screen: "profile",
         name: "profil",
@@ -215,25 +206,18 @@ const SCENES: [Scene; 30] = [
 /// Fond derrière l'overlay, dont la page est transparente : sans lui, du texte blanc sur du blanc.
 const OVERLAY_BACKDROP: (u8, u8, u8) = (40, 50, 60);
 
-/// Ce que dit l'index à la place de l'overlay Python.
-const OVERLAY_PYTHON_NOTE: &str =
-    "Fenêtre tkinter transparente : elle ne se capture pas en headless.";
-
 /// Demande de l'utilisateur.
 #[derive(Debug, PartialEq, Eq)]
 struct Options {
     screens: Vec<String>,
     out: PathBuf,
-    python: bool,
 }
 
-/// Lit `--screens a,b`, `--out dossier`, `--python` et `--all` (tous les écrans, les deux clients) ;
-/// tous les écrans et `docs/migration/shots` par défaut.
+/// Lit `--screens a,b` et `--out dossier` ; tous les écrans et `docs/migration/shots` par défaut.
 fn parse(args: &[String], root: &Path) -> Result<Options> {
     let mut options = Options {
         screens: Vec::new(),
         out: root.join(DEFAULT_OUT),
-        python: false,
     };
     let mut it = args.iter();
     while let Some(flag) = it.next() {
@@ -243,11 +227,6 @@ fn parse(args: &[String], root: &Path) -> Result<Options> {
                 options.screens = list.split(',').map(str::to_owned).collect();
             }
             "--out" => options.out = it.next().context("--out sans valeur")?.into(),
-            "--python" => options.python = true,
-            "--all" => {
-                options.screens.clear();
-                options.python = true;
-            }
             other => bail!("argument inconnu : {other}"),
         }
     }
@@ -277,8 +256,8 @@ fn screens() -> Vec<&'static str> {
 }
 
 /// Nom du fichier d'une capture.
-fn file_name(scene: &str, (width, height): (u32, u32), side: &str) -> String {
-    format!("{scene}-{width}x{height}-{side}.png")
+fn file_name(scene: &str, (width, height): (u32, u32)) -> String {
+    format!("{scene}-{width}x{height}.png")
 }
 
 /// La racine du dépôt (le workspace Rust est `rust/`).
@@ -344,41 +323,6 @@ async fn serve_front(root: &Path, port: u16) -> Result<Child> {
     }
 }
 
-/// Le client Python sur une scène (`demo_views.py --serve`) : le processus et l'URL de la scène.
-async fn serve_python(root: &Path, scene: &str) -> Result<(Child, String)> {
-    let python = std::env::var("PYTHON").unwrap_or_else(|_| DEFAULT_PYTHON.to_owned());
-    let mut child = Command::new(python)
-        .args(["-m", "scripts.parity.demo_views", "--serve", scene])
-        .current_dir(root)
-        .env("PYTHONIOENCODING", "utf-8")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .kill_on_drop(true)
-        .spawn()
-        .context("lancement de Python")?;
-    let stdout = child.stdout.take().context("sortie de Python absente")?;
-    let (send, receive) = oneshot::channel();
-    // Lit jusqu'au bout : un tube plein bloquerait Python. La première ligne `http` est l'URL.
-    tokio::spawn(async move {
-        let mut send = Some(send);
-        let mut lines = BufReader::new(stdout).lines();
-        while let Ok(Some(line)) = lines.next_line().await {
-            if line.starts_with("http")
-                && let Some(send) = send.take()
-            {
-                send.send(line.trim().to_owned()).ok();
-            }
-        }
-    });
-    match tokio::time::timeout(PYTHON_TIMEOUT, receive).await {
-        Ok(Ok(url)) => Ok((child, url)),
-        other => {
-            stop(&mut child).await;
-            bail!("le client Python n'a pas donné d'URL pour « {scene} » ({other:?})")
-        }
-    }
-}
-
 /// Lit l'état de la page : chargée, images en attente, nombre d'éléments, barre de titre (ou ligne de
 /// l'overlay) dessinée.
 const STATE_JS: &str = r"async () => {
@@ -414,8 +358,8 @@ async fn settle(page: &Page, url: &str) -> Result<()> {
     Ok(())
 }
 
-/// Capture `url` à chaque taille, en `<out>/<scene>-<l>x<h>-<side>.png`.
-async fn capture(browser: &Browser, url: &str, out: &Path, scene: &str, side: &str) -> Result<()> {
+/// Capture `url` à chaque taille, en `<out>/<scene>-<l>x<h>.png`.
+async fn capture(browser: &Browser, url: &str, out: &Path, scene: &str) -> Result<()> {
     for size in SIZES {
         let page = browser.new_page("about:blank").await?;
         let metrics =
@@ -436,11 +380,11 @@ async fn capture(browser: &Browser, url: &str, out: &Path, scene: &str, side: &s
         let params = ScreenshotParams::builder()
             .format(CaptureScreenshotFormat::Png)
             .build();
-        page.save_screenshot(params, out.join(file_name(scene, size, side)))
+        page.save_screenshot(params, out.join(file_name(scene, size)))
             .await?;
         page.close().await?;
     }
-    println!("[OK] {scene} ({side})");
+    println!("[OK] {scene}");
     Ok(())
 }
 
@@ -452,53 +396,32 @@ fn selected(options: &Options, demo: &Path) -> Vec<&'static Scene> {
         .filter(|scene| {
             let present = demo.join(format!("{}.json", scene.name)).exists();
             if !present {
-                println!(
-                    "[INFO] {} : pas de données demo/, côté Rust ignoré",
-                    scene.name
-                );
+                println!("[INFO] {} : pas de données demo/, écran ignoré", scene.name);
             }
             present
         })
         .collect()
 }
 
-/// Une cellule de l'index : l'image (son `alt` dit qu'elle manque si le PNG n'a pas été généré).
-fn cell(scene: &str, dims: (u32, u32), side: &str) -> String {
-    let name = file_name(scene, dims, side);
-    format!(
-        "<a href=\"{name}\"><img src=\"{name}\" alt=\"{scene} {side} : capture absente\" loading=\"lazy\"></a>"
-    )
-}
-
-/// `index.html` : une ligne par écran, scène et taille, Rust à gauche, Python à droite. Il ne dépend
-/// pas des PNG présents (ils ne sont pas commités) : le fichier est le même d'une exécution à l'autre.
+/// `index.html` : une image par écran, scène et taille. Il ne dépend pas des PNG présents (ils ne sont
+/// pas commités) : le fichier est le même d'une exécution à l'autre.
 fn index_html() -> String {
     let mut html = String::from(concat!(
         "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n",
-        "<title>Captures LeagueStats : Rust et Python</title>\n<style>\n",
+        "<title>Captures LeagueStats</title>\n<style>\n",
         "body{background:#111;color:#ddd;font:14px sans-serif;margin:1rem}\n",
-        "table{border-collapse:collapse;width:100%}\n",
-        "th,td{border:1px solid #333;padding:.4rem;vertical-align:top;width:50%}\n",
-        "img{max-width:100%;height:auto}\n.missing{color:#888;font-style:italic}\n",
-        "</style>\n</head>\n<body>\n<h1>Captures LeagueStats : Rust et Python</h1>\n",
-        "<p>Générées par <code>cargo xtask shots --python</code> (SPEC-67) dans ce dossier ; les PNG ",
-        "ne sont pas commités. Écran absent d'un côté : l'image manque.</p>\n",
+        "img{max-width:100%;height:auto;border:1px solid #333}\n",
+        "</style>\n</head>\n<body>\n<h1>Captures LeagueStats</h1>\n",
+        "<p>Générées par <code>cargo xtask shots</code> (SPEC-67) dans ce dossier ; les PNG ",
+        "ne sont pas commités.</p>\n",
     ));
     for scene in &SCENES {
         for size in SIZES {
-            let python = if scene.screen == "overlay" {
-                format!("<p class=\"missing\">{OVERLAY_PYTHON_NOTE}</p>")
-            } else {
-                cell(scene.name, size, "python")
-            };
+            let name = file_name(scene.name, size);
             let _ = write!(
                 html,
-                "<h2>{} · {} · {}×{}</h2>\n<table>\n<tr><th>Rust</th><th>Python</th></tr>\n<tr><td>{}</td><td>{python}</td></tr>\n</table>\n",
-                scene.screen,
-                scene.name,
-                size.0,
-                size.1,
-                cell(scene.name, size, "rust"),
+                "<h2>{} · {} · {}×{}</h2>\n<a href=\"{name}\"><img src=\"{name}\" alt=\"{} : capture absente\" loading=\"lazy\"></a>\n",
+                scene.screen, scene.name, size.0, size.1, scene.name,
             );
         }
     }
@@ -506,8 +429,7 @@ fn index_html() -> String {
     html
 }
 
-/// Lance le front, le navigateur et, avec `--python`, le client Python ; capture, puis arrête ce qui a
-/// été lancé.
+/// Lance le front et le navigateur, capture, puis arrête ce qui a été lancé.
 async fn shots(options: &Options, root: &Path) -> Result<()> {
     std::fs::create_dir_all(&options.out).context("création du dossier de sortie")?;
     let demo = root.join("rust").join("crates").join("ls-ui").join("demo");
@@ -539,26 +461,8 @@ async fn shots(options: &Options, root: &Path) -> Result<()> {
             "http://127.0.0.1:{port}{}?scene={}",
             scene.route, scene.name
         );
-        if let Err(error) = capture(&browser, &url, &options.out, scene.name, "rust").await {
-            failures.push(format!("{} (Rust) : {error:#}", scene.name));
-        }
-    }
-    if options.python {
-        for scene in SCENES.iter().filter(|s| s.screen != "overlay") {
-            if !options.screens.iter().any(|s| s == scene.screen) {
-                continue;
-            }
-            match serve_python(root, scene.name).await {
-                Ok((mut child, url)) => {
-                    if let Err(error) =
-                        capture(&browser, &url, &options.out, scene.name, "python").await
-                    {
-                        failures.push(format!("{} (Python) : {error:#}", scene.name));
-                    }
-                    stop(&mut child).await;
-                }
-                Err(error) => failures.push(format!("{} (Python) : {error:#}", scene.name)),
-            }
+        if let Err(error) = capture(&browser, &url, &options.out, scene.name).await {
+            failures.push(format!("{} : {error:#}", scene.name));
         }
     }
 
@@ -630,24 +534,21 @@ mod tests {
             ]
         );
         assert_eq!(options.out, Path::new("/depot").join(DEFAULT_OUT));
-        assert!(!options.python);
     }
 
     #[test]
     fn les_options_se_lisent_et_un_ecran_inconnu_est_refuse() {
         let options = parse(
-            &args(&["--screens", "home,draft", "--out", "x", "--python"]),
+            &args(&["--screens", "home,draft", "--out", "x"]),
             Path::new("/"),
         )
         .unwrap();
         assert_eq!(options.screens, ["home", "draft"]);
         assert_eq!(options.out, Path::new("x"));
-        assert!(options.python);
         assert!(parse(&args(&["--screens", "inconnu"]), Path::new("/")).is_err());
         assert!(parse(&args(&["--vite"]), Path::new("/")).is_err());
         assert!(parse(&args(&["--out"]), Path::new("/")).is_err());
-        let all = parse(&args(&["--all"]), Path::new("/")).unwrap();
-        assert!(all.python && all.screens.len() == screens().len());
+        assert!(parse(&args(&["--python"]), Path::new("/")).is_err());
     }
 
     #[test]
@@ -663,12 +564,9 @@ mod tests {
     }
 
     #[test]
-    fn l_index_range_les_paires_et_dit_l_overlay_python() {
+    fn l_index_range_chaque_scene_aux_deux_tailles() {
         let html = index_html();
-        assert!(html.contains("accueil-1906x972-rust.png"));
-        assert!(html.contains("accueil-1906x972-python.png"));
-        assert!(!html.contains("overlay-1906x972-python.png"));
-        assert!(html.contains(OVERLAY_PYTHON_NOTE));
+        assert!(html.contains("accueil-1906x972.png"));
         for scene in &SCENES {
             for size in SIZES {
                 assert!(html.contains(&format!(

@@ -1,6 +1,7 @@
 //! Banc de parité `Python/Rust` : fixtures rejouées, comparateur. Dev-dependency seulement, `publish = false`.
 //!
-//! Les cas sont écrits par `scripts/parity/dump.py` dans `tests/fixtures/parity/cases/<sonde>/`.
+//! Les cas de `rust/tests/fixtures/parity/cases/<sonde>/` sont gelés : écrits par le client Python, supprimé
+//! à la bascule (tag `python-final`, `scripts/parity/`).
 //! Entiers, chaînes, booléens et ordre des tableaux sont comparés strictement ; les flottants à
 //! `Tolerance::float_abs` près. Un écart est signalé par son chemin JSON (`$.output[3].score`).
 
@@ -31,10 +32,9 @@ pub struct Case {
     pub file: PathBuf,
 }
 
-/// Dossier `tests/fixtures/parity/cases` du dépôt, depuis le `CARGO_MANIFEST_DIR` de ce crate.
+/// Dossier `tests/fixtures/parity/cases` du workspace, depuis le `CARGO_MANIFEST_DIR` de ce crate.
 fn cases_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("..")
         .join("..")
         .join("..")
         .join("tests")

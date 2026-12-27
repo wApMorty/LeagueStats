@@ -22,7 +22,7 @@ const OLAF_VS_MALPHITE: &str =
 
 /// Les arbres tels que le client les sert (`/lol-perks/v1/styles`).
 fn trees() -> Trees {
-    let raw = include_str!("../../../../tests/fixtures/lcu_forms/styles.json");
+    let raw = include_str!("../../../tests/fixtures/lcu_forms/styles.json");
     let styles: Value = serde_json::from_str(raw).unwrap();
     rune_trees(styles.as_array().unwrap())
 }

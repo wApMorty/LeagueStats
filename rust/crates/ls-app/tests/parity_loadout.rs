@@ -23,7 +23,6 @@ fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("..")
         .join("..")
-        .join("..")
 }
 
 /// La fixture `name`, réduite par `trim` quand elle est brute, telle quelle sinon (comme la sonde).

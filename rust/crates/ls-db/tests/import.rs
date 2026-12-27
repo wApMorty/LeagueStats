@@ -564,7 +564,7 @@ async fn referentiel_absent_avec_personnel_seul_refuse() {
 
 #[tokio::test]
 async fn parity_db_passe_en_referentiel_seul() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/parity");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/parity");
     let manifest: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(root.join("manifest.json")).unwrap())
             .unwrap();
@@ -869,7 +869,7 @@ async fn aller_retour_des_reglages_json() {
 
 /// `crawl_parity.db` du dépôt, depuis le `CARGO_MANIFEST_DIR` de ce crate.
 fn crawl_parity() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/parity/crawl_parity.db")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/parity/crawl_parity.db")
 }
 
 async fn crawl_games(db: &CrawlDb) -> i64 {

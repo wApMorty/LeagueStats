@@ -220,7 +220,7 @@ async fn database(input: &Value) -> (Db, i64) {
 
 fn model() -> WinModel {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../tests/fixtures/parity/winprob_model.json");
+        .join("../../tests/fixtures/parity/winprob_model.json");
     WinModel::from_json(&std::fs::read_to_string(path).unwrap()).unwrap()
 }
 

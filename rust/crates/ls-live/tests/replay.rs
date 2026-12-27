@@ -105,5 +105,8 @@ fn chaque_enregistrement_a_son_cas() {
         .iter()
         .map(|case| file_of(case).to_owned())
         .collect();
-    assert_eq!(recorded, replayed, "python -m scripts.parity.dump {PROBE}");
+    assert_eq!(
+        recorded, replayed,
+        "enregistrements et cas `{PROBE}` dépareillés"
+    );
 }

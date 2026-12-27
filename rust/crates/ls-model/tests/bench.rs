@@ -37,7 +37,7 @@ const LOAD_RUNS: usize = 5;
 const EVAL_RUNS: usize = 1000;
 
 fn fixtures() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/parity")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/parity")
 }
 
 fn median(mut values: Vec<Duration>) -> Duration {

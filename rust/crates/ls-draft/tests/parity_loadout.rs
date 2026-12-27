@@ -25,7 +25,6 @@ fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("..")
         .join("..")
-        .join("..")
 }
 
 /// Les cas d'une sonde, comparés un à un ; les écarts sont rapportés ensemble.
