@@ -427,7 +427,7 @@
       "plan": null,
       "points": 48,
       "state": "live",
-      "train_command": "python -m src.winprob.retrain --force"
+      "train_command": "ls-train --save"
     },
     "minimize": null,
     "set_motion": null,

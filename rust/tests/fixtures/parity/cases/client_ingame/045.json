@@ -767,7 +767,7 @@
   },
   "points": 40,
   "state": "live",
-  "train_command": "python -m src.winprob.retrain --force"
+  "train_command": "ls-train --save"
  },
  "probe": "client_ingame",
  "tolerance": {

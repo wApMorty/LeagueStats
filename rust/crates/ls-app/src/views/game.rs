@@ -40,7 +40,7 @@ const DEATHS: [&str; 2] = ["death", "death_solo"];
 /// Pourquoi la courbe manque sans timeline.
 const NO_TIMELINE: &str =
     "Pas de timeline pour cette partie : la courbe et l'impact ne sont pas calculables.";
-/// Pourquoi la courbe manque sans modèle (`ls-train` remplace `python -m src.winprob.retrain`).
+/// Pourquoi la courbe manque sans modèle.
 const NO_MODEL: &str = "Modèle de win chance absent : lance `ls-train --save` pour l'entraîner.";
 /// Pourquoi la courbe manque quand elle ne se trace pas.
 const NO_CURVE: &str = "Courbe indisponible pour cette partie.";

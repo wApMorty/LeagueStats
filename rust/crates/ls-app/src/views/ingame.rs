@@ -34,7 +34,7 @@ use super::plan::{GamePlan, duel_from_value, plan_view};
 use super::queue::truthy;
 
 /// Commande qui entraîne le modèle de win chance (`TRAIN_COMMAND`).
-const TRAIN_COMMAND: &str = "python -m src.winprob.retrain --force";
+const TRAIN_COMMAND: &str = "ls-train --save";
 
 /// Temps de jeu en `m:ss` (`clock`).
 #[must_use]
