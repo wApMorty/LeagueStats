@@ -1,7 +1,7 @@
 # ADR-005 — Réécrire LeagueStats Coach en Rust, en parallèle de la version Python
 
 **Date** : 2026-12-07
-**Statut** : Accepté (@pj35)
+**Statut** : Terminé le 2026-12-27 (accepté par @pj35 le 2026-12-07)
 
 ## Contexte
 
@@ -127,6 +127,10 @@ pour les flottants. Un écart est soit un bug Rust, soit un bug Python document�
   Client, lobby, banc d'animations) ; les 69 routes du client Python ont leur écran ou leur commande, vues
   égales au Python sur les sondes, captures de tous les écrans. Restent la recette
   ([RECETTE_6B.md](../migration/RECETTE_6B.md)), une actualisation et un arrêt réels, une semaine en Rust seul.
+
+- Phase 7 et bascule le 2026-12-27 (SPEC-69) : import définitif, 32 parties classées en Rust seul, bascule
+  actée par @pj35 avec deux écarts acceptés ([BASCULE.md](../migration/BASCULE.md)), Python supprimé (tag
+  `python-final`), cas de parité gelés sous `rust/tests/fixtures/`.
 
 - Les menus console (`src/ui`, `lol_coach.py`) ne sont pas portés.
 - Les phases 3 à 5 ne tournent en vrai qu'à la phase 6 : le banc de parité est leur seule garantie.

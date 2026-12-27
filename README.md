@@ -1,8 +1,6 @@
 # LeagueStats Coach
 
-[![CI/CD Pipeline](https://github.com/wApMorty/LeagueStats/actions/workflows/ci.yml/badge.svg)](https://github.com/wApMorty/LeagueStats/actions/workflows/ci.yml)
-[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Rust CI](https://github.com/wApMorty/LeagueStats/actions/workflows/rust.yml/badge.svg)](https://github.com/wApMorty/LeagueStats/actions/workflows/rust.yml)
 
 **Un coach de draft et de partie pour League of Legends.** Il lit ton champion select en direct, te dit
 quoi prendre contre qui, importe ta build au verrouillage, suit ta win chance pendant la partie et te
@@ -65,121 +63,85 @@ et la partie trouvée s'annonce en grand.
 
 ## En chiffres
 
-Base du 6 octobre 2026, statistiques LoLalytics au tier Master+ :
+Base du 27 décembre 2026, statistiques LoLalytics au tier Diamant+ :
 
 - **173** champions ;
-- **57 612** matchups : top 15 232, mid 12 825, jungle 11 414, support 10 000, bot 8 141 ;
-- builds des one-tricks lues sur OneTricks.gg ;
+- **57 336** matchups : top 14 459, mid 12 763, jungle 11 908, support 10 022, bot 8 184 ;
+- **48 584** synergies ;
+- builds des one-tricks lues sur OneTricks.gg, LoLalytics en repli ;
 - images et données de jeu tirées de Data Dragon.
-
-Le décompte vient de `docs/images/captures/manifest.json`, régénéré à chaque passe de captures.
 
 ## Essayer sans League of Legends
 
+Les écrans se servent dans un navigateur sur des données figées, avec des pseudos fictifs :
+
 ```bash
-python scripts/demo_client.py
+cd rust/crates/ls-ui
+trunk serve --features demo      # puis http://127.0.0.1:8080/?scene=accueil
 ```
 
-Le client s'ouvre sur un faux client LoL, avec des pseudos fictifs. Il enchaîne seul le profil, la file,
-la partie trouvée, la draft, une partie simulée de 25 minutes, puis la revue, en boucle. Les
-recommandations, la build et la win chance sont celles du vrai coach, calculées sur une copie
-temporaire de la base. `--scene draft-pick` fige une scène (`--liste` pour toutes les voir). Les
-captures de ce README se régénèrent avec `python scripts/capture_screens.py`.
+Les scènes sont les fichiers de `rust/crates/ls-ui/demo/`. `cargo xtask shots`, depuis `rust/`, les capture
+toutes en headless.
 
 ## Démarrage
 
+L'application est un exécutable portable, sans installation : `LeagueStatsCoach.exe` sous Windows,
+`leaguestats-coach` sous Linux (écrans hors partie seulement, League of Legends n'y tourne pas).
+
 ```bash
-pip install -r requirements.txt
-python lol_coach.py             # menus
-python lol_coach.py --client    # directement le client LeagueStats
+cd rust
+cargo install --locked trunk@0.22.2 tauri-cli@2.13.0
+rustup target add wasm32-unknown-unknown
+cargo xtask dist                 # construit l'exécutable dans LeagueStatsCoach_Release/
 ```
 
-Menu principal :
-
-1. **Draft Coach en temps réel** : suit le champion select dans la console. Il recommande picks et bans,
-   importe la build au verrouillage (désactivable : `draft_config.AUTO_IMPORT_LOADOUT`) et lance le coach
-   de gameplay après chaque partie classée (commandes `bilan` et `axe <métrique>`).
-2. **Mettre à jour les données** : liste des champions depuis l'API Riot.
-3. **Analyser des statistiques** : scrape les matchups (pool SoloQ ou tous les champions).
-4. **Analyse & Tournoi** : analyse statistique, coaching manuel de tournoi, bilan du coach de gameplay.
-5. **Constructeur d'équipe** : meilleures combinaisons de champions (duos, trios).
-6. **Gérer les pools** : pools de champions personnalisées.
-7. **Client LeagueStats** : la fenêtre native décrite plus haut.
-8. Quitter.
+La base SQLite, les images et les journaux vivent dans le dossier de données du système
+(`%APPDATA%\LeagueStatsCoach\data` sous Windows). Les migrations passent seules à l'ouverture.
 
 ## Mise à jour des données
 
-Les matchups sont scrapés sur LoLalytics avec Selenium et Firefox, en parallèle sur les cinq rôles. Un
-scrape complet prend environ **1 h 40** (109 min mesurées le 2026-10-06, 343 pages).
+Le bouton « Actualiser » de l'écran **Données** lit les matchups et les synergies sur LoLalytics, sans
+navigateur, puis refait les recalculs : environ **100 secondes** pour 847 pages (mesuré le 2026-12-27). Un
+scrape trop incomplet ou arrêté laisse les données en place. La mise à jour reste manuelle, par choix.
 
 ```bash
-python scripts/update_all.py
-```
-
-C'est l'implémentation de référence : contrôle de complétude, sauvegarde avant réécriture, journal
-dans `logs/update_all.log`. Le menu 3 et l'écran **Données** du client (bouton « Actualiser », avancement
-lane par lane) s'appuient sur le même pipeline ; un verrou `data/update.lock` empêche deux mises à jour
-simultanées. La mise à jour reste manuelle, par choix.
-
-## Distribution
-
-Exécutable Windows portable, sans Python sur le PC cible :
-
-```bash
-python build_app.py           # exécutable
-python create_package.py      # ZIP de distribution
+cargo run --release -p ls-update              # la même chose en console
+cargo run --release -p ls-train -- --save     # réentraîne la win chance
 ```
 
 ## Structure du projet
 
 ```
 LeagueStats/
-├── lol_coach.py           # point d'entrée
-├── build_app.py           # build de l'exécutable
-├── create_package.py      # empaquetage
-├── scripts/
-│   ├── update_all.py      # pipeline de mise à jour des données (référence)
-│   ├── demo_client.py     # client en mode démo, sans League of Legends
-│   └── capture_screens.py # captures de ce README
-├── src/
-│   ├── analysis/          # scoring, agrégation, tier lists
-│   ├── draft/             # Live Coach : draft, classement, build
-│   ├── coaching/          # coach de gameplay
-│   ├── winprob/           # win chance, éclaireur
-│   ├── client/            # client LeagueStats (FastAPI + fenêtre native)
-│   └── ...
-├── data/db.db             # base SQLite (champions, matchups, synergies, coaching)
-├── tests/                 # suite pytest
+├── rust/
+│   ├── crates/            # ls-domain, ls-db, ls-scrape, ls-model, ls-draft, ls-lcu, ls-live, ls-ui, ls-app
+│   ├── tools/             # ls-update (scrape), ls-train (modèle), ls-coach (console), import-legacy
+│   ├── tests/fixtures/    # fixtures partagées, cas de parité gelés
+│   └── xtask/             # couches, captures, exécutable
 └── docs/                  # specs, ADR, guides, images
 ```
 
+Détail dans `docs/PROJECT_STRUCTURE.md`. La version Python d'origine est au tag `python-final`.
+
 ## Prérequis
 
-- Python 3.13+.
-- Firefox, pour le scraping des matchups.
-- Le client League of Legends ouvert, pour le Live Coach et le client LeagueStats (API LCU locale).
-
-Pour l'exécutable : Windows 10/11, League of Legends installé, Firefox pour les mises à jour de données.
-Aucun Python n'est requis.
-
-La base est un fichier SQLite local (`data/db.db`), dont les migrations passent par Alembic (voir
-`docs/alembic_guide.md`).
+- Pour l'exécutable : Windows 10/11 avec WebView2, et le client League of Legends ouvert pour le Live Coach.
+- Pour compiler : Rust (version de `rust/rust-toolchain.toml`), `trunk` et `tauri-cli`.
 
 ## Tests
 
 ```bash
-python -m pytest tests/ -v
+cd rust
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
 ```
-
-La CI mesure la couverture sur tout `src/` ; le seuil vit dans `pyproject.toml`.
 
 ## Documentation
 
 - `TODO.md` : backlog et sprints.
 - `docs/specs/` : spécifications par chantier.
 - `docs/adr/` : décisions d'architecture.
-- `docs/DATABASE_STRUCTURE.md` : schéma de la base.
-- `docs/alembic_guide.md` : migrations.
+- `docs/migration/` : passage de Python à Rust, mesures et bascule.
 - `CHANGELOG.md` : historique des versions.
 
 ---

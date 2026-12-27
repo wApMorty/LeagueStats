@@ -1,7 +1,7 @@
 # SPEC-67 — Migration Rust, phase 6a : socle Tauri + Leptos, écrans de partie, overlay
 
-**Statut** : 🟠 Code livré le 2026-12-13 (359 à 367, écarts en §8) ; restent la recette de @pj35
-([RECETTE_6A.md](../migration/RECETTE_6A.md), critère 6) et 20 drafts réelles (critère 7). Partie Linux des
+**Statut** : ✅ Close le 2026-12-27 : code livré le 2026-12-13 (359 à 367, écarts en §8), recette de @pj35 par l'usage
+([BASCULE.md](../migration/BASCULE.md)). Critère 7 non tenu, seuil levé par @pj35 : draft affichée à 1,9 s au p90 sur 36 drafts. Partie Linux des
 critères 1 et 3 vérifiée par la CI le 2026-12-19. Rédigée le 2026-12-11, arbitrages validés par @pj35 le
 2026-12-11 (§2).
 

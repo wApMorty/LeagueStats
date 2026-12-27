@@ -1,7 +1,8 @@
 # SPEC-63 — Migration Rust, phase 2 : `ls-scrape`, scrape Lolalytics par GET vers la base Rust
 
-**Statut** : 🟠 Implémentée le 2026-12-10 (tâches 321 à 327), arbitrages validés par @pj35 le 2026-12-09
-(§2) ; reste le scrape croisé par @pj35 et la clôture (tâche 328). 329 tombe : `build-team` répond en GET
+**Statut** : ✅ Close le 2026-12-27 à la bascule, sans le scrape croisé (tâche 328) : le scraper Python ne tourne plus ; quatre
+scrapes Rust réels sans page en échec ([BASCULE.md](../migration/BASCULE.md)). Implémentée le 2026-12-10 (tâches 321 à 327), arbitrages validés par @pj35 le 2026-12-09
+(§2). 329 tombe : `build-team` répond en GET
 (321). Écarts : `reqwest` 0.13 en `rustls` (la feature `rustls-tls` n'existe plus), licences ISC, MIT-0
 et CDLA-Permissive-2.0 ajoutées ; chaque poste retenu, défaut compris, relu avec `lane` (page sans `lane`
 non comparable, 321) ; lignes d'un adversaire ou allié absent de DDragon écartées et journalisées, sans

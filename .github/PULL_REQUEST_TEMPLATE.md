@@ -13,31 +13,28 @@
 ## 📝 Changements
 
 ### Fichiers Modifiés (X)
-1. `src/file1.py` (X lignes modifiées)
+1. `rust/crates/file1.rs` (X lignes modifiées)
    - [Description changement 1]
    - [Description changement 2]
-2. `src/file2.py` (X lignes modifiées)
+2. `rust/crates/file2.rs` (X lignes modifiées)
    - [Description]
 
 ### Fichiers Créés (X)
-1. `src/new_file1.py` (X lignes)
+1. `rust/crates/new_file1.rs` (X lignes)
    - [Description rôle]
-2. `src/new_file2.py` (X lignes)
+2. `rust/crates/new_file2.rs` (X lignes)
    - [Description rôle]
 
 ### Fichiers Supprimés (X)
-1. `old_file.py` - [Raison suppression]
+1. `old_file.rs` - [Raison suppression]
 
 ---
 
 ## 🧪 Tests
 
-- [x] Compilation Python: ✅ Tous fichiers compilent
-- [x] Imports fonctionnels: ✅ Pas d'erreur import
+- [x] `cargo clippy` : ✅ Aucun avertissement
 - [x] Tests unitaires: ✅ XX/XX tests passent
 - [x] Tests manuels: ✅ [Scénarios testés]
-
-**Couverture**: XX% (objectif: 70%+)
 
 ---
 
@@ -66,7 +63,6 @@
 | Métrique | Avant | Après | Amélioration |
 |----------|-------|-------|--------------|
 | Largest File | 2,381 lignes | XXX lignes | -XX% |
-| Test Coverage | X% | XX% | +XX% |
 | [Autre métrique] | X | XX | +XX% |
 
 ---
@@ -89,14 +85,13 @@ Après validation et merge de cette PR:
 
 ## ✅ Checklist Review
 
-- [ ] Code compilable (`python -m py_compile src/*.py`)
-- [ ] Tests passent (`pytest tests/ -v`)
+- [ ] `cargo clippy --workspace --all-targets -- -D warnings`
+- [ ] Tests passent (`cargo test --workspace`)
 - [ ] Documentation à jour (README, TODO, etc.)
-- [ ] Pas de valeurs hardcodées (utilise `config_constants.py`)
+- [ ] Pas de valeurs hardcodées (utilise `ls-domain/src/config.rs`)
 - [ ] Requêtes SQL paramétrées (sécurité)
 - [ ] Backward compatibility maintenue
-- [ ] Type hints sur nouvelles fonctions
-- [ ] Docstrings sur nouvelles classes/méthodes
+- [ ] Documentation `///` sur les éléments publics
 - [ ] Gitmoji cohérent dans tous les commits
 
 ---

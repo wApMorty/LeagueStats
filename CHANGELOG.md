@@ -4,8 +4,14 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+### 🚀 Deploy
+
+- **L'application Rust remplace la version Python** (SPEC-69, [ADR-005](docs/adr/ADR-005-migration-rust.md)), après 32 parties classées sans régression à signaler. L'exécutable est `LeagueStatsCoach_Release/LeagueStatsCoach.exe`, les données sont dans `%APPDATA%\LeagueStatsCoach\data`. Le code Python, ses tests, Alembic et sa CI sont supprimés ; ils se relisent au tag `python-final`.
+- **Retirés avec le Python** : les menus console, dont le coach de tournoi et le constructeur d'équipe, le mode démo sur faux client LoL et les scripts d'étude, backtest compris.
+
 ### 🐛 Fix
 
+- **Commande d'entraînement corrigée** : sans modèle de win chance, l'écran « En partie » conseillait encore une commande Python ; il donne `ls-train --save`.
 - **Runes du duel moins hasardeuses** (application Rust) : une rune mineure ne change que si les parties dont OneTricks publie les runes le justifient (3 sur 6 contre Garen étaient comptées 11 sur 23), et une keystone, une rune, un sort ou un ordre de compétences ne remplace celui de la page générale que s'il est le plus joué du duel. Contre Ekko, Arcane Comet (20 % du duel) ne remplace plus Conqueror. Le Python est inchangé.
 - **Import OneTricks rétabli** (application Rust) : les pages répondaient 429 (contrôle anti-bot) depuis la migration. La requête reprend le User-Agent, le délai de 5 s et le TLS natif de la draft Python, avec lesquels Python passait. LoLalytics ne sert plus de repli que si OneTricks échoue réellement.
 - **Build écrite au verrouillage même si OneTricks refuse** (application Rust, [ADR-006](docs/adr/ADR-006-build-onetricks-puis-lolalytics.md)) : runes, sorts et sets d'objets viennent alors de LoLalytics, adaptés au duel en comparant les pick rates du duel aux pick rates généraux (Maître+, 30 jours, quel que soit le palier des données de draft). La cause de chaque refus va au journal.

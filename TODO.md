@@ -1,6 +1,6 @@
 # TODO — LeagueStats Coach
 
-**Mis à jour** : 2026-11-10, d'après la roadmap de [`docs/AUDIT_2026_11.md`](docs/AUDIT_2026_11.md) §9.
+**Mis à jour** : 2026-12-27 (bascule vers Rust), 2026-11-10 d'après la roadmap de [`docs/AUDIT_2026_11.md`](docs/AUDIT_2026_11.md) §9.
 **Cap** (retenu par @pj35 le 2026-11-10) : consolider puis pivoter vers un « coach de résultats ».
 Le moteur de draft est gelé, hors les deux expériences de l'horizon 2.
 
@@ -81,20 +81,20 @@ au duel ÷ part générale ; variantes du set et affinage des objets au duel ret
 
 ## Migration Rust ([ADR-005](docs/adr/ADR-005-migration-rust.md))
 
-Réécriture complète en parallèle de la version Python, gelée pendant toute la migration : aucune
-fonctionnalité nouvelle, horizons 2 et 3 compris. Une spec par phase.
+Close le 2026-12-27 : bascule actée par @pj35 ([BASCULE.md](docs/migration/BASCULE.md)), Python supprimé (tag
+`python-final`). Reste la release 10.0.0 par `/release`. Le gel des fonctionnalités est levé.
 
 | Phase | Contenu | Spec | État |
 |---|---|---|---|
 | 0 | Socle, banc de parité, spike scraping, mesures de référence | SPEC-61 | ✅ |
 | 1 | `ls-db` : schéma, migrations `sqlx`, dépôts, importeur des données personnelles | SPEC-62 | ✅ |
-| 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | 🟠 implémentée, scrape croisé à faire |
+| 2 | `ls-scrape` : scrape Lolalytics par GET vers la base Rust | SPEC-63 | ✅ |
 | 3 | `ls-model` : analysis, winprob, coaching | SPEC-64 | ✅ |
-| 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | 🟠 implémentée, recette à faire |
-| 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | 🟠 code livré, parties réelles à faire |
-| 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | 🟠 code livré, recette et 20 drafts réelles à faire |
-| 6b | Écrans hors partie | SPEC-68 | 🟠 code livré, recette et une semaine en Rust seul à faire |
-| 7 | Bascule : import des données, exécutable, suppression du Python | SPEC-69 | 🟡 rédigée |
+| 4 | `ls-draft` : moteur de draft, recommandations, loadout | SPEC-65 | ✅ |
+| 5 | `ls-lcu` + `ls-live` : client LCU, boucle du Live Coach | SPEC-66 | ✅ |
+| 6a | `ls-ui` + `ls-app` : socle Tauri + Leptos, écrans de partie, overlay | SPEC-67 | ✅ |
+| 6b | Écrans hors partie | SPEC-68 | ✅ |
+| 7 | Bascule : import des données, exécutable, suppression du Python | SPEC-69 | 🟠 faite, release 10.0.0 à lancer |
 
 ### SPEC-61 — Phase 0 : socle, banc de parité, spike scraping, mesures de référence
 
@@ -144,7 +144,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 325 | Orchestrateur `run`, migration `scrape_runs`, `replace_scraped`, tests de bout en bout | 5 | 323, 324 | ✅ (6 cas de bout en bout ; ids absents de DDragon écartés et journalisés) |
 | 326 | Binaire `ls-update` | 2 | 325 | ✅ |
 | 327 | Parité : sondes `one_per_opponent`, `select_lanes`, `completeness` | 3 | 323 | ✅ (25, 177 et 4 cas) |
-| 328 | Scrape croisé par @pj35, `SCRAPE_PARITY.md`, clôture | 3 | 326, 327 | ⬜ |
+| 328 | Scrape croisé par @pj35, `SCRAPE_PARITY.md`, clôture | 3 | 326, 327 | ✅ close sans scrape croisé : scraper Python hors service, quatre scrapes Rust réels |
 | 329 | Conditionnelle (si 321 échoue, remplace 324) : synergies en headless | 5 | 321, 323 | ➖ sans objet (321 réussie) |
 
 ### SPEC-64 — Phase 3 : `ls-model`, analysis, winprob, coaching
@@ -187,15 +187,15 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
-| 350 | Enregistreur `record_lcu.py`, anonymisation, ~10 parties par @pj35 | 3 | — | 🟠 GET seuls, 13 tests, jamais lancé contre le vrai client ; les ~10 parties de @pj35 restent à enregistrer (critère 6) |
+| 350 | Enregistreur `record_lcu.py`, anonymisation, ~10 parties par @pj35 | 3 | — | ✅ close : enregistreur livré, parties réelles non enregistrées (Python supprimé) |
 | 351 | `ls-lcu` : découverte (Windows, Linux), `LcuClient` épinglé, méthodes, Live Client API, `trait Lcu`, `ReplayLcu` | 5 | — | ✅ 50 tests sur serveurs locaux, certificat auto-signé refusé, racine Riot vérifiée sur le vrai client (port 2999 à vérifier en partie) |
 | 352 | `ls-lcu` : WebSocket, reconnexion, tests sur un serveur `tokio-tungstenite` local | 3 | 351 | ✅ flux `events`, reconnexion de 1 à 30 s, racine Riot seule, 10 tests |
 | 353 | `ls-live` : crate, couches, ADR-005 amendé ; `Monitor`, cycle de vie, phase, journal des tours, `Event` | 5 | 351, SPEC-65 | ✅ 14 tests et 9 sur les requêtes `ls-db` ; tâches rejouées après un `panic` sans perdre leur état, journal relu par `baseline.py` |
 | 354 | Draft dans la boucle : analyse, survol, ban, build OneTricks, rapprochement, vérification des postes | 5 | 353 | ✅ 7 tests de boucle ; sonde `blind_pick` : 92 cas, 0 écart ; survol du ban actif (code mort en Python) |
 | 355 | Après-partie : capture, veille, LP, constats, prédictions en attente | 5 | 353 | ✅ 15 tests ; écran de fin relu entre les étapes longues, secrets jamais rangés |
 | 356 | Crawl et éclaireur en tâches `tokio`, partie en cours (`ingame.rs`) | 5 | 353 | ✅ 43 tests (collecte 18, éclaireur 14, partie 11) ; travail cédé à la draft remis, jamais compté en échec |
-| 357 | Rejeu : sonde `live_replay`, `tests/replay.rs`, cas synthétiques | 5 | 350, 354 à 356 | 🟠 code livré : 38 décisions identiques au Python sur 2 enregistrements synthétiques, 7 cas limites ; reste les ~10 parties de @pj35 (`python -m scripts.parity.record_lcu`, puis `python -m scripts.parity.dump live_replay`) |
-| 358 | Binaire `ls-coach`, vérification réelle par @pj35 sur 3 parties, BASELINE.md (durée des tours), clôture | 1 | 357 | 🟠 binaire livré (2 tests, essayé sans client) ; reste 3 parties de @pj35 avec `ls-coach` et la section « Phase 5 » de BASELINE.md |
+| 357 | Rejeu : sonde `live_replay`, `tests/replay.rs`, cas synthétiques | 5 | 350, 354 à 356 | ✅ 38 décisions identiques au Python sur 2 enregistrements synthétiques, 7 cas limites |
+| 358 | Binaire `ls-coach`, vérification réelle par @pj35 sur 3 parties, BASELINE.md (durée des tours), clôture | 1 | 357 | ✅ boucle éprouvée sur 32 parties avec l'application |
 
 ### SPEC-67 — Phase 6a : socle Tauri + Leptos, écrans de partie, overlay
 
@@ -211,7 +211,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 364 | File, partie trouvée, en partie (sonde `client_ingame`, 71 cas) | 5 | 361 | ✅ |
 | 365 | Overlay : seconde fenêtre, clics traversants (Windows), absente sous Linux | 3 | 364 | ✅ texte et décisions testés, fond transparent vérifié en capture ; jamais ouvert en vrai : clics et premier plan à voir en recette |
 | 366 | `cargo xtask shots` (Rust et Python, deux tailles) et données `demo/` des écrans 6a | 5 | 360 | ✅ 9 scènes du client Python, dump reproductible, 36 captures aux deux tailles ; accueil identique des deux côtés |
-| 367 | Mesure de la draft vue, recette de @pj35, BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 362 à 366 | 🟠 grille `RECETTE_6A.md`, section « Phase 6a » de BASELINE.md et ADR-005 prêts ; restent la recette de @pj35, 20 drafts réelles (draft affichée p90 ≤ 1 s) et une soirée en Rust seul |
+| 367 | Mesure de la draft vue, recette de @pj35, BASELINE.md, ADR-005, statuts, `TODO.md`, index | 3 | 362 à 366 | ✅ 36 drafts : affichée à 1,9 s au p90, seuil de 1 s levé par @pj35 ; recette par l'usage |
 
 ### SPEC-68 — Phase 6b : écrans hors partie
 
@@ -225,7 +225,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 371 | Progresser : parties, détail, LP, après-partie, graphiques SVG | 5 | SPEC-67 | ✅ |
 | 372 | Progresser : progression, rang, calibration et son application | 3 | 371 | ✅ |
 | 373 | Client : profil, historique, collection, lobby, social ; banc d'animations | 5 | SPEC-67 | ✅ |
-| 374 | Captures `demo/` et paires de tous les écrans 6b, recette de @pj35, statuts, ADR-005, `TODO.md`, index | 3 | 368 à 373 | 🟠 captures (`cargo xtask shots --all`), grille `RECETTE_6B.md` des 69 routes et écarts assumés, ADR-005 prêts ; restent la recette de @pj35, une actualisation et un arrêt réels, une semaine en Rust seul |
+| 374 | Captures `demo/` et paires de tous les écrans 6b, recette de @pj35, statuts, ADR-005, `TODO.md`, index | 3 | 368 à 373 | ✅ recette par l'usage ; arrêt d'une actualisation non vérifié en réel |
 
 ### SPEC-69 — Phase 7 : bascule, exécutable, suppression du Python
 
@@ -236,9 +236,9 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 375 | `import-legacy --final` (garde anti double import, crawl), `--check` de l'exécutable | 3 | SPEC-68 | ✅ (`settings.imported_from`, migration 0007 ; crawl vérifié vide avant toute écriture) |
 | 376 | `cargo xtask dist`, version 10.0.0, binaires Windows et Linux | 3 | 375 | ✅ (binaire Linux et `--check` des deux en CI, `rust.yml`) |
 | 377 | Import définitif, scrape et entraînement Rust par @pj35 ; début de `BASCULE.md` | 1 | 376 | ✅ 2026-12-18 : import écrits = lus (1 alerte, pool `custom`), scrape 843 pages en 93 s, modèle `wp-321ece3f` |
-| 378 | Période d'usage (2 semaines ou 20 parties), incidents corrigés au fil de l'eau | 2 | 377 | 🟡 incident n° 1 (build non importée) corrigé le 2026-12-19, [spec](specs/build-repli-lolalytics/spec.md) ; reste une draft réelle avec OneTricks refusé (CA15) |
-| 379 | Tag `python-final`, suppression du Python, cas de parité déplacés, CI Python retirée | 5 | 378 | ⬜ |
-| 380 | Docs et règles réécrites, ADR-005 terminé, `TODO.md`, CHANGELOG ; release 10.0.0 par `/release` | 3 | 379 | ⬜ |
+| 378 | Période d'usage (2 semaines ou 20 parties), incidents corrigés au fil de l'eau | 2 | 377 | ✅ 32 parties, incident n° 1 clos par @pj35 le 2026-12-27 |
+| 379 | Tag `python-final`, suppression du Python, cas de parité déplacés, CI Python retirée | 5 | 378 | ✅ `parity.db` gardée pour les tests |
+| 380 | Docs et règles réécrites, ADR-005 terminé, `TODO.md`, CHANGELOG ; release 10.0.0 par `/release` | 3 | 379 | 🟠 docs faites, release 10.0.0 par `/release` à lancer |
 
 ## Horizon 2 — Modèle : deux expériences, puis gel (≈ 1 semaine)
 
@@ -253,11 +253,11 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 
 | # | Chantier | Pts | État |
 |---|---|---:|---|
-| 3.1 | Découper `client/app.py` (1 157 lignes, 65 routes) en routeurs par groupe d'écrans ; ramener les dix autres fichiers sous 500 lignes | 8 | ⬜ |
-| 3.2 | Trancher la console : retirer les menus 4, 5, 6, `ChampionScorer`, `TeamAnalyzer`, `champion_scores`, ou les porter dans le client ; libellé « 7. Client (en construction) » du menu | 5 | ⬜ |
-| 3.3 | Supprimer `cloudflare_detector.py`, `parallel_parser_legacy.py`, `scripts/auto_update_db.py`, `setup_auto_update.ps1`, `test_auto_update.py`, après vérification des appelants ; trier les 17 scripts d'études closes | 3 | ⬜ |
+| 3.1 | Découper `client/app.py` (1 157 lignes, 65 routes) en routeurs par groupe d'écrans ; ramener les dix autres fichiers sous 500 lignes | 8 | ❌ sans objet depuis la bascule |
+| 3.2 | Trancher la console : retirer les menus 4, 5, 6, `ChampionScorer`, `TeamAnalyzer`, `champion_scores`, ou les porter dans le client ; libellé « 7. Client (en construction) » du menu | 5 | ❌ sans objet depuis la bascule : la console n'est pas portée |
+| 3.3 | Supprimer `cloudflare_detector.py`, `parallel_parser_legacy.py`, `scripts/auto_update_db.py`, `setup_auto_update.ps1`, `test_auto_update.py`, après vérification des appelants ; trier les 17 scripts d'études closes | 3 | ✅ supprimés avec le Python |
 | 3.4 | Trancher le groupe « Client » de la navigation (Profil, Historique, Collection, Lobby, Social) et regrouper : Jouer · Progresser · Préparer · Système (audit §5.4) | 3 | ⬜ |
-| 3.5 | Scrape : expliquer 109 → 163 min, livrer les 4 workers mesurés (×3,9) ; renommer `CURRENT_PATCH = "14"` (fenêtre de 14 jours, pas un patch) | 3 | ⬜ |
+| 3.5 | Scrape : expliquer 109 → 163 min, livrer les 4 workers mesurés (×3,9) ; renommer `CURRENT_PATCH = "14"` (fenêtre de 14 jours, pas un patch) | 3 | ✅ 94 à 101 s en Rust |
 | 3.6 | Docs : index des specs en une ligne par spec, `ROADMAP_2026.md` archivé, durée de scrape corrigée dans `CLAUDE.md`, seuil de couverture relevé à 80 %, `CHANGELOG.md` scindé par version majeure, `data/winprob_model.backup-*.json` ignoré par git | 3 | ⬜ |
 
 Mineurs relevés par l'audit, à glisser dans un chantier voisin : police à 13 px minimum pour tout
@@ -278,7 +278,8 @@ du 16 octobre, cinq `execute(f"...")` sur identifiants en liste blanche.
 |---|---|---|
 | Recalcul de l'impact sur la base réelle (rattrapage joué sur copie seulement) | SPEC-22 tâche 60 | ⬜ @pj35 |
 | Réentraînement de la win chance branché au Live Coach (processus détaché, `.exe` figé à trancher) | SPEC-20 phase 2 | ⬜ à revalider |
-| Draft lente : 11 drafts sur 212 vues après plus de 6 s (max 21,8 s), étape `draft` > 6 s à 38 reprises (max 28,7 s le 2026-11-07) | SPEC-28, `docs/RECETTE_2026_11.md` §2 | ⏸️ reporté par @pj35 le 2026-11-10 |
+| Draft lente : 11 drafts sur 212 vues après plus de 6 s (max 21,8 s), étape `draft` > 6 s à 38 reprises (max 28,7 s le 2026-11-07) | SPEC-28, `docs/RECETTE_2026_11.md` §2 | ✅ en Rust : draft vue en 0,1 s au plus sur 36 drafts |
+| Backtest du modèle de draft à écrire en Rust (l'outil Python est au tag `python-final`) : préalable à 2.1, 2.2 et à tout changement du modèle (SPEC-43) | Bascule, 2026-12-27 | ⬜ |
 | Alertes de draft : une seule à la fois, la suivante efface la précédente | Relecture du repli LoLalytics, 2026-12-19 | ⬜ mineur |
 | Échec LoLalytics relu par l'aperçu, « 3 pages » et la boucle : site muet, les délais de 5 s s'additionnent | Relecture du repli LoLalytics, 2026-12-19 | ⬜ mineur |
 | Aperçu de build avant l'écriture : poste attribué par le client, alors que la boucle prend le poste inféré | Relecture du repli LoLalytics, 2026-12-19 | ⬜ mineur |
@@ -317,6 +318,6 @@ du 16 octobre, cinq `execute(f"...")` sur identifiants en liste blanche.
 | Winrate des parties de 32 min et plus | 41 % (63) | mesuré en continu | remesuré à 60 parties |
 | Champions joués sur 100 parties | ~20 | mesuré | décision de pool prise |
 | Fichiers de plus de 500 lignes | 11 | — | ≤ 3 |
-| Durée du scrape | 163 min | — | ≤ 60 min |
+| Durée du scrape | 101 s (163 min en Python) | — | ≤ 60 min |
 
 La métrique qui juge l'ensemble : le LP du compte principal à 200 parties du début de l'horizon 1.

@@ -1,7 +1,8 @@
 # SPEC-66 — Migration Rust, phase 5 : `ls-lcu` et `ls-live` (client LCU, boucle du Live Coach)
 
-**Statut** : 🟠 Code livré le 2026-12-12 (350 à 358, écarts en §8) ; restent les ~10 parties à enregistrer et
-les 3 parties de recette avec `ls-coach`, par @pj35 (critères 4 et 7, « Phase 5 » de BASELINE.md). Rédigée
+**Statut** : ✅ Close le 2026-12-27 à la bascule : code livré le 2026-12-12 (350 à 358, écarts en §8), boucle éprouvée
+sur 32 parties réelles avec l'application ([BASCULE.md](../migration/BASCULE.md)). Les ~10 parties à enregistrer pour le rejeu ne l'ont
+pas été : le rejeu reste sur deux enregistrements synthétiques. Rédigée
 le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 5 de

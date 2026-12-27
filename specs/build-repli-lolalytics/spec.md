@@ -103,7 +103,7 @@ Tests hermétiques : fausses sources et fixtures enregistrées, aucun accès ré
       `LOADOUT_TIMEOUT_S`, et un refus immédiat de OneTricks déclenche le repli sans attendre ce délai.
 - [ ] CA14 — `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings` et `cargo xtask layers`
       passent.
-- [ ] CA15 — Recette : une draft réelle avec OneTricks refusé écrit la page de runes avant le début de la partie.
+- [ ] CA15 (non vérifié, accepté par @pj35 à la bascule du 2026-12-27 : OneTricks répond de nouveau) — Recette : une draft réelle avec OneTricks refusé écrit la page de runes avant le début de la partie.
       Vérifiée par @pj35, journal à l'appui.
 
 ## Contraintes

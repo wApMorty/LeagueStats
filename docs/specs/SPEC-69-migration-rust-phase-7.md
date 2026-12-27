@@ -1,6 +1,6 @@
 # SPEC-69 — Migration Rust, phase 7 : bascule, exécutable, suppression du Python
 
-**Statut** : 🟡 Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
+**Statut** : 🟠 Tâches 375 à 380 faites le 2026-12-27, release 10.0.0 à lancer par @pj35 (`/release`). Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 7 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « import définitif des données personnelles, exécutable,
@@ -112,6 +112,18 @@ et chemins de CI).
 
 **Vérification de bout en bout** : la release 10.0.0 par `/release`, puis une partie classée avec
 l'exécutable de `LeagueStatsCoach_Release/` sur le PC de @pj35.
+
+## Écarts d'implémentation
+
+- **`parity.db` et `crawl_parity.db` gardées**, contre §2 : les tests Rust les importent comme base de référence.
+  Tout le dossier est dans `rust/tests/fixtures/`, avec les fixtures `onetricks_*`, `spike_gameplay` et
+  `lcu_forms/styles.json` que les tests lisent aussi.
+- **Cas gelés retouchés une fois** : la commande d'entraînement affichée « En partie » devient `ls-train --save`.
+- **`cargo xtask shots`** ne capture plus que l'application Rust.
+- **`.claude/hooks/rustfmt_fmt.py`** reste le seul fichier `.py` du dépôt.
+- **Docs Python** : `alembic_guide.md` supprimé, les six autres guides archivés dans `docs/archive/`.
+- **Backtest du modèle de draft** (`scripts/backtest_draft_model.py`) supprimé sans portage, comme décidé : il
+  faudra l'écrire en Rust avant l'horizon 2 (`TODO.md`).
 
 ## 7. Hors périmètre
 

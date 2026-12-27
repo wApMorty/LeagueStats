@@ -1,7 +1,7 @@
 # SPEC-65 — Migration Rust, phase 4 : `ls-draft` (moteur de draft, recommandations, loadout)
 
-**Statut** : 🟠 Implémentée le 2026-12-12 (342 à 349, écarts en §8) ; reste la recette de @pj35 (critère 6
-en réel, vérification de bout en bout). Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
+**Statut** : ✅ Terminée le 2026-12-27 : implémentée le 2026-12-12 (342 à 349, écarts en §8), recette de @pj35 par
+l'usage, 32 parties ([BASCULE.md](../migration/BASCULE.md)). Rédigée le 2026-12-11, arbitrages validés par @pj35 le 2026-12-11 (§2).
 
 **Origine** : @pj35, 2026-12-11 — « Migration Rust Phases 3 à 7, dans des specs séparées » ; phase 4 de
 l'[ADR-005](../adr/ADR-005-migration-rust.md) : « `ls-draft` : moteur de draft, recommandations, loadout ».
