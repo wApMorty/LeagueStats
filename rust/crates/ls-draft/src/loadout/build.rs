@@ -905,12 +905,12 @@ pub(super) fn tail(n: i64, p: f64, k: i64) -> f64 {
     )
 }
 
-/// L'option la plus jouée du duel, si elle n'est pas déjà choisie et que le duel la sur-représente :
-/// une option minoritaire au duel ne remplace jamais, même significative. `general` et `duel` : part de
-/// chaque option publiée ; `ceiling` : majorant de la part générale d'une option non publiée.
+/// L'option que le duel sur-représente le plus (plus petite p-value, sous le seuil), hors choix actuel.
+/// `general` et `duel` : part de chaque option publiée ; `ceiling` : majorant de la part générale d'une
+/// option non publiée.
 ///
-/// Écart voulu avec le Python, qui retenait la plus jouée des options sur-représentées (Arcane Comet à
-/// 20 % du duel, derrière deux keystones plus jouées).
+/// La part au duel ne décide de rien : une option minoritaire remplace si le duel la joue nettement plus
+/// que la page générale. Le Python départageait les options significatives par leur part.
 fn best_option(
     category: &str,
     chosen: &[i64],
@@ -919,25 +919,34 @@ fn best_option(
     ceiling: f64,
     duel_games: i64,
 ) -> Option<Substitution> {
-    let (option, share) = duel
-        .iter()
-        .reduce(|top, entry| if entry.1 > top.1 { entry } else { top })?;
-    let current = duel.iter().find(|(known, _)| known.as_slice() == chosen);
-    if current.is_some_and(|(_, current)| current >= share) {
-        return None;
+    let mut best: Option<(f64, Substitution)> = None;
+    for (option, share) in duel {
+        if option.as_slice() == chosen {
+            continue;
+        }
+        let listed = dict_get(general, option);
+        let p0 = listed.copied().unwrap_or(ceiling);
+        let Some(k) = py_round(share * to_f64(duel_games)) else {
+            continue;
+        };
+        let p_value = tail(duel_games, p0, k);
+        if p_value >= LOADOUT_MATCHUP_ALPHA
+            || best.as_ref().is_some_and(|(known, _)| *known <= p_value)
+        {
+            continue;
+        }
+        let substitution = Substitution {
+            category: category.to_owned(),
+            old: chosen.to_vec(),
+            new: option.clone(),
+            duel_share: *share,
+            general_share: p0,
+            general_listed: listed.is_some(),
+            duel_games,
+        };
+        best = Some((p_value, substitution));
     }
-    let listed = dict_get(general, option);
-    let p0 = listed.copied().unwrap_or(ceiling);
-    let k = py_round(share * to_f64(duel_games))?;
-    (tail(duel_games, p0, k) < LOADOUT_MATCHUP_ALPHA).then(|| Substitution {
-        category: category.to_owned(),
-        old: chosen.to_vec(),
-        new: option.clone(),
-        duel_share: *share,
-        general_share: p0,
-        general_listed: listed.is_some(),
-        duel_games,
-    })
+    best.map(|(_, substitution)| substitution)
 }
 
 /// Les parts `{option: part}` d'une catégorie publiée comme options (keystone, sorts).

@@ -38,11 +38,17 @@ fn rune_mineure_nette_du_duel_gardee() {
     assert!(build.perks.contains(&9105));
 }
 
-/// Régression 2026-12-22 : Arcane Comet (20 % du duel contre Ekko) remplaçait Conqueror, alors que
-/// Grasp (36 %) et Conqueror (24 %) y sont plus joués. Seule l'option la plus jouée du duel remplace.
+/// Régression 2026-12-27 : une option que le duel sur-représente remplace celle de la page générale, même
+/// minoritaire au duel. Contre Ekko, Arcane Comet (20 % du duel, 4 % en général) restait derrière Grasp et
+/// Conqueror : la part au duel ne décide pas, seul compte l'écart au général.
 #[test]
-fn keystone_minoritaire_au_duel_ne_remplace_pas() {
+fn option_sur_representee_remplace_meme_minoritaire() {
     let (general, build, substitutions) = yorick("ekko");
-    assert_eq!(substitutions, []);
-    assert_eq!(build.perks, general.perks);
+    let changes: Vec<_> = substitutions
+        .iter()
+        .map(|sub| (sub.category.as_str(), sub.new.as_slice()))
+        .collect();
+    assert_eq!(changes, [("Keystone", &[8229][..])]);
+    assert!(general.perks.contains(&8010));
+    assert!(build.perks.contains(&8229) && !build.perks.contains(&8010));
 }

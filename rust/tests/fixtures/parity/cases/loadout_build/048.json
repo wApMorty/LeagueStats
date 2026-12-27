@@ -123,7 +123,15 @@
    "sub_style": 8300
   },
   "names": [
-   "Barrier+Flash",
+   [
+    "Cut Down",
+    "Coup de Grace"
+   ],
+   [
+    "Barrier+Flash",
+    "Exhaust+Flash"
+   ],
+   "Exhaust+Flash",
    "Lethal Tempo",
    "Presence of Mind",
    "Cash Back+Legend: Bloodline",
@@ -215,7 +223,7 @@
     "perks": [
      8008,
      8009,
-     8017,
+     8014,
      8313,
      8321,
      9103
@@ -228,12 +236,41 @@
     ],
     "skills": null,
     "spells": [
-     21,
+     3,
      4
     ],
     "sub_style": 8300
    },
-   []
+   [
+    {
+     "category": "Rune 3",
+     "duel_games": 26,
+     "duel_share": 0.2286363213655268,
+     "general_listed": true,
+     "general_share": 0.08595017152157043,
+     "new": [
+      8014
+     ],
+     "old": [
+      8017
+     ]
+    },
+    {
+     "category": "Sorts",
+     "duel_games": 40,
+     "duel_share": 0.12210897690577165,
+     "general_listed": false,
+     "general_share": 0.03681060750621201,
+     "new": [
+      3,
+      4
+     ],
+     "old": [
+      21,
+      4
+     ]
+    }
+   ]
   ],
   "ranked": [
    {
@@ -357,6 +394,20 @@
   ],
   "runes": [
    {
+    "duel_share": null,
+    "perks": [
+     8008,
+     8009,
+     8014,
+     8313,
+     8321,
+     9103
+    ],
+    "primary_style": 8000,
+    "share": null,
+    "sub_style": 8300
+   },
+   {
     "duel_share": 0.22529447200597139,
     "perks": [
      8008,
@@ -383,23 +434,23 @@
     "primary_style": 8000,
     "share": 0.2122078369762812,
     "sub_style": 8200
-   },
+   }
+  ],
+  "runes_five": [
    {
     "duel_share": null,
     "perks": [
      8008,
      8009,
-     8017,
+     8014,
+     8313,
      8321,
-     8347,
      9103
     ],
     "primary_style": 8000,
-    "share": 0.1337096493537498,
+    "share": null,
     "sub_style": 8300
-   }
-  ],
-  "runes_five": [
+   },
    {
     "duel_share": 0.22529447200597139,
     "perks": [

@@ -257,7 +257,8 @@ chaque catégorie, avec `n` le nombre de parties du duel (`patchStats["all"]`) :
    atteint 100 %, la masse restante vaut 0, et une seule partie de duel suffirait sinon.
 2. `o` est **significative** si `P(Binomiale(n, p0) ≥ k) < draft_config.LOADOUT_MATCHUP_ALPHA`
    (0,05). Le test se calcule en stdlib (`math.comb`).
-3. Si plusieurs options sont significatives, on retient la plus jouée dans le duel. Elle remplace
+3. Si plusieurs options sont significatives, on retient celle de plus petite p-value (@pj35, 2026-12-27 :
+   avant, la plus jouée dans le duel). La part au duel ne décide de rien. Elle remplace
    le choix général, même si ce dernier reste majoritaire dans le duel : ce qu'on cherche, c'est
    ce que le duel **change**, pas ce qu'il reproduit.
 
@@ -277,9 +278,11 @@ Les items ne changent donc pas : seuls les sorts, et une rune (§3.2.2). α se r
 
 > **Révisé le 2026-12-22 (@pj35), côté Rust seulement** : `n` compte les parties des **pages publiées**
 > (`patchStats × somme de popRunes[keystone]`), pas toutes celles de la keystone. La couverture de 70 %
-> ne tient pas : sur Yorick top, 33 % en général et 28 à 83 % en duel. Et l'option retenue, ici comme en
-> §3.2.1 (keystone, sorts, compétences), doit être **la plus jouée du duel**. Les exemples ci-dessous
-> (Fatigue + Flash, Coup de Grâce) ne passent donc plus.
+> ne tient pas : sur Yorick top, 33 % en général et 28 à 83 % en duel.
+>
+> **Annulé le 2026-12-27 (@pj35)** : la condition ajoutée le 22/12, « l'option doit être la plus jouée
+> du duel ». Elle regardait le playrate au lieu de l'écart entre le duel et le champion en général, et
+> bloquait 3 duels de Yorick top sur 14 (Garen, Gnar, Ekko). La règle est celle de §3.2.1.
 
 Si la keystone ne change pas, la page de runes est comparée **emplacement par emplacement**,
 avec la règle de §3.2.1. Il y a quatre catégories : les rangées 1, 2 et 3 de l'arbre principal,

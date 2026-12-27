@@ -302,12 +302,16 @@
    "sub_style": 8400
   },
   "names": [
+   [
+    "Q > E > W",
+    "W > E > Q"
+   ],
    "Teleport+Flash",
    "Transcendence",
    "Manaflow Band",
    "Second Wind+Overgrowth",
    "Doran's Ring+Health Potion+Health Potion+Stealth Ward+Mercury's Treads+Plated Steelcaps",
-   "Q > E > W",
+   "W > E > Q",
    null
   ],
   "pair": [
@@ -481,21 +485,21 @@
     ],
     "skills": [
      [
-      0,
+      1,
       2,
-      1
+      0
      ],
-     0.6095841634083702,
+     0.27257991253860897,
      [
-      "Q",
       "W",
       "E",
       "Q",
-      "Q",
+      "W",
+      "W",
       "R",
-      "Q",
+      "W",
       "E",
-      "Q",
+      "W",
       "E",
       "R",
       "E",
@@ -508,7 +512,25 @@
     ],
     "sub_style": 8400
    },
-   []
+   [
+    {
+     "category": "Compétences",
+     "duel_games": 40,
+     "duel_share": 0.27257991253860897,
+     "general_listed": false,
+     "general_share": 0.15092047268218955,
+     "new": [
+      1,
+      2,
+      0
+     ],
+     "old": [
+      0,
+      2,
+      1
+     ]
+    }
+   ]
   ],
   "ranked": [
    {
