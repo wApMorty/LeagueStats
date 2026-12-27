@@ -1,5 +1,8 @@
 # Recette de la phase 6b (SPEC-68)
 
+**Validée en bloc par @pj35 le 2026-12-27**, après 32 parties classées avec l'application Rust, sans écart à
+signaler ; la grille n'a pas été remplie point par point ([BASCULE.md](BASCULE.md)).
+
 À remplir par @pj35 avec l'application Rust, **client et Live Coach Python fermés** (deux boucles écriraient
 deux fois dans le client LoL). Une ligne par point : écart constaté, puis décision (corriger, garder,
 reporter). Les captures des deux clients, côte à côte : `cargo xtask shots --all` depuis `rust/`, puis

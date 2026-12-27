@@ -117,8 +117,10 @@ et maximum par étape. Seuil du critère 7 : aucun tour au-delà de `TICK_ALERT_
 
 | Mesure | Python | Rust |
 |---|---|---|
-| Délai « draft vue » (médiane) | voir plus haut | à mesurer |
-| Tours lents | voir plus haut | à mesurer |
+| Délai « draft vue » (médiane) | 1,0 s (361 drafts) | 0,0 s (36 drafts, max 0,1 s) |
+| Tours lents | voir plus haut | 4 en 36 drafts (max 4,8 s, étape `phase`, aucun en champ select) |
+
+Relevé le 2026-12-27 sur l'application, du 2026-12-13 au 2026-12-27.
 
 ## Phase 6a : draft vue dans l'application (SPEC-67 §4.5)
 
@@ -136,5 +138,8 @@ python scripts/parity/baseline.py --logs <dossier de la base>/logs
 
 | Mesure | Python | Rust |
 |---|---|---|
-| Draft vue (médiane, p90, max) | voir plus haut | à mesurer |
-| Draft affichée (médiane, p90, max) | non mesurée | à mesurer |
+| Draft vue (médiane, p90, max) | 1,0 / 4,9 / 22,3 s | 0,0 / 0,0 / 0,1 s |
+| Draft affichée (médiane, p90, max) | non mesurée | 1,2 / 1,9 / 2,3 s |
+
+Relevé le 2026-12-27 sur 36 drafts réelles. Le p90 de la draft affichée dépasse le seuil de 1 s : seuil levé par
+@pj35 à la bascule ([BASCULE.md](BASCULE.md)).

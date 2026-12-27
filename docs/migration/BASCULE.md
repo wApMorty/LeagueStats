@@ -4,6 +4,9 @@
 sont passés sans incident bloquant ouvert (SPEC-69 §4.3). Pendant ce temps, seule l'application Rust
 sert ; le Python reste lançable en secours (`python lol_coach.py`), sans être utilisé.
 
+**Bascule actée par @pj35 le 2026-12-27** : 32 parties classées jouées (30 complètes), « plus rien à
+signaler ». Bilan et écarts acceptés en fin de page.
+
 ## Point de départ
 
 | Élément | État |
@@ -21,8 +24,19 @@ Python.
 
 Une ligne par session : date, parties classées jouées avec l'application Rust, total cumulé.
 
+Relevé le 2026-12-27 dans `leaguestats.db` (table `games`, file 420, heure de début locale) : les 32 parties
+ont leur prédiction, leur issue, leur timeline ; 31 ont l'écran de fin.
+
 | Date | Parties | Cumul | Remarque |
 |---|---:|---:|---|
+| 2026-12-18 | 1 | 1 | Incident n° 1 |
+| 2026-12-19 | 2 | 3 | |
+| 2026-12-20 | 4 | 7 | |
+| 2026-12-21 | 6 | 13 | |
+| 2026-12-22 | 5 | 18 | Import OneTricks rétabli à 16:18 (`3ac71fe`) ; écran de fin de la partie de 23:55 non capturé |
+| 2026-12-23 | 3 | 21 | |
+| 2026-12-24 | 4 | 25 | |
+| 2026-12-27 | 7 | 32 | Dont deux parties écourtées (77 s et 227 s) |
 
 ## Incidents
 
@@ -31,8 +45,20 @@ Gravité : **bloquant** (empêche de jouer avec le coach ou fausse un conseil), 
 
 | # | Date | Gravité | Description | Correctif | État |
 |---|---|---|---|---|---|
-| 1 | 2026-12-18 | bloquant (proposée, à confirmer par @pj35) | Yorick top, partie de 22:13 : ni runes, ni sorts, ni sets d'objets écrits. OneTricks refuse l'application Rust (429, contrôle anti-bot), sans que la cause soit journalisée ni l'alerte affichée | LoLalytics en repli, cause au journal, bandeau sur l'écran de draft ([ADR-006](../adr/ADR-006-build-onetricks-puis-lolalytics.md)) ; régression dans `ls-live/tests/regression.rs` | Corrigé dans le code le 2026-12-19 ; ouvert jusqu'à une draft réelle réussie |
+| 1 | 2026-12-18 | bloquant (proposée, à confirmer par @pj35) | Yorick top, partie de 22:13 : ni runes, ni sorts, ni sets d'objets écrits. OneTricks refuse l'application Rust (429, contrôle anti-bot), sans que la cause soit journalisée ni l'alerte affichée | LoLalytics en repli, cause au journal, bandeau sur l'écran de draft ([ADR-006](../adr/ADR-006-build-onetricks-puis-lolalytics.md)) ; régression dans `ls-live/tests/regression.rs` | **Clos par @pj35 le 2026-12-27**. Repli livré le 2026-12-19, OneTricks rétabli le 2026-12-22, 14 parties complètes depuis. Le repli LoLalytics n'a pas de preuve en draft réelle (CA15) : seuls les tests le couvrent |
 
 Les accrocs de l'import (bases de la recette en place, journal Python
 interrompu, mauvais dossier de JSON) sont dans [IMPORT_FINAL.md](IMPORT_FINAL.md) : ils ont précédé
 la période d'usage.
+
+## Bilan et écarts acceptés
+
+- **Durée** : le seuil de 20 parties est atteint (30 complètes). Lu à la lettre, un incident bloquant ouvert
+  suspend le décompte : 14 parties complètes seulement suivent le rétablissement d'OneTricks. @pj35 a clos
+  l'incident et acté la bascule en connaissance de ce compte.
+- **Draft affichée** : p90 de 1,9 s sur 36 drafts (médiane 1,2 s, max 2,3 s), au-dessus du seuil bloquant de
+  1 s de SPEC-67. Seuil levé par @pj35. La draft est vue par la boucle en 0,1 s au plus (Python : p90 4,9 s).
+- **CA15 du repli LoLalytics** : non vérifié en draft réelle, OneTricks répondant de nouveau.
+- **Données** : trois actualisations réelles depuis l'import (851, 853 et 847 pages, 0 échec). L'arrêt d'une
+  actualisation en cours n'a pas laissé de trace : non vérifié en réel.
+- **Retour en arrière** : tag `python-final`, `data/` du Python intact.
