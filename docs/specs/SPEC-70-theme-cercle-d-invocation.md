@@ -1,6 +1,6 @@
 # SPEC-70 — Thème « Cercle d'invocation »
 
-**Statut** : 🟡 Rédigée le 2026-12-27, arbitrages tranchés par @pj35 le même jour (§2). Code livré le 2026-12-28 (tâches 381 à 387, écarts au §8) ; recette de @pj35 en attente.
+**Statut** : ✅ Rédigée le 2026-12-27, arbitrages tranchés par @pj35 le même jour (§2). Code livré le 2026-12-28 (tâches 381 à 387, écarts au §8) ; recette validée par @pj35 le 2026-12-28.
 
 **Origine** : @pj35, 2026-12-27 — review de la direction 1a et prototype,
 [`docs/design/client_cercle/README.md`](../design/client_cercle/README.md).

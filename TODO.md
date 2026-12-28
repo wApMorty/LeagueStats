@@ -259,7 +259,7 @@ l'API `build-team` après mesure (repli headless sinon), scrape seul écrit en u
 | 3.4 | Trancher le groupe « Client » de la navigation (Profil, Historique, Collection, Lobby, Social) et regrouper : Jouer · Progresser · Préparer · Système (audit §5.4) | 3 | ⬜ |
 | 3.5 | Scrape : expliquer 109 → 163 min, livrer les 4 workers mesurés (×3,9) ; renommer `CURRENT_PATCH = "14"` (fenêtre de 14 jours, pas un patch) | 3 | ✅ 94 à 101 s en Rust |
 | 3.6 | Docs : index des specs en une ligne par spec, `ROADMAP_2026.md` archivé, durée de scrape corrigée dans `CLAUDE.md`, seuil de couverture relevé à 80 %, `CHANGELOG.md` scindé par version majeure, `data/winprob_model.backup-*.json` ignoré par git | 3 | ⬜ |
-| 3.7 | **Thème « Cercle d'invocation »** ([SPEC-70](docs/specs/SPEC-70-theme-cercle-d-invocation.md)) : second thème, par défaut à la clôture, draft en grand cercle. Fait maintenant, avant 1.1 (@pj35, 2026-12-27) | 26 | 🟡 livré le 2026-12-28, recette en attente |
+| 3.7 | **Thème « Cercle d'invocation »** ([SPEC-70](docs/specs/SPEC-70-theme-cercle-d-invocation.md)) : second thème, par défaut à la clôture, draft en grand cercle. Fait maintenant, avant 1.1 (@pj35, 2026-12-27) | 26 | ✅ recette validée le 2026-12-28 |
 
 Mineurs relevés par l'audit, à glisser dans un chantier voisin : police à 13 px minimum pour tout
 texte porteur d'un chiffre (64 déclarations ≤ 12 px), focus clavier visible, captures du README
