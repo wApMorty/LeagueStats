@@ -1,6 +1,7 @@
 //! Écran Rang (`rang.html`) : la courbe de LP de chaque file, les variations par partie et une carte par file.
 //! Mêmes éléments, classes et attributs `data-*` que le gabarit Python.
 
+use crate::theme_logic::themed;
 use leptos::html::Main;
 use leptos::prelude::*;
 use ls_domain::view::{QueueCard, RankView};
@@ -22,8 +23,8 @@ const NO_BARS: &str =
 const SCALE_NOTE: &str = "Échelle continue : 100 LP par division, 400 par palier. Une photo par fin de partie classée ; sous deux photos, une file n'a pas de courbe.";
 
 /// Un SVG posé tel quel ; `display: contents` : l'enveloppe n'a pas de boîte.
-fn svg(markup: String) -> impl IntoView {
-    view! { <div style="display: contents" inner_html=markup></div> }
+fn svg(markup: &str) -> impl IntoView + use<> {
+    view! { <div style="display: contents" inner_html=themed(markup)></div> }
 }
 
 /// La carte d'une file : son rang, ses victoires et défaites, sa variation.
@@ -102,10 +103,11 @@ fn head(view: &RankView) -> impl IntoView + use<> {
         .cards
         .iter()
         .map(|card| {
-            let gradient = format!(
+            // Les mêmes couleurs que la courbe.
+            let gradient = themed(&format!(
                 "background: linear-gradient(90deg, {})",
                 card.stops.join(", ")
-            );
+            ));
             view! {
                 <span>
                     <i class="legend-line" style=gradient></i>
@@ -128,7 +130,7 @@ fn head(view: &RankView) -> impl IntoView + use<> {
 /// Les deux panneaux : la courbe, puis les variations de LP par partie.
 fn main_column(chart: Option<String>, bars: Option<ls_domain::view::RankBars>) -> impl IntoView {
     let chart = match chart {
-        Some(markup) => svg(markup).into_any(),
+        Some(markup) => svg(&markup).into_any(),
         None => view! { <p class="empty">{NO_CURVE}</p> }.into_any(),
     };
     let bars = match bars {
@@ -137,7 +139,7 @@ fn main_column(chart: Option<String>, bars: Option<ls_domain::view::RankBars>) -
                 <h2>{bars.title}</h2>
                 <span class="muted">{bars.mean}</span>
             </div>
-            {svg(bars.svg)}
+            {svg(&bars.svg)}
         }
         .into_any(),
         None => view! {

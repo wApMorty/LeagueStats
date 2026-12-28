@@ -15,6 +15,7 @@
   };
   const RUNES = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
   // Complémentaires : cuivre (55) ↔ violet électrique (≈235–295), menthe (165) ↔ magenta (≈345).
+  // Valeurs d'Alchimie ; `repaint` les remplace sur place par les jetons `--fx-*` du thème.
   const C = { mint: 'oklch(0.88 0.12 165)', copper: 'oklch(0.8 0.14 55)', gold: 'oklch(0.92 0.11 85)', rose: 'oklch(0.78 0.15 355)', white: 'oklch(0.99 0.02 110)',
     violet: 'oklch(0.66 0.24 290)', magenta: 'oklch(0.7 0.27 345)', blue: 'oklch(0.72 0.18 245)', ink: 'oklch(0.08 0.02 290)' };
   const PAL = [C.mint, C.copper, C.gold, C.violet];
@@ -24,6 +25,17 @@
   const pick = a => a[(Math.random() * a.length) | 0];
   const inOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const out3 = t => 1 - Math.pow(1 - t, 3);
+  const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  // Une couleur écrite avec des jetons (`data-pen` d'un graphique) : le canvas ne comprend pas `var()`.
+  const resolve = color => color.replace(/var\((--[\w-]+)\)/g, (_, name) => cssVar(name));
+  // Sur place : `motion.rs` lit `Motion.C` à chaque appel. Un jeton vide garde la couleur actuelle.
+  function repaint() {
+    for (const name in C) C[name] = cssVar(`--fx-${name}`) || C[name];
+    PAL.splice(0, PAL.length, C.mint, C.copper, C.gold, C.violet);
+    for (const key in COMP) delete COMP[key];
+    Object.assign(COMP, { [C.copper]: C.violet, [C.gold]: C.blue, [C.mint]: C.magenta });
+  }
+  repaint();
   const fmt = (n, d) => n.toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
 
   // ---------- calque de particules ----------
@@ -195,7 +207,7 @@
     el.style.strokeDasharray = `${L} ${L}`;
     el.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur / sp, delay: delay / sp, easing: E.standard, fill: 'both' });
     if (!pen || L < 160) return;
-    const t0 = performance.now() + delay / sp, d = dur / sp, color = el.dataset.pen || pick([C.copper, C.gold, C.mint]);
+    const t0 = performance.now() + delay / sp, d = dur / sp, color = el.dataset.pen ? resolve(el.dataset.pen) : pick([C.copper, C.gold, C.mint]);
     task(now => {
       const t = (now - t0) / d;
       if (t < 0) return true;
@@ -364,5 +376,5 @@
     return { sp: 1, reduced };
   }
 
-  window.Motion = { E, C, COMP, impact, trace, intro, ambient, idle, seal, bloom, fixRings, burst, burstAt, converge, embers, flash, shake, spell, center, opts };
+  window.Motion = { E, C, COMP, repaint, impact, trace, intro, ambient, idle, seal, bloom, fixRings, burst, burstAt, converge, embers, flash, shake, spell, center, opts };
 })();

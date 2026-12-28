@@ -7,6 +7,7 @@
 //! l'écran Rang, une partie à sa page.
 
 use super::{ErrorPage, replay};
+use crate::theme_logic::themed;
 use crate::{api, transition};
 use leptos::html::{Main, Section};
 use leptos::prelude::*;
@@ -76,7 +77,7 @@ fn Rank(rank: RankCard) -> impl IntoView {
                 </div>
             </div>
             // Le SVG de la courbe est posé tel quel ; `display: contents` : l'enveloppe n'a pas de boîte.
-            {rank.spark.map(|svg| view! { <div style="display: contents" inner_html=svg></div> })}
+            {rank.spark.map(|svg| view! { <div style="display: contents" inner_html=themed(&svg)></div> })}
             <div class="rank-link">"Voir le rang ›"</div>
         </a>
     }

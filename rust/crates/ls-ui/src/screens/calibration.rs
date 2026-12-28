@@ -6,6 +6,7 @@
 //! garde la version affichée et porte le message. Dans les deux cas elle remplace l'écran, comme le fragment
 //! que le Python échange.
 
+use crate::theme_logic::themed;
 use leptos::html::Main;
 use leptos::prelude::*;
 use leptos_router::hooks::use_query_map;
@@ -156,7 +157,7 @@ fn body(view: CalibrationView, apply: impl Fn() + Clone + 'static) -> AnyView {
                         <h2>"Diagramme de fiabilité"</h2>
                         <span class="muted">"prédit contre observé, par classe de 10 %"</span>
                     </div>
-                    <div style="display: contents" inner_html=chart></div>
+                    <div style="display: contents" inner_html=themed(&chart)></div>
                 </section>
             </div>
             {side(view, apply)}

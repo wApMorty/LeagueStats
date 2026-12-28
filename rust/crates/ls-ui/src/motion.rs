@@ -36,6 +36,8 @@ extern "C" {
     fn js_bloom(el: &Element, opts: &JsValue);
     #[wasm_bindgen(js_namespace = Motion, js_name = seal)]
     fn js_seal(root: &Element, opts: &JsValue);
+    #[wasm_bindgen(js_namespace = Motion, js_name = repaint)]
+    fn js_repaint();
     #[wasm_bindgen(js_namespace = Motion, js_name = impact)]
     fn js_impact(x: f64, y: f64, opts: &JsValue);
 
@@ -221,7 +223,9 @@ pub fn cancel_animations(el: &Element, subtree: bool) {
 }
 
 /// Le thème a changé : la palette du canvas se relit (SPEC-70 §4.3).
-pub fn repaint() {}
+pub fn repaint() {
+    js_repaint();
+}
 
 /// Une courbe d'accélération de `Motion.E` (`entree`, `standard`…) ; vide si elle n'existe pas.
 pub fn ease(name: &str) -> String {

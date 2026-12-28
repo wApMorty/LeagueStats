@@ -4,6 +4,7 @@
 //! Mêmes éléments, mêmes classes et mêmes attributs `data-*` que le gabarit Python. La courbe de win chance
 //! est un `SVG` construit par la commande, posé tel quel.
 
+use crate::theme_logic::themed;
 use leptos::html::{Div, Main};
 use leptos::prelude::*;
 use leptos_router::hooks::use_params_map;
@@ -167,7 +168,7 @@ fn curve(g: &GamePage) -> impl IntoView + use<> {
     let body = match &g.curve {
         // Le SVG est posé tel quel ; `display: contents` : l'enveloppe n'a pas de boîte.
         Some(svg) => {
-            view! { <div style="display: contents" inner_html=svg.clone()></div> }.into_any()
+            view! { <div style="display: contents" inner_html=themed(svg)></div> }.into_any()
         }
         None => view! { <p class="empty">{g.curve_note.clone()}</p> }.into_any(),
     };

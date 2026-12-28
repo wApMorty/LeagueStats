@@ -6,6 +6,7 @@
 //! se redessine que si sa part de la vue change : l'horloge qui avance ne rejoue rien. Lecture seule :
 //! aucune commande d'écriture. L'écran ne change jamais de page tout seul.
 
+use crate::theme_logic::themed;
 use leptos::html::Main;
 use leptos::prelude::*;
 use ls_domain::view::{
@@ -499,7 +500,7 @@ fn curve_panel(curve: CurveView, delta: Option<i64>) -> impl IntoView {
             let fine = note.map(|note| view! { <p class="fine">{note}</p> });
             // Le SVG est posé tel quel ; `display: contents` : l'enveloppe n'a pas de boîte.
             view! {
-                <div style="display: contents" inner_html=svg></div>
+                <div style="display: contents" inner_html=themed(&svg)></div>
                 {fine}
             }
             .into_any()

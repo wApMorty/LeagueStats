@@ -2,6 +2,7 @@
 //! bandeau de postes, l'échantillon et les schémas. Mêmes éléments, classes et attributs `data-*` que le
 //! gabarit Python ; le poste vient de `?role=`.
 
+use crate::theme_logic::themed;
 use leptos::html::Main;
 use leptos::prelude::*;
 use leptos_router::hooks::use_query_map;
@@ -62,7 +63,7 @@ fn Row(row: ProgressRow) -> impl IntoView {
                 {row.objective}
             </span>
             // Le SVG de la tendance est posé tel quel.
-            <span role="cell" inner_html=row.spark></span>
+            <span role="cell" inner_html=themed(&row.spark)></span>
             <span class="r" role="cell">
                 <span class=format!("verdict verdict-{}", row.verdict.kind)>{row.verdict.text}</span>
             </span>

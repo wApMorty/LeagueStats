@@ -5,6 +5,7 @@
 use std::collections::HashSet;
 
 const CSS: &str = include_str!("../assets/static/style.css");
+const MOTION_JS: &str = include_str!("../assets/static/motion.js");
 
 /// Variables posées par un style en ligne (Rust ou `motion.js`), jamais déclarées dans la feuille.
 const INLINE: [&str; 12] = [
@@ -106,4 +107,18 @@ fn chaque_jeton_de_couleur_utilise_existe() {
         .filter(|name| !root.contains(*name) && !local.contains(*name) && !INLINE.contains(name))
         .collect();
     assert!(missing.is_empty(), "{missing:?}");
+}
+
+#[test]
+fn motion_js_lit_les_neuf_couleurs_du_canvas() {
+    let (blocks, _) = split();
+    let fx: Vec<String> = declared(&blocks[0].1)
+        .into_iter()
+        .filter_map(|name| name.strip_prefix("--fx-").map(str::to_owned))
+        .collect();
+    assert_eq!(fx.len(), 9, "{fx:?}");
+    assert!(MOTION_JS.contains("`--fx-${name}`"));
+    for name in fx {
+        assert!(MOTION_JS.contains(&format!("{name}: 'oklch(")), "{name}");
+    }
 }
