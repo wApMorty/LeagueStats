@@ -21,7 +21,7 @@ use super::{Local, loadout, query};
 use crate::{api, motion, rune_logic};
 
 /// Teinte d'un disque non choisi dans l'éditeur.
-const OFF: &str = "oklch(0.74 0.11 55 / 0.25)";
+const OFF: &str = "oklch(from var(--copper) l c h / 0.25)";
 /// Teinte des fragments choisis.
 const SHARD_COLOR: &str = "oklch(0.86 0.13 85)";
 
@@ -112,7 +112,7 @@ pub(super) fn page_card(
         same.is_some_and(|same| rune.is_some_and(|rune| !same.contains(&rune.id)))
     };
     let style = format!(
-        "--tc:{color};background:linear-gradient(155deg, {} 0%, oklch(0.205 0.02 170) 45%, {} 100%);border-color:{color}",
+        "--tc:{color};background:linear-gradient(155deg, {} 0%, oklch(from var(--bg) 0.205 c h) 45%, {} 100%);border-color:{color}",
         tint(&color, "0.16"),
         tint(&secondary.color, "0.12"),
     );
