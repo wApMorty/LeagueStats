@@ -1,12 +1,14 @@
-//! Navigation latérale (`partials/nav.html`, `NAV` de `src/client/app.py`) et réglage Motion.
+//! Navigation latérale (`partials/nav.html`, `NAV` de `src/client/app.py`), choix du thème et réglage
+//! Motion.
 //!
 //! Les écrans de la phase 6b pas encore portés gardent leur entrée visible mais grisée, sans `href`.
 
 use leptos::prelude::*;
 use leptos_router::hooks::use_location;
-use ls_domain::config::client::MOTION_MODES;
+use ls_domain::config::client::{MOTION_MODES, THEMES};
 
-use crate::{api, shell::MotionMode, transition};
+use crate::shell::{MotionMode, ThemeMode};
+use crate::{api, transition};
 
 /// Entrée de la navigation ; sans `href`, l'écran n'existe pas encore (entrée grisée).
 pub(crate) struct NavItem {
@@ -123,12 +125,28 @@ fn entry(item: &'static NavItem, active: Memo<Option<&'static str>>) -> impl Int
     }
 }
 
-/// La navigation, ses groupes et le réglage Motion.
+/// La navigation, ses groupes, le choix du thème et le réglage Motion.
 #[component]
 pub fn Nav() -> impl IntoView {
     let location = use_location();
     let active = Memo::new(move |_| active_key(&location.pathname.get()));
     let motion = expect_context::<MotionMode>().0;
+    let theme = expect_context::<ThemeMode>().0;
+    let themes = THEMES
+        .iter()
+        .map(|(name, label)| {
+            view! {
+                <button
+                    type="button"
+                    data-theme-name=*name
+                    aria-pressed=move || (theme.get() == *name).to_string()
+                    on:click=move |_| theme.set((*name).to_owned())
+                >
+                    {*label}
+                </button>
+            }
+        })
+        .collect_view();
     let groups = NAV
         .iter()
         .map(|group| {
@@ -171,6 +189,9 @@ pub fn Nav() -> impl IntoView {
         <nav class="nav" aria-label="Sections">
             {groups}
             <div class="nav-foot">
+                <div class="seg" role="group" aria-label="Thème">
+                    {themes}
+                </div>
                 <span>"Motion"</span>
                 <div class="seg" role="group" aria-label="Motion">
                     {modes}

@@ -9,7 +9,7 @@ use crate::screens::{
     AlertFeed, AutoOpened, ChampSelect, DraftFeed, IngameFeed, LcuFeed, Overlay, REVIEW_PATH,
     RankFeed, ScrapeFeed, closed, opens_review,
 };
-use crate::shell::{MotionMode, Shell, Status};
+use crate::shell::{MotionMode, Shell, Status, ThemeMode, page_theme};
 use crate::{api, transition};
 
 /// Écran de la partie en cours.
@@ -58,6 +58,7 @@ fn Client() -> impl IntoView {
     let motion = RwSignal::new(MOTION_DEFAULT.to_owned());
     provide_context(Status(status));
     provide_context(MotionMode(motion));
+    provide_context(ThemeMode(RwSignal::new(page_theme().to_owned())));
     // La dernière scène de draft reçue : l'écran de draft la lit, il ne s'abonne pas lui-même.
     let draft = RwSignal::new(None::<StageView>);
     provide_context(DraftFeed(draft));

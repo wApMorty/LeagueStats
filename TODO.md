@@ -272,7 +272,7 @@ Rédigée le 2026-12-27 ; arbitrages validés par @pj35 le 2026-12-27.
 | # | Tâche | Pts | Dépend de | État |
 |---|---|---:|---|---|
 | 381 | Jetons : couleurs de `style.css` et de `runes.rs` nommées, camp et valeur séparés, test `theme.rs` ; captures « avant » d'abord | 5 | — | ✅ |
-| 382 | Sélecteur : `theme.js`, `ThemeMode`, choix au pied de la navigation, `localStorage`, tests | 2 | — | ⬜ |
+| 382 | Sélecteur : `theme.js`, `ThemeMode`, choix au pied de la navigation, `localStorage`, tests | 2 | — | ✅ |
 | 383 | Couleurs des graphiques (`themed`) et palette de `motion.js` lue dans `--fx-*`, tests | 3 | 381, 382 | ⬜ |
 | 384 | Palette Cercle : bloc de jetons, règles propres au thème, tests de complétude et de contraste | 3 | 381, 382 | ⬜ |
 | 385 | `cargo xtask shots` : `--theme`, clic, contrôle des chevauchements ; variantes de scènes, tests | 5 | 382 | ⬜ |

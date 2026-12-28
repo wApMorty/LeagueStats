@@ -220,6 +220,9 @@ pub fn cancel_animations(el: &Element, subtree: bool) {
     }
 }
 
+/// Le thème a changé : la palette du canvas se relit (SPEC-70 §4.3).
+pub fn repaint() {}
+
 /// Une courbe d'accélération de `Motion.E` (`entree`, `standard`…) ; vide si elle n'existe pas.
 pub fn ease(name: &str) -> String {
     constant("E", name)

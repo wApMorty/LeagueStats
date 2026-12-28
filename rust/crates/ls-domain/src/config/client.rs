@@ -24,6 +24,15 @@ pub const MOTION_MODES: [(&str, &str); 3] = [
 /// Mode Motion sans réglage enregistré.
 pub const MOTION_DEFAULT: &str = "complet";
 
+/// Thèmes du client et leur libellé (SPEC-70).
+pub const THEMES: [(&str, &str); 2] = [("alchimie", "Alchimie"), ("cercle", "Cercle")];
+
+/// Thème sans choix enregistré ; `ls-ui/index.html` le porte aussi (test de `theme_logic.rs`).
+pub const THEME_DEFAULT: &str = "alchimie";
+
+/// Clé du `localStorage` qui garde le choix, lue par `theme.js`.
+pub const THEME_KEY: &str = "theme";
+
 /// Langue des données de Data Dragon.
 pub const DDRAGON_LOCALE: &str = "fr_FR";
 

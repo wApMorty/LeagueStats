@@ -191,10 +191,11 @@ h1 { margin: 0 0 12px; font: 600 46px/1 var(--font-title); }
 .nav-item[aria-current="page"] .rune { color: oklch(0.84 0.15 var(--h)); text-shadow: 0 0 10px oklch(0.72 0.18 var(--h) / 0.5); }
 .nav-item[aria-disabled="true"] { color: oklch(from var(--muted) 0.55 c h); cursor: default; }
 .nav-item[aria-disabled="true"]:hover { background: none; }
-/* 18 entrées et le réglage Motion tiennent sans défiler à 800 px de haut. */
-@media (max-height: 900px) { .nav { gap: 10px; padding-top: 12px; } .nav-item { height: 29px; } .nav-title { padding-bottom: 2px; } }
+/* 18 entrées, le choix du thème et le réglage Motion tiennent sans défiler à 800 px de haut. */
+@media (max-height: 900px) { .nav { gap: 10px; padding-block: 12px 6px; } .nav-item { height: 29px; } .nav-title { padding-bottom: 2px; }
+  .nav-foot .seg + span { margin-top: 2px; } }
 
-/* Pied de navigation : réglage Motion */
+/* Pied de navigation : thème et réglage Motion */
 .nav-foot { margin-top: auto; padding: 0 12px; font-size: 13px; color: var(--muted-2); }
 .seg { display: flex; margin-top: 4px; padding: 2px; border-radius: 15px;
   border: 1px solid oklch(from var(--copper) l c h / 0.25); }
@@ -202,8 +203,10 @@ h1 { margin: 0 0 12px; font: 600 46px/1 var(--font-title); }
   color: oklch(from var(--ink-2) 0.75 0.02 calc(h + 10)); font-size: 12px; cursor: pointer; }
 :root[data-motion="systeme"] .seg [data-mode="systeme"],
 :root[data-motion="complet"] .seg [data-mode="complet"],
-:root[data-motion="reduit"] .seg [data-mode="reduit"] { background: var(--copper);
+:root[data-motion="reduit"] .seg [data-mode="reduit"],
+.seg [data-theme-name][aria-pressed="true"] { background: var(--copper);
   color: var(--bg); }
+.nav-foot .seg + span { display: block; margin-top: 8px; }
 
 /* Page : halos de fond (violet, cyan) posés sur `--bg` ; la position varie par écran */
 .page { flex: 1; min-width: 0; overflow: auto; padding: 30px 48px;

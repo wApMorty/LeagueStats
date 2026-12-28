@@ -6,14 +6,14 @@ use leptos::html::Dialog;
 use leptos::leptos_dom::helpers::{request_animation_frame, window_event_listener};
 use leptos::prelude::*;
 use leptos_router::hooks::use_location;
-use ls_domain::config::client::EMBER_RATE;
+use ls_domain::config::client::{EMBER_RATE, THEME_KEY};
 use ls_domain::view::{ClientStatus, Refusal};
 use wasm_bindgen::JsCast as _;
 use wasm_bindgen::prelude::Closure;
 
 use crate::nav::{self, Nav};
 use crate::screens::{CenterPill, ClientChip, Found, PhasePill, QueueChips, ScrapeFeed, Screens};
-use crate::{api, motion, transition};
+use crate::{api, motion, theme_logic, transition};
 
 /// Les huit bords et coins redimensionnables, dans l'ordre du gabarit.
 const EDGES: [&str; 8] = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
@@ -21,6 +21,44 @@ const EDGES: [&str; 8] = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
 /// Réglage Motion de la page (`systeme`, `complet`, `reduit`).
 #[derive(Clone, Copy)]
 pub(crate) struct MotionMode(pub(crate) RwSignal<String>);
+
+/// Thème de la page (`THEMES`).
+#[derive(Clone, Copy)]
+pub(crate) struct ThemeMode(pub(crate) RwSignal<String>);
+
+/// Le thème que la page porte à son ouverture, posé par `theme.js`.
+pub(crate) fn page_theme() -> &'static str {
+    let theme = web_sys::window()
+        .and_then(|window| window.document())
+        .and_then(|document| document.document_element())
+        .and_then(|root| root.get_attribute("data-theme"));
+    theme_logic::known(theme.as_deref().unwrap_or_default())
+}
+
+/// Le thème s'applique sans recharger, et se garde pour le prochain affichage.
+fn apply_theme(theme: &str, changed: bool) {
+    let Some(window) = web_sys::window() else {
+        return;
+    };
+    if let Some(root) = window
+        .document()
+        .and_then(|document| document.document_element())
+    {
+        let _ = root.set_attribute("data-theme", theme);
+    }
+    // Seul un choix s'enregistre : sans lui, l'application suit son défaut.
+    if changed {
+        let stored = window
+            .local_storage()
+            .ok()
+            .flatten()
+            .map(|storage| storage.set_item(THEME_KEY, theme));
+        if !matches!(stored, Some(Ok(()))) {
+            leptos::logging::error!("Thème non enregistré");
+        }
+    }
+    motion::repaint();
+}
 
 /// Phase de jeu et état du client `LoL`, tenus à jour par les événements.
 #[derive(Clone, Copy)]
@@ -220,6 +258,11 @@ pub fn Shell() -> impl IntoView {
             let _ = root.set_attribute("data-motion", &mode);
         }
         sync_embers();
+    });
+
+    let theme_mode = expect_context::<ThemeMode>().0;
+    Effect::new(move |previous: Option<()>| {
+        apply_theme(&theme_mode.get(), previous.is_some());
     });
 
     // Chaque page, une fois en place, joue ses animations d'entrée.
