@@ -110,7 +110,6 @@
   /* Rayons, ombres, lueurs */
   --r-card: 6px;
   --r-tile: 8px;
-  --glow-mint: 0 0 22px oklch(0.8 0.1 165 / 0.35);
   --shadow-pop: 0 20px 40px oklch(0.08 0.02 170 / 0.6);
 
   /* Motion : mêmes courbes que `Motion.E` */
@@ -124,6 +123,79 @@
   /* Cadre */
   --bar-h: 36px;
   --nav-w: 220px;
+}
+
+/* Thème « Cercle d'invocation » (SPEC-70) : seulement des couleurs, sur les jetons de `:root`.
+   L'or dit la sélection et toi, le bleu le camp allié, le rouge l'adversaire et le négatif. */
+:root[data-theme="cercle"] {
+  /* Fonds */
+  --bg: oklch(0.155 0.025 275);
+  --bg-chrome: oklch(0.125 0.022 275);
+  --bg-nav: oklch(0.125 0.022 275);
+  --surface: oklch(0.195 0.03 277);
+  --surface-2: oklch(0.182 0.028 277);
+  --surface-pop: oklch(0.235 0.034 278);
+  --overlay: oklch(0.134 0.022 277 / 0.97);
+
+  /* Texte */
+  --ink: oklch(0.94 0.015 85);
+  --ink-2: oklch(0.83 0.018 285);
+  --muted: oklch(0.74 0.02 280);
+  --muted-2: oklch(0.68 0.025 280);
+
+  /* Accents */
+  --copper: oklch(0.82 0.11 85);
+  --gold: oklch(0.82 0.11 85);
+  --mint: oklch(0.78 0.13 155);
+  --rose: oklch(0.72 0.14 22);
+  --violet: oklch(0.82 0.05 285);
+  --blue: oklch(0.76 0.11 210);
+  --magenta: oklch(0.72 0.14 22);
+  --rule: oklch(0.82 0.11 85 / 0.18);
+
+  /* Camp, valeur, action de bannir */
+  --ally: oklch(0.76 0.11 210);
+  --ally-strong: oklch(0.76 0.11 210);
+  --foe: oklch(0.72 0.14 22);
+  --foe-strong: oklch(0.72 0.14 22);
+  --good: oklch(0.78 0.13 155);
+  --bad: oklch(0.72 0.14 22);
+  --ban: oklch(0.72 0.14 22);
+  --ban-ink: oklch(0.74 0.14 22);
+  --chart-up: oklch(0.78 0.13 155);
+  --chart-end: oklch(0.78 0.13 155);
+
+  /* Teintes propres à un usage */
+  --close: oklch(0.6 0.19 25);
+  --violet-line: oklch(0.82 0.05 285);
+  --violet-glow: oklch(0.82 0.05 285);
+  --violet-ink: oklch(0.88 0.08 85);
+  --nav-tint: oklch(0.125 0.022 275);
+  --halo-violet: oklch(0.215 0.04 280);
+  --halo-cyan: oklch(0.244 0.075 277 / 0.55);
+  --pent-foe-glow: oklch(0.72 0.14 22);
+  --gauge-cyan: oklch(0.76 0.11 215);
+  --gauge-blue: oklch(0.76 0.11 215);
+  --pillar-core: oklch(0.94 0.05 85);
+
+  /* Fonds des grands blocs */
+  --titlebar-bg: var(--bg-chrome);
+  --titlebar-line: oklch(0.82 0.11 85 / 0.22);
+  --stage-bg: radial-gradient(circle at 500px 522px, oklch(0.225 0.045 280) 0%, var(--bg) 640px);
+  --loadout-bg: oklch(0.14 0.024 276);
+  --grimoire-bg: oklch(0.13 0.022 275 / 0.98);
+  --shadow-pop: 0 20px 40px oklch(0.084 0.025 277 / 0.6);
+
+  /* Canvas */
+  --fx-mint: oklch(0.76 0.11 210);
+  --fx-copper: oklch(0.82 0.11 85);
+  --fx-gold: oklch(0.82 0.11 85);
+  --fx-rose: oklch(0.72 0.14 22);
+  --fx-white: oklch(0.99 0.02 110);
+  --fx-violet: oklch(0.82 0.05 285);
+  --fx-magenta: oklch(0.72 0.14 22);
+  --fx-blue: oklch(0.76 0.11 210);
+  --fx-ink: oklch(0.08 0.02 290);
 }
 
 * { box-sizing: border-box; scrollbar-width: thin; }
@@ -303,8 +375,8 @@ h1 { margin: 0 0 12px; font: 600 46px/1 var(--font-title); }
   color: var(--ally-strong); }
 .d-ban-foe .d-ban-rune { color: oklch(from var(--foe-strong) l c h / 0.7); }
 .d-ban-hidden { border-style: dashed; }
-.d-ban-me { width: 40px; height: 40px; border: 2px solid oklch(from var(--ban) l 0.21 h); box-shadow: 0 0 14px oklch(from var(--ban) l 0.21 h / 0.6); }
-.d-ban-me .d-ban-strike { background: oklch(from var(--ban) l 0.21 h); box-shadow: 0 0 6px oklch(from var(--ban) l 0.21 h); }
+.d-ban-me { width: 40px; height: 40px; border: 2px solid oklch(from var(--ban) l calc(c - 0.01) h); box-shadow: 0 0 14px oklch(from var(--ban) l calc(c - 0.01) h / 0.6); }
+.d-ban-me .d-ban-strike { background: oklch(from var(--ban) l calc(c - 0.01) h); box-shadow: 0 0 6px oklch(from var(--ban) l calc(c - 0.01) h); }
 .d-ban-me.d-ban-open, .d-ban-me.d-ban-aim { border: 2px dashed var(--ban-ink); cursor: pointer;
   box-shadow: 0 0 16px oklch(from var(--ban) l c h / 0.7); }
 .d-ban-me.d-ban-aim img { filter: none; opacity: 0.5; }
@@ -523,7 +595,7 @@ h1 { margin: 0 0 12px; font: 600 46px/1 var(--font-title); }
 .g-meta { min-height: 15px; font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; }
 .g-tone-win { color: oklch(from var(--good) 0.84 0.13 h); }
 .g-tone-pool { color: var(--gold); }
-.g-tone-ban { color: oklch(from var(--ban-ink) 0.8 0.18 h); }
+.g-tone-ban { color: oklch(from var(--ban-ink) 0.8 calc(c - 0.02) h); }
 .g-tone-gone { color: oklch(from var(--muted) 0.66 0.03 h); }
 .g-none { padding: 60px 0; text-align: center; font: italic 500 24px/1.3 var(--font-title); color: var(--muted); }
 .g-none[hidden] { display: none; }
@@ -1474,3 +1546,29 @@ a.friend { text-decoration: none; color: inherit; }
 .plan-inherited + .fold, .plan-indices + .fold { margin-top: 10px; }
 .plan-add { margin: 0; }
 .plan-add select { height: 34px; padding: 0 12px; border-radius: 17px; border: 1px solid var(--rule); background: transparent; color: var(--ink); }
+
+/* ===== Thème « Cercle d'invocation » : ce que les jetons seuls ne disent pas (SPEC-70 §4.4) ===== */
+[data-theme="cercle"] .nav { border-right-color: oklch(from var(--gold) l c h / 0.14); }
+/* La teinte des groupes et des puces est posée en ligne : l'or la remplace. */
+[data-theme="cercle"] .nav-group { --h: 85 !important; }
+[data-theme="cercle"] .nav-title { color: var(--muted-2); }
+[data-theme="cercle"] .nav-item[aria-current="page"] { background: oklch(from var(--gold) l c h / 0.1);
+  box-shadow: inset 0 0 0 1px oklch(from var(--gold) l c h / 0.28); }
+[data-theme="cercle"] .role-chip { --hue: 85 !important; }
+[data-theme="cercle"] .g-chip { --h: 85 !important; }
+[data-theme="cercle"] .goal-grid .goal-card { --hue: 85 !important; }
+[data-theme="cercle"] .goal-grid .goal-card + .goal-card { --hue: 210 !important; }
+[data-theme="cercle"] .page { background: radial-gradient(circle at 55% 45%, var(--halo-violet) 0%, var(--bg) 62%);
+  background-attachment: local; }
+[data-theme="cercle"] .d-loadout { border-left-color: oklch(from var(--gold) l c h / 0.16); }
+[data-theme="cercle"] .d-card { --hc: var(--gold) !important; }
+[data-theme="cercle"] .d-ghost { border-color: oklch(from var(--gold) l c h / 0.45); background: transparent;
+  color: var(--violet-ink); }
+/* Partie trouvée : deux camps face à face. */
+[data-theme="cercle"] .f-star, [data-theme="cercle"] .f-circle, [data-theme="cercle"] .f-star-glow,
+[data-theme="cercle"] .f-count { stroke: var(--gold); }
+[data-theme="cercle"] .f-pillar { background: linear-gradient(90deg, transparent,
+  oklch(from var(--ally) l c h / 0.16) 25%, oklch(from var(--pillar-core) l c h / 0.24) 50%,
+  oklch(from var(--foe) l c h / 0.16) 75%, transparent); }
+[data-theme="cercle"] .f-accept { background: var(--gold); box-shadow: 0 0 40px oklch(from var(--gold) l c h / 0.4); }
+[data-theme="cercle"] .f-accept:hover { background: oklch(from var(--gold) 0.88 c h); }

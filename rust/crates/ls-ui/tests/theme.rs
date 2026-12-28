@@ -2,7 +2,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 const CSS: &str = include_str!("../assets/static/style.css");
 const MOTION_JS: &str = include_str!("../assets/static/motion.js");
@@ -120,5 +120,93 @@ fn motion_js_lit_les_neuf_couleurs_du_canvas() {
     assert!(MOTION_JS.contains("`--fx-${name}`"));
     for name in fx {
         assert!(MOTION_JS.contains(&format!("{name}: 'oklch(")), "{name}");
+    }
+}
+
+/// Les déclarations `--x: valeur` d'un bloc de jetons.
+fn tokens(css: &str) -> HashMap<String, String> {
+    css.split(';')
+        .filter_map(|decl| {
+            let (name, value) = decl.trim().split_once(':')?;
+            name.starts_with("--")
+                .then(|| (name.to_owned(), value.trim().to_owned()))
+        })
+        .collect()
+}
+
+/// Les jetons d'Alchimie, puis ceux de Cercle (le second bloc ne dit que ce qui change).
+fn themes() -> (HashMap<String, String>, HashMap<String, String>) {
+    let (blocks, _) = split();
+    assert_eq!(blocks.len(), 2, "un bloc par thème");
+    assert_eq!(blocks[1].0, r#":root[data-theme="cercle"]"#);
+    (tokens(&blocks[0].1), tokens(&blocks[1].1))
+}
+
+#[test]
+fn le_bloc_cercle_ne_definit_que_des_jetons_connus() {
+    let (alchimie, cercle) = themes();
+    let unknown: Vec<&String> = cercle
+        .keys()
+        .filter(|name| !alchimie.contains_key(*name))
+        .collect();
+    assert!(unknown.is_empty(), "{unknown:?}");
+}
+
+#[test]
+fn chaque_couleur_nommee_a_une_valeur_dans_cercle() {
+    let (alchimie, cercle) = themes();
+    let missing: Vec<&String> = alchimie
+        .iter()
+        .filter(|(name, value)| value.contains("oklch(") && !name.starts_with("--tree-"))
+        .map(|(name, _)| name)
+        .filter(|name| !cercle.contains_key(*name))
+        .collect();
+    assert!(missing.is_empty(), "{missing:?}");
+}
+
+/// Luminance relative d'un `oklch(L C H)` opaque (matrices d'`OKLab`, `sRGB` linéaire).
+fn luminance(color: &str) -> f64 {
+    let parts: Vec<f64> = color
+        .trim_start_matches("oklch(")
+        .trim_end_matches(')')
+        .split_whitespace()
+        .map(|part| part.parse().unwrap())
+        .collect();
+    let (lightness, chroma, hue) = (parts[0], parts[1], parts[2].to_radians());
+    let (green_red, blue_yellow) = (chroma * hue.cos(), chroma * hue.sin());
+    let cone =
+        |from_a: f64, from_b: f64| (lightness + from_a * green_red + from_b * blue_yellow).powi(3);
+    let long = cone(0.396_337_777_4, 0.215_803_757_3);
+    let medium = cone(-0.105_561_345_8, -0.063_854_172_8);
+    let short = cone(-0.089_484_177_5, -1.291_485_548);
+    let red = 4.076_741_662_1 * long - 3.307_711_591_3 * medium + 0.230_969_929_2 * short;
+    let green = -1.268_438_004_6 * long + 2.609_757_401_1 * medium - 0.341_319_396_5 * short;
+    let blue = -0.004_196_086_3 * long - 0.703_418_614_7 * medium + 1.707_614_701 * short;
+    0.2126 * red.clamp(0.0, 1.0) + 0.7152 * green.clamp(0.0, 1.0) + 0.0722 * blue.clamp(0.0, 1.0)
+}
+
+#[test]
+fn les_encres_se_lisent_sur_les_fonds_dans_les_deux_themes() {
+    const INKS: [&str; 10] = [
+        "--ink",
+        "--ink-2",
+        "--muted",
+        "--muted-2",
+        "--copper",
+        "--gold",
+        "--mint",
+        "--rose",
+        "--ally",
+        "--foe",
+    ];
+    const GROUNDS: [&str; 4] = ["--bg", "--bg-nav", "--surface", "--surface-pop"];
+    let (alchimie, cercle) = themes();
+    for (theme, values) in [("alchimie", &alchimie), ("cercle", &cercle)] {
+        for ink in INKS {
+            for ground in GROUNDS {
+                let ratio = (luminance(&values[ink]) + 0.05) / (luminance(&values[ground]) + 0.05);
+                assert!(ratio >= 4.5, "{theme} : {ink} sur {ground}, {ratio:.2}:1");
+            }
+        }
     }
 }
