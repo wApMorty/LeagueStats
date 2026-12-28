@@ -24,6 +24,7 @@ Workspace `rust/`, seule version de l'application depuis la bascule du 2026-12-2
 - Couches : `cargo xtask layers` fait foi ; `ls-domain` ne dépend d'aucun crate interne, `ls-parity` seulement en dev-dependency.
 - Tests hermétiques : `tempfile`, jamais la vraie base ni ses `logs/`, ni vrai client League of Legends.
 - Parité : les cas de `rust/tests/fixtures/parity/cases/<sonde>/` sont gelés, plus rien ne les régénère. Un écart est un bug Rust, sauf changement voulu : retirer alors la sonde ou le cas dans le même commit, et couvrir le nouveau comportement par un test Rust.
+- Couleurs de l'interface : jetons seulement (`ls-ui/assets/static/style.css`), à vérifier dans les deux thèmes (`cargo xtask shots --theme`).
 - Données de démonstration (`ls-ui/demo/*.json`, scènes de `cargo xtask shots` et des tests d'écran) : se modifient à la main quand une vue change.
 - Régression : `tests/regression.rs` du crate, rouge avant le correctif, vert après, commités ensemble.
 - Boucle du Live Coach : best-effort, aucune erreur ne remonte jusqu'à interrompre le monitoring.

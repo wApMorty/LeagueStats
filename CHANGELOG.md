@@ -4,6 +4,11 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+### 🎨 Style
+
+- **Thème « Cercle d'invocation », par défaut** (SPEC-70) : bleu nuit, or pour la sélection et toi, bleu pour ton camp, rouge pour l'adversaire. « Alchimie » reste au choix au pied de la navigation, sans redémarrage.
+- **Draft en grand cercle** dans ce thème : chacun à la place de son poste, face à son vis-à-vis ; la win chance au centre, en arc ; recommandations, bans et skins dans le panneau de droite ; les demandes d'échange sous le cercle.
+
 ## [10.0.0] - 2026-12-27
 
 L'application Rust (Tauri et Leptos) remplace la version Python, supprimée du dépôt : la migration est terminée. L'interface est épurée, l'échange de place est jugé sur toute l'équipe, et la build est écrite au verrouillage même si OneTricks refuse.

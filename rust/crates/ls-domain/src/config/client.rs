@@ -10,9 +10,9 @@ pub const WINDOW_SIZE: (f64, f64) = (1280.0, 800.0);
 /// Taille minimale de la fenêtre, en pixels logiques.
 pub const WINDOW_MIN_SIZE: (f64, f64) = (960.0, 600.0);
 
-/// Fond de la fenêtre avant la première image (`#030e0a`, équivalent de `--bg` de `style.css`) : évite
-/// l'éclair blanc.
-pub const WINDOW_BACKGROUND: (u8, u8, u8) = (0x03, 0x0e, 0x0a);
+/// Fond de la fenêtre avant la première image (`#090b17`, équivalent de `--bg` du thème [`THEME_DEFAULT`]) :
+/// évite l'éclair blanc.
+pub const WINDOW_BACKGROUND: (u8, u8, u8) = (0x09, 0x0b, 0x17);
 
 /// Modes du réglage Motion et leur libellé (`MOTION_MODES`, `MOTION_LABELS`).
 pub const MOTION_MODES: [(&str, &str); 3] = [
@@ -28,7 +28,7 @@ pub const MOTION_DEFAULT: &str = "complet";
 pub const THEMES: [(&str, &str); 2] = [("alchimie", "Alchimie"), ("cercle", "Cercle")];
 
 /// Thème sans choix enregistré ; `ls-ui/index.html` le porte aussi (test de `theme_logic.rs`).
-pub const THEME_DEFAULT: &str = "alchimie";
+pub const THEME_DEFAULT: &str = "cercle";
 
 /// Clé du `localStorage` qui garde le choix, lue par `theme.js`.
 pub const THEME_KEY: &str = "theme";

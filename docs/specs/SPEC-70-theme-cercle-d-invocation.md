@@ -1,6 +1,6 @@
 # SPEC-70 — Thème « Cercle d'invocation »
 
-**Statut** : 🟡 Rédigée le 2026-12-27, arbitrages tranchés par @pj35 le même jour (§2). Rien n'est implémenté.
+**Statut** : 🟡 Rédigée le 2026-12-27, arbitrages tranchés par @pj35 le même jour (§2). Code livré le 2026-12-28 (tâches 381 à 387, écarts au §8) ; recette de @pj35 en attente.
 
 **Origine** : @pj35, 2026-12-27 — review de la direction 1a et prototype,
 [`docs/design/client_cercle/README.md`](../design/client_cercle/README.md).
@@ -325,3 +325,16 @@ bans et verrouillage compris, puis retour à Alchimie et redémarrage.
 - ❌ Thème clair, thème suivant le système, couleurs réglables : personne ne les a demandés.
 - ❌ Thème dans la base ou suivi d'une machine à l'autre : écarté en §2.
 - ❌ Captures du README du dépôt (`docs/images/`) : elles montreront encore Alchimie, à refaire à la release si @pj35 le veut.
+
+## 8. Écarts à l'implémentation
+
+- `--page-bg` n'existait pas : le dégradé de page dépend de `--halo-1`, propre à chaque écran. Deux jetons
+  de couleur à la place, `--halo-violet` et `--halo-cyan`.
+- Les verts et les roses de R7 sont le plus souvent écrits en couleurs relatives aux jetons de camp et de
+  valeur, pas un jeton par valeur ; `--glow-mint`, inutilisé, est retiré.
+- Le choix du thème n'est enregistré qu'à un changement : sans choix, l'application suit son défaut.
+- Espacements du pied de navigation resserrés sous 900 px de haut (la navigation défilait de 6 px).
+- Draft : mon nom est aligné comme les légendes des alliés (146 px), sinon il sortait de la scène au mid ;
+  espacement des légendes à 0,04em pour « Support · déduit 100 % ».
+- La révélation des bans ne se rejoue pas en démonstration (il faut deux états successifs) : ses couleurs
+  viennent de la palette `--fx-*`, vérifiée sur le tampon du ban et le sceau.
