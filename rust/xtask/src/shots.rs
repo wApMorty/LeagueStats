@@ -1,6 +1,9 @@
 //! `cargo xtask shots` (SPEC-67 §4.3) : les écrans de `ls-ui` en mode `demo`, capturés aux deux tailles
 //! par un navigateur headless et rangés dans `index.html`.
 //!
+//! `--theme` choisit le thème (SPEC-70) ; les scènes de draft sont contrôlées : deux éléments qui se
+//! recouvrent échouent en Cercle et s'affichent en `[INFO]` en Alchimie.
+//!
 //! Le front se sert par `trunk serve --features demo`. Jamais de fenêtre visible, jamais le vrai client.
 //! Seuls les processus lancés ici sont arrêtés, même en cas d'erreur (`kill_on_drop`, puis arrêt
 //! explicite).
@@ -16,9 +19,12 @@ use chromiumoxide::cdp::browser_protocol::dom::Rgba;
 use chromiumoxide::cdp::browser_protocol::emulation::{
     SetDefaultBackgroundColorOverrideParams, SetDeviceMetricsOverrideParams,
 };
-use chromiumoxide::cdp::browser_protocol::page::CaptureScreenshotFormat;
+use chromiumoxide::cdp::browser_protocol::page::{
+    AddScriptToEvaluateOnNewDocumentParams, CaptureScreenshotFormat,
+};
 use chromiumoxide::page::{Page, ScreenshotParams};
 use futures::StreamExt;
+use ls_domain::config::client::{THEME_KEY, THEMES};
 use tokio::net::TcpStream;
 use tokio::process::{Child, Command};
 
@@ -42,164 +48,256 @@ struct Scene {
     screen: &'static str,
     name: &'static str,
     route: &'static str,
+    /// Sélecteur cliqué une fois la page en place, pour ouvrir un calque.
+    click: Option<&'static str>,
 }
 
 /// Les écrans, dans l'ordre de l'index. `file` se montre dans la barre de titre de l'accueil.
-const SCENES: [Scene; 30] = [
+const SCENES: [Scene; 40] = [
     Scene {
         screen: "home",
         name: "accueil",
         route: "/",
+        click: None,
     },
     Scene {
         screen: "queue",
         name: "file",
         route: "/",
+        click: None,
     },
     Scene {
         screen: "found",
         name: "trouvee",
         route: "/",
+        click: None,
     },
     Scene {
         screen: "draft",
         name: "draft-bans",
         route: "/draft",
+        click: None,
     },
     Scene {
         screen: "draft",
         name: "draft-pick",
         route: "/draft",
+        click: None,
     },
     Scene {
         screen: "draft",
         name: "draft-lock",
         route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "draft-jungle",
+        route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "draft-mid",
+        route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "draft-bot",
+        route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "draft-support",
+        route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "draft-bans-cartes",
+        route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "draft-demandes",
+        route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "draft-skins",
+        route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "draft-vide",
+        route: "/draft",
+        click: None,
+    },
+    Scene {
+        screen: "draft",
+        name: "grimoire",
+        route: "/draft",
+        click: Some("[data-open-grid]"),
+    },
+    Scene {
+        screen: "draft",
+        name: "editeur-runes",
+        route: "/draft",
+        click: Some(".lo-page"),
     },
     Scene {
         screen: "ingame",
         name: "chargement",
         route: "/en-partie",
+        click: None,
     },
     Scene {
         screen: "ingame",
         name: "en-partie",
         route: "/en-partie",
+        click: None,
     },
     Scene {
         screen: "ingame",
         name: "fin",
         route: "/en-partie",
+        click: None,
     },
     // Côté Rust seulement : le Python n'a qu'une fenêtre `tkinter`.
     Scene {
         screen: "overlay",
         name: "overlay",
         route: "/overlay",
+        click: None,
     },
     Scene {
         screen: "data",
         name: "donnees",
         route: "/donnees",
+        click: None,
     },
     Scene {
         screen: "data",
         name: "donnees-en-cours",
         route: "/donnees",
+        click: None,
     },
     Scene {
         screen: "pool",
         name: "pool",
         route: "/pool",
+        click: None,
     },
     Scene {
         screen: "meta",
         name: "meta",
         route: "/meta",
+        click: None,
     },
     Scene {
         screen: "plans",
         name: "plans",
         route: "/plans",
+        click: None,
     },
     Scene {
         screen: "strategies",
         name: "strategies",
         route: "/strategies",
+        click: None,
     },
     Scene {
         screen: "games",
         name: "parties",
         route: "/parties",
+        click: None,
     },
     // La page de la dernière partie de la démo.
     Scene {
         screen: "game",
         name: "partie",
         route: "/parties/8072516393",
+        click: None,
     },
     Scene {
         screen: "game",
         name: "postgame",
         route: "/postgame",
+        click: None,
     },
     Scene {
         screen: "rank",
         name: "rang",
         route: "/rang",
+        click: None,
     },
     Scene {
         screen: "progression",
         name: "progression",
         route: "/progression",
+        click: None,
     },
     // `calibration.json` est ignoré par git : la scène s'appelle `calibrage`.
     Scene {
         screen: "calibration",
         name: "calibrage",
         route: "/calibration",
+        click: None,
     },
     // La page d'une partie de l'historique.
     Scene {
         screen: "profile",
         name: "profil",
         route: "/profil",
+        click: None,
     },
     Scene {
         screen: "history",
         name: "historique",
         route: "/historique",
+        click: None,
     },
     Scene {
         screen: "history_game",
         name: "historique-partie",
         route: "/historique/8004676222",
+        click: None,
     },
     Scene {
         screen: "collection",
         name: "collection",
         route: "/collection",
+        click: None,
     },
     Scene {
         screen: "social",
         name: "social",
         route: "/social",
+        click: None,
     },
     // Le lobby en file (scène `file` du faux client), puis hors lobby ; le banc n'a pas de données.
     Scene {
         screen: "lobby",
         name: "lobby",
         route: "/lobby",
+        click: None,
     },
     Scene {
         screen: "lobby",
         name: "lobby-choix",
         route: "/lobby",
+        click: None,
     },
     Scene {
         screen: "motion_bench",
         name: "banc-motion",
         route: "/_motion",
+        click: None,
     },
 ];
 
@@ -211,13 +309,16 @@ const OVERLAY_BACKDROP: (u8, u8, u8) = (40, 50, 60);
 struct Options {
     screens: Vec<String>,
     out: PathBuf,
+    /// Thème posé avant l'ouverture de la page ; sans, celui de l'application.
+    theme: Option<String>,
 }
 
-/// Lit `--screens a,b` et `--out dossier` ; tous les écrans et `docs/migration/shots` par défaut.
+/// Lit `--screens a,b`, `--out dossier` et `--theme nom` ; tous les écrans et `docs/migration/shots` par défaut.
 fn parse(args: &[String], root: &Path) -> Result<Options> {
     let mut options = Options {
         screens: Vec::new(),
         out: root.join(DEFAULT_OUT),
+        theme: None,
     };
     let mut it = args.iter();
     while let Some(flag) = it.next() {
@@ -227,6 +328,14 @@ fn parse(args: &[String], root: &Path) -> Result<Options> {
                 options.screens = list.split(',').map(str::to_owned).collect();
             }
             "--out" => options.out = it.next().context("--out sans valeur")?.into(),
+            "--theme" => {
+                let theme = it.next().context("--theme sans valeur")?;
+                if !THEMES.iter().any(|(key, _)| key == theme) {
+                    let known = THEMES.map(|(key, _)| key).join(", ");
+                    bail!("thème inconnu : {theme} (thèmes : {known})");
+                }
+                options.theme = Some(theme.clone());
+            }
             other => bail!("argument inconnu : {other}"),
         }
     }
@@ -358,14 +467,58 @@ async fn settle(page: &Page, url: &str) -> Result<()> {
     Ok(())
 }
 
+/// Les éléments de la draft qui ne doivent pas se recouvrir : rend le thème de la page puis une ligne
+/// par paire qui se recouvre de plus de 1 px (un élément qui contient l'autre ne compte pas).
+const OVERLAPS_JS: &str = r"() => {
+  const selector = '.d-portrait,.d-name,.d-sub,.d-swap,.d-pick-advice,.d-swap-banner,.draft-alert,.d-title,.d-tick,.d-head-bans,.d-balance,.d-row';
+  const seen = [...document.querySelectorAll(selector)]
+    .filter(e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+    .map(e => ({ e, r: e.getBoundingClientRect() }))
+    .filter(({ r }) => r.width > 0 && r.height > 0);
+  const name = e => `.${e.classList[0]} « ${e.textContent.trim().slice(0, 30)} »`;
+  const out = [document.documentElement.dataset.theme ?? ''];
+  seen.forEach((a, i) => seen.slice(i + 1).forEach(b => {
+    if (a.e.contains(b.e) || b.e.contains(a.e)) return;
+    const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+    const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+    if (w > 1 && h > 1) out.push(`${name(a.e)} / ${name(b.e)} : ${Math.round(w)}×${Math.round(h)} px`);
+  }));
+  return out;
+}";
+
+/// Contrôle des chevauchements d'une scène de draft : un échec en Cercle, une information sinon.
+async fn check_overlaps(page: &Page, label: &str) -> Result<()> {
+    let report: Vec<String> = page.evaluate_function(OVERLAPS_JS).await?.into_value()?;
+    let Some((theme, pairs)) = report.split_first() else {
+        return Ok(());
+    };
+    if pairs.is_empty() {
+        return Ok(());
+    }
+    if theme == "cercle" {
+        bail!("{label} : chevauchements\n  {}", pairs.join("\n  "));
+    }
+    for pair in pairs {
+        println!("[INFO] {label} : chevauchement {pair}");
+    }
+    Ok(())
+}
+
 /// Capture `url` à chaque taille, en `<out>/<scene>-<l>x<h>.png`.
-async fn capture(browser: &Browser, url: &str, out: &Path, scene: &str) -> Result<()> {
+async fn capture(browser: &Browser, url: &str, options: &Options, scene: &Scene) -> Result<()> {
+    let mut failures = Vec::new();
     for size in SIZES {
         let page = browser.new_page("about:blank").await?;
         let metrics =
             SetDeviceMetricsOverrideParams::new(i64::from(size.0), i64::from(size.1), 1.0, false);
         page.execute(metrics).await?;
-        if scene == "overlay" {
+        if let Some(theme) = &options.theme {
+            // `theme.js` le lit avant le premier affichage.
+            let source = format!("localStorage.setItem('{THEME_KEY}', '{theme}')");
+            page.evaluate_on_new_document(AddScriptToEvaluateOnNewDocumentParams::new(source))
+                .await?;
+        }
+        if scene.name == "overlay" {
             let (r, g, b) = OVERLAY_BACKDROP;
             let color = Rgba::new(r, g, b);
             page.execute(
@@ -377,15 +530,42 @@ async fn capture(browser: &Browser, url: &str, out: &Path, scene: &str) -> Resul
         }
         page.goto(url).await?;
         settle(&page, url).await?;
+        if let Some(selector) = scene.click {
+            let click = format!(
+                "() => {{ const e = document.querySelector('{selector}'); e?.click(); return !!e; }}"
+            );
+            if !page.evaluate_function(click).await?.into_value::<bool>()? {
+                bail!("« {selector} » absent de la page");
+            }
+            settle(&page, url).await?;
+        }
         let params = ScreenshotParams::builder()
             .format(CaptureScreenshotFormat::Png)
             .build();
-        page.save_screenshot(params, out.join(file_name(scene, size)))
+        let file = file_name(scene.name, size);
+        page.save_screenshot(params, options.out.join(&file))
             .await?;
+        if scene.screen == "draft"
+            && let Err(error) = check_overlaps(&page, &file).await
+        {
+            failures.push(error.to_string());
+        }
         page.close().await?;
     }
-    println!("[OK] {scene}");
+    if !failures.is_empty() {
+        bail!("{}", failures.join("\n"));
+    }
+    println!("[OK] {}", scene.name);
     Ok(())
+}
+
+/// La scène a ses données : un fichier `demo/`, ou une variante de `demo/variantes.json`.
+fn has_data(demo: &Path, name: &str) -> bool {
+    let variant = std::fs::read_to_string(demo.join("variantes.json"))
+        .ok()
+        .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+        .is_some_and(|variants| variants.get(name).is_some());
+    variant || demo.join(format!("{name}.json")).exists()
 }
 
 /// Les scènes demandées, avec ce qu'il y a à dire de celles qu'on ne peut pas capturer.
@@ -394,7 +574,7 @@ fn selected(options: &Options, demo: &Path) -> Vec<&'static Scene> {
         .iter()
         .filter(|scene| options.screens.iter().any(|s| s == scene.screen))
         .filter(|scene| {
-            let present = demo.join(format!("{}.json", scene.name)).exists();
+            let present = has_data(demo, scene.name);
             if !present {
                 println!("[INFO] {} : pas de données demo/, écran ignoré", scene.name);
             }
@@ -461,7 +641,7 @@ async fn shots(options: &Options, root: &Path) -> Result<()> {
             "http://127.0.0.1:{port}{}?scene={}",
             scene.route, scene.name
         );
-        if let Err(error) = capture(&browser, &url, &options.out, scene.name).await {
+        if let Err(error) = capture(&browser, &url, options, scene).await {
             failures.push(format!("{} : {error:#}", scene.name));
         }
     }
@@ -552,15 +732,23 @@ mod tests {
     }
 
     #[test]
+    fn le_theme_se_lit_et_un_theme_inconnu_est_refuse() {
+        assert_eq!(parse(&[], Path::new("/")).unwrap().theme, None);
+        for (theme, _) in THEMES {
+            let options = parse(&args(&["--theme", theme]), Path::new("/")).unwrap();
+            assert_eq!(options.theme.as_deref(), Some(theme));
+        }
+        assert!(parse(&args(&["--theme", "sombre"]), Path::new("/")).is_err());
+        assert!(parse(&args(&["--theme"]), Path::new("/")).is_err());
+    }
+
+    #[test]
     fn chaque_scene_a_ses_donnees() {
         let demo = repo_root().unwrap().join("rust/crates/ls-ui/demo");
         for scene in &SCENES {
-            assert!(
-                demo.join(format!("{}.json", scene.name)).exists(),
-                "{}",
-                scene.name
-            );
+            assert!(has_data(&demo, scene.name), "{}", scene.name);
         }
+        assert!(!has_data(&demo, "absente"));
     }
 
     #[test]

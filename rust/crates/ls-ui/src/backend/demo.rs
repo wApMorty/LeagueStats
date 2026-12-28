@@ -1,6 +1,8 @@
 //! Données figées de `demo/`, une par scène : `{"commands": {nom: réponse}, "events": {nom: charge}}`,
 //! écrites par `python -m scripts.parity.demo_views --dump` (les vues du client Python).
 //!
+//! `demo/variantes.json` ajoute des scènes qui ne changent que quelques valeurs d'une autre (SPEC-70).
+//!
 //! La scène vient de l'adresse (`?scene=draft-pick`). Une commande sans réponse dans la scène est
 //! refusée, comme dans l'application.
 
@@ -50,17 +52,48 @@ pub(crate) const SCENES: &[(&str, &str)] = &[
     ("banc-motion", include_str!("../../demo/banc-motion.json")),
 ];
 
+/// Variantes : `{nom: {"base": scène, "set": {pointeur JSON: valeur}}}`.
+const VARIANTS: &str = include_str!("../../demo/variantes.json");
+
+/// La scène d'un fichier de [`SCENES`].
+fn file(scene: &str) -> Result<Value, Refusal> {
+    let (_, json) = SCENES
+        .iter()
+        .find(|(known, _)| *known == scene)
+        .ok_or_else(|| Refusal::new(format!("Scène inconnue : {scene}")))?;
+    serde_json::from_str(json).map_err(|error| unreadable(scene, &error))
+}
+
+/// Pose chaque valeur de `set` à son pointeur, qui doit exister dans la scène.
+fn patch(scene: &mut Value, set: &Value) -> Result<(), Refusal> {
+    for (pointer, value) in set.as_object().into_iter().flatten() {
+        let target = scene
+            .pointer_mut(pointer)
+            .ok_or_else(|| Refusal::new(format!("Pointeur absent de la base : {pointer}")))?;
+        target.clone_from(value);
+    }
+    Ok(())
+}
+
+/// La scène demandée : un fichier, sinon une variante.
+fn load(scene: &str) -> Result<Value, Refusal> {
+    let variants: Value =
+        serde_json::from_str(VARIANTS).map_err(|error| unreadable("variantes", &error))?;
+    let Some(variant) = variants.get(scene) else {
+        return file(scene);
+    };
+    let mut value = file(variant["base"].as_str().unwrap_or_default())?;
+    patch(&mut value, &variant["set"])?;
+    Ok(value)
+}
+
 /// La charge `name` de la section `section` (`commands` ou `events`) de la scène.
 pub(crate) fn read<T: DeserializeOwned>(
     scene: &str,
     section: &str,
     name: &str,
 ) -> Result<T, Refusal> {
-    let (_, json) = SCENES
-        .iter()
-        .find(|(known, _)| *known == scene)
-        .ok_or_else(|| Refusal::new(format!("Scène inconnue : {scene}")))?;
-    let scene: Value = serde_json::from_str(json).map_err(|error| unreadable(scene, &error))?;
+    let scene = load(scene)?;
     let value = scene[section]
         .get(name)
         .ok_or_else(|| Refusal::new(format!("« {name} » absent de la démo")))?;
@@ -115,7 +148,9 @@ pub use source::DemoBackend;
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use ls_domain::view::{AxesView, ClientStatus, FoundState, HomeView, IngameView, QueueState};
+    use ls_domain::view::{
+        AxesView, ClientStatus, FoundState, HomeView, IngameView, QueueState, StageView,
+    };
 
     use super::*;
 
@@ -197,6 +232,39 @@ mod tests {
             let view: IngameView = read(scene, "commands", "ingame").unwrap();
             assert!(matches!(view, IngameView::Live(_)), "{scene}");
         }
+    }
+
+    #[test]
+    fn une_variante_remplace_ses_valeurs_et_garde_le_reste() {
+        let base = load("draft-pick").unwrap();
+        let jungle = load("draft-jungle").unwrap();
+        let me = "/commands/draft_view/seals/me";
+        assert_eq!(jungle.pointer(&format!("{me}/role")).unwrap(), "Jungle");
+        assert_eq!(base.pointer(&format!("{me}/role")).unwrap(), "Top");
+        assert_eq!(
+            jungle.pointer(&format!("{me}/name")),
+            base.pointer(&format!("{me}/name"))
+        );
+        assert_eq!(jungle["events"], base["events"]);
+    }
+
+    #[test]
+    fn chaque_variante_se_lit_dans_les_types_de_ls_domain() {
+        let variants: Value = serde_json::from_str(VARIANTS).unwrap();
+        for name in variants.as_object().unwrap().keys() {
+            assert!(file(name).is_err(), "{name} : nom déjà pris par un fichier");
+            read::<ClientStatus>(name, "commands", "client_status").unwrap();
+            read::<ClientStatus>(name, "events", "phase").unwrap();
+            read::<StageView>(name, "commands", "draft_view").unwrap();
+        }
+    }
+
+    #[test]
+    fn un_pointeur_absent_de_la_base_est_un_refus() {
+        let mut scene = load("draft-pick").unwrap();
+        let set = serde_json::json!({"/commands/draft_view/seals/me/rôle": "Mid"});
+        let refused = patch(&mut scene, &set).unwrap_err();
+        assert!(refused.message.contains("rôle"), "{}", refused.message);
     }
 
     #[test]

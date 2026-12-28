@@ -1,0 +1,533 @@
+{
+ "draft-jungle": {
+  "base": "draft-pick",
+  "set": {
+   "/commands/draft_view/role": "Jungle",
+   "/commands/draft_view/seals/me/role": "Jungle",
+   "/commands/draft_view/seals/allies/0/role": "Top",
+   "/commands/draft_view/seals/allies/0/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/1/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/2/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/3/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ]
+  }
+ },
+ "draft-mid": {
+  "base": "draft-pick",
+  "set": {
+   "/commands/draft_view/role": "Mid",
+   "/commands/draft_view/seals/me/role": "Mid",
+   "/commands/draft_view/seals/allies/1/role": "Top",
+   "/commands/draft_view/seals/allies/0/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/1/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/2/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/3/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ]
+  }
+ },
+ "draft-bot": {
+  "base": "draft-pick",
+  "set": {
+   "/commands/draft_view/role": "Bot",
+   "/commands/draft_view/seals/me/role": "Bot",
+   "/commands/draft_view/seals/allies/2/role": "Top",
+   "/commands/draft_view/seals/allies/0/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/1/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/2/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/3/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ]
+  }
+ },
+ "draft-support": {
+  "base": "draft-pick",
+  "set": {
+   "/commands/draft_view/role": "Support",
+   "/commands/draft_view/seals/me/role": "Support",
+   "/commands/draft_view/seals/allies/3/role": "Top",
+   "/commands/draft_view/seals/allies/0/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/1/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/2/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ],
+   "/commands/draft_view/seals/allies/3/swap": [
+    {
+     "kind": "pick_order",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ ordre · conseillé",
+     "title": "Demander l'échange de ordre",
+     "advised": true
+    },
+    {
+     "kind": "position",
+     "action": "request",
+     "state": "available",
+     "label": "⇄ rôle +1,4 pts",
+     "title": "Demander l'échange de rôle",
+     "advised": false
+    }
+   ]
+  }
+ },
+ "draft-bans-cartes": {
+  "base": "draft-bans",
+  "set": {
+   "/commands/draft_view/ban_cards": [
+    {
+     "champion_id": 122,
+     "name": "Darius",
+     "img": "/assets/champion/Darius.png",
+     "hue": "oklch(0.72 0.22 345)",
+     "gain": "+5,9",
+     "line": "Ta meilleure réponse : Dr. Mundo (+3,1)",
+     "delay": 500
+    },
+    {
+     "champion_id": 58,
+     "name": "Renekton",
+     "img": "/assets/champion/Renekton.png",
+     "hue": "oklch(0.7 0.21 20)",
+     "gain": "+4,2",
+     "line": "Ta meilleure réponse : Garen (+1,8)",
+     "delay": 590
+    },
+    {
+     "champion_id": 240,
+     "name": "Kled",
+     "img": "/assets/champion/Kled.png",
+     "hue": "oklch(0.72 0.2 290)",
+     "gain": "+3,6",
+     "line": "Aucune réponse gagnante dans ton pool : il passe devant Dr. Mundo, Garen et Ornn",
+     "delay": 680
+    },
+    {
+     "champion_id": 266,
+     "name": "Aatrox",
+     "img": "/assets/champion/Aatrox.png",
+     "hue": "oklch(0.76 0.18 45)",
+     "gain": "+2,8",
+     "line": "Ta meilleure réponse : Ornn (+0,9)",
+     "delay": 770
+    }
+   ],
+   "/commands/draft_view/state/bans": [
+    122,
+    58,
+    240,
+    266
+   ],
+   "/commands/draft_view/state/names": {
+    "122": "Darius",
+    "58": "Renekton",
+    "240": "Kled",
+    "266": "Aatrox"
+   }
+  }
+ },
+ "draft-demandes": {
+  "base": "draft-pick",
+  "set": {
+   "/events": {
+    "phase": {
+     "kind": "draft",
+     "label": "Champion select",
+     "open": true
+    },
+    "alert": "Build non importée pour Dr. Mundo top : rien d’utilisable sur OneTricks ni LoLalytics"
+   },
+   "/commands/draft_view/swap_requests": [
+    {
+     "kind": "pick_order",
+     "cell_id": 1,
+     "text": "Orianna demande à échanger son ordre de pick avec toi",
+     "gain": "+0,8 pts"
+    },
+    {
+     "kind": "position",
+     "cell_id": 4,
+     "text": "Nautilus demande à échanger son rôle avec toi",
+     "gain": null
+    }
+   ]
+  }
+ },
+ "draft-skins": {
+  "base": "draft-lock",
+  "set": {
+   "/commands/draft_view/skin/cards": [
+    {
+     "id": 36000,
+     "num": 0,
+     "name": "Classique",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36001,
+     "num": 1,
+     "name": "Dr. Mundo, skin 1",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36002,
+     "num": 2,
+     "name": "Dr. Mundo, skin 2",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36003,
+     "num": 3,
+     "name": "Dr. Mundo, skin 3",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36004,
+     "num": 4,
+     "name": "Dr. Mundo, skin 4",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36005,
+     "num": 5,
+     "name": "Dr. Mundo, skin 5",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36006,
+     "num": 6,
+     "name": "Dr. Mundo, skin 6",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36007,
+     "num": 7,
+     "name": "Dr. Mundo, skin 7",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36008,
+     "num": 8,
+     "name": "Dr. Mundo, skin 8",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36009,
+     "num": 9,
+     "name": "Dr. Mundo, skin 9",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36010,
+     "num": 10,
+     "name": "Dr. Mundo, skin 10",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36011,
+     "num": 11,
+     "name": "Dr. Mundo, skin 11",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36012,
+     "num": 12,
+     "name": "Dr. Mundo, skin 12",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36013,
+     "num": 13,
+     "name": "Dr. Mundo, skin 13",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    },
+    {
+     "id": 36014,
+     "num": 14,
+     "name": "Dr. Mundo, skin 14",
+     "owned": true,
+     "img": "/assets/loading/DrMundo_0.jpg"
+    }
+   ],
+   "/commands/draft_view/skin/owned": 15
+  }
+ },
+ "draft-vide": {
+  "base": "draft-pick",
+  "set": {
+   "/commands/draft_view": {
+    "empty": true
+   }
+  }
+ },
+ "grimoire": {
+  "base": "draft-pick",
+  "set": {}
+ },
+ "editeur-runes": {
+  "base": "draft-lock",
+  "set": {}
+ }
+}
