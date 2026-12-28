@@ -4,6 +4,10 @@ All notable changes to LeagueStats Coach will be documented in this file.
 
 ## [Unreleased]
 
+## [10.1.0] - 2026-12-28
+
+Nouveau thème « Cercle d'invocation », par défaut, avec la draft en grand cercle. « Alchimie » reste au choix. Aucune action requise.
+
 ### 🎨 Style
 
 - **Thème « Cercle d'invocation », par défaut** (SPEC-70) : bleu nuit, or pour la sélection et toi, bleu pour ton camp, rouge pour l'adversaire. « Alchimie » reste au choix au pied de la navigation, sans redémarrage.

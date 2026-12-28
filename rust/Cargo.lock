@@ -2378,7 +2378,7 @@ dependencies = [
 
 [[package]]
 name = "import-legacy"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -3004,7 +3004,7 @@ checksum = "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
 
 [[package]]
 name = "ls-app"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -3032,7 +3032,7 @@ dependencies = [
 
 [[package]]
 name = "ls-coach"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -3051,7 +3051,7 @@ dependencies = [
 
 [[package]]
 name = "ls-db"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "directories",
  "flate2",
@@ -3070,7 +3070,7 @@ dependencies = [
 
 [[package]]
 name = "ls-domain"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "ls-parity",
  "serde",
@@ -3079,7 +3079,7 @@ dependencies = [
 
 [[package]]
 name = "ls-draft"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "ls-db",
  "ls-domain",
@@ -3094,7 +3094,7 @@ dependencies = [
 
 [[package]]
 name = "ls-lcu"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "base64 0.23.1",
  "directories",
@@ -3118,7 +3118,7 @@ dependencies = [
 
 [[package]]
 name = "ls-live"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "futures",
  "jiff 1.1.1",
@@ -3140,7 +3140,7 @@ dependencies = [
 
 [[package]]
 name = "ls-model"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "libm",
  "ls-db",
@@ -3159,14 +3159,14 @@ dependencies = [
 
 [[package]]
 name = "ls-parity"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "ls-scrape"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "futures",
  "ls-db",
@@ -3182,7 +3182,7 @@ dependencies = [
 
 [[package]]
 name = "ls-train"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -3196,7 +3196,7 @@ dependencies = [
 
 [[package]]
 name = "ls-ui"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "js-sys",
  "leptos",
@@ -3211,7 +3211,7 @@ dependencies = [
 
 [[package]]
 name = "ls-update"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -5161,7 +5161,7 @@ dependencies = [
 
 [[package]]
 name = "spike-lolalytics"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "anyhow",
  "chromiumoxide",
@@ -7138,7 +7138,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "10.0.0"
+version = "10.1.0"
 dependencies = [
  "anyhow",
  "chromiumoxide",
