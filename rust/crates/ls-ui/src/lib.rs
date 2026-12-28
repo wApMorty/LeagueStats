@@ -17,6 +17,7 @@ mod nav;
 mod rune_logic;
 mod screens;
 mod shell;
+mod slot_logic;
 mod swipe_logic;
 mod theme_logic;
 mod transition;

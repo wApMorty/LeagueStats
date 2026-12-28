@@ -276,7 +276,7 @@ Rédigée le 2026-12-27 ; arbitrages validés par @pj35 le 2026-12-27.
 | 383 | Couleurs des graphiques (`themed`) et palette de `motion.js` lue dans `--fx-*`, tests | 3 | 381, 382 | ✅ |
 | 384 | Palette Cercle : bloc de jetons, règles propres au thème, tests de complétude et de contraste | 3 | 381, 382 | ✅ |
 | 385 | `cargo xtask shots` : `--theme`, clic, contrôle des chevauchements ; variantes de scènes, tests | 5 | 382 | ✅ |
-| 386 | Draft en grand cercle : `slot_logic.rs`, `data-slot`, `--p`, CSS, tests | 5 | 384, 385 | ⬜ |
+| 386 | Draft en grand cercle : `slot_logic.rs`, `data-slot`, `--p`, CSS, tests | 5 | 384, 385 | ✅ |
 | 387 | Animations vérifiées, Cercle par défaut, CHANGELOG, statuts ; recette à @pj35 | 3 | 383, 386 | ⬜ |
 
 ---

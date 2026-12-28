@@ -1572,3 +1572,80 @@ a.friend { text-decoration: none; color: inherit; }
   oklch(from var(--foe) l c h / 0.16) 75%, transparent); }
 [data-theme="cercle"] .f-accept { background: var(--gold); box-shadow: 0 0 40px oklch(from var(--gold) l c h / 0.4); }
 [data-theme="cercle"] .f-accept:hover { background: oklch(from var(--gold) 0.88 c h); }
+/* Draft en grand cercle (SPEC-70 §4.6) : les deux sceaux partagent un centre (500, 522), et chacun a
+   la place de son poste (`data-slot`, 0 top à 4 support), en vis-à-vis de l'autre camp. */
+[data-theme="cercle"] .d-seal { left: 240px; top: 262px; }
+[data-theme="cercle"] .d-seal-foe .d-seal-fx { display: none; }
+[data-theme="cercle"] .d-rings { left: -62px; top: -62px; width: 644px; height: 644px; }
+[data-theme="cercle"] .d-pentacle { left: 5px; top: 5px; width: 510px; height: 510px; }
+[data-theme="cercle"] .d-pent-glow { fill: none; }
+[data-theme="cercle"] .d-pent-circle { stroke: oklch(from var(--gold) l c h / 0.3); }
+[data-theme="cercle"] .d-pent-star { stroke: oklch(from var(--gold) l c h / 0.32); }
+[data-theme="cercle"] .d-ring-text { fill: oklch(from var(--gold) l c h / 0.42); }
+[data-theme="cercle"] .d-member-ally .d-portrait { border-color: var(--ally); }
+[data-theme="cercle"] .d-member-ally[data-slot="0"] { left: 87px; top: -47px; }
+[data-theme="cercle"] .d-member-ally[data-slot="1"] { left: -32px; top: 60px; }
+[data-theme="cercle"] .d-member-ally[data-slot="2"] { left: -76px; top: 214px; }
+[data-theme="cercle"] .d-member-ally[data-slot="3"] { left: -32px; top: 368px; }
+[data-theme="cercle"] .d-member-ally[data-slot="4"] { left: 87px; top: 475px; }
+[data-theme="cercle"] .d-member-enemy[data-slot="0"] { left: 341px; top: -47px; }
+[data-theme="cercle"] .d-member-enemy[data-slot="1"] { left: 460px; top: 60px; }
+[data-theme="cercle"] .d-member-enemy[data-slot="2"] { left: 504px; top: 214px; }
+[data-theme="cercle"] .d-member-enemy[data-slot="3"] { left: 460px; top: 368px; }
+[data-theme="cercle"] .d-member-enemy[data-slot="4"] { left: 341px; top: 475px; }
+/* Mon portrait fait 104 px : la place de l'allié, décalée de 6 px. */
+[data-theme="cercle"] .d-me[data-slot="0"] { left: 81px; top: -53px; }
+[data-theme="cercle"] .d-me[data-slot="1"] { left: -38px; top: 54px; }
+[data-theme="cercle"] .d-me[data-slot="2"] { left: -82px; top: 208px; }
+[data-theme="cercle"] .d-me[data-slot="3"] { left: -38px; top: 362px; }
+[data-theme="cercle"] .d-me[data-slot="4"] { left: 81px; top: 469px; }
+/* Les légendes à l'extérieur du cercle, alignées vers lui. */
+[data-theme="cercle"] .d-caption, [data-theme="cercle"] .d-me-caption { top: 50%; left: auto; margin: 0;
+  width: 146px; transform: translateY(-50%); }
+[data-theme="cercle"] .d-member-ally .d-caption, [data-theme="cercle"] .d-me-caption {
+  right: calc(100% + 12px); text-align: right; }
+[data-theme="cercle"] .d-member-enemy .d-caption { left: calc(100% + 12px); text-align: left; }
+/* Espacement resserré : « Support · déduit 100 % » tient sur une ligne dans les 146 px. */
+[data-theme="cercle"] .d-caption .d-sub { margin: 0; letter-spacing: 0.04em; }
+[data-theme="cercle"] .d-member-ally .d-caption .d-sub { margin-left: auto; }
+[data-theme="cercle"] .d-member-ally .d-swaps { justify-content: flex-end; flex-wrap: wrap; }
+[data-theme="cercle"] .d-member-enemy .d-order { left: auto; right: -6px; }
+/* Sceau central : la win chance en arc, `--p` posé par la vue. */
+[data-theme="cercle"] .d-balance { left: 370px; top: 392px; width: 260px; height: 260px;
+  justify-content: center; z-index: 1; }
+[data-theme="cercle"] .d-balance::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--ally) calc(var(--p, 0.5) * 100%), oklch(from var(--foe) l c h / 0.5) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 11px), var(--ink) calc(100% - 10px)); }
+[data-theme="cercle"] .d-balance::after { content: ""; position: absolute; inset: 14px; border-radius: 50%;
+  z-index: -1; background: oklch(from var(--bg) 0.14 c h / 0.94);
+  border: 1px solid oklch(from var(--gold) l c h / 0.22); }
+[data-theme="cercle"] .d-gauge { display: none; }
+[data-theme="cercle"] .d-bal-label { order: 0; margin: 0; }
+[data-theme="cercle"] .d-bal-pct { order: 1; margin-top: 4px; font-size: 60px;
+  text-shadow: 0 0 30px oklch(from var(--ally) l c h / 0.5); }
+[data-theme="cercle"] .d-bal-note { order: 2; max-width: 190px; }
+[data-theme="cercle"] .d-bal-foe { order: 3; margin-top: 6px; }
+/* Panneau de décision : recommandations, bans ou skins, au même endroit. */
+[data-theme="cercle"] .d-row { left: 1000px; width: 460px; top: 112px; bottom: 22px; }
+[data-theme="cercle"] .d-row-head, [data-theme="cercle"] .d-row-actions { display: contents; }
+[data-theme="cercle"] .d-row-titles { padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+[data-theme="cercle"] .d-row-title { font-size: 27px; }
+[data-theme="cercle"] .d-strategies { order: 1; margin-top: 12px; }
+[data-theme="cercle"] .d-strategies button { flex: 1; }
+[data-theme="cercle"] .d-cards { order: 2; grid-template-columns: 1fr; gap: 8px; }
+[data-theme="cercle"] .d-skins { order: 2; flex: 1; min-height: 0; flex-wrap: wrap;
+  align-content: flex-start; overflow: hidden auto; }
+[data-theme="cercle"] .d-advice { order: 3; margin: auto 0 12px; }
+[data-theme="cercle"] .d-row-actions > .d-ghost { order: 4; justify-content: center; flex: none;
+  margin-bottom: 10px; }
+[data-theme="cercle"] .d-act, [data-theme="cercle"] .d-done { order: 5; flex: none; text-align: center; }
+[data-theme="cercle"] .d-act { height: 56px; border-radius: 8px; font-size: 17px; }
+[data-theme="cercle"] .d-card { height: 122px; padding: 12px 16px; }
+[data-theme="cercle"] .d-card-line, [data-theme="cercle"] .d-card-corner { display: none; }
+[data-theme="cercle"] .d-card-text { margin-top: 6px; padding-right: 84px; }
+[data-theme="cercle"] .d-card-state { position: absolute; right: 16px; bottom: 8px; font-size: 12px; }
+/* Les bandeaux, autour du cercle ; les demandes d'échange passent dessous. */
+[data-theme="cercle"] .d-toast, [data-theme="cercle"] .draft-alert { left: 500px; }
+[data-theme="cercle"] .d-pick-advice { left: 360px; top: 158px; }
+[data-theme="cercle"] .d-swap-banner { left: 230px; top: auto; bottom: 12px; }
+[data-theme="cercle"] .d-splash { width: 1000px; }

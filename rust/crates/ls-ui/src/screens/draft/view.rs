@@ -25,6 +25,7 @@ use web_sys::Element;
 use super::actions::{self, countdown};
 use super::{Local, grimoire, loadout, skins, swaps};
 use crate::ban_logic;
+use crate::slot_logic::slots;
 use crate::{api, motion, transition};
 
 /// Les runes des anneaux (`ᚠ ᚢ ᚦ …`), allié puis adverse (sens inverse).
@@ -398,8 +399,8 @@ fn tick(local: Local) -> impl IntoView {
     }
 }
 
-/// Un coéquipier ou un adversaire (macro `member`).
-fn member(local: Local, m: &Member) -> impl IntoView + use<> {
+/// Un coéquipier ou un adversaire (macro `member`). `slot` est sa place autour du grand cercle.
+fn member(local: Local, m: &Member, slot: Signal<Option<usize>>) -> impl IntoView + use<> {
     let node = fresh::<Div>(local);
     // Les adversaires arrivent après les bans : 700 ms puis 150 ms d'écart entre chacun.
     let delay = if m.team == "enemy" && local.reveal.get_value() && !motion::reduced() {
@@ -458,6 +459,7 @@ fn member(local: Local, m: &Member) -> impl IntoView + use<> {
             data-delay=delay.to_string()
             style=style
             data-champion=champion
+            data-slot=slot
             node_ref=node
         >
             {portrait}
@@ -473,7 +475,7 @@ fn member(local: Local, m: &Member) -> impl IntoView + use<> {
 }
 
 /// Mon emplacement (`d-me`) : l'aperçu du pick survolé remplace mon nom et mon portrait.
-fn me(local: Local, me: &Me, with_intro: bool) -> impl IntoView + use<> {
+fn me(local: Local, me: &Me, with_intro: bool, places: Memo<Places>) -> impl IntoView + use<> {
     let node = fresh::<Div>(local);
     let own_name = me.name.clone();
     let own_img = me.img.clone();
@@ -519,6 +521,7 @@ fn me(local: Local, me: &Me, with_intro: bool) -> impl IntoView + use<> {
         <div
             class=if me.acting { "d-me d-acting" } else { "d-me" }
             title=me.name.clone()
+            data-slot=move || places.with(|(mine, _)| *mine)
             node_ref=node
             on:click=move |_| {
                 if local.state.get_untracked().is_some_and(|state| state.locked_id == 0) {
@@ -554,6 +557,9 @@ fn me(local: Local, me: &Me, with_intro: bool) -> impl IntoView + use<> {
     }
 }
 
+/// Les places d'un camp : la mienne (camp allié seulement), puis celles des membres.
+type Places = (Option<usize>, Vec<usize>);
+
 /// Un camp : ses anneaux et ses membres ; le camp allié porte aussi mon emplacement.
 fn seal(local: Local, foe: bool) -> impl IntoView {
     let node = fresh::<Div>(local);
@@ -566,6 +572,23 @@ fn seal(local: Local, foe: bool) -> impl IntoView {
         side.clone()
     });
     let mine = field(local, |stage| stage.seals.me.clone());
+    // Un mémo à part : un échange de postes déplace un joueur sans recréer les autres.
+    let places = field(local, move |stage| {
+        let (me, side) = if foe {
+            (None, &stage.seals.foes)
+        } else {
+            (stage.seals.me.as_ref(), &stage.seals.allies)
+        };
+        // « Moi » d'abord : ma place reste la mienne quand un autre annonce mon poste.
+        let roles: Vec<&str> = me
+            .map(|me| me.role.as_str())
+            .into_iter()
+            .chain(side.iter().map(|member| member.role.as_str()))
+            .collect();
+        let mut places = slots(&roles).into_iter();
+        let mine = me.and_then(|_| places.next());
+        (mine, places.collect::<Vec<_>>())
+    });
     let rings = fresh::<Div>(local);
     let svg = if foe {
         rings_svg("dRing2", -160, 100, RUNES_FOE, true)
@@ -590,7 +613,10 @@ fn seal(local: Local, foe: bool) -> impl IntoView {
                         .collect::<Vec<_>>()
                 }
                 key=|(index, hash, _)| (*index, *hash)
-                children=move |(_, _, item)| member(local, &item)
+                children=move |(index, _, item)| {
+                    let slot = Signal::derive(move || places.with(|(_, side)| side.get(index).copied()));
+                    member(local, &item, slot)
+                }
             />
             {(!only_foe)
                 .then(|| {
@@ -599,7 +625,7 @@ fn seal(local: Local, foe: bool) -> impl IntoView {
                         move |me_view| {
                             // Une nouvelle version de mon emplacement efface l'aperçu du survol.
                             local.preview.set(None);
-                            me_view.map(|value| me(local, &value, intro(local)))
+                            me_view.map(|value| me(local, &value, intro(local), places))
                         },
                     )
                 })}
@@ -644,7 +670,13 @@ fn balance(local: Local) -> impl IntoView {
         }
     });
     view! {
-        <div class="d-balance" data-fade="" data-delay=delay node_ref=node>
+        <div
+            class="d-balance"
+            data-fade=""
+            data-delay=delay
+            style=("--p", move || local.fill.get().map(|p| fixed(p, 4)))
+            node_ref=node
+        >
             <div class="d-bal-foe d-foe-ink">
                 "Eux · "
                 <span id="d-bal-foe">
